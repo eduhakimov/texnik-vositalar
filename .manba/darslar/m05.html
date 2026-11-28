@@ -1,0 +1,524 @@
+<!--meta
+{
+  "lead": "Sessiya oldidan dekanat printeri oldida navbat: kimdir referat chop etyapti, kimdir pasport nusxasini oladi, kimdir diplom ishini skanerlab, e-pochtaga yuboradi. Bitta quti — uchta kasb. Bu darsda printerlarning to‘rt asosiy turi (matritsali, purkagichli, lazerli, termik) <b>ichidan qanday ishlashini</b> animatsiyada ko‘rasiz, skaner qog‘ozni qanday qilib raqamlarga aylantirishini tushunasiz va ko‘p funksiyali qurilma (MFP) ni ulash va undan oqilona foydalanishni o‘rganasiz. Kalkulyatorlar esa «qaysi printer arzonga tushadi?» va «skan fayli nega 100 MB bo‘lib ketdi?» savollariga javob beradi.",
+  "goals": [
+    "matritsali, purkagichli (termik va pyezo), lazerli va termik printerlarning ishlash prinsipini bosqichma-bosqich tushuntira olasiz",
+    "printer turlarini tezlik, sifat, sahifa narxi va qo‘llanish sohasi bo‘yicha solishtira olasiz",
+    "bir sahifa narxi va egalik qilishning umumiy qiymatini hisoblab, ish hajmiga mos printerni asoslay olasiz",
+    "skanerning asosiy ko‘rsatkichlarini (optik ruxsat, rang chuqurligi, sensor turi, ADF, dupleks) izohlay olasiz",
+    "raqamlashtirish bosqichlarini (diskretlash, kvantlash, kodlash, siqish, OCR) aytib, skan fayli hajmini hisoblay olasiz",
+    "MFP ning funksiyalari, ulanish usullari (USB, Ethernet, Wi-Fi, mobil chop etish) va foydalanish xususiyatlarini bilasiz"
+  ],
+  "z": "Qog‘oz va raqam ko‘prigi",
+  "pyto": "Bugungi quti og‘ir — ichida MFP! Uni ochishdan oldin bitta sir: transport tasmalari va himoya plombalarini olib tashlamasangiz, birinchi sahifa chiqmaydi. Animatsiyada lazer printer ichiga «kirib» ko‘ramiz — baraban qanday «zaryadlanishini» kuzating."
+}
+-->
+<style>
+  .m05-svg text{font-family:var(--f-body)}
+  .m05-svg .t{fill:var(--text)} .m05-svg .m{fill:var(--muted)}
+</style>
+<div class="hook"><b class="q">Nima uchun arzon printer eng qimmat printer bo‘lib chiqishi mumkin?</b><p>Do‘konda purkagichli printer lazerlisidan ancha arzon. Siz uni olasiz, bir oy referat va slaydlar chop etasiz — va kartrij tugaydi. Yangi kartrijlar to‘plami deyarli printer narxida! Bir yilda «arzon» printer ikki-uch barobar qimmatga tushadi. Bu darsda printer va skanerni nafaqat ichki tuzilishi, balki <b>iqtisodiyoti</b> bo‘yicha ham tanlashni o‘rganasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Matritsali printer (dot matrix)","d":"Ignalar bo‘yoqli lenta orqali qog‘ozga urib, nuqtalardan belgi hosil qiluvchi zarbali printer. Ko‘p qatlamli blanklarni bir urinishda chop eta oladi."},
+   {"t":"Purkagichli printer (inkjet)","d":"Kallakdagi mikroskopik soplolardan suyuq siyoh tomchilarini qog‘ozga purkovchi printer. Tomchi termik (qizdirish) yoki pyezoelektrik usulda otiladi."},
+   {"t":"Lazerli printer (laser)","d":"Lazer nuri fotobarabanda elektrostatik tasvir chizadi, toner kukuni shu tasvirga yopishadi, qog‘ozga ko‘chiriladi va qizdirib mahkamlanadi."},
+   {"t":"Termik printer (thermal)","d":"Termokallak elementlari qizib, maxsus termoqog‘ozni qoraytiradi (to‘g‘ridan-to‘g‘ri) yoki lentadagi bo‘yoqni eritib ko‘chiradi (termotransfer). Chek va yorliq printerlari."},
+   {"t":"Toner","d":"Lazerli printer va nusxa ko‘chirish apparatlarida ishlatiladigan maxsus quruq kukun (polimer + pigment), qizdirilganda qog‘ozga eriydi."},
+   {"t":"Fotobaraban (drum)","d":"Yorug‘likka sezgir qatlam bilan qoplangan silindr; lazer tushgan joylarda zaryadini yo‘qotadi va tasvirning «elektr nusxasi»ni saqlaydi."},
+   {"t":"Optik ruxsat (dpi)","d":"Skaner yoki printerning bir dyuymdagi haqiqiy nuqtalar soni. Interpolyatsiyalangan ruxsat — dasturiy «cho‘zilgan» qiymat, haqiqiy detal qo‘shmaydi."},
+   {"t":"ADF (avtomatik hujjat uzatgich)","d":"Varaqlarni birma-bir skaner yoki nusxa ko‘chirish oynasiga avtomatik uzatuvchi qurilma; dupleks ADF ikkala tomonni ham o‘qiydi."},
+   {"t":"OCR (matnni optik tanish)","d":"Skanerlangan tasvirdagi harflarni tahrirlanadigan va qidiriladigan matnga aylantiruvchi texnologiya."},
+   {"t":"MFP (ko‘p funksiyali qurilma)","d":"Bitta korpusda printer, skaner, nusxa ko‘chirish apparati va ko‘pincha faks vazifalarini birlashtiruvchi ofis qurilmasi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Printer turlari" data-sub="5.1-mavzu">
+  <h2>Printerlarning matritsali, purkagichli, lazerli va termik turlari hamda ularning ishlash prinsiplari o‘rganiladi</h2>
+  <p class="lead-p">Barcha printerlarning vazifasi bitta — raqamli sahifani qog‘ozdagi nuqtalarga aylantirish. Farq — <b>nuqtani qanday qo‘yishda</b>: igna bilan urish, siyoh tomchisini otish, kukunni elektr bilan «yopishtirish» yoki qog‘ozni qizdirish.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Printer</strong> — kompyuterdagi matn va tasvirni qog‘oz yoki boshqa tashuvchiga chiqaruvchi qurilma. Ishlash usuliga ko‘ra <b>zarbali</b> (matritsali) va <b>zarbasiz</b> (purkagichli, lazerli, termik) turlarga bo‘linadi.</p></div>
+
+  <h3>Simulyator: printer ichiga «kirib» ko‘ring</h3>
+  <p>Texnologiyani tanlang va «Chop etish»ni bosing (yoki qadamma-qadam yuring). Sxemada hozir ishlayotgan qism yonadi, o‘ngdagi «qog‘oz» esa shu texnologiyaga xos tarzda to‘ladi: matritsali va purkagichli — qatorma-qator, lazerli — butun sahifa birdan, termik — lenta bo‘ylab.</p>
+
+  <div class="card" id="m05-print">
+    <style>
+      #m05-print .m05-tech{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m05-print .m05-tb{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;font:600 .85rem var(--f-body);cursor:pointer}
+      #m05-print .m05-tb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #m05-print .m05-g{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:start}
+      @media (max-width:600px){#m05-print .m05-g{grid-template-columns:1fr}}
+      #m05-print svg{width:100%;height:auto;display:block;background:var(--surface-2);border-radius:12px}
+      #m05-print svg text{font:600 11px var(--f-body);fill:var(--text)}
+      #m05-print .m05-p{transition:opacity .3s}
+      #m05-print .m05-p.dim{opacity:.35}
+      #m05-print .m05-p.hl{opacity:1}
+      #m05-print .m05-p.hl rect,#m05-print .m05-p.hl circle,#m05-print .m05-p.hl path{stroke:#F59E0B;stroke-width:4}
+      #m05-print .m05-paper{background:#fff;border:1px solid var(--line-2);border-radius:6px;aspect-ratio:210/297;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+      #m05-print .m05-ln{height:7px;margin:6px 10px;border-radius:2px;background:#1F2937;transform-origin:left;transition:transform .5s,opacity .5s}
+      #m05-print .m05-box{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);min-height:70px}
+      #m05-print .m05-box p{margin:.3rem 0 0}
+      #m05-print .m05-st{font:600 .85rem var(--f-mono);color:var(--muted);margin-left:auto}
+      #m05-print .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      #m05-print .m05-paper{max-width:160px;margin:0 auto;width:100%}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: Chop etish texnologiyalari</h4>
+    <div class="m05-tech"></div>
+    <div class="m05-g">
+      <div class="m05-scene"></div>
+      <div><div class="m05-paper"></div><p style="font-size:.8rem;color:var(--muted);margin:.3rem 0 0;text-align:center">chiqayotgan sahifa</p></div>
+    </div>
+    <div class="m05-box"><b class="m05-t"></b><p class="m05-d"></p></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sm primary m05-run" type="button">:ik-ijro: Chop etish</button>
+      <button class="btn sm m05-nx" type="button">Keyingi qadam ▶</button>
+      <span class="m05-st"></span>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-print'); if(!w) return;
+    function P(k,inner){ return '<g class="m05-p m05-k'+k+'">'+inner+'</g>'; }
+    var TX={
+      laser:{n:'Lazerli',mode:'page',svg:
+        P(0,'<rect x="60" y="20" width="70" height="26" rx="13" fill="rgba(37,99,235,.25)" stroke="#2563EB"/><text x="95" y="37" text-anchor="middle">zaryad vali</text>')+
+        P(1,'<path d="M300 30 L250 30 L200 95" fill="none" stroke="#DC2626" stroke-width="3" stroke-dasharray="6 4"/><rect x="290" y="15" width="60" height="30" rx="6" fill="rgba(220,38,38,.2)" stroke="#DC2626"/><text x="320" y="34" text-anchor="middle">lazer</text>')+
+        P(2,'<circle cx="300" cy="135" r="26" fill="rgba(31,41,55,.35)" stroke="#374151"/><text x="300" y="139" text-anchor="middle">toner</text>')+
+        '<circle cx="190" cy="120" r="55" fill="rgba(5,150,105,.15)" stroke="#059669" stroke-width="2"/><text x="190" y="124" text-anchor="middle">fotobaraban</text>'+
+        P(3,'<rect x="150" y="185" width="80" height="22" rx="11" fill="rgba(234,88,12,.25)" stroke="#EA580C"/><text x="190" y="200" text-anchor="middle">ko‘chirish vali</text>')+
+        P(4,'<rect x="20" y="182" width="80" height="34" rx="8" fill="rgba(220,38,38,.25)" stroke="#DC2626"/><text x="60" y="203" text-anchor="middle">pech (fuser)</text>')+
+        P(5,'<rect x="85" y="95" width="45" height="16" rx="4" fill="rgba(100,116,139,.35)" stroke="#64748B"/><text x="107" y="90" text-anchor="middle">rakel</text>')+
+        '<path d="M380 180 L20 180" stroke="#9CA3AF" stroke-width="3"/><text x="330" y="172" text-anchor="middle" style="fill:var(--muted)">qog‘oz ←</text>',
+        s:[['Zaryadlash','Zaryad vali fotobaraban sirtini bir tekis (odatda manfiy) zaryadlaydi.'],
+           ['Ekspozitsiya','Lazer nuri aylanuvchi ko‘zgu orqali barabanni qator-qator «chizadi»: nur tushgan joylarda zaryad yo‘qoladi — barabanda ko‘rinmas elektrostatik tasvir hosil bo‘ladi.'],
+           ['Ochiltirish (toner berish)','Zaryadlangan toner zarralari barabandagi tasvir joylariga yopishadi — tasvir endi kukundan iborat.'],
+           ['Ko‘chirish','Qog‘oz ostidagi ko‘chirish vali qarama-qarshi zaryad beradi va toner barabandan qog‘ozga o‘tadi. Bu bosqichda toner hali shunchaki qog‘ozda «yotibdi».'],
+           ['Mahkamlash (fuser)','Issiq val va bosim tonerni eritib, qog‘oz tolalariga singdiradi. Shuning uchun lazer printerdan chiqqan varaq iliq bo‘ladi.'],
+           ['Tozalash','Rakel barabanda qolgan tonerni qirib oladi, baraban zaryadsizlantiriladi — keyingi sahifaga tayyor.']]},
+      tij:{n:'Purkagichli (termik)',mode:'line',svg:
+        '<rect x="40" y="40" width="300" height="10" rx="5" fill="rgba(100,116,139,.35)"/><text x="190" y="32" text-anchor="middle" style="fill:var(--muted)">karetka yo‘naltirgichi</text>'+
+        P(0,'<rect x="140" y="55" width="100" height="60" rx="8" fill="rgba(37,99,235,.18)" stroke="#2563EB"/><text x="190" y="80" text-anchor="middle">kallak</text><text x="190" y="96" text-anchor="middle">(isitgich)</text>')+
+        P(1,'<circle cx="190" cy="130" r="10" fill="rgba(255,255,255,.9)" stroke="#2563EB"/><text x="245" y="134">bug‘ pufagi</text>')+
+        P(2,'<circle cx="190" cy="158" r="5" fill="#111827" stroke="#111827"/><text x="245" y="162">tomchi</text>')+
+        P(3,'<rect x="250" y="60" width="60" height="45" rx="6" fill="rgba(234,88,12,.2)" stroke="#EA580C"/><text x="280" y="86" text-anchor="middle">siyoh</text>')+
+        P(4,'<path d="M30 185 L350 185" stroke="#9CA3AF" stroke-width="4"/><path d="M320 205 L360 205" stroke="#7C3AED" stroke-width="3"/><text x="190" y="210" text-anchor="middle">qog‘oz suriladi ↓, karetka ↔</text>'),
+        s:[['Signal','Drayver qatordagi har bir nuqta uchun buyruq yuboradi; kallakdagi kerakli soplo isitgichiga mikrosoniyalik tok impulsi beriladi.'],
+           ['Bug‘ pufagi','Isitgich siyohni bir lahzada qaynatadi — soplo ichida kichik bug‘ pufagi paydo bo‘ladi.'],
+           ['Tomchi otiladi','Pufak kengayib, pikolitrlar hajmidagi siyoh tomchisini soplodan qog‘ozga itarib chiqaradi.'],
+           ['To‘ldirish','Pufak yo‘qoladi, bo‘shagan kamerani kapillyar kuch rezervuardan yangi siyoh bilan to‘ldiradi.'],
+           ['Siljish','Karetka chapdan o‘ngga yurib bir qatorni chop etadi, so‘ng qog‘oz biroz suriladi — sahifa qatorma-qator to‘ladi.']]},
+      piezo:{n:'Purkagichli (pyezo)',mode:'line',svg:
+        P(0,'<rect x="140" y="40" width="100" height="40" rx="8" fill="rgba(37,99,235,.18)" stroke="#2563EB"/><text x="190" y="65" text-anchor="middle">kallak</text>')+
+        P(1,'<rect x="155" y="88" width="70" height="18" rx="4" fill="rgba(124,58,237,.3)" stroke="#7C3AED"/><text x="270" y="101">pyezo plastina</text>')+
+        P(2,'<circle cx="190" cy="140" r="5" fill="#111827" stroke="#111827"/><text x="245" y="144">tomchi</text>')+
+        P(3,'<path d="M30 185 L350 185" stroke="#9CA3AF" stroke-width="4"/><text x="190" y="210" text-anchor="middle">qatorma-qator chop etish</text>'),
+        s:[['Signal','Soplo kamerasi devoridagi pyezoelektrik elementga kuchlanish beriladi.'],
+           ['Deformatsiya','Pyezo plastina kuchlanish ta’sirida egiladi va kamera hajmini keskin kichraytiradi (qizdirishsiz!).'],
+           ['Tomchi otiladi','Bosim ostida tomchi soplodan otiladi; kuchlanish shakli bilan tomchi o‘lchamini boshqarish mumkin.'],
+           ['Qatorlar','Karetka va qog‘oz siljiydi. Qizdirish yo‘qligi sababli turli siyohlar (pigment, maxsus siyohlar) ishlatish imkoniyati kengroq.']]},
+      dot:{n:'Matritsali',mode:'line',svg:
+        P(0,'<rect x="140" y="30" width="100" height="60" rx="8" fill="rgba(37,99,235,.18)" stroke="#2563EB"/><text x="190" y="55" text-anchor="middle">kallak</text><text x="190" y="71" text-anchor="middle">9 / 24 igna</text>')+
+        P(1,'<path d="M175 90 L175 140 M190 90 L190 140 M205 90 L205 140" stroke="#374151" stroke-width="3"/><text x="245" y="120">igna</text>')+
+        P(2,'<rect x="60" y="140" width="260" height="10" rx="3" fill="rgba(31,41,55,.6)" stroke="#111827"/><text x="190" y="166" text-anchor="middle">bo‘yoqli lenta</text>')+
+        P(3,'<path d="M30 185 L350 185" stroke="#9CA3AF" stroke-width="4"/><text x="190" y="210" text-anchor="middle">qog‘oz (ko‘p qatlamli blank)</text>'),
+        s:[['Buyruq','Kallakdagi elektromagnitlarga kerakli ignalar uchun impuls beriladi.'],
+           ['Zarba','Igna oldinga otilib chiqadi va qaytadi — sekundiga yuzlab marta.'],
+           ['Lenta orqali','Igna bo‘yoqli lentaga uradi, lenta qog‘ozga bosiladi — nuqta paydo bo‘ladi.'],
+           ['Belgi va nusxalar','Nuqtalardan harflar yig‘iladi. Zarba kuchi tufayli ko‘p qatlamli (kopirka yoki o‘zi nusxa beruvchi) blankning barcha qatlamlariga bir vaqtda chop etiladi — bank, buxgalteriya va logistikada hanuz shu sababli ishlatiladi.']]},
+      therm:{n:'Termik',mode:'line',svg:
+        P(0,'<rect x="80" y="60" width="220" height="24" rx="6" fill="rgba(220,38,38,.25)" stroke="#DC2626"/><text x="190" y="76" text-anchor="middle">termokallak (isitgichlar qatori)</text>')+
+        P(1,'<path d="M60 100 L320 100" stroke="#9CA3AF" stroke-width="6"/><text x="190" y="122" text-anchor="middle">termoqog‘oz</text>')+
+        P(2,'<circle cx="190" cy="160" r="22" fill="rgba(100,116,139,.25)" stroke="#64748B"/><text x="190" y="164" text-anchor="middle">val</text>'),
+        s:[['Qizish','Kallakdagi yuzlab mikroisitgichdan kerakli nuqtalardagisi qisqa muddatga qiziydi.'],
+           ['Qorayish','Termoqog‘ozning maxsus qatlami qizigan joylarda qorayadi — siyoh ham, toner ham kerak emas.'],
+           ['Siljish','Val qog‘ozni suradi, keyingi qator chop etiladi. Kam detal, tez va jim — chek, chipta, yorliq uchun ideal.']]}
+    };
+    var order=['dot','tij','piezo','laser','therm'], cur='laser', step=-1, tm=null;
+    var tb=w.querySelector('.m05-tech'), sc=w.querySelector('.m05-scene'), pp=w.querySelector('.m05-paper');
+    order.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='m05-tb'; b.textContent=TX[k].n; b.dataset.k=k; b.addEventListener('click',function(){ cur=k; load(); }); tb.appendChild(b); });
+    function load(){
+      if(tm){ clearInterval(tm); tm=null; }
+      [].forEach.call(tb.children,function(b){ b.classList.toggle('on',b.dataset.k===cur); });
+      var t=TX[cur]; step=-1;
+      sc.innerHTML='<svg viewBox="0 0 380 225" aria-label="'+t.n+' printer sxemasi">'+t.svg+'</svg>';
+      pp.innerHTML=''; for(var i=0;i<14;i++){ var l=document.createElement('div'); l.className='m05-ln'; l.style.width=(55+((i*37)%40))+'%'; l.style.transform='scaleX(0)'; if(cur==='therm') l.style.background='#4B5563'; pp.appendChild(l); }
+      [].forEach.call(sc.querySelectorAll('.m05-p'),function(g){ g.classList.remove('hl','dim'); });
+      w.querySelector('.m05-t').textContent=t.n+' printer';
+      w.querySelector('.m05-d').textContent='«Chop etish» yoki «Keyingi qadam» tugmasini bosing. Jarayon '+t.s.length+' bosqichdan iborat.';
+      w.querySelector('.m05-st').textContent='';
+    }
+    function go(i){
+      var t=TX[cur]; step=i;
+      [].forEach.call(sc.querySelectorAll('.m05-p'),function(g){ var on=g.classList.contains('m05-k'+i); g.classList.toggle('hl',on); g.classList.toggle('dim',!on); });
+      w.querySelector('.m05-t').textContent=(i+1)+'. '+t.s[i][0];
+      w.querySelector('.m05-d').textContent=t.s[i][1];
+      w.querySelector('.m05-st').textContent=(i+1)+' / '+t.s.length;
+      var L=pp.children, n=L.length;
+      if(t.mode==='page'){ var full=(i>=3); [].forEach.call(L,function(l){ l.style.transform='scaleX('+(full?1:0)+')'; l.style.opacity=(i===3?'.45':'1'); }); }
+      else { var k=Math.round((i+1)/t.s.length*n); [].forEach.call(L,function(l,j){ l.style.transform='scaleX('+(j<k?1:0)+')'; l.style.opacity='1'; }); }
+    }
+    w.querySelector('.m05-nx').addEventListener('click',function(){ if(tm){clearInterval(tm);tm=null;} var t=TX[cur]; if(step>=t.s.length-1) load(); else go(step+1); });
+    w.querySelector('.m05-run').addEventListener('click',function(){
+      load(); go(0);
+      tm=setInterval(function(){ var t=TX[cur]; if(step>=t.s.length-1){ clearInterval(tm); tm=null; return; } go(step+1); },2300);
+    });
+    load();
+  })();
+  </script>
+  <p style="font-size:.88rem;color:var(--muted)">Eslatma: lazer simulyatorida qog‘oz 4-qadamda och rangda paydo bo‘ladi — toner hali mahkamlanmagan; 5-qadamda (pech) u to‘liq qora bo‘ladi.</p>
+
+  <h3>To‘rt texnologiyaning qiyosiy jadvali</h3>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Printer turlarini solishtirish (umumiy holatda)</div>
+  <table><thead><tr><th>Mezon</th><th>Matritsali</th><th>Purkagichli</th><th>Lazerli</th><th>Termik</th></tr></thead><tbody>
+    <tr><td>Bo‘yovchi modda</td><td>bo‘yoqli lenta</td><td>suyuq siyoh (kartrij yoki tank)</td><td>toner kukuni</td><td>termoqog‘oz yoki termotransfer lenta</td></tr>
+    <tr><td>Sifat</td><td>past (nuqtalar ko‘rinadi)</td><td>yuqori, ayniqsa rangli foto</td><td>matnda juda tiniq</td><td>chek va yorliq uchun yetarli</td></tr>
+    <tr><td>Tezlik</td><td>past</td><td>past–o‘rta</td><td>yuqori, katta hajmda barqaror</td><td>tez (qisqa hujjatlar)</td></tr>
+    <tr><td>Shovqin</td><td>baland</td><td>past</td><td>past–o‘rta</td><td>deyarli jim</td></tr>
+    <tr><td>Bir sahifa narxi</td><td>past</td><td>kartrijli — yuqori; tankli — past</td><td>past–o‘rta</td><td>faqat qog‘oz (to‘g‘ridan-to‘g‘ri termik)</td></tr>
+    <tr><td>Afzalligi</td><td>ko‘p qatlamli blanklar, chidamlilik</td><td>arzon qurilma, foto, rang</td><td>tezlik, katta hajm, suvga chidamli matn</td><td>sodda, ixcham, ishonchli</td></tr>
+    <tr><td>Kamchiligi</td><td>shovqin, sifat</td><td>siyoh qurishi, kartrij narxi</td><td>qurilma narxi, rangli modellar qimmat</td><td>termochek vaqt o‘tib o‘chadi, issiqdan qorayadi</td></tr>
+    <tr><td>Qayerda</td><td>bank, logistika, kassa jurnallari</td><td>uy, talaba, foto</td><td>ofis, dekanat, bosmaxona</td><td>do‘kon kassasi, chipta, yorliq, shtrix-kod</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Termik printerning ikki turi</span><p><b>To‘g‘ridan-to‘g‘ri termik</b> — faqat termoqog‘oz kerak, lekin chek quyosh va issiqdan vaqt o‘tib o‘chadi. <b>Termotransfer</b> — kallak lentadagi bo‘yoqni (vosk yoki smola asosidagi) yorliqqa eritib ko‘chiradi: natija chidamli, ombor va ishlab chiqarish yorliqlari uchun ishlatiladi.</p></div>
+
+  <h3>Kalkulyator: bir sahifa narxi va TCO</h3>
+  <p>Uch printer turini solishtiramiz. Narxlar <b>shartli birlikda (b.)</b> va soddalashtirilgan — haqiqiy narx va kartrij resursi model va do‘konga qarab farq qiladi. Lekin <b>mantiq</b> aynan shunday: qurilma narxi + sarf materiallari × hajm.</p>
+
+  <div class="card" id="m05-cpp">
+    <style>
+      #m05-cpp .m05-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+      #m05-cpp label{display:block;font:600 .85rem var(--f-body);color:var(--muted)}
+      #m05-cpp input[type=range]{width:100%;accent-color:var(--accent)}
+      #m05-cpp .m05-v{font:700 1.05rem var(--f-mono);color:var(--accent)}
+      #m05-cpp table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px}
+      #m05-cpp th,#m05-cpp td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+      #m05-cpp th:first-child,#m05-cpp td:first-child{text-align:left}
+      #m05-cpp .m05-bars{display:grid;gap:8px;margin-top:12px}
+      #m05-cpp .m05-r{display:grid;grid-template-columns:120px 1fr 70px;gap:8px;align-items:center;font-size:.88rem}
+      #m05-cpp .m05-bar{height:20px;border-radius:6px;transition:width .3s;min-width:3px}
+      #m05-cpp .m05-out{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #m05-cpp .m05-tw{overflow-x:auto}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Qaysi printer arzonga tushadi?</h4>
+    <div class="m05-g">
+      <div><label>Oyiga chop etiladigan sahifalar: <span class="m05-v m05-pv">100</span></label><input class="m05-p" type="range" min="10" max="2000" step="10" value="100" aria-label="Sahifalar soni"></div>
+      <div><label>Foydalanish muddati: <span class="m05-v m05-yv">3</span> yil</label><input class="m05-y" type="range" min="1" max="5" step="1" value="3" aria-label="Yillar"></div>
+    </div>
+    <div class="m05-tw"><table><thead><tr><th>Printer (namuna)</th><th>Qurilma</th><th>Sarf materiali</th><th>Resurs</th><th>1 sahifa</th></tr></thead><tbody class="m05-tb"></tbody></table></div>
+    <div class="m05-bars"></div>
+    <div class="m05-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-cpp'); if(!w) return;
+    var D=[
+      {n:'Purkagichli, kartrijli',p:60,c:25,y:200,col:'#2563EB'},
+      {n:'Purkagichli, siyoh tankli',p:160,c:12,y:4000,col:'#059669'},
+      {n:'Lazerli, oq-qora',p:140,c:60,y:1600,col:'#7C3AED'}
+    ];
+    var pg=w.querySelector('.m05-p'), yr=w.querySelector('.m05-y');
+    w.querySelector('.m05-tb').innerHTML=D.map(function(d){ return '<tr><td>'+d.n+'</td><td>'+d.p+' b.</td><td>'+d.c+' b.</td><td>'+d.y+' sahifa</td><td>'+(d.c/d.y).toFixed(3)+' b.</td></tr>'; }).join('');
+    function upd(){
+      var P=+pg.value, Y=+yr.value, N=P*12*Y;
+      w.querySelector('.m05-pv').textContent=P; w.querySelector('.m05-yv').textContent=Y;
+      var T=D.map(function(d){ return d.p+Math.ceil(N/d.y)*d.c; });
+      var mx=Math.max.apply(null,T), mi=T.indexOf(Math.min.apply(null,T));
+      w.querySelector('.m05-bars').innerHTML=D.map(function(d,i){ return '<div class="m05-r"><span>'+d.n+'</span><div class="m05-bar" style="width:'+(T[i]/mx*100)+'%;background:'+d.col+'"></div><b>'+T[i]+' b.</b></div>'; }).join('');
+      w.querySelector('.m05-out').innerHTML=':ik-tanga: '+Y+' yilda jami <b>'+N.toLocaleString('ru-RU')+'</b> sahifa. Eng tejamkor: <b>'+D[mi].n+'</b> ('+T[mi]+' b.). '+
+        (mi===0?'Hajm kichik bo‘lsa, arzon qurilma o‘zini oqlaydi — lekin hajm ortsa, vaziyat tez o‘zgaradi.':'Kartrijli printer bu hajmda '+T[0]+' b. ga tushadi — xarid narxidan '+(T[0]/D[0].p).toFixed(1)+' baravar ko‘p!');
+    }
+    pg.addEventListener('input',upd); yr.addEventListener('input',upd); upd();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin kalkulyatorda tekshiring"><script type="application/json">
+  [{"t":"Talaba: oyiga 20 sahifa, 1 yil","task":"<p>Sahifalarni 20 ga, muddatni 1 yilga qo‘ying.</p>","predict":{"q":"Qaysi printer eng tejamkor?","o":["Kartrijli purkagichli","Siyoh tankli","Lazerli","Hammasi teng"],"a":0},"result":"Kartrijli purkagichli: 60 + 2×25 = 110 b.","why":"Kichik hajmda qurilma narxi asosiy xarajat — arzon qurilma yutadi."},
+   {"t":"Dekanat: oyiga 1000 sahifa, 3 yil","task":"<p>Sahifalarni 1000 ga, muddatni 3 yilga qo‘ying.</p>","predict":{"q":"Kartrijli printer 3 yilda o‘zining xarid narxidan nechchi baravar qimmatga tushadi?","o":["Biroz qimmat","Bir necha o‘n baravar","Arzonroq","Teng"],"a":1},"result":"36 000 sahifa: kartrijli ≈ 4560 b., tankli ≈ 268 b., lazerli ≈ 1520 b.","why":"Katta hajmda bir sahifa narxi hal qiluvchi bo‘ladi. Rangli chop etish kam bo‘lsa, ofislarda odatda lazerli printer yoki MFP tanlanadi (u tezroq va ishonchliroq); bizning shartli raqamlarda siyoh tanki eng arzon chiqdi."}]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 5.1-mavzu"><script type="application/json">
+  [{"s":"Lazerli printerda toner qog‘ozga qizdirish orqali mahkamlanadi.","a":true,"e":"Pech (fuser) bloki tonerni eritadi va qog‘ozga singdiradi."},
+   {"s":"Termik purkagichli printerda tomchi pyezoelektrik plastina yordamida otiladi.","a":false,"e":"Termik usulda — bug‘ pufagi; pyezo usulda — plastina deformatsiyasi."},
+   {"s":"Matritsali printer ko‘p qatlamli blankni bir urinishda chop eta oladi.","a":true,"e":"Zarba barcha qatlamlarga uzatiladi — zarbasiz printerlar buni qila olmaydi."},
+   {"s":"Do‘kondagi to‘g‘ridan-to‘g‘ri termik chek uchun siyoh kartriji kerak.","a":false,"e":"Faqat termoqog‘oz kerak — u qizigan joyda qorayadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Skanerlar va raqamlashtirish" data-sub="5.2-mavzu">
+  <h2>Skanerlarning asosiy texnik ko‘rsatkichlari va raqamlashtirish jarayoni tushuntiriladi</h2>
+  <p class="lead-p">Kutubxonadagi qadimiy qo‘lyozmani saqlab qolishning eng yaxshi yo‘li — uni raqamlashtirish. my.gov.uz ga hujjat yuklash, HEMIS ga ma’lumotnoma, diplom ishining imzolangan sahifasi — hammasi skanerdan boshlanadi. Lekin «skanerla» degan buyruq ortida bir qator muhim tanlovlar turadi: necha dpi? rangli yoki kulrang? PDF mi, JPEG mi?</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Skaner</strong> — qog‘oz hujjat, fotosurat, plyonka yoki uch o‘lchamli obyektning tasvirini o‘qib, uni raqamli shaklga aylantiruvchi kiritish qurilmasi. <strong>Raqamlashtirish</strong> — uzluksiz (analog) tasvirni piksellar matritsasiga va ularning raqamli qiymatlariga aylantirish jarayoni.</p></div>
+
+  <h3>Skaner turlari</h3>
+  <div class="table-wrap"><div class="cap">5.2-jadval. Skanerlarning asosiy turlari</div>
+  <table><thead><tr><th>Turi</th><th>Tuzilishi</th><th>Qayerda</th></tr></thead><tbody>
+    <tr><td><b>Planshetli</b> (flatbed)</td><td>shisha ustiga hujjat qo‘yiladi, ostida karetka siljiydi</td><td>uy, ofis, kitob sahifalari, fotosuratlar</td></tr>
+    <tr><td><b>Protyajkali / oqimli</b> (sheet-fed, ADF)</td><td>varaqlar avtomatik tortiladi, ko‘pincha ikki tomonlama</td><td>ofis, arxiv, ko‘p sahifali hujjatlar</td></tr>
+    <tr><td><b>Portativ / qo‘l skaneri</b></td><td>qurilma hujjat ustidan suriladi yoki ixcham protyajkali</td><td>safarda, kichik hujjatlar</td></tr>
+    <tr><td><b>Kitob (planetar) skaneri</b></td><td>kitob ochiq holda yotadi, yuqoridan kamera bilan suratga olinadi</td><td>kutubxona va arxivlar — kitob umurtqasini sindirmasdan</td></tr>
+    <tr><td><b>Slayd va plyonka skaneri</b></td><td>tasvir orqadan yoritiladi, juda yuqori optik ruxsat</td><td>foto arxivlarni raqamlashtirish</td></tr>
+    <tr><td><b>3D-skaner</b></td><td>lazer, strukturalangan yorug‘lik yoki fotogrammetriya</td><td>muhandislik, muzey, tibbiyot, 3D bosma</td></tr>
+    <tr><td><b>Hujjat kamerasi</b></td><td>stend ustidagi kamera</td><td>auditoriyada hujjatni jonli namoyish qilish, tez skanerlash</td></tr>
+  </tbody></table></div>
+
+  <h3>Sensor: CCD va CIS</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">CCD (zaryad bog‘lanishli qurilma)</h4><p style="margin:0">Hujjat tasviri ko‘zgular va linza orqali kichik sensorga yig‘iladi. <b>Afzalligi:</b> katta fokus chuqurligi — shishaga to‘liq yopishmagan kitob sahifasi ham tiniq chiqadi, rang uzatilishi yaxshi. <b>Kamchiligi:</b> kattaroq, ko‘proq quvvat oladi, qimmatroq.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">CIS (kontakt tasvir sensori)</h4><p style="margin:0">Sensorlar qatori hujjat kengligida, shishaga juda yaqin joylashgan, yoritish — LED. <b>Afzalligi:</b> yupqa, arzon, kam quvvat (USB dan ta’minlanishi mumkin). <b>Kamchiligi:</b> fokus chuqurligi kichik — shishadan uzoqlashgan joy xira chiqadi.</p></div>
+  </div>
+
+  <h3>Skanerning asosiy texnik ko‘rsatkichlari</h3>
+  <div class="table-wrap"><div class="cap">5.3-jadval. Skaner spetsifikatsiyasini o‘qish</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Ma’nosi</th><th>Amaliy maslahat</th></tr></thead><tbody>
+    <tr><td><b>Optik ruxsat</b> (dpi)</td><td>sensor haqiqatan o‘qiydigan nuqtalar soni dyuymiga</td><td>faqat optik qiymatga qarang; «interpolyatsiyalangan» ruxsat detal qo‘shmaydi</td></tr>
+    <tr><td><b>Rang chuqurligi</b> (bit)</td><td>har piksel uchun rang ma’lumoti: 1 bit (oq-qora), 8 bit (256 kulrang), 24 bit (≈16,7 mln rang), 48 bit</td><td>matn uchun kulrang yoki oq-qora, foto uchun 24 bit va yuqori</td></tr>
+    <tr><td><b>Optik zichlik / dinamik diapazon</b> (D)</td><td>eng och va eng to‘q joylarni farqlash qobiliyati</td><td>plyonka va slaydlar uchun muhim</td></tr>
+    <tr><td><b>Tezlik</b> (sahifa/daq, tasvir/daq)</td><td>ADF bilan ishlash tezligi; dupleksda «tasvir» = har bir tomon</td><td>ofis uchun dupleks ADF katta vaqt tejaydi</td></tr>
+    <tr><td><b>ADF sig‘imi va dupleks</b></td><td>bir yuklashda nechta varaq, ikki tomonni bir o‘tishda o‘qiydimi</td><td>arxiv ishida hal qiluvchi</td></tr>
+    <tr><td><b>Maksimal format</b></td><td>A4, A3, maxsus uzun hujjatlar</td><td>chizmalar uchun A3</td></tr>
+    <tr><td><b>Interfeys va drayver</b></td><td>USB, Wi-Fi, Ethernet; TWAIN, WIA, ICA drayverlari</td><td>dastur skaner bilan qaysi drayver orqali «gaplashishini» tekshiring</td></tr>
+  </tbody></table></div>
+
+  <h3>Raqamlashtirish jarayoni: qog‘ozdan faylgacha</h3>
+  <ol class="steps">
+    <li><span class="st-title">Yoritish va o‘qish</span> Yorug‘lik manbai hujjatni yoritadi, qaytgan yorug‘lik sensorga tushadi; sensor yorug‘likni elektr signalga aylantiradi.</li>
+    <li><span class="st-title">Diskretlash (sampling)</span> Tasvir piksellar setkasiga bo‘linadi: setka zichligi — ruxsat (dpi). 300 dpi da 1 dyuymda 300 ta piksel.</li>
+    <li><span class="st-title">Kvantlash (quantization)</span> Har bir pikselning yorqinligi/rangi cheklangan darajalardan biriga yaxlitlanadi: 8 bitda 256 ta daraja.</li>
+    <li><span class="st-title">Kodlash</span> Piksel qiymatlari ikkilik kodga yoziladi — xom (siqilmagan) tasvir.</li>
+    <li><span class="st-title">Ishlov berish va siqish</span> Kontrast, qiyshayishni to‘g‘rilash, chetlarni kesish; so‘ng format: JPEG (yo‘qotishli, foto), PNG/TIFF (yo‘qotishsiz), PDF (hujjat).</li>
+    <li><span class="st-title">OCR (ixtiyoriy)</span> Matnli hujjatda harflar tanib olinadi — qidiriladigan PDF yoki tahrirlanadigan matn hosil bo‘ladi.</li>
+  </ol>
+
+  <h3>Kalkulyator: skan fayli qancha joy egallaydi?</h3>
+  <p>Siqilmagan tasvir hajmi: <code>kenglik(px) × balandlik(px) × bit ÷ 8</code> bayt. Piksellar soni ruxsat <b>kvadratiga</b> proporsional: dpi ikki baravar oshsa, hajm to‘rt baravar oshadi!</p>
+
+  <div class="card" id="m05-scan">
+    <style>
+      #m05-scan .m05-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+      #m05-scan label{display:block;font:600 .85rem var(--f-body);color:var(--muted);margin-bottom:3px}
+      #m05-scan select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit}
+      #m05-scan .m05-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+      #m05-scan .m05-k{padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+      #m05-scan .m05-k b{display:block;font:800 1.2rem var(--f-mono);color:var(--accent)}
+      #m05-scan .m05-k span{font-size:.82rem;color:var(--muted)}
+      #m05-scan .m05-n{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-olcham: Skan hajmi kalkulyatori</h4>
+    <div class="m05-g">
+      <div><label>Hujjat formati</label><select class="m05-f" aria-label="Format"><option value="210,297">A4 (210×297 mm)</option><option value="148,210">A5 (148×210 mm)</option><option value="297,420">A3 (297×420 mm)</option><option value="100,150">Foto 10×15 sm</option><option value="85.6,54">ID-karta (85,6×54 mm)</option></select></div>
+      <div><label>Ruxsat</label><select class="m05-d" aria-label="Ruxsat"><option>75</option><option>150</option><option>200</option><option selected>300</option><option>600</option><option>1200</option></select></div>
+      <div><label>Rang rejimi</label><select class="m05-b" aria-label="Rang rejimi"><option value="1">Oq-qora (1 bit)</option><option value="8">Kulrang (8 bit)</option><option value="24" selected>Rangli (24 bit)</option><option value="48">Rangli (48 bit)</option></select></div>
+      <div><label>Maqsad</label><select class="m05-m" aria-label="Maqsad"><option value="doc">Hujjatni yuborish/arxiv</option><option value="ocr">OCR (matnni tanish)</option><option value="photo">Fotoni saqlash/chop etish</option></select></div>
+    </div>
+    <div class="m05-res">
+      <div class="m05-k"><b class="m05-o1">–</b><span>piksellar (kenglik × balandlik)</span></div>
+      <div class="m05-k"><b class="m05-o2">–</b><span>megapiksel</span></div>
+      <div class="m05-k"><b class="m05-o3">–</b><span>siqilmagan hajm</span></div>
+      <div class="m05-k"><b class="m05-o4">–</b><span>taxminiy JPEG/PDF hajmi</span></div>
+    </div>
+    <div class="m05-n"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-scan'); if(!w) return;
+    var f=w.querySelector('.m05-f'), d=w.querySelector('.m05-d'), b=w.querySelector('.m05-b'), m=w.querySelector('.m05-m');
+    function sz(x){ return x>=1048576?(x/1048576).toFixed(1)+' MB':(x/1024).toFixed(0)+' KB'; }
+    function upd(){
+      var v=f.value.split(','), D=+d.value, B=+b.value;
+      var W=Math.round(+v[0]/25.4*D), H=Math.round(+v[1]/25.4*D), raw=W*H*B/8;
+      var ratio=B===1?8:(B===8?8:10);
+      w.querySelector('.m05-o1').textContent=W+' × '+H;
+      w.querySelector('.m05-o2').textContent=(W*H/1e6).toFixed(1);
+      w.querySelector('.m05-o3').textContent=sz(raw);
+      w.querySelector('.m05-o4').textContent='≈ '+sz(raw/ratio);
+      var M=m.value, t;
+      if(M==='doc') t=(D>300?':ik-ogoh: Oddiy hujjat uchun '+D+' dpi ortiqcha — fayl katta, sifat deyarli o‘zgarmaydi. 150–300 dpi yetarli.':(D<150?':ik-ogoh: '+D+' dpi da kichik shrift o‘qilmasligi mumkin.':':ik-ok: Hujjat uchun mos ruxsat.'))+(B>8?' Matnli hujjat uchun kulrang (8 bit) rejim hajmni '+(B/8)+' baravar kamaytiradi.':'');
+      else if(M==='ocr') t=(D===300?':ik-ok: 300 dpi — OCR uchun eng ko‘p tavsiya etiladigan qiymat.':(D<300?':ik-ogoh: OCR xatolari ko‘payishi mumkin — 300 dpi tavsiya etiladi.':':ik-info: Juda mayda shrift bo‘lmasa, 300 dpi yetarli; ortiqcha ruxsat faqat vaqt va joy oladi.'))+(B===1?' Oq-qora rejim OCR uchun ham mumkin, lekin sifatsiz hujjatda kulrang ishonchliroq.':'');
+      else t=(D>=300&&B>=24?':ik-ok: Fotoni xuddi shu o‘lchamda chop etish uchun 300 dpi va 24 bit yetarli; kattalashtirmoqchi bo‘lsangiz, ruxsatni oshiring.':':ik-ogoh: Foto uchun kamida 300 dpi va rangli (24 bit) rejim tavsiya etiladi.');
+      w.querySelector('.m05-n').innerHTML=t;
+    }
+    [f,d,b,m].forEach(function(x){ x.addEventListener('change',upd); }); upd();
+  })();
+  </script>
+  <p style="font-size:.88rem;color:var(--muted)">Siqilgan hajm — taxminiy; aslida u tasvir mazmuni va siqish sifatiga bog‘liq.</p>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin kalkulyatorda tekshiring"><script type="application/json">
+  [{"t":"Ruxsatni ikki baravar oshirish","task":"<p>A4, 24 bit: ruxsatni 300 dan 600 dpi ga o‘zgartiring.</p>","predict":{"q":"Siqilmagan hajm necha baravar ortadi?","o":["2 baravar","4 baravar","8 baravar","O‘zgarmaydi"],"a":1},"result":"≈24,9 MB dan ≈99,6 MB ga — 4 baravar.","why":"Ham kenglik, ham balandlik bo‘yicha piksellar ikki baravar: 2 × 2 = 4."},
+   {"t":"Rangli dan oq-qoraga","task":"<p>A4, 300 dpi: rejimni 24 bitdan 1 bitga o‘zgartiring.</p>","predict":{"q":"Hajm qanday o‘zgaradi?","o":["24 baravar kamayadi","3 baravar kamayadi","2 baravar kamayadi","O‘zgarmaydi"],"a":0},"result":"≈24,9 MB → ≈1 MB.","why":"Har piksel uchun 24 bit o‘rniga 1 bit. Imzo va muhrsiz oddiy matn uchun juda tejamkor."}]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 5.2-mavzu"><script type="application/json">
+  [{"s":"Interpolyatsiyalangan ruxsat tasvirga haqiqiy yangi detallar qo‘shadi.","a":false,"e":"Interpolyatsiya mavjud piksellar orasini «taxmin» bilan to‘ldiradi, yangi ma’lumot bermaydi."},
+   {"s":"CIS sensorli skaner odatda CCD ga qaraganda yupqa va kam quvvat oladi.","a":true,"e":"Lekin fokus chuqurligi kichik."},
+   {"s":"Kvantlash — tasvirni piksellar setkasiga bo‘lish.","a":false,"e":"Setkaga bo‘lish — diskretlash; kvantlash — har piksel qiymatini cheklangan darajalarga yaxlitlash."},
+   {"s":"OCR skanerlangan matnni qidiriladigan va tahrirlanadigan qiladi.","a":true,"e":"Natija — qidiriladigan PDF yoki matn fayli."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p funksiyali qurilmalar" data-sub="5.3-mavzu">
+  <h2>Ko‘p funksiyali qurilmalarning imkoniyatlari, ulanishi va foydalanish xususiyatlari ko‘rib chiqiladi</h2>
+  <p class="lead-p">Dekanatda alohida printer, skaner, kserokopiya va faks turgan zamonlar o‘tdi. Bugun bitta MFP shu to‘rt ishni bajaradi, tarmoqqa ulanadi, telefondan buyruq oladi va skanerni to‘g‘ridan-to‘g‘ri e-pochtaga yuboradi. Konvergensiyaning ofisdagi eng yorqin misoli (1-ma’ruza).</p>
+
+  <h3>MFP funksiyalari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-hujjat:</div><h4>Chop etish</h4><p>Oq-qora yoki rangli, ikki tomonlama (dupleks), turli formatlar; xavfsiz (PIN-kodli) chop etish.</p></div>
+    <div class="feature"><div class="ic">:ik-kamera:</div><h4>Skanerlash</h4><p>Shisha yoki dupleks ADF dan; kompyuterga, USB fleshkaga, tarmoq papkasiga, e-pochtaga, bulutga.</p></div>
+    <div class="feature"><div class="ic">:ik-takror:</div><h4>Nusxa ko‘chirish</h4><p>Kompyutersiz: kattalashtirish/kichraytirish, bir varaqqa 2 sahifa, ID-karta nusxasi (ikki tomoni bitta varaqda).</p></div>
+    <div class="feature"><div class="ic">:ik-xat:</div><h4>Faks (ba’zi modellarda)</h4><p>Telefon liniyasi orqali hujjat yuborish; ko‘p tashkilotlarda o‘rnini elektron hujjat aylanishi egallamoqda.</p></div>
+    <div class="feature"><div class="ic">:ik-bulut:</div><h4>Bulut va mobil</h4><p>Telefondan ilova orqali chop etish va skanerlash, bulutli xizmatlar bilan ishlash.</p></div>
+    <div class="feature"><div class="ic">:ik-qulf:</div><h4>Boshqaruv va xavfsizlik</h4><p>Foydalanuvchi hisoblari, sahifa hisoblagichlari, kvotalar, veb-interfeys orqali boshqaruv.</p></div>
+  </div>
+
+  <h3>Ulanish usullari</h3>
+  <div class="table-wrap"><div class="cap">5.4-jadval. MFP ni ulash variantlari</div>
+  <table><thead><tr><th>Usul</th><th>Afzalligi</th><th>Cheklovi</th><th>Qachon tanlanadi</th></tr></thead><tbody>
+    <tr><td><b>USB</b></td><td>oddiy, sozlash minimal</td><td>faqat bitta kompyuterga; kabel uzunligi cheklangan</td><td>uy, bitta ish joyi</td></tr>
+    <tr><td><b>Ethernet (RJ-45)</b></td><td>barqaror, ko‘p foydalanuvchi, tarmoqdan skanerlash</td><td>tarmoq rozetkasi va IP manzil sozlash kerak</td><td>ofis, dekanat</td></tr>
+    <tr><td><b>Wi-Fi</b></td><td>simsiz joylashtirish, noutbuk va telefonlar</td><td>signal sifatiga bog‘liq, xavfsizlik sozlamalari</td><td>kichik ofis, uy</td></tr>
+    <tr><td><b>Wi-Fi Direct</b></td><td>router bo‘lmasa ham telefon to‘g‘ridan-to‘g‘ri ulanadi</td><td>bir vaqtda ulanishlar soni cheklangan</td><td>mehmonlar uchun, tezkor chop etish</td></tr>
+    <tr><td><b>Mobil chop etish</b> (Mopria, AirPrint va ishlab chiqaruvchi ilovalari)</td><td>drayver o‘rnatmasdan telefondan</td><td>printer shu standartlarni qo‘llashi kerak</td><td>talabalar va mehmonlar</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Tarmoq MFP si uchun maslahat</span><p>Ofis MFP siga <b>doimiy IP manzil</b> bering (qurilma sozlamalarida yoki routerda manzilni bron qilib). Aks holda router qayta yuklanganda printer yangi manzil oladi va hamma kompyuterlarda «printer oflayn» chiqadi. Qurilmaning veb-interfeysi (brauzerda IP manzilni terish) orqali sarf materiallari holati, hisoblagichlar va skan manzillarini boshqarish mumkin — standart administrator parolini albatta almashtiring.</p></div>
+
+  <h3>«Unboxing»dan birinchi sahifagacha</h3>
+  <p>6-laboratoriya ishida buni amalda bajarasiz. Hozir to‘g‘ri tartibni o‘zlashtiring:</p>
+  <div class="w-order" data-title="MFP ni ishga tushirish tartibi" data-desc="Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Qutidan chiqarish, transport tasmalari va himoya plombalarini olib tashlash","Kartrij/toner yoki siyoh tankini o‘rnatish, qog‘oz solish","Elektrga ulash, yoqish, til va sanani sozlash","Ulanish usulini tanlash (USB, Ethernet yoki Wi-Fi) va tarmoqqa ulash","Kompyuterga drayver va skanerlash dasturini o‘rnatish (yoki OT ning o‘zi topadi)","Sinov sahifasini chop etish va sinov skanerini bajarish"]
+  </script></div>
+
+  <h3>Foydalanish xususiyatlari va oqilona ish</h3>
+  <ul>
+    <li><b>Dupleks va «2 sahifa bitta varaqda»</b> — qog‘ozni ikki-to‘rt baravar tejaydi.</li>
+    <li><b>Tejamkor rejim (toner save, eco)</b> — qoralama uchun; rasmiy hujjat uchun oddiy rejim.</li>
+    <li><b>Uyqu rejimi</b> — qurilma bo‘sh turganda energiya tejaydi (lazerli MFP pechi isishi uchun birinchi sahifa sekinroq chiqadi).</li>
+    <li><b>Qog‘oz sifati va zichligi</b> — tavsiya etilgan zichlikdan og‘ir qog‘oz tiqilib qolishga olib keladi; qog‘ozni namlikdan saqlang.</li>
+    <li><b>Xavfsiz chop etish</b> — shaxsiy hujjat (pasport nusxasi, baholar qaydnomasi) PIN-kod terilgandagina chiqadi, lotokda «unutilib qolmaydi».</li>
+    <li><b>Ichki xotira</b> — ba’zi MFP lar skan va chop etish vazifalarini ichki xotirada saqlaydi; hisobdan chiqarishda ma’lumotlar o‘chirilishi kerak (14-ma’ruza).</li>
+  </ul>
+
+  <div class="w-match" data-title="Vazifa va MFP funksiyasi"><script type="application/json">
+  [["Pasportning ikki tomonini bitta varaqqa nusxalash","ID-karta nusxasi rejimi"],["50 sahifalik shartnomani ikki tomonlama PDF ga","Dupleks ADF bilan skanerlash"],["Mehmon telefondan, routerga ulanmasdan chop etadi","Wi-Fi Direct"],["Baholar qaydnomasi lotokda qolib ketmasligi","PIN-kodli xavfsiz chop etish"],["Skan qilingan hujjat avtomatik bo‘lim papkasiga tushadi","Tarmoq papkasiga skanerlash"],["Qoralama referatni toner tejab chop etish","Tejamkor (eco) rejim"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 5.3-mavzu"><script type="application/json">
+  [{"s":"MFP nusxa ko‘chirish uchun kompyuterga ulangan bo‘lishi shart.","a":false,"e":"Nusxa ko‘chirish MFP ning o‘zida — skaner va printer bloklari bevosita ishlaydi."},
+   {"s":"Tarmoq MFP siga doimiy IP manzil berish tavsiya etiladi.","a":true,"e":"Aks holda manzil o‘zgarsa, kompyuterlar printerni yo‘qotadi."},
+   {"s":"Wi-Fi Direct uchun albatta Wi-Fi router kerak.","a":false,"e":"Wi-Fi Direct qurilmalarni routersiz to‘g‘ridan-to‘g‘ri ulaydi."},
+   {"s":"Yangi MFP dan transport plombalarini olib tashlamaslik chop etishni to‘sib qo‘yishi mumkin.","a":true,"e":"Ular mexanizm va kartrijni tashish paytida himoya qiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Vaziyat</th><th>Sabab</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Purkagichli printer bir oy turgach, chiziqli chop etyapti</td><td>soplolarda siyoh qurigan</td><td>kallakni tozalash dasturini ishga tushiring; printerni haftada bir-ikki marta ishlating</td></tr>
+    <tr><td>Lazer printer varag‘idagi matn barmoq bilan surtiladi</td><td>pech (fuser) yaxshi qizimayapti yoki qog‘oz turi noto‘g‘ri tanlangan</td><td>drayverda qog‘oz turini tekshiring; muammo qolsa, servis</td></tr>
+    <tr><td>Skan fayli 100+ MB, e-pochtaga sig‘maydi</td><td>ortiqcha dpi va 24/48 bit rang</td><td>hujjat uchun 150–300 dpi, kulrang yoki oq-qora, PDF siqish</td></tr>
+    <tr><td>«Printer oflayn» — kecha ishlagan edi</td><td>router qayta yuklanib, printer IP manzili o‘zgargan</td><td>doimiy IP berish, portni qayta sozlash</td></tr>
+    <tr><td>Chekdagi yozuvlar bir necha oyda o‘chib ketdi</td><td>to‘g‘ridan-to‘g‘ri termik qog‘oz yorug‘lik va issiqdan buziladi</td><td>muhim cheklarni skanerlab saqlang; uzoq muddatli yorliqlar uchun termotransfer</td></tr>
+    <tr><td>Arzon printer olindi, lekin xarajat juda ko‘p</td><td>bir sahifa narxi hisobga olinmagan</td><td>xariddan oldin TCO ni hisoblang</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Matritsali — igna + lenta, zarba, ko‘p qatlamli blanklar.</li>
+    <li>Purkagichli — tomchi: termik (bug‘ pufagi) yoki pyezo (plastina egilishi).</li>
+    <li>Lazerli — zaryadlash → lazer → toner → ko‘chirish → pech → tozalash.</li>
+    <li>Termik — qizigan nuqta qog‘ozni qoraytiradi; termotransfer — lentadan bo‘yoq.</li>
+    <li>TCO = qurilma + ⌈hajm ÷ resurs⌉ × sarf materiali narxi.</li>
+    <li>Raqamlashtirish: diskretlash (dpi) → kvantlash (bit) → kodlash → siqish → OCR.</li>
+    <li>Skan hajmi ∼ dpi² × bit; hujjat uchun 150–300 dpi yetarli.</li>
+    <li>MFP: chop etish + skaner + nusxa + faks; USB, Ethernet, Wi-Fi, Wi-Fi Direct, mobil chop etish.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-savat:</span><b>Do‘kon kassasi</b>Termik chek printeri — siyohsiz, jim va tez.</div>
+    <div><span class="e">:ik-bino:</span><b>Dekanat</b>Tarmoq lazer MFP — dupleks, PIN chop etish, skanerni papkaga.</div>
+    <div><span class="e">:ik-kitob:</span><b>Kutubxona</b>Planetar skaner va OCR — eski kitoblar qidiriladigan PDF ga aylanadi.</div>
+  </div>
+  <div class="w-order" data-title="Lazerli chop etish bosqichlari" data-desc="Fotobarabandagi jarayonni to‘g‘ri tartiblang."><script type="application/json">
+  ["Barabanni bir tekis zaryadlash","Lazer bilan elektrostatik tasvir chizish","Tonerni tasvirga yopishtirish","Tonerni qog‘ozga ko‘chirish","Pechda qizdirib mahkamlash","Barabanni tozalash va zaryadsizlantirish"]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Lazer printerdan chiqqan varaq iliq bo‘lishi — nosozlik belgisi.","a":false,"e":"Iliqlik — pechda toner eritilganining tabiiy natijasi."},
+   {"s":"Bir xil hujjatni 600 dpi da skanerlash 300 dpi ga nisbatan taxminan 4 baravar katta fayl beradi.","a":true,"e":"Piksellar soni dpi kvadratiga proporsional."},
+   {"s":"Siyoh tankli printerda bir sahifa narxi odatda kartrijli printerdan past.","a":true,"e":"Siyoh katta hajmda arzonroq, resurs ko‘p."},
+   {"s":"CCD sensor shishaga to‘liq yopishmagan kitob sahifasini CIS dan yaxshiroq o‘qiydi.","a":true,"e":"CCD ning fokus chuqurligi katta."},
+   {"s":"Faks funksiyasi har qanday MFP da majburiy bor.","a":false,"e":"Faks ko‘pincha faqat ba’zi (asosan ofis) modellarida bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="5-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Qaysi printer zarbali turga kiradi?","o":["Matritsali","Lazerli","Purkagichli","Termik"],"a":0,"e":"Ignalar lentaga urib nuqta hosil qiladi."},
+   {"q":"Lazerli printerda tasvirning ko‘rinmas «elektr nusxasi» qayerda hosil bo‘ladi?","o":["Fotobarabanda","Pech valida","Qog‘oz lotogida","Siyoh tankida"],"a":0,"e":"Lazer barabanning zaryadini tasvir joylarida o‘zgartiradi."},
+   {"q":"Termik purkagichli printerda tomchi nima yordamida otiladi?","o":["Bug‘ pufagi","Igna zarbasi","Lazer nuri","Magnit maydon"],"a":0,"e":"Isitgich siyohni qaynatib, pufak hosil qiladi."},
+   {"q":"Do‘kon cheklari odatda qaysi printerda chop etiladi?","o":["Termik","Lazerli rangli","Matritsali A3","Planshetli"],"a":0,"e":"Termik printer siyohsiz, tez va ixcham."},
+   {"q":"Printer 100 b., kartrij 20 b. / 500 sahifa. 2000 sahifa uchun TCO qancha?","o":["180 b.","120 b.","100 b.","220 b."],"a":0,"e":"100 + 4 × 20 = 180 b."},
+   {"q":"Skanerning qaysi ko‘rsatkichi tanlovda hal qiluvchi bo‘lishi kerak?","o":["Optik ruxsat","Interpolyatsiyalangan ruxsat","Korpus rangi","Quvvat kabeli uzunligi"],"a":0,"e":"Faqat optik ruxsat haqiqiy detallarni bildiradi."},
+   {"q":"Tasvir piksellarining qiymatini cheklangan darajalarga yaxlitlash qanday ataladi?","o":["Kvantlash","Diskretlash","OCR","Interpolyatsiya"],"a":0,"e":"Diskretlash — setkaga bo‘lish, kvantlash — qiymatni yaxlitlash."},
+   {"q":"A4 varaq 300 dpi da skanerlansa, taxminan nechta piksel bo‘ladi?","o":["2480 × 3508","1240 × 1754","4960 × 7016","300 × 300"],"a":0,"e":"210 mm ≈ 8,27″ × 300 ≈ 2480; 297 mm ≈ 11,69″ × 300 ≈ 3508."},
+   {"q":"Router bo‘lmagan joyda telefondan MFP ga chop etish uchun qaysi usul mos?","o":["Wi-Fi Direct","Ethernet","Faks","VGA"],"a":0,"e":"Wi-Fi Direct qurilmalarni to‘g‘ridan-to‘g‘ri ulaydi."},
+   {"q":"Ofisdagi tarmoq MFP si har safar router qayta yuklanganda «oflayn» bo‘lib qolmoqda. Eng to‘g‘ri yechim?","o":["MFP ga doimiy IP manzil berish","Printerni har kuni almashtirish","USB kabelni uzaytirish","Tonerni almashtirish"],"a":0,"e":"Manzil o‘zgarmasa, kompyuterlar printerni yo‘qotmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Printerlar qanday asosiy turlarga bo‘linadi?</summary><p>Zarbali (matritsali) va zarbasiz (purkagichli — termik va pyezo, lazerli, termik — to‘g‘ridan-to‘g‘ri va termotransfer).</p></details>
+    <details class="qa"><summary>Matritsali printerning ishlash prinsipi va bugungi qo‘llanish sohasi qanday?</summary><p>Kallakdagi ignalar bo‘yoqli lenta orqali qog‘ozga urib nuqta hosil qiladi. Ko‘p qatlamli blanklar, bank va logistika hujjatlarida ishlatiladi.</p></details>
+    <details class="qa"><summary>Termik va pyezoelektrik purkagichli printerlar qanday farqlanadi?</summary><p>Termikda isitgich siyohni qaynatib bug‘ pufagi bilan tomchini otadi; pyezoda kuchlanish ta’sirida plastina egilib, tomchini qizdirishsiz otadi.</p></details>
+    <details class="qa"><summary>Lazerli chop etishning olti bosqichini ayting.</summary><p>Zaryadlash, ekspozitsiya (lazer), ochiltirish (toner), ko‘chirish, mahkamlash (pech), tozalash.</p></details>
+    <details class="qa"><summary>To‘g‘ridan-to‘g‘ri termik va termotransfer chop etish farqi nimada?</summary><p>Birinchisida maxsus termoqog‘oz qizigan joyda qorayadi; ikkinchisida kallak lentadagi bo‘yoqni oddiy materialga eritib ko‘chiradi — natija chidamliroq.</p></details>
+    <details class="qa"><summary>Bir sahifa narxi va TCO qanday hisoblanadi?</summary><p>Bir sahifa narxi = sarf materiali narxi ÷ resurs. TCO = qurilma narxi + kerakli sarf materiallari soni × narxi (+ servis, elektr).</p></details>
+    <details class="qa"><summary>Skanerlarning asosiy turlari va ko‘rsatkichlarini sanang.</summary><p>Turlari: planshetli, protyajkali (ADF), portativ, kitob, slayd/plyonka, 3D. Ko‘rsatkichlar: optik ruxsat, rang chuqurligi, dinamik diapazon, tezlik, ADF va dupleks, format, interfeys va drayver.</p></details>
+    <details class="qa"><summary>CCD va CIS sensorlarini solishtiring.</summary><p>CCD — ko‘zgu va linza, katta fokus chuqurligi, yaxshi rang, lekin katta va qimmat; CIS — yupqa, arzon, kam quvvat, fokus chuqurligi kichik.</p></details>
+    <details class="qa"><summary>Raqamlashtirish jarayonining bosqichlarini tushuntiring.</summary><p>Yoritish va o‘qish → diskretlash (dpi) → kvantlash (bit) → kodlash → ishlov berish va siqish (JPEG, PNG, TIFF, PDF) → OCR (ixtiyoriy).</p></details>
+    <details class="qa"><summary>MFP ning funksiyalari va ulanish usullarini ayting.</summary><p>Chop etish, skanerlash, nusxa ko‘chirish, faks; USB, Ethernet, Wi-Fi, Wi-Fi Direct, mobil chop etish standartlari va bulut xizmatlari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Printer, skaner va MFP qurilmalarini qiyosiy tahlil qilish»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tashkilot uchun chop etish/skanerlash ehtiyojini baholang: oylik sahifalar soni, rangli ulush, skanerlash hajmi, foydalanuvchilar soni.</li>
+    <li>Kamida uch xil yechimni (masalan, purkagichli MFP, lazerli MFP, alohida printer + skaner) jadvalda solishtiring: texnologiya, tezlik, funksiyalar, ulanish, bir sahifa narxi.</li>
+    <li>Darsdagi formulalar bilan 3 yillik TCO ni hisoblang (narxlarni real do‘kondan oling va manbani ko‘rsating) va eng mos yechimni asoslang.</li>
+    <li>Tanlangan qurilmani ulash sxemasini (USB/Ethernet/Wi-Fi) va 3 ta xavfsizlik sozlamasini taklif qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Fakultet dekanati (oyiga ~5000 sahifa, asosan oq-qora, ko‘p skanerlash)","Talaba (oyiga ~50 sahifa, referat va rangli slaydlar)","Fotostudiya (rangli foto chop etish)","Kichik do‘kon (cheklar va narx yorliqlari)","Ombor (shtrix-kodli yorliqlar)","Maktab o‘qituvchilar xonasi (oyiga ~2000 sahifa)","Notarial idora (hujjat skanerlash va arxiv)","Kutubxona (kitoblarni raqamlashtirish)","Logistika kompaniyasi (ko‘p qatlamli yuk hujjatlari)","Arxitektura byurosi (A3 chizmalar)","Poliklinika registraturasi (yo‘llanma va cheklar)","Uy ofisi (oyiga ~300 sahifa, telefondan chop etish)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ehtiyoj to‘g‘ri baholangan</td><td>1</td></tr>
+    <tr><td>Qiyosiy jadval to‘liq va texnologiyalar to‘g‘ri tavsiflangan</td><td>1</td></tr>
+    <tr><td>TCO hisobi to‘g‘ri, narx manbalari ko‘rsatilgan, tanlov asoslangan</td><td>2</td></tr>
+    <tr><td>Ulanish sxemasi va xavfsizlik sozlamalari</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>To‘rt texnologiya</b>Igna (matritsali), tomchi (purkagichli), kukun (lazerli), issiqlik (termik).</div>
+    <div><b>Lazerli sikl</b>Zaryad → lazer → toner → ko‘chirish → pech → tozalash.</div>
+    <div><b>Purkagichli</b>Termik — bug‘ pufagi, pyezo — plastina; sifatli rang va foto.</div>
+    <div><b>Iqtisod</b>Arzon printer ≠ arzon chop etish: bir sahifa narxi va TCO.</div>
+    <div><b>Skaner</b>Optik ruxsat, rang chuqurligi, CCD/CIS, ADF va dupleks.</div>
+    <div><b>Raqamlashtirish</b>Diskretlash, kvantlash, kodlash, siqish, OCR.</div>
+    <div><b>Fayl hajmi</b>∼ dpi² × bit: maqsadga mos ruxsat va rang rejimini tanlang.</div>
+    <div><b>MFP</b>To‘rt qurilma bitta qutida: tarmoq, mobil chop etish va xavfsizlik bilan.</div>
+  </div>
+</section>

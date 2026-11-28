@@ -1,0 +1,388 @@
+<!--meta
+{
+  "lead": "Final! 20 ta laboratoriyada o‘rgangan hamma narsa — ulash, sozlash, diagnostika, profilaktika, kompleks foydalanish — bitta <b>amaliy loyiha</b>da birlashadi. Bugun loyihani rejalashtirasiz (pasport, ish rejasi, xavflar), amalga oshirasiz va sinaysiz (sinov protokoli), so‘ng <b>himoya qilasiz</b>. «Loyiha pasporti» generatori va «Rubrika konstruktori» sizga va hakamlaringizga aniq, o‘lchanadigan mezonlar beradi.",
+  "goals": [
+    "real muammodan kelib chiqib texnik vositalar bo‘yicha loyiha mavzusi va SMART-maqsad shakllantira olasiz",
+    "loyiha pasportini, ish rejasini (bosqichlar, muddatlar, rollar) va xavflar jadvalini tuza olasiz",
+    "tanlangan texnik vositalarni ulab-sozlab, natijani sinov protokoli bilan tasdiqlay olasiz",
+    "baholash mezonlari (rubrika) ni ishlab chiqib, o‘z ishingizni va hamkasblaringiz ishini xolis baholay olasiz",
+    "5–7 daqiqalik himoya taqdimotini jonli namoyish (demo) bilan o‘tkaza olasiz",
+    "komissiya savollariga dalil va o‘lchov natijalariga tayanib javob bera olasiz"
+  ],
+  "z": "Rejala — qur — sina — himoya qil",
+  "pyto": "Yaxshi loyiha — «eng qimmat uskunalar ro‘yxati» emas. Yaxshi loyiha <b>aniq muammoni</b> hal qiladi va buni <b>o‘lchov bilan isbotlaydi</b>: «oldin 12 daqiqa — keyin 3 daqiqa», «orqa qatordan o‘qilmas edi — endi 24 pt matn o‘qiladi» :ik-maqsad:"
+}
+-->
+<div class="hook"><b class="q">Komissiya a’zosi so‘raydi: «Nima uchun aynan shu proyektor? Isbotlang.»</b><p>Talaba A: «Chunki u yaxshi». Talaba B: «Xona uzunligi 11 metr, kontent — formulalar. 6× qoidasi bo‘yicha tasvir balandligi kamida 1,8 metr bo‘lishi kerak, ya’ni taxminan 150 dyuym. Xonada parda yo‘q, shuning uchun yorqinlikni zaxira bilan oldik. Mana orqa qatordan olingan sinov surati.» Ikkalasi ham bir xil proyektorni tanlagan. Lekin faqat ikkinchisi <b>loyiha</b> qilgan. Bugun shunday himoya qilishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Loyiha pasporti","d":"Loyihaning bir sahifalik «guvohnomasi»: nomi, muammo, maqsad, foydalanuvchilar, vositalar, natija mezonlari, muddat, jamoa."},
+   {"t":"SMART-maqsad","d":"Aniq (Specific), o‘lchanadigan (Measurable), erishiladigan (Achievable), dolzarb (Relevant), muddatli (Time-bound) maqsad."},
+   {"t":"Ish rejasi (WBS)","d":"Loyihani kichik, bajariladigan va tekshiriladigan ishlarga bo‘lish: kim, nima, qachongacha."},
+   {"t":"Xavflar jadvali (risk register)","d":"Nima noto‘g‘ri ketishi mumkin, ehtimoli, ta’siri va oldini olish/zaxira chorasi."},
+   {"t":"Sinov protokoli","d":"Har bir talab uchun: sinov qadami, kutilgan natija, haqiqiy natija, xulosa (o‘tdi/o‘tmadi), dalil (foto, skrinshot)."},
+   {"t":"Rubrika","d":"Baholash mezonlari jadvali: har bir mezon, uning vazni (ball) va daraja tavsiflari (a’lo, yaxshi, qoniqarli)."},
+   {"t":"Demo (jonli namoyish)","d":"Himoyada loyiha natijasini real vaqtda ko‘rsatish. Zaxira: video yozuv yoki skrinshotlar."},
+   {"t":"Texnik-iqtisodiy asoslash","d":"Tanlangan yechimning texnik talablarga mosligi va xarajatlarining (xarid, ekspluatatsiya) asoslanishi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Amaliy loyiha besh bosqichdan o‘tadi. Har bosqichning <b>chiqish natijasi</b> (artefakti) bor — himoyada aynan shular so‘raladi.</p>
+  <div class="table-wrap"><div class="cap">21.1-jadval. Loyiha hayot sikli va artefaktlar</div>
+  <table><thead><tr><th>Bosqich</th><th>Savol</th><th>Natija (artefakt)</th><th>Qaysi laboratoriya yordam beradi</th></tr></thead><tbody>
+    <tr><td>1. Tashabbus</td><td>Qanday muammo? Kim uchun?</td><td>Muammo bayoni, loyiha pasporti</td><td>1–2 (parametrlar, konfiguratsiya)</td></tr>
+    <tr><td>2. Rejalashtirish</td><td>Nima, kim, qachon, nima bilan?</td><td>Ish rejasi, vositalar ro‘yxati, xavflar jadvali</td><td>12, 20 (multimedia, kompleks)</td></tr>
+    <tr><td>3. Amalga oshirish</td><td>Qanday ulaymiz va sozlaymiz?</td><td>Ulanish sxemasi, sozlash bayonnomasi</td><td>3–17 (ulash, sozlash, drayverlar)</td></tr>
+    <tr><td>4. Sinov</td><td>Talablar bajarildimi?</td><td>Sinov protokoli, «oldin — keyin» o‘lchovlari</td><td>18 (diagnostika)</td></tr>
+    <tr><td>5. Topshirish va himoya</td><td>Qanday ishlatiladi va qo‘llab-quvvatlanadi?</td><td>Hisobot, foydalanuvchi qo‘llanmasi, profilaktika rejasi, taqdimot</td><td>19 (profilaktika), 15 (videokonferensiya)</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><b>SMART misoli.</b> Yomon: «Auditoriyani zamonaviylashtirish». Yaxshi: «2-bino 214-auditoriyada (eng uzoq qator 11 m) gibrid dars uchun AV-tizimni semestr oxirigacha sozlash: orqa qatordan 24 pt matn o‘qilsin, onlayn ishtirokchilar o‘qituvchini aniq eshitsin (sinov — 5 kishilik so‘rovnoma, o‘rtacha baho ≥ 4/5), tizimni ishga tushirish 3 daqiqadan oshmasin».</div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"«Kompyuter sinfini yaxshilash» — SMART-maqsad.","a":false,"e":"Unda o‘lchov, muddat va aniq natija yo‘q."},
+   {"s":"Sinov protokolida «kutilgan natija» oldindan, sinovdan avval yoziladi.","a":true,"e":"Aks holda har qanday natijani «kutilgan» deb aytish mumkin bo‘ladi."},
+   {"s":"Himoyada jonli demo ishlamay qolsa, zaxira sifatida video yoki skrinshotlar bo‘lishi kerak.","a":true,"e":"Xavflar jadvalidagi klassik zaxira chorasi."},
+   {"s":"Loyiha qanchalik qimmat uskunalardan iborat bo‘lsa, shunchalik yuqori baholanadi.","a":false,"e":"Baholanadi: muammoga moslik, asoslash, ishlashi va isboti. Ortiqcha xarajat — kamchilik."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Laboratoriya ishi" data-sub="21.1-mavzu">
+  <h2>Texnik vositalardan foydalanish bo‘yicha amaliy loyiha</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Ta’lim yoki ofis muhitidagi real muammoni hal qiluvchi texnik vositalar majmuasini mustaqil (yoki 2–3 kishilik jamoada) loyihalash, ulash, sozlash va sinash; natijani hujjatlashtirish va himoya qilish; fan bo‘yicha egallangan bilim va ko‘nikmalarni kompleks namoyish etish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><p>Laboratoriyadagi texnik vositalar (kompyuter/noutbuk, proyektor yoki panel, kamera, mikrofon, karnaylar, printer/MFP, skaner, mobil qurilmalar, kabellar va adapterlar) — loyihaga qarab. Dasturlar: Windows vositalari, videokonferensiya ilovasi, ofis paketi (hisobot va taqdimot), diagramma chizish vositasi (masalan, draw.io yoki PowerPoint shakllari).</p></div>
+  </div>
+  <div class="callout info"><b>Vaqt taqsimoti.</b> Laboratoriya mashg‘ulotida (2 soat): mavzu, pasport, reja, rubrika va asosiy ulash-sozlash. Mustaqil ta’lim vaqtida (8 soat): to‘liq amalga oshirish, sinov, hisobot va taqdimot. Himoya — kafedra belgilagan kunda, 5–7 daqiqa + 3 daqiqa savol-javob.</div>
+
+  <h3>Namunaviy topshiriq 1. Mavzu tanlash: muammodan boshlang</h3>
+  <ol class="steps">
+    <li><div class="st-title">Muammoni toping</div><p>Atrofingizga qarang: auditoriyada orqa qatordan slayd o‘qilmaydi, gibrid seminarda onlayn talabalar eshitmaydi, dekanatda hujjatlarni skanerlash soatlab vaqt oladi, kompyuter sinfi har dars boshida 10 daqiqa «yuklanadi». Muammoni <b>bir gap</b> bilan yozing va kim zarar ko‘rishini ko‘rsating.</p></li>
+    <li><div class="st-title">O‘lchang</div><p>Hozirgi holatni raqam bilan qayd eting: vaqt (sekundomer), o‘qilish (eng kichik o‘qiladigan shrift), sifat (so‘rovnoma 1–5), xatolar soni. Bu — sizning «oldin» nuqtangiz.</p></li>
+    <li><div class="st-title">Chegaralang</div><p>Loyiha 2 soatlik laboratoriya + 8 soatlik mustaqil ishga sig‘ishi kerak. «Butun universitet» emas — <b>bitta xona, bitta jarayon</b>.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Reja va xavflar</h3>
+  <div class="table-wrap"><div class="cap">21.2-jadval. Namuna: «214-auditoriya — gibrid seminar» ish rejasi</div>
+  <table><thead><tr><th>№</th><th>Ish</th><th>Mas’ul</th><th>Muddat</th><th>Natija</th></tr></thead><tbody>
+    <tr><td>1</td><td>Xonani o‘lchash, mavjud vositalarni ro‘yxatga olish, «oldin» o‘lchovlari</td><td>A.</td><td>1-hafta</td><td>Auditoriya pasporti</td></tr>
+    <tr><td>2</td><td>4-6-8 hisobi, vositalar tanlovi (20-laboratoriya konfiguratori)</td><td>B.</td><td>1-hafta</td><td>Texnik topshiriq varag‘i</td></tr>
+    <tr><td>3</td><td>Ulash va sozlash: displey, ovoz, kamera, gibrid</td><td>A., B.</td><td>2-hafta</td><td>Ulanish sxemasi, sozlash bayonnomasi</td></tr>
+    <tr><td>4</td><td>Sinov: o‘qilish, ovoz, onlayn so‘rovnoma, ishga tushirish vaqti</td><td>V.</td><td>2-hafta</td><td>Sinov protokoli</td></tr>
+    <tr><td>5</td><td>Qo‘llanma, profilaktika rejasi, hisobot va taqdimot</td><td>hamma</td><td>3-hafta</td><td>Hisobot, slaydlar, demo video</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">21.3-jadval. Namuna: xavflar jadvali</div>
+  <table><thead><tr><th>Xavf</th><th>Ehtimol</th><th>Ta’sir</th><th>Oldini olish / zaxira</th></tr></thead><tbody>
+    <tr><td>Himoya kuni proyektor yoki internet ishlamaydi</td><td>O‘rta</td><td>Yuqori</td><td>Demo video, skrinshotlar, mobil hotspot</td></tr>
+    <tr><td>Kerakli adapter yo‘q</td><td>O‘rta</td><td>O‘rta</td><td>Oldindan sinash, zaxira adapter</td></tr>
+    <tr><td>Drayver o‘rnatishda muammo</td><td>Past</td><td>O‘rta</td><td>Tiklash nuqtasi, rasmiy drayverni oldindan yuklab olish</td></tr>
+    <tr><td>Jamoa a’zosi vaqtida bajarmaydi</td><td>O‘rta</td><td>O‘rta</td><td>Haftalik qisqa tekshiruv, ishlarni bo‘lishda zaxira ijrochi</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 3. Amalga oshirish va sinov protokoli</h3>
+  <ol class="steps">
+    <li><div class="st-title">Sxema → ulash</div><p>Avval ulanish sxemasini chizing (qaysi qurilma, qaysi port, qaysi kabel), keyin ulang. Har bir sozlash qiymatini (aniqlik, ovoz balandligi, kirish manbai, drayver versiyasi) <b>sozlash bayonnomasi</b>ga yozing — 15–17-laboratoriyalardagi kabi.</p></li>
+    <li><div class="st-title">Talab → sinov</div><p>Har bir talab uchun sinov: «Orqa qatordan 24 pt matn o‘qiladi» → sinov: 3 kishi orqa qatordan test slaydni o‘qiydi; kutilgan — 3/3 to‘g‘ri; haqiqiy — …; dalil — foto.</p></li>
+    <li><div class="st-title">Oldin — keyin</div><p>Boshlang‘ich o‘lchovlarni takrorlang va farqni foizda hisoblang. Natija yaxshilanmagan bo‘lsa — bu ham natija: sababini tahlil qiling (diagnostika, 18-laboratoriya).</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">21.4-jadval. Sinov protokoli namunasi</div>
+  <table><thead><tr><th>Talab</th><th>Sinov qadami</th><th>Kutilgan</th><th>Haqiqiy</th><th>Xulosa</th></tr></thead><tbody>
+    <tr><td>Orqa qatordan matn o‘qiladi</td><td>Eng uzoq qatordan 3 kishi 24 pt test slaydni o‘qiydi</td><td>3/3</td><td>3/3</td><td>O‘tdi</td></tr>
+    <tr><td>Onlayn ishtirokchi o‘qituvchini aniq eshitadi</td><td>5 onlayn ishtirokchi so‘rovnomasi (1–5)</td><td>o‘rtacha ≥ 4</td><td>4,4</td><td>O‘tdi</td></tr>
+    <tr><td>Video ovozi zal va onlaynda eshitiladi</td><td>30 s video, ikkala guruh tasdiqlaydi</td><td>ha / ha</td><td>ha / yo‘q → «Share sound» yoqildi → ha / ha</td><td>Tuzatildi, o‘tdi</td></tr>
+    <tr><td>Tizimni ishga tushirish ≤ 3 daqiqa</td><td>Sekundomer: kirishdan birinchi slaydgacha</td><td>≤ 180 s</td><td>150 s</td><td>O‘tdi</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 4. Himoya tuzilmasi (5–7 daqiqa)</h3>
+  <ol class="steps">
+    <li><div class="st-title">1 daqiqa — muammo</div><p>Foto yoki raqam bilan: «Oldin orqa qatordan faqat 40 pt matn o‘qilardi».</p></li>
+    <li><div class="st-title">1,5 daqiqa — yechim</div><p>Sxema va tanlov asoslari: hisob-kitob, nima uchun aynan shu vositalar, nima uchun qimmatrog‘i emas.</p></li>
+    <li><div class="st-title">2 daqiqa — demo</div><p>Jonli namoyish (yoki zaxira video): tizimni yoqish, asosiy ssenariy.</p></li>
+    <li><div class="st-title">1 daqiqa — dalil</div><p>Sinov protokoli va «oldin — keyin» natijalari.</p></li>
+    <li><div class="st-title">0,5 daqiqa — xulosa va keyingi qadam</div><p>Profilaktika rejasi, cheklovlar, rivojlantirish g‘oyasi.</p></li>
+  </ol>
+
+  <h3>Laboratoriya vositasi: «Loyiha pasporti» va «Rubrika konstruktori»</h3>
+  <p><b>1-qism.</b> Loyiha pasportini to‘ldiring — generator uni SMART va to‘liqlik mezonlari bo‘yicha tekshiradi va bir sahifalik pasportni tuzadi. <b>2-qism.</b> Jamoangiz bilan baholash rubrikasini yarating: mezonlar vazni yig‘indisi 100 bo‘lsin, majburiy toifalar qamrab olinsin. So‘ng o‘z loyihangizni rubrika bo‘yicha oldindan baholab ko‘ring.</p>
+  <div class="card" id="a21-pj">
+    <style>
+      #a21-pj .a21-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+      #a21-pj .a21-tabs button{padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .85rem var(--f-body);cursor:pointer}
+      #a21-pj .a21-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #a21-pj label{display:block;font-size:.84rem;color:var(--text-2);margin:8px 0 3px}
+      #a21-pj input[type=text],#a21-pj textarea,#a21-pj select{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.88rem}
+      #a21-pj textarea{min-height:58px;resize:vertical}
+      #a21-pj .a21-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (max-width:700px){#a21-pj .a21-g{grid-template-columns:1fr}}
+      #a21-pj .a21-r{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:10px;margin:4px 0;font-size:.86rem;background:var(--surface-2)}
+      #a21-pj .a21-r.ok{border-left:4px solid var(--ok)} #a21-pj .a21-r.bad{border-left:4px solid var(--bad)} #a21-pj .a21-r.warn{border-left:4px solid var(--warn)}
+      #a21-pj .a21-crit{display:grid;grid-template-columns:1fr 160px 70px 74px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+      @media (max-width:640px){#a21-pj .a21-crit{grid-template-columns:1fr 1fr}}
+      #a21-pj .a21-crit input[type=number]{width:100%;box-sizing:border-box;padding:5px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .88rem var(--f-mono)}
+      #a21-pj .a21-sum{font:800 1.05rem var(--f-display);margin-top:8px}
+      #a21-pj .a21-out table{width:100%;font-size:.84rem}
+      #a21-pj .a21-hide{display:none}
+    </style>
+    <div class="a21-tabs"><button type="button" class="on" data-t="p">:ik-hujjat: 1. Loyiha pasporti</button><button type="button" data-t="r">:ik-tarozi: 2. Rubrika konstruktori</button></div>
+    <div id="a21-p">
+      <div class="a21-g">
+        <div>
+          <label for="a21-nom">Loyiha nomi</label><input type="text" id="a21-nom" placeholder="masalan: 214-auditoriyada gibrid seminar tizimi">
+          <label for="a21-muam">Muammo (kim, qayerda, qanday zarar — raqam bilan)</label><textarea id="a21-muam" placeholder="Orqa qatordagi 20 talaba slayddagi 28 pt matnni o‘qiy olmaydi; onlayn talabalar ovozni 2/5 deb baholaydi."></textarea>
+          <label for="a21-maq">SMART-maqsad (o‘lchov va muddat bilan)</label><textarea id="a21-maq" placeholder="Semestr oxirigacha … : orqa qatordan 24 pt o‘qilsin, onlayn ovoz bahosi ≥ 4/5, ishga tushirish ≤ 3 daqiqa."></textarea>
+          <label for="a21-foy">Foydalanuvchilar</label><input type="text" id="a21-foy" placeholder="o‘qituvchilar, 45 talaba, 15 onlayn ishtirokchi">
+        </div>
+        <div>
+          <label for="a21-vos">Texnik vositalar (har birini yangi qatordan)</label><textarea id="a21-vos" placeholder="Proyektor 150″, ~6000 lm&#10;Simsiz taqiladigan mikrofon&#10;Keng burchakli USB kamera"></textarea>
+          <label for="a21-mez">Natija mezonlari — o‘lchanadigan (har birini yangi qatordan)</label><textarea id="a21-mez" placeholder="Orqa qatordan 24 pt o‘qiladi (3/3)&#10;Onlayn ovoz bahosi ≥ 4/5&#10;Ishga tushirish ≤ 180 s"></textarea>
+          <label for="a21-xav">Asosiy xavf va zaxira chorasi</label><input type="text" id="a21-xav" placeholder="Internet uzilsa — mobil hotspot va demo video">
+          <label for="a21-mud">Muddat</label><select id="a21-mud"><option value="">— tanlang —</option><option>2 hafta</option><option>3 hafta</option><option>4 hafta</option><option>Semestr oxirigacha</option></select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="a21-ex">:ik-yechim: Namuna bilan to‘ldirish</button><button class="btn sm primary" type="button" id="a21-pc">:ik-tekshir: Pasportni tekshirish</button></div>
+      <div id="a21-po"></div>
+    </div>
+    <div id="a21-r" class="a21-hide">
+      <div id="a21-cl"></div>
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="a21-add">:ik-plus: Mezon qo‘shish</button><button class="btn sm primary" type="button" id="a21-rc">:ik-tekshir: Rubrikani tekshirish</button><button class="btn sm" type="button" id="a21-self">:ik-kalkulyator: O‘z-o‘zini baholash</button></div>
+      <div class="a21-sum" id="a21-rs"></div>
+      <div id="a21-ro"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var W=document.getElementById('a21-pj'); if(!W) return;
+    function $(id){ return document.getElementById('a21-'+id); }
+    W.querySelectorAll('.a21-tabs button').forEach(function(b){ b.addEventListener('click',function(){ W.querySelectorAll('.a21-tabs button').forEach(function(x){x.classList.toggle('on',x===b);}); $('p').classList.toggle('a21-hide',b.dataset.t!=='p'); $('r').classList.toggle('a21-hide',b.dataset.t!=='r'); }); });
+    function lines(id){ return $(id).value.split('\n').map(function(s){return s.trim();}).filter(Boolean); }
+    function hasNum(s){ return /\d/.test(s); }
+    function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    $('ex').addEventListener('click',function(){
+      $('nom').value='214-auditoriyada gibrid seminar tizimi';
+      $('muam').value='Eng uzoq qator 11 m; orqa qatordagi talabalar 28 pt dan kichik matnni o‘qiy olmaydi; onlayn talabalar ovoz sifatini o‘rtacha 2/5 deb baholaydi; tizimni yoqish 10 daqiqa oladi.';
+      $('maq').value='3 hafta ichida AV-tizimni qayta sozlash: orqa qatordan 24 pt matn o‘qilsin (3/3 kishi), onlayn ovoz bahosi o‘rtacha ≥ 4/5, ishga tushirish ≤ 3 daqiqa.';
+      $('foy').value='kafedra o‘qituvchilari, 45 talaba zalda, 15 tagacha onlayn';
+      $('vos').value='Proyektor, tasvir ~150″, ~6000 lm\nSimsiz taqiladigan mikrofon\nKuchaytirgich va devor karnaylari\nKeng burchakli USB kamera\nUSB hujjat kamerasi\nHDMI + USB‑C adapter';
+      $('mez').value='Orqa qatordan 24 pt o‘qiladi (3/3)\nOnlayn ovoz bahosi ≥ 4/5 (5 kishi)\nIshga tushirish ≤ 180 s\nVideo ovozi zal va onlaynda eshitiladi (2/2)';
+      $('xav').value='Internet uzilsa — mobil hotspot; proyektor ishlamasa — demo video';
+      $('mud').value='3 hafta';
+    });
+    $('pc').addEventListener('click',function(){
+      var r=[], add=function(st,m){r.push([st,m]);};
+      var nom=$('nom').value.trim(), mu=$('muam').value.trim(), mq=$('maq').value.trim(), vs=lines('vos'), mz=lines('mez'), xv=$('xav').value.trim(), md=$('mud').value;
+      add(nom.length>=10?'ok':'bad', nom.length>=10?'Nom bor va aniq.':'Loyiha nomi juda qisqa yoki yo‘q (kamida 10 belgi, qayerda va nima).');
+      add(mu.length>=40&&hasNum(mu)?'ok':(mu.length>=40?'warn':'bad'), mu.length>=40?(hasNum(mu)?'Muammo raqam bilan tavsiflangan — «oldin» nuqtasi bor.':'Muammoda raqam yo‘q: hozirgi holatni o‘lchab, raqam bilan yozing.'):'Muammo bayoni juda qisqa.');
+      var smartM=hasNum(mq), smartT=/hafta|oy|kun|semestr|muddat|gacha/i.test(mq);
+      add(smartM&&smartT?'ok':'bad', smartM&&smartT?'Maqsad o‘lchanadigan va muddatli (SMART).':'Maqsadda '+(!smartM?'o‘lchov (raqam) ':'')+(!smartM&&!smartT?'va ':'')+(!smartT?'muddat ':'')+'yo‘q.');
+      add($('foy').value.trim().length>=5?'ok':'warn', $('foy').value.trim().length>=5?'Foydalanuvchilar ko‘rsatilgan.':'Kim foydalanishini yozing.');
+      add(vs.length>=3?'ok':'bad', vs.length>=3?'Vositalar: '+vs.length+' ta.':'Kamida 3 ta texnik vosita kerak.');
+      var mn=mz.filter(hasNum).length;
+      add(mz.length>=3&&mn>=3?'ok':(mz.length>=3?'warn':'bad'), mz.length>=3?(mn>=3?'Natija mezonlari o‘lchanadigan ('+mn+' ta raqamli).':'Mezonlardan faqat '+mn+' tasida raqam bor — har biri o‘lchanadigan bo‘lsin.'):'Kamida 3 ta natija mezoni kerak.');
+      add(xv.length>=10?'ok':'warn', xv.length>=10?'Xavf va zaxira choralari bor.':'Asosiy xavf va zaxira chorasini yozing.');
+      add(md?'ok':'bad', md?'Muddat: '+md+'.':'Muddat tanlanmagan.');
+      var bad=r.filter(function(x){return x[0]==='bad';}).length, warn=r.filter(function(x){return x[0]==='warn';}).length;
+      var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
+      var h=r.map(function(x){return '<div class="a21-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
+      if(!bad){ h+='<div class="table-wrap" style="margin-top:10px"><div class="cap">Loyiha pasporti'+(warn?' (sariq bandlarni yaxshilang)':'')+'</div><table><tbody>'+
+        [['Nomi',esc(nom)],['Muammo',esc(mu)],['SMART-maqsad',esc(mq)],['Foydalanuvchilar',esc($('foy').value)],['Texnik vositalar',vs.map(esc).join('<br>')],['Natija mezonlari',mz.map(esc).join('<br>')],['Xavf / zaxira',esc(xv)],['Muddat',esc(md)]].map(function(x){return '<tr><th style="text-align:left;width:28%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+        h+='<div class="a21-r ok">'+(warn?':ik-ogoh: Pasport tuzildi, lekin sariq bandlarni yaxshilang.':':ik-kubok: Pasport to‘liq — uni hisobotning birinchi sahifasiga qo‘ying!')+'</div>'; }
+      $('po').innerHTML=h;
+    });
+    var C=[['Muammo tahlili va SMART-maqsad',10,'muammo'],['Texnik yechim va tanlov asoslari (hisob-kitoblar)',20,'yechim'],['Amalga oshirish: ulash, sozlash, ishlashi',25,'amal'],['Sinov protokoli va «oldin — keyin» natijalari',15,'sinov'],['Hujjatlar: hisobot, sxema, qo‘llanma, profilaktika rejasi',15,'hujjat'],['Himoya: taqdimot, demo, savollarga javob',15,'himoya']];
+    var CAT={muammo:'Muammo/maqsad',yechim:'Texnik yechim',amal:'Amalga oshirish',sinov:'Sinov',hujjat:'Hujjatlar',himoya:'Himoya',xavf:'Xavfsizlik/iqtisod',boshqa:'Boshqa'};
+    function crit(){
+      $('cl').innerHTML='<div class="a21-crit" style="font-size:.78rem;color:var(--muted)"><span>Mezon</span><span>Toifa</span><span>Vazn</span><span>O‘z bahoyingiz</span></div>'+C.map(function(c,i){ return '<div class="a21-crit" data-i="'+i+'"><input type="text" value="'+esc(c[0])+'" aria-label="mezon nomi"><select aria-label="toifa">'+Object.keys(CAT).map(function(k){return '<option value="'+k+'"'+(k===c[2]?' selected':'')+'>'+CAT[k]+'</option>';}).join('')+'</select><input type="number" min="0" max="100" value="'+c[1]+'" aria-label="vazn"><input type="number" min="0" max="100" placeholder="0–'+c[1]+'" aria-label="o‘z bahosi"></div>'; }).join('');
+    }
+    function read(){ C=[]; W.querySelectorAll('#a21-cl .a21-crit[data-i]').forEach(function(row){ var ins=row.querySelectorAll('input'), s=row.querySelector('select'); C.push([ins[0].value.trim(), parseInt(ins[1].value,10)||0, s.value, ins[2].value===''?null:parseFloat(ins[2].value)]); }); }
+    $('add').addEventListener('click',function(){ read(); C.push(['Yangi mezon',0,'boshqa',null]); crit(); });
+    function rcheck(){
+      read(); var r=[], add=function(st,m){r.push([st,m]);}, sum=C.reduce(function(a,c){return a+c[1];},0), cats={};
+      C.forEach(function(c){ if(c[1]>0) cats[c[2]]=1; });
+      add(sum===100?'ok':'bad','Vaznlar yig‘indisi: '+sum+(sum===100?' — to‘g‘ri.':' — 100 bo‘lishi kerak.'));
+      var active=C.filter(function(c){return c[1]>0;});
+      add(active.length>=5&&active.length<=8?'ok':'bad','Mezonlar soni: '+active.length+(active.length>=5&&active.length<=8?'.':' — 5 dan 8 gacha bo‘lsin (kam bo‘lsa — umumiy, ko‘p bo‘lsa — chalkash).'));
+      var big=active.filter(function(c){return c[1]>35;}), small=active.filter(function(c){return c[1]<5;});
+      add(!big.length&&!small.length?'ok':'warn', !big.length&&!small.length?'Har bir mezon vazni 5–35 oralig‘ida.':'Vazni 35 dan katta yoki 5 dan kichik mezon bor — muvozanatni tekshiring.');
+      ['yechim','amal','sinov','himoya'].forEach(function(k){ add(cats[k]?'ok':'bad', cats[k]?'«'+CAT[k]+'» toifasi bor.':'«'+CAT[k]+'» toifasi yo‘q — loyiha bahosida u majburiy.'); });
+      var empty=active.filter(function(c){return c[0].length<8;});
+      add(!empty.length?'ok':'warn', !empty.length?'Mezon nomlari tushunarli.':'Ba’zi mezon nomlari juda qisqa — nimani baholashni aniq yozing.');
+      return r;
+    }
+    $('rc').addEventListener('click',function(){
+      var r=rcheck(), bad=r.filter(function(x){return x[0]==='bad';}).length, ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
+      var h=r.map(function(x){return '<div class="a21-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
+      if(!bad){ h+='<div class="table-wrap" style="margin-top:10px"><div class="cap">Loyiha baholash rubrikasi</div><table><thead><tr><th>Mezon</th><th>Ball</th><th>A’lo (≥ 86%)</th><th>Yaxshi (71–85%)</th><th>Qoniqarli (55–70%)</th></tr></thead><tbody>'+
+        C.filter(function(c){return c[1]>0;}).map(function(c){ var m=c[1]; return '<tr><td>'+esc(c[0])+'</td><td>'+m+'</td><td>'+Math.ceil(m*0.86)+'–'+m+': to‘liq, asoslangan, dalil bilan</td><td>'+Math.ceil(m*0.71)+'–'+(Math.ceil(m*0.86)-1)+': kichik kamchiliklar</td><td>'+Math.ceil(m*0.55)+'–'+(Math.ceil(m*0.71)-1)+': qisman, dalili kam</td></tr>'; }).join('')+'</tbody></table></div>'; }
+      $('rs').innerHTML=bad?'Rubrikada '+bad+' ta jiddiy kamchilik.':':ik-kubok: Rubrika tayyor!'; $('rs').style.color=bad?'var(--bad)':'var(--ok)'; $('ro').innerHTML=h;
+    });
+    $('self').addEventListener('click',function(){
+      var r=rcheck(), bad=r.filter(function(x){return x[0]==='bad';}).length;
+      if(bad){ $('rs').innerHTML='Avval rubrikani to‘g‘rilang (yig‘indi 100, majburiy toifalar).'; $('rs').style.color='var(--bad)'; return; }
+      var tot=0, miss=0, over=0; C.forEach(function(c){ if(c[1]>0){ if(c[3]===null||isNaN(c[3])) miss++; else { if(c[3]>c[1]) over++; tot+=Math.min(c[3],c[1]); } } });
+      if(miss){ $('rs').innerHTML='Barcha mezonlar uchun o‘z bahoyingizni kiriting ('+miss+' ta bo‘sh).'; $('rs').style.color='var(--warn)'; return; }
+      var gr=tot>=86?'5 (a’lo)':tot>=71?'4 (yaxshi)':tot>=55?'3 (qoniqarli)':'2 (qoniqarsiz)';
+      $('rs').innerHTML=':ik-tarozi: O‘z-o‘zini baholash: '+Math.round(tot)+' / 100 → '+gr+(over?' · '+over+' ta bahoda maksimumdan oshirilgan, maksimum hisoblandi':'');
+      $('rs').style.color=tot>=71?'var(--ok)':'var(--warn)';
+      $('ro').insertAdjacentHTML('beforeend','<div class="a21-r warn">:ik-info: Eng past baholi mezonni toping — himoyagacha aynan shuni kuchaytiring.</div>');
+    });
+    crit();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Demo ishlamay qoldi","task":"<p>Himoyada proyektor talabaning noutbukini ko‘rmadi. Talabada zaxira yo‘q, 4 daqiqa adapter qidirdi.</p>","predict":{"q":"Komissiya nimani yuqori baholamaydi?","o":["Loyiha mavzusini","Xavflarni rejalashtirishni — zaxira yo‘qligi o‘zi loyihaning kamchiligi","Talabaning ismini","Slayd rangini"],"a":1},"result":"«Himoya» va «xavflar» mezonlari bo‘yicha ball yo‘qotiladi.","why":"Texnik vositalar bo‘yicha loyihada ulanish muammosini oldindan ko‘ra bilish — kompetensiyaning bir qismi.","more":"Zaxira: adapter, fleshkada taqdimot, demo video, 10 daqiqa oldin sinov."},
+   {"t":"Raqamsiz natija","task":"<p>Talaba: «Tizimni sozladik, endi hamma narsa ancha yaxshi ishlaydi».</p>","predict":{"q":"Komissiyaning birinchi savoli qanday bo‘ladi?","o":["«Rahmat, a’lo»","«Qanchalik yaxshi? Qanday o‘lchadingiz?»","«Qaysi rang yoqadi?»","Savol bo‘lmaydi"],"a":1},"result":"Dalil so‘raladi.","why":"«Yaxshi» — baho emas. Sinov protokoli va «oldin — keyin» raqamlari ishonchli dalil.","more":"Har bir maqsadga kamida bitta o‘lchov qo‘ying."},
+   {"t":"Hamma narsa sotib olinadi","task":"<p>Loyiha: «Aqlli auditoriya». Ro‘yxatda eng qimmat panel, 4 ta kamera, 8 ta karnay. Xona — 20 o‘rinli seminar xonasi.</p>","predict":{"q":"Asosiy kamchilik?","o":["Kameralar kam","Talablar tahlilisiz ortiqcha yechim — texnik-iqtisodiy asoslash yo‘q","Panel rangi","Hech qanday kamchilik yo‘q"],"a":1},"result":"«Texnik yechim va asoslash» mezonida past ball.","why":"Yechim muammo va xona parametrlariga mos bo‘lishi, ortiqcha xarajat asoslanishi kerak.","more":"20-laboratoriya konfiguratori bilan minimal yetarli konfiguratsiyani toping."},
+   {"t":"Jamoaviy loyiha","task":"<p>3 kishilik jamoa. Himoyada faqat bittasi gapirdi, qolgan ikkitasi savolga javob bera olmadi.</p>","predict":{"q":"Baholashda nima bo‘lishi mumkin?","o":["Hammaga bir xil a’lo","Individual hissa so‘raladi va baholar farqlanishi mumkin","Loyiha bekor qilinadi","Hech narsa"],"a":1},"result":"Har bir a’zoning roli va hissasi tekshiriladi.","why":"Ish rejasida rollar aniq bo‘lishi va har bir a’zo o‘z qismini himoya qila olishi kerak.","more":"Taqdimotni qismlarga bo‘ling: muammo, yechim, demo, sinov — har biri bitta a’zoga."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq — loyihaning «yo‘l xaritasi». 1–5 sahifada tekshiriladi, 6–7 — loyiha ustida real ish.</p>
+
+  <h3>1-topshiriq. Pasport — yashil</h3>
+  <p>Generatorda <b>o‘z loyihangiz</b> pasportini (namunani emas!) barcha bandlari yashil holatga keltiring va jadvalni hisobotga qo‘ying. <span class="xp">+15 XP</span></p>
+
+  <h3>2-topshiriq. Rubrika — jamoa kelishuvi</h3>
+  <p>Jamoa bilan rubrikani o‘zgartiring (kamida bitta mezon qo‘shing yoki vaznlarni qayta taqsimlang), «Rubrikani tekshirish»dan o‘tkazing va o‘z-o‘zini baholang. Eng past baholi mezon bo‘yicha yaxshilash rejasini yozing. <span class="xp">+15 XP</span></p>
+
+  <h3>3-topshiriq. Loyiha bosqichlari</h3>
+  <div class="w-order" data-title="Bosqichlarni tartiblang" data-desc="Amaliy loyihaning to‘g‘ri ketma-ketligi."><script type="application/json">
+  ["Muammoni aniqlash va «oldin» holatini o‘lchash","SMART-maqsad va loyiha pasportini tuzish","Ish rejasi, rollar va xavflar jadvalini tayyorlash","Vositalarni tanlash va ulanish sxemasini chizish","Ulash, sozlash va sozlash bayonnomasini yozish","Sinov protokoli bo‘yicha tekshirish va «keyin» o‘lchovlari","Hisobot, qo‘llanma va taqdimotni tayyorlash","Himoya va komissiya savollariga javob"]
+  </script></div>
+
+  <h3>4-topshiriq. Hujjat va uning mazmuni</h3>
+  <div class="w-match" data-title="Juftlang"><script type="application/json">
+  [["Loyiha pasporti","Muammo, maqsad, vositalar, mezonlar, muddat — bir sahifada"],
+   ["Ish rejasi","Ishlar, mas’ullar va muddatlar"],
+   ["Xavflar jadvali","Ehtimoliy muammolar va zaxira choralari"],
+   ["Ulanish sxemasi","Qurilmalar, portlar va kabellar"],
+   ["Sozlash bayonnomasi","Sozlamalar qiymatlari va drayver versiyalari"],
+   ["Sinov protokoli","Talab, sinov qadami, kutilgan va haqiqiy natija"],
+   ["Foydalanuvchi qo‘llanmasi","Tizimni yoqish, ishlatish va o‘chirish bo‘yicha qisqa yo‘riqnoma"]]
+  </script></div>
+
+  <h3>5-topshiriq. Himoyaga tayyorgarlik</h3>
+  <div class="w-quiz" data-title="Taqdimot qoidalari"><script type="application/json">
+  [{"q":"5–7 daqiqalik himoyaning eng ko‘p vaqti nimaga ajratilishi kerak?","o":["Yechim va jonli demo","Nazariy kirish va ta’riflar","Jamoa a’zolarining tarjimai holi","Uskunalarning to‘liq texnik xususiyatlari"],"a":0,"e":"Komissiya natijani ko‘rmoqchi: nima qilindi va u qanday ishlaydi."},
+   {"q":"Slaydda ko‘rsatish uchun eng ishonchli dalil?","o":["«Oldin — keyin» raqamlari va sinov protokoli","«Juda yaxshi ishlaydi» degan gap","Uskuna reklamasi","Internetdan olingan rasm"],"a":0,"e":"O‘lchov natijasi — tekshirsa bo‘ladigan dalil."},
+   {"q":"Himoya auditoriyasida orqa qatordan o‘qilishi uchun slayd matni qanday bo‘lishi kerak?","o":["Yirik shrift, kam matn, yuqori kontrast","Mayda shrift, ko‘p matn","Och kulrang fonda och sariq matn","Butun hisobot slaydda"],"a":0,"e":"Siz texnik vositalar mutaxassisisiz — taqdimotingiz ham 4-6-8 qoidasiga mos bo‘lsin."},
+   {"q":"Komissiya javobini bilmaydigan savol berdi. To‘g‘ri yo‘l?","o":["Halol aytish, qanday aniqlash mumkinligini tushuntirish va keyin javob berishni taklif qilish","Taxmin qilib, ishonch bilan noto‘g‘ri javob berish","Savolni eshitmaganga olish","Mavzuni o‘zgartirish"],"a":0,"e":"Muhandislik halolligi va aniqlash usulini bilish — kompetensiya belgisi."}]
+  </script></div>
+
+  <h3>6-topshiriq. Loyihani amalga oshirish (mustaqil ta’lim vaqtida)</h3>
+  <ul class="checklist">
+    <li data-pts="2">«Oldin» o‘lchovlari foto/skrinshot bilan qayd etildi</li>
+    <li data-pts="2">Ulanish sxemasi chizildi va ulash bajarildi</li>
+    <li data-pts="2">Sozlash bayonnomasi to‘ldirildi (aniqlik, ovoz, kirishlar, drayver versiyalari)</li>
+    <li data-pts="2">Sinov protokoli: kamida 4 ta talab, har biri dalil bilan</li>
+    <li data-pts="2">Foydalanuvchi uchun 1 sahifalik qo‘llanma va profilaktika rejasi</li>
+  </ul>
+
+  <h3>7-topshiriq. Hamkasblar baholashi (peer review)</h3>
+  <p>Boshqa jamoa bilan pasport va rubrikalaringizni almashing. Ularning loyihasini sizning rubrikangiz bo‘yicha baholang va 3 ta «kuchli tomon» hamda 3 ta «yaxshilash taklifi»ni yozing. Olingan fikrlarga javob jadvalini tuzing: taklif → qabul qilindi / qilinmadi → sabab. <span class="xp">+20 XP</span></p>
+</section>
+
+<section class="sec" data-toc="Bajarish tartibi va hisobot" data-sub="Hisobot">
+  <h2>Bajarish tartibi va hisobot shakli</h2>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Mashg‘ulot va mustaqil ish bosqichlari."><script type="application/json">
+  ["Mavzuni tanlash va o‘qituvchi bilan kelishish","Loyiha pasporti va rubrikani tuzish","Ish rejasi va xavflar jadvalini tayyorlash","Vositalarni ulash va sozlash","Sinov protokoli bo‘yicha tekshirish","Hisobot va taqdimotni tayyorlash","Himoya"]
+  </script></div>
+  <p><b>Loyiha hisoboti</b> fayli: <code>Loyiha_Familiya(lar)_Guruh.pdf</code> (10–15 bet) va taqdimot <code>.pptx</code>. Tarkibi:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul, annotatsiya (5–7 gap), jamoa va rollar</li>
+    <li data-pts="2">Kirish: muammo, «oldin» o‘lchovlari, loyiha pasporti</li>
+    <li data-pts="2">Texnik yechim: talablar, hisob-kitoblar, vositalar tanlovi va texnik-iqtisodiy asoslash</li>
+    <li data-pts="2">Amalga oshirish: ulanish sxemasi, sozlash bayonnomasi, fotolar</li>
+    <li data-pts="2">Sinov: protokol, «oldin — keyin» jadvali va diagrammasi</li>
+    <li data-pts="1">Ekspluatatsiya: foydalanuvchi qo‘llanmasi, profilaktika kalendari, xavflar</li>
+    <li data-pts="1">Xulosa, cheklovlar, rivojlantirish; manbalar ro‘yxati</li>
+    <li data-pts="1">Taqdimot: 8–12 slayd, demo video (zaxira)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Juda keng mavzu («Universitetni raqamlashtirish»)</td><td>Hech narsa oxiriga yetmaydi</td><td>Bitta xona, bitta jarayon, o‘lchanadigan natija</td></tr>
+    <tr><td>«Oldin» holatini o‘lchamaslik</td><td>Natijani isbotlab bo‘lmaydi</td><td>Boshida raqam bilan qayd etish</td></tr>
+    <tr><td>Uskunalar ro‘yxati = loyiha</td><td>Asoslash va ishlash isboti yo‘q</td><td>Talab → hisob → tanlov → sinov zanjiri</td></tr>
+    <tr><td>Sinovni oxirgi kunga qoldirish</td><td>Muammoni tuzatishga vaqt yo‘q</td><td>Ish rejasida sinov va zaxira vaqti</td></tr>
+    <tr><td>Himoyada zaxirasiz demo</td><td>Texnik nosozlik — ball yo‘qotish</td><td>Adapter, fleshka, demo video, 10 daqiqa oldin sinov</td></tr>
+    <tr><td>Slaydlarga butun hisobotni yozish</td><td>O‘qib bo‘lmaydi, vaqt yetmaydi</td><td>Yirik shrift, sxema, raqamlar, demo</td></tr>
+    <tr><td>Rollarsiz jamoa</td><td>Bir kishi hammasini qiladi, qolganlar javob bera olmaydi</td><td>Ish rejasida aniq rollar, har biri o‘z qismini himoya qiladi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: komissiyaning «qiyin» savollari</h3>
+    <p>Himoya oxirida komissiya to‘rtta savol beradi. Eng kuchli, dalilga asoslangan javobni tanlang. <span class="xp">+50 XP</span></p>
+    <div class="w-quiz" data-title="Komissiya savollari"><script type="application/json">
+    [{"q":"«Nega 86 dyuymli panel emas, proyektor tanladingiz? Panel zamonaviyroq-ku.»","o":["«Xona uzunligi 11 m, matn uchun 6× qoidasi ~150″ tasvirni talab qiladi; 86″ panel orqa qatorga yetmaydi. Hisob va orqa qatordan olingan sinov surati — 5-slaydda.»","«Proyektor arzonroq edi.»","«Panel yoqmadi.»","«O‘qituvchi shunday dedi.»"],"a":0,"e":"Talab → hisob → dalil: ideal muhandislik javobi."},
+     {"q":"«Tizimingiz bir yildan keyin ham shunday ishlaydimi?»","o":["«Profilaktika kalendari tuzildi: filtr — oyiga, chang — chorakda; xizmat jurnali shakli va mas’ul belgilangan.»","«Albatta, hammasi yangi.»","«Bilmayman, kafolat bor.»","«Bu bizning vazifamiz emas.»"],"a":0,"e":"Ekspluatatsiya va profilaktika — loyihaning bir qismi."},
+     {"q":"«Onlayn ishtirokchilar ovozni yaxshi eshitganini qanday bilasiz?»","o":["«5 nafar onlayn ishtirokchi so‘rovnomasi: oldin o‘rtacha 2,2, keyin 4,4 ball; so‘rov shakli ilovada.»","«Hech kim shikoyat qilmadi.»","«Mikrofon qimmat.»","«Biz o‘zimiz eshitdik.»"],"a":0,"e":"O‘lchangan natija va metodika — ishonchli dalil."},
+     {"q":"«Loyihangizning asosiy cheklovi nima?»","o":["«Xonada parda yo‘q — kunduzi kontrast pasayadi; keyingi bosqichda parda yoki yorqinroq proyektor taklif qilamiz, taxminiy ta’siri hisoblangan.»","«Cheklovi yo‘q.»","«Hamma narsa mukammal.»","«Bilmayman.»"],"a":0,"e":"Cheklovlarni bilish va rivojlantirish yo‘lini ko‘rsatish — yetuklik belgisi."}]
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"SMART-maqsaddagi «M» nimani bildiradi?","o":["O‘lchanadigan (Measurable)","Zamonaviy (Modern)","Ko‘p (Many)","Ommaviy (Mass)"],"a":0,"e":"Natija raqam yoki aniq mezon bilan tekshiriladigan bo‘lishi kerak."},
+   {"q":"Sinov protokolining majburiy ustunlari qaysilar?","o":["Talab, sinov qadami, kutilgan natija, haqiqiy natija, xulosa","Faqat foto","Faqat narx","Faqat jamoa a’zolari"],"a":0,"e":"Kutilgan va haqiqiy natijani solishtirish — sinovning mohiyati."},
+   {"q":"Xavflar jadvalida har bir xavf uchun nima yoziladi?","o":["Ehtimoli, ta’siri va oldini olish/zaxira chorasi","Faqat xavf nomi","Jamoa a’zosining ismi","Uskuna narxi"],"a":0,"e":"Ehtimol va ta’sir ustuvorlikni, chora esa harakatni belgilaydi."},
+   {"q":"Rubrikada mezonlar vaznlari yig‘indisi odatda nechaga teng bo‘ladi?","o":["100","10","50","Ahamiyatsiz"],"a":0,"e":"100 ballik shkala foizga va 5 ballik bahoga oson o‘tkaziladi."},
+   {"q":"Himoya kuni jonli demo uchun eng yaxshi zaxira?","o":["Oldindan yozilgan demo video va skrinshotlar","Hech narsa","Faqat og‘zaki tushuntirish","Uskunani komissiyaga qoldirish"],"a":0,"e":"Texnik nosozlikda ham natijani ko‘rsatish imkoni saqlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Amaliy loyiha qanday bosqichlardan iborat va har birining natijasi nima?</summary><p>Tashabbus (muammo bayoni, pasport), rejalashtirish (ish rejasi, vositalar, xavflar), amalga oshirish (sxema, sozlash bayonnomasi), sinov (protokol, «oldin — keyin»), topshirish va himoya (hisobot, qo‘llanma, profilaktika rejasi, taqdimot).</p></details>
+    <details class="qa"><summary>SMART-maqsadga misol keltiring.</summary><p>«3 hafta ichida 214-auditoriyada orqa qatordan 24 pt matn o‘qilishini (3/3 kishi) va onlayn ovoz bahosini ≥ 4/5 ga yetkazish» — aniq, o‘lchanadigan, erishiladigan, dolzarb, muddatli.</p></details>
+    <details class="qa"><summary>Loyiha pasportida qaysi bandlar bo‘ladi?</summary><p>Nomi, muammo, SMART-maqsad, foydalanuvchilar, texnik vositalar, natija mezonlari, asosiy xavf va zaxira, muddat, jamoa.</p></details>
+    <details class="qa"><summary>Sinov protokoli nima uchun kerak?</summary><p>Har bir talab bajarilganini oldindan belgilangan mezon bo‘yicha xolis tekshirish va dalil bilan hujjatlash uchun.</p></details>
+    <details class="qa"><summary>Texnik vositalar tanlovini qanday asoslaysiz?</summary><p>Talablar (xona, kontent, foydalanuvchilar) → hisob-kitob (4-6-8, yorqinlik, ovoz qamrovi, ulanishlar) → muqobillar solishtiruvi → minimal yetarli va xarajat jihatdan oqilona yechim.</p></details>
+    <details class="qa"><summary>Rubrika qanday tuziladi?</summary><p>5–8 mezon (muammo, yechim, amalga oshirish, sinov, hujjatlar, himoya), har biriga vazn (jami 100) va darajalar tavsifi (a’lo, yaxshi, qoniqarli); baholovchi va talaba uchun oldindan ma’lum bo‘ladi.</p></details>
+    <details class="qa"><summary>Himoya taqdimoti qanday tuziladi?</summary><p>Muammo (raqam bilan) → yechim va asoslar → jonli demo → sinov natijalari → xulosa va rivojlantirish; 5–7 daqiqa, yirik shrift, zaxira video.</p></details>
+    <details class="qa"><summary>Loyihaning ekspluatatsiya qismiga nimalar kiradi?</summary><p>Foydalanuvchi qo‘llanmasi, profilaktika kalendari, xizmat ko‘rsatish jurnali shakli, mas’ul shaxs, xavflar va zaxira choralari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy texnik vositalardan foydalanish bo‘yicha kompleks amaliy loyiha va taqdimot»</b> (8 soat). Variantingizdagi mavzu bo‘yicha (yoki o‘qituvchi bilan kelishilgan o‘z mavzuingiz) to‘liq loyihani bajaring: pasport, reja, rubrika, amalga oshirish, sinov protokoli, hisobot va himoya taqdimoti. Real uskuna yetishmasa, mavjud vositalar bilan ishlaydigan «pilot» qismini amalga oshiring, qolganini hisob-kitob va sxema bilan asoslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq (loyiha mavzusi)"><script type="application/json">
+  ["«Aqlli auditoriya»: bitta tugma bilan yoqiladigan AV-tizim va o‘qituvchi uchun qo‘llanma.","Gibrid seminar xonasi: zal + onlayn ishtirokchilar uchun ovoz va kamera yechimi.","Kafedra uchun videokonferensiya burchagi: 2–4 kishilik majlislar.","Kompyuter sinfi uchun profilaktika va diagnostika tizimi (kalendar, jurnal, skriptlar).","Dekanat uchun hujjatlarni raqamlashtirish punkti (skaner/MFP, nomlash qoidalari, arxiv).","Kichik ofis texnik vositalar majmuasi va texnik-iqtisodiy asoslash.","Mobil AV-to‘plam: istalgan xonada 10 daqiqada dars/tadbir o‘tkazish uchun.","Video-dars yozish burchagi: kamera, mikrofon, yorug‘lik, ekran yozuvi.","Inklyuziv auditoriya: eshitish va ko‘rishi zaif talabalar uchun texnik yechimlar.","Maktab sinfi uchun interaktiv dars to‘plami (panel yoki proyektor + hujjat kamerasi).","Kutubxona multimedia zali: guruh ishlari uchun bir nechta displey va simsiz taqdimot.","Talabalar turar joyi o‘quv xonasi: umumiy foydalanish uchun kompyuter, printer va Wi‑Fi tartibi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq) — rubrika konstruktoridagi asosiy toifalar bilan mos</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Muammo tahlili, SMART-maqsad, loyiha pasporti</td><td>1</td></tr>
+    <tr><td>Texnik yechim, hisob-kitoblar va asoslash; amalga oshirish (ishlaydigan qism)</td><td>2</td></tr>
+    <tr><td>Sinov protokoli va «oldin — keyin» natijalari</td><td>1</td></tr>
+    <tr><td>Hisobot, qo‘llanma, taqdimot va himoya</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Muammodan boshlang</b>Bitta xona, bitta jarayon, raqam bilan o‘lchangan «oldin» holati.</div>
+    <div><b>SMART-maqsad</b>Aniq, o‘lchanadigan, erishiladigan, dolzarb, muddatli.</div>
+    <div><b>Talab → hisob → tanlov</b>Vositalar «yoqqani» uchun emas, hisob-kitob natijasida tanlanadi.</div>
+    <div><b>Sinov protokoli</b>Kutilgan natija oldindan yoziladi; dalil — foto, skrinshot, so‘rovnoma.</div>
+    <div><b>Rubrika</b>Mezonlar va vaznlar hammaga oldindan ma’lum — baholash xolis bo‘ladi.</div>
+    <div><b>Zaxira reja</b>Adapter, demo video, hotspot — himoya kuni texnika sizni yengmasin.</div>
+    <div><b>Kursning yakuni</b>Ulash, sozlash, diagnostika, profilaktika va kompleks foydalanish — endi bitta tizimli ko‘nikma.</div>
+  </div>
+</section>

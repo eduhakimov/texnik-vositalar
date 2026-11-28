@@ -1,0 +1,523 @@
+<!--meta
+{
+  "lead": "Kompyuter do‘konidagi «yig‘ilgan PK» narx yorlig‘ida qisqartmalar to‘lib ketgan: «8C/16T, 32GB DDR5, 1TB NVMe, RTX…, 750W 80+ Gold». Bu darsda ana shu «shifr»ni ochamiz: kompyuter qanday bloklardan tuzilgani, ular bir-biri bilan qanday «gaplashishi», har bir komponent nima uchun javob berishi va nega montajchiga bir xil, o‘yinchiga boshqa xil, buxgalterga esa uchinchi xil kompyuter kerakligini bilib olasiz. Oxirida simulyatorda byudjetga mos kompyuterni o‘zingiz yig‘asiz.",
+  "goals": [
+    "zamonaviy kompyuterning blok-sxemasini chizib, asosiy komponentlar va ularni bog‘lovchi shinalarni ko‘rsata olasiz",
+    "kompyuter yoqilganidan dastur ishga tushguncha ma’lumot qaysi komponentlar orqali o‘tishini tushuntira olasiz",
+    "protsessor, operativ xotira, doimiy xotira, saqlash qurilmalari, videoadapter va quvvat blokining vazifalari va asosiy ko‘rsatkichlarini ayta olasiz",
+    "komponentlarning mosligini (soket, xotira turi, quvvat zaxirasi) tekshira olasiz",
+    "vazifa va byudjetga mos kompyuter konfiguratsiyasini yig‘ib, uni asoslay olasiz",
+    "ish stansiyasi, noutbuk va monoblokni xususiyatlari bo‘yicha solishtirib, vaziyatga mosini tanlay olasiz"
+  ],
+  "z": "PK ichiga bir qarash",
+  "pyto": "Bugungi «quti» — tizim bloki! Ichini ochganda qo‘rqmang: hamma narsa mantiqiy joylashgan. Sxemadagi har bir blokni bosib ko‘ring, so‘ng konfiguratorda o‘z kompyuteringizni yig‘ing. Diqqat: men moslikni tekshiraman — noto‘g‘ri soketni kechirmayman!"
+}
+-->
+<style>
+  .m02-svg text{font-family:var(--f-body)}
+  .m02-svg .t{fill:var(--text)} .m02-svg .m{fill:var(--muted)}
+</style>
+<div class="hook"><b class="q">Kompyuterning «miyasi» qayerda?</b><p>Ko‘pchilik «protsessor» deb javob beradi. To‘g‘ri, lekin to‘liq emas. Protsessor juda tez o‘ylaydi, ammo xotirasi juda kichik; disk ko‘p narsani eslaydi, ammo sekin; videokarta rasm chizishda ustasi, ammo boshqa ishga noqulay. Kompyuter — bu <b>jamoa</b>, va jamoaning tezligi eng sekin a’zosiga bog‘liq. Bugun shu jamoa a’zolari bilan tanishamiz va ularni to‘g‘ri tanlashni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Protsessor (CPU)","d":"Dastur buyruqlarini bajaruvchi va boshqa qurilmalarni boshqaruvchi markaziy mikrosxema. Ko‘rsatkichlari: yadrolar, oqimlar, chastota, kesh, TDP."},
+   {"t":"Yadro va oqim (core, thread)","d":"Yadro — protsessor ichidagi mustaqil hisoblash bloki. Oqim — yadro bir vaqtda yuritadigan buyruqlar ketma-ketligi (masalan, 8 yadro / 16 oqim)."},
+   {"t":"Operativ xotira (RAM)","d":"Ishlayotgan dastur va ma’lumotlar turadigan tez, lekin energiyaga bog‘liq xotira: kompyuter o‘chsa, tozalanadi."},
+   {"t":"Doimiy xotira (ROM / flash)","d":"Elektr o‘chganda ham saqlanadigan xotira. Masalan, ona platadagi UEFI (BIOS) mikrodasturi joylashgan flash-mikrosxema."},
+   {"t":"SSD va HDD","d":"Saqlash qurilmalari. HDD — aylanuvchi magnit disklar va o‘qish kallagi; SSD — harakatlanuvchi qismsiz flash-xotira, ancha tez."},
+   {"t":"NVMe","d":"SSD ni PCI Express shinasi orqali ulash protokoli. SATA ulanishdagi SSD dan bir necha barobar tez ishlaydi."},
+   {"t":"Videoadapter (GPU)","d":"Tasvirni hisoblab monitorga chiqaruvchi qurilma. Integrallashgan (protsessor ichida) yoki diskret (alohida karta, o‘z video xotirasi bilan) bo‘ladi."},
+   {"t":"Ona plata (motherboard)","d":"Barcha komponentlar o‘rnatiladigan va o‘zaro bog‘lanadigan asosiy plata: soket, xotira slotlari, PCIe, M.2, portlar, chipset."},
+   {"t":"Shina (bus) va PCIe","d":"Komponentlar orasida ma’lumot uzatuvchi yo‘l. PCI Express — videokarta, NVMe SSD va kengaytirish platalari ulanadigan tezkor shina."},
+   {"t":"Quvvat bloki (PSU)","d":"Rozetkadagi o‘zgaruvchan tokni komponentlar uchun kerakli o‘zgarmas kuchlanishlarga aylantiradi. Asosiy ko‘rsatkichi — quvvat (Vt) va FIK."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tuzilishi va bog‘lanish" data-sub="2.1-mavzu">
+  <h2>Zamonaviy kompyuterlarning tuzilishi, asosiy komponentlari va ularning o‘zaro bog‘lanishi o‘rganiladi</h2>
+  <p class="lead-p">Oshxonani tasavvur qiling: <b>oshpaz</b> (protsessor) tez ishlaydi, lekin faqat <b>stol</b> (operativ xotira) ustidagi mahsulot bilan; mahsulot <b>omborda</b> (disk) saqlanadi; tayyor taom <b>ofitsiant</b> (videokarta va portlar) orqali mehmonga (monitor, karnay) chiqadi; hammasi bitta <b>oshxona binosida</b> (ona plata) joylashgan va <b>elektr</b> (quvvat bloki) bilan ta’minlanadi. Stol kichik bo‘lsa, oshpaz omborga tez-tez yuguradi — kompyuter «qotadi».</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Kompyuter tizimi</strong> — axborotni dastur asosida avtomatik qayta ishlaydigan apparat (protsessor, xotira, saqlash, kiritish-chiqarish qurilmalari, shinalar) va dasturiy (mikrodastur, operatsion tizim, ilovalar) vositalarning yagona majmui.</p></div>
+
+  <h3>Fon Neyman tamoyillari — bugun ham asos</h3>
+  <p>1940-yillarda matematik Jon fon Neyman va hamkasblari tavsiflagan arxitektura g‘oyalari deyarli barcha zamonaviy kompyuterlarda saqlanib qolgan: <b>dastur va ma’lumotlar bitta xotirada</b> saqlanadi; buyruqlar <b>ketma-ket</b> (navbat bilan) bajariladi; kompyuter <b>arifmetik-mantiqiy qurilma, boshqaruv qurilmasi, xotira, kiritish va chiqarish qurilmalari</b>dan iborat. Bugungi protsessorda ALU va boshqaruv qurilmasi bitta kristallda, ko‘p nusxada (yadrolar) joylashgan, xolos.</p>
+
+  <figure class="fig">
+    <svg class="m02-svg" viewBox="0 0 720 300" role="img" aria-label="Kompyuter blok-sxemasi">
+      <defs><marker id="m02-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker></defs>
+      <g stroke="#7C3AED" stroke-width="2.5" fill="none" marker-end="url(#m02-ar)">
+        <path d="M300 95 L210 95"/><path d="M210 115 L300 115"/>
+        <path d="M420 95 L510 95"/><path d="M510 115 L420 115"/>
+        <path d="M360 140 L360 175"/><path d="M340 175 L340 140"/>
+        <path d="M410 205 L515 205"/><path d="M290 205 L195 205"/>
+        <path d="M600 135 L600 250"/>
+      </g>
+      <g font-size="13" text-anchor="middle">
+        <rect x="300" y="60" width="120" height="80" rx="12" fill="rgba(109,40,217,.14)" stroke="#7C3AED" stroke-width="2"/><text class="t" x="360" y="92" font-weight="700">Protsessor</text><text class="m" x="360" y="110" font-size="11">yadrolar, kesh</text><text class="m" x="360" y="125" font-size="11">(+ integral GPU)</text>
+        <rect x="90" y="70" width="120" height="60" rx="12" fill="rgba(2,132,199,.12)" stroke="#0284C7"/><text class="t" x="150" y="97">Operativ xotira</text><text class="m" x="150" y="114" font-size="11">DDR4 / DDR5</text>
+        <rect x="510" y="70" width="140" height="65" rx="12" fill="rgba(234,88,12,.12)" stroke="#EA580C"/><text class="t" x="580" y="96">Videokarta (GPU)</text><text class="m" x="580" y="113" font-size="11">PCIe x16, VRAM</text>
+        <rect x="290" y="175" width="120" height="60" rx="12" fill="rgba(5,150,105,.12)" stroke="#059669"/><text class="t" x="350" y="201">Chipset</text><text class="m" x="350" y="218" font-size="11">USB, SATA, tarmoq</text>
+        <rect x="75" y="180" width="120" height="55" rx="12" fill="rgba(202,138,4,.14)" stroke="#CA8A04"/><text class="t" x="135" y="204">SSD / HDD</text><text class="m" x="135" y="221" font-size="11">NVMe, SATA</text>
+        <rect x="515" y="180" width="70" height="50" rx="10" fill="rgba(219,39,119,.12)" stroke="#DB2777"/><text class="t" x="550" y="210" font-size="12">USB</text>
+        <rect x="560" y="250" width="100" height="36" rx="10" fill="rgba(100,116,139,.15)" stroke="#64748B"/><text class="t" x="610" y="273" font-size="12">Monitor</text>
+        <text class="m" x="255" y="85" font-size="10.5">xotira kanali</text>
+        <text class="m" x="465" y="85" font-size="10.5">PCIe</text>
+        <text class="m" x="250" y="197" font-size="10.5">SATA/M.2</text>
+        <text class="m" x="465" y="197" font-size="10.5">periferiya</text>
+        <text class="m" x="378" y="160" font-size="10.5" text-anchor="start">DMI / PCIe</text>
+        <rect x="20" y="255" width="150" height="34" rx="10" fill="rgba(220,38,38,.1)" stroke="#DC2626"/><text class="t" x="95" y="277" font-size="12">Quvvat bloki → hammaga</text>
+      </g>
+    </svg>
+    <figcaption><b>2.1-rasm.</b> Zamonaviy PK ning soddalashtirilgan blok-sxemasi (ona plata — barcha bloklarni bog‘lovchi asos)</figcaption>
+  </figure>
+
+  <p>Zamonaviy kompyuterda xotira kontrolleri va asosiy PCIe yo‘llari to‘g‘ridan-to‘g‘ri <b>protsessor ichida</b> joylashgan: RAM, videokarta va asosiy NVMe disk eng qisqa yo‘l bilan protsessorga ulanadi. Kamroq tezlik talab qiladigan qurilmalar (qo‘shimcha disklar, USB, ovoz, tarmoq) esa <b>chipset</b> orqali ulanadi. Shu sababli ona platadagi M.2 slotlar ham, USB portlar ham «teng» emas — qaysi biri protsessorga, qaysi biri chipsetga ulangani qo‘llanmada ko‘rsatiladi.</p>
+
+  <h3>Interaktiv anatomiya: bloklarni bosing, so‘ng «Yoqish»ni sinang</h3>
+  <p>Har bir komponentni bosib, uning vazifasi va asosiy ko‘rsatkichlarini o‘qing. «Yoqish jarayoni» tugmasi kompyuter quvvat tugmasi bosilganidan to ish stoli paydo bo‘lguncha nima sodir bo‘lishini qadamma-qadam ko‘rsatadi.</p>
+
+  <div class="card" id="m02-anat">
+    <style>
+      #m02-anat svg{width:100%;height:auto;display:block}
+      #m02-anat .m02-p{cursor:pointer}
+      #m02-anat .m02-p rect{stroke-width:2;transition:fill .25s,stroke-width .25s}
+      #m02-anat .m02-p.on rect{stroke-width:4;fill:rgba(251,191,36,.35)}
+      #m02-anat .m02-p text{font:600 12px var(--f-body);fill:var(--text);pointer-events:none}
+      #m02-anat .m02-box{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);min-height:92px}
+      #m02-anat .m02-box p{margin:.35rem 0 0}
+      #m02-anat .m02-st{font:600 .85rem var(--f-mono);color:var(--muted);margin-left:auto}
+      #m02-anat .row,#m02-pc .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    </style>
+    <h4 style="margin-top:0">:ik-kompyuter: Tizim bloki ichida</h4>
+    <svg viewBox="0 0 700 330" aria-label="Ona plata va komponentlar">
+      <rect x="10" y="10" width="560" height="310" rx="16" fill="rgba(5,150,105,.08)" stroke="#059669" stroke-dasharray="6 5"/>
+      <text x="22" y="30" font-size="11" style="fill:var(--muted)">ona plata</text>
+      <g class="m02-parts"></g>
+    </svg>
+    <div class="m02-box"><b class="m02-t">Komponentni tanlang</b><p class="m02-d">Sxemadagi istalgan blokni bosing.</p></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sm primary m02-boot" type="button">:ik-ijro: Yoqish jarayoni</button>
+      <button class="btn sm m02-next" type="button">Keyingi qadam ▶</button>
+      <span class="m02-st"></span>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-anat'); if(!w) return;
+    var P={
+      psu:{x:585,y:200,w:105,h:120,c:'#DC2626',n:'Quvvat bloki (PSU)',d:'220 V o‘zgaruvchan tokni +12 V, +5 V, +3,3 V o‘zgarmas kuchlanishlarga aylantiradi. Ko‘rsatkichlari: quvvat (Vt), FIK sertifikati (80 PLUS), himoyalar. Zaif PSU — tasodifiy o‘chishlar va «qotish» sababi.'},
+      cpu:{x:230,y:40,w:130,h:95,c:'#7C3AED',n:'Protsessor (CPU) va sovutgich',d:'Buyruqlarni bajaradi. Ko‘rsatkichlari: yadrolar/oqimlar, bazaviy va turbo chastota (GGs), kesh (MB), TDP (Vt), soket turi. Ustidagi sovutgich issiqlikni olib ketadi.'},
+      ram:{x:385,y:35,w:60,h:150,c:'#0284C7',n:'Operativ xotira (RAM)',d:'Ishlayotgan dasturlar shu yerda turadi. Ko‘rsatkichlari: hajm (GB), turi (DDR4/DDR5), chastota (MT/s), kanallar (2 ta modul — ikki kanalli rejim tezroq).'},
+      uefi:{x:30,y:40,w:120,h:55,c:'#64748B',n:'UEFI (BIOS) flash-xotirasi',d:'Ona platadagi doimiy xotira. Yoqilganda birinchi ishga tushadi: qurilmalarni tekshiradi (POST), sozlamalarni o‘qiydi va OT yuklovchisini topadi.'},
+      m2:{x:200,y:165,w:150,h:40,c:'#CA8A04',n:'M.2 NVMe SSD',d:'PCIe orqali ulangan tezkor disk: OT va dasturlar shu yerda. Elektr o‘chsa ham ma’lumot saqlanadi. Ko‘rsatkichlari: hajm, o‘qish/yozish tezligi (MB/s), PCIe avlodi, resurs (TBW).'},
+      gpu:{x:30,y:230,w:330,h:50,c:'#EA580C',n:'Videokarta (PCIe x16)',d:'Tasvirni hisoblaydi va monitorga yuboradi; 3D, montaj effektlari va SI hisoblarini tezlashtiradi. Ko‘rsatkichlari: video xotira (GB), unumdorlik, quvvat (Vt), chiqishlar (HDMI, DisplayPort).'},
+      chip:{x:390,y:220,w:110,h:55,c:'#059669',n:'Chipset',d:'Protsessor va «sekinroq» qurilmalar o‘rtasidagi ko‘prik: USB, SATA portlar, qo‘shimcha M.2, tarmoq, ovoz kontrollerlari shu orqali ishlaydi.'},
+      io:{x:470,y:40,w:85,h:150,c:'#DB2777',n:'Orqa panel portlari (I/O)',d:'USB-A/USB-C, HDMI/DisplayPort (integral GPU uchun), Ethernet (RJ-45), audio uyalari, Wi-Fi antennalari. Periferiya shu yerga ulanadi (3-ma’ruza).'},
+      sata:{x:30,y:120,w:150,h:85,c:'#8B5CF6',n:'SATA HDD / SSD',d:'SATA kabel orqali ulangan disklar. HDD — katta hajm, arzon, sekin (aylanuvchi plastinalar); SATA SSD — HDD dan tez, lekin NVMe dan sekinroq. Arxiv va fayllar uchun qulay.'}
+    };
+    var B=[
+      ['psu','Quvvat tugmasi bosildi: PSU ishga tushib, barcha komponentlarga kuchlanish beradi va «quvvat yaxshi» signalini yuboradi.'],
+      ['cpu','Protsessor uyg‘onadi va birinchi buyruqni doimiy xotiradagi manzildan oladi.'],
+      ['uefi','UEFI (BIOS) mikrodasturi POST testini o‘tkazadi: protsessor, xotira, videokarta, disklar bormi va ishlayaptimi.'],
+      ['ram','Operativ xotira tekshiriladi va ishga tayyorlanadi. Muammo bo‘lsa — signal tovushlari yoki indikator chiroqlari.'],
+      ['m2','UEFI yuklash tartibiga ko‘ra diskdan OT yuklovchisini topadi; OT yadrosi diskdan RAM ga o‘qiladi.'],
+      ['cpu','Protsessor RAM dagi OT kodini bajaradi: drayverlar yuklanadi, xizmatlar ishga tushadi.'],
+      ['chip','Chipset orqali USB, tarmoq, ovoz qurilmalari ishga tushiriladi — klaviatura va sichqoncha ishlay boshlaydi.'],
+      ['gpu','Videokarta ish stoli tasvirini hisoblab, monitorga yuboradi. Kompyuter tayyor!']
+    ];
+    var NS='http://www.w3.org/2000/svg', g=w.querySelector('.m02-parts'), el={};
+    Object.keys(P).forEach(function(k){
+      var p=P[k], gg=document.createElementNS(NS,'g'); gg.setAttribute('class','m02-p'); gg.setAttribute('tabindex','0');
+      var r=document.createElementNS(NS,'rect'); r.setAttribute('x',p.x); r.setAttribute('y',p.y); r.setAttribute('width',p.w); r.setAttribute('height',p.h); r.setAttribute('rx',10); r.setAttribute('stroke',p.c); r.setAttribute('fill','rgba(127,127,127,.08)');
+      var t=document.createElementNS(NS,'text'); t.setAttribute('x',p.x+p.w/2); t.setAttribute('y',p.y+p.h/2+4); t.setAttribute('text-anchor','middle');
+      t.textContent=p.n.split(' (')[0].replace(' va sovutgich','');
+      gg.appendChild(r); gg.appendChild(t); g.appendChild(gg); el[k]=gg;
+      function sel(){ step=-1; show(k,p.d); w.querySelector('.m02-st').textContent=''; }
+      gg.addEventListener('click',sel);
+      gg.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sel(); } });
+    });
+    function show(k,d){
+      Object.keys(el).forEach(function(x){ el[x].classList.toggle('on',x===k); });
+      w.querySelector('.m02-t').textContent=P[k].n; w.querySelector('.m02-d').textContent=d;
+    }
+    var step=-1, tm=null;
+    function go(i){ step=i; var b=B[i]; show(b[0],(i+1)+'-qadam. '+b[1]); w.querySelector('.m02-st').textContent=(i+1)+' / '+B.length; }
+    w.querySelector('.m02-next').addEventListener('click',function(){ if(tm){clearInterval(tm);tm=null;} go(step+1>=B.length?0:step+1); });
+    w.querySelector('.m02-boot').addEventListener('click',function(){
+      if(tm){ clearInterval(tm); tm=null; }
+      go(0); tm=setInterval(function(){ if(step>=B.length-1){ clearInterval(tm); tm=null; return; } go(step+1); },2200);
+    });
+  })();
+  </script>
+
+  <div class="w-order" data-title="Yoqish jarayoni tartibi" data-desc="Simulyatorni ko‘rgach, bosqichlarni xotiradan tartiblang."><script type="application/json">
+  ["Quvvat bloki komponentlarga kuchlanish beradi","Protsessor UEFI mikrodasturini bajara boshlaydi","POST: qurilmalar tekshiriladi","Yuklash tartibi bo‘yicha disk topiladi","OT yadrosi diskdan operativ xotiraga yuklanadi","Drayverlar yuklanadi va ish stoli monitorda paydo bo‘ladi"]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 2.1-mavzu"><script type="application/json">
+  [{"s":"Fon Neyman arxitekturasida dastur va ma’lumotlar bitta xotirada saqlanadi.","a":true,"e":"Bu — fon Neyman tamoyillarining asosiysi."},
+   {"s":"Zamonaviy kompyuterda xotira kontrolleri odatda protsessor ichida joylashgan.","a":true,"e":"Shu sababli RAM protsessorga eng qisqa yo‘l bilan ulanadi."},
+   {"s":"Kompyuter yoqilganda birinchi bo‘lib operatsion tizim ishga tushadi.","a":false,"e":"Avval ona platadagi UEFI (BIOS) mikrodasturi ishga tushadi va POST o‘tkazadi; OT keyin yuklanadi."},
+   {"s":"Chipset USB, SATA va boshqa periferiya kontrollerlarini protsessor bilan bog‘laydi.","a":true,"e":"Chipset — protsessor va «sekinroq» qurilmalar o‘rtasidagi ko‘prik."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Komponentlar vazifasi" data-sub="2.2-mavzu">
+  <h2>Protsessor, operativ xotira, doimiy xotira, saqlash qurilmalari, videoadapter va boshqa komponentlarning vazifalari tahlil qilinadi</h2>
+  <p class="lead-p">Endi har bir «jamoa a’zosi»ning pasportini ochamiz. Har bir komponent uchun uchta savol: <b>nima qiladi?</b>, <b>qaysi ko‘rsatkichlari muhim?</b>, <b>yetishmasa nima bo‘ladi?</b></p>
+
+  <div class="tabs">
+    <div class="tab" data-label="Protsessor">
+      <p><b>Vazifasi:</b> dastur buyruqlarini bajarish, hisoblash va boshqa qurilmalarni boshqarish.</p>
+      <ul>
+        <li><b>Yadrolar / oqimlar</b> — parallel ish: video eksport, 3D render, kompilyatsiya ko‘p yadroni yaxshi ko‘radi; oddiy ofis ishi uchun 4–6 yadro yetarli.</li>
+        <li><b>Chastota (GGs)</b> — bir soniyadagi taktlar soni; bitta yadroning tezligiga ta’sir qiladi. Bazaviy va turbo (eng yuqori) chastota farqlanadi.</li>
+        <li><b>Kesh (L1, L2, L3)</b> — protsessor ichidagi juda tez, kichik xotira; RAM ga murojaatlarni kamaytiradi.</li>
+        <li><b>TDP (Vt)</b> — issiqlik va quvvat ko‘rsatkichi: sovutgich va quvvat bloki tanlashga ta’sir qiladi.</li>
+        <li><b>Soket</b> — ona platadagi uya turi; protsessor faqat mos soketga o‘rnatiladi.</li>
+        <li><b>Integral grafika</b> — protsessor ichidagi GPU: alohida karta bo‘lmasa ham monitorga tasvir chiqadi. Ba’zi protsessorlarda u yo‘q!</li>
+      </ul>
+      <p><b>Yetishmasa:</b> eksport soatlab cho‘ziladi, ko‘p dastur ochilganda hammasi sekinlashadi.</p>
+    </div>
+    <div class="tab" data-label="Operativ xotira">
+      <p><b>Vazifasi:</b> ishlayotgan OT, dasturlar va ochiq fayllar uchun tezkor «ish stoli». Energiyaga bog‘liq: elektr o‘chsa, tozalanadi.</p>
+      <ul>
+        <li><b>Hajm</b> — taxminiy mo‘ljal: oddiy ofis va brauzer uchun 8–16 GB, montaj va dizayn uchun 32 GB va undan ko‘p.</li>
+        <li><b>Turi</b> — DDR4 yoki DDR5; ular bir-biriga mos emas (ulagich kaliti boshqa joyda). Ona plata qaysi turini qo‘llashini tekshiring.</li>
+        <li><b>Chastota (MT/s) va kechikish</b> — tezlik ko‘rsatkichlari.</li>
+        <li><b>Kanallar</b> — 2 ta bir xil modul (2×8 GB) bitta 16 GB moduldan odatda tezroq ishlaydi (ikki kanalli rejim).</li>
+      </ul>
+      <p><b>Yetishmasa:</b> OT ma’lumotni diskka «surib» chiqaradi (almashtirish fayli) — kompyuter keskin sekinlashadi.</p>
+    </div>
+    <div class="tab" data-label="Doimiy xotira">
+      <p><b>Vazifasi:</b> elektr o‘chganda ham o‘chmaydigan, odatda faqat o‘qiladigan yoki kamdan-kam yangilanadigan xotira. Kompyuterda bu birinchi navbatda <b>UEFI (BIOS) mikrodasturi</b> saqlanadigan flash-mikrosxema.</p>
+      <ul>
+        <li>UEFI qurilmalarni tekshiradi (POST), sozlamalarni saqlaydi (yuklash tartibi, vaqt, xotira chastotasi).</li>
+        <li>Mikrodastur ishlab chiqaruvchi tomonidan yangilanishi mumkin — yangi protsessorlarni qo‘llash yoki xatolarni tuzatish uchun.</li>
+        <li>Printer, router, monitor va SSD ichida ham o‘z doimiy xotirasi va mikrodasturi bor.</li>
+      </ul>
+      <div class="callout warn"><span class="ct">Diqqat</span><p>UEFI yangilash paytida elektr uzilsa, ona plata ishga tushmay qolishi mumkin. Yangilashni faqat ishlab chiqaruvchi yo‘riqnomasi bo‘yicha va uzluksiz quvvat bilan bajaring.</p></div>
+    </div>
+    <div class="tab" data-label="Saqlash qurilmalari">
+      <p><b>Vazifasi:</b> OT, dasturlar va fayllarni uzoq muddat saqlash.</p>
+      <ul>
+        <li><b>HDD</b> — magnit plastinalar va kallak; katta hajm arzon, lekin sekin va zarbaga sezgir. Arxiv va zaxira nusxalar uchun.</li>
+        <li><b>SATA SSD</b> — flash-xotira; SATA interfeysi tezligi bilan cheklangan.</li>
+        <li><b>NVMe SSD (M.2)</b> — PCIe orqali; PCIe avlodi (3.0, 4.0, 5.0) oshgan sari tezlik ham ortadi.</li>
+        <li><b>Ko‘rsatkichlar:</b> hajm (GB/TB), ketma-ket va tasodifiy o‘qish/yozish tezligi, yozish resursi (TBW), kafolat.</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Videoadapter">
+      <p><b>Vazifasi:</b> tasvirni hisoblash va chiqarish; zamonaviy GPU minglab sodda yadrolari tufayli 3D, video kodlash, SI hisoblarini ham tezlashtiradi.</p>
+      <ul>
+        <li><b>Integrallashgan</b> — protsessor ichida, umumiy RAM dan foydalanadi; ofis, video ko‘rish, oddiy montaj uchun yetarli.</li>
+        <li><b>Diskret</b> — alohida karta, o‘z video xotirasi (VRAM) bilan; 3D, o‘yin, murakkab effektlar, SI uchun.</li>
+        <li><b>Ko‘rsatkichlar:</b> VRAM hajmi (GB), unumdorlik, quvvat iste’moli (Vt), chiqishlar (HDMI, DisplayPort), qo‘llaydigan video kodeklar.</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Boshqa komponentlar">
+      <ul>
+        <li><b>Ona plata</b> — soket, chipset, xotira slotlari soni, M.2 va PCIe slotlar, portlar. O‘lcham standartlari: ATX, micro-ATX, mini-ITX (korpusga moslik!).</li>
+        <li><b>Quvvat bloki</b> — barcha komponentlar iste’molidan zaxira bilan (odatda 20–40 %) tanlanadi; sifatli PSU tizimni himoya qiladi.</li>
+        <li><b>Sovutish tizimi</b> — havo (radiator + ventilyator) yoki suyuqlik; korpus ichida havo oqimi muhim.</li>
+        <li><b>Korpus</b> — o‘lcham, havo aylanishi, chang filtrlari, old paneldagi portlar.</li>
+        <li><b>Tarmoq va ovoz</b> — odatda ona plataga o‘rnatilgan: Ethernet, Wi-Fi/Bluetooth moduli, audiokodek.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Xotira iyerarxiyasi: tezlik va hajm teskari bog‘liq</h3>
+  <div class="table-wrap"><div class="cap">2.1-jadval. Xotira turlari (qiymatlar taxminiy, faqat tartibni ko‘rsatish uchun)</div>
+  <table><thead><tr><th>Daraja</th><th>Odatiy hajm</th><th>Tezlik</th><th>Elektr o‘chsa</th></tr></thead><tbody>
+    <tr><td>Protsessor registrlari va L1/L2 kesh</td><td>baytlar – megabaytlar</td><td>eng tez (nanosoniyaning bir qismi)</td><td>yo‘qoladi</td></tr>
+    <tr><td>L3 kesh</td><td>o‘nlab MB</td><td>juda tez</td><td>yo‘qoladi</td></tr>
+    <tr><td>Operativ xotira (RAM)</td><td>8–128 GB</td><td>tez (o‘nlab nanosoniya)</td><td>yo‘qoladi</td></tr>
+    <tr><td>NVMe SSD</td><td>0,5–4 TB</td><td>bir necha GB/s gacha</td><td>saqlanadi</td></tr>
+    <tr><td>SATA SSD</td><td>0,25–4 TB</td><td>~550 MB/s gacha (SATA chegarasi)</td><td>saqlanadi</td></tr>
+    <tr><td>HDD</td><td>1–20+ TB</td><td>~100–250 MB/s (ketma-ket o‘qish)</td><td>saqlanadi</td></tr>
+  </tbody></table></div>
+  <p>Fayl nusxalash vaqtini o‘zingiz baholang: 20 GB video loyiha HDD dan (~150 MB/s) taxminan <code>20 000 / 150 ≈ 133 s</code>, NVMe SSD dan (~3000 MB/s) esa <code>≈ 7 s</code> da o‘qiladi. Real tezlik fayl turi, to‘lganlik va harorat bilan farq qiladi, lekin tartib aynan shunday.</p>
+
+  <h3>Simulyator: byudjetga mos kompyuter konfiguratori</h3>
+  <p>Narxlar <b>shartli birlikda (b.)</b> berilgan — haqiqiy narxlar do‘kon va yilga qarab o‘zgaradi, mantiq esa o‘zgarmaydi. Komponentlarni tanlang: konfigurator <b>moslikni</b> (soket, xotira turi, tasvir chiqishi, quvvat zaxirasi) tekshiradi va uch vazifa bo‘yicha baho chiqaradi. Missiyani tanlab, shartni bajaring.</p>
+
+  <div class="card" id="m02-pc">
+    <style>
+      #m02-pc .m02-mis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m02-pc .m02-mb{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;font:600 .85rem var(--f-body);cursor:pointer}
+      #m02-pc .m02-mb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #m02-pc .m02-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+      #m02-pc label{display:block;font:600 .85rem var(--f-body);color:var(--muted);margin-bottom:3px}
+      #m02-pc select{width:100%;padding:7px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit;font-size:.9rem}
+      #m02-pc .m02-sum{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #m02-pc .m02-big{font:800 1.25rem var(--f-mono);color:var(--accent)}
+      #m02-pc .m02-bud{height:10px;border-radius:5px;background:var(--line);flex:1 1 160px;overflow:hidden}
+      #m02-pc .m02-bud i{display:block;height:100%;transition:width .3s}
+      #m02-pc .m02-sc{display:grid;grid-template-columns:130px 1fr 44px;gap:6px 10px;align-items:center;margin-top:10px;font-size:.9rem}
+      #m02-pc .m02-bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+      #m02-pc .m02-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+      #m02-pc .m02-msg{margin-top:10px;font-size:.92rem}
+      #m02-pc .m02-msg div{padding:6px 10px;border-radius:8px;margin-top:4px}
+      #m02-pc .m02-e{background:rgba(220,38,38,.1);color:var(--bad)}
+      #m02-pc .m02-w{background:rgba(180,83,9,.1);color:var(--warn)}
+      #m02-pc .m02-o{background:rgba(5,150,105,.1);color:var(--ok)}
+      @media (max-width:520px){#m02-pc .m02-sc{grid-template-columns:96px 1fr 40px}}
+    </style>
+    <h4 style="margin-top:0">:ik-asbob: PK yig‘ish studiyasi</h4>
+    <div class="m02-mis"></div>
+    <p class="m02-mt" style="margin:.2rem 0 .8rem;font-size:.92rem"></p>
+    <div class="m02-g"></div>
+    <div class="m02-sum"><span>Jami: <span class="m02-big m02-tot">0</span> b.</span><span class="m02-bl"></span><div class="m02-bud"><i></i></div><span>Taxminiy iste’mol: <b class="m02-pw"></b></span></div>
+    <div class="m02-sc"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m02-chk" type="button">:ik-tekshir: Missiyani tekshirish</button></div>
+    <div class="m02-msg"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-pc'); if(!w) return;
+    var Q={
+      cpu:{n:'Protsessor',o:[
+        {n:'4 yadro / 8 oqim, Soket-A, integral GPU bor',c:90,s:2,sk:'A',p:65,ig:1},
+        {n:'6 yadro / 12 oqim, Soket-A, integral GPU bor',c:150,s:3,sk:'A',p:65,ig:1},
+        {n:'8 yadro / 16 oqim, Soket-B, integral GPU yo‘q',c:260,s:4,sk:'B',p:105,ig:0},
+        {n:'16 yadro / 32 oqim, Soket-B, integral GPU yo‘q',c:520,s:5,sk:'B',p:170,ig:0}]},
+      mb:{n:'Ona plata',o:[
+        {n:'Soket-A, DDR4 slotlari, micro-ATX',c:80,sk:'A',rt:'DDR4'},
+        {n:'Soket-A, DDR5 slotlari, ATX',c:120,sk:'A',rt:'DDR5'},
+        {n:'Soket-B, DDR5 slotlari, ATX',c:170,sk:'B',rt:'DDR5'}]},
+      ram:{n:'Operativ xotira',o:[
+        {n:'8 GB DDR4 (1 modul)',c:25,s:1,rt:'DDR4'},
+        {n:'16 GB DDR4 (2×8 GB)',c:45,s:3,rt:'DDR4'},
+        {n:'16 GB DDR5 (2×8 GB)',c:60,s:3,rt:'DDR5'},
+        {n:'32 GB DDR5 (2×16 GB)',c:110,s:4,rt:'DDR5'},
+        {n:'64 GB DDR5 (2×32 GB)',c:210,s:5,rt:'DDR5'}]},
+      st:{n:'Saqlash qurilmasi',o:[
+        {n:'1 TB HDD (7200 ayl/daq)',c:40,s:1},
+        {n:'500 GB SATA SSD',c:40,s:2},
+        {n:'1 TB NVMe SSD (PCIe 3.0)',c:70,s:3},
+        {n:'2 TB NVMe SSD (PCIe 4.0)',c:140,s:4}]},
+      gpu:{n:'Videokarta',o:[
+        {n:'Alohida karta yo‘q (integral grafika)',c:0,s:1,p:0},
+        {n:'Boshlang‘ich, 4 GB VRAM',c:140,s:2,p:75},
+        {n:'O‘rta, 8 GB VRAM',c:330,s:3,p:170},
+        {n:'Yuqori, 12–16 GB VRAM',c:650,s:5,p:300}]},
+      psu:{n:'Quvvat bloki',o:[
+        {n:'400 Vt',c:40,v:400},{n:'550 Vt, 80 PLUS',c:60,v:550},{n:'750 Vt, 80 PLUS Gold',c:90,v:750},{n:'1000 Vt, 80 PLUS Gold',c:150,v:1000}]}
+    };
+    var M=[
+      {n:'O‘quv/ofis PK',b:450,k:0,t:'Missiya 1: kutubxona uchun o‘quv kompyuteri. Byudjet ≤ 450 b., «Ofis» bahosi ≥ 3,5, xatolar yo‘q.'},
+      {n:'Montaj PK',b:900,k:1,t:'Missiya 2: multimedia talabasining video montaj kompyuteri. Byudjet ≤ 900 b., «Montaj» bahosi ≥ 3,5, xatolar yo‘q.'},
+      {n:'3D / o‘yin PK',b:1300,k:2,t:'Missiya 3: 3D grafika va o‘yinlar uchun. Byudjet ≤ 1300 b., «3D / o‘yin» bahosi ≥ 3,5, xatolar yo‘q.'}
+    ];
+    var T=['Ofis / o‘quv','Montaj','3D / o‘yin'];
+    var mi=0, keys=Object.keys(Q), sel={}, g=w.querySelector('.m02-g'), ms=w.querySelector('.m02-mis');
+    M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.className='m02-mb'; b.textContent=m.n; b.addEventListener('click',function(){ mi=i; upd(); }); ms.appendChild(b); });
+    keys.forEach(function(k){
+      var d=document.createElement('div');
+      d.innerHTML='<label>'+Q[k].n+'</label><select aria-label="'+Q[k].n+'">'+Q[k].o.map(function(o,i){return '<option value="'+i+'">'+o.n+' — '+o.c+' b.</option>';}).join('')+'</select>';
+      var s=d.querySelector('select'); sel[k]=s; s.addEventListener('change',upd); g.appendChild(d);
+    });
+    function cur(){ var r={}; keys.forEach(function(k){ r[k]=Q[k].o[+sel[k].value]; }); return r; }
+    function ev(){
+      var c=cur(), E=[], W=[];
+      if(c.cpu.sk!==c.mb.sk) E.push('Protsessor Soket-'+c.cpu.sk+' uchun, ona plata esa Soket-'+c.mb.sk+'. Protsessor platadagi uyaga o‘rnatilmaydi!');
+      if(c.ram.rt!==c.mb.rt) E.push('Ona plata '+c.mb.rt+' xotirani qo‘llaydi, siz esa '+c.ram.rt+' tanladingiz. Modul slotga kirmaydi.');
+      if(!c.cpu.ig && c.gpu.c===0) E.push('Protsessorda integral grafika yo‘q va videokarta ham tanlanmagan — monitorga tasvir chiqmaydi.');
+      var pw=c.cpu.p+c.gpu.p+80;
+      if(c.psu.v<pw) E.push('Quvvat bloki ('+c.psu.v+' Vt) taxminiy iste’moldan ('+pw+' Vt) kichik — yuklamada kompyuter o‘chib qoladi.');
+      else if(c.psu.v<pw*1.3) W.push('Quvvat zaxirasi kam: '+c.psu.v+' Vt, tavsiya — kamida '+Math.ceil(pw*1.3/10)*10+' Vt (≈30 % zaxira).');
+      if(c.ram.s===1) W.push('8 GB va bitta modul — zamonaviy brauzer va montaj uchun kam, ikki kanalli rejim ham yo‘q.');
+      if(c.st.s===1) W.push('OT uchun HDD — yuklanish va dasturlar ochilishi sekin. Tizim diski sifatida SSD tavsiya etiladi.');
+      var cost=0; keys.forEach(function(k){ cost+=c[k].c; });
+      var S=[
+        Math.min(5,1+0.3*c.cpu.s+0.3*c.ram.s+0.4*c.st.s),
+        0.4*c.cpu.s+0.3*c.ram.s+0.15*c.gpu.s+0.15*c.st.s,
+        0.25*c.cpu.s+0.15*c.ram.s+0.45*c.gpu.s+0.15*c.st.s
+      ];
+      if(E.length) S=S.map(function(){return 0;});
+      return {E:E,W:W,cost:cost,pw:pw,S:S};
+    }
+    function upd(){
+      [].forEach.call(ms.children,function(b,i){ b.classList.toggle('on',i===mi); });
+      var m=M[mi], r=ev();
+      w.querySelector('.m02-mt').textContent=m.t;
+      w.querySelector('.m02-tot').textContent=r.cost;
+      w.querySelector('.m02-bl').textContent='/ byudjet '+m.b+' b.';
+      var bi=w.querySelector('.m02-bud i'); bi.style.width=Math.min(100,r.cost/m.b*100)+'%'; bi.style.background=r.cost>m.b?'var(--bad)':'var(--ok)';
+      w.querySelector('.m02-pw').textContent=r.pw+' Vt';
+      w.querySelector('.m02-sc').innerHTML=T.map(function(t,i){ return '<span'+(i===m.k?' style="font-weight:700;color:var(--accent)"':'')+'>'+t+'</span><div class="m02-bar"><i style="width:'+(r.S[i]/5*100)+'%"></i></div><b>'+r.S[i].toFixed(1)+'</b>'; }).join('');
+      w.querySelector('.m02-msg').innerHTML=r.E.map(function(x){return '<div class="m02-e">:ik-xato: '+x+'</div>';}).join('')+r.W.map(function(x){return '<div class="m02-w">:ik-ogoh: '+x+'</div>';}).join('');
+    }
+    w.querySelector('.m02-chk').addEventListener('click',function(){
+      var m=M[mi], r=ev(), box=w.querySelector('.m02-msg'), sc=r.S[m.k], res;
+      if(r.E.length) res='<div class="m02-e">:ik-xato: Moslik xatolari bor — avval ularni tuzating.</div>';
+      else if(r.cost>m.b) res='<div class="m02-e">:ik-pul: Byudjetdan '+(r.cost-m.b)+' b. oshib ketdingiz. Qaysi komponent bu vazifa uchun ortiqcha?</div>';
+      else if(sc<3.5) res='<div class="m02-w">:ik-pasayish: «'+T[m.k]+'» bahosi '+sc.toFixed(2)+' — 3,5 dan past. Vazifa uchun eng muhim komponentni kuchaytiring.</div>';
+      else res='<div class="m02-o">:ik-kubok: Missiya bajarildi! '+r.cost+' b. ga «'+T[m.k]+'» bahosi '+sc.toFixed(2)+'. <span class="xp">+40 XP</span></div>';
+      upd(); box.innerHTML=res+box.innerHTML;
+    });
+    upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Konfigurator nimani o‘rgatadi?</span><p>1) <b>Moslik birinchi o‘rinda</b>: soket, xotira turi, tasvir chiqishi va quvvat — xato bo‘lsa, eng qimmat komponent ham ishlamaydi. 2) <b>Muvozanat</b>: montaj uchun protsessor va RAM, 3D uchun videokarta asosiy; boshqasiga ortiqcha pul sarflash byudjetni yeydi. 3) <b>«Eng sekin a’zo»</b>: HDD dagi tizim kuchli protsessorni ham kutishga majbur qiladi.</p></div>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin konfiguratorda tekshiring"><script type="application/json">
+  [{"t":"Integral grafikasiz protsessor","task":"<p>8 yadroli (Soket-B) protsessor, Soket-B plata, 16 GB DDR5 va «Alohida karta yo‘q» ni tanlang.</p>","predict":{"q":"Konfigurator nima deydi?","o":["Hammasi joyida","Monitorga tasvir chiqmaydi","Xotira mos emas","Byudjet oshdi"],"a":1},"result":"Xato: monitorga tasvir chiqmaydi.","why":"Bu protsessorda integral GPU yo‘q. Tasvir chiqishi uchun alohida videokarta kerak."},
+   {"t":"DDR4 modul DDR5 platada","task":"<p>Soket-A, DDR5 plata va 16 GB DDR4 xotirani tanlang.</p>","predict":{"q":"Natija?","o":["Ishlaydi, faqat sekinroq","Modul slotga kirmaydi — xato","DDR4 avtomatik DDR5 ga aylanadi","Faqat ogohlantirish"],"a":1},"result":"Moslik xatosi.","why":"DDR4 va DDR5 modullarining kaliti (o‘yig‘i) turli joyda — jismonan mos kelmaydi."},
+   {"t":"Kuchli GPU, zaif PSU","task":"<p>«Yuqori» videokarta va 400 Vt quvvat blokini tanlang.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hammasi yaxshi","Quvvat yetmaydi — xato","Faqat ventilyator shovqini","Byudjet tejaladi, xolos"],"a":1},"result":"Quvvat bloki iste’moldan kichik.","why":"Protsessor + videokarta + qolgan qismlar iste’moli 400 Vt dan oshadi; yuklamada tizim o‘chib qoladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish stansiyasi, noutbuk, monoblok" data-sub="2.3-mavzu">
+  <h2>Ish stansiyalari, noutbuklar va monobloklarning xususiyatlari ko‘rib chiqiladi</h2>
+  <p class="lead-p">Bir xil «ichki dunyo» — protsessor, xotira, disk — turli «qobiqlarda» keladi. Arxitektor ofisida g‘ovlab turgan katta blok, talabaning yelkasidagi yupqa noutbuk va registraturadagi «faqat monitordan iborat» kompyuter — barchasi kompyuter, lekin har biri o‘z vazifasi uchun yaratilgan.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-zavod:</div><h4>Ish stansiyasi</h4><p>Professional og‘ir yuklama uchun: ko‘p yadroli protsessor, katta (ko‘pincha <b>ECC</b> — xatolarni tuzatuvchi) xotira, professional GPU, sertifikatlangan drayverlar, ko‘p disk va kengaytirish joylari. 3D, CAD, montaj, ilmiy hisoblar.</p></div>
+    <div class="feature"><div class="ic">:ik-noutbuk:</div><h4>Noutbuk</h4><p>Hamma narsa bitta korpusda: ekran, klaviatura, sensorli panel, batareya, kamera. Mobil (energiya tejamkor) protsessorlar, quvvat va issiqlik cheklovi; RAM ko‘pincha platga kavsharlangan — yangilash cheklangan.</p></div>
+    <div class="feature"><div class="ic">:ik-kompyuter:</div><h4>Monoblok (all-in-one)</h4><p>Tizim bloki monitor korpusi ichida: kam sim, ixcham, chiroyli. Lekin yangilash va ta’mirlash qiyin, ekran buzilsa — butun kompyuter servisga ketadi.</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">2.2-jadval. Kompyuter shakl-omillarini solishtirish (umumiy holatda)</div>
+  <table><thead><tr><th>Mezon</th><th>Ish stansiyasi</th><th>Noutbuk</th><th>Monoblok</th><th>Oddiy stol PK</th></tr></thead><tbody>
+    <tr><td>Unumdorlik</td><td>eng yuqori, uzoq yuklamada ham barqaror</td><td>quvvat va issiqlik bilan cheklangan</td><td>o‘rtacha (ko‘pincha noutbuk komponentlari)</td><td>keng tanlov</td></tr>
+    <tr><td>Portativlik</td><td>yo‘q</td><td>yuqori (batareya)</td><td>joyni tejaydi, lekin statsionar</td><td>yo‘q</td></tr>
+    <tr><td>Yangilash (upgrade)</td><td>juda oson, ko‘p slot</td><td>cheklangan (ko‘pincha faqat SSD)</td><td>qiyin</td><td>oson</td></tr>
+    <tr><td>Ishonchlilik</td><td>ECC xotira, sertifikatlar</td><td>o‘rtacha, tushib ketish xavfi</td><td>o‘rtacha</td><td>o‘rtacha</td></tr>
+    <tr><td>Ish joyi va sim</td><td>katta blok, ko‘p sim</td><td>minimal</td><td>kam sim, toza stol</td><td>blok + monitor + simlar</td></tr>
+    <tr><td>Kimga</td><td>3D-dizayner, muhandis, montajchi</td><td>talaba, menejer, safarchi</td><td>registratura, ofis, uy</td><td>ofis, o‘quv sinfi, uy</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Yana qanday shakllar bor?</span><p><b>Mini-PC</b> — kitob kattaligidagi kompyuter (ofis, kiosk, media-markaz). <b>Server</b> — 24/7 ishlash, ko‘p foydalanuvchi, zaxiralangan quvvat bloklari va disklar. <b>Ultrabuk</b> — juda yupqa va yengil noutbuk. <b>Transformer (2-in-1)</b> — ekrani planshetga aylanadigan noutbuk. <b>Ingichka mijoz (thin client)</b> — hisob-kitobni serverga topshiradigan oddiy terminal.</p></div>
+
+  <h3>Noutbuk tanlashda nimaga qarash kerak?</h3>
+  <ol class="steps">
+    <li><span class="st-title">Protsessor seriyasi</span> Bir xil nomdagi protsessorning ham energiya tejamkor (yupqa noutbuk) va kuchli (o‘yin/montaj noutbuki) versiyalari bo‘ladi — quvvat chegarasi (Vt) ga qarang.</li>
+    <li><span class="st-title">RAM va uning yangilanishi</span> RAM kavsharlangan bo‘lsa, keyin qo‘shib bo‘lmaydi — boshidanoq yetarli hajm oling.</li>
+    <li><span class="st-title">Ekran</span> Diagonal, aniqlik, matritsa turi (IPS/OLED), yorqinlik va rang qamrovi — dizayner va montajchi uchun hal qiluvchi.</li>
+    <li><span class="st-title">Portlar</span> HDMI (proyektor uchun), USB-C quvvat va tasvir bilan, kartaxon — auditoriyada adapter qidirib yurmaslik uchun.</li>
+    <li><span class="st-title">Batareya va massa</span> Batareya sig‘imi Vt·soat da; real ish vaqti yuklama va ekran yorqinligiga bog‘liq.</li>
+  </ol>
+
+  <div class="w-match" data-title="Vaziyat va eng mos kompyuter"><script type="application/json">
+  [["Arxitektura byurosida katta BIM modellari va render","Ish stansiyasi"],["Har kuni ma’ruzaga yuradigan va kutubxonada ishlaydigan talaba","Noutbuk (ultrabuk)"],["Poliklinika registraturasi: tor stol, minimal sim","Monoblok"],["Informatika sinfi: 20 ta arzon, oson ta’mirlanadigan kompyuter","Oddiy stol PK"],["Do‘kon kassasi yonidagi kichik ma’lumot kioski","Mini-PC"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 2.3-mavzu"><script type="application/json">
+  [{"s":"ECC xotira — ish stansiyalari va serverlarda ishlatiladigan, xatolarni aniqlab tuzatuvchi xotira.","a":true,"e":"Uzoq va muhim hisob-kitoblarda tasodifiy xatolar xavfini kamaytiradi."},
+   {"s":"Noutbukda RAM har doim oson almashtiriladi.","a":false,"e":"Ko‘p zamonaviy noutbuklarda RAM platga kavsharlangan, yangilab bo‘lmaydi."},
+   {"s":"Monoblokda tizim bloki monitor korpusi ichida joylashgan.","a":true,"e":"Shuning uchun u ixcham, lekin ta’mirlash va yangilash qiyinroq."},
+   {"s":"Bir xil nomdagi protsessorning noutbuk versiyasi stol versiyasi bilan har doim bir xil tezlikda ishlaydi.","a":false,"e":"Noutbukda quvvat va sovutish cheklovi bor, shuning uchun uzoq yuklamada tezlik odatda past bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Protsessor va ona platani soketini tekshirmay xarid qilish</td><td>protsessor o‘rnatilmaydi</td><td>avval soket va chipset mosligini, kerak bo‘lsa UEFI versiyasini tekshiring</td></tr>
+    <tr><td>DDR4 va DDR5 ni adashtirish</td><td>modul slotga kirmaydi</td><td>ona plata qo‘llanmasidagi xotira turini qarang</td></tr>
+    <tr><td>Integral GPU’siz protsessor + videokartasiz yig‘ish</td><td>monitor «signal yo‘q» deydi</td><td>protsessor xususiyatlarida «integral grafika» bandini tekshiring</td></tr>
+    <tr><td>Arzon, noma’lum quvvat bloki</td><td>tasodifiy o‘chish, komponentlar shikastlanishi</td><td>zaxira bilan va sertifikatli PSU tanlang</td></tr>
+    <tr><td>Bitta 16 GB modul o‘rniga 2×8 GB ni e’tiborsiz qoldirish</td><td>bir kanalli rejim, past tezlik</td><td>imkon bo‘lsa, juft modullar oling</td></tr>
+    <tr><td>Monitor kabelini ona plataga ulash (videokarta bor bo‘lsa)</td><td>diskret GPU ishlatilmaydi yoki tasvir yo‘q</td><td>diskret karta bo‘lsa, kabelni karta portiga ulang</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Fon Neyman: dastur va ma’lumot bitta xotirada; CPU + xotira + kiritish/chiqarish.</li>
+    <li>RAM, GPU, asosiy NVMe — protsessorga yaqin; USB, SATA, tarmoq — chipset orqali.</li>
+    <li>Yoqish: PSU → UEFI → POST → disk → OT RAM ga → drayverlar → ish stoli.</li>
+    <li>CPU: yadro/oqim, chastota, kesh, TDP, soket, integral GPU.</li>
+    <li>RAM: hajm, DDR4/DDR5, chastota, ikki kanal. Disk: HDD &lt; SATA SSD &lt; NVMe.</li>
+    <li>Moslik: soket, xotira turi, tasvir chiqishi, PSU zaxirasi (≈30 %).</li>
+    <li>Ish stansiyasi — kuch va ishonchlilik; noutbuk — harakat; monoblok — ixchamlik.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-video:</span><b>Montajchi</b>Ko‘p yadro, 32 GB RAM, tez NVMe — eksport vaqti soatlardan daqiqalarga tushadi.</div>
+    <div><span class="e">:ik-oyin:</span><b>O‘yinchi</b>Byudjetning eng katta qismi — videokartaga; quvvat blokini unutmang.</div>
+    <div><span class="e">:ik-hujjat:</span><b>Buxgalter</b>4–6 yadro, 16 GB, SSD — ortig‘i pulni bekorga sarflash.</div>
+  </div>
+  <div class="w-match" data-title="Belgi va komponent"><script type="application/json">
+  [["8C/16T, 4,5 GGs gacha","Protsessor"],["32 GB DDR5-5600 (2×16)","Operativ xotira"],["1 TB, PCIe 4.0 x4, 7000 MB/s gacha","NVMe SSD"],["8 GB VRAM, HDMI + 3×DisplayPort","Videokarta"],["750 Vt, 80 PLUS Gold","Quvvat bloki"],["ATX, 4 ta DDR5 slot, 2 ta M.2","Ona plata"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Operativ xotira elektr o‘chsa ham ma’lumotni saqlaydi.","a":false,"e":"RAM energiyaga bog‘liq; saqlash uchun SSD/HDD kerak."},
+   {"s":"NVMe SSD PCI Express shinasi orqali ishlaydi.","a":true,"e":"Shu sababli SATA SSD dan ancha tez."},
+   {"s":"Quvvat bloki iste’moldan zaxira bilan tanlanadi.","a":true,"e":"Odatda 20–40 % zaxira tavsiya etiladi."},
+   {"s":"TDP — protsessor keshining hajmi.","a":false,"e":"TDP — issiqlik ajralishi/quvvat ko‘rsatkichi (Vt)."},
+   {"s":"Montaj uchun protsessor va RAM, 3D va o‘yin uchun esa videokarta eng muhim komponent.","a":true,"e":"Vazifaga qarab byudjetning asosiy qismi shu komponentlarga ajratiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="2-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Fon Neyman tamoyillariga ko‘ra dastur qayerda saqlanadi?","o":["Ma’lumotlar bilan birga, bitta xotirada","Faqat protsessor registrlarida","Faqat videokartada","Alohida mexanik qurilmada"],"a":0,"e":"Dastur va ma’lumotlar umumiy xotirada saqlanadi."},
+   {"q":"Kompyuter yoqilganda birinchi ishga tushadigan dastur qaysi?","o":["UEFI (BIOS) mikrodasturi","Operatsion tizim","Brauzer","Antivirus"],"a":0,"e":"UEFI POST o‘tkazib, OT yuklovchisini topadi."},
+   {"q":"Elektr o‘chganda tozalanadigan xotira qaysi?","o":["Operativ xotira (RAM)","NVMe SSD","HDD","UEFI flash-xotirasi"],"a":0,"e":"RAM — energiyaga bog‘liq xotira."},
+   {"q":"Qaysi saqlash qurilmasi odatda eng tez?","o":["NVMe SSD","SATA SSD","HDD","DVD"],"a":0,"e":"NVMe PCIe orqali ishlaydi va SATA chegarasidan ancha tez."},
+   {"q":"«8C/16T» yozuvi nimani bildiradi?","o":["8 yadro va 16 oqim","8 GB va 16 GB xotira","8 GGs va 16 MB kesh","8 ta USB va 16 ta SATA"],"a":0,"e":"C — cores (yadrolar), T — threads (oqimlar)."},
+   {"q":"Protsessorda integral grafika yo‘q va videokarta o‘rnatilmagan. Natija?","o":["Monitorga tasvir chiqmaydi","Kompyuter sekin ishlaydi, lekin tasvir bor","Tasvir faqat oq-qora bo‘ladi","Hech narsa o‘zgarmaydi"],"a":0,"e":"Tasvirni hisoblab chiqaradigan qurilma yo‘q."},
+   {"q":"Protsessor 105 Vt, videokarta 170 Vt, qolgan qismlar 80 Vt. Taxminan ≈30 % zaxira bilan qaysi PSU mos?","o":["550 Vt","300 Vt","400 Vt","250 Vt"],"a":0,"e":"355 Vt × 1,3 ≈ 462 Vt → eng yaqin yuqori qiymat 550 Vt."},
+   {"q":"USB, SATA va tarmoq kontrollerlarini protsessor bilan bog‘lovchi mikrosxema qaysi?","o":["Chipset","Kesh","Soket","TDP"],"a":0,"e":"Chipset — periferiya uchun ko‘prik."},
+   {"q":"Qaysi kompyuter turida xatolarni tuzatuvchi ECC xotira odatiy hisoblanadi?","o":["Ish stansiyasi va server","Monoblok","Ultrabuk","Planshet"],"a":0,"e":"Professional va 24/7 tizimlarda ishonchlilik uchun."},
+   {"q":"Monoblokning asosiy kamchiligi qaysi?","o":["Yangilash va ta’mirlash qiyin","Juda ko‘p sim talab qiladi","Monitor ulab bo‘lmaydi","Faqat server sifatida ishlaydi"],"a":0,"e":"Hamma narsa ekran korpusida — qismlarni almashtirish murakkab."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Zamonaviy kompyuter qanday asosiy komponentlardan tashkil topgan?</summary><p>Protsessor, operativ xotira, ona plata (chipset, slotlar), saqlash qurilmalari (SSD/HDD), videoadapter, quvvat bloki, sovutish tizimi, korpus, kiritish-chiqarish portlari.</p></details>
+    <details class="qa"><summary>Fon Neyman tamoyillarini qisqacha ayting.</summary><p>Dastur va ma’lumotlar bitta xotirada; buyruqlar ketma-ket bajariladi; kompyuter ALU, boshqaruv qurilmasi, xotira, kiritish va chiqarish qurilmalaridan iborat.</p></details>
+    <details class="qa"><summary>Komponentlar qanday bog‘langan? Protsessor va chipset vazifalarini farqlang.</summary><p>RAM, videokarta va asosiy NVMe protsessorga to‘g‘ridan-to‘g‘ri (xotira kanali, PCIe) ulanadi; USB, SATA, tarmoq va ovoz chipset orqali ishlaydi.</p></details>
+    <details class="qa"><summary>Kompyuter yoqilganidan ish stoli paydo bo‘lguncha qanday bosqichlar o‘tadi?</summary><p>PSU kuchlanish beradi → UEFI ishga tushadi → POST → yuklash qurilmasi topiladi → OT yadrosi RAM ga yuklanadi → drayverlar va xizmatlar → ish stoli.</p></details>
+    <details class="qa"><summary>Protsessorning asosiy ko‘rsatkichlarini sanang.</summary><p>Yadrolar va oqimlar soni, bazaviy va turbo chastota, kesh hajmi, TDP, soket turi, integral grafika mavjudligi, arxitektura avlodi.</p></details>
+    <details class="qa"><summary>Operativ va doimiy xotiraning farqi nimada?</summary><p>Operativ xotira tez, ishlayotgan ma’lumot uchun, elektr o‘chsa tozalanadi; doimiy xotira (masalan, UEFI flash) elektr o‘chganda ham saqlanadi.</p></details>
+    <details class="qa"><summary>HDD, SATA SSD va NVMe SSD ni solishtiring.</summary><p>HDD — mexanik, katta hajm, arzon, sekin; SATA SSD — flash, tez, SATA bilan cheklangan; NVMe — PCIe orqali, eng tez.</p></details>
+    <details class="qa"><summary>Integrallashgan va diskret videoadapter farqi nimada?</summary><p>Integral — protsessor ichida, umumiy RAM dan foydalanadi; diskret — alohida karta, o‘z VRAM i bilan, kuchliroq va ko‘proq quvvat iste’mol qiladi.</p></details>
+    <details class="qa"><summary>Komponentlar mosligini tekshirishda nimalarga e’tibor beriladi?</summary><p>Protsessor va plata soketi, xotira turi (DDR4/DDR5), tasvir chiqishi (integral GPU yoki karta), quvvat bloki zaxirasi, korpus o‘lchami (ATX/mATX/ITX), sovutgich o‘lchami.</p></details>
+    <details class="qa"><summary>Ish stansiyasi, noutbuk va monoblokni qachon tanlash maqsadga muvofiq?</summary><p>Ish stansiyasi — og‘ir professional yuklama; noutbuk — ko‘chib yurib ishlash; monoblok — kam joy va kam sim talab qilinadigan ofis yoki registratura.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuter texnik vositalarining zamonaviy avlodlari va ularning texnik imkoniyatlari»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>O‘z kompyuteringiz (yoki kompyuter sinfidagi) konfiguratsiyasini aniqlang: Windows’da <code>Win + R → msinfo32</code> va «Task Manager → Performance» (Vazifalar dispetcheri → Unumdorlik) bo‘limi orqali protsessor, RAM, disk va videoadapter ma’lumotlarini yozib oling.</li>
+    <li>Variantingizdagi vazifa uchun ikki xil konfiguratsiya (tejamkor va optimal) taklif qiling: har bir komponentni asoslang, moslikni tekshiring (soket, xotira turi, PSU zaxirasi).</li>
+    <li>Ikki konfiguratsiyani darsdagi vaznli usulda solishtiring va jadval ko‘rinishida xulosa qiling. Narxlarni o‘zingiz tanlagan do‘kondan oling va manbani ko‘rsating.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Universitet kompyuter sinfi uchun o‘quv kompyuteri","Video montajchi talaba uchun stol kompyuteri","Grafik dizayner uchun ish stansiyasi","Buxgalteriya bo‘limi uchun ofis kompyuteri","Kiberklub uchun o‘yin kompyuteri","Dasturchi uchun noutbuk","Poliklinika registraturasi uchun monoblok","Kichik ofis uchun fayl-server","3D-arxitektor uchun ish stansiyasi","Onlayn dars beradigan o‘qituvchi uchun noutbuk","Kutubxona kiosklari uchun mini-PC","Striming (jonli efir) uchun kompyuter"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavjud kompyuter konfiguratsiyasi to‘g‘ri va to‘liq aniqlangan (skrinshot bilan)</td><td>1</td></tr>
+    <tr><td>Ikki konfiguratsiya vazifaga mos, komponentlar asoslangan</td><td>2</td></tr>
+    <tr><td>Moslik (soket, RAM turi, PSU, korpus) tekshirilgan</td><td>1</td></tr>
+    <tr><td>Vaznli solishtirish va xulosa, narx manbalari ko‘rsatilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Jamoa</b>Kompyuter — CPU, RAM, disk, GPU, PSU va ona plataning birgalikdagi ishi.</div>
+    <div><b>Fon Neyman</b>Dastur va ma’lumot bitta xotirada — bugun ham asosiy tamoyil.</div>
+    <div><b>Bog‘lanish</b>RAM, GPU, NVMe — protsessorga; periferiya — chipset orqali.</div>
+    <div><b>Yoqish</b>PSU → UEFI → POST → disk → OT → drayverlar → ish stoli.</div>
+    <div><b>Xotira iyerarxiyasi</b>Kesh → RAM → NVMe → SATA SSD → HDD: tezlik pasayadi, hajm ortadi.</div>
+    <div><b>Moslik</b>Soket, DDR turi, tasvir chiqishi, PSU zaxirasi — qimmatdan oldin to‘g‘ri.</div>
+    <div><b>Muvozanat</b>Vazifaga muhim komponentga ko‘proq, qolganiga yetarlicha.</div>
+    <div><b>Shakl-omil</b>Ish stansiyasi — kuch, noutbuk — harakat, monoblok — ixchamlik.</div>
+  </div>
+</section>

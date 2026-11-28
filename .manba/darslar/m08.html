@@ -1,0 +1,428 @@
+<!--meta
+{
+  "lead": "Ovozli xabar yuborasiz — mikrofon havodagi tebranishni elektr signaliga, ovoz kartasi esa uni sonlarga aylantiradi. Do‘stingiz naushnikda tinglaydi — sonlar yana tebranishga qaytadi. Videoda ham xuddi shunday: yorug‘lik — sensor — sonlar — ekran. Bu darsda audio va video qurilmalarni qutidan chiqarib, ular ichidagi «raqamlashtirish» sirini simulyatorda ko‘rasiz: diskretlash, kvantlash, aliasing, kliping — hammasini o‘z ko‘zingiz (va ixtiyoriy ravishda qulog‘ingiz) bilan sinaysiz.",
+  "goals": [
+    "mikrofon, kolonka, naushnik, ovoz kartasi, videokamera va video tutish kartasining vazifalari va asosiy parametrlarini tushuntira olasiz",
+    "mikrofon turlari (dinamik, kondensator) va yo‘nalganlik diagrammalarini vaziyatga qarab tanlay olasiz",
+    "analog signalni raqamga aylantirish bosqichlarini (diskretlash, kvantlash, kodlash) va Naykvist teoremasini izohlay olasiz",
+    "diskretlash chastotasi, razryad va kanallar soni bo‘yicha audio fayl hajmini va bitreytni hisoblay olasiz",
+    "raqamli videoning asosiy parametrlari (ruxsat, fps, ekspozitsiya, oq balansi) va ularning sifatga ta’sirini tushuntira olasiz",
+    "audio-video qurilmalarni to‘g‘ri ulash va ovoz darajasi (gain), tasvir sifatini sozlay olasiz"
+  ],
+  "z": "Tebranishdan songa va qaytib",
+  "pyto": "Bugungi qutida eng «shovqinli» gadjetlar: mikrofonlar, kolonkalar va kameralar. Simulyatorlarda ovoz faqat siz <b>:ik-ijro: Eshitish</b> tugmasini bosganingizda chiqadi — avval naushnik ovozini pasaytirib qo‘ying!"
+}
+-->
+<div class="hook"><b class="q">Nega ovozli xabardagi «s» va «sh» tovushlari ba’zan «xirillab» qoladi?</b><p>Ovozni raqamga aylantirish — uni sekundiga minglab marta «o‘lchash» degani. Agar o‘lchashlar siyrak bo‘lsa yoki har bir o‘lchov juda qo‘pol yaxlitlansa, yuqori chastotali shivirlovchi tovushlar birinchi bo‘lib zarar ko‘radi. Mikrofonga juda yaqin gapirsangiz-chi? Signal «shiftga urilib» kesiladi — bu <b>kliping</b>. Bugun shu hodisalarni simulyatorda ataylab yaratib, keyin tuzatishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"ADC / DAC","d":"Analog-raqamli o‘zgartirgich (signalni sonlarga aylantiradi) va raqamli-analog o‘zgartirgich (sonlarni yana signalga qaytaradi). Ovoz kartasining yuragi."},
+   {"t":"Diskretlash chastotasi (sample rate)","d":"Signalni bir soniyada necha marta o‘lchash: 44,1 kHz (CD), 48 kHz (video), 96 kHz (studiya)."},
+   {"t":"Razryad (bit depth)","d":"Har bir o‘lchov necha bit bilan yoziladi: 16 bit — 65 536 daraja, 24 bit — 16,7 mln daraja. Dinamik diapazonni belgilaydi."},
+   {"t":"Naykvist chastotasi","d":"Diskretlash chastotasining yarmi. Signalni buzilishsiz yozish uchun undagi eng yuqori chastota shundan kichik bo‘lishi kerak."},
+   {"t":"Aliasing","d":"Naykvist chastotasidan yuqori signal noto‘g‘ri, pastroq «soxta» chastota sifatida yozilib qolishi."},
+   {"t":"dBFS","d":"Raqamli signal darajasi: 0 dBFS — eng yuqori mumkin bo‘lgan qiymat. Undan oshsa — kliping."},
+   {"t":"Kliping (clipping)","d":"Signal ruxsat etilgan chegaradan oshib, cho‘qqilari «kesilib» qolishi. Xirillagan, buzilgan ovoz."},
+   {"t":"Fantom quvvat (+48 V)","d":"Kondensator mikrofonni XLR kabeli orqali ta’minlovchi doimiy kuchlanish. Audio interfeys yoki pultdan beriladi."},
+   {"t":"Yo‘nalganlik diagrammasi (polar pattern)","d":"Mikrofonning turli tomondan kelgan ovozga sezgirligi: aylana (omni), yuraksimon (kardioid), sakkizsimon (figure-8)."},
+   {"t":"Oq balansi (white balance)","d":"Kameraning yorug‘lik rangiga moslashishi: oq narsa oq ko‘rinishi uchun rang harorati (Kelvin) sozlanadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Audio-video qurilmalar" data-sub="8.1-mavzu">
+  <h2>Mikrofon, kolonka, naushnik, ovoz kartasi, videokamera va boshqa audio-video qurilmalarning vazifalari o‘rganiladi</h2>
+  <p class="lead-p">6-ma’ruzada multimedia tizimining sxemasini chizdik: kiritish → qayta ishlash → chiqarish. Audio-video zanjirda bu qismlar aniq nomga ega: <b>mikrofon va kamera</b> kiritadi, <b>ovoz kartasi, protsessor va kodeklar</b> qayta ishlaydi, <b>kolonka, naushnik va ekran</b> chiqaradi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 150" role="img" aria-label="Audio zanjir: ovoz, mikrofon, ADC, kompyuter, DAC, kolonka">
+      <g font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">
+        <path d="M10 75 q10 -25 20 0 t20 0 t20 0" fill="none" stroke="#FB923C" stroke-width="3"/><text x="40" y="115" text-anchor="middle" class="svg-text">ovoz (havo)</text>
+        <rect x="90" y="50" width="80" height="50" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="130" y="80" text-anchor="middle" class="svg-text">mikrofon</text>
+        <rect x="200" y="50" width="80" height="50" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#2563EB" stroke-width="2"/><text x="240" y="80" text-anchor="middle" class="svg-text">ADC</text>
+        <rect x="310" y="40" width="90" height="70" rx="10" fill="#34D399" fill-opacity=".2" stroke="#059669" stroke-width="2"/><text x="355" y="72" text-anchor="middle" class="svg-text">kompyuter</text><text x="355" y="90" text-anchor="middle" class="svg-muted">0101 1100…</text>
+        <rect x="430" y="50" width="80" height="50" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#2563EB" stroke-width="2"/><text x="470" y="80" text-anchor="middle" class="svg-text">DAC</text>
+        <rect x="540" y="50" width="80" height="50" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="580" y="80" text-anchor="middle" class="svg-text">kolonka</text>
+        <path d="M630 75 q8 -20 16 0 t16 0" fill="none" stroke="#FB923C" stroke-width="3"/>
+        <g stroke="#827C9E" stroke-width="2"><path d="M170 75h28"/><path d="M280 75h28"/><path d="M400 75h28"/><path d="M510 75h28"/></g>
+        <text x="185" y="135" text-anchor="middle" class="svg-muted">analog (kuchlanish)</text><text x="355" y="135" text-anchor="middle" class="svg-muted">raqamli (sonlar)</text><text x="525" y="135" text-anchor="middle" class="svg-muted">analog (kuchlanish)</text>
+      </g>
+    </svg>
+    <figcaption><b>8.1-rasm.</b> Audio zanjir: tebranish → elektr signal → sonlar → elektr signal → tebranish</figcaption>
+  </figure>
+
+  <h3>Mikrofonlar</h3>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Mikrofonlarning asosiy turlari</div>
+  <table><thead><tr><th>Tur</th><th>Ishlash prinsipi</th><th>Afzallik</th><th>Qayerda</th></tr></thead><tbody>
+    <tr><td>Dinamik</td><td>Membranaga ulangan g‘altak magnit maydonida harakatlanib tok hosil qiladi</td><td>mustahkam, quvvat talab qilmaydi, baland ovozga chidamli, xona shovqinini kamroq yozadi</td><td>sahna, jonli efir, podkast (shovqinli xona)</td></tr>
+    <tr><td>Kondensator</td><td>Membrana va qattiq plastina — kondensator; tebranishda sig‘im o‘zgaradi. Quvvat kerak (fantom +48 V yoki USB)</td><td>sezgir, tafsilotli, yuqori chastotalarni yaxshi yozadi</td><td>studiya vokali, ovoz yozish, USB stol mikrofonlari</td></tr>
+    <tr><td>Petlichka (lavalier)</td><td>Kichik (ko‘pincha elektret-kondensator) mikrofon kiyimga taqiladi</td><td>qo‘l bo‘sh, og‘izga masofa doimiy</td><td>intervyu, video-dars, TV</td></tr>
+    <tr><td>Lentali (ribbon)</td><td>Magnit maydonidagi yupqa metall lenta</td><td>«iliq», tabiiy ovoz</td><td>professional studiya (nozik, qimmat)</td></tr>
+  </tbody></table></div>
+
+  <p>Mikrofonning yana bir muhim xususiyati — <b>yo‘nalganligi</b>. Umumiy formula: sezgirlik r(θ) = A + B·cos θ, bu yerda θ — ovoz manbaining mikrofon o‘qiga nisbatan burchagi. A va B koeffitsiyentlari diagramma turini belgilaydi. Simulyatorda turini tanlang va «gapiruvchi»ni mikrofon atrofida aylantiring.</p>
+
+  <div class="card" id="m08-pol">
+    <style>
+      #m08-pol .m08-g{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:center}
+      @media (max-width:640px){#m08-pol .m08-g{grid-template-columns:1fr}}
+      #m08-pol svg{width:100%;max-width:260px;height:auto;display:block;margin:auto}
+      #m08-pol .m08-b{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m08-pol .m08-b button.on{background:var(--accent);color:var(--bg);border-color:transparent}
+      #m08-pol .m08-o{font:500 .88rem var(--f-mono);white-space:pre-wrap;padding:10px 12px;border-radius:10px;background:var(--surface-2);margin-top:8px}
+    </style>
+    <h4 style="margin-top:0">:ik-mikrofon: Yo‘nalganlik diagrammasi</h4>
+    <div class="m08-g">
+      <svg viewBox="-130 -130 260 260" aria-label="Qutb diagrammasi"></svg>
+      <div>
+        <div class="m08-b"></div>
+        <label style="font-size:.85rem;color:var(--text-2)">Ovoz manbai burchagi: <b class="m08-av">0</b>°<input type="range" class="m08-a" min="0" max="180" value="0"></label>
+        <div class="m08-o"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-pol'); if(!w) return;
+    var P={omni:['Aylana (omni)',1,0,'Barcha tomondan bir xil. Davra suhbati, xona atmosferasi; lekin shovqinni ham yozadi.'],card:['Kardioid',0.5,0.5,'Old tomonni yozadi, orqani deyarli eshitmaydi (180° da nol). Vokal, podkast, sahna — eng ommaviy.'],sup:['Superkardioid',0.37,0.63,'Torroq, yon shovqinni kamroq oladi; orqada kichik «quloqcha» bor. Sahna, kino (pushka mikrofonlar).'],fig8:['Sakkizsimon (figure-8)',0,1,'Old va orqa teng, yonlar (90°) jim. Ikki kishilik intervyu, studiya usullari.']};
+    var cur='card', svg=w.querySelector('svg'), A=w.querySelector('.m08-a'), bb=w.querySelector('.m08-b');
+    Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=P[k][0];b.setAttribute('data-k',k);b.addEventListener('click',function(){cur=k;draw();});bb.appendChild(b);});
+    function draw(){
+      var p=P[cur], a=+A.value, path='', i;
+      bb.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-k')===cur);});
+      for(i=0;i<=360;i+=3){var t=i*Math.PI/180, r=Math.abs(p[1]+p[2]*Math.cos(t))*100, x=r*Math.sin(t), y=-r*Math.cos(t);path+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+      var grid='';[25,50,75,100].forEach(function(r){grid+='<circle r="'+r+'" fill="none" stroke="#827C9E" stroke-opacity=".35"/>';});
+      var t=a*Math.PI/180, sx=118*Math.sin(t), sy=-118*Math.cos(t);
+      svg.innerHTML=grid+'<line x1="0" y1="-110" x2="0" y2="110" stroke="#827C9E" stroke-opacity=".35"/><line x1="-110" y1="0" x2="110" y2="0" stroke="#827C9E" stroke-opacity=".35"/>'+
+        '<path d="'+path+'Z" fill="#A78BFA" fill-opacity=".25" stroke="#7C3AED" stroke-width="2.5"/>'+
+        '<rect x="-6" y="-14" width="12" height="28" rx="6" fill="#334155"/><text x="0" y="-118" text-anchor="middle" font-size="11" class="svg-muted">old 0°</text>'+
+        '<line x1="0" y1="0" x2="'+sx.toFixed(1)+'" y2="'+sy.toFixed(1)+'" stroke="#FB923C" stroke-width="2" stroke-dasharray="4 4"/><circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="9" fill="#FB923C"/>';
+      var r=Math.abs(p[1]+p[2]*Math.cos(t)), db=r>0.001?20*Math.log10(r):-60;
+      w.querySelector('.m08-av').textContent=a;
+      w.querySelector('.m08-o').textContent=p[0]+'\nBurchak '+a+'° da sezgirlik: '+(r*100).toFixed(0)+'% ('+(db<=-40?'≈ jim':db.toFixed(1)+' dB')+')\n'+p[3];
+    }
+    A.addEventListener('input',draw); draw();
+  })();
+  </script>
+
+  <h3>Kolonkalar, naushniklar va ovoz kartasi</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">:ik-karnay: Kolonkalar</h4><p><b>Aktiv</b> kolonkada kuchaytirgich ichida (tok kerak), <b>passiv</b>da — tashqi kuchaytirgich kerak. Tizimlar: 2.0 (stereo), 2.1 (+ sabvufer), 5.1 / 7.1 (surround). Parametrlar: chastota diapazoni (Hz–kHz), quvvat (Vt), sezgirlik (dB).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-musiqa: Naushniklar</h4><p><b>Yopiq</b> — tashqi shovqindan ajratadi, ovoz tashqariga chiqmaydi (yozuv, ofis); <b>ochiq</b> — tabiiy, «keng» ovoz (uyda tinglash). Impedans (Ω): odatiy 16–32 Ω telefon uchun yetadi, yuqori impedansli studiya naushniklariga kuchaytirgich kerak. Faol shovqin bostirish (ANC) — mikrofon shovqinni eshitib, qarama-qarshi to‘lqin hosil qiladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-sozlama: Ovoz kartasi / audio interfeys</h4><p>ADC va DAC ni o‘z ichiga oladi. Ichki (ona platada), tashqi USB karta yoki professional <b>audio interfeys</b>: XLR kirishlari, mikrofon kuchaytirgichi (preamp), fantom +48 V, past kechikish (latency), naushnik chiqishi.</p></div>
+  </div>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Inson qulog‘i taxminan <b>20 Hz dan 20 kHz gacha</b> tovushlarni eshitadi, yosh o‘tishi bilan yuqori chegara pasayib boradi. Shu bois ko‘pchilik audio qurilmalar pasportida «20 Hz – 20 kHz» diapazoni ko‘rsatiladi.</p></div>
+
+  <h3>Video qurilmalar</h3>
+  <div class="table-wrap"><div class="cap">8.2-jadval. Video yozuvchi qurilmalar</div>
+  <table><thead><tr><th>Qurilma</th><th>Asosiy parametrlar</th><th>Qayerda ishlatiladi</th></tr></thead><tbody>
+    <tr><td>Veb-kamera</td><td>ruxsat (720p, 1080p, 4K), fps, ko‘rish burchagi, avtofokus; USB orqali, ko‘pincha drayversiz (UVC standarti)</td><td>videoqo‘ng‘iroq, onlayn dars, striming (11-ma’ruza)</td></tr>
+    <tr><td>Videokamera</td><td>optik zum, stabilizatsiya, yozuv formati, uzoq ishlash, mikrofon kirishi</td><td>tadbirlar, reportaj, ta’lim videolari</td></tr>
+    <tr><td>Fotoapparat (ko‘zgusiz/ko‘zguli)</td><td>katta sensor, almashtiriladigan obyektivlar, qo‘lda boshqarish</td><td>sifatli video, «kino» ko‘rinishi, foto</td></tr>
+    <tr><td>Smartfon</td><td>bir nechta kamera, kuchli dasturiy ishlov (HDR, stabilizatsiya)</td><td>Reels, tezkor kontent</td></tr>
+    <tr><td>Video tutish kartasi (capture card)</td><td>HDMI kirish, USB chiqish, qo‘llaydigan ruxsat/fps</td><td>kamera yoki konsolni kompyuterga ulash, striming</td></tr>
+    <tr><td>Hujjat-kamera (vizualayzer)</td><td>stolga yo‘naltirilgan kamera, yorituvchi</td><td>auditoriyada kitob, chizma, tajriba ko‘rsatish</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Qurilma va uning vazifasi"><script type="application/json">
+  [["Audio interfeys","XLR mikrofonni ulaydi, fantom quvvat va ADC beradi"],["Sabvufer","past chastotali (bass) tovushlarni chiqaradi"],["Dinamik mikrofon","shovqinli sahnada vokal yozish"],["Petlichka","ma’ruzachining kiyimiga taqiladigan kichik mikrofon"],["Video tutish kartasi","HDMI signalni USB orqali kompyuterga kiritadi"],["Hujjat-kamera","stol ustidagi kitobni ekranga chiqaradi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Raqamli signal" data-sub="8.2-mavzu">
+  <h2>Raqamli audio va video signallarni qayta ishlashning asosiy tamoyillari yoritiladi</h2>
+  <p class="lead-p">Analog signal — uzluksiz: vaqtning istalgan lahzasida istalgan qiymatni oladi. Kompyuter esa faqat chekli sonlarni saqlay oladi. Shuning uchun signal ikki marta «qo‘pollashtiriladi»: <b>vaqt bo‘yicha</b> (diskretlash) va <b>qiymat bo‘yicha</b> (kvantlash), so‘ng sonlar ikkilik kodga yoziladi. Bu usul <b>IKM</b> (impuls-kod modulyatsiyasi, inglizcha PCM) deyiladi — WAV fayllar ichida aynan shu.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Diskretlash</h4><p>Signal teng vaqt oraliqlarida o‘lchanadi. 48 kHz — soniyada 48 000 ta o‘lchov.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Kvantlash</h4><p>Har bir o‘lchov eng yaqin ruxsat etilgan darajaga yaxlitlanadi. 16 bit → 65 536 daraja.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Kodlash</h4><p>Daraja raqami ikkilik songa yoziladi va saqlanadi yoki siqiladi (MP3, AAC, Opus, FLAC).</p></div>
+  </div>
+
+  <div class="callout def"><span class="ct">Naykvist–Kotelnikov teoremasi</span><p>Signalni diskret o‘lchovlaridan to‘liq tiklash uchun <b>diskretlash chastotasi signaldagi eng yuqori chastotadan kamida ikki barobar katta</b> bo‘lishi kerak: f<sub>d</sub> &gt; 2·f<sub>max</sub>. Shuning uchun 20 kHz gacha eshitiladigan ovoz uchun 44,1 kHz yoki 48 kHz tanlangan. Aks holda <b>aliasing</b> paydo bo‘ladi: yuqori chastota pastroq «soxta» chastotaga aylanib qoladi.</p></div>
+
+  <p>Har bir razryad (bit) taxminan <b>6 dB</b> dinamik diapazon qo‘shadi: nazariy signal/kvantlash shovqini nisbati ≈ 6,02·N + 1,76 dB. 16 bit uchun ≈ 98 dB, 24 bit uchun ≈ 146 dB (amalda elektronika shovqini tufayli kamroq). Endi buni ko‘z bilan ko‘ramiz.</p>
+
+  <div class="card" id="m08-wav">
+    <style>
+      #m08-wav canvas{width:100%;height:auto;border-radius:12px;background:var(--surface-2);display:block;margin-top:10px}
+      #m08-wav .m08-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+      #m08-wav label{display:block;font-size:.85rem;color:var(--text-2)}
+      #m08-wav select{width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m08-wav .m08-o{margin-top:10px;font:500 .86rem var(--f-mono);white-space:pre-wrap;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+      #m08-wav .m08-lg{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:6px}
+      #m08-wav .m08-lg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Test-drayv: to‘lqin vizualizatori (diskretlash, kvantlash, kliping)</h4>
+    <div class="m08-f">
+      <label>Signal chastotasi: <b class="m08-fv">1000</b> Hz<input type="range" class="m08-fr" min="0" max="100" value="43"></label>
+      <label>Diskretlash chastotasi<select class="m08-fs"><option value="4000">4 kHz</option><option value="8000" selected>8 kHz (telefon)</option><option value="16000">16 kHz</option><option value="22050">22,05 kHz</option><option value="44100">44,1 kHz (CD)</option><option value="48000">48 kHz</option></select></label>
+      <label>Razryad<select class="m08-bd"><option value="2">2 bit (4 daraja)</option><option value="3" selected>3 bit (8 daraja)</option><option value="4">4 bit</option><option value="8">8 bit</option><option value="16">16 bit</option></select></label>
+      <label>Kirish kuchaytirishi (gain): <b class="m08-gv">−6</b> dB<input type="range" class="m08-g" min="-24" max="12" value="-6"></label>
+    </div>
+    <canvas width="680" height="260" aria-label="To‘lqin grafigi"></canvas>
+    <div class="m08-lg"><span><i style="background:#94A3B8"></i>analog signal</span><span><i style="background:#FB923C"></i>o‘lchovlar (namunalar)</span><span><i style="background:#7C3AED"></i>raqamli (kvantlangan) signal</span><span><i style="background:#DC2626"></i>0 dBFS chegarasi</span></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m08-play" type="button">:ik-ijro: Eshitish (1,5 s)</button><span style="font-size:.8rem;color:var(--muted)">Ixtiyoriy: ovoz faqat tugma bosilganda, past balandlikda chiqadi.</span></div>
+    <div class="m08-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-wav'); if(!w) return;
+    var cv=w.querySelector('canvas'), cx=cv.getContext('2d'), FR=w.querySelector('.m08-fr'), FS=w.querySelector('.m08-fs'), BD=w.querySelector('.m08-bd'), G=w.querySelector('.m08-g'), out=w.querySelector('.m08-o');
+    var ac=null, busy=false;
+    function freq(){return Math.round(100*Math.pow(200,FR.value/100));} // 100 Hz … 20 kHz
+    function q(v,bits){var L=Math.pow(2,bits), s=2/(L-1); v=Math.max(-1,Math.min(1,v)); return Math.round((v+1)/s)*s-1;}
+    function draw(){
+      var f=freq(), fs=+FS.value, bits=+BD.value, gdb=+G.value, amp=Math.pow(10,gdb/20), Wd=680, Ht=260, mid=130, sc=95, win=0.002; // 2 ms oyna
+      w.querySelector('.m08-fv').textContent=f; w.querySelector('.m08-gv').textContent=(gdb>0?'+':'')+gdb;
+      cx.clearRect(0,0,Wd,Ht);
+      cx.strokeStyle='rgba(220,38,38,.7)';cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(0,mid-sc);cx.lineTo(Wd,mid-sc);cx.moveTo(0,mid+sc);cx.lineTo(Wd,mid+sc);cx.stroke();cx.setLineDash([]);
+      cx.strokeStyle='rgba(130,124,158,.35)';cx.beginPath();cx.moveTo(0,mid);cx.lineTo(Wd,mid);cx.stroke();
+      // analog
+      cx.strokeStyle='#94A3B8';cx.lineWidth=1.5;cx.beginPath();
+      for(var x=0;x<=Wd;x++){var t=x/Wd*win, y=amp*Math.sin(2*Math.PI*f*t);if(x)cx.lineTo(x,mid-y*sc);else cx.moveTo(x,mid-y*sc);}cx.stroke();
+      // namunalar va kvantlangan zinapoya
+      var n=Math.floor(win*fs), clip=false, px=null, py=null;
+      cx.strokeStyle='#7C3AED';cx.lineWidth=2.5;cx.beginPath();
+      for(var i=0;i<=n;i++){var t2=i/fs, raw=amp*Math.sin(2*Math.PI*f*t2); if(Math.abs(raw)>1)clip=true; var v=q(raw,bits), X=t2/win*Wd, Y=mid-v*sc;
+        if(i===0)cx.moveTo(X,Y); else {cx.lineTo(X,py);cx.lineTo(X,Y);} px=X;py=Y;}
+      cx.lineTo(Wd,py);cx.stroke();
+      for(var j=0;j<=n;j++){var t3=j/fs, r3=amp*Math.sin(2*Math.PI*f*t3), X3=t3/win*Wd;cx.fillStyle='#FB923C';cx.beginPath();cx.arc(X3,mid-Math.max(-1.25,Math.min(1.25,r3))*sc,3.5,0,7);cx.fill();}
+      cx.fillStyle='rgba(130,124,158,.9)';cx.font='12px sans-serif';cx.fillText('2 ms oyna · '+n+' ta namuna',8,Ht-8);
+      var ny=fs/2, msg='', al=Math.abs(f-Math.round(f/fs)*fs);
+      if(f>=ny) msg=':ik-ogoh: ALIASING! '+f+' Hz > Naykvist ('+ny+' Hz). Yozuvda u '+Math.round(al)+' Hz bo‘lib eshitiladi.';
+      else if(f>ny*0.8) msg=':ik-info: Naykvist chegarasiga yaqin: har davrga 2–3 ta namuna, filtrlash qiyinlashadi.';
+      else msg=':ik-ok: Teorema bajarilgan: har davrga ≈ '+(fs/f).toFixed(1)+' ta namuna.';
+      var pk=gdb; var peak=(20*Math.log10(amp)).toFixed(1);
+      out.textContent='Naykvist chastotasi = '+fs+' / 2 = '+ny+' Hz\nKvantlash darajalari = 2^'+bits+' = '+Math.pow(2,bits)+'; nazariy SNR ≈ '+(6.02*bits+1.76).toFixed(1)+' dB\nCho‘qqi darajasi ≈ '+peak+' dBFS'+(clip?'  → KLIPING: cho‘qqilar kesildi!':'')+'\n';
+      out.innerHTML=out.innerHTML+msg+(clip?'<br>:ik-xato: Gain ni pasaytiring: nutq yozuvida cho‘qqilar taxminan −12…−6 dBFS atrofida bo‘lsa, zaxira yetarli.':'');
+    }
+    [FR,FS,BD,G].forEach(function(e){e.addEventListener('input',draw);e.addEventListener('change',draw);});
+    w.querySelector('.m08-play').addEventListener('click',function(){
+      if(busy) return; var C=window.AudioContext||window.webkitAudioContext; if(!C){out.textContent+='\nBrauzeringiz Web Audio ni qo‘llamaydi.';return;}
+      try{ if(!ac) ac=new C(); if(ac.state==='suspended') ac.resume(); }catch(e){return;}
+      var f=Math.min(freq(),ac.sampleRate/2-100), fs=+FS.value, bits=+BD.value, amp=Math.pow(10,(+G.value)/20), sr=ac.sampleRate, N=Math.floor(sr*1.5), buf=ac.createBuffer(1,N,sr), d=buf.getChannelData(0), hold=0, nextT=0;
+      for(var i=0;i<N;i++){var t=i/sr; if(t>=nextT){hold=q(amp*Math.sin(2*Math.PI*freq()*nextT),bits);nextT+=1/fs;} var env=Math.min(1,t/0.03,(1.5-t)/0.05); d[i]=hold*0.18*env;}
+      var s=ac.createBufferSource(); s.buffer=buf; s.connect(ac.destination); busy=true; s.onended=function(){busy=false;}; s.start();
+    });
+    draw();
+  })();
+  </script>
+  <p>Tajriba rejasi: (1) chastotani 1 kHz, diskretlashni 8 kHz, razryadni 16 bit qiling — binafsha chiziq kulrangni deyarli takrorlaydi. (2) Chastotani Naykvistdan (4 kHz) oshiring — namunalar boshqa, pastroq to‘lqinni «chizadi»: bu aliasing. (3) Razryadni 2–3 bitga tushiring — «zinapoya» qo‘pollashadi, <b>Eshitish</b>da esa xirillash paydo bo‘ladi. (4) Gain ni +6 dB ga ko‘taring — cho‘qqilar qizil chiziqda kesiladi: kliping.</p>
+
+  <div class="callout warn"><span class="ct">Muhim</span><p>Haqiqiy ADC lar aliasingning oldini olish uchun signalni diskretlashdan <b>oldin</b> past chastota filtri (anti-aliasing filter) orqali o‘tkazadi. Kliping esa qaytarilmaydi: kesilgan cho‘qqini keyin dasturda «tiklab» bo‘lmaydi — darajani yozuvdan oldin to‘g‘ri sozlash kerak.</p></div>
+
+  <h3>Audio hajmi va bitreyt kalkulyatori</h3>
+  <p>Siqilmagan (PCM) audio bitreyti: <b>bitreyt = f<sub>d</sub> × razryad × kanallar</b>. CD sifati: 44 100 × 16 × 2 = 1 411 200 bit/s ≈ <b>1411 kbit/s</b>. Hajm = bitreyt × vaqt / 8. Siqilgan formatlarda bitreyt kodlashda tanlanadi (masalan, MP3 128–320 kbit/s).</p>
+
+  <div class="card" id="m08-kal">
+    <style>
+      #m08-kal .m08-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+      #m08-kal label{display:block;font-size:.85rem;color:var(--text-2)}
+      #m08-kal select,#m08-kal input{width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m08-kal .m08-rows{margin-top:12px;display:grid;gap:6px}
+      #m08-kal .m08-r{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;font-size:.84rem}
+      @media (max-width:560px){#m08-kal .m08-r{grid-template-columns:100px 1fr 80px;font-size:.76rem}}
+      #m08-kal .m08-t{height:18px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+      #m08-kal .m08-t i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+      #m08-kal .m08-sum{margin-top:10px;font:500 .86rem var(--f-mono);white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Audio fayl hajmi kalkulyatori</h4>
+    <div class="m08-f">
+      <label>Diskretlash, Hz<select class="m08-fs"><option>8000</option><option>16000</option><option>22050</option><option selected>44100</option><option>48000</option><option>96000</option><option>192000</option></select></label>
+      <label>Razryad, bit<select class="m08-b"><option>8</option><option selected>16</option><option>24</option><option>32</option></select></label>
+      <label>Kanallar<select class="m08-c"><option value="1">1 — mono</option><option value="2" selected>2 — stereo</option><option value="6">6 — 5.1</option></select></label>
+      <label>Davomiylik, daqiqa<input type="number" class="m08-t" min="0.1" max="600" step="0.1" value="4"></label>
+    </div>
+    <div class="m08-rows"></div>
+    <div class="m08-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-kal'); if(!w) return;
+    function fm(b){var u=['B','KB','MB','GB'],i=0;while(b>=1024&&i<3){b/=1024;i++;}return b.toFixed(i?1:0)+' '+u[i];}
+    function calc(){
+      var fs=+w.querySelector('.m08-fs').value, b=+w.querySelector('.m08-b').value, c=+w.querySelector('.m08-c').value, t=Math.max(0.1,+w.querySelector('.m08-t').value||1)*60;
+      var pcm=fs*b*c, rows=[['WAV (PCM)',pcm],['FLAC (≈55%)',pcm*0.55],['MP3 320 kbit/s',320000],['AAC 256 kbit/s',256000],['MP3 128 kbit/s',128000],['Opus 32 kbit/s (nutq)',32000]];
+      var mx=pcm;
+      w.querySelector('.m08-rows').innerHTML=rows.map(function(r){var sz=r[1]*t/8;return '<div class="m08-r"><span>'+r[0]+'</span><div class="m08-t"><i style="width:'+Math.max(0.6,Math.min(100,r[1]/mx*100))+'%"></i></div><b>'+fm(sz)+'</b></div>';}).join('');
+      w.querySelector('.m08-sum').textContent='PCM bitreyt = '+fs+' × '+b+' × '+c+' = '+pcm.toLocaleString('ru-RU')+' bit/s ≈ '+(pcm/1000).toFixed(0)+' kbit/s\nHajm = bitreyt × '+t.toFixed(0)+' s / 8 = '+fm(pcm*t/8)+'\nMP3 320 ga nisbatan WAV ≈ '+(pcm/320000).toFixed(1)+' barobar katta.\nFLAC hajmi — taxminiy: musiqaga qarab o‘zgaradi.';
+    }
+    w.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+    calc();
+  })();
+  </script>
+
+  <h3>Raqamli video: kadrlar oqimi</h3>
+  <p>Video kamerada yorug‘lik obyektiv orqali <b>sensor</b>ga (CMOS matritsa) tushadi; har bir piksel fotonlarni elektr zaryadiga aylantiradi, ADC esa uni songa o‘giradi. Rangni olish uchun sensor ustida rangli filtrlar mozaikasi (ko‘pincha Bayer filtri: yashil piksellar qizil va ko‘kdan ikki barobar ko‘p) bor — protsessor har piksel uchun to‘liq rangni qo‘shnilaridan hisoblaydi.</p>
+  <ul>
+    <li><b>Ruxsat va fps</b> — kadrda nechta piksel va soniyada nechta kadr (9-ma’ruzada formatlar bilan batafsil).</li>
+    <li><b>Xromatik subdiskretlash</b> (chroma subsampling, masalan 4:2:0) — ko‘z yorqinlikka rangdan ko‘ra sezgirroq, shuning uchun rang ma’lumoti kamroq piksellar uchun saqlanadi. Bu siqishdan oldingi birinchi «tejash».</li>
+    <li><b>Siqish</b> — kodeklar (H.264, H.265, AV1) kadr ichidagi va kadrlar orasidagi takrorlanishni olib tashlaydi: ko‘pincha keyingi kadr oldingisidan faqat ozgina farq qiladi, shuning uchun faqat farq saqlanadi.</li>
+    <li><b>Audio va video sinxronligi</b> — ikkala oqim vaqt belgilari bilan konteynerga (MP4) joylanadi; noto‘g‘ri sozlansa, «lab harakati va ovoz mos emas» muammosi yuzaga keladi.</li>
+  </ul>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 8.2-mavzu"><script type="application/json">
+  [{"s":"48 kHz diskretlashda yoziladigan eng yuqori chastota nazariy jihatdan 24 kHz dan kichik.","a":true,"e":"Naykvist chastotasi = 48 / 2 = 24 kHz."},
+   {"s":"Razryadni 16 dan 24 bitga oshirish asosan dinamik diapazonni kengaytiradi.","a":true,"e":"Har bir bit ≈ 6 dB qo‘shadi."},
+   {"s":"Kliping bo‘lgan yozuvni keyinchalik dasturda to‘liq tiklash oson.","a":false,"e":"Kesilgan cho‘qqilar haqidagi ma’lumot yo‘qolgan — qaytarib bo‘lmaydi."},
+   {"s":"Stereo CD audio bitreyti taxminan 1411 kbit/s.","a":true,"e":"44 100 × 16 × 2 = 1 411 200 bit/s."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ulash va sozlash" data-sub="8.3-mavzu">
+  <h2>Qurilmalarni ulash va ovoz hamda tasvir sifatini sozlash masalalari ko‘rib chiqiladi</h2>
+  <p class="lead-p">To‘g‘ri tanlangan qurilma ham noto‘g‘ri ulansa yoki sozlanmasa, natija yomon bo‘ladi. Ovozda — shovqin, g‘o‘ng‘illash, kliping; tasvirda — qorong‘ilik, sariq yoki ko‘k rang, miltillash. Ularning deyarli barchasi to‘g‘ri ulanish va to‘rt-besh sozlama bilan hal qilinadi.</p>
+
+  <h3>Audio ulagichlar</h3>
+  <div class="table-wrap"><div class="cap">8.3-jadval. Audio ulanish turlari</div>
+  <table><thead><tr><th>Ulagich</th><th>Signal</th><th>Ishlatilishi</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>3,5 mm TRS (mini-jek, 3 kontakt)</td><td>analog stereo</td><td>naushnik, kolonka, liniya kirishi</td><td>uch, halqa, asos: chap, o‘ng, umumiy</td></tr>
+    <tr><td>3,5 mm TRRS (4 kontakt)</td><td>analog stereo + mikrofon</td><td>telefon garnituralari, noutbukning kombinatsiyalangan uyasi</td><td>ikki xil kontakt tartibi standarti bor — mos kelmasa mikrofon ishlamaydi</td></tr>
+    <tr><td>6,35 mm jek</td><td>analog</td><td>studiya naushniklari, gitara, pultlar</td><td>3,5 mm ga adapter bilan ulanadi</td></tr>
+    <tr><td>XLR (3 pin)</td><td>analog, balanslangan</td><td>professional mikrofonlar, pultlar</td><td>uzun kabelda shovqinga chidamli; fantom +48 V shu orqali</td></tr>
+    <tr><td>USB / USB-C</td><td>raqamli</td><td>USB mikrofon, garnitura, tashqi ovoz kartasi</td><td>ADC/DAC qurilmaning o‘zida</td></tr>
+    <tr><td>Optik (S/PDIF, Toslink)</td><td>raqamli, yorug‘lik</td><td>TV → saundbar, ressiver</td><td>elektr xalaqitlariga sezgir emas</td></tr>
+    <tr><td>HDMI (ARC/eARC)</td><td>raqamli</td><td>TV ovozini saundbar/ressiverga qaytarish</td><td>bitta kabel bilan tasvir va ovoz</td></tr>
+    <tr><td>Bluetooth</td><td>simsiz, siqilgan</td><td>simsiz naushnik, kolonka</td><td>kechikish bo‘lishi mumkin (10-ma’ruza)</td></tr>
+  </tbody></table></div>
+
+  <h3>Ovozni sozlash: gain, monitoring, shovqin</h3>
+  <ol class="steps">
+    <li><div class="st-title">To‘g‘ri qurilmani tanlang</div><p>Windows: <b>Parametrlar → Tizim → Ovoz</b>da kirish (mikrofon) va chiqish qurilmasini tanlang. Ko‘p muammo «noutbukning ichki mikrofoni tanlangan» bo‘lib chiqadi.</p></li>
+    <li><div class="st-title">Formatni belgilang</div><p>Qurilma xususiyatlarida diskretlash va razryadni tanlang (video bilan ishlash uchun odatda 48 kHz). Loyiha va qurilma chastotasi bir xil bo‘lsa, qayta diskretlash kerak bo‘lmaydi.</p></li>
+    <li><div class="st-title">Gain (kirish darajasi)</div><p>Eng baland gapiradigan joyingizda cho‘qqilar taxminan −12…−6 dBFS da bo‘lsin. Juda past — keyin kuchaytirganda shovqin ham kuchayadi; juda baland — kliping.</p></li>
+    <li><div class="st-title">Masofa va joylashuv</div><p>Mikrofondan taxminan bir kaft–bir qarich masofa, og‘izdan biroz yon tomonda. «P» va «B» portlashlari uchun pop-filtr yoki shamol himoyasi.</p></li>
+    <li><div class="st-title">Monitoring</div><p>Yopiq naushnikda o‘zingizni tinglang. Kolonka orqali tinglasangiz, mikrofon ularni yana yozib, <b>akustik qayta aloqa</b> (chiyillash, feedback) va aks-sado paydo bo‘ladi.</p></li>
+    <li><div class="st-title">Xona</div><p>Bo‘sh, qattiq devorli xona aks-sado beradi. Gilam, parda, javon, yumshoq mebel — eng arzon «akustik panel».</p></li>
+  </ol>
+
+  <h3>Tasvirni sozlash: yorug‘lik, ekspozitsiya, oq balansi</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-quyosh: Ekspozitsiya uchburchagi</h4><ul>
+      <li><b>Diafragma</b> (f/1.8, f/4…) — obyektiv teshigi: katta teshik — ko‘p yorug‘lik, fon xiralashadi.</li>
+      <li><b>Zatvor tezligi</b> (1/50, 1/100 s) — video uchun odatda 1/(2 × fps) atrofida tanlanadi (masalan, 25 fps → 1/50 s) — harakat tabiiy ko‘rinadi.</li>
+      <li><b>ISO</b> (sezgirlik) — oshirsa yorqinlashadi, lekin «don» (shovqin) ko‘payadi.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-sozlama: Rang va barqarorlik</h4><ul>
+      <li><b>Oq balansi</b>: cho‘g‘lanma lampa ≈ 2700–3200 K (sariq), kunduzgi yorug‘lik ≈ 5500–6500 K (oqish-ko‘k). Avto rejim har kadrda o‘zgarib ketmasligi uchun qo‘lda qotiring.</li>
+      <li><b>Miltillash</b>: O‘zbekistonda elektr tarmog‘i 50 Hz; LED/lyuminestsent yoritgich ostida zatvor 1/50 yoki 1/100 s bo‘lsa, «polosalar» kamayadi.</li>
+      <li><b>Fokus</b>: yuzga qotirilgan avtofokus yoki qo‘lda fokus; <b>stabilizatsiya</b>: shtativ, gimbal.</li>
+    </ul></div>
+  </div>
+
+  <div class="callout tip"><span class="ct">Uch nuqtali yoritish</span><p>Klassik video yoritish: <b>asosiy yorug‘lik</b> (key light) — yuzga 30–45° burchakdan; <b>to‘ldiruvchi</b> (fill) — qarama-qarshi tomondan, kuchsizroq, soyani yumshatadi; <b>orqa yorug‘lik</b> (back light) — odamni fondan ajratadi. Uydagi derazaga yuzlanib o‘tirish — eng arzon «asosiy yorug‘lik».</p></div>
+
+  <div class="w-trials" data-title="Bashorat qiling: yozuvdagi muammolar"><script type="application/json">
+  [{"t":"G‘o‘ng‘illash","task":"<p>Noutbuk zaryadlovchiga ulangan, tashqi kolonkada doimiy past «g‘o‘ng» ovoz eshitiladi; zaryadlovchi uzilsa — yo‘qoladi.</p>","predict":{"q":"Eng ehtimolli sabab?","o":["Kolonka buzilgan","Yer halqasi (ground loop): qurilmalar turli yerga ulanish nuqtalari orqali tok halqasi hosil qilgan","Diskretlash chastotasi past","Bluetooth xalaqiti"],"a":1},"result":"Barcha qurilmalarni bitta uzatgichga ulash yoki yer halqasini ajratgich (ground loop isolator) o‘rnatish bilan muammo yo‘qoldi.","why":"50 Hz tarmoq chastotasi va uning garmonikalari audio liniyaga «sizib» kiradi."},
+   {"t":"Chiyillash","task":"<p>Auditoriyada mikrofon yoqildi, kolonkalar zalda, ma’ruzachi kolonka oldiga bordi.</p>","predict":{"q":"Nima bo‘ladi?","o":["Ovoz tiniqlashadi","Akustik qayta aloqa: kuchli chiyillash","Hech narsa o‘zgarmaydi","Mikrofon o‘chib qoladi"],"a":1},"result":"Baland chiyillash (feedback).","why":"Kolonka ovozi mikrofonga qaytadi, yana kuchaytiriladi — halqa yopiladi. Kolonkalarni mikrofondan oldinga qo‘ying, kardioid mikrofonning orqasini kolonkaga qarating."},
+   {"t":"Sariq yuz","task":"<p>Kamera oq balansi «Kunduzgi yorug‘lik»da qotirilgan, xona esa iliq rangli cho‘g‘lanma lampalar bilan yoritilgan.</p>","predict":{"q":"Videoda ranglar qanday bo‘ladi?","o":["Juda ko‘k","Sariq-to‘q sariq tusda","Oq-qora","To‘g‘ri"],"a":1},"result":"Tasvir sariqroq chiqdi; oq balansi ≈ 3000 K ga o‘rnatilgach, oq devor oq bo‘ldi.","why":"Kamera yorug‘likni kunduzgi deb hisoblab, uning iliq rangini to‘g‘rilamadi."},
+   {"t":"Garnitura mikrofoni","task":"<p>4 kontaktli (TRRS) telefon garniturasi kompyuterning faqat naushnik uchun mo‘ljallangan 3 kontaktli (TRS) uyasiga ulandi.</p>","predict":{"q":"Nima ishlaydi?","o":["Hammasi ishlaydi","Naushnik ishlaydi, mikrofon ishlamaydi (yoki ovoz g‘alati)","Hech narsa ishlamaydi va kompyuter buziladi","Faqat mikrofon ishlaydi"],"a":1},"result":"Tinglash bor, mikrofon yo‘q.","why":"TRS uyada mikrofon kontakti yo‘q. Ikkiga ajratuvchi adapter (TRRS → 2 × TRS) yoki USB garnitura kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Gain ni «yaxshi eshitilsin» deb maksimal qilish</td><td>Kliping, xirillash, qaytarib bo‘lmaydi</td><td>Cho‘qqilar −12…−6 dBFS, keyin dasturda normalizatsiya</td></tr>
+    <tr><td>Kondensator mikrofonni fantom quvvatsiz ulash</td><td>Ovoz yo‘q yoki juda past</td><td>Audio interfeysda +48 V ni yoqing (dinamik mikrofonga zarari yo‘q, lentali eski mikrofonlarda ehtiyot bo‘ling)</td></tr>
+    <tr><td>«96 kHz — har doim yaxshiroq»</td><td>Fayl ikki barobar katta, eshitiladigan farq kam</td><td>Video uchun 48 kHz, musiqa uchun 44,1/48 kHz yetarli</td></tr>
+    <tr><td>Avto oq balansi va avto ekspozitsiyada intervyu yozish</td><td>Kadr ichida rang va yorqinlik «suzadi»</td><td>Sozlamalarni qo‘lda qotiring</td></tr>
+    <tr><td>Mikrofonni stolga qo‘yib, klaviaturada yozish</td><td>Taqillash, tebranish shovqini</td><td>Shtativ, amortizator (shock mount), alohida stol</td></tr>
+    <tr><td>Kolonka orqali monitoring qilish</td><td>Aks-sado, feedback</td><td>Yopiq naushnik</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Mikrofon: dinamik (mustahkam, quvvatsiz) va kondensator (sezgir, +48 V yoki USB); kardioid — eng ommaviy diagramma.</li>
+    <li>ADC: diskretlash → kvantlash → kodlash (PCM). DAC — teskari jarayon.</li>
+    <li>Naykvist: f<sub>d</sub> &gt; 2·f<sub>max</sub>; buzilsa — aliasing. Har bit ≈ 6 dB.</li>
+    <li>PCM bitreyt = f<sub>d</sub> × bit × kanal; CD ≈ 1411 kbit/s; hajm = bitreyt × t / 8.</li>
+    <li>Sozlash: gain −12…−6 dBFS cho‘qqi, naushnikda monitoring; video — ekspozitsiya, 1/(2×fps) zatvor, qotirilgan oq balansi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-chat:</span><b>Telegram ovozli xabari</b>Nutq uchun past bitreytli Opus kodek — 1 daqiqa bor-yo‘g‘i bir necha yuz kilobayt.</div>
+    <div><span class="e">:ik-telefon:</span><b>Telefon qo‘ng‘irog‘i</b>An’anaviy telefoniya 8 kHz diskretlash bilan ishlagan — shuning uchun «s» va «f» tovushlari farqlanishi qiyin edi.</div>
+    <div><span class="e">:ik-video:</span><b>Kurs ishi videosi</b>Yaxshi ovoz uchun petlichka, tasvir uchun derazaga yuzlanish va qotirilgan oq balansi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Dinamik mikrofon ishlashi uchun fantom quvvat shart.","a":false,"e":"Dinamik mikrofon o‘zi tok hosil qiladi; fantom quvvat kondensator mikrofonlarga kerak."},
+   {"s":"Kardioid mikrofon orqa tomondan (180°) keladigan ovozni deyarli yozmaydi.","a":true,"e":"r(180°) = 0,5 − 0,5 = 0."},
+   {"s":"Mono 48 kHz / 24 bit audioning bitreyti 1152 kbit/s.","a":true,"e":"48 000 × 24 × 1 = 1 152 000 bit/s."},
+   {"s":"XLR — balanslangan ulanish, uzun kabelda shovqinga chidamli.","a":true,"e":"Ikki signal simi qarama-qarshi fazada; xalaqit ayirishda yo‘qoladi."},
+   {"s":"25 fps video uchun zatvorni 1/1000 s qilish harakatni eng tabiiy ko‘rsatadi.","a":false,"e":"Juda qisqa zatvorda harakat «uzuq-uzuq» ko‘rinadi; odatda 1/50 s tanlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="8-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"ADC qanday vazifani bajaradi?","o":["Analog signalni raqamli ko‘rinishga aylantiradi","Raqamli signalni analogga aylantiradi","Ovozni kuchaytiradi","Videoni siqadi"],"a":0,"e":"Analog-to-Digital Converter."},
+   {"q":"Naykvist teoremasiga ko‘ra 20 kHz gacha bo‘lgan ovozni yozish uchun diskretlash chastotasi qanday bo‘lishi kerak?","o":["40 kHz dan katta","10 kHz dan katta","20 kHz ga teng","Ahamiyati yo‘q"],"a":0,"e":"f_d > 2 × 20 kHz; shuning uchun 44,1 va 48 kHz."},
+   {"q":"Aliasing nima?","o":["Naykvistdan yuqori chastotaning soxta past chastota sifatida yozilishi","Signal cho‘qqilarining kesilishi","Ovozning aks-sadosi","Faylning siqilishi"],"a":0,"e":"Cho‘qqilar kesilishi — kliping."},
+   {"q":"16 bitli audio nechta kvantlash darajasiga ega?","o":["65 536","16","256","1024"],"a":0,"e":"2^16 = 65 536."},
+   {"q":"Stereo, 48 kHz, 16 bit PCM audio bitreyti qancha?","o":["1536 kbit/s","768 kbit/s","128 kbit/s","3072 kbit/s"],"a":0,"e":"48 000 × 16 × 2 = 1 536 000 bit/s."},
+   {"q":"Qaysi mikrofon fantom quvvatni (+48 V) talab qiladi?","o":["Kondensator (XLR)","Dinamik","Har qanday USB mikrofon","Hech qaysi"],"a":0,"e":"USB kondensator mikrofonlar quvvatni USB dan oladi."},
+   {"q":"Shovqinli sahnada vokal uchun qaysi tanlov eng mos?","o":["Kardioid dinamik mikrofon","Aylana (omni) kondensator mikrofon","Sakkizsimon lentali mikrofon","Noutbukning ichki mikrofoni"],"a":0,"e":"Orqa va yon shovqinni kam oladi, mustahkam."},
+   {"q":"Nutq yozuvida cho‘qqilar taxminan qaysi darajada bo‘lishi tavsiya etiladi?","o":["−12…−6 dBFS","0 dBFS dan yuqori","−60 dBFS","Aniq +6 dBFS"],"a":0,"e":"Kliping uchun zaxira qoladi."},
+   {"q":"Kunduzgi yorug‘likning rang harorati taxminan qancha?","o":["5500–6500 K","1000 K","2700 K","20 000 K"],"a":0,"e":"Cho‘g‘lanma lampa ≈ 2700–3200 K."},
+   {"q":"TV ovozini saundbarga raqamli, yorug‘lik orqali uzatuvchi ulagich qaysi?","o":["Optik S/PDIF (Toslink)","XLR","3,5 mm TRS","VGA"],"a":0,"e":"Optik kabel elektr xalaqitlariga sezgir emas."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Dinamik va kondensator mikrofonlarning ishlash prinsipi va farqi nimada?</summary><p>Dinamik — magnit maydonida harakatlanuvchi g‘altak tok hosil qiladi, quvvat talab qilmaydi, mustahkam; kondensator — membrana va plastina sig‘imi o‘zgaradi, sezgir, quvvat (+48 V yoki USB) kerak.</p></details>
+    <details class="qa"><summary>Mikrofonning yo‘nalganlik diagrammalarini sanang va qo‘llanishini ayting.</summary><p>Aylana (barcha tomon — davra suhbati), kardioid (old — vokal, podkast), superkardioid (torroq — sahna, kino), sakkizsimon (old va orqa — ikki kishilik intervyu).</p></details>
+    <details class="qa"><summary>Ovoz kartasi va audio interfeysning vazifasi nima?</summary><p>ADC va DAC orqali analog va raqamli signal o‘rtasida o‘zgartirish; audio interfeysda qo‘shimcha XLR kirish, preamp, fantom quvvat, past kechikish va naushnik chiqishi bor.</p></details>
+    <details class="qa"><summary>Analog signalni raqamlashtirish bosqichlarini tushuntiring.</summary><p>Diskretlash (vaqt bo‘yicha teng oraliqda o‘lchash), kvantlash (eng yaqin darajaga yaxlitlash), kodlash (ikkilik songa yozish) — PCM.</p></details>
+    <details class="qa"><summary>Naykvist–Kotelnikov teoremasi nimani bildiradi? Buzilsa nima bo‘ladi?</summary><p>Diskretlash chastotasi signaldagi maksimal chastotadan ikki barobardan ko‘p bo‘lishi kerak; aks holda aliasing — soxta past chastotalar paydo bo‘ladi.</p></details>
+    <details class="qa"><summary>Razryad (bit depth) nimaga ta’sir qiladi?</summary><p>Kvantlash darajalari soniga (2^N) va dinamik diapazonga: har bir bit ≈ 6 dB; 16 bit ≈ 96–98 dB.</p></details>
+    <details class="qa"><summary>5 daqiqalik stereo 44,1 kHz / 16 bit WAV fayl hajmini hisoblang.</summary><p>44 100 × 16 × 2 × 300 / 8 = 52 920 000 bayt ≈ 50,5 MB.</p></details>
+    <details class="qa"><summary>Kliping nima va undan qanday saqlanish mumkin?</summary><p>Signal 0 dBFS dan oshib, cho‘qqilari kesilishi. Gain ni to‘g‘ri sozlash (cho‘qqilar −12…−6 dBFS), mikrofondan to‘g‘ri masofa, limiter.</p></details>
+    <details class="qa"><summary>Video tasvir sifatini sozlashda qaysi parametrlar muhim?</summary><p>Yoritish (uch nuqtali), ekspozitsiya (diafragma, zatvor ≈ 1/(2×fps), ISO), oq balansi (Kelvin), fokus, stabilizatsiya, 50 Hz miltillashni hisobga olish.</p></details>
+    <details class="qa"><summary>TRS va TRRS ulagichlarining farqi nimada?</summary><p>TRS — 3 kontakt (stereo), TRRS — 4 kontakt (stereo + mikrofon). TRRS garnitura TRS uyaga ulansa, mikrofon ishlamaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Audio texnik vositalari: mikrofon, akustik tizim, naushnik va ovoz kartalarini o‘rganish»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>O‘zingizdagi (yoki universitetdagi) audio qurilmalarning pasport ma’lumotlarini to‘plang: turi, chastota diapazoni, impedans, sezgirlik, ulanish usuli. Jadval tuzing.</li>
+    <li>Individual variant bo‘yicha audio tizimni loyihalang: mikrofon turi va diagrammasi, ovoz kartasi/interfeys, kolonka yoki naushnik, kabellar va ulanish sxemasi (chizma), diskretlash/razryad tanlovi va fayl hajmi hisobi.</li>
+    <li>Audacity yoki boshqa muharrirda 30 soniyalik nutq yozing: cho‘qqilar −12…−6 dBFS bo‘lsin; shovqinni kamaytiring, WAV va MP3 hajmlarini solishtiring. Natija va skrinshotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ikki kishilik podkast studiyasi (kichik xona, shovqinli ko‘cha).","Katta ma’ruza zali uchun ovoz kuchaytirish tizimi (150 o‘rin).","Video-dars yozuvchi o‘qituvchining uy ish joyi.","Kibersport strimeri: o‘yin ovozi + sharh + chat.","Universitet radiosi uchun efir studiyasi.","Ochiq havodagi tadbir: nutq va musiqa (300 kishi).","Til o‘rgatish markazi: tinglab tushunish mashg‘ulotlari uchun auditoriya.","Gitarachi va vokalist uchun uy studiyasi.","Online yig‘ilishlar uchun ofis majlislar xonasi (10 kishi).","Musiqa maktabi sinfi: pianino yozuvi.","Mobil reportyor: smartfonga ulanadigan audio to‘plam.","Uy kinoteatri: 5.1 akustik tizim."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qurilmalar va diagrammalar vaziyatga to‘g‘ri tanlangan, tanlov asoslangan</td><td>2</td></tr>
+    <tr><td>Ulanish sxemasi va kabellar (XLR, USB, TRS va h.k.) to‘g‘ri ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Bitreyt va fayl hajmi to‘g‘ri hisoblangan</td><td>1</td></tr>
+    <tr><td>Amaliy yozuv talablarga mos (daraja, shovqin, formatlar taqqoslangan)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Zanjir</b>Ovoz/yorug‘lik → mikrofon/sensor → ADC → raqam → DAC → kolonka/ekran.</div>
+    <div><b>Mikrofonlar</b>Dinamik — mustahkam, kondensator — sezgir (+48 V); diagrammani vaziyatga qarab tanlang.</div>
+    <div><b>Chiqarish</b>Aktiv/passiv kolonka, yopiq/ochiq naushnik, impedans; audio interfeys — professional ADC/DAC.</div>
+    <div><b>Raqamlashtirish</b>Diskretlash, kvantlash, kodlash; Naykvist: f<sub>d</sub> &gt; 2·f<sub>max</sub>.</div>
+    <div><b>Hisob</b>PCM bitreyt = f<sub>d</sub> × bit × kanal; hajm = bitreyt × t / 8.</div>
+    <div><b>Kliping</b>Qaytarilmaydi — gain ni yozuvdan oldin sozlang.</div>
+    <div><b>Video</b>Sensor + rang filtri, ekspozitsiya uchburchagi, oq balansi, 50 Hz miltillash.</div>
+    <div><b>Keyingi qadam</b>9-ma’ruzada raqamli tasvir va video formatlari, bitreyt va sifat omillarini chuqurroq o‘rganamiz.</div>
+  </div>
+</section>

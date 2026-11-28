@@ -1,0 +1,405 @@
+<!--meta
+{
+  "lead": "Smartfon — cho‘ntagingizdagi kamera, modem, fleshka va pult. Bugun uni noutbukka, proyektorga va boshqa qurilmalarga <b>to‘g‘ri rejimda</b> ulashni o‘rganasiz: USB orqali fayl uzatish (MTP/PTP), USB-modem va Wi‑Fi hotspot, Phone Link, Bluetooth, simsiz ekran va OTG. «Rejim tanlovchi» simulyatorida 11 ta hayotiy vaziyatni yechasiz.",
+  "goals": [
+    "Android telefonda USB rejimlarini (fayl uzatish, PTP, USB-modem, faqat zaryad) tanlay olasiz va ularning farqini tushuntira olasiz",
+    "telefondan kompyuterga fayl, rasm va videoni kabel hamda simsiz usullarda ko‘chira olasiz",
+    "telefonni USB-modem yoki Wi‑Fi hotspot sifatida, kompyuterni esa mobil hotspot sifatida sozlay olasiz",
+    "Windows’dagi Phone Link (Telefon bilan bog‘lanish) ilovasi orqali telefonni bog‘lay olasiz",
+    "telefon ekranini proyektor yoki monitorga simsiz (Miracast/Cast) va kabel (USB‑C → HDMI) orqali chiqara olasiz",
+    "ulanish muammolarining (kabel, rejim, ishonch so‘rovi, format) sababini aniqlay olasiz"
+  ],
+  "z": "To‘g‘ri rejim — yarim ish",
+  "pyto": "Telefon kompyuterga ulanganda <b>bildirishnomalar pardasini pastga torting</b>: «USB orqali zaryadlanmoqda» yozuviga bosib rejimni tanlaysiz. Ko‘pchilik «telefonim ko‘rinmayapti» muammosi shu bitta bosishda hal bo‘ladi :ik-telefon:"
+}
+-->
+<div class="hook"><b class="q">Kabel ulandi, telefon zaryad olyapti, lekin «Bu kompyuter»da u yo‘q. Nega?</b><p>Fotosessiyadan keyin 300 ta rasmni noutbukka tashlamoqchisiz. Kabel ulangan, zaryad belgisi yonyapti — ammo Explorer’da telefon ko‘rinmaydi. Sabab uchta bo‘lishi mumkin: telefon «faqat zaryadlash» rejimida, kabel umuman ma’lumot o‘tkazmaydi (faqat quvvat simlari bor), yoki telefon qulflangan va ruxsat so‘rab turibdi. Bugun har bir ulanish turining «qaysi tugmasi bor»ligini bilib olasiz — va keyingi safar 10 soniyada hal qilasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"MTP (Media Transfer Protocol)","d":"USB orqali fayl uzatish rejimi. Telefon xotirasi Explorer’da qurilma sifatida ko‘rinadi, papkalarni ochib nusxa olish mumkin."},
+   {"t":"PTP (Picture Transfer Protocol)","d":"Telefonni raqamli fotoapparat kabi ko‘rsatadi: asosan rasm va videolar (DCIM) uchun. Rasm import dasturlari bilan yaxshi ishlaydi."},
+   {"t":"USB-modem (USB tethering)","d":"Telefonning mobil internetini kabel orqali kompyuterga berish. Windows’da yangi Ethernet-adapter paydo bo‘ladi."},
+   {"t":"Wi‑Fi hotspot (kirish nuqtasi)","d":"Telefon (yoki kompyuter) Wi‑Fi tarqatadi, bir nechta qurilma unga parol bilan ulanadi."},
+   {"t":"Phone Link","d":"Windows ilovasi (o‘zbekcha interfeysda «Telefon bilan bog‘lanish»): kompyuterda telefon xabarlari, qo‘ng‘iroqlari, bildirishnomalari va (Android’da) rasmlari."},
+   {"t":"Miracast / Cast","d":"Ekranni Wi‑Fi orqali simsiz uzatish texnologiyalari. Windows’da Win+K, Android’da «Cast», «Smart View» va h.k."},
+   {"t":"DisplayPort Alt Mode","d":"USB‑C portidan video signal chiqarish rejimi. Telefon uni qo‘llasa, USB‑C → HDMI adapter bilan monitor yoki proyektorga ulash mumkin."},
+   {"t":"OTG (On-The-Go)","d":"Telefonning o‘zi USB «xost» bo‘lishi: OTG adapter orqali telefonga fleshka, klaviatura yoki sichqoncha ulanadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Ma’ruzada mobil qurilmalarning ulanish texnologiyalarini ko‘rib chiqdingiz. Amaliyotda savol bitta: <b>«Nima qilmoqchiman?»</b> — fayl ko‘chirishmi, internet ulashishmi, ekranni ko‘rsatishmi yoki kompyuterdan telefonni boshqarishmi. Javobga qarab ulanish turi tanlanadi.</p>
+  <div class="table-wrap"><div class="cap">16.1-jadval. Maqsad → ulanish turi</div>
+  <table><thead><tr><th>Maqsad</th><th>Simli yechim</th><th>Simsiz yechim</th><th>E’tibor bering</th></tr></thead><tbody>
+    <tr><td>Katta fayl, ko‘p rasm/video</td><td>USB — Fayl uzatish (MTP)</td><td>Quick Share (Android ↔ Windows), bulut</td><td>Kabel ma’lumot o‘tkazadigan bo‘lsin</td></tr>
+    <tr><td>Faqat foto import</td><td>USB — PTP</td><td>Phone Link (Android rasmlari)</td><td>iPhone: «Ishonish» so‘rovi, HEIC formati</td></tr>
+    <tr><td>Kompyuterga internet berish</td><td>USB-modem</td><td>Wi‑Fi hotspot</td><td>Mobil trafik limiti, batareya</td></tr>
+    <tr><td>Xabar, qo‘ng‘iroq, bildirishnoma</td><td>—</td><td>Phone Link (Bluetooth + Wi‑Fi)</td><td>Microsoft hisobi, juftlash QR kod bilan</td></tr>
+    <tr><td>Kichik fayl, kontakt</td><td>—</td><td>Bluetooth fayl uzatish</td><td>Sekin, lekin internet shart emas</td></tr>
+    <tr><td>Ekranni ko‘rsatish</td><td>USB‑C → HDMI (DP Alt Mode bo‘lsa)</td><td>Miracast / Cast</td><td>Hamma telefon ham USB‑C dan video bermaydi</td></tr>
+    <tr><td>Telefonga fleshka ulash</td><td>OTG adapter</td><td>—</td><td>Fleshka FAT32/exFAT bo‘lsa oson o‘qiladi</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Har qanday USB kabel bilan telefon fayllarini kompyuterga ko‘chirish mumkin.","a":false,"e":"Ba’zi arzon kabellarda faqat quvvat simlari bor — telefon zaryad oladi, lekin ma’lumot o‘tmaydi."},
+   {"s":"USB-modem rejimida kompyuter telefonning mobil internetidan foydalanadi.","a":true,"e":"Windows uni yangi tarmoq adapteri sifatida ko‘radi va shu orqali Internetga chiqadi."},
+   {"s":"Phone Link orqali iPhone’dagi barcha rasmlarni ko‘rish mumkin.","a":false,"e":"iPhone uchun Phone Link imkoniyatlari cheklangan (xabarlar, qo‘ng‘iroqlar, bildirishnomalar). Rasmlar — Android uchun."},
+   {"s":"Jamoat joyidagi noma’lum USB portda telefonni «faqat zaryadlash» rejimida quvvatlash xavfsizroq.","a":true,"e":"Ma’lumot uzatish o‘chiq bo‘lsa, port orqali fayllarga kirish xavfi kamayadi. Yanada yaxshisi — o‘z zaryadlagichingiz."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Laboratoriya ishi" data-sub="16.1-mavzu">
+  <h2>Mobil qurilmalarni kompyuter va boshqa texnik vositalarga ulash</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Smartfonni kompyuter, proyektor va periferik qurilmalarga turli interfeyslar (USB, Wi‑Fi, Bluetooth, simsiz ekran, OTG) orqali ulash; har bir ulanish rejimining vazifasi, tezligi va xavfsizlik jihatlarini amalda solishtirish; maqsadga mos ulanish turini asoslab tanlash.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><p>Android smartfon (iPhone bo‘lsa — tegishli bandlar alohida); ma’lumot uzatadigan USB kabel (USB‑C yoki micro‑USB); Windows 10/11 li kompyuter; ixtiyoriy: OTG adapter va fleshka, USB‑C → HDMI adapter, Miracast qo‘llovchi televizor/proyektor. Dasturlar: File Explorer, Photos (Rasmlar), Phone Link; telefonda — Link to Windows.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik.</b> Shaxsiy rasmlar va yozishmalarni hisobot skrinshotlarida ko‘rsatmang — sinov uchun alohida «Lab16» papkasi yarating va unga 3–5 ta neytral rasm qo‘ying. USB-modem va hotspot mobil trafikni sarflaydi: tarifingizni tekshiring.</div>
+
+  <h3>Namunaviy topshiriq 1. USB orqali fayl ko‘chirish (Android)</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ulang va telefonni qulfdan chiqaring</div><p>Kabelni kompyuterning USB portiga to‘g‘ridan-to‘g‘ri ulang (imkon bo‘lsa, USB-hab orqali emas). Telefon ekranini qulfdan chiqaring — qulflangan telefon fayllarini bermaydi.</p></li>
+    <li><div class="st-title">USB rejimini tanlang</div><p>Bildirishnomalar pardasini torting → «Qurilma USB orqali zaryadlanmoqda» (Charging this device via USB) → <b>USB ishlatish maqsadi (Use USB for)</b>: <b>Fayl uzatish (File transfer)</b>. Ba’zi telefonlarda nomlar boshqacha: «Передача файлов», «Transferring files». Telefon «Ma’lumotlarga ruxsat berilsinmi?» deb so‘rasa — <b>Ruxsat berish</b>.</p></li>
+    <li><div class="st-title">Explorer’da oching</div><p><kbd>Win</kbd>+<kbd>E</kbd> → <b>Bu kompyuter (This PC)</b> → telefon nomi → <b>Ichki xotira (Internal shared storage)</b>. Rasmlar <code>DCIM\Camera</code>, skrinshotlar <code>Pictures\Screenshots</code>, Telegram fayllari odatda <code>Download</code> yoki Telegram papkasida.</p></li>
+    <li><div class="st-title">Nusxa oling va vaqtni o‘lchang</div><p>«Lab16» papkasini noutbukka sudrab tashlang. Katta fayllarda Windows nusxa olish oynasida tezlik ko‘rinadi — uni hisobotga yozing. MTP’da faylni telefondan to‘g‘ridan-to‘g‘ri ochib tahrirlash noqulay: avval kompyuterga ko‘chiring.</p></li>
+    <li><div class="st-title">Muqobil: Photos orqali import</div><p><b>Rasmlar (Photos)</b> ilovasi → <b>Import</b> → <b>From a connected device</b>: faqat yangi rasmlarni tanlab, sanalar bo‘yicha papkalarga joylaydi. Bu PTP rejimida ham ishlaydi.</p></li>
+  </ol>
+
+  <h3>Interaktiv: telefon USB menyusi va «Bu kompyuter»</h3>
+  <p>Chapdagi telefon menyusida rejimni tanlang — o‘ngda Windows nimani ko‘rishini kuzating. Har bir rejimni bir marta sinab ko‘ring (pastdagi hisoblagich 5/5 bo‘lishi kerak).</p>
+  <div class="card" id="a16-usb">
+    <style>
+      #a16-usb .a16-g{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}
+      @media (max-width:680px){#a16-usb .a16-g{grid-template-columns:1fr}}
+      #a16-usb .a16-ph{border:3px solid var(--line-2);border-radius:26px;padding:16px 12px;background:var(--surface);max-width:260px;margin:0 auto}
+      #a16-usb .a16-ph h5{margin:0 0 8px;font-size:.85rem;color:var(--text-2)}
+      #a16-usb .a16-ph label{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:10px;font-size:.88rem;cursor:pointer}
+      #a16-usb .a16-ph label:hover{background:var(--surface-2)}
+      #a16-usb .a16-pc{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--surface)}
+      #a16-usb .a16-bar{background:var(--surface-2);padding:6px 10px;font:600 .8rem var(--f-mono);border-bottom:1px solid var(--line)}
+      #a16-usb .a16-body{padding:12px;min-height:150px;font-size:.88rem}
+      #a16-usb .a16-it{display:inline-flex;flex-direction:column;align-items:center;width:104px;margin:6px;text-align:center;font-size:.78rem;vertical-align:top}
+      #a16-usb .a16-it .ik{width:30px;height:30px}
+      #a16-usb .a16-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.85rem}
+      #a16-usb .a16-cnt{font:600 .85rem var(--f-mono);margin-top:8px;color:var(--text-2)}
+    </style>
+    <div class="a16-g">
+      <div class="a16-ph">
+        <h5>:ik-telefon: USB sozlamalari — «USB ishlatish maqsadi»</h5>
+        <label><input type="radio" name="a16-m" value="mtp"> Fayl uzatish</label>
+        <label><input type="radio" name="a16-m" value="teth"> USB-modem</label>
+        <label><input type="radio" name="a16-m" value="midi"> MIDI</label>
+        <label><input type="radio" name="a16-m" value="ptp"> PTP (rasm uzatish)</label>
+        <label><input type="radio" name="a16-m" value="none" checked> Ma’lumot uzatilmaydi</label>
+      </div>
+      <div class="a16-pc">
+        <div class="a16-bar" id="a16-bar">Bu kompyuter</div>
+        <div class="a16-body" id="a16-body"></div>
+      </div>
+    </div>
+    <div class="a16-cnt" id="a16-cnt"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a16-usb'); if(!w) return;
+    var seen={};
+    function it(ic,t){ return '<span class="a16-it">:ik-'+ic+':<span>'+t+'</span></span>'; }
+    var V={
+      none:['Bu kompyuter', it('papka','Hujjatlar')+it('papka','Yuklanmalar')+it('kompyuter','Mahalliy disk (C:)'), 'Telefon faqat zaryad olmoqda. Explorer’da u yo‘q. Jamoat joyidagi USB portlar uchun eng xavfsiz rejim.'],
+      mtp:['Bu kompyuter › Galaxy A54', it('papka','Hujjatlar')+it('kompyuter','Mahalliy disk (C:)')+it('telefon','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Download')+it('papka','Pictures')+it('papka','Music')+it('papka','Documents'), 'MTP: telefon xotirasining barcha umumiy papkalari ko‘rinadi. Fayl ko‘chirish, o‘chirish, papka yaratish mumkin.'],
+      ptp:['Bu kompyuter › Galaxy A54 (kamera)', it('papka','Hujjatlar')+it('kompyuter','Mahalliy disk (C:)')+it('kamera','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Pictures'), 'PTP: telefon fotoapparat sifatida ko‘rinadi — faqat rasm/video papkalari. Photos → Import bilan qulay.'],
+      teth:['Tarmoq ulanishlari (ncpa.cpl)', it('wifi','Wi‑Fi — uzilgan')+it('tarmoq','Ethernet 3 — Remote NDIS based Internet Sharing Device'), 'USB-modem: Windows yangi Ethernet adapterini ko‘radi va telefonning mobil internetidan foydalanadi. Fayllar ko‘rinmaydi!'],
+      midi:['Qurilmalar dispetcheri › Ovoz, video va o‘yin qurilmalari', it('musiqa','Galaxy A54 (MIDI qurilma)'), 'MIDI: telefon musiqa asbobi/kontroller sifatida ulanadi (musiqa dasturlari uchun). Fayllar ko‘rinmaydi.']
+    };
+    function show(){
+      var m=w.querySelector('input[name=a16-m]:checked').value; seen[m]=1;
+      document.getElementById('a16-bar').textContent=V[m][0];
+      document.getElementById('a16-body').innerHTML=V[m][1]+'<div class="a16-note">'+V[m][2]+'</div>';
+      var n=Object.keys(seen).length;
+      document.getElementById('a16-cnt').innerHTML='Sinab ko‘rilgan rejimlar: '+n+' / 5'+(n===5?' — :ik-ok: barchasi ko‘rildi!':'');
+    }
+    w.addEventListener('change',show); show();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. iPhone’dan rasm ko‘chirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ishonch so‘rovi</div><p>iPhone’ni ulang va qulfdan chiqaring. Ekranda <b>«Ushbu kompyuterga ishonasizmi? (Trust This Computer?)»</b> → <b>Ishonish</b> → parolni kiriting. Bosilmasa, Windows faqat zaryad beradi.</p></li>
+    <li><div class="st-title">Drayver</div><p>Windows 11’da Microsoft Store’dagi <b>Apple Devices</b> ilovasi (yoki iTunes) kerakli drayverlarni o‘rnatadi. Shundan so‘ng Explorer’da <b>Apple iPhone → Internal Storage → DCIM</b> ko‘rinadi.</p></li>
+    <li><div class="st-title">HEIC formati</div><p>iPhone rasmlari ko‘pincha <code>.HEIC</code> formatida. Windows’da ochilmasa — Microsoft Store’dan HEIF tasvir kengaytmasini o‘rnating yoki iPhone’da <b>Sozlamalar → Rasmlar → «Mac yoki PC ga o‘tkazish» → Avtomatik</b>ni tanlang: uzatishda JPEG ga o‘giriladi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. Kompyuterga internet berish: USB-modem va hotspot</h3>
+  <div class="tabs">
+    <div class="tab" data-label="USB-modem">
+      <ol class="steps">
+        <li><div class="st-title">Telefonda mobil internetni yoqing</div><p>Wi‑Fi’ni o‘chiring (aks holda telefon Wi‑Fi’ni ulashishga urinishi mumkin), mobil ma’lumotni yoqing.</p></li>
+        <li><div class="st-title">Rejim</div><p>Kabelni ulang → Sozlamalar → <b>Tarmoq va Internet → Hotspot va modem (Hotspot &amp; tethering) → USB-modem</b>. Samsung’da: <b>Ulanishlar → Mobil hotspot va modem → USB-modem</b>.</p></li>
+        <li><div class="st-title">Windows’da tekshiring</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>ncpa.cpl</code>: yangi «Ethernet» adapteri (Remote NDIS based Internet Sharing Device) paydo bo‘ladi. Brauzerda istalgan saytni oching, keyin <code>ipconfig</code> bilan shlyuz manzilini yozib oling.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Telefon — Wi‑Fi hotspot">
+      <ol class="steps">
+        <li><div class="st-title">Hotspotni sozlang</div><p>Sozlamalar → <b>Hotspot va modem → Wi‑Fi hotspot</b>: tarmoq nomi (masalan, <code>Lab16_Aziz</code>), xavfsizlik <b>WPA2/WPA3-Personal</b>, kamida 12 belgili parol. Ochiq (parolsiz) hotspot qilmang.</p></li>
+        <li><div class="st-title">Kompyuterni ulang</div><p>Vazifalar panelidagi Wi‑Fi belgisi → tarmoqni tanlang → parol. Windows 11’da tarmoq xususiyatlarida <b>«O‘lchovli ulanish» (Metered connection)</b>ni yoqing — yangilanishlar trafikni «yeb» qo‘ymaydi.</p></li>
+        <li><div class="st-title">Kuzating</div><p>Telefonda ulangan qurilmalar ro‘yxati va sarflangan trafik ko‘rinadi. Ish tugagach — hotspotni o‘chiring (batareya va xavfsizlik).</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Kompyuter — hotspot">
+      <ol class="steps">
+        <li><div class="st-title">Teskari yo‘nalish</div><p>Kompyuter kabel orqali internetga ulangan, telefonda esa internet yo‘q. Windows 11: <b>Sozlamalar → Tarmoq va Internet → Mobil hotspot (Mobile hotspot)</b>; Windows 10: <b>Settings → Network &amp; Internet → Mobile hotspot</b>.</p></li>
+        <li><div class="st-title">Sozlash</div><p>«Internet ulanishimni ulashish»: manba (Ethernet), «Wi‑Fi orqali»; <b>Properties → Edit</b> — nom va parol. Yoqing va telefonni shu tarmoqqa ulang.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Namunaviy topshiriq 4. Phone Link — telefon kompyuterda</h3>
+  <ol class="steps">
+    <li><div class="st-title">Kompyuterda</div><p>Start → <b>Phone Link (Telefon bilan bog‘lanish)</b> → Android yoki iPhone → Microsoft hisobi bilan kiring. Ekranda QR kod paydo bo‘ladi. Windows 11’da qo‘shimcha: <b>Sozlamalar → Bluetooth va qurilmalar → Mobil qurilmalar</b>.</p></li>
+    <li><div class="st-title">Telefonda</div><p>Android: <b>Link to Windows</b> ilovasini o‘rnating (ba’zi Samsung modellarida u <b>Sozlamalar → Ulangan qurilmalar → Link to Windows</b>da tayyor) → QR kodni skanerlang → ruxsatlarni bering (bildirishnomalar, xabarlar, rasmlar). iPhone: Bluetooth orqali juftlash va bildirishnomalarga ruxsat.</p></li>
+    <li><div class="st-title">Sinab ko‘ring</div><p>Kompyuterdan SMS yuboring, telefon bildirishnomasini ko‘ring, Android’da so‘nggi rasmni kompyuterga sudrab oling. Ish tugagach, umumiy kompyuterda <b>bog‘lanishni olib tashlang</b> (Settings → My devices → Remove).</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 5. Telefon ekranini proyektorga chiqarish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Simsiz: Miracast / Cast</div><p>Proyektor yoki televizor simsiz ekranni qo‘llasa, telefonda <b>Cast / Smart View / Ekranni uzatish</b> → qurilmani tanlang. Windows kompyuterni qabul qiluvchi qilish uchun: <b>Sozlamalar → Tizim → Ushbu kompyuterga proyeksiya (Projecting to this PC)</b>; bu funksiya ishlamasa — <b>Qo‘shimcha komponentlar (Optional features)</b>dan «Simsiz displey (Wireless Display)»ni qo‘shing.</p></li>
+    <li><div class="st-title">Kabel: USB‑C → HDMI</div><p>Telefon USB‑C orqali video chiqarishni (DisplayPort Alt Mode) qo‘llasa, adapter orqali HDMI ga ulanadi. Qo‘llamasa — ekran qora qoladi; bu adapter emas, telefon xususiyati. Telefon texnik tavsifidan tekshiring.</p></li>
+    <li><div class="st-title">Kechikishni hisobga oling</div><p>Simsiz uzatishda kechikish bor — taqdimot uchun yaxshi, dinamik o‘yin yoki video uchun noqulay bo‘lishi mumkin.</p></li>
+  </ol>
+
+  <h3>Laboratoriya simulyatori: «Rejim tanlovchi»</h3>
+  <p>11 ta hayotiy vaziyat. Har biri uchun eng mos ulanish rejimini tanlang va <b>«Tekshirish»</b>ni bosing. Yashil — eng yaxshi tanlov, sariq — ishlaydi, lekin noqulay, qizil — ishlamaydi yoki xavfli. Maqsad: <b>kamida 9 ta yashil</b>.</p>
+  <div class="card" id="a16-ch">
+    <style>
+      #a16-ch .a16-sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+      #a16-ch .a16-c{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+      #a16-ch .a16-c.best{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)} #a16-ch .a16-c.ok{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)} #a16-ch .a16-c.bad{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+      #a16-ch .a16-c p{margin:0;font-size:.88rem}
+      #a16-ch select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.85rem}
+      #a16-ch .a16-e{font-size:.82rem;color:var(--text-2)}
+      #a16-ch .a16-res{margin-top:12px;font:800 1.2rem var(--f-display)}
+    </style>
+    <h4 style="margin-top:0">:ik-telefon: Qaysi ulanish?</h4>
+    <div class="a16-sc" id="a16-sc"></div>
+    <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn sm primary" type="button" id="a16-go">:ik-tekshir: Tekshirish</button><button class="btn sm" type="button" id="a16-rs">:ik-aralash: Aralashtirib qayta boshlash</button></div>
+    <div class="a16-res" id="a16-res"></div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById('a16-sc'); if(!root) return;
+    var M=[['mtp','USB — Fayl uzatish (MTP)'],['ptp','USB — PTP (rasm uzatish)'],['teth','USB-modem'],['chg','USB — faqat zaryadlash'],['hot','Telefonda Wi‑Fi hotspot'],['link','Phone Link'],['bt','Bluetooth fayl uzatish'],['qs','Quick Share (simsiz, yaqin masofa)'],['cast','Simsiz ekran (Miracast / Cast)'],['hdmi','USB‑C → HDMI adapter'],['otg','OTG adapter + fleshka']];
+    var S=[
+      {t:'Telefondagi 4 GB lik 4K videoni noutbukka imkon qadar tez ko‘chirish kerak. Ma’lumot uzatadigan USB‑C kabel bor.',b:['mtp'],o:['qs'],e:'Katta fayl uchun kabel orqali MTP eng tez va barqaror. Quick Share ham ishlaydi, ammo Wi‑Fi sharoitiga bog‘liq.'},
+      {t:'Noutbukning Wi‑Fi moduli buzilgan, Ethernet kabel yo‘q. Telefonda mobil internet bor, USB kabel qo‘lda.',b:['teth'],o:[],e:'Wi‑Fi moduli ishlamasa, hotspotga ham ulanib bo‘lmaydi. USB-modem kabel orqali internet beradi.'},
+      {t:'Kafeda 3 ta guruhdoshning noutbuki internetga ulanishi kerak, ularning Wi‑Fi’i ishlaydi.',b:['hot'],o:[],e:'Bir nechta qurilma uchun telefon Wi‑Fi kirish nuqtasi bo‘ladi (parol bilan, WPA2/WPA3).'},
+      {t:'Darsda telefonni sumkadan olmasdan, kompyuterdan SMS kodlarini ko‘rish va bildirishnomalarni kuzatish.',b:['link'],o:[],e:'Phone Link xabarlar, bildirishnomalar va qo‘ng‘iroqlarni kompyuterga chiqaradi.'},
+      {t:'Aeroportdagi jamoat USB zaryad portida telefonni quvvatlash.',b:['chg'],o:[],e:'Noma’lum portda ma’lumot uzatishni yoqmang. Eng yaxshisi — o‘z zaryadlagichingiz yoki «faqat zaryad» rejimi.'},
+      {t:'Fotoapparat kabi faqat yangi rasmlarni Windows «Rasmlar → Import» orqali sana bo‘yicha olish.',b:['ptp'],o:['mtp'],e:'PTP rasm import dasturlari uchun mo‘ljallangan. MTP ham ishlaydi, lekin u barcha fayllarni ochadi.'},
+      {t:'Telefondagi taqdimotni auditoriyadagi Miracast qo‘llaydigan proyektorga simsiz chiqarish.',b:['cast'],o:['hdmi'],e:'Simsiz ekran uzatish — kabelsiz yechim. USB‑C → HDMI ham bo‘ladi, agar telefon video chiqarishni qo‘llasa.'},
+      {t:'Telefon DisplayPort Alt Mode ni qo‘llaydi. Monitorga kechikishsiz, barqaror tasvir kerak (video montaj ko‘rigi).',b:['hdmi'],o:['cast'],e:'Kabel — kechikishsiz va barqaror. Simsiz uzatishda kechikish va siqish artefaktlari bo‘lishi mumkin.'},
+      {t:'Kompyuter yo‘q. Fleshkadagi PDF ma’ruzani telefonda ochish kerak.',b:['otg'],o:[],e:'OTG adapter telefonga fleshkani ulaydi; fayl menejeri uni tashqi xotira sifatida ko‘rsatadi.'},
+      {t:'Guruhdoshning Android telefonidan sizning yoningizdagi Windows noutbukingizga 15 ta rasmni simsiz yuborish.',b:['qs'],o:['bt'],e:'Quick Share yaqin masofada tez ishlaydi. Bluetooth ham bo‘ladi, ammo ancha sekin.'},
+      {t:'Internet ham, kabel ham yo‘q. Eski telefondan noutbukka bitta kontakt (vCard) faylini o‘tkazish.',b:['bt'],o:['qs'],e:'Kichik fayl uchun Bluetooth yetarli: Windows’da «Bluetooth orqali fayl yuborish yoki qabul qilish» oynasi.'}
+    ];
+    var order=S.map(function(_,i){return i;});
+    function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+    function render(){
+      root.innerHTML='';
+      order.forEach(function(si,k){ var s=S[si]; var c=document.createElement('div'); c.className='a16-c'; c.dataset.i=si;
+        c.innerHTML='<p><b>'+(k+1)+'.</b> '+s.t+'</p><select aria-label="ulanish turi"><option value="">— tanlang —</option>'+M.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>';}).join('')+'</select><div class="a16-e"></div>';
+        root.appendChild(c); });
+      document.getElementById('a16-res').innerHTML='';
+    }
+    document.getElementById('a16-go').addEventListener('click',function(){
+      var best=0, ok=0;
+      root.querySelectorAll('.a16-c').forEach(function(c){ var s=S[+c.dataset.i], v=c.querySelector('select').value, e=c.querySelector('.a16-e');
+        if(s.b.indexOf(v)>=0){ c.className='a16-c best'; best++; e.innerHTML=':ik-ok: '+s.e; }
+        else if(s.o.indexOf(v)>=0){ c.className='a16-c ok'; ok++; e.innerHTML=':ik-ogoh: Ishlaydi, lekin eng yaxshisi emas. '+s.e; }
+        else { c.className='a16-c bad'; e.innerHTML=v?':ik-yoq: Bu holatda mos emas. Qaytadan o‘ylang.':':ik-savol: Tanlanmagan.'; } });
+      var r=document.getElementById('a16-res');
+      r.innerHTML=(best>=9?':ik-kubok: ':'')+'Yashil: '+best+' / '+S.length+', sariq: '+ok+(best>=9?' — topshiriq bajarildi!':' — kamida 9 ta yashil kerak.');
+      r.style.color=best>=9?'var(--ok)':'var(--warn)';
+    });
+    document.getElementById('a16-rs').addEventListener('click',function(){ shuffle(order); render(); });
+    render();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Ikki kabel — bir telefon","task":"<p>Bir xil telefon ikki xil kabel bilan navbatma-navbat ulandi. 1-kabel bilan Explorer’da telefon chiqadi, 2-kabel bilan telefon zaryad oladi, lekin USB menyusi umuman paydo bo‘lmaydi.</p>","predict":{"q":"Sababi?","o":["2-kabel faqat zaryadlash uchun (ma’lumot simlari yo‘q)","Windows drayveri buzilgan","Telefon xotirasi to‘lgan","Port juda tez"],"a":0},"result":"2-kabel — «faqat quvvat» kabeli.","why":"USB kabelda quvvat va ma’lumot simlari alohida. Arzon kabellarda ma’lumot simlari bo‘lmasligi mumkin — telefon kompyuterni «ko‘rmaydi».","more":"Hisobotda kabellarni belgilab qo‘ying: «DATA» va «faqat zaryad»."},
+   {"t":"USB-modem va Wi‑Fi bir vaqtda","task":"<p>Noutbuk uy Wi‑Fi’siga ulangan. Unga telefon USB-modem rejimida ham ulandi.</p>","predict":{"q":"Windows qaysi ulanishdan foydalanadi?","o":["Har doim faqat Wi‑Fi","Odatda simli (Ethernet) adapter afzal ko‘riladi — USB-modem","Ikkalasi ham to‘xtaydi","Tasodifiy"],"a":1},"result":"Ko‘pincha trafik USB-modem orqali keta boshlaydi va mobil trafik sarflanadi.","why":"Windows marshrut metrikasi bo‘yicha tanlaydi: simli adapterlar odatda yuqoriroq ustuvorlikka ega.","more":"Kerak bo‘lmasa USB-modemni o‘chiring yoki uni «o‘lchovli ulanish» qilib belgilang."},
+   {"t":"Telefondan to‘g‘ridan-to‘g‘ri tahrirlash","task":"<p>Talaba MTP orqali telefondagi Word hujjatini Explorer’dan ochib tahrirladi va «Saqlash»ni bosdi.</p>","predict":{"q":"Nima bo‘lishi ehtimoli katta?","o":["Hammasi telefonda saqlanadi","Fayl vaqtinchalik nusxada saqlanadi yoki xato beradi","Telefon o‘chadi","Fayl PDF ga aylanadi"],"a":1},"result":"O‘zgarishlar vaqtinchalik papkada qolib ketishi yoki «faylga yozib bo‘lmadi» xatosi chiqishi mumkin.","why":"MTP oddiy disk emas — u fayllarni butunligicha uzatadi, ko‘p dasturlar uni to‘g‘ridan-to‘g‘ri tahrirlay olmaydi.","more":"Qoida: avval kompyuterga ko‘chiring, tahrirlang, keyin qaytaring."},
+   {"t":"USB‑C → HDMI va qora ekran","task":"<p>Talaba yangi USB‑C → HDMI adapter sotib olib, telefonini proyektorga ulaydi. Proyektor «Signal yo‘q» deydi. Xuddi shu adapter noutbukda ishlaydi.</p>","predict":{"q":"Sabab?","o":["Telefon USB‑C orqali video chiqarishni qo‘llamaydi","Adapter buzuq","Proyektor eski","HDMI kabel juda uzun"],"a":0},"result":"Telefon DisplayPort Alt Mode’ni qo‘llamaydi.","why":"Adapter noutbukda ishlashi uning sozligini isbotlaydi. Video chiqarish — telefon chipseti va portining xususiyati.","more":"Yechim: simsiz uzatish (Cast/Miracast) yoki kompyuter orqali ko‘rsatish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: 1–4 — sahifada avtomatik tekshiriladi, 5–7 — haqiqiy telefon va kompyuter bilan.</p>
+
+  <h3>1-topshiriq. «Rejim tanlovchi»da 9+ yashil</h3>
+  <p>Yuqoridagi simulyatorni aralashtirib, ikki marta ketma-ket kamida 9 ta yashil natija oling. <span class="xp">+10 XP</span></p>
+
+  <h3>2-topshiriq. Texnologiya va uning xususiyati</h3>
+  <div class="w-match" data-title="Juftlang"><script type="application/json">
+  [["MTP","Telefon xotirasi papkalari Explorer’da ko‘rinadi"],
+   ["PTP","Telefon fotoapparat kabi: rasm va videolar"],
+   ["USB-modem","Windows’da yangi Ethernet adapteri paydo bo‘ladi"],
+   ["Wi‑Fi hotspot","Bir nechta qurilma parol bilan ulanadi"],
+   ["Phone Link","Kompyuterda SMS va bildirishnomalar"],
+   ["DisplayPort Alt Mode","USB‑C portidan monitorga tasvir"],
+   ["OTG","Telefonga fleshka yoki klaviatura ulash"]]
+  </script></div>
+
+  <h3>3-topshiriq. Phone Link’ni ulash tartibi</h3>
+  <div class="w-order" data-title="Qadamlarni tartiblang" data-desc="Android telefonni Windows 11 ga bog‘lash."><script type="application/json">
+  ["Kompyuterda Phone Link ilovasini ochish","Android’ni tanlab, Microsoft hisobi bilan kirish","Telefonda Link to Windows ilovasini ochish yoki o‘rnatish","Kompyuter ekranidagi QR kodni telefon bilan skanerlash","Telefonda bildirishnoma, xabar va rasmlarga ruxsat berish","Kompyuterdan sinov SMS yuborib, ishlashini tekshirish"]
+  </script></div>
+
+  <h3>4-topshiriq. Muammo — yechim</h3>
+  <div class="w-quiz" data-title="Ulanish muammolari"><script type="application/json">
+  [{"q":"Android ulandi, zaryad olmoqda, Explorer’da ko‘rinmaydi. USB menyusida «Ma’lumot uzatilmaydi» tanlangan. Nima qilasiz?","o":["«Fayl uzatish» rejimini tanlayman","Drayverni o‘chirib tashlayman","Telefonni zavod sozlamalariga qaytaraman","Kabelni boshqa portga ulab, kutaman"],"a":0,"e":"Rejim ma’lumot uzatishni o‘chirib qo‘ygan. Bitta bosish yetarli."},
+   {"q":"iPhone ulandi, lekin Explorer’da «Internal Storage» bo‘sh ko‘rinadi.","o":["iPhone qulfdan chiqarilib, «Ishonish» bosilmagan","Kabel juda yangi","Windows 11 iPhone’ni qo‘llamaydi","Rasmlar HEIC bo‘lgani uchun"],"a":0,"e":"Qulflangan yoki ishonch berilmagan iPhone kompyuterga fayllarni ko‘rsatmaydi."},
+   {"q":"Noutbuk telefon hotspotiga ulandi, Wi‑Fi belgisi bor, lekin saytlar ochilmaydi.","o":["Telefonda mobil ma’lumot o‘chiq yoki trafik tugagan","Noutbuk ekrani kichik","Bluetooth yoqilmagan","Hotspot paroli juda uzun"],"a":0,"e":"Hotspot — faqat «ko‘prik». Telefonning o‘zida internet bo‘lishi kerak."},
+   {"q":"Windows iPhone’dan olingan rasmlarni ochmayapti, kengaytmasi .HEIC.","o":["HEIF kengaytmasini o‘rnatish yoki iPhone’da «Avtomatik» uzatishni yoqish","Rasmlarni o‘chirish","Kabelni almashtirish","Ekran aniqligini oshirish"],"a":0,"e":"HEIC — samarali siqish formati; Windows unga kodek kengaytmasi orqali ochadi yoki iPhone JPEG ga o‘girib beradi."},
+   {"q":"Telefon ekrani Miracast orqali proyektorga chiqdi, lekin video 1–2 soniya orqada qolmoqda.","o":["Simsiz uzatish kechikishi — videoni kabel orqali yoki kompyuterdan ko‘rsatish","Proyektor yorqinligini oshirish","Telefonni qayta ishga tushirish shart","Bluetooth quloqchin ulash"],"a":0,"e":"Simsiz ekran uzatishda kodlash va tarmoq kechikishi bo‘ladi; dinamik kontent uchun kabel yaxshiroq."}]
+  </script></div>
+
+  <h3>5-topshiriq. Tezlik eksperimenti</h3>
+  <p>Bir xil faylni (masalan, 300–500 MB video) uch usulda ko‘chiring: <b>USB (MTP)</b>, <b>simsiz (Quick Share yoki Phone Link)</b>, <b>Bluetooth</b> (Bluetooth uchun 20–30 MB lik fayl yetarli). Vaqtni o‘lchang va pastdagi kalkulyatorga kiriting. Natijalarni hisobotda jadval va diagramma qilib bering.</p>
+  <div class="card" id="a16-sp">
+    <style>
+      #a16-sp .a16-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+      #a16-sp input{width:110px;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .9rem var(--f-mono)}
+      #a16-sp .a16-o{font:600 .9rem var(--f-mono);padding:8px 10px;border-radius:10px;background:var(--surface-2);margin-top:6px;white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Uzatish tezligi kalkulyatori</h4>
+    <div class="a16-r"><label for="a16-mb">Fayl hajmi (MB):</label><input id="a16-mb" type="number" min="0" step="any" value="450"><label for="a16-s">Vaqt (soniya):</label><input id="a16-s" type="number" min="0" step="any" value="18"><button class="btn sm primary" type="button" id="a16-calc">Hisoblash</button></div>
+    <div class="a16-o" id="a16-o">Natija shu yerda chiqadi.</div>
+  </div>
+  <script>
+  (function(){
+    var b=document.getElementById('a16-calc'); if(!b) return;
+    b.addEventListener('click',function(){
+      var mb=parseFloat(document.getElementById('a16-mb').value), s=parseFloat(document.getElementById('a16-s').value), o=document.getElementById('a16-o');
+      if(!(mb>0)||!(s>0)){ o.textContent='Hajm va vaqt musbat son bo‘lsin.'; return; }
+      var mbs=mb/s, mbit=mbs*8;
+      o.textContent='Tezlik: '+mbs.toFixed(2)+' MB/s ≈ '+mbit.toFixed(1)+' Mbit/s\n1 GB fayl uchun taxminiy vaqt: '+Math.round(1024/mbs)+' s ('+(1024/mbs/60).toFixed(1)+' daqiqa)\nEslatma: 1 bayt = 8 bit. Provayder va interfeys tezliklari odatda bit/s da, nusxa oynasi esa MB/s da ko‘rsatiladi.';
+    });
+  })();
+  </script>
+
+  <h3>6-topshiriq. Haqiqiy qurilmalarda bajaring</h3>
+  <ul class="checklist">
+    <li data-pts="2">USB (MTP) orqali «Lab16» papkasi ko‘chirildi; Explorer’dagi telefon papkalari skrinshoti</li>
+    <li data-pts="2">USB-modem: <code>ncpa.cpl</code>dagi yangi adapter va <code>ipconfig</code> natijasi skrinshoti</li>
+    <li data-pts="2">Telefon hotspotiga WPA2/WPA3 va kuchli parol bilan ulanish; noutbukda «o‘lchovli ulanish» yoqildi</li>
+    <li data-pts="2">Phone Link orqali bog‘lanish va sinov SMS yoki bildirishnoma (iPhone bo‘lsa — bildirishnoma)</li>
+    <li data-pts="1">Bluetooth orqali kichik fayl yuborildi (Windows: «Bluetooth orqali fayl yuborish yoki qabul qilish»)</li>
+    <li data-pts="1">Ish oxirida: hotspot o‘chirildi, umumiy kompyuterda Phone Link bog‘lanishi olib tashlandi</li>
+  </ul>
+
+  <h3>7-topshiriq. OTG va ekran (jihoz bo‘lsa)</h3>
+  <p>OTG adapter orqali fleshkani telefonga ulang va undagi faylni oching; telefon ekranini Cast/Miracast yoki USB‑C → HDMI orqali proyektorga chiqaring. Jihoz bo‘lmasa — o‘z telefoningiz modelining texnik tavsifidan OTG va video chiqarish (DisplayPort Alt Mode) qo‘llanishini aniqlab, manbasi bilan yozing. <span class="xp">+15 XP</span></p>
+</section>
+
+<section class="sec" data-toc="Bajarish tartibi va hisobot" data-sub="Hisobot">
+  <h2>Bajarish tartibi va hisobot shakli</h2>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Ish bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Telefon va kabel turini aniqlash, sinov papkasini tayyorlash","USB orqali MTP va PTP rejimlarini sinash","USB-modem va Wi‑Fi hotspot orqali internet ulashish","Phone Link bilan telefonni kompyuterga bog‘lash","Bluetooth va simsiz usullarda fayl uzatib tezlikni o‘lchash","Ekranni proyektor yoki monitorga chiqarish (jihoz bo‘lsa)","Ulanishlarni o‘chirish, natijalarni jadvalga yozish va hisobot tuzish"]
+  </script></div>
+  <p><b>Hisobot</b> fayli: <code>Lab16_Familiya_Guruh.pdf</code>. Tarkibi:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul va jihozlar: telefon modeli, Android/iOS versiyasi, kabel turi, kompyuter OT versiyasi</li>
+    <li data-pts="2">Ulanish turlari jadvali: rejim, maqsad, qadamlar soni, natija, muammo bo‘lsa — yechimi</li>
+    <li data-pts="2">Tezlik eksperimenti jadvali va diagrammasi (MB/s va Mbit/s)</li>
+    <li data-pts="2">Kamida 6 ta skrinshot (shaxsiy ma’lumotlarsiz)</li>
+    <li data-pts="2">Xavfsizlik bo‘limi: jamoat USB portlari, hotspot paroli, Phone Link’ni uzish</li>
+    <li data-pts="1">Xulosa: qaysi vaziyatda qaysi ulanish afzal (kamida 5 ta vaziyat)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Telefonni qulfdan chiqarmasdan ulash</td><td>Explorer’da qurilma bo‘sh yoki yo‘q</td><td>Qulfdan chiqarish, rejimni tanlash, ruxsat berish</td></tr>
+    <tr><td>«Faqat zaryad» kabeli bilan fayl uzatishga urinish</td><td>USB menyusi chiqmaydi</td><td>Ma’lumot uzatadigan kabel (sinab ko‘rilgan)</td></tr>
+    <tr><td>MTP’dagi faylni telefondan to‘g‘ridan-to‘g‘ri tahrirlash</td><td>O‘zgarishlar yo‘qoladi yoki xato</td><td>Avval kompyuterga nusxa, keyin tahrir</td></tr>
+    <tr><td>Parolsiz yoki «12345678» parolli hotspot</td><td>Begonalar ulanib trafikni sarflaydi</td><td>WPA2/WPA3, uzun parol, ishdan keyin o‘chirish</td></tr>
+    <tr><td>USB-modemni o‘chirmay qoldirish</td><td>Windows yangilanishlari mobil trafikni sarflaydi</td><td>O‘lchovli ulanish, ishdan keyin uzish</td></tr>
+    <tr><td>Har qanday USB‑C → HDMI adapter ishlaydi deb o‘ylash</td><td>Qora ekran</td><td>Telefonda DisplayPort Alt Mode borligini tekshirish</td></tr>
+    <tr><td>Umumiy kompyuterda Phone Link’ni ulab qoldirish</td><td>Keyingi foydalanuvchi xabarlaringizni ko‘radi</td><td>Bog‘lanishni olib tashlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: konferensiya kunidagi «yong‘in»</h3>
+    <p>Siz talabalar konferensiyasining texnik navbatchisisiz. 15 daqiqada to‘rtta muammo chiqdi. Har biriga eng to‘g‘ri yechimni tanlang — xato yechim boshqa muammoni keltirib chiqarishi mumkin. <span class="xp">+50 XP</span></p>
+    <div class="w-quiz" data-title="To‘rt muammo — to‘rt qaror"><script type="application/json">
+    [{"q":"Zaldagi kompyuterning Wi‑Fi adapteri ishlamay qoldi, Ethernet porti band. Onlayn ma’ruzachini ulash uchun 2 daqiqada internet kerak. Qo‘lingizda telefoningiz va USB kabel bor.","o":["Telefonni USB-modem rejimida kompyuterga ulash","Telefonda Wi‑Fi hotspot yoqish","Phone Link orqali ulash","Bluetooth orqali internet berish"],"a":0,"e":"Wi‑Fi adapter ishlamagani uchun hotspotga ham ulanib bo‘lmaydi. USB-modem — kabel orqali tayyor yechim."},
+     {"q":"Ma’ruzachining slaydlari faqat iPhone’ida (Keynote eksporti PDF). Zal kompyuteri Windows, internet sekin.","o":["PDF ni Telegram, elektron pochta yoki bulut (iCloud Drive, Google Drive) orqali kompyuterga yuborish — kichik fayl sekin internetda ham o‘tadi","Phone Link orqali barcha fayllarni olish","Bluetooth orqali iPhone’dan Windows’ga PDF yuborish","OTG adapter bilan iPhone’ga proyektorni ulash"],"a":0,"e":"Phone Link iPhone fayllari bilan ishlamaydi, iPhone–Windows Bluetooth fayl uzatish odatda ishlamaydi. Kabel orqali Explorer iPhone’dan faqat rasm va videolarni (DCIM) ko‘rsatadi, Fayllar ilovasidagi PDF ko‘rinmaydi; kichik PDF uchun eng ishonchli yo‘l — Telegram, pochta yoki bulut."},
+     {"q":"Ikkinchi ma’ruzachi telefonidagi videoni katta ekranda kechikishsiz ko‘rsatmoqchi. Telefon USB‑C orqali video chiqaradi, HDMI adapter bor.","o":["USB‑C → HDMI adapter orqali proyektorga ulash","Miracast orqali simsiz uzatish","Videoni Bluetooth bilan kompyuterga yuborish","Telefon ekranini kamera bilan suratga olib ko‘rsatish"],"a":0,"e":"Kabel — kechikishsiz va barqaror; videoda ovoz-tasvir mosligi saqlanadi."},
+     {"q":"Tadbir tugadi. Zal kompyuteri va sizning telefoningizda nima qilasiz?","o":["USB-modem va hotspotni o‘chirish, Phone Link/ishonch bog‘lanishlarini olib tashlash, vaqtinchalik fayllarni o‘chirish","Hammasini shunday qoldirish — keyingi tadbirda qulay","Faqat telefonni o‘chirish","Kompyuter parolini o‘zgartirish"],"a":0,"e":"Ish oxirida ulanishlar va ruxsatlar «tozalanadi» — bu axborot xavfsizligining oddiy gigiyenasi."}]
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Telefon xotirasidagi barcha umumiy papkalarni Explorer’da ko‘rish uchun qaysi USB rejim kerak?","o":["Fayl uzatish (MTP)","PTP","MIDI","Ma’lumot uzatilmaydi"],"a":0,"e":"MTP telefon xotirasini qurilma sifatida ochadi."},
+   {"q":"USB-modem yoqilganda Windows’da nima paydo bo‘ladi?","o":["Yangi Ethernet tarmoq adapteri","Yangi disk C:","Yangi printer","Yangi monitor"],"a":0,"e":"Odatda «Remote NDIS based Internet Sharing Device» adapteri."},
+   {"q":"Phone Link’ni ulash uchun Android telefonda qaysi ilova kerak?","o":["Link to Windows","Google Drive","Smart Switch","Telegram"],"a":0,"e":"Link to Windows — Phone Link’ning Android tomonidagi hamkori."},
+   {"q":"Telefon ekranini proyektorga USB‑C → HDMI orqali chiqarish uchun telefon nimani qo‘llashi kerak?","o":["DisplayPort Alt Mode (USB‑C orqali video)","NFC","Wi‑Fi 6","5G"],"a":0,"e":"Video chiqarish — USB‑C portining alohida rejimi."},
+   {"q":"Jamoat joyidagi USB portda telefonni quvvatlashda eng xavfsiz rejim?","o":["Faqat zaryadlash (ma’lumot uzatilmaydi)","Fayl uzatish","USB-modem","PTP"],"a":0,"e":"Ma’lumot uzatish o‘chiq bo‘lsa, port orqali fayllarga kirish imkoni yo‘q."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>MTP va PTP rejimlarining farqi nimada?</summary><p>MTP telefon xotirasidagi umumiy papkalarni fayl menejeri orqali ochadi; PTP telefonni fotoapparat kabi ko‘rsatadi va asosan rasm/videolarni import qilish uchun ishlatiladi.</p></details>
+    <details class="qa"><summary>Telefon zaryad oladi, lekin kompyuter uni ko‘rmaydi. Qanday tartibda tekshirasiz?</summary><p>Telefonni qulfdan chiqarish → USB rejimini «Fayl uzatish»ga o‘tkazish → ruxsat so‘roviga javob berish → boshqa (ma’lumot uzatadigan) kabel va to‘g‘ridan-to‘g‘ri port → Qurilmalar dispetcherida drayver holati.</p></details>
+    <details class="qa"><summary>USB-modem va Wi‑Fi hotspotning afzalliklari qanday?</summary><p>USB-modem: Wi‑Fi moduli kerak emas, barqaror, telefon ham zaryad oladi. Hotspot: kabelsiz, bir nechta qurilmani ulaydi, lekin batareyani tez sarflaydi va parol bilan himoyalanishi shart.</p></details>
+    <details class="qa"><summary>Windows kompyuterni mobil hotspotga qanday aylantirasiz?</summary><p>Sozlamalar → Tarmoq va Internet → Mobil hotspot: ulashiladigan ulanish, Wi‑Fi orqali, nom va parolni o‘rnatib yoqish.</p></details>
+    <details class="qa"><summary>Phone Link qanday imkoniyatlar beradi va qanday ulanadi?</summary><p>Kompyuterda xabarlar, qo‘ng‘iroqlar, bildirishnomalar, Android’da rasmlar. Kompyuterdagi Phone Link’da QR kod, telefonda Link to Windows orqali skanerlab, ruxsatlar beriladi; iPhone — Bluetooth juftlash orqali.</p></details>
+    <details class="qa"><summary>iPhone rasmlari Windows’da ochilmasa nima qilasiz?</summary><p>HEIF/HEIC kengaytmasini o‘rnatish yoki iPhone’da rasmlarni Mac/PC ga o‘tkazishda «Avtomatik» (JPEG ga o‘girish) tanlovini yoqish.</p></details>
+    <details class="qa"><summary>Telefon ekranini proyektorga chiqarishning qanday usullari bor?</summary><p>Simsiz: Miracast/Cast (kechikish bor); simli: USB‑C → HDMI adapter (telefon DisplayPort Alt Mode qo‘llasa) — kechikishsiz.</p></details>
+    <details class="qa"><summary>Mobil qurilmalarni ulashda qanday xavfsizlik qoidalariga amal qilinadi?</summary><p>Jamoat USB portlarida «faqat zaryad»; hotspotda WPA2/WPA3 va kuchli parol; umumiy kompyuterlarda bog‘lanishlarni uzish; shaxsiy fayllarni skrinshotlarda ko‘rsatmaslik; keraksiz ruxsatlarni bermaslik.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Mobil va portativ texnik vositalar: smartfon, planshet va noutbuklarning imkoniyatlari»</b> (6 soat). Variantingizdagi qurilma(lar)ning ulanish imkoniyatlarini rasmiy texnik tavsifdan o‘rganing: portlar (USB turi va standarti, video chiqarish), simsiz modullar (Wi‑Fi, Bluetooth, NFC), OTG, hotspot, kompyuter bilan sinxronlash usullari. Natijani jadval va «qaysi vazifaga qanday ulanish» tavsiyanomasi ko‘rinishida tayyorlang. Manbalarni (ishlab chiqaruvchi sayti) ko‘rsating.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["O‘z smartfoningiz: barcha ulanish imkoniyatlari va kompyuter bilan ishlash usullari.","Byudjet Android smartfon va flagman Android smartfon: ulanish imkoniyatlarini solishtirish.","iPhone va Android: Windows kompyuter bilan ishlash qulayligini solishtirish.","Planshet + klaviatura: talaba uchun noutbuk o‘rnini bosa oladimi? (portlar, ekran chiqarish, periferiya).","Talaba noutbuki: portlar, Wi‑Fi/Bluetooth versiyalari, mobil qurilmalar bilan ishlash.","O‘qituvchi uchun «mobil dars to‘plami»: telefon + proyektor + simsiz mikrofon.","Jurnalist uchun mobil reportaj to‘plami: telefon, tashqi mikrofon, OTG, fayl uzatish.","Aqlli soat va fitnes-bilaguzuk: telefonga ulanish, ma’lumot sinxronlash, cheklovlar.","Ofis xodimi: telefon, noutbuk va printer o‘rtasida hujjat almashish sxemasi.","Dala ishlari (geodeziya, qishloq xo‘jaligi): internet yo‘q joyda telefon va noutbuk bilan ishlash.","Kichik do‘kon: telefon orqali to‘lov terminali, chek printeri va kompyuter bilan ishlash (Bluetooth/USB).","Bloger: telefon ekranini kompyuterga yozish va jonli efir uchun ulash usullari."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qurilma(lar) ulanish imkoniyatlari jadvali to‘liq va rasmiy manbaga asoslangan</td><td>2</td></tr>
+    <tr><td>«Vazifa → ulanish turi» tavsiyanomasi (kamida 6 ta vazifa)</td><td>1</td></tr>
+    <tr><td>Xavfsizlik va cheklovlar tahlili</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, manbalar, mustaqil xulosa</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval maqsad</b>Fayl, internet, ekran yoki bildirishnoma — maqsad ulanish turini belgilaydi.</div>
+    <div><b>USB rejimi</b>Qulfdan chiqaring → «Fayl uzatish» → ruxsat. PTP — rasm importi uchun.</div>
+    <div><b>Kabel ham muhim</b>«Faqat zaryad» kabeli ma’lumot o‘tkazmaydi.</div>
+    <div><b>Internet ulashish</b>USB-modem — Wi‑Fi’siz kompyuter uchun; hotspot — ko‘p qurilma uchun, faqat kuchli parol bilan.</div>
+    <div><b>Phone Link</b>Xabar va bildirishnomalar kompyuterda; Android’da rasmlar ham.</div>
+    <div><b>Ekran chiqarish</b>Cast/Miracast — simsiz, lekin kechikish bor; USB‑C → HDMI — faqat DP Alt Mode bilan.</div>
+    <div><b>Xavfsizlik gigiyenasi</b>Jamoat portida «faqat zaryad», ishdan keyin ulanish va ruxsatlarni uzish.</div>
+  </div>
+</section>

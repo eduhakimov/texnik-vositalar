@@ -1,0 +1,424 @@
+<!--meta
+{
+  "lead": "«Monitor 144 Hz, lekin Windows 60 Hz dan ko‘p bermayapti», «USB-C adapter tasvir chiqarmayapti», «tashqi SSD sekin ishlayapti» — bularning sababi ko‘pincha <b>interfeys</b>da. Bugun HDMI, VGA, DisplayPort va USB ulagichlarini shaklidan taniymiz, versiyalar va <b>o‘tkazuvchanlik</b>ni hisoblaymiz, adapter yo‘nalishini to‘g‘ri tanlaymiz va Windows’da ulanish haqiqatda qaysi rejimda ishlayotganini tekshiramiz.",
+  "goals": [
+    "VGA, DVI, HDMI, DisplayPort, USB-A/B/C ulagichlarini tashqi ko‘rinishidan taniy olasiz",
+    "interfeys versiyalarining o‘tkazuvchanligi va imkoniyatlarini (audio, ruxsat, chastota, quvvat) taqqoslay olasiz",
+    "ruxsat, chastota va rang chuqurligi bo‘yicha kerakli o‘tkazuvchanlikni taxminiy hisoblay olasiz",
+    "manba va qabul qiluvchi portlariga mos kabel yoki adapterni (yo‘nalishini hisobga olib) tanlay olasiz",
+    "Windows’da faol signal rejimi, displey va USB qurilmalari ma’lumotlarini tekshira olasiz",
+    "USB-C konnektor va uning ichidagi protokollar (USB, DP Alt Mode, Thunderbolt, Power Delivery) farqini tushuntira olasiz"
+  ],
+  "z": "Shakl — protokol emas",
+  "pyto": "USB-C — bu faqat <b>ulagich shakli</b>. Ichida USB 2.0 ham, 40 Gbit/s Thunderbolt ham, tasvir ham, 100 W quvvat ham bo‘lishi mumkin — yoki bo‘lmasligi mumkin. Port yonidagi belgilar va qurilma pasportiga qarang."
+}
+-->
+<div class="hook"><b class="q">Nega bir xil ko‘rinadigan ikki kabelning biri 4K@60 beradi, ikkinchisi — yo‘q?</b><p>Talaba yangi 144 Hz monitor sotib oldi, qutidagi emas, eski HDMI kabel bilan uladi — Windows faqat 60 Hz taklif qilyapti. Boshqasi noutbukning USB-C portiga adapter ulab, monitorda «No Signal» ko‘rmoqda. Uchinchisi 1000 MB/s li tashqi SSD dan 40 MB/s oladi. Uchala holatda ham ulagich «to‘g‘ri tushgan», lekin ichidagi <b>protokol va o‘tkazuvchanlik</b> yetmagan. Bugun ularni ko‘zdan emas, raqamlardan tanlashni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"VGA (D-Sub 15)","d":"Analog tasvir interfeysi, 15 kontaktli 3 qatorli ulagich, vintlar bilan mahkamlanadi. Ovoz uzatmaydi."},
+   {"t":"HDMI","d":"Raqamli tasvir + ovoz. Ulagichlar: A (standart), C (mini), D (mikro). Kabel toifalari: High Speed, Premium High Speed, Ultra High Speed."},
+   {"t":"DisplayPort (DP)","d":"Kompyuter monitorlari uchun raqamli interfeys, ovozni ham uzatadi. Bir burchagi qiya ulagich, ko‘pincha qulf ilgagi bor. MST — bitta portdan bir nechta monitor."},
+   {"t":"O‘tkazuvchanlik (bandwidth)","d":"Interfeys sekundiga uzata oladigan ma’lumot hajmi, Gbit/s. Ruxsat × chastota × rang chuqurligi oshsa, kerakli o‘tkazuvchanlik ortadi."},
+   {"t":"USB-C","d":"Simmetrik (ikki tomonlama) ulagich. Ichidagi protokol har xil bo‘lishi mumkin: USB 2.0 dan USB4/Thunderbolt gacha, DP Alt Mode, Power Delivery."},
+   {"t":"DP Alt Mode","d":"USB-C orqali DisplayPort signalini uzatish rejimi. Port uni qo‘llasa, USB-C → HDMI/DP adapter tasvir beradi."},
+   {"t":"Power Delivery (PD)","d":"USB-C orqali quvvat kelishuvi standarti: noutbuklarni zaryadlash uchun yuqori kuchlanish va quvvat (masalan, 20 V)."},
+   {"t":"Faol (aktiv) konverter","d":"Signal turini o‘zgartiruvchi elektronikali adapter: masalan, raqamli HDMI → analog VGA. Yo‘nalishi muhim!"},
+   {"t":"Faol signal rejimi","d":"Windows’dagi «Qo‘shimcha displey sozlamalari» (Advanced display) da ko‘rsatiladigan haqiqiy ruxsat, chastota va rang chuqurligi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">HDMI, VGA, DisplayPort va USB interfeyslarining ulagichlari, versiyalari va imkoniyatlarini o‘rganish, kerakli o‘tkazuvchanlikni hisoblash, mos kabel va adapter tanlash hamda Windows vositalari bilan ulanishning haqiqiy rejimini tekshirish ko‘nikmalarini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 kompyuter yoki noutbuk, monitor yoki proyektor, HDMI, VGA, DP kabellar (mavjudlari), USB-C adapter yoki hub, USB fleshka/tashqi disk; Sozlamalar, Qurilmalar dispetcheri, <code>dxdiag</code>, PowerShell; shu sahifadagi port aniqlagich, kabel tanlash va o‘tkazuvchanlik kalkulyatori.</p></div>
+  </div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Laboratoriyadagi kompyuter, monitor va proyektor portlarini ko‘zdan kechirib, jadvalga yozing (port turi, soni, belgilar).</li>
+    <li>Port aniqlagich simulyatorida 8 ta ulagichni aniqlang.</li>
+    <li>Namunaviy topshiriq 1: monitorni ulab, Windows’da faol signal rejimini tekshiring.</li>
+    <li>O‘tkazuvchanlik kalkulyatorida o‘z monitoringiz va laboratoriya monitorlari uchun hisob qiling.</li>
+    <li>Namunaviy topshiriq 2: USB qurilmalarni turli portlarga ulab, tezlik va aniqlanishini tekshiring.</li>
+    <li>Kabel tanlash stsenariylari, mustaqil topshiriqlar va Boss level’ni bajaring; hisobotni yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul, ish maqsadi, laboratoriya qurilmalari portlari jadvali (rasm bilan)</li>
+    <li data-pts="1">Advanced display / dxdiag dan faol rejim ma’lumotlari (ruxsat, Hz, bit chuqurligi)</li>
+    <li data-pts="1">Kamida 3 ta rejim uchun o‘tkazuvchanlik hisob-kitobi va mos interfeys</li>
+    <li data-pts="1">USB tajribasi: qurilma, port turi, aniqlangan tezlik yoki nusxalash tezligi</li>
+    <li data-pts="1">Kabel tanlash stsenariylari javoblari va asoslash, xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">13.1-jadval. Tasvir interfeyslari (foydali ma’lumot tezligi — taxminiy)</div>
+  <table><thead><tr><th>Interfeys</th><th>Signal</th><th>Ovoz</th><th>Ma’lumot tezligi</th><th>Tipik imkoniyat</th></tr></thead><tbody>
+    <tr><td>VGA</td><td>Analog</td><td>Yo‘q</td><td>— (analog)</td><td>Full HD gacha qulay; uzun yoki sifatsiz kabelda xiralik, «arvoh» tasvir</td></tr>
+    <tr><td>DVI-D single / dual link</td><td>Raqamli</td><td>Odatda yo‘q</td><td>≈ 3,96 / 7,92 Gbit/s</td><td>1920×1200@60 / 2560×1600@60</td></tr>
+    <tr><td>HDMI 1.4</td><td>Raqamli</td><td>Ha</td><td>≈ 8,16 Gbit/s</td><td>1080p@120, 4K@30</td></tr>
+    <tr><td>HDMI 2.0</td><td>Raqamli</td><td>Ha</td><td>≈ 14,4 Gbit/s</td><td>4K@60 (8 bit)</td></tr>
+    <tr><td>HDMI 2.1</td><td>Raqamli</td><td>Ha (eARC)</td><td>≈ 42,6 Gbit/s</td><td>4K@120, 8K@60 (siqish bilan)</td></tr>
+    <tr><td>DisplayPort 1.2</td><td>Raqamli</td><td>Ha</td><td>≈ 17,28 Gbit/s</td><td>4K@60, MST</td></tr>
+    <tr><td>DisplayPort 1.4</td><td>Raqamli</td><td>Ha</td><td>≈ 25,92 Gbit/s</td><td>4K@120, DSC siqish</td></tr>
+    <tr><td>DisplayPort 2.1</td><td>Raqamli</td><td>Ha</td><td>≈ 77,4 Gbit/s gacha</td><td>8K va yuqori chastotali 4K</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">13.2-jadval. USB avlodlari va ulagichlari</div>
+  <table><thead><tr><th>Avlod (rasmiy nomi)</th><th>Tezlik</th><th>Ulagichlar</th><th>Eslatma</th></tr></thead><tbody>
+    <tr><td>USB 2.0 (Hi-Speed)</td><td>480 Mbit/s</td><td>A, B, Mini-B, Micro-B, C</td><td>Sichqoncha, klaviatura, printer</td></tr>
+    <tr><td>USB 3.2 Gen 1 (avval USB 3.0)</td><td>5 Gbit/s</td><td>A (ko‘pincha ko‘k), Micro-B keng, C</td><td>Fleshka, tashqi HDD</td></tr>
+    <tr><td>USB 3.2 Gen 2</td><td>10 Gbit/s</td><td>A, C</td><td>Tashqi SSD</td></tr>
+    <tr><td>USB 3.2 Gen 2×2</td><td>20 Gbit/s</td><td>Faqat C</td><td>Tez tashqi SSD</td></tr>
+    <tr><td>USB4 / Thunderbolt 3, 4</td><td>40 Gbit/s gacha</td><td>Faqat C</td><td>Tasvir, dok-stansiyalar, tashqi videokarta</td></tr>
+    <tr><td>USB4 v2 / Thunderbolt 5</td><td>80 Gbit/s gacha</td><td>Faqat C</td><td>Eng yangi qurilmalar</td></tr>
+  </tbody></table></div>
+  <div class="callout def"><span class="ct">Kerakli o‘tkazuvchanlik — taxminiy formula</span><p><b>B ≈ eni × bo‘yi × chastota × bit/piksel × k</b>, bu yerda bit/piksel = 3 × (har kanal bitlari): 8 bit → 24, 10 bit → 30; <b>k ≈ 1,1</b> — kadr orasidagi xizmat intervallari (blanking) uchun zaxira (aniq qiymati timing standartiga bog‘liq). Masalan, 1920×1080@60, 8 bit: 1920·1080·60·24·1,1 ≈ 3,28 Gbit/s.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"USB-C ulagichli har qanday port tasvir chiqara oladi.","a":false,"e":"Faqat DP Alt Mode yoki Thunderbolt/USB4 orqali tasvirni qo‘llaydigan portlar. Port yonidagi DP yoki chaqmoq belgisi va qo‘llanmaga qarang."},
+   {"s":"VGA orqali ovoz uzatilmaydi.","a":true,"e":"VGA faqat analog tasvir signali; ovoz uchun alohida 3,5 mm kabel kerak."},
+   {"s":"HDMI → VGA va VGA → HDMI adapterlari bir xil, faqat qaysi uchini qayerga ulashga bog‘liq.","a":false,"e":"Ular turli konverterlar: biri raqamli signalni analogga, ikkinchisi analogni raqamliga aylantiradi. Yo‘nalishi qat’iy."},
+   {"s":"Ko‘k rangli USB-A port odatda USB 3.x ekanini bildiradi.","a":true,"e":"Ko‘p ishlab chiqaruvchilar SuperSpeed portlarni ko‘k qiladi, lekin bu qat’iy qoida emas — «SS» belgisi va pasportga ham qarang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Interfeyslar bilan ishlash" data-sub="13.1-mavzu">
+  <h2>HDMI, VGA, DisplayPort va USB interfeyslari bilan ishlash</h2>
+  <p class="lead-p">Avval ulagichlarni <b>ko‘zdan taniymiz</b>, keyin ulanishning <b>haqiqiy rejimini</b> Windows’da tekshiramiz, oxirida <b>raqamlar bilan</b> kabel va adapter tanlaymiz.</p>
+
+  <h3>:ik-qidiruv: Simulyator: port aniqlagich</h3>
+  <p>Har bir chizmadagi ulagich (uyaga qaragandagi ko‘rinishi) nomini tanlang va <b>Tekshirish</b> ni bosing. Chizmalar soddalashtirilgan, lekin shakl belgilari — qiya burchaklar, kontaktlar qatori, simmetriya — haqiqiydek.</p>
+  <div class="widget" id="a13-ports">
+    <style>
+      #a13-ports .a13-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+      #a13-ports .a13-c{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+      #a13-ports .a13-c.ok{border-color:var(--ok)} #a13-ports .a13-c.no{border-color:var(--bad)}
+      #a13-ports svg{width:100%;height:76px;display:block}
+      #a13-ports select{width:100%;margin-top:6px;font-size:.84rem;padding:6px}
+      #a13-ports .a13-c small{display:block;margin-top:4px;color:var(--text-2);font-size:.76rem;min-height:1.2em}
+    </style>
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">8 ta ulagichni aniqlang</span><span class="w-score"></span></div>
+    <div class="a13-g"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a13-chk" type="button">:ik-tekshir: Tekshirish</button><span class="a13-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-ports'); if(!w) return;
+    var S='stroke="#A78BFA" stroke-width="2.5" fill="rgba(167,139,250,.12)"', D='fill="#A78BFA"';
+    function dots(x0,y0,n,dx,r){ var s=''; for(var i=0;i<n;i++) s+='<circle cx="'+(x0+i*dx)+'" cy="'+y0+'" r="'+r+'" '+D+'/>'; return s; }
+    var P=[
+      ['vga','<path d="M22 14 H138 L126 62 H34 Z" '+S+'/>'+dots(44,26,5,18,3.2)+dots(37,38,5,18,3.2)+dots(44,50,5,18,3.2)+'<circle cx="10" cy="38" r="5" '+S+'/><circle cx="150" cy="38" r="5" '+S+'/>','15 kontakt, 3 qator, vintlar'],
+      ['dvi','<rect x="14" y="16" width="132" height="44" rx="4" '+S+'/>'+dots(28,28,8,10,2.4)+dots(28,38,8,10,2.4)+dots(28,48,8,10,2.4)+'<rect x="118" y="35" width="18" height="5" '+D+'/>','yassi plastinka + kontaktlar'],
+      ['hdmi','<path d="M20 22 H140 V44 L128 56 H32 L20 44 Z" '+S+'/><rect x="36" y="32" width="88" height="8" rx="2" '+D+'/>','pastki ikki burchagi qiya'],
+      ['dp','<path d="M24 20 H136 V58 H40 L24 44 Z" '+S+'/><rect x="42" y="32" width="80" height="8" rx="2" '+D+'/>','faqat bitta burchagi qiya'],
+      ['mdp','<path d="M52 24 H108 V54 L100 60 H60 L52 54 Z" '+S+'/><rect x="62" y="36" width="36" height="7" rx="2" '+D+'/>','kichik, pastki burchaklari qiya'],
+      ['usba','<rect x="30" y="22" width="100" height="34" rx="2" '+S+'/><rect x="38" y="30" width="84" height="10" '+D+'/>','to‘g‘ri to‘rtburchak, ichida til'],
+      ['usbb','<path d="M54 28 L64 18 H96 L106 28 V60 H54 Z" '+S+'/><rect x="66" y="32" width="28" height="18" rx="2" '+D+'/>','kvadratga yaqin, tepasi qiya (printer)'],
+      ['usbc','<rect x="40" y="26" width="80" height="26" rx="13" '+S+'/><rect x="54" y="36" width="52" height="6" rx="3" '+D+'/>','oval, simmetrik']
+    ];
+    var NM={vga:'VGA (D-Sub)',dvi:'DVI-D',hdmi:'HDMI (A)',dp:'DisplayPort',mdp:'Mini DisplayPort',usba:'USB-A',usbb:'USB-B',usbc:'USB-C'};
+    var order=P.slice().sort(function(){ return Math.random()-.5; }), g=w.querySelector('.a13-g');
+    var opts='<option value="">— nomi —</option>'+Object.keys(NM).map(function(k){ return '<option value="'+k+'">'+NM[k]+'</option>'; }).join('');
+    order.forEach(function(p,i){ var d=document.createElement('div'); d.className='a13-c'; d.dataset.k=p[0];
+      d.innerHTML='<svg viewBox="0 0 160 76" aria-label="ulagich '+(i+1)+'">'+p[1]+'</svg><select class="inp" aria-label="ulagich nomi">'+opts+'</select><small></small>'; g.appendChild(d); });
+    w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
+      g.querySelectorAll('.a13-c').forEach(function(d){ var ok=d.querySelector('select').value===d.dataset.k; d.className='a13-c '+(ok?'ok':'no'); if(ok) got++;
+        var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'Belgi: '+p[2]; });
+      w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' — siz ulagichlarni ko‘zdan taniysiz!':'');
+      w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'Port aniqlagich'); });
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 1. Monitor ulanishining haqiqiy rejimini tekshirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Portni tanlang</div><p>Kompyuter va monitordagi eng yuqori imkoniyatli umumiy interfeysni tanlang (odatda DP yoki HDMI 2.x). Diskret videokartali kompyuterda monitor <b>videokarta</b> portiga ulanadi, ona plata portiga emas.</p></li>
+    <li><div class="st-title">Advanced display</div><p><b>Sozlamalar → Tizim → Displey → Qo‘shimcha displey sozlamalari</b> (Advanced display). <b>Displey ma’lumotlari</b> bo‘limida: qaysi videoadapterga ulangan, ish stoli rejimi, <b>faol signal rejimi</b> (masalan, 2560×1440, 143.9 Hz), <b>bit chuqurligi</b>, rang formati. «Yangilanish tezligini tanlang» (Choose a refresh rate) ro‘yxatida mavjud chastotalar.</p></li>
+    <li><div class="st-title">dxdiag</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code> → <b>Display</b> yorlig‘i: videokarta, xotirasi, monitor nomi va joriy rejim. «Save All Information» bilan hisobotga matn faylini saqlang.</p></li>
+    <li><div class="st-title">PowerShell</div><p>Quyidagi buyruq videoadapter va joriy rejimni chiqaradi.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Windows PowerShell</span></div><pre>PS C:\&gt; Get-CimInstance Win32_VideoController | Select-Object Name, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate
+
+Name                         CurrentHorizontalResolution CurrentVerticalResolution CurrentRefreshRate
+----                         --------------------------- ------------------------- ------------------
+NVIDIA GeForce ...                                  2560                      1440                144
+
+PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, FriendlyName</pre></div>
+  <div class="callout warn"><span class="ct">«Monitor 144 Hz, Windows esa 60 Hz»</span><p>Tekshiruv tartibi: 1) Advanced display’da chastota ro‘yxati; 2) kabel toifasi (HDMI High Speed yetmasligi mumkin) yoki DP kabelga o‘tish; 3) monitor menyusida kirish rejimi (masalan, HDMI versiyasi yoki DP 1.2/1.4 sozlamasi); 4) videokarta drayveri. Ko‘pincha yechim — monitor bilan kelgan DP kabel.</p></div>
+
+  <h3>:ik-kalkulyator: O‘tkazuvchanlik kalkulyatori</h3>
+  <p>Rejimni tanlang — kalkulyator kerakli tezlikni hisoblaydi va har bir interfeys uchun «yetadi / chegarada / yetmaydi» deb ko‘rsatadi. «Chegarada» — natija aniq timing standartiga va siqish (DSC) ga bog‘liq degani.</p>
+  <div class="widget" id="a13-bw">
+    <style>
+      #a13-bw .a13-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+      #a13-bw .a13-big{font:800 1.6rem var(--f-mono);color:var(--accent);margin:10px 0 4px}
+      #a13-bw .a13-row{display:grid;grid-template-columns:130px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:.86rem;margin:4px 0}
+      @media (max-width:520px){#a13-bw .a13-row{grid-template-columns:96px minmax(0,1fr) 78px}}
+      #a13-bw .a13-bar{height:12px;border-radius:6px;background:var(--surface-2);position:relative;overflow:hidden}
+      #a13-bw .a13-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+      #a13-bw .a13-bar b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text)}
+      #a13-bw .y{color:var(--ok);font-weight:700} #a13-bw .c{color:var(--warn);font-weight:700} #a13-bw .n{color:var(--bad);font-weight:700}
+    </style>
+    <div class="w-head"><span class="w-badge">Kalkulyator</span><span class="w-title">Qaysi interfeys «tortadi»?</span><span class="w-score"></span></div>
+    <div class="a13-in">
+      <div class="ctrl"><label>Ruxsat</label><select class="inp a13-r"><option value="1920x1080">1920×1080</option><option value="2560x1440">2560×1440</option><option value="3440x1440">3440×1440</option><option value="3840x2160">3840×2160</option><option value="7680x4320">7680×4320</option></select></div>
+      <div class="ctrl"><label>Chastota, Hz</label><select class="inp a13-h"><option>30</option><option selected>60</option><option>75</option><option>120</option><option>144</option><option>165</option><option>240</option></select></div>
+      <div class="ctrl"><label>Rang chuqurligi</label><select class="inp a13-b"><option value="24">8 bit (24 bit/piksel)</option><option value="30">10 bit (30 bit/piksel)</option></select></div>
+    </div>
+    <div class="a13-big">0 Gbit/s</div>
+    <div class="a13-list"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-bw'); if(!w) return;
+    var I=[['DVI single',3.96],['DVI dual',7.92],['HDMI 1.4',8.16],['HDMI 2.0',14.4],['DP 1.2',17.28],['DP 1.4',25.92],['HDMI 2.1',42.6],['DP 2.1',77.37]];
+    function calc(){ var r=w.querySelector('.a13-r').value.split('x'), h=+w.querySelector('.a13-h').value, b=+w.querySelector('.a13-b').value;
+      var need=(+r[0])*(+r[1])*h*b*1.1/1e9; w.querySelector('.a13-big').textContent='≈ '+need.toFixed(2)+' Gbit/s';
+      w.querySelector('.a13-list').innerHTML=I.map(function(x){ var ratio=need/x[1], cls=ratio<=0.92?'y':(ratio<=1.08?'c':'n'), t=cls==='y'?'yetadi':(cls==='c'?'chegarada':'yetmaydi');
+        return '<div class="a13-row"><span>'+x[0]+' <small style="color:var(--muted)">'+x[1]+'</small></span><span class="a13-bar"><i style="width:'+Math.min(100,ratio*100)+'%;background:'+(cls==='y'?'var(--ok)':cls==='c'?'var(--warn)':'var(--bad)')+'"></i></span><span class="'+cls+'">'+t+'</span></div>'; }).join(''); }
+    w.querySelectorAll('select').forEach(function(s){ s.addEventListener('change',calc); }); calc();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. USB: port, tezlik va aniqlanish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Portlarni tasniflang</div><p>Kompyuterdagi USB portlarni sanang: rang (qora/oq — ko‘pincha 2.0, ko‘k — ko‘pincha 3.x), «SS», «SS10», chaqmoq (Thunderbolt), batareya (zaryadlovchi port) belgilari. Natijani jadvalga yozing.</p></li>
+    <li><div class="st-title">Qurilmalar dispetcheri</div><p><kbd>Win</kbd>+<kbd>X</kbd> → Qurilmalar dispetcheri → <b>Ko‘rinish → Qurilmalar ulanish bo‘yicha</b> (View → Devices by connection). Fleshkani ulang va u qaysi xost-kontroller (masalan, «USB 3.x eXtensible Host Controller») ostida paydo bo‘lishini kuzating.</p></li>
+    <li><div class="st-title">Tezlikni o‘lchang</div><p>Bir xil katta faylni (masalan, 1–2 GB video) avval USB 2.0, keyin USB 3.x portga ulangan fleshkaga nusxalang. Windows nusxalash oynasidagi tezlik grafigini (MB/s) yozib oling. Eslatma: fleshkaning o‘z tezligi ham cheklov bo‘lishi mumkin.</p></li>
+    <li><div class="st-title">Xavfsiz chiqarish</div><p>Vazifalar panelidagi «Qurilmani xavfsiz chiqarish» (Safely Remove Hardware) belgisi → qurilma. Yozish tugamasdan sug‘urib olish fayllarni buzishi mumkin.</p></li>
+  </ol>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>HDMI — pastki ikki burchak qiya; DP — bitta burchak qiya; VGA — 15 kontakt, vint.</li>
+    <li>B ≈ eni × bo‘yi × Hz × bit/piksel × 1,1.</li>
+    <li>HDMI 2.0 ≈ 14,4; DP 1.4 ≈ 25,9; HDMI 2.1 ≈ 42,6 Gbit/s.</li>
+    <li>USB-C — shakl; ichida USB 2.0 dan Thunderbolt gacha bo‘lishi mumkin.</li>
+    <li>Konverter yo‘nalishi: manba → qabul qiluvchi (HDMI → VGA ≠ VGA → HDMI).</li>
+  </ol></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Haqiqiy texnikada sinab ko‘ring"><script type="application/json">
+  [{"t":"VGA orqali Full HD","task":"<p>Monitorni VGA orqali 1920×1080 da ulang va mayda matnni HDMI ulanish bilan solishtiring.</p>","predict":{"q":"Qanday farq bo‘lishi mumkin?","o":["VGA’da matn biroz xiraroq, chetlarida «soya» bo‘lishi mumkin","Farq yo‘q","VGA tiniqroq","VGA’da ranglar inversiyalanadi"],"a":0},"result":"Analog signal raqamli matritsada qayta raqamlanadi — fazasi va sinxronligi aniq bo‘lmasa, matn yumshoqroq ko‘rinadi.","why":"VGA analog; kabel sifati va uzunligi signalga ta’sir qiladi. Monitor menyusidagi «Auto Adjust» buni qisman tuzatadi.","more":"Monitor menyusida Auto Adjust (yoki Clock/Phase) ni bajarib, qayta solishtiring."},
+   {"t":"USB 3 fleshka USB 2.0 portda","task":"<p>Tez fleshkani avval ko‘k (USB 3.x), keyin qora (USB 2.0) portga ulab, bir xil faylni nusxalang.</p>","predict":{"q":"Nusxalash tezligi qanday o‘zgaradi?","o":["USB 2.0 portda sezilarli sekinroq (odatda 40 MB/s atrofidan oshmaydi)","Bir xil","USB 2.0 tezroq","Fleshka ishlamaydi"],"a":0},"result":"USB 2.0 da tezlik nazariy 480 Mbit/s bilan cheklanadi, amalda odatda o‘nlab MB/s.","why":"Ulanish ikki tomonning eng past umumiy avlodida ishlaydi.","more":"Ba’zi kompyuterlarda Windows «qurilma tezroq ishlashi mumkin» degan bildirishnoma ham chiqaradi."},
+   {"t":"Eski HDMI kabel va 4K@60","task":"<p>4K@60 monitorni eski (High Speed) HDMI kabel bilan, keyin Premium High Speed yoki DP kabel bilan ulab, Advanced display’dagi chastotani solishtiring.</p>","predict":{"q":"Eski kabelda nima bo‘lishi mumkin?","o":["30 Hz ga tushishi, miltillash yoki tasvir uzilishi","Har doim 4K@60 ishlaydi","Ovoz yo‘qoladi, tasvir zo‘r","Ruxsat 8K ga oshadi"],"a":0},"result":"Kabel kerakli tezlikni barqaror o‘tkazmasa, tizim past rejim tanlaydi yoki signal uziladi.","why":"4K@60 (8 bit) ≈ 13 Gbit/s kerak; High Speed kabel 10,2 Gbit/s uchun sertifikatlangan.","more":"Kabel qutisidagi sertifikat yorlig‘iga qarang."},
+   {"t":"USB-C adapter «No Signal»","task":"<p>USB-C → HDMI adapterni noutbukning boshqa USB-C portiga (bo‘lsa) ulab ko‘ring.</p>","predict":{"q":"Nima uchun bir portda ishlaydi, ikkinchisida yo‘q bo‘lishi mumkin?","o":["Faqat ba’zi portlar DP Alt Mode/Thunderbolt’ni qo‘llaydi","Adapter ikki tomonlama emas","Kabel uzunligi","Windows litsenziyasi"],"a":0},"result":"Ba’zi noutbuklarda faqat bitta (ko‘pincha belgilangan) USB-C port tasvir chiqaradi.","why":"Shakl bir xil, port ichidagi imkoniyatlar har xil.","more":"Port yonidagi DP yoki chaqmoq belgisini qidiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Port aniqlagich — 1-topshiriq. Quyidagilar davomi, oson → qiyin.</p>
+
+  <div class="w-match" data-title="2. USB avlodi → tezlik" data-desc="Rasmiy nomni nominal tezlik bilan moslang."><script type="application/json">
+  [["USB 2.0","480 Mbit/s"],
+   ["USB 3.2 Gen 1","5 Gbit/s"],
+   ["USB 3.2 Gen 2","10 Gbit/s"],
+   ["USB 3.2 Gen 2×2","20 Gbit/s"],
+   ["USB4 (1-versiya) / Thunderbolt 4","40 Gbit/s"],
+   ["USB4 v2 / Thunderbolt 5","80 Gbit/s"]]
+  </script></div>
+
+  <h3>3. Kabel va adapter tanlash: 6 ta stsenariy</h3>
+  <p>Har bir vaziyatda eng to‘g‘ri yechimni tanlang. Ba’zi stsenariylarda bir nechta javob to‘g‘ri bo‘lishi mumkin — bittasini tanlash yetarli.</p>
+  <div class="widget" id="a13-cab">
+    <style>
+      #a13-cab .a13-s{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+      #a13-cab .a13-s.ok{border-color:var(--ok)} #a13-cab .a13-s.no{border-color:var(--bad)}
+      #a13-cab .a13-s p{margin:0 0 6px;font-size:.92rem}
+      #a13-cab .a13-s .a13-pt{font:600 .78rem var(--f-mono);color:var(--text-2);margin-bottom:6px}
+      #a13-cab .a13-s select{width:100%}
+      #a13-cab .a13-s small{display:block;margin-top:6px;color:var(--text-2)}
+    </style>
+    <div class="w-head"><span class="w-badge">Stsenariylar</span><span class="w-title">Qaysi kabel yoki adapter?</span><span class="w-score"></span></div>
+    <div class="a13-ss"></div>
+    <div class="row"><button class="btn sm primary a13-chk" type="button">:ik-tekshir: Tekshirish</button><span class="a13-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-cab'); if(!w) return;
+    var S=[
+      ['Eski proyektorda faqat VGA kirish, noutbukda esa faqat HDMI chiqish.','Manba: HDMI → Qabul qiluvchi: VGA',['HDMI–HDMI kabel','HDMI → VGA faol konverter','VGA → HDMI konverter','VGA–VGA kabel'],[1],'Raqamli signal analogga aylantirilishi kerak: manba HDMI, demak HDMI → VGA.'],
+      ['4K@60 (8 bit) monitor: HDMI 2.0 va DP 1.2 kirishlari; videokartada HDMI 2.0 va DP 1.4.','Kerak ≈ 13,1 Gbit/s',['Eski «High Speed» HDMI kabel (10,2 Gbit/s)','DisplayPort kabel','Premium High Speed HDMI kabel (18 Gbit/s)','VGA kabel'],[1,2],'DP 1.2 (≈17,28) va HDMI 2.0 (≈14,4) yetadi; kabel ham shu tezlikka sertifikatlangan bo‘lishi kerak.'],
+      ['Ultrabukda faqat USB-C (DP Alt Mode bor), monitor — HDMI 2.0, kerak 4K@60.','Manba: USB-C → Qabul qiluvchi: HDMI 2.0',['USB-C → HDMI adapter, «4K@30» deb yozilgan','USB-C → HDMI adapter, «4K@60 / HDMI 2.0» deb yozilgan','USB-A → HDMI adapter','HDMI → USB-C adapter'],[1],'Adapter chipi ham HDMI 2.0 rejimini qo‘llashi kerak; 4K@30 adapter tasvir beradi, lekin 30 Hz da.'],
+      ['O‘yin konsoli va televizor: 4K@120 kerak, ikkalasida HDMI 2.1.','Kerak ≈ 26 Gbit/s',['Ultra High Speed HDMI kabel','High Speed HDMI kabel','DP → HDMI passiv adapter','Optik audio kabel'],[0],'4K@120 uchun HDMI 2.1 tezligi va Ultra High Speed sertifikatli kabel kerak.'],
+      ['Tashqi SSD (USB 3.2 Gen 2, 10 Gbit/s). Noutbukda: qora USB-A (2.0), ko‘k USB-A (Gen 1), USB-C (Gen 2).','Qaysi portga ulaysiz?',['Qora USB-A','Ko‘k USB-A','USB-C (Gen 2)','Farqi yo‘q'],[2],'Eng yuqori umumiy avlod — Gen 2 (10 Gbit/s); boshqa portlarda tezlik 5 yoki 0,48 Gbit/s bilan cheklanadi.'],
+      ['Kafedra printeri (USB-B kirish) va kompyuter (USB-A portlar).','Manba: USB-A → Qabul qiluvchi: USB-B',['USB A–B kabel','USB A–A kabel','Micro-USB kabel','HDMI kabel'],[0],'Printerlarda an’anaviy USB-B uya; standart «printer kabeli» — USB A–B.']
+    ];
+    var box=w.querySelector('.a13-ss');
+    S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a13-s';
+      d.innerHTML='<p><b>'+(i+1)+'.</b> '+s[0]+'</p><div class="a13-pt">'+s[1]+'</div><select class="inp" aria-label="yechim"><option value="">— tanlang —</option>'+s[2].map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select><small></small>'; box.appendChild(d); });
+    w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
+      box.querySelectorAll('.a13-s').forEach(function(d,i){ var v=d.querySelector('select').value, ok=v!==''&&S[i][3].indexOf(+v)>=0; d.className='a13-s '+(ok?'ok':'no'); d.querySelector('small').textContent=(ok?'✓ ':'✗ ')+S[i][4]; if(ok) got++; });
+      w.querySelector('.a13-res').textContent=got+' / '+S.length; w.querySelector('.w-score').textContent=got+' / '+S.length;
+      if(window.KG&&KG.setScore) KG.setScore('a13-cab',got,S.length,'Kabel tanlash'); });
+  })();
+  </script>
+
+  <h3>4. O‘tkazuvchanlikni hisoblang</h3>
+  <p>Formula: B = eni × bo‘yi × Hz × bit/piksel × 1,1 (Gbit/s ga o‘tkazish uchun 10<sup>9</sup> ga bo‘ling). Javobni 2 xona aniqlikda kiriting, ±2% ruxsat.</p>
+  <div class="widget" id="a13-q">
+    <style>
+      #a13-q .a13-x{display:grid;grid-template-columns:minmax(0,1fr) 130px 28px;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;font-size:.92rem}
+      @media (max-width:560px){#a13-q .a13-x{grid-template-columns:1fr 110px 24px}}
+      #a13-q input,#a13-q select{width:100%} #a13-q .a13-k{font-weight:700;text-align:center}
+    </style>
+    <div class="w-head"><span class="w-badge">Hisob-kitob</span><span class="w-title">Gbit/s va mos interfeys</span><span class="w-score"></span></div>
+    <div class="a13-x"><span>a) 2560×1440, 120 Hz, 8 bit — necha Gbit/s?</span><input class="inp" inputmode="decimal" aria-label="javob a"><span class="a13-k"></span></div>
+    <div class="a13-x"><span>b) (a) rejim uchun eng «arzon» yetarli interfeys?</span><select class="inp" aria-label="javob b"><option value="">—</option><option value="h14">HDMI 1.4</option><option value="h20">HDMI 2.0</option><option value="dp14">DP 1.4</option><option value="dvi">DVI single</option></select><span class="a13-k"></span></div>
+    <div class="a13-x"><span>c) 3840×2160, 60 Hz, 10 bit — necha Gbit/s?</span><input class="inp" inputmode="decimal" aria-label="javob c"><span class="a13-k"></span></div>
+    <div class="a13-x"><span>d) (c) rejim HDMI 2.0 ga sig‘adimi?</span><select class="inp" aria-label="javob d"><option value="">—</option><option value="ha">Ha</option><option value="yoq">Yo‘q — DP 1.4 yoki HDMI 2.1 kerak</option></select><span class="a13-k"></span></div>
+    <div class="a13-x"><span>e) USB 3.2 Gen 1 da 4 GB (32 Gbit) faylni nazariy minimal necha soniyada uzatish mumkin?</span><input class="inp" inputmode="decimal" aria-label="javob e"><span class="a13-k"></span></div>
+    <div class="row"><button class="btn sm primary a13-chk" type="button">:ik-tekshir: Tekshirish</button><span class="a13-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-q'); if(!w) return;
+    var A=[2560*1440*120*24*1.1/1e9,'h20',3840*2160*60*30*1.1/1e9,'yoq',6.4];
+    w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
+      w.querySelectorAll('.a13-x').forEach(function(d,i){ var f=d.querySelector('input,select'), ok;
+        if(typeof A[i]==='number'){ var v=parseFloat(f.value.replace(',','.')); ok=!isNaN(v)&&Math.abs(v-A[i])<=0.02*A[i]; } else ok=f.value===A[i];
+        var k=d.querySelector('.a13-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
+      w.querySelector('.a13-res').textContent=got+' / 5'+(got===5?' — a’lo!':' — maslahat: a) ≈ 11,68; c) ≈ 16,42 Gbit/s ni tekshirib ko‘ring.');
+      w.querySelector('.w-score').textContent=got+' / 5'; if(window.KG&&KG.setScore) KG.setScore('a13-q',got,5,'O‘tkazuvchanlik hisobi'); });
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="5. Windows vositalari" data-desc="4 ta savol."><script type="application/json">
+  [{"q":"Monitorning haqiqiy ruxsati, chastotasi va bit chuqurligi qayerda ko‘rinadi?","o":["Sozlamalar → Tizim → Displey → Qo‘shimcha displey sozlamalari","Sozlamalar → Shaxsiylashtirish → Mavzular","Boshqaruv paneli → Shriftlar","Vazifalar dispetcheri → Ishga tushirish"],"a":0,"e":"Advanced display → Display information: faol signal rejimi, bit chuqurligi, rang formati."},
+   {"q":"USB qurilma qaysi xost-kontrollerga ulanganini qanday ko‘rasiz?","o":["Qurilmalar dispetcheri → Ko‘rinish → Qurilmalar ulanish bo‘yicha","dxdiag → Sound","ipconfig","Disk Cleanup"],"a":0,"e":"Devices by connection daraxtsimon ko‘rinishda qurilmani kontroller va hub ostida ko‘rsatadi."},
+   {"q":"Videokarta va joriy rejim haqida matnli hisobotni qaysi vosita saqlab beradi?","o":["dxdiag (Save All Information)","notepad","mspaint","calc"],"a":0,"e":"DirectX diagnostika vositasi barcha ma’lumotni .txt ga saqlaydi."},
+   {"q":"PowerShell’da hozir ulangan USB qurilmalar ro‘yxati:","o":["Get-PnpDevice -PresentOnly -Class USB","Get-Process","Get-Date","Get-ChildItem C:\\"],"a":0,"e":"Get-PnpDevice Plug and Play qurilmalarini sinf bo‘yicha ko‘rsatadi."}]
+  </script></div>
+
+  <h3>6. Haqiqiy kompyuterda</h3>
+  <ul class="checklist">
+    <li>Kompyuter va monitordagi barcha video va USB portlarni jadvalga yozdim</li>
+    <li>Advanced display’dan faol signal rejimi va bit chuqurligini ko‘chirib oldim</li>
+    <li>dxdiag hisobotini saqladim</li>
+    <li>Fleshkani USB 2.0 va USB 3.x portda sinab, tezliklarni yozdim</li>
+    <li>Devices by connection’da fleshka qaysi kontroller ostida ekanini topdim</li>
+    <li>Mavjud adapterlarning yo‘nalishi va imkoniyatini (masalan, 4K@60) yorlig‘idan o‘qidim</li>
+  </ul>
+
+  <div class="w-tf" data-title="7. Kabel va adapterlar" data-desc="5 ta fikr."><script type="application/json">
+  [{"s":"DisplayPort chiqishidan HDMI monitorga ko‘pincha oddiy passiv adapter yetadi (DP++ port bo‘lsa).","a":true,"e":"Dual-mode (DP++) port HDMI signalini o‘zi chiqara oladi; teskari yo‘nalish (HDMI → DP) uchun esa faol konverter kerak."},
+   {"s":"HDMI kabel qancha qimmat bo‘lsa, tasvir ranglari shuncha yorqin bo‘ladi.","a":false,"e":"Raqamli signal yo yetib boradi, yo xato bilan keladi. Muhimi — kerakli tezlikka sertifikat (High Speed, Premium, Ultra)."},
+   {"s":"Juda uzun masofaga HDMI uchun faol yoki optik kabel, yoki HDBaseT uzaytirgich ishlatiladi.","a":true,"e":"Passiv mis kabelda signal masofa bilan susayadi; uzun liniyalarda kuchaytirish yoki boshqa uzatish usuli kerak."},
+   {"s":"USB-C kabellar hammasi bir xil: 100 W zaryad va 40 Gbit/s ni qo‘llaydi.","a":false,"e":"USB-C kabellar USB 2.0 tezlikli oddiy zaryad kabelidan tortib, 40/80 Gbit/s va 240 W gacha bo‘lgan turlarga bo‘linadi — yorliqqa qarang."},
+   {"s":"VGA kabel orqali ovoz uzatish uchun alohida audio kabel kerak.","a":true,"e":"VGA — faqat tasvir."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Monitorni ona plata portiga ulash (diskret videokarta bor)</td><td>Tasvir yo‘q yoki videokarta ishlatilmaydi</td><td>Videokarta portiga ulash</td></tr>
+    <tr><td>Eski HDMI kabel bilan yuqori chastota</td><td>60 Hz yoki 30 Hz, miltillash</td><td>DP yoki sertifikatlangan HDMI kabel</td></tr>
+    <tr><td>Konverter yo‘nalishini adashtirish</td><td>«No Signal»</td><td>Manba → qabul qiluvchi yo‘nalishiga mos konverter</td></tr>
+    <tr><td>Har qanday USB-C portdan tasvir kutish</td><td>Adapter ishlamaydi</td><td>DP Alt Mode / Thunderbolt belgili port</td></tr>
+    <tr><td>Tez SSD ni USB 2.0 portga ulash</td><td>Tezlik o‘nlab baravar past</td><td>Eng yuqori umumiy avlod porti</td></tr>
+    <tr><td>Fleshkani xavfsiz chiqarmasdan sug‘urish</td><td>Fayllar buzilishi mumkin</td><td>Safely Remove Hardware</td></tr>
+    <tr><td>VGA vintlarini burmaslik</td><td>Rang buzilishi, uzilishlar</td><td>Vintlarni qo‘lda mahkamlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: konferens-zal uchun «ulanish qutisi»</h3>
+    <p>Zalda shiftga osilgan proyektor bor: kirishi faqat <b>HDMI</b>, kafedradan masofa <b>12 m</b>. Ma’ruzachilar uch xil noutbuk bilan keladi: (1) HDMI chiqishli; (2) faqat USB-C (DP Alt Mode bor); (3) eski, faqat VGA chiqishli. Barcha holatlarni qamrab oladigan <b>minimal</b> to‘plamni tanlang — ortiqcha narsa olmang. <span class="xp">+50 XP</span></p>
+    <div id="a13-boss">
+      <style>
+        #a13-boss label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);margin-bottom:6px;font-size:.92rem;cursor:pointer}
+        #a13-boss label.ok{border-color:var(--ok)} #a13-boss label.no{border-color:var(--bad)}
+      </style>
+      <div class="a13-bx"></div>
+      <div class="row"><button class="btn sm primary a13-chk" type="button">:ik-tekshir: To‘plamni tekshirish</button><span class="a13-res" style="font-weight:600"></span></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a13-boss'); if(!w) return;
+      var I=[['12 m faol (optik) HDMI kabel — kafedradan proyektorgacha',1],['USB-C → HDMI adapter (DP Alt Mode)',1],['VGA → HDMI faol konverter (USB quvvatli, audio kirishli)',1],['HDMI → VGA konverter',0],['12 m oddiy passiv arzon HDMI kabel',0],['DisplayPort → HDMI adapter',0],['USB-A uzaytirgich 5 m',0],['Ikkinchi proyektor',0]];
+      var box=w.querySelector('.a13-bx'); I.forEach(function(x,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" data-i="'+i+'"> <span>'+x[0]+'</span>'; box.appendChild(l); });
+      w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
+        box.querySelectorAll('label').forEach(function(l,i){ var c=l.querySelector('input').checked, ok=c===!!I[i][1]; l.className=ok?'ok':'no'; if(ok) got++; });
+        w.querySelector('.a13-res').textContent=got===I.length?'8 / 8 — mukammal to‘plam! Har bir noutbuk bitta kabel orqali proyektorga yetib boradi.':got+' / 8. Har bir noutbuk uchun yo‘lni chizing: noutbuk porti → (adapter) → uzun kabel → proyektor HDMI.';
+        if(window.KG&&KG.setScore) KG.setScore('a13-boss',got,I.length,'Boss: ulanish qutisi'); });
+    })();
+    </script>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="hayot">
+    <div><span class="e">:ik-oyin:</span><b>Geymerlar</b>144 Hz monitor sotib olib, 60 Hz da o‘ynash — eng ko‘p uchraydigan «kabel xatosi».</div>
+    <div><span class="e">:ik-noutbuk:</span><b>Ultrabuklar</b>Faqat USB-C portli noutbuk bilan ishlaydiganlar uchun to‘g‘ri hub/adapter — kundalik zarurat.</div>
+    <div><span class="e">:ik-bino:</span><b>Auditoriyalar</b>Eski VGA proyektorlar hali ham ko‘p — HDMI → VGA konverter sumkada bo‘lsa, taqdimot qutqariladi.</div>
+  </div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qaysi interfeys ovoz uzatmaydi?","o":["VGA","HDMI","DisplayPort","USB-C (DP Alt Mode)"],"a":0,"e":"VGA — faqat analog tasvir."},
+   {"q":"4K@60 (8 bit) uchun yetarli eng past HDMI versiyasi?","o":["HDMI 2.0","HDMI 1.4","HDMI 1.3","Har qanday"],"a":0,"e":"Taxminan 13 Gbit/s kerak; HDMI 2.0 ≈ 14,4 Gbit/s."},
+   {"q":"USB 3.2 Gen 2 nominal tezligi?","o":["10 Gbit/s","5 Gbit/s","480 Mbit/s","40 Gbit/s"],"a":0,"e":"Gen 1 — 5, Gen 2 — 10, Gen 2×2 — 20 Gbit/s."},
+   {"q":"Noutbuk HDMI, proyektor faqat VGA. Nima kerak?","o":["HDMI → VGA faol konverter","VGA → HDMI konverter","HDMI–HDMI kabel","USB-A kabel"],"a":0,"e":"Manba raqamli (HDMI), qabul qiluvchi analog (VGA)."},
+   {"q":"USB-C ulagichi haqida to‘g‘ri fikr?","o":["Bu ulagich shakli; ichidagi protokol va quvvat imkoniyatlari har xil bo‘lishi mumkin","Har doim 40 Gbit/s","Faqat zaryadlash uchun","Faqat Apple qurilmalarida"],"a":0,"e":"Port imkoniyatlarini belgilar va pasportdan aniqlang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>VGA, HDMI va DisplayPort ulagichlarini tashqi ko‘rinishidan qanday farqlaysiz?</summary><p>VGA — 15 kontaktli, 3 qatorli trapetsiya, vintlar bilan; HDMI — pastki ikki burchagi qiya yassi ulagich; DP — faqat bitta burchagi qiya, ko‘pincha qulf ilgagi bilan.</p></details>
+    <details class="qa"><summary>Analog va raqamli tasvir interfeyslarining farqi nimada?</summary><p>Analog (VGA) signal uzluksiz kuchlanish ko‘rinishida, shovqin va kabel sifatiga sezgir; raqamli (HDMI, DP) signal bitlar ko‘rinishida — yo to‘liq yetib boradi, yo xato bilan uziladi.</p></details>
+    <details class="qa"><summary>Kerakli o‘tkazuvchanlik qanday hisoblanadi?</summary><p>Taxminan eni × bo‘yi × chastota × bit/piksel × 1,1 (blanking zaxirasi). Masalan, 1080p60 8 bit ≈ 3,3 Gbit/s.</p></details>
+    <details class="qa"><summary>HDMI versiyalari va kabel toifalari qanday bog‘langan?</summary><p>HDMI 1.4 — High Speed (10,2 Gbit/s), HDMI 2.0 — Premium High Speed (18 Gbit/s), HDMI 2.1 — Ultra High Speed (48 Gbit/s) kabellar bilan to‘liq imkoniyatda ishlaydi.</p></details>
+    <details class="qa"><summary>USB-C, USB4, Thunderbolt va DP Alt Mode o‘zaro qanday bog‘liq?</summary><p>USB-C — ulagich. U orqali USB (2.0 … USB4), Thunderbolt, DP Alt Mode (tasvir) va Power Delivery (quvvat) protokollari ishlashi mumkin — port va kabel qaysilarini qo‘llashiga bog‘liq.</p></details>
+    <details class="qa"><summary>Adapter tanlashda yo‘nalish nega muhim?</summary><p>Konverter bir turdagi signalni boshqasiga aylantiradi (masalan, raqamli → analog). Teskari yo‘nalish boshqa elektronika talab qiladi.</p></details>
+    <details class="qa"><summary>Windows’da monitor ulanishining haqiqiy rejimini qayerdan bilasiz?</summary><p>Sozlamalar → Tizim → Displey → Qo‘shimcha displey sozlamalari (faol signal rejimi, Hz, bit chuqurligi), dxdiag → Display, PowerShell: Win32_VideoController.</p></details>
+    <details class="qa"><summary>USB qurilma sekin ishlasa, nimalarni tekshirasiz?</summary><p>Port avlodi (rang/belgi), kabel turi, Devices by connection’da kontroller, qurilmaning o‘z tezligi, hub orqali ulanganmi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«HDMI, DisplayPort, USB, USB-C va Thunderbolt interfeyslarini qiyosiy o‘rganish»</b> (6 soat). Variantingizdagi vaziyat uchun interfeyslarning rasmiy spetsifikatsiyalari (o‘tkazuvchanlik, maksimal rejimlar, ovoz, quvvat, kabel toifalari, maksimal uzunlik bo‘yicha tavsiyalar) asosida qiyosiy jadval tuzing, kerakli o‘tkazuvchanlikni hisoblang va ulanish sxemasini chizing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Geymer: 2560×1440@165 Hz monitor va zamonaviy videokarta.",
+   "Videomontajchi: ikkita 4K@60 10 bit monitor bitta noutbukka.",
+   "Ofis: faqat USB-C portli noutbuk, dok-stansiya orqali 2 monitor, LAN va zaryad.",
+   "Universitet auditoriyasi: kafedradan 15 m dagi proyektorga ulanish.",
+   "Uy kinoteatri: 4K@120 televizor, konsol va soundbar (eARC).",
+   "Muhandislik laboratoriyasi: eski VGA monitorlar va yangi kompyuterlar.",
+   "Mobil jurnalist: smartfon/planshetdan proyektor va monitorga chiqish.",
+   "Ma’lumotlar zaxirasi: tashqi SSD va HDD uchun USB avlodlarini taqqoslash.",
+   "Dizayn studiyasi: Thunderbolt tashqi disk massivi va 5K monitor.",
+   "Raqamli reklama ekranlari (digital signage): uzun masofaga tasvir uzatish.",
+   "Kompyuter klubi: 20 ta o‘rin uchun kabel va adapterlarni standartlashtirish.",
+   "Videokonferensiya xonasi: kamera, displey va noutbukni bitta USB-C kabel bilan ulash."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Interfeyslar qiyosiy jadvali (rasmiy spetsifikatsiyalar asosida)</td><td>2</td></tr>
+    <tr><td>O‘tkazuvchanlik hisob-kitobi va interfeys tanlovi to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Ulanish sxemasi va kabel/adapter ro‘yxati</td><td>1</td></tr>
+    <tr><td>Manbalar va rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Shakldan tanish</b>VGA — 15 kontakt va vint; HDMI — ikki qiya burchak; DP — bitta qiya burchak; USB-C — oval.</div>
+    <div><b>Raqamlar</b>B ≈ eni × bo‘yi × Hz × bit/piksel × 1,1 — keyin interfeys sig‘imi bilan solishtiring.</div>
+    <div><b>Versiya va kabel</b>Port versiyasi ham, kabel toifasi ham kerakli tezlikka mos bo‘lsin.</div>
+    <div><b>USB-C</b>Shakl ≠ imkoniyat: DP Alt Mode, USB4/Thunderbolt, PD — belgilar va pasportdan.</div>
+    <div><b>Yo‘nalish</b>Konverter manba → qabul qiluvchi tomoniga qarab tanlanadi.</div>
+    <div><b>Tekshiruv</b>Advanced display, dxdiag, Devices by connection — haqiqiy rejimni ko‘rsatadi.</div>
+    <div><b>Eng past bo‘g‘in</b>Ulanish tezligi zanjirning eng sekin qismiga teng.</div>
+  </div>
+</section>

@@ -1,0 +1,430 @@
+<!--meta
+{
+  "lead": "Taqdimot — bu slaydlar emas, balki <b>texnik zanjir</b>: noutbuk, proyektor, ovoz, pult, fayllar va siz. Bugun PowerPoint’ning <b>taqdimotchi rejimi</b>ni (Presenter View) ikkinchi ekranga chiqaramiz, klaviatura «sehrlarini» mashq qilamiz, video va shriftlar boshqa kompyuterda ham ishlashini ta’minlaymiz va <b>repetitsiya taymeri</b> bilan vaqtni boshqarishni o‘rganamiz.",
+  "goals": [
+    "taqdimot uchun texnik vositalar zanjirini (noutbuk, proyektor/panel, ovoz, pult) tayyorlab, tekshira olasiz",
+    "PowerPoint’da taqdimotchi rejimini to‘g‘ri monitorda yoqa va ekranlarni almashtira olasiz",
+    "slayd-shouni klaviatura bilan boshqara olasiz: boshlash, o‘tish, slaydga sakrash, qora ekran, ko‘rsatkich",
+    "video, ovoz va shriftlar boshqa kompyuterda ham ishlashi uchun faylni tayyorlay olasiz",
+    "repetitsiya bilan har bir slayd va butun nutq vaqtini rejalashtira olasiz",
+    "taqdimot paytidagi texnik nosozliklarni tez bartaraf eta olasiz"
+  ],
+  "z": "Repetitsiya — sug‘urta",
+  "pyto": "Professional taqdimotchining oltin qoidasi: <b>hamma narsaning zaxirasi bo‘lsin</b>. Fayl — fleshkada va bulutda, PDF nusxasi, adapter — sumkada, pult batareyasi — yangi. Texnika «ishlamay qolishi» emas, siz tayyor bo‘lmasligingiz xavfli."
+}
+-->
+<div class="hook"><b class="q">Nega uyda zo‘r ishlagan taqdimot auditoriyada «buziladi»?</b><p>Uyda hammasi zo‘r edi. Auditoriyada esa: shriftlar boshqasiga almashgan, video o‘rnida qora to‘rtburchak, eslatmalar talabalarga ko‘rinib turibdi, ovoz noutbuk karnayidan zo‘rg‘a eshitiladi, vaqt esa 20 daqiqa o‘rniga 35 ga cho‘zildi. Bularning hech biri «omadsizlik» emas — har biri aniq texnik sababga ega va oldindan tekshirib bo‘ladi. Bugun shu tekshiruvlarni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Taqdimotchi rejimi (Presenter View)","d":"Ma’ruzachi ekrani: joriy va keyingi slayd, eslatmalar, taymer, qalam va ko‘rsatkich asboblari. Auditoriya esa faqat slaydni ko‘radi."},
+   {"t":"Slayd-shou (Slide Show)","d":"To‘liq ekranli namoyish rejimi. F5 — boshidan, Shift+F5 — joriy slayddan."},
+   {"t":"Repetitsiya vaqtlari (Rehearse Timings)","d":"PowerPoint har bir slaydda qancha turganingizni yozib oladi; keyin avtomatik o‘tish uchun ishlatish mumkin."},
+   {"t":"Prezenter (pult, clicker)","d":"Simsiz pult: USB qabul qilgich orqali kompyuterga klaviatura tugmalarini (odatda PgUp/PgDn) yuboradi."},
+   {"t":"Shriftlarni joylash (Embed fonts)","d":"Fayl ichiga shriftlarni saqlash — boshqa kompyuterda shrift almashib ketmasligi uchun."},
+   {"t":"Media siqish (Compress Media)","d":"Joylangan video va audio hajmini kamaytirish — fayl yengil va ko‘chma bo‘ladi."},
+   {"t":"Qora ekran (B)","d":"Slayd-shou paytida B (yoki nuqta) — ekranni vaqtincha qoraytirish. Auditoriya diqqati sizga qaytadi."},
+   {"t":"Zaxira nusxa (backup)","d":"PDF nusxa, fleshka va bulutdagi fayl, zaxira adapter — reja B."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Multimedia taqdimotini texnik vositalar (noutbuk, proyektor yoki interaktiv panel, audio tizim, simsiz pult) yordamida namoyish qilish: taqdimotchi rejimini sozlash, slayd-shouni boshqarish, faylni boshqa kompyuterga tayyorlash va vaqtni rejalashtirish ko‘nikmalarini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 noutbuk, PowerPoint (Microsoft 365 yoki 2016+), proyektor yoki ikkinchi monitor, HDMI kabel/adapter, kolonka yoki proyektor karnayi, simsiz prezenter (bo‘lsa), fleshka; 6–8 slaydli o‘z taqdimotingiz (kamida bitta video bilan); shu sahifadagi simulyatorlar.</p></div>
+  </div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>6–8 slaydli taqdimot tayyorlang (eslatmalar bilan, kamida bitta video yoki audio).</li>
+    <li>Namunaviy topshiriq 1: noutbukni proyektorga ulab, taqdimotchi rejimini to‘g‘ri monitorda yoqing.</li>
+    <li>Taqdimotchi rejimi simulyatorida 7 ta missiyani bajaring, so‘ng haqiqiy PowerPoint’da takrorlang.</li>
+    <li>Namunaviy topshiriq 2: video, ovoz va shriftlarni boshqa kompyuterga tayyorlang, PDF zaxira yarating.</li>
+    <li>Repetitsiya taymerida mashq qiling; PowerPoint’da Rehearse Timings bilan haqiqiy vaqtlarni yozing.</li>
+    <li>Mustaqil topshiriqlar va Boss level’ni bajarib, hisobotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul, ish maqsadi, foydalanilgan texnik vositalar ro‘yxati va ulanish sxemasi</li>
+    <li data-pts="1">Taqdimotchi rejimi skrinshoti (noutbukda) va auditoriya ekrani rasmi</li>
+    <li data-pts="1">Fayl tayyorlash: joylangan shriftlar, siqilgan media, PDF zaxira — skrinshotlar</li>
+    <li data-pts="1">Repetitsiya jadvali: har slayd uchun rejadagi va haqiqiy vaqt, xulosa</li>
+    <li data-pts="1">Taqdimotdan oldingi texnik tekshiruv varaqasi (to‘ldirilgan)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 680 210" role="img" aria-label="Taqdimot zanjiri: noutbuk, HDMI, proyektor, karnay, simsiz pult">
+      <g font-family="JetBrains Mono, monospace" font-size="12">
+        <rect x="30" y="80" width="150" height="90" rx="10" fill="none" stroke="#A78BFA" stroke-width="2"/>
+        <rect x="42" y="90" width="126" height="58" rx="4" fill="rgba(167,139,250,.15)"/>
+        <text x="105" y="112" text-anchor="middle" fill="#A78BFA" font-size="10">joriy | keyingi</text>
+        <text x="105" y="130" text-anchor="middle" fill="#A78BFA" font-size="10">eslatmalar 03:12</text>
+        <text x="105" y="190" text-anchor="middle" fill="#A78BFA">Noutbuk: Presenter View</text>
+        <path d="M180 120 L330 120" stroke="#FB923C" stroke-width="3"/>
+        <text x="255" y="110" text-anchor="middle" fill="#FB923C">HDMI: tasvir + ovoz</text>
+        <rect x="330" y="100" width="90" height="40" rx="8" fill="none" stroke="#FB923C" stroke-width="2"/>
+        <text x="375" y="125" text-anchor="middle" fill="#FB923C">Proyektor</text>
+        <rect x="480" y="30" width="180" height="110" fill="rgba(248,250,252,.1)" stroke="#94A3B8"/>
+        <text x="570" y="90" text-anchor="middle" fill="#94A3B8">Auditoriya: faqat slayd</text>
+        <path d="M420 120 L480 110" stroke="#94A3B8" stroke-dasharray="4 4"/>
+        <rect x="355" y="160" width="40" height="30" rx="5" fill="none" stroke="#34D399" stroke-width="2"/>
+        <text x="420" y="180" fill="#34D399">karnay</text>
+        <rect x="210" y="160" width="22" height="40" rx="8" fill="none" stroke="#60A5FA" stroke-width="2"/>
+        <path d="M236 170 Q260 150 200 150" stroke="#60A5FA" stroke-dasharray="3 3" fill="none"/>
+        <text x="150" y="215" fill="#60A5FA">pult → USB qabul qilgich</text>
+      </g>
+    </svg>
+    <figcaption><b>12.1-rasm.</b> Taqdimot zanjiri. Win+P — <b>Kengaytirish</b>: noutbukda taqdimotchi rejimi, proyektorda slayd. Ovoz HDMI orqali proyektor yoki alohida kolonkaga chiqariladi.</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">12.1-jadval. Slayd-shouni boshqarish (PowerPoint, Windows)</div>
+  <table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>
+    <tr><td>Boshidan boshlash / joriy slayddan</td><td><kbd>F5</kbd> / <kbd>Shift</kbd>+<kbd>F5</kbd></td></tr>
+    <tr><td>Taqdimotchi rejimida boshlash (bitta ekranda ham)</td><td><kbd>Alt</kbd>+<kbd>F5</kbd></td></tr>
+    <tr><td>Keyingi / oldingi slayd</td><td><kbd>→</kbd>, <kbd>N</kbd>, <kbd>Space</kbd>, <kbd>PgDn</kbd> / <kbd>←</kbd>, <kbd>P</kbd>, <kbd>PgUp</kbd></td></tr>
+    <tr><td>N-slaydga sakrash</td><td>raqam + <kbd>Enter</kbd></td></tr>
+    <tr><td>Qora / oq ekran (qayta bosish — qaytarish)</td><td><kbd>B</kbd> yoki <kbd>.</kbd> / <kbd>W</kbd> yoki <kbd>,</kbd></td></tr>
+    <tr><td>Qalam / lazer ko‘rsatkich / chizilganlarni o‘chirish</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd> / <kbd>Ctrl</kbd>+<kbd>L</kbd> / <kbd>E</kbd></td></tr>
+    <tr><td>Slayd-shouni tugatish</td><td><kbd>Esc</kbd></td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Taqdimotchi rejimi uchun Win+P da Takrorlash rejimi kerak.","a":false,"e":"Kengaytirish kerak: ikki ekran turli tasvir ko‘rsatishi lozim."},
+   {"s":"Ko‘p simsiz pultlar kompyuterga oddiy klaviatura tugmalarini yuboradi.","a":true,"e":"Odatda PgUp/PgDn, ba’zilari B, F5/Esc ham. Shuning uchun ular drayversiz ishlaydi."},
+   {"s":"Shriftlarni faylga joylash boshqa kompyuterda shrift almashib ketishining oldini oladi.","a":true,"e":"Fayl → Parametrlar → Saqlash → «Shriftlarni faylga joylash» (Embed fonts in the file)."},
+   {"s":"B tugmasi taqdimotni butunlay tugatadi.","a":false,"e":"B ekranni vaqtincha qoraytiradi; yana B yoki istalgan tugma bilan slaydga qaytiladi. Tugatish — Esc."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Taqdimot namoyishi" data-sub="12.1-mavzu">
+  <h2>Multimedia taqdimotlarini texnik vositalar yordamida namoyish qilish</h2>
+  <p class="lead-p">Uch qism: <b>ekranlar</b> (taqdimotchi rejimi), <b>fayl</b> (video, ovoz, shriftlar, zaxira) va <b>vaqt</b> (repetitsiya). Har bir qadamni haqiqiy texnikada bajaring.</p>
+
+  <h3>Namunaviy topshiriq 1. Taqdimotchi rejimini ikkinchi ekranda yoqish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ulang va kengaytiring</div><p>Noutbukni HDMI bilan proyektorga ulang (8-laboratoriya). <kbd>Win</kbd>+<kbd>P</kbd> → <b>Kengaytirish</b>.</p></li>
+    <li><div class="st-title">Bildirishnomalarni o‘chiring</div><p>Windows 11: <b>Sozlamalar → Tizim → Bildirishnomalar → Bezovta qilmaslik</b> (Do not disturb). Windows 10: Settings → System → Focus assist. Messenjer va pochta oynalarini yoping — shaxsiy xabar auditoriya ekraniga chiqmasin.</p></li>
+    <li><div class="st-title">PowerPoint sozlamasi</div><p><b>Slayd-shou</b> (Slide Show) yorlig‘i → <b>Monitorlar</b> (Monitors) guruhi: <b>Taqdimotchi rejimidan foydalanish</b> (Use Presenter View) belgilangan bo‘lsin; <b>Monitor</b> ro‘yxatida slayd-shou chiqadigan ekran sifatida proyektorni tanlang (yoki Avtomatik).</p></li>
+    <li><div class="st-title">Boshlang va tekshiring</div><p><kbd>F5</kbd>. Noutbukda taqdimotchi rejimi, proyektorda slayd bo‘lishi kerak. Teskari bo‘lsa — taqdimotchi rejimining yuqori qismidagi <b>Displey sozlamalari</b> (Display Settings) → <b>Taqdimotchi rejimi va slayd-shouni almashtirish</b> (Swap Presenter View and Slide Show).</p></li>
+    <li><div class="st-title">Asboblar bilan tanishing</div><p>Taqdimotchi rejimida: taymer (pauza va qayta boshlash), «Barcha slaydlarni ko‘rish», slaydni kattalashtirish (lupa), qalam/lazer, qora ekran tugmasi, eslatmalar shrift o‘lchami (A↑ A↓).</p></li>
+    <li><div class="st-title">Pultni sinang</div><p>Prezenterning USB qabul qilgichini ulang, oldinga/orqaga tugmalarini va (bo‘lsa) qora ekran tugmasini tekshiring. Zaxira batareyani yoningizda saqlang.</p></li>
+  </ol>
+
+  <h3>:ik-oyin: Simulyator: taqdimotchi rejimi va klaviatura</h3>
+  <p>Simulyator ustiga bosing (yoki <b>Faollashtirish</b> tugmasini bosing) — shundan so‘ng klaviatura tugmalari slayd-shouni boshqaradi, xuddi PowerPoint’dagidek. Telefonda pastdagi tugmalardan foydalaning. Missiyalarni <b>tartib bilan</b> bajaring.</p>
+  <div class="widget" id="a12-pv" tabindex="0">
+    <style>
+      #a12-pv:focus{outline:2px solid var(--accent);outline-offset:3px}
+      #a12-pv .a12-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+      @media (max-width:700px){#a12-pv .a12-g{grid-template-columns:1fr}}
+      #a12-pv .a12-pv{background:#1F1D2B;border-radius:12px;padding:10px;color:#E5E7EB;font-size:.82rem}
+      #a12-pv .a12-top{display:flex;justify-content:space-between;font:700 .8rem var(--f-mono);margin-bottom:8px;color:#C4B5FD}
+      #a12-pv .a12-row{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+      #a12-pv .a12-sl{aspect-ratio:16/9;border-radius:6px;background:#F8FAFC;color:#1E1B4B;display:grid;place-items:center;text-align:center;padding:6px;font:700 .86rem var(--f-display);position:relative}
+      #a12-pv .a12-sl small{display:block;font:500 .66rem var(--f-body);color:#6B21A8}
+      #a12-pv .a12-sl.sm{font-size:.7rem;opacity:.85}
+      #a12-pv .a12-nt{margin-top:8px;background:#2B2840;border-radius:6px;padding:8px;min-height:3.2em;line-height:1.35}
+      #a12-pv .a12-au{background:#000;border-radius:12px;padding:10px}
+      #a12-pv .a12-au .a12-sl{font-size:1rem}
+      #a12-pv .a12-au .a12-sl.blk{background:#000;color:#333}
+      #a12-pv .a12-au .a12-sl.wht{background:#fff;color:#ddd}
+      #a12-pv .a12-au .a12-sl.edit{background:#334155;color:#CBD5E1}
+      #a12-pv .a12-cap{font:600 .74rem var(--f-mono);color:var(--text-2);margin:6px 0 0;text-align:center}
+      #a12-pv .a12-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      #a12-pv .a12-btns .btn{padding:6px 10px}
+      #a12-pv .a12-ms{display:grid;gap:5px;margin-top:10px;font-size:.88rem}
+      #a12-pv .a12-ms div{padding:6px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+      #a12-pv .a12-ms div.ok{border-color:var(--ok)} #a12-pv .a12-ms div.cur{border-color:var(--accent);background:rgba(var(--accent-rgb),.1)}
+      #a12-pv .a12-log{font:600 .78rem var(--f-mono);color:var(--text-2);margin-top:6px;min-height:1.3em}
+    </style>
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Presenter View: 7 ta missiya</span><span class="w-score"></span></div>
+    <div class="a12-g">
+      <div><div class="a12-pv"><div class="a12-top"><span class="a12-cnt">Tahrirlash rejimi</span><span class="a12-tm">00:00</span></div>
+        <div class="a12-row"><div class="a12-sl a12-cur"></div><div><div class="a12-sl sm a12-nx"></div><div class="a12-cap" style="color:#A5B4FC">keyingi</div></div></div>
+        <div class="a12-nt"></div></div><div class="a12-cap">Noutbuk — taqdimotchi rejimi</div></div>
+      <div><div class="a12-au"><div class="a12-sl a12-aud"></div></div><div class="a12-cap">Proyektor — auditoriya ko‘radi</div></div>
+    </div>
+    <div class="a12-btns">
+      <button class="btn sm a12-act" type="button">Faollashtirish (klaviatura)</button>
+      <button class="btn sm" type="button" data-k="F5">F5</button><button class="btn sm" type="button" data-k="ShiftF5">Shift+F5</button>
+      <button class="btn sm" type="button" data-k="ArrowLeft">◀</button><button class="btn sm" type="button" data-k="ArrowRight">▶</button>
+      <button class="btn sm" type="button" data-k="b">B</button><button class="btn sm" type="button" data-k="w">W</button>
+      <input class="inp a12-go" inputmode="numeric" style="width:70px" placeholder="№" aria-label="slayd raqami"><button class="btn sm" type="button" data-k="Go">Enter</button>
+      <button class="btn sm" type="button" data-k="Escape">Esc</button>
+    </div>
+    <div class="a12-log">Klaviatura faol emas.</div>
+    <div class="a12-ms"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm a12-rs" type="button">:ik-takror: Boshidan</button><span class="a12-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-pv'); if(!w) return;
+    function q(s){ return w.querySelector(s); }
+    var SL=[['Zamonaviy texnik vositalar','12-laboratoriya ishi'],['Reja','ulash · fayl · vaqt'],['Presenter View','ikki ekran, ikki vazifa'],['Klaviatura','F5, B, raqam+Enter'],['Video va ovoz','HDMI audio, siqish'],['Shriftlar','faylga joylash'],['Zaxira','PDF, fleshka, bulut'],['Repetitsiya','vaqtni boshqarish'],['Savollar','rahmat!']];
+    var NT=['Salomlashing, mavzuni bir jumlada ayting.','3 qism: ekranlar, fayl, vaqt.','Win+P → Kengaytirish. Eslatmalar faqat menda.','Raqam + Enter — eng tez navigatsiya.','Ovoz HDMI orqali proyektorga chiqsin.','Embed fonts — boshqa kompyuterda xavfsiz.','PDF — reja B.','Har slayd uchun vaqt rejasi.','Savollarga B bilan ekranni qoraytiring.'];
+    var M=[['Taqdimotni boshidan boshlang (F5)',function(e,s){ return e==='start1'; }],
+      ['3-slaydgacha oldinga o‘ting (→, N, Space yoki PgDn)',function(e,s){ return s.show&&s.i===2; }],
+      ['Savol berildi: ekranni qoraytiring (B)',function(e,s){ return e==='black'; }],
+      ['Javobdan so‘ng slaydga qayting (yana B)',function(e,s){ return e==='unblack'; }],
+      ['7-slaydga to‘g‘ridan-to‘g‘ri o‘ting (7 + Enter)',function(e,s){ return e==='goto'&&s.i===6; }],
+      ['Taqdimotni tugating (Esc)',function(e,s){ return e==='end'; }],
+      ['Shu slayddan qayta boshlang (Shift+F5)',function(e,s){ return e==='startcur'&&s.i===6; }]];
+    var S, t0=0, tmr=null, active=false, buf='';
+    function reset(){ S={show:false,i:0,scr:'',m:0}; buf=''; t0=0; clearInterval(tmr); tmr=null; q('.a12-res').textContent=''; draw(); }
+    function sl(el,i,big){ if(i>=SL.length){ el.innerHTML='Taqdimot oxiri'; return; } el.innerHTML=SL[i][0]+'<small>'+(i+1)+' / '+SL.length+' · '+SL[i][1]+'</small>'; }
+    function draw(){ var cur=q('.a12-cur'), nx=q('.a12-nx'), au=q('.a12-aud');
+      if(S.show){ sl(cur,S.i); sl(nx,S.i+1); q('.a12-nt').textContent='Eslatma: '+NT[S.i]; q('.a12-cnt').textContent='Slayd '+(S.i+1)+' / '+SL.length+(buf?'  → '+buf:'');
+        au.className='a12-sl a12-aud'+(S.scr==='b'?' blk':(S.scr==='w'?' wht':'')); if(S.scr) au.innerHTML=S.scr==='b'?'(qora ekran)':'(oq ekran)'; else sl(au,S.i); }
+      else { cur.innerHTML='PowerPoint<small>tahrirlash rejimi · '+(S.i+1)+'-slayd tanlangan</small>'; nx.innerHTML='—'; q('.a12-nt').textContent='F5 — boshidan, Shift+F5 — joriy slayddan.'; q('.a12-cnt').textContent='Tahrirlash rejimi'; au.className='a12-sl a12-aud edit'; au.innerHTML='Ish stoli (kengaytirilgan)'; }
+      q('.a12-ms').innerHTML=M.map(function(m,k){ return '<div class="'+(k<S.m?'ok':(k===S.m?'cur':''))+'">'+(k<S.m?'✓ ':(k===S.m?'▸ ':'○ '))+(k+1)+'. '+m[0]+'</div>'; }).join('');
+      w.querySelector('.w-score').textContent=S.m+' / '+M.length; }
+    function tick(){ var s=Math.floor((Date.now()-t0)/1000); q('.a12-tm').textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2); }
+    function ev(e,lab){ q('.a12-log').textContent='Oxirgi amal: '+lab; if(S.m<M.length&&M[S.m][1](e,S)){ S.m++; if(S.m===M.length){ q('.a12-res').textContent='7 / 7 — siz slayd-shouni sichqonchasiz boshqardingiz! Endi PowerPoint’da takrorlang.'; if(window.KG&&KG.setScore) KG.setScore('a12-pv',7,7,'Presenter View missiyalari'); } } draw(); }
+    function key(k,shift){
+      if(k==='F5'&&!shift){ S.show=true; S.i=0; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('start1','F5 — boshidan'); }
+      if((k==='F5'&&shift)||k==='ShiftF5'){ S.show=true; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('startcur','Shift+F5 — joriy slayddan'); }
+      if(!S.show) return ev('none','(slayd-shou boshlanmagan)');
+      if(/^[0-9]$/.test(k)){ buf+=k; return draw(); }
+      if(k==='Enter'&&buf){ var n=parseInt(buf,10); buf=''; if(n>=1&&n<=SL.length){ S.i=n-1; S.scr=''; return ev('goto',n+' + Enter'); } return ev('none','bunday slayd yo‘q'); }
+      if(S.scr&&(k==='b'||k==='B'||k==='.')&&S.scr==='b'){ S.scr=''; return ev('unblack','B — slaydga qaytish'); }
+      if(S.scr&&(k==='w'||k==='W'||k===',')&&S.scr==='w'){ S.scr=''; return ev('unwhite','W — slaydga qaytish'); }
+      if(k==='b'||k==='B'||k==='.'){ S.scr='b'; return ev('black','B — qora ekran'); }
+      if(k==='w'||k==='W'||k===','){ S.scr='w'; return ev('white','W — oq ekran'); }
+      if(['ArrowRight','n','N',' ','PageDown','Enter','ArrowDown'].indexOf(k)>=0){ if(S.scr){ S.scr=''; return ev('unblack','qaytish'); } if(S.i<SL.length-1) S.i++; return ev('next','keyingi slayd'); }
+      if(['ArrowLeft','p','P','PageUp','Backspace','ArrowUp'].indexOf(k)>=0){ if(S.i>0) S.i--; S.scr=''; return ev('prev','oldingi slayd'); }
+      if(k==='Escape'){ S.show=false; S.scr=''; clearInterval(tmr); return ev('end','Esc — tugatish'); }
+    }
+    w.addEventListener('keydown',function(e){ if(e.target.tagName==='INPUT') return; var k=e.key; var known=/^(F5|ArrowRight|ArrowLeft|ArrowUp|ArrowDown|PageUp|PageDown|Enter|Escape|Backspace| |[0-9]|[bBwWnNpP.,])$/.test(k); if(!known) return; e.preventDefault(); key(k,e.shiftKey); });
+    w.addEventListener('focusin',function(){ if(!active){ active=true; q('.a12-log').textContent='Klaviatura faol: tugmalarni bosing.'; } });
+    w.addEventListener('focusout',function(e){ if(!w.contains(e.relatedTarget)){ active=false; q('.a12-log').textContent='Klaviatura faol emas — simulyator ustiga bosing.'; } });
+    q('.a12-act').addEventListener('click',function(){ w.focus(); });
+    w.querySelectorAll('.a12-btns [data-k]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.k; if(k==='Go'){ var v=q('.a12-go').value.replace(/\D/g,''); q('.a12-go').value=''; buf=v; key('Enter',false); } else key(k,false); }); });
+    q('.a12-rs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Brauzerda F5</span><p>Haqiqiy brauzerda <kbd>F5</kbd> sahifani yangilaydi. Simulyator faollashtirilganda u bu tugmani «ushlab qoladi», faollashtirilmagan bo‘lsa — sahifa yangilanadi (natijalar saqlanib qoladi, xavotir olmang).</p></div>
+
+  <h3>Namunaviy topshiriq 2. Faylni «ko‘chma» qilish: video, ovoz, shriftlar, zaxira</h3>
+  <ol class="steps">
+    <li><div class="st-title">Videoni joylang, havola emas</div><p><b>Qo‘yish</b> (Insert) → <b>Video</b> → <b>Ushbu qurilma</b> (This Device). Tavsiya etiladigan format — MP4 (H.264 video, AAC audio). Internetdagi videoga havola auditoriyada internet bo‘lmasa ishlamaydi.</p></li>
+    <li><div class="st-title">Ijro sozlamasi</div><p>Videoni belgilab, <b>Ijro</b> (Playback) yorlig‘i → <b>Boshlash</b> (Start): «Bosilganda» (When Clicked On) yoki «Avtomatik» (Automatically). Kerak bo‘lsa «Butun ekranda ijro etish».</p></li>
+    <li><div class="st-title">Media hajmini kamaytiring</div><p><b>Fayl → Ma’lumot</b> (File → Info) → <b>Media siqish</b> (Compress Media) → sifat darajasini tanlang. Fayl yengillashadi, fleshkaga tez ko‘chadi.</p></li>
+    <li><div class="st-title">Shriftlarni joylang</div><p><b>Fayl → Parametrlar → Saqlash</b> (File → Options → Save) → <b>Shriftlarni faylga joylash</b> (Embed fonts in the file) → «Barcha belgilarni joylash» (boshqa kompyuterda tahrir qilinsa). Saqlang.</p></li>
+    <li><div class="st-title">Ovoz yo‘lini tekshiring</div><p>Video ovozi proyektor karnayidan chiqishi kerak bo‘lsa: Sozlamalar → Tizim → Tovush → Chiqish → HDMI qurilma (10-laboratoriya). Kolonka bo‘lsa — uni tanlang va balandlikni oldindan sinang.</p></li>
+    <li><div class="st-title">Zaxira</div><p><b>Fayl → Eksport → PDF/XPS yaratish</b>. Fayl va PDF ni fleshkaga hamda bulutga (masalan, OneDrive yoki Google Drive) saqlang. Auditoriya kompyuterida oldindan ochib tekshiring.</p></li>
+  </ol>
+
+  <h3>:ik-vaqt: Simulyator: repetitsiya taymeri</h3>
+  <p>PowerPoint’dagi <b>Repetitsiya vaqtlari</b> (Slide Show → Rehearse Timings) ning mini-versiyasi. Har bir slayd uchun rejadagi vaqt berilgan. <b>Boshlash</b> ni bosing, eslatmani ovoz chiqarib (yoki ichingizda) aytib, <b>Keyingi</b> bilan o‘ting. Oxirida jadval har bir slaydni rejaga solishtiradi. Oddiy rejimda har bir slayd ±3 s va umumiy vaqt ±10%, Boss rejimida har bir slayd ±1,5 s va umumiy vaqt ±3% talab qilinadi.</p>
+  <div class="widget" id="a12-rh">
+    <style>
+      #a12-rh .a12-big{font:800 2.2rem var(--f-mono);text-align:center;color:var(--accent);margin:4px 0}
+      #a12-rh .a12-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+      #a12-rh .a12-card b{font:700 1.05rem var(--f-display)}
+      #a12-rh .a12-card p{margin:6px 0 0;color:var(--text-2);font-size:.9rem}
+      #a12-rh .a12-bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+      #a12-rh .a12-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+      #a12-rh table{font-size:.86rem}
+      #a12-rh td.ok{color:var(--ok);font-weight:700} #a12-rh td.no{color:var(--bad);font-weight:700}
+    </style>
+    <div class="w-head"><span class="w-badge">Taymer</span><span class="w-title">Repetitsiya: 6 slayd, 75 soniya</span><span class="w-score"></span></div>
+    <div class="seg a12-md" style="margin-bottom:10px"><button type="button" class="on" data-m="n">Oddiy (±3 s)</button><button type="button" data-m="b">Boss (±1,5 s, jami ±3%)</button></div>
+    <div class="a12-card"><b class="a12-tt">Tayyormisiz?</b><p class="a12-ds">Boshlash tugmasini bosing.</p><div class="a12-big">00.0</div><div class="a12-bar"><i></i></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a12-go" type="button">Boshlash</button><button class="btn sm a12-nx" type="button" disabled>Keyingi slayd ▶</button><button class="btn sm a12-st" type="button">:ik-takror: Qaytadan</button></div>
+    <div class="a12-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-rh'); if(!w) return;
+    function q(s){ return w.querySelector(s); }
+    var P=[[8,'Kirish','O‘zingizni tanishtiring va mavzuni ayting.'],[15,'Muammo','Nega taqdimotlar texnik sababdan buziladi?'],[12,'Ekranlar','Kengaytirish va Presenter View.'],[15,'Fayl','Video, shrift va PDF zaxira.'],[15,'Vaqt','Repetitsiya va taymer.'],[10,'Xulosa','Uch qoida va rahmat.']];
+    var mode='n', i=-1, t0=0, ts=[], iv=null;
+    function fmt(s){ return s.toFixed(1); }
+    function show(){ if(i<0||i>=P.length) return; q('.a12-tt').textContent=(i+1)+'. '+P[i][1]+' — reja: '+P[i][0]+' s'; q('.a12-ds').textContent=P[i][2]; }
+    function tick(){ var s=(Date.now()-t0)/1000; q('.a12-big').textContent=fmt(s); var pl=P[Math.min(i,P.length-1)][0]; q('.a12-bar i').style.width=Math.min(100,s/pl*100)+'%'; q('.a12-big').style.color=s>pl+(mode==='b'?1.5:3)?'var(--bad)':'var(--accent)'; }
+    function reset(){ clearInterval(iv); i=-1; ts=[]; q('.a12-go').disabled=false; q('.a12-nx').disabled=true; q('.a12-tt').textContent='Tayyormisiz?'; q('.a12-ds').textContent='Boshlash tugmasini bosing.'; q('.a12-big').textContent='00.0'; q('.a12-big').style.color=''; q('.a12-bar i').style.width='0'; q('.a12-out').innerHTML=''; }
+    function finish(){ clearInterval(iv); q('.a12-nx').disabled=true; var tol=mode==='b'?1.5:3, got=0, tot=0, plan=0;
+      var h='<div class="table-wrap"><table><thead><tr><th>Slayd</th><th>Reja, s</th><th>Haqiqiy, s</th><th>Farq</th><th></th></tr></thead><tbody>';
+      P.forEach(function(p,k){ var d=ts[k]-p[0], ok=Math.abs(d)<=tol; if(ok) got++; tot+=ts[k]; plan+=p[0]; h+='<tr><td>'+(k+1)+'. '+p[1]+'</td><td>'+p[0]+'</td><td>'+fmt(ts[k])+'</td><td>'+(d>0?'+':'')+fmt(d)+'</td><td class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</td></tr>'; });
+      var tOk=mode==='b'?Math.abs(tot-plan)<=plan*0.03:Math.abs(tot-plan)<=plan*0.10; if(tOk) got++;
+      h+='<tr><td><b>Jami</b></td><td><b>'+plan+'</b></td><td><b>'+fmt(tot)+'</b></td><td>'+(tot-plan>0?'+':'')+fmt(tot-plan)+'</td><td class="'+(tOk?'ok':'no')+'">'+(tOk?'✓':'✗')+'</td></tr></tbody></table></div>';
+      h+='<p style="font-weight:600">Natija: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' — Boss yengildi! Vaqtni soat kabi his qilasiz.':' — a’lo! Boss rejimini sinab ko‘ring.'):' — qizil slaydlarda tezlik/sekinlikni rejaga moslang va qayta urinib ko‘ring.')+'</p>';
+      q('.a12-out').innerHTML=h; q('.a12-tt').textContent='Tugadi'; q('.a12-ds').textContent='Jadvalni tahlil qiling.';
+      w.querySelector('.w-score').textContent=got+' / '+(P.length+1);
+      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Boss: repetitsiya':'Repetitsiya taymeri'); }
+    q('.a12-go').addEventListener('click',function(){ reset(); i=0; t0=Date.now(); this.disabled=true; q('.a12-nx').disabled=false; show(); iv=setInterval(tick,100); });
+    q('.a12-nx').addEventListener('click',function(){ ts.push((Date.now()-t0)/1000); i++; if(i>=P.length) return finish(); t0=Date.now(); show(); });
+    q('.a12-st').addEventListener('click',reset);
+    w.querySelectorAll('.a12-md button').forEach(function(b){ b.addEventListener('click',function(){ mode=b.dataset.m; w.querySelectorAll('.a12-md button').forEach(function(x){ x.classList.toggle('on',x===b); }); reset(); }); });
+  })();
+  </script>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Win+P → Kengaytirish; PowerPoint → Slide Show → Use Presenter View + Monitor.</li>
+    <li>Ekranlar teskari → Display Settings → Swap.</li>
+    <li>F5 / Shift+F5 / raqam+Enter / B / Esc.</li>
+    <li>Video — joylangan MP4; shriftlar — Embed; zaxira — PDF.</li>
+    <li>Repetitsiya: har slayd uchun vaqt rejasi va taymer.</li>
+  </ol></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Haqiqiy texnikada sinab ko‘ring"><script type="application/json">
+  [{"t":"Bitta ekranda Presenter View","task":"<p>Proyektorsiz noutbukda PowerPoint’ni ochib, <kbd>Alt</kbd>+<kbd>F5</kbd> ni bosing.</p>","predict":{"q":"Nima ochiladi?","o":["Taqdimotchi rejimi — mashq qilish uchun","Hech narsa","Faqat oddiy slayd-shou","PowerPoint yopiladi"],"a":0},"result":"Bitta ekranda taqdimotchi rejimi ochiladi.","why":"Alt+F5 taqdimotchi rejimini ekranlar sonidan qat’i nazar ishga tushiradi — uyda repetitsiya uchun qulay.","more":"Taymer va eslatmalar shrift o‘lchamini sinab ko‘ring."},
+   {"t":"Shriftsiz kompyuter","task":"<p>Kompyuteringizda bor, lekin standart bo‘lmagan shrift bilan slayd yarating, shriftni joylamasdan saqlang va boshqa kompyuterda oching.</p>","predict":{"q":"Nima bo‘ladi?","o":["Shrift boshqasiga almashadi, matn joylashuvi buzilishi mumkin","Hech narsa o‘zgarmaydi","Fayl ochilmaydi","Matn rasmga aylanadi"],"a":0},"result":"PowerPoint mavjud shrift bilan almashtiradi; satrlar uzunligi o‘zgarib, matn bloklardan chiqib ketishi mumkin.","why":"Shrift fayli kompyuterda o‘rnatilgan bo‘lishi yoki taqdimotga joylangan bo‘lishi kerak.","more":"Embed fonts bilan saqlab, qayta sinang."},
+   {"t":"Video havola sifatida","task":"<p>Internetdagi videoni onlayn video sifatida qo‘ying va kompyuterni internetdan uzing.</p>","predict":{"q":"Slayd-shouda video ijro etiladimi?","o":["Yo‘q — ulanish kerak","Ha, har doim","Faqat ovozi","Faqat birinchi kadr harakatlanadi"],"a":0},"result":"Video yuklanmaydi yoki xato chiqadi.","why":"Onlayn video faylga joylanmaydi — u har safar internetdan olinadi.","more":"Videoni MP4 qilib joylang (Insert → Video → This Device)."},
+   {"t":"Takrorlash rejimida F5","task":"<p>Win+P → <b>Takrorlash</b>, keyin PowerPoint’da F5.</p>","predict":{"q":"Taqdimotchi rejimi ko‘rinadimi?","o":["Yo‘q — ikkala ekranda bir xil slayd","Ha, noutbukda","Faqat proyektorda","Ikkalasida eslatmalar"],"a":0},"result":"Ikkala ekranda oddiy slayd-shou.","why":"Takrorlashda tizim uchun bitta ekran bor — taqdimotchi rejimi ikkinchi ekransiz alohida ko‘rsatilmaydi.","more":"Win+P → Kengaytirish va qayta F5."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Ikkala simulyator — 1-topshiriq. Quyidagilar davomi, oson → qiyin.</p>
+
+  <div class="w-kbd" data-title="2. Slayd-shou tugmalari trenajyori"><script type="application/json">
+  [{"d":"Slayd-shouni boshidan boshlash","k":"F5"},
+   {"d":"Joriy slayddan boshlash","k":"Shift+F5"},
+   {"d":"Taqdimotchi rejimida boshlash","k":"Alt+F5"},
+   {"d":"Ekranni qoraytirish","k":"B"},
+   {"d":"Oq ekran","k":"W"},
+   {"d":"Slayd-shouni tugatish","k":"Esc"},
+   {"d":"Qalamni yoqish","k":"Ctrl+P"},
+   {"d":"Lazer ko‘rsatkich","k":"Ctrl+L"},
+   {"d":"Ekrandagi chizilganlarni o‘chirish","k":"E"},
+   {"d":"Proyeksiya rejimlari paneli (Windows)","k":"Win+P"}]
+  </script></div>
+
+  <div class="w-match" data-title="3. Muammo → yechim" data-desc="Taqdimot paytidagi muammoni eng to‘g‘ri yechim bilan moslang."><script type="application/json">
+  [["Eslatmalar auditoriyaga ko‘rinmoqda","Display Settings → Swap Presenter View and Slide Show"],
+   ["Boshqa kompyuterda shriftlar o‘zgargan","Fayl → Parametrlar → Saqlash → Shriftlarni joylash"],
+   ["Video o‘rnida qora to‘rtburchak, internet yo‘q","Videoni MP4 fayl sifatida joylash"],
+   ["Video ovozi zo‘rg‘a eshitiladi","Chiqish qurilmasini HDMI yoki kolonkaga almashtirish"],
+   ["Pult ishlamay qoldi","Batareya va USB qabul qilgichni tekshirish, klaviaturaga o‘tish"],
+   ["Taqdimot paytida pochta bildirishnomasi chiqdi","Bezovta qilmaslik rejimini oldindan yoqish"]]
+  </script></div>
+
+  <div class="w-order" data-title="4. Taqdimot kuni" data-desc="Auditoriyaga kelgandan keyingi harakatlar tartibi."><script type="application/json">
+  ["Noutbukni quvvatga ulash","Proyektorni yoqib, HDMI ni ulash va manbani tanlash","Win+P → Kengaytirish","Bildirishnomalarni o‘chirish, ortiqcha oynalarni yopish","Ovoz chiqish qurilmasini tanlab, videoni sinash","PowerPoint’da Presenter View va monitorni tekshirish","Pultni sinash va F5 bilan boshlash"]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. PowerPoint yo‘llari" data-desc="4 ta savol."><script type="application/json">
+  [{"q":"Media hajmini kamaytirish qayerda?","o":["Fayl → Ma’lumot → Media siqish","Qo‘yish → Shakllar","Ko‘rinish → Chizg‘ich","Dizayn → Mavzular"],"a":0,"e":"File → Info → Compress Media."},
+   {"q":"Har bir slayd vaqtini yozib oladigan buyruq?","o":["Slayd-shou → Repetitsiya vaqtlari (Rehearse Timings)","Ko‘rib chiqish → Imlo","Animatsiyalar → Panel","Fayl → Chop etish"],"a":0,"e":"Rehearse Timings har bir slaydda qancha turganingizni saqlaydi."},
+   {"q":"Slayd-shou qaysi monitorda bo‘lishi qayerda tanlanadi?","o":["Slayd-shou → Monitorlar → Monitor","Fayl → Hisob","Qo‘yish → Video","Dizayn → Slayd o‘lchami"],"a":0,"e":"Slide Show → Monitors guruhidagi Monitor ro‘yxati."},
+   {"q":"PDF zaxira qanday yaratiladi?","o":["Fayl → Eksport → PDF/XPS yaratish","Qo‘yish → Obyekt","Ko‘rinish → Namuna slayd","Slayd-shou → Yozib olish"],"a":0,"e":"File → Export → Create PDF/XPS."}]
+  </script></div>
+
+  <h3>6. Haqiqiy taqdimotdan oldingi texnik tekshiruv varaqasi</h3>
+  <ul class="checklist">
+    <li>Noutbuk zaryadlangan, quvvat adapteri yonimda</li>
+    <li>HDMI kabel / USB-C adapter tekshirildi</li>
+    <li>Fayl fleshkada va bulutda, PDF nusxa tayyor</li>
+    <li>Shriftlar joylangan, videolar MP4 holida joylangan</li>
+    <li>Presenter View to‘g‘ri monitorda, ekranlar almashmagan</li>
+    <li>Ovoz chiqish qurilmasi tanlangan va sinab ko‘rilgan</li>
+    <li>Bildirishnomalar o‘chirilgan, ortiqcha ilovalar yopilgan</li>
+    <li>Pult batareyasi yangi, zaxira batareya bor</li>
+  </ul>
+
+  <div class="w-tf" data-title="7. Proyeksiya uchun dizayn" data-desc="5 ta fikr: ekranda o‘qilishi."><script type="application/json">
+  [{"s":"Proyektorda och fon ustidagi och rangli matn yaxshi o‘qiladi.","a":false,"e":"Proyektor kontrasti monitordan past; yorug‘ xonada kontrast yanada pasayadi. Yuqori kontrastli ranglar tanlang."},
+   {"s":"Oxirgi qatordan ham o‘qilishi uchun yirik shrift ishlatish kerak.","a":true,"e":"Umumiy tavsiya — taqdimot shriftini taxminan 24 pt dan kichik qilmaslik; zalda o‘zingiz oxirgi qatordan tekshirib ko‘ring."},
+   {"s":"16:9 slaydlar 4:3 proyektorda tepa va pastda qora polosalar bilan ko‘rinadi.","a":true,"e":"Nisbat saqlansa, ekran eni bo‘yicha sig‘diriladi. Proyektor nisbatini oldindan bilsangiz, Dizayn → Slayd o‘lchami ni moslang."},
+   {"s":"Slaydga butun nutq matnini yozish — taqdimotchi rejimi kerak emasligining belgisi.","a":false,"e":"Matn — eslatmalarda, slaydda esa kalit so‘zlar va vizual."},
+   {"s":"Videoning ovozi va slayd ovozlari balandligini oldindan auditoriyada sinash kerak.","a":true,"e":"Xona akustikasi va karnay boshqacha — sinovsiz ovoz juda past yoki baland bo‘lishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Win+P da Takrorlash</td><td>Presenter View yo‘q yoki eslatmalar hammaga ko‘rinadi</td><td>Kengaytirish + Swap kerak bo‘lsa</td></tr>
+    <tr><td>Video — onlayn havola</td><td>Internetsiz ishlamaydi</td><td>MP4 joylash, Compress Media</td></tr>
+    <tr><td>Shriftlar joylanmagan</td><td>Matn joylashuvi buziladi</td><td>Embed fonts</td></tr>
+    <tr><td>Bildirishnomalar yoqiq</td><td>Shaxsiy xabarlar auditoriya ekranida</td><td>Bezovta qilmaslik</td></tr>
+    <tr><td>Repetitsiyasiz chiqish</td><td>Vaqt cho‘ziladi, oxirgi slaydlar «yugurib» o‘tiladi</td><td>Rehearse Timings, taymer</td></tr>
+    <tr><td>Zaxira yo‘q</td><td>Fleshka o‘qilmasa — taqdimot yo‘q</td><td>PDF + bulut + fleshka</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «soat kabi aniq» repetitsiya va to‘liq texnik tayyorgarlik</h3>
+    <p>1) Repetitsiya taymerida <b>Boss</b> rejimini tanlang: har bir slayd ±1,5 s, jami ±3% — barcha 7 ta mezonni bajaring. 2) O‘z 6–8 slaydli taqdimotingizni proyektor yoki ikkinchi monitorga chiqarib, PowerPoint’da <b>Rehearse Timings</b> bilan 5 daqiqalik repetitsiya qiling; natijaviy vaqtlarni jadvalga yozing. 3) Taqdimotni boshqa kompyuterda (masalan, kutubxona yoki do‘stingiz kompyuterida) ochib, video, ovoz va shriftlar ishlashini tasdiqlang. <span class="xp">+60 XP</span></p>
+    <p><b>Maslahat:</b> vaqtni his qilish uchun eslatmalarda har slayd uchun bitta asosiy jumla va bitta misol qoldiring — butun matn emas.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Kurs ishi va diplom himoyasi</b>Presenter View’dagi eslatmalar va taymer — hayajonli damda ishonchli tayanch.</div>
+    <div><span class="e">:ik-raketa:</span><b>Startap pitch</b>Investorlar oldida 3 daqiqa: repetitsiya qilinmagan pitch odatda vaqtdan oshib ketadi.</div>
+    <div><span class="e">:ik-bino:</span><b>Konferensiya</b>Tashkilotchilar kompyuteriga o‘tkazilgan faylda shrift va video ishlashini oldindan tekshirish — professional odat.</div>
+  </div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Taqdimotchi rejimi proyektorda, slayd esa noutbukda chiqdi. Eng tez tuzatish?","o":["Display Settings → Swap Presenter View and Slide Show","Kabelni almashtirish","Win+P → Takrorlash","PowerPoint’ni qayta o‘rnatish"],"a":0,"e":"Swap ikki ekranni bir zumda almashtiradi."},
+   {"q":"Slayd-shou paytida 12-slaydga tez o‘tish?","o":["1, 2 va Enter","Ctrl+12","F12","Alt+12"],"a":0,"e":"Raqam + Enter — slaydga sakrash."},
+   {"q":"Auditoriya diqqatini o‘zingizga qaratish uchun ekranni vaqtincha o‘chirish tugmasi?","o":["B","Esc","F5","Ctrl+P"],"a":0,"e":"B — qora ekran, qayta B — slaydga qaytish."},
+   {"q":"Boshqa kompyuterda video ishlashi uchun eng ishonchli usul?","o":["MP4 videoni faylga joylash","Onlayn havola qo‘yish","Videoni ish stoliga qo‘yib, havola berish","Videoni PDF ga aylantirish"],"a":0,"e":"Joylangan video fayl bilan birga ko‘chadi."},
+   {"q":"Har bir slaydga ketgan vaqtni o‘lchaydigan PowerPoint vositasi?","o":["Rehearse Timings","Slide Sorter","Format Painter","Spell Check"],"a":0,"e":"Slide Show → Rehearse Timings."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Taqdimotchi rejimi nima va undan foydalanish uchun nima kerak?</summary><p>Ma’ruzachi ekrani (joriy/keyingi slayd, eslatmalar, taymer, asboblar). Ikki ekran (Win+P → Kengaytirish) va PowerPoint’da Use Presenter View belgisi kerak.</p></details>
+    <details class="qa"><summary>Slayd-shou qaysi monitorga chiqishini qanday tanlaysiz?</summary><p>Slide Show → Monitors → Monitor ro‘yxatida yoki taqdimotchi rejimida Display Settings → Swap orqali.</p></details>
+    <details class="qa"><summary>Slayd-shouni boshqarish uchun asosiy tugmalarni sanang.</summary><p>F5, Shift+F5, Alt+F5, →/N/PgDn, ←/P/PgUp, raqam+Enter, B, W, Ctrl+P, Ctrl+L, E, Esc.</p></details>
+    <details class="qa"><summary>Videoni taqdimotga qanday qo‘shish ishonchli?</summary><p>MP4 (H.264/AAC) faylni Insert → Video → This Device orqali joylash, Playback’da boshlanish usulini sozlash, kerak bo‘lsa Compress Media.</p></details>
+    <details class="qa"><summary>Shriftlarni joylash nima uchun kerak va qayerda qilinadi?</summary><p>Boshqa kompyuterda shrift almashmasligi uchun; File → Options → Save → Embed fonts in the file.</p></details>
+    <details class="qa"><summary>Simsiz prezenter qanday ishlaydi?</summary><p>USB qabul qilgich orqali kompyuterga klaviatura tugmalari (odatda PgUp/PgDn) signalini yuboradi; drayver talab qilmaydi.</p></details>
+    <details class="qa"><summary>Repetitsiya vaqtlari nima beradi?</summary><p>Har bir slayd va butun taqdimot davomiyligini o‘lchaydi; vaqtni rejalashtirish yoki avtomatik o‘tish uchun ishlatiladi.</p></details>
+    <details class="qa"><summary>Taqdimot uchun zaxira rejasi nimalardan iborat?</summary><p>Faylning fleshka va bulutdagi nusxasi, PDF variant, zaxira adapter va kabel, kerak bo‘lsa boshqa noutbuk.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Multimedia texnik vositalari va zamonaviy ta’lim muhitida ulardan foydalanish»</b> (6 soat). Variantingiz bo‘yicha 8–10 slaydli multimedia taqdimot tayyorlang (kamida bitta video va bitta audio fragment bilan) va uni haqiqiy texnik vositalar orqali namoyish etish rejasini tuzing: qurilmalar ro‘yxati, ulanish sxemasi, texnik tekshiruv varaqasi, repetitsiya jadvali. Taqdimotni kamida bir marta proyektor yoki ikkinchi ekranda Presenter View bilan sinab ko‘ring.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Maktab o‘quvchilariga «Kompyuter qanday ishlaydi?» mavzusida 10 daqiqalik dars.",
+   "Universitet ochiq eshiklar kunida yo‘nalish taqdimoti (zal, 100 kishi).",
+   "Kafedra seminarida ilmiy maqola natijalari (grafiklar va jadval).",
+   "Startap g‘oyasini investorlarga 3 daqiqalik pitch.",
+   "Masofaviy dars: videokonferensiyada ekran ulashish orqali taqdimot.",
+   "Muzey yoki ko‘rgazmada avtomatik aylanadigan (kiosk) taqdimot.",
+   "Ota-onalar majlisi uchun maktab yutuqlari taqdimoti (videolar bilan).",
+   "Kompaniya xodimlari uchun axborot xavfsizligi treningi.",
+   "Sport klubi uchun mavsum natijalari (video lavhalar).",
+   "Tibbiyot kolleji: anatomik rasmlar va animatsiyalar bilan dars.",
+   "Talabalar konferensiyasida 7 daqiqalik ma’ruza (qat’iy vaqt).",
+   "Interaktiv panelda o‘quvchilar bilan birga ishlanadigan dars-taqdimot."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Taqdimot sifati: tuzilma, o‘qiluvchanlik, multimedia elementlari</td><td>2</td></tr>
+    <tr><td>Texnik reja: qurilmalar, ulanish sxemasi, tekshiruv varaqasi</td><td>1</td></tr>
+    <tr><td>Fayl tayyorgarligi (joylangan media va shriftlar, PDF zaxira) va repetitsiya jadvali</td><td>1</td></tr>
+    <tr><td>Haqiqiy namoyish dalili (rasm/video) va xulosa</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ikki ekran</b>Win+P → Kengaytirish; PowerPoint → Use Presenter View va to‘g‘ri Monitor.</div>
+    <div><b>Swap</b>Ekranlar teskari bo‘lsa — Display Settings → Swap.</div>
+    <div><b>Klaviatura</b>F5, Shift+F5, raqam+Enter, B, Esc — sichqonchasiz boshqaruv.</div>
+    <div><b>Ko‘chma fayl</b>MP4 joylash, Compress Media, Embed fonts.</div>
+    <div><b>Ovoz</b>Video ovozi uchun chiqish qurilmasi — HDMI yoki kolonka.</div>
+    <div><b>Zaxira</b>PDF + fleshka + bulut + adapter.</div>
+    <div><b>Vaqt</b>Repetitsiya — har slayd uchun reja va taymer.</div>
+  </div>
+</section>

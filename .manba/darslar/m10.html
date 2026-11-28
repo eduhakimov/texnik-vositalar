@@ -1,0 +1,377 @@
+<!--meta
+{
+  "lead": "Simsiz naushnik, telefon orqali kontaktsiz to‘lov, uyda Wi-Fi, televizorga ekranni «tashlash», aqlli soat — bularning hammasi ko‘rinmas radioto‘lqinlar orqali ishlaydi. Bu darsda Wi-Fi, Bluetooth, NFC va boshqa simsiz texnologiyalarni qutidan chiqarib, ularning chastota, masofa va tezlik bo‘yicha farqini simulyatorda o‘lchaysiz, Wi-Fi kanallarini rejalashtirasiz va qurilmalarni to‘g‘ri, xavfsiz ulashni o‘rganasiz.",
+  "goals": [
+    "radioto‘lqin, chastota diapazoni, kanal va signal kuchi (dBm) tushunchalarini izohlay olasiz",
+    "Wi-Fi, Bluetooth, NFC, infraqizil, RFID va IoT protokollarining ishlash prinsipi, masofasi va qo‘llanishini taqqoslay olasiz",
+    "2,4; 5 va 6 GHz diapazonlarining afzallik va kamchiliklarini tushuntirib, masofa va devorlar ta’sirini baholay olasiz",
+    "Wi-Fi router, Bluetooth qurilma va mobil hotspotni to‘g‘ri va xavfsiz (WPA2/WPA3) sozlay olasiz",
+    "2,4 GHz da bir-birini qoplamaydigan kanallarni tanlab, xalaqitni kamaytira olasiz",
+    "printer, proyektor, televizor va aqlli qurilmalarni simsiz tarmoqqa ulash usullarini tanlay olasiz"
+  ],
+  "z": "Ko‘rinmas kabellar",
+  "pyto": "Bugungi qutida hech qanday kabel yo‘q — hammasi havoda! Simulyatorda router va telefoningiz orasiga devorlar qo‘yib, signal qanday «so‘nishini» kuzating. Va eslatma: bepul ochiq Wi-Fi’da bank ilovasiga kirmang :ik-qulf:"
+}
+-->
+<div class="hook"><b class="q">Nega Wi-Fi router yonida «uchadi», lekin ikki xona narida 5 GHz tarmoq umuman ko‘rinmaydi?</b><p>Yuqori chastotali to‘lqin ko‘proq ma’lumot tashiydi, lekin devor va masofadan kuchliroq so‘nadi. 2,4 GHz tarmoq uzoqroqqa yetadi, ammo u yerda qo‘shnilarning routerlari, Bluetooth qurilmalar va hatto mikroto‘lqinli pech «gaplashadi». Muhandis uchun simsiz aloqa — <b>tezlik, masofa va xalaqit</b> o‘rtasidagi doimiy tanlov. Bugun shu tanlovni ongli qilishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Radioto‘lqin","d":"Elektromagnit to‘lqin; simsiz aloqada ma’lumot uning amplitudasi, chastotasi yoki fazasini o‘zgartirib (modulyatsiya) uzatiladi."},
+   {"t":"Chastota diapazoni (band)","d":"Texnologiyaga ajratilgan chastotalar oralig‘i: Wi-Fi uchun 2,4; 5 va 6 GHz, NFC uchun 13,56 MHz."},
+   {"t":"Kanal (channel)","d":"Diapazon ichidagi aniq «yo‘lak». Qo‘shni routerlar bir xil yoki ustma-ust kanalda bo‘lsa, bir-biriga xalaqit beradi."},
+   {"t":"dBm","d":"Signal quvvatining logarifmik birligi (1 mVt ga nisbatan). Wi-Fi qabulida −50 dBm — a’lo, −70 dBm — o‘rtacha, −85 dBm — deyarli uzilish."},
+   {"t":"SSID","d":"Wi-Fi tarmog‘ining nomi — telefoningizdagi ro‘yxatda ko‘rinadigan nom."},
+   {"t":"WPA2 / WPA3","d":"Wi-Fi tarmog‘ini shifrlash va himoyalash standartlari. WEP va ochiq tarmoqlar xavfli; WPA3 — eng yangisi."},
+   {"t":"Juftlash (pairing)","d":"Ikki Bluetooth qurilmaning bir-birini «tanishib», shifrlash kalitlarini almashishi. Keyingi ulanishlar avtomatik bo‘ladi."},
+   {"t":"BLE (Bluetooth Low Energy)","d":"Bluetooth’ning juda kam energiya sarflaydigan rejimi: fitnes-bilaguzuk, datchiklar, mayoqchalar (beacon)."},
+   {"t":"NFC","d":"Near Field Communication — bir necha santimetr masofadagi aloqa (13,56 MHz): kontaktsiz to‘lov, kirish kartalari, tez juftlash."},
+   {"t":"Mesh tarmoq","d":"Bir nechta kirish nuqtasi (modul) bitta yagona Wi-Fi tarmog‘ini hosil qilib, uyni bir tekis qoplaydigan tizim."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Wi-Fi, Bluetooth, NFC" data-sub="10.1-mavzu">
+  <h2>Wi-Fi, Bluetooth, NFC va boshqa simsiz texnologiyalarning ishlash prinsiplari o‘rganiladi</h2>
+  <p class="lead-p">Oldingi ma’ruzalarda qurilmalarni HDMI, USB, XLR kabellari bilan uladik. Simsiz texnologiyalarda «kabel» o‘rnini <b>radioto‘lqin</b> egallaydi: uzatkich ma’lumotni to‘lqinga «yuklaydi» (modulyatsiya), qabul qilgich esa uni qaytarib oladi (demodulyatsiya). Har bir texnologiya o‘z chastotasi, quvvati va «tili» (protokoli) bilan ajralib turadi.</p>
+
+  <div class="callout def"><span class="ct">Asosiy qonuniyat</span><p>Umumiy holda: <b>chastota qancha yuqori bo‘lsa</b>, kanal shuncha keng bo‘lishi va ko‘proq ma’lumot tashishi mumkin, lekin to‘lqin <b>devor va to‘siqlardan yomonroq o‘tadi</b> va masofa bilan tezroq so‘nadi. Quvvat qancha katta bo‘lsa, masofa shuncha uzoq, ammo batareya tezroq tugaydi. Har bir texnologiya shu murosaning o‘z nuqtasini tanlagan.</p></div>
+
+  <h3>Wi-Fi (IEEE 802.11)</h3>
+  <p>Wi-Fi — mahalliy simsiz tarmoq (WLAN) texnologiyasi. Router yoki <b>kirish nuqtasi</b> (access point) simli Internetni radioto‘lqinga «o‘giradi». Zamonaviy Wi-Fi bir vaqtda ko‘plab qurilmalarga xizmat qilish uchun murakkab usullardan foydalanadi: bir nechta antenna (MIMO), nurni qurilmaga yo‘naltirish (beamforming), kanalni foydalanuvchilar orasida bo‘lish (OFDMA, Wi-Fi 6 dan).</p>
+
+  <div class="table-wrap"><div class="cap">10.1-jadval. Wi-Fi avlodlari (nazariy maksimal tezliklar — ideal sharoit, real tezlik ancha past)</div>
+  <table><thead><tr><th>Avlod</th><th>Standart</th><th>Diapazonlar</th><th>Nazariy maksimum</th><th>Muhim yangiligi</th></tr></thead><tbody>
+    <tr><td>Wi-Fi 4</td><td>802.11n</td><td>2,4 / 5 GHz</td><td>≈ 600 Mbit/s</td><td>MIMO — bir nechta antenna</td></tr>
+    <tr><td>Wi-Fi 5</td><td>802.11ac</td><td>5 GHz</td><td>bir necha Gbit/s</td><td>keng kanallar, MU-MIMO</td></tr>
+    <tr><td>Wi-Fi 6 / 6E</td><td>802.11ax</td><td>2,4 / 5 (+ 6 GHz — 6E)</td><td>≈ 9,6 Gbit/s</td><td>OFDMA, ko‘p qurilmali muhitda samaradorlik, energiya tejash</td></tr>
+    <tr><td>Wi-Fi 7</td><td>802.11be</td><td>2,4 / 5 / 6 GHz</td><td>o‘nlab Gbit/s</td><td>bir vaqtda bir nechta diapazonda ulanish (MLO), juda keng kanallar</td></tr>
+  </tbody></table></div>
+
+  <div class="callout note"><span class="ct">Eslatma</span><p>6 GHz diapazonidan foydalanishga ruxsat har bir mamlakatda alohida belgilanadi. Qurilma Wi-Fi 6E/7 ni qo‘llasa ham, u mahalliy qoidalarga ko‘ra faqat 2,4/5 GHz da ishlashi mumkin.</p></div>
+
+  <h3>Bluetooth</h3>
+  <p>Bluetooth — shaxsiy simsiz tarmoq (PAN) texnologiyasi: qisqa masofa, kam quvvat. U ham 2,4 GHz da ishlaydi, lekin xalaqitdan qochish uchun <b>chastotani sakrab o‘zgartiradi</b> (frequency hopping): klassik Bluetooth soniyasiga yuzlab marta kanal almashtiradi. Ikki rejim bor: <b>klassik (BR/EDR)</b> — uzluksiz audio oqimi uchun (naushnik, kolonka), <b>BLE</b> — kam energiyali qisqa xabarlar uchun (soat, datchik, mayoqcha). Yangi avlodlarda BLE orqali ham audio uzatish (LE Audio) qo‘shilgan.</p>
+  <div class="table-wrap"><div class="cap">10.2-jadval. Bluetooth profillari — qurilma «nima qila olishi»</div>
+  <table><thead><tr><th>Profil</th><th>Vazifasi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>A2DP</td><td>yuqori sifatli stereo audio uzatish</td><td>musiqa naushnikda</td></tr>
+    <tr><td>HFP / HSP</td><td>ikki tomonlama ovozli aloqa (mikrofon bilan)</td><td>garnitura, avtomobil «qo‘l bo‘sh» tizimi</td></tr>
+    <tr><td>AVRCP</td><td>ijroni masofadan boshqarish</td><td>naushnikdagi «keyingi trek» tugmasi</td></tr>
+    <tr><td>HID</td><td>kiritish qurilmalari</td><td>simsiz klaviatura, sichqoncha, geympad</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Nega videoqo‘ng‘iroqda naushnik ovozi yomonlashadi?</span><p>Mikrofon yoqilganda ko‘plab klassik Bluetooth naushniklar A2DP dan HFP profiliga o‘tadi — bu profil ovozli aloqa uchun ancha tor polosali. Shuning uchun onlayn darsda musiqa sifati «telefon ovozi»ga aylanadi. Yechim: kompyuterning alohida mikrofonidan foydalanish yoki simli/USB garnitura (11-ma’ruza).</p></div>
+
+  <h3>NFC va boshqa texnologiyalar</h3>
+  <p><b>NFC</b> 13,56 MHz chastotada, odatda bir necha santimetr masofada ishlaydi. Qisqa masofa — xavfsizlik afzalligi: begona odam uzoqdan «ulanib» ololmaydi. NFC uch rejimda ishlaydi: <b>karta emulyatsiyasi</b> (telefon kontaktsiz bank yoki transport kartasi o‘rnida), <b>o‘qish/yozish</b> (telefon NFC-belgini o‘qiydi) va <b>ikki tomonlama almashish</b> (masalan, kolonka bilan tez juftlash).</p>
+
+  <div class="table-wrap"><div class="cap">10.3-jadval. Simsiz texnologiyalarni taqqoslash (odatiy, taxminiy qiymatlar)</div>
+  <table><thead><tr><th>Texnologiya</th><th>Chastota</th><th>Odatiy masofa</th><th>Tezlik</th><th>Qo‘llanilishi</th></tr></thead><tbody>
+    <tr><td>Wi-Fi</td><td>2,4 / 5 / 6 GHz</td><td>xona–kvartira (o‘nlab metr)</td><td>yuzlab Mbit/s – Gbit/s</td><td>Internet, striming, simsiz printer va proyektor</td></tr>
+    <tr><td>Bluetooth klassik</td><td>2,4 GHz</td><td>odatda ≈ 10 m</td><td>bir necha Mbit/s</td><td>naushnik, kolonka, klaviatura</td></tr>
+    <tr><td>BLE</td><td>2,4 GHz</td><td>o‘nlab metr</td><td>kichik</td><td>aqlli soat, datchik, mayoqcha</td></tr>
+    <tr><td>NFC</td><td>13,56 MHz</td><td>bir necha sm</td><td>juda kichik</td><td>to‘lov, kirish kartasi, tez juftlash</td></tr>
+    <tr><td>Infraqizil (IR)</td><td>ko‘rinmas yorug‘lik</td><td>ko‘rish chizig‘ida bir necha metr</td><td>juda kichik</td><td>TV, konditsioner, proyektor pulti</td></tr>
+    <tr><td>RFID</td><td>turli (LF, HF, UHF)</td><td>sm dan metrlargacha</td><td>kichik</td><td>ombor, kutubxona, ruxsatnoma</td></tr>
+    <tr><td>Zigbee / Z-Wave / Thread</td><td>turli</td><td>xona–uy (mesh)</td><td>kichik</td><td>aqlli uy: lampa, datchik, qulf</td></tr>
+    <tr><td>Mobil aloqa (4G/5G)</td><td>operator diapazonlari</td><td>kilometrlar</td><td>o‘nlab–yuzlab Mbit/s</td><td>mobil Internet, hotspot</td></tr>
+    <tr><td>UWB</td><td>bir necha GHz, juda keng polosa</td><td>o‘nlab metr</td><td>o‘rtacha</td><td>aniq joylashuv, raqamli kalitlar, buyum izlagichlar</td></tr>
+  </tbody></table></div>
+
+  <h3>Test-drayv: masofa, diapazon va devorlar</h3>
+  <p>Signal kuchini taxminan baholash uchun soddalashtirilgan modeldan foydalanamiz: <b>qabul quvvati (dBm) = uzatish quvvati − yo‘l so‘nishi − devorlar so‘nishi</b>. Yo‘l so‘nishi 1 metrda chastotaga bog‘liq (2,4 GHz da ≈ 40 dB, 5 GHz da ≈ 46 dB), keyin bino ichida masofa har 10 barobar oshganda taxminan 30 dB ga ortadi. Texnologiyani tanlang, masofani suring va devor qo‘shing.</p>
+
+  <div class="card" id="m10-rng">
+    <style>
+      #m10-rng .m10-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+      #m10-rng label{display:block;font-size:.85rem;color:var(--text-2)}
+      #m10-rng select{width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m10-rng svg{width:100%;height:auto;margin-top:10px;border-radius:12px;background:var(--surface-2)}
+      #m10-rng .m10-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+      #m10-rng .m10-c{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.8rem;color:var(--muted)}
+      #m10-rng .m10-c b{display:block;font:700 1.02rem var(--f-mono);color:var(--text)}
+      #m10-rng .m10-v{margin-top:10px;font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-wifi: Signal kuchi simulyatori</h4>
+    <div class="m10-f">
+      <label>Texnologiya<select class="m10-t">
+        <option value="w24" selected>Wi-Fi 2,4 GHz (router, 20 dBm)</option>
+        <option value="w5">Wi-Fi 5 GHz (router, 20 dBm)</option>
+        <option value="w6">Wi-Fi 6 GHz (router, 20 dBm)</option>
+        <option value="bt">Bluetooth (naushnik, 4 dBm)</option>
+        <option value="nfc">NFC (13,56 MHz)</option>
+      </select></label>
+      <label>Masofa: <b class="m10-dv">8</b> m<input type="range" class="m10-d" min="0" max="100" value="70"></label>
+      <label>Devorlar soni: <b class="m10-nv">1</b><input type="range" class="m10-n" min="0" max="4" value="1"></label>
+      <label>Devor materiali<select class="m10-m"><option value="0">Shisha / yog‘och eshik</option><option value="1" selected>Gipsokarton</option><option value="2">G‘isht</option><option value="3">Beton / temir-beton</option></select></label>
+    </div>
+    <svg viewBox="0 0 640 150" aria-label="Uzatkich va qabul qilgich orasidagi masofa va devorlar"></svg>
+    <div class="m10-o"></div>
+    <div class="m10-v"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-rng'); if(!w) return;
+    var T={w24:{n:'Wi-Fi 2,4 GHz',p:20,l1:40,i:0,s:-85},w5:{n:'Wi-Fi 5 GHz',p:20,l1:46.4,i:1,s:-82},w6:{n:'Wi-Fi 6 GHz',p:20,l1:48,i:2,s:-82},bt:{n:'Bluetooth',p:4,l1:40,i:0,s:-88}};
+    var WL=[[2,3,4],[3,4,5],[7,12,14],[12,20,24]], MN=['shisha/yog‘och','gipsokarton','g‘isht','beton'];
+    var sv=w.querySelector('svg'), D=w.querySelector('.m10-d'), N=w.querySelector('.m10-n'), M=w.querySelector('.m10-m'), S=w.querySelector('.m10-t');
+    function dist(){var v=+D.value;return Math.round(Math.pow(10,-1.5+v/100*3.28)*1000)/1000;} // ≈ 3 sm … 60 m
+    function bars(r,th){var q=r>=-55?4:r>=-65?3:r>=-72?2:r>=th?1:0;return q;}
+    function calc(){
+      var d=dist(), n=+N.value, m=+M.value, k=S.value, r, q, txt, sp;
+      w.querySelector('.m10-dv').textContent=d<1?d.toFixed(2):d.toFixed(d<10?1:0);
+      w.querySelector('.m10-nv').textContent=n;
+      if(k==='nfc'){
+        var ok=d<=0.04;
+        w.querySelector('.m10-o').innerHTML='<div class="m10-c">Masofa<b>'+(d<1?(d*100).toFixed(1)+' sm':d.toFixed(1)+' m')+'</b></div><div class="m10-c">Holat<b>'+(ok?'ulanadi':'ulanmaydi')+'</b></div>';
+        w.querySelector('.m10-v').innerHTML=ok?':ik-ok: NFC ishlaydi: telefon terminalga deyarli tegib turibdi. Qisqa masofa — xavfsizlik afzalligi.':':ik-xato: NFC faqat bir necha santimetrda ishlaydi (induktiv bog‘lanish). Slayderni eng chapga suring — 4 sm dan yaqin.';
+        draw(d,n,null,ok?4:0); return;
+      }
+      var t=T[k], wl=WL[m][t.i]*n, pl=t.l1+(d>1?30*Math.log10(d):20*Math.log10(Math.max(d,0.05))); r=t.p-pl-wl;
+      q=bars(r,t.s);
+      txt=['ulanish yo‘q','zaif — uzilishlar','o‘rtacha — video ba’zan to‘xtaydi','yaxshi','a’lo'][q];
+      sp=k==='bt'?['—','audio uziladi','audio barqaror emas','audio barqaror','audio barqaror'][q]:['—','faqat matnli xabarlar','veb, musiqa','HD video, videoqo‘ng‘iroq','4K, katta fayllar'][q];
+      w.querySelector('.m10-o').innerHTML='<div class="m10-c">Qabul quvvati<b>'+r.toFixed(0)+' dBm</b></div><div class="m10-c">Yo‘l so‘nishi<b>'+pl.toFixed(0)+' dB</b></div><div class="m10-c">Devorlar ('+MN[m]+')<b>'+wl+' dB</b></div><div class="m10-c">Sifat<b>'+txt+'</b></div><div class="m10-c">Nimaga yetadi<b>'+sp+'</b></div>';
+      var adv='';
+      if(k==='w5'||k==='w6'){var r24=20-(40+(d>1?30*Math.log10(d):0))-WL[m][0]*n;if(q<=1&&bars(r24,-85)>q) adv=' :ik-info: Shu joyda 2,4 GHz signali kuchliroq bo‘lardi (≈ '+r24.toFixed(0)+' dBm) — uzoq xonalar uchun 2,4 GHz yoki mesh moduli.';}
+      if(k==='w24'&&q>=3) adv=' :ik-info: Signal kuchli — bu masofada 5 GHz ham ishlashi mumkin va u odatda tezroq, xalaqit kamroq.';
+      w.querySelector('.m10-v').innerHTML=(q>=3?':ik-ok: ':q>=1?':ik-ogoh: ':':ik-xato: ')+t.n+': '+txt+'.'+adv;
+      draw(d,n,m,q);
+    }
+    function draw(d,n,m,q){
+      var fr=Math.max(0,Math.min(1,(Math.log10(d)-Math.log10(0.03))/(Math.log10(60)-Math.log10(0.03)))), x2=120+fr*470, col=['#DC2626','#F97316','#EAB308','#22C55E','#16A34A'][q], h='';
+      h+='<rect x="30" y="55" width="40" height="40" rx="8" fill="#A78BFA" stroke="#6D28D9"/><text x="50" y="112" text-anchor="middle" font-size="11" class="svg-muted">uzatkich</text>';
+      for(var j=0;j<n;j++){var wx=60+(x2-60)*(j+1)/(n+1);h+='<rect x="'+(wx-5)+'" y="20" width="10" height="110" rx="2" fill="'+(m===3?'#6B7280':m===2?'#B45309':m===1?'#D6D3D1':'#93C5FD')+'" opacity=".9"/>';}
+      for(var a=1;a<=3;a++){h+='<path d="M'+(70+a*10)+' '+(75-a*12)+' q'+(a*8)+' '+(a*12)+' 0 '+(a*24)+'" fill="none" stroke="'+col+'" stroke-width="2.5" opacity="'+(1-a*0.2)+'"/>';}
+      h+='<rect x="'+(x2-12)+'" y="52" width="24" height="44" rx="5" fill="#334155"/><rect x="'+(x2-9)+'" y="57" width="18" height="30" rx="2" fill="'+col+'"/>';
+      for(var b=0;b<4;b++) h+='<rect x="'+(x2+18+b*7)+'" y="'+(90-b*8)+'" width="5" height="'+(8+b*8)+'" fill="'+(b<q?col:'#94A3B8')+'" opacity="'+(b<q?1:.35)+'"/>';
+      h+='<line x1="60" y1="140" x2="'+x2+'" y2="140" stroke="#827C9E" stroke-dasharray="4 4"/><text x="'+((60+x2)/2)+'" y="136" text-anchor="middle" font-size="11" class="svg-muted">'+(d<1?(d*100).toFixed(0)+' sm':d.toFixed(1)+' m')+'</text>';
+      sv.innerHTML=h;
+    }
+    [D,N,M,S].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+    calc();
+  })();
+  </script>
+  <p>Tajribalar: (1) Wi-Fi 2,4 va 5 GHz ni bir xil masofa va ikkita g‘isht devor bilan solishtiring. (2) Bluetooth’ni tanlab, naushnik bilan qo‘shni xonaga chiqqaningizda nima bo‘lishini ko‘ring. (3) NFC ni tanlang — 5 sm da ham ishlamasligiga ishonch hosil qiling. Model <b>taxminiy</b>: haqiqiy natija antennalar, mebel, odamlar va qo‘shni tarmoqlarga bog‘liq; aniq qiymatni Wi-Fi analizator ilovasi bilan o‘lchash mumkin.</p>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 10.1-mavzu"><script type="application/json">
+  [{"s":"5 GHz Wi-Fi devorlardan 2,4 GHz ga qaraganda yaxshiroq o‘tadi.","a":false,"e":"Yuqori chastota to‘siqlarda kuchliroq so‘nadi; afzalligi — kengroq kanallar va kamroq xalaqit."},
+   {"s":"Bluetooth va 2,4 GHz Wi-Fi bir xil chastota diapazonida ishlaydi.","a":true,"e":"Ikkalasi ham 2,4 GHz ISM diapazonida; Bluetooth chastotani sakrash bilan xalaqitni kamaytiradi."},
+   {"s":"NFC 10 metr masofada ishlaydi.","a":false,"e":"NFC — bir necha santimetr."},
+   {"s":"−50 dBm signal −80 dBm signaldan kuchliroq.","a":true,"e":"dBm qiymati nolga qancha yaqin bo‘lsa (manfiy son kichik moduli bilan), signal shuncha kuchli."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ulash va sozlash" data-sub="10.2-mavzu">
+  <h2>Simsiz qurilmalarni ulash, sozlash va ulardan foydalanish masalalari ko‘rib chiqiladi</h2>
+  <p class="lead-p">Simsiz qurilmani ulash bir necha soniyalik ish — lekin «ulandi» va «to‘g‘ri, tez va xavfsiz ulandi» orasida katta farq bor. Endi routerni, Bluetooth qurilmani va mobil hotspotni sozlash tartibini ko‘rib chiqamiz.</p>
+
+  <h3>Wi-Fi routerni sozlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Joylashtirish</div><p>Routerni uy markaziga, balandroq joyga, ochiq holda qo‘ying: shkaf ichi, temir buyumlar, akvarium va mikroto‘lqinli pech yonida emas.</p></li>
+    <li><div class="st-title">Boshqaruv paneliga kirish</div><p>Kabel yoki routerning sukut Wi-Fi tarmog‘i orqali ulanib, brauzerda router manziliga (ko‘pincha 192.168.0.1 yoki 192.168.1.1 — qurilma yorlig‘ida yozilgan) yoki ishlab chiqaruvchi ilovasiga kiring.</p></li>
+    <li><div class="st-title">Administrator parolini almashtiring</div><p>Sukut «admin/admin» qoldirilsa, tarmog‘ingizga ulangan har kim router sozlamalarini o‘zgartira oladi.</p></li>
+    <li><div class="st-title">SSID va himoya</div><p>Tarmoq nomini bering (shaxsiy ma’lumotlarsiz), himoya turi — <b>WPA3</b> yoki <b>WPA2/WPA3 aralash</b> (eski qurilmalar uchun WPA2-AES). Kamida 12 belgili, taxmin qilinmaydigan parol.</p></li>
+    <li><div class="st-title">Diapazon va kanal</div><p>2,4 va 5 GHz ni yoqing; avtomatik kanal tanlash yoki qo‘shnilar kam ishlatadigan kanal. 2,4 GHz da faqat 1, 6, 11 kanallardan birini tanlash maqsadga muvofiq (pastdagi simulyator).</p></li>
+    <li><div class="st-title">WPS ni o‘chiring, dasturiy ta’minotni yangilang</div><p>PIN-kodli WPS ma’lum zaifliklarga ega. Router mikrodasturi (firmware) yangilanishlari xavfsizlik teshiklarini yopadi.</p></li>
+    <li><div class="st-title">Mehmonlar tarmog‘i</div><p>Mehmonlar va aqlli uy qurilmalari (IoT) uchun alohida tarmoq: ular asosiy kompyuterlaringizni «ko‘rmaydi».</p></li>
+  </ol>
+
+  <h3>Test-drayv: 2,4 GHz kanal rejalashtiruvchisi</h3>
+  <p>2,4 GHz diapazonida kanallar orasidagi qadam 5 MHz, signal esa taxminan 20–22 MHz kenglikni egallaydi. Shuning uchun qo‘shni raqamli kanallar (masalan, 3 va 5) bir-birini qoplaydi. Ko‘pchilik mamlakatlarda 1–13 kanallar ruxsat etilgan, ulardan bir-birini qoplamaydigan klassik uchlik — <b>1, 6, 11</b>. Vazifa: ofisdagi uchta kirish nuqtasiga kanal tanlang, shunda ular bir-biriga xalaqit bermasin.</p>
+
+  <div class="card" id="m10-ch">
+    <style>
+      #m10-ch .m10-sel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      @media (max-width:560px){#m10-ch .m10-sel{grid-template-columns:1fr}}
+      #m10-ch label{display:block;font-size:.85rem;color:var(--text-2)}
+      #m10-ch select{width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m10-ch svg{width:100%;height:auto;margin-top:10px;border-radius:12px;background:var(--surface-2)}
+      #m10-ch .m10-r{margin-top:10px;font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Kanal rejalashtiruvchi</h4>
+    <div class="m10-sel"></div>
+    <svg viewBox="0 0 640 170" aria-label="2,4 GHz kanallari spektri"></svg>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m10-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m10-auto" type="button">Namuna yechim</button></div>
+    <div class="m10-r"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-ch'); if(!w) return;
+    var cols=['#7C3AED','#EA580C','#059669'], names=['1-qavat AP','2-qavat AP','Majlislar zali AP'], ch=[3,4,9], box=w.querySelector('.m10-sel'), sv=w.querySelector('svg');
+    box.innerHTML=names.map(function(n,i){var o='';for(var c=1;c<=13;c++)o+='<option value="'+c+'"'+(c===ch[i]?' selected':'')+'>'+c+'-kanal ('+(2407+5*c)+' MHz)</option>';return '<label><span style="color:'+cols[i]+';font-weight:700">■</span> '+n+'<select data-i="'+i+'">'+o+'</select></label>';}).join('');
+    function x(f){return 20+(f-2397)/(2487-2397)*600;}
+    function over(a,b){return Math.abs(a-b)<5;}
+    function draw(){
+      var h='<line x1="20" y1="140" x2="620" y2="140" stroke="#827C9E"/>';
+      for(var c=1;c<=13;c++){var f=2407+5*c;h+='<line x1="'+x(f)+'" y1="140" x2="'+x(f)+'" y2="145" stroke="#827C9E"/><text x="'+x(f)+'" y="160" text-anchor="middle" font-size="11" class="svg-muted">'+c+'</text>';}
+      ch.forEach(function(c,i){var f=2407+5*c, x1=x(f-11), x2=x(f+11), xm=x(f);h+='<path d="M'+x1+' 140 C'+(x1+12)+' 40 '+(x2-12)+' 40 '+x2+' 140 Z" fill="'+cols[i]+'" fill-opacity=".22" stroke="'+cols[i]+'" stroke-width="2.5"/><text x="'+xm+'" y="'+(30+i*14)+'" text-anchor="middle" font-size="11" fill="'+cols[i]+'" font-weight="700">'+c+'</text>';});
+      sv.innerHTML=h;
+    }
+    box.querySelectorAll('select').forEach(function(s){s.addEventListener('change',function(){ch[+s.getAttribute('data-i')]=+s.value;draw();w.querySelector('.m10-r').textContent='';});});
+    w.querySelector('.m10-chk').addEventListener('click',function(){
+      var bad=[];for(var i=0;i<3;i++)for(var j=i+1;j<3;j++)if(over(ch[i],ch[j]))bad.push(names[i]+' ↔ '+names[j]+' ('+ch[i]+' va '+ch[j]+(ch[i]===ch[j]?': bir kanal — navbat bilan gaplashadi':': ustma-ust — o‘zaro xalaqit')+')');
+      w.querySelector('.m10-r').innerHTML=bad.length?':ik-xato: Qoplanish bor: '+bad.join('; ')+'. Kanallar orasidagi farq kamida 5 bo‘lishi kerak.':':ik-ok: A’lo! Kanallar bir-birini qoplamaydi — har bir AP o‘z «yo‘lagida». Bu klassik 1–6–11 g‘oyasi.';
+    });
+    w.querySelector('.m10-auto').addEventListener('click',function(){ch=[1,6,11];box.querySelectorAll('select').forEach(function(s,i){s.value=ch[i];});draw();w.querySelector('.m10-r').textContent='Namuna: 1, 6, 11. (1, 6, 13 ham mos.)';});
+    draw();
+  })();
+  </script>
+  <p>Eslatma: bir xil kanal ikki «qo‘shni»ning eng yomon varianti emas — ular hech bo‘lmaganda bir-birini «eshitib», navbat bilan gaplashadi. Eng yomoni — <b>qisman qoplanish</b> (masalan, 3 va 5): ular bir-biri uchun shunchaki «shovqin» bo‘lib, xatolar va qayta uzatishlar ko‘payadi. 5 GHz da kanallar ko‘p va qoplanmaydi, shuning uchun gavjum binolarda 5 GHz afzal.</p>
+
+  <h3>Bluetooth qurilmani ulash</h3>
+  <div class="w-order" data-title="Bluetooth naushnikni juftlash tartibi" data-desc="Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Naushnikni zaryadlab, juftlash rejimiga o‘tkazish (indikator tez miltillaydi)","Kompyuter yoki telefonda Bluetooth ni yoqish","«Qurilma qo‘shish» bo‘limida qidiruvni boshlash","Ro‘yxatdan aynan o‘z naushningizni tanlash","Zarur bo‘lsa, ikkala ekrandagi kodni solishtirib tasdiqlash","Ovoz chiqish qurilmasi sifatida naushnik tanlanganini tekshirish"]
+  </script></div>
+  <div class="callout warn"><span class="ct">Xavfsizlik</span><p>Bluetooth’ni doim «ko‘rinadigan» holda qoldirmang va notanish juftlash so‘rovlarini tasdiqlamang. Jamoat joylarida kerak bo‘lmaganda Bluetooth va Wi-Fi’ni o‘chirib qo‘yish — ham xavfsizlik, ham batareya tejash.</p></div>
+
+  <h3>Mobil hotspot va Internetni ulashish (tethering)</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-wifi:</div><h4>Wi-Fi hotspot</h4><p>Telefon kichik router bo‘ladi: bir nechta qurilma ulanadi. Qulay, lekin batareyani tez sarflaydi. Kuchli parol va WPA2/WPA3!</p></div>
+    <div class="feature"><div class="ic">:ik-vilka:</div><h4>USB modem</h4><p>Telefon kabel bilan kompyuterga ulanadi: barqaror, kechikish kam, telefon bir vaqtda zaryadlanadi.</p></div>
+    <div class="feature"><div class="ic">:ik-havola:</div><h4>Bluetooth modem</h4><p>Kam energiya, lekin tezlik past. Faqat xabarlar va pochta uchun yetarli.</p></div>
+  </div>
+
+  <div class="w-trials" data-title="Bashorat qiling: simsiz muammolar"><script type="application/json">
+  [{"t":"Mikroto‘lqinli pech","task":"<p>Oshxonada mikroto‘lqinli pech ishlayotganda noutbukdagi 2,4 GHz Wi-Fi videosi «qotyapti».</p>","predict":{"q":"Nima sabab?","o":["Pech Internet trafigini ishlatadi","Pech ham 2,4 GHz atrofida nurlanadi va xalaqit beradi","Router qizib ketdi","Videoning bitreyti oshdi"],"a":1},"result":"Pech o‘chirilganda yoki noutbuk 5 GHz ga ulanganda muammo yo‘qoldi.","why":"Mikroto‘lqinli pech, ko‘plab Bluetooth va boshqa qurilmalar bilan bir xil diapazonda ishlaydi; ekranlash mukammal emas."},
+   {"t":"Kuchli signal, past tezlik","task":"<p>Telefonda Wi-Fi belgisi to‘liq, lekin ko‘p qavatli uyda kechqurun Internet juda sekin.</p>","predict":{"q":"Eng ehtimolli sabab?","o":["Signal juda kuchli","Ko‘plab qo‘shni tarmoqlar bilan bir xil yoki qoplanuvchi kanaldagi xalaqit (yoki provayder tezligi)","Telefon eski","Parol uzun"],"a":1},"result":"Wi-Fi analizator kanal 6 da 15 ta tarmoqni ko‘rsatdi; 5 GHz ga o‘tilgach, tezlik oshdi.","why":"Belgi faqat signal kuchini ko‘rsatadi, xalaqit va kanal bandligini emas."},
+   {"t":"Naushnik va videoqo‘ng‘iroq","task":"<p>Bluetooth naushnikda musiqa a’lo, lekin Zoom darsida mikrofon yoqilgach, ovoz «telefon» kabi bo‘ldi.</p>","predict":{"q":"Nima bo‘ldi?","o":["Naushnik buzildi","Qurilma A2DP dan HFP profiliga o‘tdi","Internet sekinlashdi","Zoom ovozni siqdi"],"a":1},"result":"Kompyuter mikrofonini alohida tanlagach, naushnik A2DP da qoldi va ovoz tiklandi.","why":"HFP ikki tomonlama, lekin tor polosali profil."},
+   {"t":"Ochiq Wi-Fi","task":"<p>Kafedagi parolsiz «Free_WiFi» tarmog‘ida bank ilovasiga kirmoqchisiz.</p>","predict":{"q":"Eng xavfsiz yechim qaysi?","o":["Hech narsa qilmaslik — HTTPS bor","Mobil Internet (4G/5G) dan foydalanish yoki ishonchli VPN","Wi-Fi nomi rasmiy ko‘rinsa — bemalol","Bluetooth ni yoqish"],"a":1},"result":"Moliyaviy amallar mobil Internet orqali bajarildi.","why":"Ochiq tarmoqda trafik shifrlanmagan bo‘lishi mumkin, soxta kirish nuqtasi (evil twin) xavfi bor."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qurilmalar tarmoqda" data-sub="10.3-mavzu">
+  <h2>Zamonaviy texnik vositalarning simsiz tarmoqlarga ulanish imkoniyatlari yoritiladi</h2>
+  <p class="lead-p">Bugun deyarli har qanday texnik vosita — printer, proyektor, televizor, kamera, konditsioner va hatto lampochka — simsiz tarmoqqa ulana oladi. Bu qulaylik, lekin har bir ulangan qurilma — tarmoqqa yana bir «eshik».</p>
+
+  <div class="table-wrap"><div class="cap">10.4-jadval. Texnik vositalarning simsiz ulanish usullari</div>
+  <table><thead><tr><th>Qurilma</th><th>Simsiz ulanish usullari</th><th>Nima beradi</th></tr></thead><tbody>
+    <tr><td>Printer / MFP (5-ma’ruza)</td><td>Wi-Fi (tarmoq orqali), Wi-Fi Direct (routersiz to‘g‘ridan-to‘g‘ri), mobil chop etish xizmatlari</td><td>har qanday kompyuter va telefondan chop etish, skanerlash bulutga</td></tr>
+    <tr><td>Proyektor, interaktiv panel (7-ma’ruza)</td><td>Wi-Fi, ekranni simsiz uzatish (Miracast va ishlab chiqaruvchi ilovalari), Wi-Fi Direct</td><td>kabelsiz taqdimot, bir nechta talaba ekranini navbat bilan chiqarish</td></tr>
+    <tr><td>Smart TV, media-pristavka</td><td>Wi-Fi, Bluetooth (pult, naushnik), ekranni «tashlash» (casting)</td><td>striming, telefondan video uzatish</td></tr>
+    <tr><td>Kamera, dron</td><td>Wi-Fi/Bluetooth orqali telefon ilovasi</td><td>masofadan boshqarish, fayllarni tez ko‘chirish, jonli ko‘rish</td></tr>
+    <tr><td>Kiyiladigan qurilmalar (soat, bilaguzuk)</td><td>BLE (telefon bilan), ba’zilarida Wi-Fi, NFC (to‘lov)</td><td>bildirishnomalar, sog‘liq ko‘rsatkichlari, kontaktsiz to‘lov</td></tr>
+    <tr><td>Aqlli uy (IoT)</td><td>Wi-Fi, Zigbee, Z-Wave, Thread (shlyuz yoki hub orqali), BLE</td><td>yoritish, iqlim, xavfsizlik va energiyani boshqarish</td></tr>
+    <tr><td>Noutbuk, planshet</td><td>Wi-Fi, Bluetooth, mobil modem (ba’zilarida), hotspot</td><td>istalgan joyda ishlash, periferiya kabelsiz</td></tr>
+  </tbody></table></div>
+
+  <h3>Ekranni simsiz uzatish: auditoriyada</h3>
+  <p>Simsiz namoyish tizimlari kabelni olib tashlaydi, lekin <b>kechikish</b> (latency) va <b>tasvir siqilishi</b> qo‘shiladi. Slaydlar uchun bu deyarli sezilmaydi, lekin dinamik o‘yin yoki tez harakatli video uchun HDMI kabel hali ham ishonchliroq. Windows’da <b>Win+K</b> — simsiz displeyga ulanish oynasi (qurilma Miracast’ni qo‘llasa).</p>
+
+  <h3>Wi-Fi qamrovini kengaytirish</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">:ik-takror: Takrorlovchi (repeater)</h4><p>Arzon, oson. Lekin bitta radioda ham qabul qilib, ham uzatsa, tezlik taxminan ikki barobar tushishi mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: Mesh tizim</h4><p>Bir nechta modul yagona tarmoq hosil qiladi, qurilma xonadan xonaga o‘tganda avtomatik eng yaqin modulga ulanadi. Katta uy va ofis uchun qulay.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-vilka: Simli kirish nuqtalari</h4><p>Har bir qavat yoki auditoriyaga kabel orqali ulangan alohida AP — eng barqaror va tez yechim (universitet, ofis).</p></div>
+  </div>
+
+  <div class="callout warn"><span class="ct">IoT xavfsizligi</span><p>Arzon aqlli qurilmalar ko‘pincha sukut parollar bilan keladi va kam yangilanadi. Qoidalar: sukut parolni o‘zgartiring, mikrodasturni yangilang, IoT qurilmalarni <b>alohida (mehmon) tarmoqqa</b> ulang, ishlatilmaydigan masofaviy kirish funksiyalarini o‘chiring. Batafsil — 14-ma’ruzada.</p></div>
+
+  <div class="w-match" data-title="Vaziyat va texnologiya"><script type="application/json">
+  [["Metroda telefonni turniketga tekkizib o‘tish","NFC"],["Simsiz sichqoncha va klaviatura","Bluetooth (HID)"],["Noutbukni xonadagi proyektorga kabelsiz ulash","Wi-Fi asosidagi simsiz displey (Miracast)"],["Uyda 10 ta aqlli lampani boshqarish","Zigbee/Thread (hub orqali) yoki Wi-Fi"],["Konditsionerni pult bilan boshqarish","Infraqizil (IR)"],["Shahar tashqarisida noutbukni Internetga ulash","Telefonning mobil hotspoti (4G/5G)"]]
+  </script></div>
+
+  <div class="hayot">
+    <div><span class="e">:ik-pul:</span><b>Kontaktsiz to‘lov</b>Bank kartasi yoki telefon kassadagi terminalga yaqinlashtiriladi — NFC orqali bir necha santimetrda to‘lov.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Jamoat transporti</b>Kontaktsiz transport kartasi turniketga tekkiziladi — xuddi shu yaqin masofa texnologiyasi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Universitet</b>Talabalar telefoni Wi-Fi orqali LMS ga ulanadi, o‘qituvchi noutbugi esa simsiz displey orqali panelga.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Routerni shkaf ichiga yoki televizor orqasiga yashirish</td><td>Qamrov keskin kamayadi</td><td>Ochiq, baland, uy markaziga yaqin joy</td></tr>
+    <tr><td>Sukut administrator paroli va WPS ni qoldirish</td><td>Begonalar sozlamalarni o‘zgartirishi mumkin</td><td>Admin parolini almashtirish, WPS ni o‘chirish, WPA2/WPA3</td></tr>
+    <tr><td>2,4 GHz da 3, 4, 8 kabi «oraliq» kanallarni tanlash</td><td>Qisman qoplanish — eng yomon xalaqit</td><td>1, 6 yoki 11 (yoki avtomatik tanlash)</td></tr>
+    <tr><td>«Signal to‘liq — demak tez» deb o‘ylash</td><td>Asl sabab (xalaqit, provayder) topilmaydi</td><td>Tezlik testi va Wi-Fi analizator bilan tekshirish</td></tr>
+    <tr><td>Ochiq Wi-Fi’da shaxsiy kabinet va bank ilovalariga kirish</td><td>Ma’lumot o‘g‘irlanishi xavfi</td><td>Mobil Internet yoki ishonchli VPN</td></tr>
+    <tr><td>Videoqo‘ng‘iroqda Bluetooth naushnik mikrofonidan foydalanib, sifatdan shikoyat qilish</td><td>HFP profili — tor polosa</td><td>Alohida mikrofon yoki simli/USB garnitura</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Yuqori chastota — ko‘proq tezlik, lekin kamroq masofa va devordan yomon o‘tish.</li>
+    <li>Wi-Fi: 2,4 GHz (uzoq, gavjum), 5 GHz (tez, qisqaroq), 6 GHz (eng toza, eng qisqa); avlodlar 4 → 5 → 6/6E → 7.</li>
+    <li>Bluetooth: 2,4 GHz, chastota sakrashi, ≈ 10 m; profillar A2DP, HFP, HID; BLE — kam energiya. NFC — bir necha sm, 13,56 MHz.</li>
+    <li>dBm: −50 a’lo, −70 o‘rtacha, −85 deyarli uzilish; 2,4 GHz da kanallar 1, 6, 11.</li>
+    <li>Xavfsizlik: WPA2/WPA3, admin paroli, WPS o‘chiq, IoT — alohida tarmoqda, ochiq Wi-Fi’da bank yo‘q.</li>
+  </ol></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"WEP — zamonaviy va xavfsiz Wi-Fi himoya usuli.","a":false,"e":"WEP eskirgan va oson buziladi; WPA2/WPA3 ishlating."},
+   {"s":"Mesh tizimda qurilma xonadan xonaga o‘tganda avtomatik eng yaqin modulga ulanadi.","a":true,"e":"Barcha modullar yagona tarmoq hosil qiladi."},
+   {"s":"Bluetooth HID profili simsiz klaviatura va sichqoncha uchun ishlatiladi.","a":true,"e":"HID — Human Interface Device."},
+   {"s":"Wi-Fi Direct ishlashi uchun albatta router kerak.","a":false,"e":"Wi-Fi Direct ikki qurilmani routersiz to‘g‘ridan-to‘g‘ri ulaydi."},
+   {"s":"USB orqali telefon Internetini ulashish odatda Wi-Fi hotspotdan barqarorroq.","a":true,"e":"Kabel — radio xalaqitlarsiz, telefon zaryadlanib ham turadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="10-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Wi-Fi qaysi IEEE standartlar oilasiga asoslangan?","o":["802.11","802.3","802.15.4","1394"],"a":0,"e":"802.3 — simli Ethernet; 802.15.4 — Zigbee kabi kam quvvatli tarmoqlar asosi."},
+   {"q":"Qaysi Wi-Fi diapazoni odatda devorlardan eng yaxshi o‘tadi va eng uzoqqa yetadi?","o":["2,4 GHz","5 GHz","6 GHz","Hammasi bir xil"],"a":0,"e":"Past chastota kamroq so‘nadi."},
+   {"q":"2,4 GHz diapazonida bir-birini qoplamaydigan klassik kanallar uchligi qaysi?","o":["1, 6, 11","1, 2, 3","4, 8, 12","2, 7, 9"],"a":0,"e":"Kanallar orasida kamida 5 raqam farq bo‘lishi kerak."},
+   {"q":"NFC odatda qanday masofada ishlaydi?","o":["Bir necha santimetr","10 metr","100 metr","1 kilometr"],"a":0,"e":"Shu sabab to‘lov uchun qulay va xavfsiz."},
+   {"q":"Bluetooth naushnikda yuqori sifatli stereo musiqa qaysi profil orqali uzatiladi?","o":["A2DP","HID","HFP","AVRCP"],"a":0,"e":"HFP — ovozli aloqa, AVRCP — boshqaruv, HID — kiritish qurilmalari."},
+   {"q":"Wi-Fi tarmog‘ini himoyalash uchun eng to‘g‘ri tanlov qaysi?","o":["WPA3 (yoki WPA2/WPA3) va kuchli parol","WEP","Ochiq tarmoq, lekin yashirin SSID","WPS PIN"],"a":0,"e":"WEP va WPS PIN zaif; yashirin SSID himoya emas."},
+   {"q":"Qaysi signal darajasi Wi-Fi uchun eng yaxshi?","o":["−45 dBm","−70 dBm","−85 dBm","−95 dBm"],"a":0,"e":"Nolga yaqinroq — kuchliroq."},
+   {"q":"Ikki qurilmani routersiz to‘g‘ridan-to‘g‘ri Wi-Fi orqali ulash texnologiyasi qaysi?","o":["Wi-Fi Direct","Mesh","WPS","NFC"],"a":0,"e":"Masalan, telefondan printerga to‘g‘ridan-to‘g‘ri chop etish."},
+   {"q":"Wi-Fi 6 avlodiga xos asosiy yangilik qaysi?","o":["OFDMA — kanalni bir vaqtda ko‘p foydalanuvchiga bo‘lish","Faqat 2,4 GHz","Simli ulanish","Infraqizil nur"],"a":0,"e":"Gavjum muhitda samaradorlikni oshiradi."},
+   {"q":"Aqlli uy qurilmalarini qaysi tarmoqqa ulash tavsiya etiladi?","o":["Alohida mehmon/IoT tarmog‘iga","Asosiy tarmoqqa, sukut parol bilan","Ochiq Wi-Fi’ga","Faqat WEP bilan himoyalangan tarmoqqa"],"a":0,"e":"Buzilgan IoT qurilma asosiy kompyuterlarga yetib bormasligi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Simsiz aloqada chastota, masofa va tezlik o‘rtasida qanday bog‘liqlik bor?</summary><p>Yuqori chastota kengroq kanal va katta tezlik imkonini beradi, lekin to‘siqlarda va masofada kuchliroq so‘nadi; past chastota uzoqqa yetadi, ammo tezligi cheklangan.</p></details>
+    <details class="qa"><summary>Wi-Fi 4, 5, 6/6E va 7 avlodlarining asosiy farqlarini ayting.</summary><p>Wi-Fi 4 (802.11n) — MIMO, 2,4/5 GHz; Wi-Fi 5 (ac) — 5 GHz, keng kanallar, MU-MIMO; Wi-Fi 6 (ax) — OFDMA, samaradorlik, 6E da 6 GHz; Wi-Fi 7 (be) — MLO, juda keng kanallar.</p></details>
+    <details class="qa"><summary>2,4 GHz va 5 GHz diapazonlarining afzallik va kamchiliklarini taqqoslang.</summary><p>2,4 GHz — uzoqqa yetadi, devordan yaxshi o‘tadi, lekin gavjum (3 ta qoplanmaydigan kanal, Bluetooth va pech xalaqiti). 5 GHz — tez, ko‘p kanal, kam xalaqit, ammo qamrovi kichikroq.</p></details>
+    <details class="qa"><summary>Bluetooth qanday ishlaydi? Klassik Bluetooth va BLE farqi nimada?</summary><p>2,4 GHz da chastotani sakrab o‘zgartirib ishlaydi. Klassik — uzluksiz oqimlar (audio), BLE — juda kam energiya bilan qisqa xabarlar (datchik, soat).</p></details>
+    <details class="qa"><summary>Bluetooth profillari nima? Misollar keltiring.</summary><p>Qurilma funksiyalari to‘plami: A2DP (stereo audio), HFP/HSP (garnitura), AVRCP (ijro boshqaruvi), HID (klaviatura, sichqoncha).</p></details>
+    <details class="qa"><summary>NFC qanday ishlaydi va qayerda ishlatiladi?</summary><p>13,56 MHz da bir necha sm masofada induktiv bog‘lanish orqali; kontaktsiz to‘lov, transport va kirish kartalari, NFC-belgilar, qurilmalarni tez juftlash.</p></details>
+    <details class="qa"><summary>Wi-Fi routerni xavfsiz sozlash bosqichlarini sanang.</summary><p>Joylashtirish, admin parolini almashtirish, SSID va WPA2/WPA3 + kuchli parol, kanal tanlash, WPS ni o‘chirish, mikrodasturni yangilash, mehmonlar/IoT tarmog‘i.</p></details>
+    <details class="qa"><summary>dBm nima? −50, −70 va −85 dBm qanday sifatni bildiradi?</summary><p>1 mVt ga nisbatan quvvatning logarifmik birligi. −50 dBm — a’lo, −70 dBm — o‘rtacha, −85 dBm — deyarli uzilish.</p></details>
+    <details class="qa"><summary>Printer va proyektorni simsiz ulashning qanday usullari bor?</summary><p>Wi-Fi tarmoq orqali, Wi-Fi Direct (routersiz), ekranni simsiz uzatish (Miracast va ishlab chiqaruvchi ilovalari), mobil chop etish xizmatlari.</p></details>
+    <details class="qa"><summary>Wi-Fi qamrovini kengaytirishning qanday yo‘llari bor?</summary><p>Routerni to‘g‘ri joylashtirish, takrorlovchi (repeater), mesh tizim, kabel bilan ulangan qo‘shimcha kirish nuqtalari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Wi-Fi va Bluetooth texnologiyalarining ishlash prinsipi va amaliy qo‘llanilishi»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Telefoningizga Wi-Fi analizator ilovasini o‘rnating va yashash joyingizda (yoki yotoqxonada) qaysi kanallar band ekanini, signal kuchini 3–5 nuqtada o‘lchang. Natijani jadval va oddiy xona sxemasi bilan rasmiylashtiring.</li>
+    <li>Individual variant bo‘yicha simsiz tarmoq va ulanish rejasini tuzing: kirish nuqtalari soni va joyi, diapazon va kanallar, himoya sozlamalari, ulanadigan qurilmalar va ularning texnologiyalari (Wi-Fi, Bluetooth, NFC va h.k.).</li>
+    <li>Bitta Bluetooth qurilmani ulab, uning qo‘llaydigan profillari va versiyasini aniqlang (qurilma sozlamalari yoki pasportidan). Hisobotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uch xonali kvartira: g‘isht devorlar, 2 ta noutbuk, Smart TV, 4 ta telefon.","Talabalar yotoqxonasi qavati: 20 xona, ko‘plab qo‘shni tarmoqlar.","Kafedra: 5 ta auditoriya, simsiz proyektorlar va MFP.","Kichik kafe: mijozlar uchun mehmon Wi-Fi va kassa terminali.","Ikki qavatli xususiy uy: mesh tizim va aqlli uy qurilmalari.","Kompyuter laboratoriyasi: 30 ta noutbuk bir vaqtda onlayn test topshiradi.","Ofis majlislar xonasi: simsiz taqdimot va videokonferensiya.","Sport zali: fitnes-bilaguzuklar va musiqa uchun Bluetooth kolonkalar.","Do‘kon ombori: RFID va planshetlar bilan inventarizatsiya.","Kutubxona: o‘quv zali, Wi-Fi va kitoblarni kontaktsiz berish.","Mobil reportyor: telefon hotspoti, simsiz mikrofon, kamera ilovasi.","Universitet hovlisi: ochiq havodagi Wi-Fi qamrovi va xavfsizlik."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>O‘lchovlar (kanallar, dBm) bajarilgan va jadval/sxema bilan ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Diapazon, kanal va kirish nuqtalari tanlovi asoslangan</td><td>1</td></tr>
+    <tr><td>Xavfsizlik sozlamalari (WPA2/WPA3, mehmon tarmog‘i, WPS) to‘g‘ri rejalashtirilgan</td><td>1</td></tr>
+    <tr><td>Bluetooth qurilma profillari va versiyasi aniqlangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Asosiy murosa</b>Chastota yuqori — tezlik ko‘p, masofa kam; quvvat ko‘p — masofa uzoq, batareya tez tugaydi.</div>
+    <div><b>Wi-Fi</b>802.11; 2,4 / 5 / 6 GHz; avlodlar 4–7; MIMO, OFDMA, MLO.</div>
+    <div><b>Bluetooth</b>2,4 GHz, chastota sakrashi, ≈ 10 m; profillar A2DP, HFP, HID; BLE — kam energiya.</div>
+    <div><b>NFC va boshqalar</b>NFC — sm masofa, to‘lov; IR — pult; RFID — ombor; Zigbee/Thread — aqlli uy; UWB — aniq joylashuv.</div>
+    <div><b>Signal</b>dBm: −50 a’lo, −70 o‘rtacha, −85 uzilish; devorlar va masofa so‘ndiradi.</div>
+    <div><b>Kanallar</b>2,4 GHz da 1, 6, 11; qisman qoplanish — eng yomoni; gavjum joyda 5 GHz.</div>
+    <div><b>Xavfsizlik</b>WPA2/WPA3, admin paroli, WPS o‘chiq, IoT alohida, ochiq Wi-Fi’da bank yo‘q.</div>
+    <div><b>Keyingi qadam</b>11-ma’ruzada simsiz va simli vositalarni videokonferensiya tizimiga birlashtiramiz.</div>
+  </div>
+</section>

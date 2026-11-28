@@ -1,0 +1,475 @@
+<!--meta
+{
+  "lead": "Telefon ekraniga barmog‘ingizni tekkizasiz — u qayerga tekkanini millimetr aniqligida biladi, ikki barmoq bilan rasmni kattalashtirasiz — u ikkalasini ham alohida «ko‘radi». Lekin ekranda tugma ham, kamera ham yo‘q. Qanday qilib? Bu darsda kiritish va chiqarish qurilmalarining <b>ichki ishlash prinsiplarini</b> ochamiz: sensorli ekran, grafik planshet, skaner, monitor va printer qanday ishlaydi, displey texnologiyalari (LCD, OLED, QLED, Mini-LED) nimasi bilan farq qiladi va kelajak interfeyslari — ovoz, imo-ishora, ko‘z harakati, AR/VR — bugun qayergacha yetib keldi.",
+  "goals": [
+    "kiritish va chiqarish qurilmalarini turlari, texnik xususiyatlari va qo‘llanish sohalari bo‘yicha tasniflay olasiz",
+    "rezistiv va sig‘imli sensorli ekranlarning ishlash prinsipini va multitach qanday aniqlanishini tushuntira olasiz",
+    "grafik planshet, skaner, monitor va printerning ishlash prinsiplarini qisqa sxema bilan bayon qila olasiz",
+    "LCD, OLED, QLED, Mini-LED displey texnologiyalarini afzallik va kamchiliklari bo‘yicha solishtira olasiz",
+    "ekran piksel zichligini (PPI) hisoblab, ko‘rish masofasi bilan bog‘lay olasiz",
+    "RGB (qo‘shiluvchi) va CMYK (ayiriluvchi) rang modellarining farqini va qayerda qo‘llanishini izohlay olasiz",
+    "zamonaviy kiritish-chiqarish texnologiyalari (ovoz, imo-ishora, biometriya, AR/VR, haptika) imkoniyatlarini baholay olasiz"
+  ],
+  "z": "Teginish, chizish, ko‘rish",
+  "pyto": "Bugun qutidan sensorli ekran chiqdi — lekin uni oddiygina «bosish» bilan cheklanmaymiz, ichiga kiramiz! Simulyatorda ekran sensori setkasini o‘zingiz «his» qilasiz: bir barmoq, ikki barmoq — va nega eski ekranlar ikki barmoqni adashtirardi."
+}
+-->
+<style>
+  .m04-svg text{font-family:var(--f-body)}
+  .m04-svg .t{fill:var(--text)} .m04-svg .m{fill:var(--muted)}
+</style>
+<div class="hook"><b class="q">Nega qo‘lqopda telefon ekrani «ko‘r» bo‘lib qoladi, bankomat ekrani esa yo‘q?</b><p>Qishda qo‘lqop bilan smartfonni bosasiz — hech narsa bo‘lmaydi. Eski bankomat yoki do‘kondagi chek terminalining ekrani esa qalam uchiga ham, tirnoqqa ham javob beradi. Ikki ekran ikki xil fizikaga tayanadi: biri barmog‘ingizning <b>elektr sig‘imini</b> sezadi, ikkinchisi <b>bosimni</b>. Qurilmaning ishlash prinsipini bilgan mutaxassis «nega ishlamayapti?» savoliga birinchi bo‘lib javob topadi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Kiritish qurilmasi (input device)","d":"Tashqi dunyodagi axborotni (bosish, harakat, ovoz, yorug‘lik) kompyuter qayta ishlay oladigan raqamli signalga aylantiruvchi qurilma."},
+   {"t":"Chiqarish qurilmasi (output device)","d":"Raqamli ma’lumotni inson qabul qiladigan shaklga (tasvir, matn, ovoz, tebranish, jism) aylantiruvchi qurilma."},
+   {"t":"Rezistiv sensor","d":"Bosilganda ikki o‘tkazuvchi qatlam bir-biriga tegib, qarshilik (kuchlanish) o‘zgarishidan nuqta koordinatasini aniqlaydigan sensorli panel."},
+   {"t":"Proyeksion sig‘imli sensor (PCAP)","d":"Shaffof elektrodlar setkasi; barmoq yaqinlashganda elektrodlar orasidagi sig‘im o‘zgaradi. Smartfon va planshetlardagi asosiy texnologiya, multitachni qo‘llaydi."},
+   {"t":"Multitach (multi-touch)","d":"Ekranning bir vaqtda bir nechta teginish nuqtasini alohida aniqlash qobiliyati (ikki barmoq bilan kattalashtirish, burish)."},
+   {"t":"Grafik planshet","d":"Maxsus qalam bilan chizish va yozish uchun kiritish qurilmasi; qalam o‘rni, bosim kuchi va qiyaligini aniqlaydi."},
+   {"t":"Piksel zichligi (PPI)","d":"Ekranning bir dyuymiga to‘g‘ri keladigan piksellar soni. Qancha yuqori bo‘lsa, tasvir shuncha silliq, piksellar ko‘rinmaydi."},
+   {"t":"OLED","d":"Har bir subpiksel o‘zi yorug‘lik chiqaradigan organik svetodiodli displey: orqa yoritgich yo‘q, qora rang — haqiqiy qora."},
+   {"t":"RGB va CMYK","d":"RGB — yorug‘lik qo‘shiladigan (ekranlar) rang modeli; CMYK — bo‘yoq yorug‘likni yutadigan (printerlar) rang modeli."},
+   {"t":"Haptik aloqa (haptics)","d":"Tebranish yoki kuch orqali sezgi bilan javob qaytarish: telefon tebranishi, geympad, sensorli panelning «bosilish» hissi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Turlari va xususiyatlari" data-sub="4.1-mavzu">
+  <h2>Ma’lumotlarni kiritish va chiqarish qurilmalarining turlari, texnik xususiyatlari va qo‘llanish sohalari o‘rganiladi</h2>
+  <p class="lead-p">Uzum Market omborida kuryer posilkaning shtrix-kodini skanerlaydi (kiritish), kassada chek chiqadi (chiqarish), kassir sensorli ekranda «To‘lash»ni bosadi (kiritish-chiqarish). Bitta xarid — kamida o‘nta kiritish-chiqarish qurilmasi. Ularni tartibga solish uchun uch savol beramiz: <b>qaysi signalni o‘zgartiradi?</b>, <b>qaysi ko‘rsatkich bilan o‘lchanadi?</b>, <b>qayerda ishlatiladi?</b></p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Kiritish-chiqarish (I/O) qurilmalari</strong> — inson yoki tashqi muhit bilan kompyuter o‘rtasida axborot almashinuvini ta’minlovchi qurilmalar. Kiritish qurilmasi fizik kattalikni (bosim, harakat, yorug‘lik, tovush) raqamli kodga aylantiradi — bu <b>analog-raqamli o‘zgartirish</b>; chiqarish qurilmasi raqamli kodni fizik ta’sirga (yorug‘lik, tovush, bo‘yoq, tebranish) aylantiradi — bu <b>raqamli-analog o‘zgartirish</b>.</p></div>
+
+  <h3>Kiritish qurilmalari</h3>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Kiritish qurilmalari: asosiy ko‘rsatkichlar va qo‘llanish</div>
+  <table><thead><tr><th>Qurilma</th><th>Nimani sezadi</th><th>Asosiy ko‘rsatkichlar</th><th>Qo‘llanish sohasi</th></tr></thead><tbody>
+    <tr><td>Klaviatura</td><td>tugma bosilishi</td><td>kalit turi, rollover, tartib</td><td>matn, dasturlash, ofis</td></tr>
+    <tr><td>Sichqoncha, sensorli panel</td><td>harakat</td><td>DPI, so‘rov chastotasi</td><td>grafik interfeysni boshqarish</td></tr>
+    <tr><td>Sensorli ekran</td><td>teginish (sig‘im/bosim)</td><td>teginish nuqtalari soni, javob vaqti, aniqlik</td><td>smartfon, kiosk, terminal, interaktiv panel</td></tr>
+    <tr><td>Grafik planshet</td><td>qalam o‘rni, bosimi, qiyaligi</td><td>bosim darajalari, ish maydoni, aniqlik (LPI)</td><td>dizayn, animatsiya, raqamli imzo</td></tr>
+    <tr><td>Skaner</td><td>qog‘ozdan qaytgan yorug‘lik</td><td>optik ruxsat (dpi), rang chuqurligi, tezlik</td><td>hujjat aylanishi, arxiv, kutubxona</td></tr>
+    <tr><td>Shtrix-kod / QR o‘quvchi</td><td>kod tasviri</td><td>qo‘llanadigan kodlar (1D/2D), o‘qish masofasi</td><td>savdo, ombor, logistika, chiptalar</td></tr>
+    <tr><td>Mikrofon</td><td>tovush to‘lqini</td><td>sezgirlik, chastota diapazoni, yo‘nalganlik</td><td>videoaloqa, podkast, ovozli boshqaruv</td></tr>
+    <tr><td>Kamera (veb, hujjat)</td><td>yorug‘lik (tasvir)</td><td>aniqlik, kadr/s, sensor o‘lchami</td><td>konferensiya, nazorat, hujjat namoyishi</td></tr>
+    <tr><td>Biometrik skanerlar</td><td>barmoq izi, yuz, ko‘z qorachig‘i</td><td>aniqlik, xato tanish darajasi</td><td>kirish nazorati, bank, smartfon qulfi</td></tr>
+  </tbody></table></div>
+
+  <h3>Chiqarish qurilmalari</h3>
+  <div class="table-wrap"><div class="cap">4.2-jadval. Chiqarish qurilmalari: asosiy ko‘rsatkichlar va qo‘llanish</div>
+  <table><thead><tr><th>Qurilma</th><th>Nima chiqaradi</th><th>Asosiy ko‘rsatkichlar</th><th>Qo‘llanish sohasi</th></tr></thead><tbody>
+    <tr><td>Monitor</td><td>yorug‘lik (tasvir)</td><td>diagonal, aniqlik, PPI, Gs, rang qamrovi</td><td>barcha kompyuter ishlari</td></tr>
+    <tr><td>Proyektor</td><td>ekranga tushiriladigan yorug‘lik</td><td>yorqinlik (lyumen), aniqlik, kontrast, proyeksiya masofasi</td><td>auditoriya, konferensiya, kino</td></tr>
+    <tr><td>Printer</td><td>qog‘ozdagi bo‘yoq/toner</td><td>ruxsat (dpi), tezlik (sahifa/daq), sahifa narxi</td><td>hujjat, foto, yorliq, chek</td></tr>
+    <tr><td>3D-printer</td><td>qatlamma-qatlam jism</td><td>qatlam qalinligi, ish hajmi, material</td><td>prototiplash, ta’lim, tibbiyot</td></tr>
+    <tr><td>Karnay, quloqchin</td><td>tovush</td><td>chastota diapazoni, quvvat, sezgirlik</td><td>multimedia, aloqa</td></tr>
+    <tr><td>VR/AR ko‘zoynak</td><td>har ko‘zga alohida tasvir</td><td>aniqlik, ko‘rish burchagi, Gs, kuzatish</td><td>trenajyorlar, ta’lim, dizayn</td></tr>
+    <tr><td>Haptik qurilmalar</td><td>tebranish, kuch</td><td>javob tezligi, kuch diapazoni</td><td>smartfon, geympad, tibbiy simulyatorlar</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Qurilma va uning asosiy ko‘rsatkichi"><script type="application/json">
+  [["Proyektor","yorqinlik, lyumen"],["Grafik planshet","qalam bosimi darajalari"],["Printer","sahifa/daqiqa va sahifa narxi"],["Skaner","optik ruxsat, dpi"],["Sensorli ekran","bir vaqtdagi teginish nuqtalari soni"],["Shtrix-kod o‘quvchi","qo‘llanadigan kod turlari (1D/2D)"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 4.1-mavzu"><script type="application/json">
+  [{"s":"Kiritish qurilmasi fizik kattalikni raqamli kodga aylantiradi.","a":true,"e":"Bu analog-raqamli o‘zgartirish (masalan, mikrofon tovush bosimini raqamlarga aylantiradi)."},
+   {"s":"3D-printer kiritish qurilmasi hisoblanadi.","a":false,"e":"3D-printer raqamli modelni jismga aylantiradi — chiqarish qurilmasi. 3D-skaner esa kiritish qurilmasi."},
+   {"s":"Proyektorning yorqinligi lyumenlarda o‘lchanadi.","a":true,"e":"Yorug‘ auditoriyada yuqori lyumenli proyektor kerak (7-ma’ruza)."},
+   {"s":"Barmoq izi skaneri — biometrik kiritish qurilmasi.","a":true,"e":"Inson biologik belgisini raqamli shablonga aylantiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ishlash prinsiplari" data-sub="4.2-mavzu">
+  <h2>Sensorli ekran, grafik planshet, skaner, monitor, printer va boshqa qurilmalarning ishlash prinsiplari yoritiladi</h2>
+  <p class="lead-p">Endi «qutini ochib, ichini ko‘ramiz». Har bir qurilma uchun asosiy savol: <b>qaysi fizik hodisa signalga aylanadi?</b></p>
+
+  <h3>Sensorli ekran: to‘rt xil fizika</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Rezistiv</h4><p style="margin:0">Ikki shaffof o‘tkazuvchi qatlam orasida mayda oraliq bor. Bosilganda qatlamlar tegadi, kuchlanish bo‘luvchisi kabi X va Y koordinatalar o‘lchanadi. <b>Afzalligi:</b> qalam, qo‘lqop, tirnoq bilan ishlaydi, arzon. <b>Kamchiligi:</b> bosim kerak, odatda bitta nuqta, shaffofligi pastroq. <b>Qayerda:</b> eski terminallar, sanoat panellari.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Proyeksion sig‘imli (PCAP)</h4><p style="margin:0">Shisha ostida shaffof elektrodlar setkasi (qatorlar va ustunlar). Barmoq — o‘tkazgich: yaqinlashganda kesishmalardagi sig‘im o‘zgaradi. <b>Afzalligi:</b> yengil teginish, multitach, chidamli shisha. <b>Kamchiligi:</b> oddiy qo‘lqop va oddiy qalam ishlamaydi. <b>Qayerda:</b> smartfon, planshet, noutbuk, ko‘p interaktiv panellar.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--info)">Infraqizil (IR) ramka</h4><p style="margin:0">Ekran chetlarida IR svetodiodlar va fotoqabul qiluvchilar «nur to‘ri» hosil qiladi; barmoq yoki qalam nurlarni to‘sadi. <b>Afzalligi:</b> katta o‘lchamda arzon, har qanday predmet bilan. <b>Qayerda:</b> katta interaktiv panellar va doskalar (7-ma’ruza).</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">Sirt akustik to‘lqin (SAW)</h4><p style="margin:0">Shisha sirtida ultratovush to‘lqinlari yuradi; teginish to‘lqinni yutadi. <b>Afzalligi:</b> yuqori shaffoflik. <b>Kamchiligi:</b> ifloslanish va suvga sezgir. <b>Qayerda:</b> axborot kiosklari.</p></div>
+  </div>
+
+  <h3>Simulyator: sig‘imli sensor setkasi ichida</h3>
+  <p>Pastdagi maydon — sig‘imli sensorning soddalashtirilgan setkasi (8 ustun × 6 qator). Maydonga bosing — «barmoq» qo‘yiladi (ko‘pi bilan 2 ta; uchinchi bosish qayta boshlaydi). Ikki rejimni solishtiring:</p>
+  <ul>
+    <li><b>O‘zaro sig‘im (mutual)</b> — kontroller har bir qator-ustun <b>kesishmasini</b> alohida o‘lchaydi. Zamonaviy smartfonlar shunday ishlaydi.</li>
+    <li><b>Xususiy sig‘im (self)</b> — har bir qator va ustun <b>butunligicha</b> o‘lchanadi. Bitta barmoq uchun yetarli, lekin ikki barmoqda nima bo‘lishini kuzating.</li>
+  </ul>
+
+  <div class="card" id="m04-touch">
+    <style>
+      #m04-touch .m04-modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m04-touch .m04-mb{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;font:600 .85rem var(--f-body);cursor:pointer}
+      #m04-touch .m04-mb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #m04-touch .m04-wrap{display:grid;grid-template-columns:42px 1fr;grid-template-rows:1fr 42px;gap:6px;max-width:560px}
+      #m04-touch .m04-rowbars{display:grid;grid-template-rows:repeat(6,1fr);gap:2px}
+      #m04-touch .m04-colbars{grid-column:2;display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+      #m04-touch .m04-rb{background:var(--surface-2);border-radius:4px;position:relative;overflow:hidden}
+      #m04-touch .m04-rb i{position:absolute;right:0;top:0;bottom:0;background:var(--accent-2);transition:width .25s}
+      #m04-touch .m04-cb{background:var(--surface-2);border-radius:4px;position:relative;overflow:hidden}
+      #m04-touch .m04-cb i{position:absolute;left:0;right:0;top:0;background:var(--accent-2);transition:height .25s}
+      #m04-touch .m04-pad{position:relative;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr);aspect-ratio:8/6;border-radius:12px;overflow:hidden;border:2px solid var(--line-2);cursor:crosshair;touch-action:manipulation;background:var(--surface)}
+      #m04-touch .m04-c{border-right:1px dashed var(--line);border-bottom:1px dashed var(--line);transition:background .25s}
+      #m04-touch .m04-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none}
+      #m04-touch .m04-dot.real{background:rgba(109,40,217,.85);border:2px solid #fff;box-shadow:0 0 0 2px #7C3AED}
+      #m04-touch .m04-dot.ghost{border:3px dashed #DC2626;background:rgba(220,38,38,.12)}
+      #m04-touch .m04-out{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-qol: Sig‘imli setka</h4>
+    <div class="m04-modes"><button type="button" class="m04-mb on" data-m="mutual">O‘zaro sig‘im (mutual)</button><button type="button" class="m04-mb" data-m="self">Xususiy sig‘im (self)</button><button type="button" class="m04-mb m04-clr">:ik-takror: Tozalash</button></div>
+    <div class="m04-wrap">
+      <div class="m04-rowbars"></div>
+      <div class="m04-pad" role="application" aria-label="Sensor maydoni"></div>
+      <div class="m04-colbars"></div>
+    </div>
+    <div class="m04-out">Maydonga bosing — barmoq qo‘yiladi.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-touch'); if(!w) return;
+    var C=8, R=6, mode='mutual', T=[];
+    var pad=w.querySelector('.m04-pad'), rb=w.querySelector('.m04-rowbars'), cb=w.querySelector('.m04-colbars'), out=w.querySelector('.m04-out');
+    var cells=[], rbs=[], cbs=[];
+    for(var i=0;i<R*C;i++){ var d=document.createElement('div'); d.className='m04-c'; pad.appendChild(d); cells.push(d); }
+    for(var r=0;r<R;r++){ var b=document.createElement('div'); b.className='m04-rb'; b.innerHTML='<i></i>'; rb.appendChild(b); rbs.push(b.firstChild); }
+    for(var c=0;c<C;c++){ var b2=document.createElement('div'); b2.className='m04-cb'; b2.innerHTML='<i></i>'; cb.appendChild(b2); cbs.push(b2.firstChild); }
+    function g(d2){ return Math.exp(-d2/0.55); }
+    function dot(x,y,cls){ var d=document.createElement('div'); d.className='m04-dot '+cls; d.style.left=(x/C*100)+'%'; d.style.top=(y/R*100)+'%'; pad.appendChild(d); }
+    function draw(){
+      [].slice.call(pad.querySelectorAll('.m04-dot')).forEach(function(n){ n.parentNode.removeChild(n); });
+      var rs=[], cs=[];
+      for(var r=0;r<R;r++){ var m=0; T.forEach(function(t){ m=Math.max(m,g(Math.pow(r+.5-t.y,2))); }); rs.push(m); }
+      for(var c=0;c<C;c++){ var m2=0; T.forEach(function(t){ m2=Math.max(m2,g(Math.pow(c+.5-t.x,2))); }); cs.push(m2); }
+      cells.forEach(function(el,k){
+        var r=Math.floor(k/C), c=k%C, v=0;
+        if(mode==='mutual') T.forEach(function(t){ v=Math.max(v,g(Math.pow(c+.5-t.x,2)+Math.pow(r+.5-t.y,2))); });
+        else v=Math.min(rs[r],cs[c])*0.55;
+        el.style.background=v>0.03?'rgba(234,88,12,'+(v*0.75).toFixed(2)+')':'transparent';
+      });
+      rbs.forEach(function(b,i){ b.style.width=(mode==='self'?rs[i]*100:0)+'%'; });
+      cbs.forEach(function(b,i){ b.style.height=(mode==='self'?cs[i]*100:0)+'%'; });
+      if(!T.length){ out.innerHTML='Maydonga bosing — barmoq qo‘yiladi.'; return; }
+      if(mode==='mutual'){
+        T.forEach(function(t){ dot(t.x,t.y,'real'); });
+        out.innerHTML=':ik-ok: Aniqlangan nuqtalar: <b>'+T.length+'</b> — '+T.map(function(t){return '('+t.x.toFixed(1)+'; '+t.y.toFixed(1)+')';}).join(', ')+'. Har bir kesishma alohida o‘lchangani uchun ikki barmoq ham aniq ajratiladi.';
+      } else {
+        var px=T.map(function(t){return t.x;}), py=T.map(function(t){return t.y;}), gh=0;
+        px.forEach(function(x,i){ py.forEach(function(y,j){ if(i===j) dot(x,y,'real'); else { dot(x,y,'ghost'); gh++; } }); });
+        out.innerHTML=T.length===1?':ik-info: Bitta barmoq: qator va ustun cho‘qqilari kesishgan joy — nuqta aniq. Yon chiziqlardagi to‘q sariq ustunlar — har bir elektrod signali.':':ik-ogoh: Ikki barmoq: 2 ta qator va 2 ta ustun «yondi» — kontroller <b>4 ta nomzod</b> nuqtani ko‘radi, ulardan '+gh+' tasi <b>soxta («arvoh»)</b>. Qaysilari haqiqiy — aniqlab bo‘lmaydi. Shu sababli multitach uchun o‘zaro sig‘im ishlatiladi.';
+      }
+    }
+    pad.addEventListener('click',function(e){
+      var b=pad.getBoundingClientRect(); var x=(e.clientX-b.left)/b.width*C, y=(e.clientY-b.top)/b.height*R;
+      if(T.length>=2) T=[]; T.push({x:x,y:y}); draw();
+    });
+    [].forEach.call(w.querySelectorAll('.m04-mb[data-m]'),function(b){ b.addEventListener('click',function(){ mode=b.getAttribute('data-m'); [].forEach.call(w.querySelectorAll('.m04-mb[data-m]'),function(x){x.classList.toggle('on',x===b);}); draw(); }); });
+    w.querySelector('.m04-clr').addEventListener('click',function(){ T=[]; draw(); });
+    draw();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin simulyatorda tekshiring"><script type="application/json">
+  [{"t":"Xususiy sig‘im, ikki barmoq diagonal","task":"<p>«Xususiy sig‘im» rejimida bir barmoqni chap yuqori, ikkinchisini o‘ng pastki burchakka qo‘ying.</p>","predict":{"q":"Kontroller nechta nomzod nuqtani ko‘radi?","o":["2","3","4","8"],"a":2},"result":"4 ta: 2 ta haqiqiy + 2 ta «arvoh».","why":"2 qator × 2 ustun = 4 kesishma. Faqat qator va ustun signallari bo‘lsa, qaysi juftlik haqiqiyligi noma’lum."},
+   {"t":"Xuddi shu holat, mutual rejim","task":"<p>Endi «O‘zaro sig‘im» rejimiga o‘ting.</p>","predict":{"q":"Natija?","o":["Yana 4 ta nuqta","Aniq 2 ta nuqta","Bitta nuqta","Hech narsa"],"a":1},"result":"Aniq 2 ta nuqta.","why":"Har bir kesishma alohida o‘lchanadi — sig‘im faqat barmoqlar ostida o‘zgaradi, «arvohlar» yo‘q."}]
+  </script></div>
+
+  <h3>Grafik planshet</h3>
+  <p>Professional planshetlarning ko‘pchiligi <b>elektromagnit rezonans</b> (EMR) prinsipida ishlaydi: planshet ostidagi antenna setkasi zaif elektromagnit maydon hosil qiladi, qalam ichidagi g‘altak-kondensator konturi shu maydondan energiya olib, javob signalini qaytaradi. Shu sababli bunday qalamga <b>batareya kerak emas</b>. Planshet qalamning o‘rnini (hatto sirtga tegmasdan «osilib turganini» ham), <b>bosim kuchini</b> (minglab darajada) va ba’zi modellarda <b>qiyaligini</b> aniqlaydi. Bosim chiziq qalinligi yoki shaffofligiga aylanadi — xuddi haqiqiy mo‘yqalamdek.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Ekransiz planshet</h4><p style="margin:0">Stolda yotadi, chizasiz — natija monitorda. Arzon va ergonomik, lekin «qo‘l — ekran» koordinatsiyasiga ko‘nikish kerak.</p></div>
+    <div class="card"><h4 style="margin-top:0">Ekranli planshet (pen display)</h4><p style="margin:0">To‘g‘ridan-to‘g‘ri ekranga chizasiz — tabiiy, lekin qimmatroq. Planshet-kompyuterlarning qalamlari ham shunga yaqin tajriba beradi.</p></div>
+  </div>
+
+  <h3>Skaner (qisqacha)</h3>
+  <p>Planshetli skanerda yorug‘lik manbai hujjatni yoritadi, qaytgan yorug‘lik <b>chiziqli sensor</b> (CCD yoki CIS) ga tushadi; sensor bir qatorni o‘qiydi, karetka siljiydi va keyingi qator o‘qiladi. Natija — piksellar matritsasi. Optik ruxsat, rang chuqurligi va raqamlashtirish jarayoni 5-ma’ruzada batafsil.</p>
+
+  <h3>Monitor: displey texnologiyalari</h3>
+  <p>Barcha zamonaviy displeylarda har bir piksel uchta <b>subpikseldan</b> (qizil, yashil, ko‘k) iborat; ularning yorqinligini o‘zgartirib, millionlab rang hosil qilinadi. Farq — yorug‘lik qayerdan kelishida.</p>
+  <figure class="fig">
+    <svg class="m04-svg" viewBox="0 0 720 240" role="img" aria-label="LCD va OLED qatlamlari">
+      <g font-size="12" text-anchor="middle">
+        <text class="t" x="180" y="20" font-weight="700">LCD (LED yoritgichli)</text>
+        <rect x="60" y="30" width="240" height="22" rx="4" fill="rgba(100,116,139,.25)" stroke="#64748B"/><text class="t" x="180" y="46">Qutblagich (old)</text>
+        <rect x="60" y="56" width="80" height="22" fill="rgba(220,38,38,.35)"/><rect x="140" y="56" width="80" height="22" fill="rgba(5,150,105,.35)"/><rect x="220" y="56" width="80" height="22" fill="rgba(37,99,235,.35)"/><text class="t" x="180" y="72">Rang filtrlari R G B</text>
+        <rect x="60" y="82" width="240" height="22" rx="4" fill="rgba(109,40,217,.18)" stroke="#7C3AED"/><text class="t" x="180" y="98">Suyuq kristall qatlami (yorug‘lik «klapani»)</text>
+        <rect x="60" y="108" width="240" height="22" rx="4" fill="rgba(100,116,139,.25)" stroke="#64748B"/><text class="t" x="180" y="124">Qutblagich (orqa)</text>
+        <rect x="60" y="134" width="240" height="28" rx="4" fill="rgba(251,191,36,.45)" stroke="#CA8A04"/><text class="t" x="180" y="153">Orqa yoritgich (LED) — doim yonadi</text>
+        <text class="m" x="180" y="185">Qora rang: kristallar yorug‘likni «yopadi»,</text><text class="m" x="180" y="201">lekin ozgina yorug‘lik o‘tib ketadi</text>
+        <text class="t" x="540" y="20" font-weight="700">OLED</text>
+        <rect x="420" y="30" width="240" height="22" rx="4" fill="rgba(100,116,139,.25)" stroke="#64748B"/><text class="t" x="540" y="46">Himoya shisha / qatlam</text>
+        <rect x="420" y="56" width="80" height="50" fill="rgba(220,38,38,.55)"/><rect x="500" y="56" width="80" height="50" fill="rgba(5,150,105,.55)"/><rect x="580" y="56" width="80" height="50" fill="rgba(37,99,235,.55)"/>
+        <text x="540" y="78" style="fill:#fff" font-weight="700">O‘zi nur sochuvchi</text><text x="540" y="96" style="fill:#fff">organik subpiksellar</text>
+        <rect x="420" y="110" width="240" height="26" rx="4" fill="rgba(100,116,139,.25)" stroke="#64748B"/><text class="t" x="540" y="128">Boshqaruv tranzistorlari (TFT)</text>
+        <text class="m" x="540" y="165">Orqa yoritgich yo‘q: qora piksel —</text><text class="m" x="540" y="181">o‘chirilgan piksel, haqiqiy qora</text>
+      </g>
+    </svg>
+    <figcaption><b>4.1-rasm.</b> LCD va OLED displeylarning soddalashtirilgan qatlam tuzilishi</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">4.3-jadval. Zamonaviy displey texnologiyalari (umumiy xususiyatlar)</div>
+  <table><thead><tr><th>Texnologiya</th><th>Yorug‘lik manbai</th><th>Afzalliklari</th><th>Kamchiliklari</th></tr></thead><tbody>
+    <tr><td><b>LCD (LED yoritgichli)</b></td><td>oq LED yoritgich + suyuq kristall</td><td>arzon, keng tarqalgan, uzoq xizmat</td><td>qora rang kulrangroq, kontrast cheklangan</td></tr>
+    <tr><td><b>QLED</b></td><td>LCD + kvant nuqtalari qatlami</td><td>yorqin va to‘yingan ranglar</td><td>baribir orqa yoritgichli LCD</td></tr>
+    <tr><td><b>Mini-LED</b></td><td>LCD + minglab mayda LED, ko‘p zonali mahalliy xiralashtirish</td><td>yuqori yorqinlik va kontrast, HDR</td><td>qimmatroq, yorqin obyekt atrofida «gal» (halo) bo‘lishi mumkin</td></tr>
+    <tr><td><b>OLED</b></td><td>har bir subpiksel o‘zi nur sochadi</td><td>haqiqiy qora, cheksiz kontrast, tez javob, yupqa va egiluvchan</td><td>statik tasvirda «kuyish» xavfi, yuqori yorqinlikda cheklovlar, narx</td></tr>
+    <tr><td><b>MicroLED</b></td><td>noorganik mikro-svetodiodlar (o‘zi nur sochadi)</td><td>OLED afzalliklari + yuqori yorqinlik va chidamlilik</td><td>hozircha juda qimmat, asosan katta displeylar va tajribaviy mahsulotlar</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Atamalar chalkashligi</span><p>Do‘konda «LED televizor» deb sotiladigan qurilma odatda <b>LED yoritgichli LCD</b>. «QLED» ham LCD oilasiga kiradi. Haqiqiy o‘zi nur sochuvchi texnologiyalar — OLED va MicroLED.</p></div>
+
+  <h3>Kalkulyator: piksel zichligi (PPI) va ko‘rish masofasi</h3>
+  <p>PPI = diagonal bo‘yicha piksellar soni ÷ diagonal (dyuym): <code>PPI = √(kenglik² + balandlik²) ÷ diagonal</code>. Inson ko‘zining aniqligi taxminan <b>1 yoy daqiqasi</b> deb olinsa, alohida piksellar ko‘rinmaydigan minimal masofa taxminan <code>3438 ÷ PPI</code> dyuymga teng (bu soddalashtirilgan baho; ko‘rish qobiliyati odamdan odamga farq qiladi).</p>
+
+  <div class="card" id="m04-ppi">
+    <style>
+      #m04-ppi .m04-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+      #m04-ppi label{display:block;font:600 .82rem var(--f-body);color:var(--muted);margin-bottom:3px}
+      #m04-ppi input,#m04-ppi select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit;box-sizing:border-box}
+      #m04-ppi .m04-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+      #m04-ppi .m04-k{padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+      #m04-ppi .m04-k b{display:block;font:800 1.3rem var(--f-mono);color:var(--accent)}
+      #m04-ppi .m04-k span{font-size:.82rem;color:var(--muted)}
+      #m04-ppi .m04-n{margin-top:10px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: PPI kalkulyatori</h4>
+    <div class="m04-g">
+      <div style="grid-column:1/-1"><label>Tayyor namuna</label><select class="m04-pre" aria-label="Namuna"><option value="">— o‘zim kiritaman —</option><option value="6.5,1080,2400">Smartfon 6,5″, 1080×2400</option><option value="15.6,1920,1080" selected>Noutbuk 15,6″, 1920×1080</option><option value="24,1920,1080">Monitor 24″, 1920×1080</option><option value="27,2560,1440">Monitor 27″, 2560×1440</option><option value="27,3840,2160">Monitor 27″, 3840×2160</option><option value="65,3840,2160">Televizor 65″, 3840×2160</option><option value="86,3840,2160">Interaktiv panel 86″, 3840×2160</option></select></div>
+      <div><label>Diagonal (dyuym)</label><input class="m04-d" type="number" min="1" max="200" step="0.1" value="15.6"></div>
+      <div><label>Kenglik (piksel)</label><input class="m04-w" type="number" min="100" max="10000" step="1" value="1920"></div>
+      <div><label>Balandlik (piksel)</label><input class="m04-h" type="number" min="100" max="10000" step="1" value="1080"></div>
+    </div>
+    <div class="m04-res">
+      <div class="m04-k"><b class="m04-o1">–</b><span>PPI (piksel/dyuym)</span></div>
+      <div class="m04-k"><b class="m04-o2">–</b><span>bitta piksel o‘lchami, mm</span></div>
+      <div class="m04-k"><b class="m04-o3">–</b><span>piksellar «yo‘qoladigan» masofa, sm</span></div>
+      <div class="m04-k"><b class="m04-o4">–</b><span>jami piksellar, million</span></div>
+    </div>
+    <div class="m04-n"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-ppi'); if(!w) return;
+    var d=w.querySelector('.m04-d'), x=w.querySelector('.m04-w'), y=w.querySelector('.m04-h'), pre=w.querySelector('.m04-pre');
+    function upd(){
+      var D=+d.value, W=+x.value, H=+y.value, n=w.querySelector('.m04-n');
+      if(!(D>0&&W>0&&H>0)){ n.innerHTML=':ik-ogoh: Musbat qiymatlar kiriting.'; return; }
+      var ppi=Math.sqrt(W*W+H*H)/D, mm=25.4/ppi, cm=3438/ppi*2.54;
+      w.querySelector('.m04-o1').textContent=Math.round(ppi);
+      w.querySelector('.m04-o2').textContent=mm.toFixed(3);
+      w.querySelector('.m04-o3').textContent=Math.round(cm);
+      w.querySelector('.m04-o4').textContent=(W*H/1e6).toFixed(2);
+      var t;
+      if(cm<35) t=':ik-telefon: Juda zich ekran: qo‘lda tutiladigan masofada ham piksellar ko‘rinmaydi — smartfonlar uchun xos.';
+      else if(cm<80) t=':ik-noutbuk: Stol yoki tizza masofasi (50–80 sm) uchun mos: matn silliq.';
+      else if(cm<200) t=':ik-kompyuter: Yaqindan qaralsa piksellar sezilishi mumkin; bunday ekranga odatda uzoqroqdan qaraladi.';
+      else t=':ik-bino: Katta ekran — auditoriya yoki xona masofasidan qarashga mo‘ljallangan; yaqindan piksellar ko‘rinadi.';
+      n.innerHTML=t;
+    }
+    pre.addEventListener('change',function(){ if(!pre.value) return; var v=pre.value.split(','); d.value=v[0]; x.value=v[1]; y.value=v[2]; upd(); });
+    [d,x,y].forEach(function(i){ i.addEventListener('input',function(){ pre.value=''; upd(); }); });
+    upd();
+  })();
+  </script>
+
+  <h3>Printer va rang modellari: nega ekran RGB, printer esa CMYK?</h3>
+  <p>Monitor <b>yorug‘lik chiqaradi</b>: qizil, yashil va ko‘k nurlar qo‘shilsa — oq hosil bo‘ladi (qo‘shiluvchi, <b>RGB</b> model). Printer esa oq qog‘ozga <b>bo‘yoq qo‘yadi</b>, bo‘yoq yorug‘likning bir qismini yutadi: havorang (Cyan), qirmizi (Magenta) va sariq (Yellow) qancha ko‘p bo‘lsa, shuncha qoraroq (ayiriluvchi, <b>CMY</b>). Toza qora va tejamkorlik uchun alohida qora (Key — <b>K</b>) qo‘shiladi. Shuning uchun ekrandagi yorqin ko‘k yoki yashil rang chop etilganda xiraroq chiqishi mumkin — CMYK qamrovi RGB nikidan tor.</p>
+
+  <div class="card" id="m04-rgb">
+    <style>
+      #m04-rgb .m04-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+      @media (max-width:600px){#m04-rgb .m04-g{grid-template-columns:1fr}}
+      #m04-rgb label{display:flex;justify-content:space-between;font:600 .85rem var(--f-body)}
+      #m04-rgb input[type=range]{width:100%}
+      #m04-rgb .m04-sw{height:110px;border-radius:14px;border:1px solid var(--line-2)}
+      #m04-rgb .m04-ink{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+      #m04-rgb .m04-ink div{border-radius:10px;padding:8px 6px;text-align:center;font:700 .85rem var(--f-mono);color:#111}
+      #m04-rgb .m04-ink small{display:block;font:400 .72rem var(--f-body)}
+    </style>
+    <h4 style="margin-top:0">:ik-rasm: RGB → CMYK aralashtirgich</h4>
+    <div class="m04-g">
+      <div>
+        <label><span style="color:#DC2626">R (qizil)</span><span class="m04-rv">255</span></label><input class="m04-r" type="range" min="0" max="255" value="255" style="accent-color:#DC2626" aria-label="Qizil">
+        <label><span style="color:#059669">G (yashil)</span><span class="m04-gv">140</span></label><input class="m04-gg" type="range" min="0" max="255" value="140" style="accent-color:#059669" aria-label="Yashil">
+        <label><span style="color:#2563EB">B (ko‘k)</span><span class="m04-bv">0</span></label><input class="m04-b" type="range" min="0" max="255" value="0" style="accent-color:#2563EB" aria-label="Ko‘k">
+      </div>
+      <div><div class="m04-sw"></div><div class="m04-ink"></div></div>
+    </div>
+    <p class="m04-t" style="margin:.6rem 0 0;font-size:.9rem"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-rgb'); if(!w) return;
+    var r=w.querySelector('.m04-r'), g=w.querySelector('.m04-gg'), b=w.querySelector('.m04-b');
+    function upd(){
+      var R=+r.value, G=+g.value, B=+b.value;
+      w.querySelector('.m04-rv').textContent=R; w.querySelector('.m04-gv').textContent=G; w.querySelector('.m04-bv').textContent=B;
+      w.querySelector('.m04-sw').style.background='rgb('+R+','+G+','+B+')';
+      var r1=R/255, g1=G/255, b1=B/255, K=1-Math.max(r1,g1,b1);
+      var Cc=K<1?(1-r1-K)/(1-K):0, M=K<1?(1-g1-K)/(1-K):0, Y=K<1?(1-b1-K)/(1-K):0;
+      var V=[['C',Cc,'#22D3EE','havorang'],['M',M,'#F472B6','qirmizi'],['Y',Y,'#FDE047','sariq'],['K',K,'#9CA3AF','qora']];
+      w.querySelector('.m04-ink').innerHTML=V.map(function(v){ return '<div style="background:'+v[2]+'">'+v[0]+' '+Math.round(v[1]*100)+'%<small>'+v[3]+'</small></div>'; }).join('');
+      var tot=Math.round((Cc+M+Y+K)*100);
+      w.querySelector('.m04-t').innerHTML='Ekranda: <code>rgb('+R+', '+G+', '+B+')</code>. Printer uchun taxminiy bo‘yoq ulushlari yuqorida (jami bo‘yoq qoplami ≈ '+tot+' %). '+(R+G+B===0?'Qora — faqat K bo‘yog‘i bilan: rangli siyohlar tejaladi.':(R===255&&G===255&&B===255?'Oq — bo‘yoq yo‘q: printer oq rangni qog‘ozning o‘zidan oladi!':''));
+    }
+    [r,g,b].forEach(function(x){ x.addEventListener('input',upd); }); upd();
+  })();
+  </script>
+  <p style="font-size:.88rem;color:var(--muted)">Bu — eng sodda formula. Haqiqiy chop etishda rang profillari (ICC) ishlatiladi, natija qog‘oz va bo‘yoqqa bog‘liq.</p>
+
+  <p>Printerlarning turlari va ishlash prinsiplari (matritsali, purkagichli, lazerli, termik) keyingi — 5-ma’ruzada «qutidan chiqariladi».</p>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 4.2-mavzu"><script type="application/json">
+  [{"s":"Rezistiv ekran qo‘lqop va oddiy qalam bilan ham ishlaydi.","a":true,"e":"U bosimga javob beradi, elektr o‘tkazuvchanlik shart emas."},
+   {"s":"OLED displeyda orqa yoritgich bor.","a":false,"e":"OLED subpiksellari o‘zi nur sochadi, shuning uchun qora rang haqiqiy qora."},
+   {"s":"QLED — LCD oilasiga kiradigan texnologiya.","a":true,"e":"QLED — orqa yoritgichli LCD + kvant nuqtalari qatlami."},
+   {"s":"EMR planshet qalamiga har doim batareya kerak.","a":false,"e":"EMR qalam energiyani planshet maydonidan oladi — batareyasiz ishlaydi."},
+   {"s":"Printerda oq rang alohida oq bo‘yoq bilan chop etiladi.","a":false,"e":"Oddiy printerda oq — qog‘ozning o‘z rangi; bo‘yoq qo‘yilmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Zamonaviy texnologiyalar" data-sub="4.3-mavzu">
+  <h2>Zamonaviy kiritish-chiqarish texnologiyalarining imkoniyatlari ko‘rib chiqiladi</h2>
+  <p class="lead-p">«Hey, ovozni pasaytir» — va televizor tinchlanadi. Telefonga qarab qo‘yasiz — u yuzingizni tanib, ochiladi. Bular endi fantastika emas, kundalik hayot. Kiritish-chiqarish texnologiyalari <b>tabiiy interfeyslar</b> tomon harakatlanmoqda: kompyuter insonning o‘z «tili»ni — ovoz, imo-ishora, nigohni tushunishni o‘rganmoqda.</p>
+
+  <div class="table-wrap"><div class="cap">4.4-jadval. Zamonaviy kiritish-chiqarish texnologiyalari (umumiy holat)</div>
+  <table><thead><tr><th>Texnologiya</th><th>Qanday ishlaydi</th><th>Qayerda ishlatiladi</th><th>Cheklovlar</th></tr></thead><tbody>
+    <tr><td><b>Ovozli kiritish</b></td><td>mikrofon massivi + nutqni tanish (ko‘pincha SI modeli)</td><td>ovozli yordamchilar, diktovka, avtomatik subtitr</td><td>shovqin, sheva, maxfiylik</td></tr>
+    <tr><td><b>Imo-ishora (gesture)</b></td><td>chuqurlik kamerasi yoki radar harakatni kuzatadi</td><td>o‘yinlar, kontaktsiz kiosk, avtomobil</td><td>aniqlik, charchoq</td></tr>
+    <tr><td><b>Ko‘z harakatini kuzatish</b></td><td>IR yoritgich + kamera qorachiq yo‘nalishini aniqlaydi</td><td>imkoniyati cheklangan foydalanuvchilar, VR, UX tadqiqot</td><td>kalibrlash talab qiladi</td></tr>
+    <tr><td><b>Biometriya</b></td><td>barmoq izi, yuz shakli (3D), ovoz</td><td>smartfon qulfi, to‘lov, kirish nazorati</td><td>shaxsiy ma’lumot himoyasi</td></tr>
+    <tr><td><b>AR/VR</b></td><td>har ko‘zga alohida displey, harakat datchiklari va kameralar (bosh va qo‘l kuzatish)</td><td>trenajyorlar, tibbiyot, arxitektura, ta’lim</td><td>narx, bosh aylanishi, og‘irlik</td></tr>
+    <tr><td><b>Haptika</b></td><td>vibromotorlar, kuch qaytaruvchi mexanizmlar</td><td>smartfon, geympad, jarrohlik simulyatorlari</td><td>murakkab sezgilarni berish qiyin</td></tr>
+    <tr><td><b>Elektron siyoh (e-ink)</b></td><td>zaryadlangan pigment zarralari; tasvir saqlanganda deyarli quvvat sarflamaydi</td><td>elektron kitob, narx yorliqlari, belgilar</td><td>sekin yangilanadi, rang cheklangan</td></tr>
+    <tr><td><b>Egiluvchan va buklanuvchi ekranlar</b></td><td>egiluvchan asosdagi OLED</td><td>buklanuvchi smartfonlar</td><td>bukilish joyi chidamliligi, narx</td></tr>
+    <tr><td><b>SI yordamida tasvir/ovozga ishlov</b></td><td>qurilma ichidagi NPU real vaqtda ishlov beradi</td><td>shovqinni o‘chirish, fonni xiralashtirish, avtokadrlash</td><td>quvvat sarfi, sun’iy ko‘rinish</td></tr>
+    <tr><td><b>Miya-kompyuter interfeysi</b></td><td>miya faolligi signallarini o‘qish</td><td>asosan tibbiy tadqiqotlar va reabilitatsiya</td><td>tajriba bosqichida, axloqiy masalalar</td></tr>
+  </tbody></table></div>
+
+  <div class="hayot">
+    <div><span class="e">:ik-mikrofon:</span><b>Ovozli subtitr</b>Onlayn darslarda nutq avtomatik matnga aylanadi — eshitishda muammosi bor talabalar uchun katta yordam.</div>
+    <div><span class="e">:ik-qulf:</span><b>Biometrik kirish</b>Yotoqxona yoki laboratoriya eshigi — karta o‘rniga yuz yoki barmoq izi.</div>
+    <div><span class="e">:ik-koz:</span><b>VR laboratoriya</b>Qimmat yoki xavfli tajribani (masalan, kimyoviy reaksiya) virtual muhitda bajarish.</div>
+  </div>
+
+  <div class="callout tip"><span class="ct">Mutaxassis nuqtai nazari</span><p>Yangi interfeysni tanlashda «qiziqarli»likka emas, <b>vazifa, foydalanuvchi va muhit</b>ga qarang: shovqinli sexda ovozli boshqaruv yomon ishlaydi; qo‘lqopdagi ishchiga sig‘imli ekran yaramaydi; shaxsiy ma’lumot bilan ishlovchi biometrik tizim himoya talablariga javob berishi shart (14-ma’ruza).</p></div>
+
+  <div class="w-match" data-title="Vaziyat va eng mos texnologiya"><script type="application/json">
+  [["Qo‘llari band jarrohning tasvirlarni varaqlashi","Ovoz yoki kontaktsiz imo-ishora"],["Qo‘l harakati cheklangan foydalanuvchining kompyuterni boshqarishi","Ko‘z harakatini kuzatish"],["Do‘kon javonidagi tez-tez o‘zgaradigan narx yorliqlari","Elektron siyoh (e-ink)"],["Smartfonda xabar kelganini ovozsiz bildirish","Haptika (tebranish)"],["Bo‘lajak uchuvchilar mashg‘uloti","VR trenajyor"],["Qishda qo‘lqop bilan ishlatiladigan sanoat paneli","Rezistiv sensorli ekran"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 4.3-mavzu"><script type="application/json">
+  [{"s":"E-ink ekran tasvir o‘zgarmaganda deyarli quvvat sarflamaydi.","a":true,"e":"Shu sababli elektron kitoblar haftalab zaryadsiz ishlaydi."},
+   {"s":"Miya-kompyuter interfeyslari bugun barcha ofislarda klaviatura o‘rnini egallagan.","a":false,"e":"Ular asosan tadqiqot va tibbiy reabilitatsiya bosqichida."},
+   {"s":"Videoaloqada fonni xiralashtirish ko‘pincha sun’iy intellekt yordamida bajariladi.","a":true,"e":"Model odam siluetini fondan ajratadi; zamonaviy qurilmalarda bu NPU da bajarilishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>Aslida</th></tr></thead><tbody>
+    <tr><td>«LED televizor — OLED bilan bir xil»</td><td>«LED TV» odatda LED yoritgichli LCD; OLED da yoritgich umuman yo‘q.</td></tr>
+    <tr><td>«Katta diagonal — demak, tiniqroq»</td><td>Tiniqlik PPI ga bog‘liq: 86″ 4K panelning PPI si 27″ 4K monitornikidan bir necha barobar past.</td></tr>
+    <tr><td>«Sig‘imli ekran barmoq bosimini o‘lchaydi»</td><td>Oddiy sig‘imli ekran sig‘im o‘zgarishini sezadi, bosimni emas; bosim uchun alohida sensor yoki aktiv qalam kerak.</td></tr>
+    <tr><td>«Ekranda qanday ko‘rinsa, qog‘ozda ham shunday chiqadi»</td><td>RGB va CMYK qamrovi turlicha; chop etishdan oldin rangni tekshirish (soft proof) kerak.</td></tr>
+    <tr><td>«Sensorli ekran ishlamasa — buzilgan»</td><td>Avval qo‘lqop, namlik, himoya plyonkasi, iflos ekran yoki drayver/kalibrlashni tekshiring.</td></tr>
+    <tr><td>«Grafik planshet — bu oddiy sichqoncha almashtiruvchisi»</td><td>Planshet bosim va qiyalikni ham uzatadi — bu chizish uchun yangi «o‘lchov».</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Kiritish — fizik kattalik → raqam; chiqarish — raqam → yorug‘lik, tovush, bo‘yoq, tebranish.</li>
+    <li>Rezistiv — bosim, sig‘imli — elektr sig‘im; multitach uchun o‘zaro sig‘im setkasi.</li>
+    <li>EMR planshet: qalam batareyasiz, bosim va qiyalik.</li>
+    <li>LCD (QLED, Mini-LED) — yoritgich + kristall; OLED, MicroLED — o‘zi nur sochadi.</li>
+    <li>PPI = √(W² + H²) ÷ diagonal; piksel ko‘rinmaydigan masofa ≈ 3438 ÷ PPI dyuym.</li>
+    <li>Ekran — RGB (qo‘shiluvchi), printer — CMYK (ayiriluvchi).</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Smartfon</b>PCAP sensor, OLED ekran, haptika, yuz bilan ochish — bir qurilmada beshta I/O texnologiya.</div>
+    <div><span class="e">:ik-talaba:</span><b>Auditoriya</b>86″ panel yaqinidan «donador», lekin oxirgi qatordan tiniq ko‘rinadi — PPI va masofa.</div>
+    <div><span class="e">:ik-hujjat:</span><b>Bosmaxona</b>Dizayner faylni CMYK ga o‘tkazmasa, chop etilgan ranglar xiralashadi.</div>
+  </div>
+  <div class="w-order" data-title="LCD da yorug‘lik yo‘li" data-desc="LED yoritgichdan ko‘zingizgacha yorug‘lik o‘tadigan qatlamlarni tartiblang."><script type="application/json">
+  ["Orqa LED yoritgich","Orqa qutblagich","Suyuq kristall qatlami","Rang filtrlari (R, G, B)","Old qutblagich","Foydalanuvchi ko‘zi"]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Xususiy sig‘im (self) usuli ikki barmoqda «arvoh» nuqtalar beradi.","a":true,"e":"Faqat qator va ustun signallari bo‘lgani uchun 4 ta nomzod paydo bo‘ladi."},
+   {"s":"27″ 4K monitorning PPI si 27″ QHD monitornikidan katta.","a":true,"e":"Bir xil diagonalda piksellar ko‘proq — zichlik yuqori (≈163 va ≈109)."},
+   {"s":"Mini-LED — OLED ning boshqacha nomi.","a":false,"e":"Mini-LED — ko‘p zonali yoritgichli LCD."},
+   {"s":"CMYK dagi K — qora bo‘yoq.","a":true,"e":"Key (asosiy) — toza qora va bo‘yoq tejash uchun."},
+   {"s":"3D-skaner — chiqarish qurilmasi.","a":false,"e":"3D-skaner jismni raqamli modelga aylantiradi — kiritish qurilmasi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="4-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Kiritish qurilmasining asosiy vazifasi qaysi?","o":["Fizik kattalikni raqamli signalga aylantirish","Raqamli ma’lumotni bo‘yoqqa aylantirish","Ma’lumotni uzoq muddat saqlash","Kompyuterni elektr bilan ta’minlash"],"a":0,"e":"Analog-raqamli o‘zgartirish."},
+   {"q":"Smartfonlarda multitachni ta’minlovchi asosiy texnologiya qaysi?","o":["Proyeksion sig‘imli (o‘zaro sig‘im)","Rezistiv","Sirt akustik to‘lqin","Magnit lenta"],"a":0,"e":"Har bir kesishma alohida o‘lchanadi — bir nechta barmoq aniq ajratiladi."},
+   {"q":"Qaysi sensorli ekran qo‘lqop bilan bemalol ishlaydi?","o":["Rezistiv","Oddiy sig‘imli","Faqat OLED","Hech biri"],"a":0,"e":"Rezistiv ekran bosimga javob beradi."},
+   {"q":"EMR grafik planshet qalami haqida to‘g‘ri gap?","o":["Energiyani planshet maydonidan oladi, batareyasiz ishlashi mumkin","Faqat Bluetooth orqali ishlaydi","Faqat ekranga tekkanda o‘rni aniqlanadi","Bosimni sezmaydi"],"a":0,"e":"Qalamdagi rezonans konturi planshet maydoniga javob beradi."},
+   {"q":"Qaysi displeyda qora rang o‘chirilgan piksel hisobiga «haqiqiy qora» bo‘ladi?","o":["OLED","LCD (LED yoritgichli)","QLED","Mini-LED"],"a":0,"e":"OLED da yoritgich yo‘q — piksel o‘chsa, yorug‘lik ham yo‘q."},
+   {"q":"24″ monitor, 1920×1080. PPI taxminan qancha?","o":["≈92","≈141","≈220","≈46"],"a":0,"e":"√(1920² + 1080²) ≈ 2203 ÷ 24 ≈ 92."},
+   {"q":"Monitor qaysi rang modelida ishlaydi?","o":["RGB — qo‘shiluvchi","CMYK — ayiriluvchi","Faqat oq-qora","HSL — bosmaxona modeli"],"a":0,"e":"Ekran yorug‘lik chiqaradi: R + G + B = oq."},
+   {"q":"«Mini-LED» texnologiyasining mohiyati nima?","o":["Ko‘p zonali mayda LED yoritgichli LCD","O‘zi nur sochuvchi organik piksellar","Elektron siyoh","Proyeksion tasvir"],"a":0,"e":"Mahalliy xiralashtirish kontrastni oshiradi."},
+   {"q":"Qo‘llari band holatda ishlaydigan foydalanuvchi uchun qaysi kiritish usuli eng mos?","o":["Ovozli boshqaruv","Mexanik klaviatura","Grafik planshet","Rezistiv ekran"],"a":0,"e":"Ovoz — qo‘l ishlatilmaydigan tabiiy interfeys."},
+   {"q":"Narx yorliqlari va elektron kitoblarda deyarli quvvat sarflamaydigan ekran turi qaysi?","o":["Elektron siyoh (e-ink)","OLED","Mini-LED","CRT"],"a":0,"e":"E-ink tasvirni saqlash uchun energiya talab qilmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kiritish va chiqarish qurilmalarini ta’riflang va misollar keltiring.</summary><p>Kiritish — fizik kattalikni raqamga aylantiradi (klaviatura, skaner, mikrofon, kamera); chiqarish — raqamni inson qabul qiladigan shaklga aylantiradi (monitor, printer, proyektor, karnay).</p></details>
+    <details class="qa"><summary>Kiritish-chiqarish qurilmalarining qo‘llanish sohalariga misollar keltiring.</summary><p>Savdo (shtrix-kod, POS-terminal), ta’lim (interaktiv panel, proyektor), tibbiyot (sensorli monitor, VR simulyator), dizayn (grafik planshet, rangli printer), xavfsizlik (biometrik skaner).</p></details>
+    <details class="qa"><summary>Rezistiv va sig‘imli sensorli ekranlarning farqi nimada?</summary><p>Rezistiv bosimga javob beradi, har qanday predmet bilan ishlaydi, odatda bitta nuqta; sig‘imli elektr sig‘im o‘zgarishini sezadi, yengil teginish va multitachni qo‘llaydi, oddiy qo‘lqop bilan ishlamaydi.</p></details>
+    <details class="qa"><summary>Nima uchun o‘zaro sig‘im usuli multitach uchun xususiy sig‘imdan yaxshi?</summary><p>U har bir qator-ustun kesishmasini alohida o‘lchaydi; xususiy sig‘imda faqat qator va ustunlar o‘lchangani uchun ikki barmoqda soxta («arvoh») nuqtalar paydo bo‘ladi.</p></details>
+    <details class="qa"><summary>Grafik planshet qanday ishlaydi va uning asosiy ko‘rsatkichlari qaysilar?</summary><p>EMR planshet antenna setkasi maydon hosil qiladi, qalam konturi javob beradi; o‘rin, bosim va qiyalik aniqlanadi. Ko‘rsatkichlar: bosim darajalari, ish maydoni, aniqlik, ekranli/ekransiz.</p></details>
+    <details class="qa"><summary>LCD displeyning qatlamlarini sanang.</summary><p>Orqa LED yoritgich, orqa qutblagich, suyuq kristall qatlami (TFT boshqaruvi bilan), rang filtrlari, old qutblagich.</p></details>
+    <details class="qa"><summary>LCD, QLED, Mini-LED va OLED ni solishtiring.</summary><p>LCD — yoritgich + kristall, arzon; QLED — LCD + kvant nuqtalari, yorqin ranglar; Mini-LED — ko‘p zonali yoritgich, yuqori kontrast; OLED — o‘zi nur sochadi, haqiqiy qora, lekin «kuyish» xavfi va narx.</p></details>
+    <details class="qa"><summary>PPI qanday hisoblanadi va nimaga ta’sir qiladi?</summary><p>PPI = √(kenglik² + balandlik²) ÷ diagonal. Yuqori PPI — tiniq tasvir, piksellar yaqindan ham ko‘rinmaydi.</p></details>
+    <details class="qa"><summary>RGB va CMYK modellarining farqi nimada?</summary><p>RGB — yorug‘lik qo‘shiladigan model (ekran), CMYK — bo‘yoq yorug‘likni yutadigan model (printer); CMYK qamrovi tor, shuning uchun ba’zi ekran ranglari chop etilmaydi.</p></details>
+    <details class="qa"><summary>Zamonaviy kiritish-chiqarish texnologiyalaridan to‘rttasini qo‘llanish misoli bilan ayting.</summary><p>Ovozli kiritish (subtitr), biometriya (smartfon qulfi), AR/VR (trenajyor), haptika (tebranish), e-ink (narx yorliqlari), ko‘z harakatini kuzatish (imkoniyati cheklanganlar uchun).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Monitor va displey texnologiyalari: LCD, LED, OLED, QLED va Mini-LED»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi displey texnologiyasining ishlash prinsipini qatlamlar sxemasi bilan tasvirlang (o‘z chizmangiz).</li>
+    <li>Shu texnologiyani qolgan to‘rttasi bilan solishtiruvchi jadval tuzing: yorug‘lik manbai, kontrast, yorqinlik, rang, javob vaqti, energiya, narx, xizmat muddati (umumiy baholarda).</li>
+    <li>Darsdagi PPI kalkulyatori yordamida variantingizdagi qurilma uchun PPI va tavsiya etilgan ko‘rish masofasini hisoblang va xulosa qiling.</li>
+    <li>Shu texnologiya qaysi vazifa uchun eng mos va qaysi uchun mos emasligini 5–6 gap bilan asoslang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["IPS LCD — ofis monitori 24″, 1920×1080","VA LCD — o‘yin monitori 27″, 2560×1440","TN LCD — arzon monitor 21,5″, 1920×1080","OLED — smartfon 6,5″, 1080×2400","OLED — televizor 55″, 3840×2160","QLED — televizor 65″, 3840×2160","Mini-LED — noutbuk ekrani 16″, 3456×2234","Mini-LED — dizayner monitori 32″, 3840×2160","LCD — interaktiv panel 75″, 3840×2160","LCD — interaktiv panel 86″, 3840×2160","OLED — noutbuk ekrani 14″, 2880×1800","MicroLED — katta displey devori (umumiy tahlil, 4K, 110″)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ishlash prinsipi va qatlamlar sxemasi to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Solishtirma jadval to‘liq va asosli</td><td>2</td></tr>
+    <tr><td>PPI va ko‘rish masofasi to‘g‘ri hisoblangan</td><td>1</td></tr>
+    <tr><td>Qo‘llanish bo‘yicha xulosa va manbalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>I/O mohiyati</b>Kiritish: fizika → raqam; chiqarish: raqam → fizika.</div>
+    <div><b>Sensorli ekranlar</b>Rezistiv — bosim; sig‘imli — sig‘im; IR va SAW — katta ekranlar.</div>
+    <div><b>Multitach</b>O‘zaro sig‘im har bir kesishmani o‘lchaydi — «arvoh»lar yo‘q.</div>
+    <div><b>Planshet</b>EMR: batareyasiz qalam, bosim va qiyalik.</div>
+    <div><b>Displeylar</b>LCD/QLED/Mini-LED — yoritgichli; OLED/MicroLED — o‘zi nur sochadi.</div>
+    <div><b>PPI</b>Tiniqlik diagonal emas, piksel zichligi va masofaga bog‘liq.</div>
+    <div><b>RGB va CMYK</b>Ekran nur qo‘shadi, printer nurni yutadi.</div>
+    <div><b>Kelajak</b>Ovoz, nigoh, imo-ishora, biometriya, AR/VR, haptika — tabiiy interfeyslar.</div>
+  </div>
+</section>

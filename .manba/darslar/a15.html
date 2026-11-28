@@ -1,0 +1,493 @@
+<!--meta
+{
+  "lead": "Ma’ruzada videokonferensiyaning texnik va dasturiy qismlarini o‘rgandingiz. Bugun — «efirdan oldingi test-drayv»: mikrofon, kamera, quloqchin va tarmoqni Windows hamda Zoom / Google Meet / Microsoft Teams’da <b>aniq yo‘llar</b> bo‘yicha sozlaysiz, «Pre-flight» simulyatorida qurilmalar to‘plamini 90+ ballga olib chiqasiz va gibrid auditoriya uchun to‘plam yig‘asiz.",
+  "goals": [
+    "Windows 10/11 da mikrofon, dinamik va kamerani tanlash, sinash va maxfiylik ruxsatlarini sozlay olasiz",
+    "Zoom, Google Meet va Teams’da audio-video sozlamalarini topib, test qo‘ng‘iroq/test uchrashuvini o‘tkaza olasiz",
+    "aks-sado, past ovoz, «sizni eshitmayapmiz», qora kamera kabi muammolarning sababini aniqlay olasiz",
+    "yoritish, kamera burchagi va fonni videomuloqot talablariga moslashtira olasiz",
+    "tarmoq tezligi va barqarorligini baholab, sim yoki Wi‑Fi tanlovini asoslay olasiz",
+    "gibrid (auditoriya + onlayn) uchrashuv uchun texnik vositalar to‘plamini tanlay olasiz"
+  ],
+  "z": "Efirdan oldin — test-drayv",
+  "pyto": "Muhim uchrashuvdan <b>10 daqiqa oldin</b> test qiling, 1 daqiqa oldin emas. Zanjir qoidasi: <b>qurilma → Windows → ilova → tarmoq</b>. Ovoz yo‘q bo‘lsa, shu tartibda tekshiring — 80% muammo birinchi ikki halqada :ik-mikrofon:"
+}
+-->
+<div class="hook"><b class="q">«Sizni eshitmayapmiz!» — nega aynan himoya kuni?</b><p>Kurs ishi himoyasi Zoom’da. Siz slaydni ochdingiz, gapira boshladingiz… chatda esa «Ovoz yo‘q», «Kamerangiz qora» degan xabarlar. Keyin ma’lum bo‘ladi: Windows yangilanishdan so‘ng maxfiylik sozlamasi mikrofonni ilovalarga bermagan, Zoom esa veb-kameraning 2 metr narida turgan mikrofonini tanlagan edi. Bunday holatlarning deyarli barchasini <b>5 daqiqalik tekshiruv</b> oldini oladi. Bugun o‘sha tekshiruvni qo‘lingiz «yodlab olguncha» bajaramiz — avval haqiqiy kompyuterda, keyin simulyatorda.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Garnitura (headset)","d":"Quloqchin va mikrofon bitta qurilmada. Mikrofon og‘izga yaqin bo‘lgani uchun ovoz toza, aks-sado deyarli yo‘q."},
+   {"t":"Aks-sado (echo)","d":"Suhbatdosh ovozi sizning dinamikingizdan chiqib, mikrofoningizga qayta tushadi va unga qaytib boradi. Davosi — quloqchin va aks-sadoni bekor qilish (AEC)."},
+   {"t":"Shovqinni bostirish (noise suppression)","d":"Ilova fon shovqinini (fen, klaviatura, ko‘cha) algoritm bilan kamaytiradi. Zoom, Meet, Teams’da darajalari bor."},
+   {"t":"Kontr-yorug‘ (backlight)","d":"Yorug‘lik manbai (deraza) sizning orqangizda. Kamera fonni ko‘rsatadi, yuzingiz qorong‘i siluetga aylanadi."},
+   {"t":"Upload (yuklash tezligi)","d":"Kompyuterdan Internetga ketayotgan ma’lumot tezligi. Sizning videongiz va ovozingiz aynan upload orqali ketadi."},
+   {"t":"Kechikish va jitter","d":"Kechikish (latency) — paket yetib borish vaqti (ms). Jitter — shu vaqtning tebranishi. Jitter katta bo‘lsa, ovoz «robotga» aylanadi."},
+   {"t":"Standart aloqa qurilmasi","d":"Windows’dagi alohida rol (Default Communication Device): qo‘ng‘iroq ilovalari aynan shu qurilmani ishlatishi mumkin."},
+   {"t":"Test uchrashuv","d":"Haqiqiy suhbatdan oldingi sinov: Zoom — zoom.us/test, Meet — «Check your audio and video», Teams — «Make a test call»."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Videokonferensiyada ovoz va tasvir <b>zanjir</b> bo‘ylab yuradi. Har bir halqa o‘zicha «o‘chiq» bo‘lishi mumkin — shuning uchun muammoni chap tomondan o‘ngga qarab qidiramiz.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 170" role="img" aria-label="Videokonferensiya signal zanjiri" style="width:100%;height:auto">
+      <defs><marker id="a15-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="svg-accent" fill="currentColor"/></marker></defs>
+      <g font-size="13" text-anchor="middle">
+        <rect x="8" y="40" width="120" height="70" rx="12" class="svg-surface svg-stroke" fill="none" stroke="currentColor"/>
+        <text x="68" y="68" class="svg-text" fill="currentColor" font-weight="700">1. Qurilma</text><text x="68" y="90" class="svg-muted" fill="currentColor">mikrofon, kamera</text>
+        <rect x="158" y="40" width="130" height="70" rx="12" class="svg-surface svg-stroke" fill="none" stroke="currentColor"/>
+        <text x="223" y="68" class="svg-text" fill="currentColor" font-weight="700">2. Ulanish</text><text x="223" y="90" class="svg-muted" fill="currentColor">USB, 3.5 mm, BT</text>
+        <rect x="318" y="40" width="130" height="70" rx="12" class="svg-surface svg-stroke" fill="none" stroke="currentColor"/>
+        <text x="383" y="68" class="svg-text" fill="currentColor" font-weight="700">3. Windows</text><text x="383" y="90" class="svg-muted" fill="currentColor">drayver, ruxsat</text>
+        <rect x="478" y="40" width="130" height="70" rx="12" class="svg-surface svg-stroke" fill="none" stroke="currentColor"/>
+        <text x="543" y="68" class="svg-text" fill="currentColor" font-weight="700">4. Ilova</text><text x="543" y="90" class="svg-muted" fill="currentColor">tanlov, filtrlar</text>
+        <rect x="638" y="40" width="114" height="70" rx="12" class="svg-surface svg-stroke" fill="none" stroke="currentColor"/>
+        <text x="695" y="68" class="svg-text" fill="currentColor" font-weight="700">5. Tarmoq</text><text x="695" y="90" class="svg-muted" fill="currentColor">upload, jitter</text>
+      </g>
+      <g stroke="currentColor" class="svg-accent" stroke-width="2.5" fill="none" marker-end="url(#a15-ar)">
+        <line x1="130" y1="75" x2="154" y2="75"/><line x1="290" y1="75" x2="314" y2="75"/><line x1="450" y1="75" x2="474" y2="75"/><line x1="610" y1="75" x2="634" y2="75"/>
+      </g>
+      <text x="380" y="150" text-anchor="middle" font-size="13" class="svg-muted" fill="currentColor">Muammo qidirish yo‘nalishi: chapdan o‘ngga. Bitta halqa uzilsa — butun zanjir jim.</text>
+    </svg>
+    <figcaption>15.1-rasm. Ovoz va tasvirning «qurilmadan suhbatdoshgacha» yo‘li</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">15.1-jadval. Uchta platformada sozlamalar qayerda?</div>
+  <table><thead><tr><th>Amal</th><th>Zoom (ish stoli ilovasi)</th><th>Google Meet (brauzer)</th><th>Microsoft Teams</th></tr></thead><tbody>
+    <tr><td>Sozlamalarni ochish</td><td>Profil rasmi yoki tishli g‘ildirak → <b>Settings</b></td><td>⋮ (More options) → <b>Settings</b></td><td>… (Settings and more) → <b>Settings</b> → <b>Devices</b></td></tr>
+    <tr><td>Uchrashuvdan oldin sinov</td><td><code>zoom.us/test</code> — test uchrashuv</td><td>Kirish oynasida <b>Check your audio and video</b></td><td><b>Make a test call</b> (Devices bo‘limida)</td></tr>
+    <tr><td>Mikrofon / dinamik tanlash</td><td>Settings → <b>Audio</b> (Test Speaker, Test Mic)</td><td>Settings → <b>Audio</b></td><td>Devices → Audio devices</td></tr>
+    <tr><td>Shovqinni bostirish</td><td>Audio bo‘limidagi fon shovqinini bostirish darajasi</td><td>Audio → Noise cancellation (hisob turiga bog‘liq)</td><td>Noise suppression (Auto / High / Low / Off)</td></tr>
+    <tr><td>Kamera va tasvir</td><td>Settings → <b>Video</b> (HD, oynadek aks ettirish, kam yorug‘likka moslash)</td><td>Settings → <b>Video</b> (yuborish/qabul qilish aniqligi)</td><td>Devices → Camera (preview)</td></tr>
+    <tr><td>Fon</td><td>Background &amp; Effects</td><td>Apply visual effects</td><td>Background effects</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><b>Eslatma.</b> Ilovalar tez-tez yangilanadi, menyu nomlari biroz o‘zgarishi mumkin. Mantiq esa doim bir xil: <i>qurilmani tanlash → sinash → filtrlar → tasvir → sinov uchrashuvi</i>.</div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Zoom’da mikrofon tanlangan bo‘lsa, Windows maxfiylik sozlamalari ahamiyatsiz.","a":false,"e":"Windows mikrofonga ruxsat bermasa, ilova umuman signal ololmaydi — zanjirning 3-halqasi uzilgan."},
+   {"s":"Noutbuk dinamiklari va ichki mikrofon bilan gaplashganda aks-sado xavfi ortadi.","a":true,"e":"Dinamikdan chiqqan ovoz mikrofonga qaytib tushadi. Quloqchin bu halqani uzadi."},
+   {"s":"Videoning sifati ko‘proq download tezligiga bog‘liq, upload muhim emas.","a":false,"e":"Sizning tasviringiz va ovozingiz upload orqali ketadi. Uy internetida upload ko‘pincha download dan ancha kichik."},
+   {"s":"Deraza orqangizda bo‘lsa, kamera yuzingizni qorong‘i ko‘rsatadi.","a":true,"e":"Kamera avtomatik ekspozitsiyasi yorqin fonga moslashadi — yuz siluetga aylanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Laboratoriya ishi" data-sub="15.1-mavzu">
+  <h2>Videokonferensiya texnik vositalarini sozlash</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Kompyuterdagi audio-video qurilmalarni Windows va videokonferensiya ilovalarida to‘g‘ri tanlash, sinash va sozlash; sifatga ta’sir qiluvchi omillarni (aks-sado, shovqin, yoritish, tarmoq) aniqlab bartaraf etish; sozlash natijasini hujjatlashtirish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><p>Windows 10/11 li kompyuter yoki noutbuk; ichki yoki USB veb-kamera; mikrofon yoki garnitura; quloqchin; Internet. Dasturlar: Zoom ish stoli ilovasi, Google Meet (Chrome/Edge brauzer), Microsoft Teams (ixtiyoriy). Tezlikni o‘lchash sayti (masalan, speedtest.net). Smartfon — ikkinchi ishtirokchi sifatida.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik va odob.</b> Sinov uchrashuvlariga faqat guruhdoshlaringizni taklif qiling, havolani ochiq chatlarga tashlamang. Skrinshotlarda boshqa odamlarning yuzi va ismi bo‘lsa — rozilik oling yoki xiralashtiring.</div>
+
+  <h3>Namunaviy topshiriq 1. Windows’da mikrofon va dinamikni tayyorlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Qurilmani ulang va Windows ko‘rishini tekshiring</div><p>Garniturani USB portga (yoki 3.5 mm uyaga) ulang. Windows 11: <b>Sozlamalar (Win+I) → Tizim (System) → Ovoz (Sound)</b>. «Chiqish (Output)» va «Kiritish (Input)» ro‘yxatlarida yangi qurilma paydo bo‘lishi kerak. Windows 10’da yo‘l: <b>Settings → System → Sound</b>.</p></li>
+    <li><div class="st-title">Kiritish qurilmasini tanlang va sinang</div><p>«Kiritish» bo‘limida garnitura mikrofonini tanlang, ustiga bosing → <b>Kiritish ovoz balandligi (Input volume)</b>ni 70–85 atrofiga qo‘ying → <b>Mikrofonni sinash (Test your microphone)</b> → odatiy ovozda 5 soniya gapiring. Ko‘k indikator gapirganda o‘rtagacha chiqsin, «qizil zonaga» urilmasin.</p></li>
+    <li><div class="st-title">Maxfiylik ruxsatini tekshiring</div><p>Windows 11: <b>Sozlamalar → Maxfiylik va xavfsizlik (Privacy &amp; security) → Mikrofon</b>: «Mikrofonga kirish», «Ilovalarga mikrofonga kirishga ruxsat berish» va <b>«Ish stoli ilovalariga mikrofonga kirishga ruxsat berish»</b> yoqilgan bo‘lsin (Zoom va Teams — ish stoli ilovalari). Xuddi shuni <b>Kamera</b> bo‘limida ham bajaring. Windows 10: <b>Settings → Privacy → Microphone / Camera</b>.</p></li>
+    <li><div class="st-title">Klassik oyna: standart va aloqa qurilmasi</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mmsys.cpl</code> → <b>Recording (Запись)</b> yorlig‘i. Garnitura mikrofonini o‘ng tugma bilan bosing → <b>Set as Default Device</b> va <b>Set as Default Communication Device</b>. <b>Communications</b> yorlig‘ida qo‘ng‘iroq paytida boshqa ovozlarni pasaytirish tanlovi bor — musiqa fonda qolsa, foydali.</p></li>
+    <li><div class="st-title">«O‘zingizni eshitib» ko‘ring</div><p>Recording → mikrofon → <b>Properties → Listen</b> → «Listen to this device» belgisini vaqtincha qo‘ying: quloqchinda o‘z ovozingizni eshitasiz (tembr, shovqin, «xirillash» bor-yo‘qligi). Tekshirgach, belgini <b>albatta olib tashlang</b>.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Win+R — tezkor buyruqlar</span></div><pre>mmsys.cpl                  ← Ovoz (Sound) klassik oynasi
+ms-settings:sound          ← Sozlamalar → Tizim → Ovoz
+ms-settings:privacy-microphone   ← Mikrofon maxfiylik ruxsatlari
+ms-settings:privacy-webcam       ← Kamera maxfiylik ruxsatlari
+devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa)</pre></div>
+
+  <h3>Namunaviy topshiriq 2. Kamera, yoritish va kadr</h3>
+  <ol class="steps">
+    <li><div class="st-title">Kamerani oldindan ko‘ring</div><p>Windows 11: <b>Sozlamalar → Bluetooth va qurilmalar (Bluetooth &amp; devices) → Kameralar (Cameras)</b> → kamerangizni tanlang: oldindan ko‘rish oynasi, yorqinlik (Brightness) va kontrast (Contrast) slayderlari chiqadi. Ba’zi NPU li yangi noutbuklarda shu yerda fonni xiralashtirish kabi «Studio» effektlari ham bor. Windows 10’da «Camera» ilovasidan foydalaning.</p></li>
+    <li><div class="st-title">Yorug‘likni old tomonga oling</div><p>Asosiy yorug‘lik manbai (deraza, stol chirog‘i) <b>yuzingizga qarab</b> tursin, orqangizda emas. Kechqurun stol chirog‘ini monitorning orqasiga, yuzingizga qaratib qo‘ying — yuz bir tekis yoritiladi.</p></li>
+    <li><div class="st-title">Kamera — ko‘z darajasida</div><p>Noutbukni 2–3 ta kitob ustiga qo‘ying: kamera ko‘z chizig‘ida bo‘lsin. Kadrda bosh tepasida kaft kengligicha bo‘sh joy, yelkalar ko‘rinsin. Pastdan olingan kadr (noutbuk tizzada) — eng ko‘p uchraydigan xato.</p></li>
+    <li><div class="st-title">Fon va maxfiylik</div><p>Orqa fonda shaxsiy narsalar, hujjatlar, boshqa odamlar ko‘rinmasin. Imkon bo‘lmasa — ilovadagi fonni xiralashtirish (blur) yoki neytral virtual fon. Virtual fon «bo‘laklanib» ketsa, sababi odatda yoritish yetarli emasligida.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. Ilova ichida sozlash va test uchrashuv</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Zoom">
+      <ol class="steps">
+        <li><div class="st-title">Test uchrashuv</div><p>Brauzerda <code>zoom.us/test</code> → <b>Join</b>. Zoom avval dinamikni (qo‘ng‘iroq ohangi eshitiladimi?), keyin mikrofonni (gapiring — ovozingiz qaytib eshitiladimi?) tekshiradi.</p></li>
+        <li><div class="st-title">Settings → Audio</div><p><b>Test Speaker</b>, <b>Test Mic</b>; mikrofon sifatida garniturani tanlang. Avtomatik ovoz balandligini sozlash odatda yoqilgan qoladi. Fon shovqinini bostirishni yotoqxona yoki ko‘cha shovqinida «Auto» yoki yuqoriroq darajaga qo‘ying. Musiqa ijro etmasangiz, «Original sound for musicians» rejimini yoqmang.</p></li>
+        <li><div class="st-title">Settings → Video</div><p>Kamerani tanlang; aloqa yaxshi bo‘lsa <b>HD</b>; kam yorug‘likda — kam yorug‘likka moslash (Adjust for low light). «Mirror my video» faqat sizga ko‘rinishiga ta’sir qiladi, boshqalar sizni to‘g‘ri ko‘radi.</p></li>
+        <li><div class="st-title">Ekran ulashish</div><p>Uchrashuvda <b>Share Screen</b> → butun ekran emas, <b>faqat kerakli oyna</b>ni (masalan, PowerPoint) tanlang. Video yoki ovozli slayd bo‘lsa — <b>Share sound</b> belgisini qo‘ying.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Google Meet">
+      <ol class="steps">
+        <li><div class="st-title">Kirishdan oldingi oyna</div><p><code>meet.google.com</code> → uchrashuv havolasi → kirish oynasida <b>Check your audio and video</b>: Meet qisqa video yozib, sizga qaytarib ko‘rsatadi.</p></li>
+        <li><div class="st-title">Brauzer ruxsati</div><p>Manzil satrining chap tomonidagi belgi (sayt sozlamalari) → <b>Camera</b> va <b>Microphone</b> — <b>Allow</b>. Ilgari «Block» bosilgan bo‘lsa, Meet qurilmani ko‘rmaydi.</p></li>
+        <li><div class="st-title">⋮ → Settings</div><p><b>Audio</b>: mikrofon va dinamik; <b>Video</b>: kamera, yuborish va qabul qilish aniqligi. Internet sust bo‘lsa, yuborish aniqligini pasaytirish ovoz uzilishidan yaxshiroq.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Microsoft Teams">
+      <ol class="steps">
+        <li><div class="st-title">Devices bo‘limi</div><p>Yuqoridagi <b>… (Settings and more) → Settings → Devices</b>: Audio devices, Speaker, Microphone, Camera tanlanadi; kamera oldindan ko‘rinadi.</p></li>
+        <li><div class="st-title">Test qo‘ng‘iroq</div><p><b>Make a test call</b>: bot sizdan qisqa xabar yozib oladi va qaytarib eshittiradi, oxirida mikrofon, dinamik, kamera va tarmoq holatini ko‘rsatadi.</p></li>
+        <li><div class="st-title">Shovqin</div><p>Noise suppression: odatda <b>Auto</b>; shovqinli joyda <b>High</b>. Yuqori daraja qo‘shimcha hisoblash resursini talab qilishi mumkin.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Namunaviy topshiriq 4. Tarmoqni baholash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tezlikni o‘lchang</div><p>Uchrashuvdan oldin tezlik o‘lchash saytida <b>Download</b>, <b>Upload</b> va <b>Ping</b> ni yozib oling. Videoqo‘ng‘iroq uchun asosiy ko‘rsatkich — <b>upload</b> va barqarorlik. Ilovalar ishlab chiqaruvchilari HD video uchun odatda bir necha Mbit/s barqaror kanalni tavsiya qiladi.</p></li>
+    <li><div class="st-title">Joyni tanlang</div><p>Wi‑Fi bo‘lsa — routerga yaqinroq; imkon bo‘lsa — <b>Ethernet kabel</b>. Bir vaqtda boshqa qurilmalarda katta yuklab olish, oqimli video, bulutli sinxronizatsiyani to‘xtating.</p></li>
+    <li><div class="st-title">Ilova ko‘rsatkichi</div><p>Zoom’da uchrashuv paytida <b>Settings → Statistics</b> (yoki ulanish belgisi) — kechikish, jitter va paket yo‘qotilishi ko‘rinadi. Jitter va yo‘qotish o‘ssa — videoni o‘chirib, ovozni saqlab qoling.</p></li>
+  </ol>
+
+  <h3>Laboratoriya simulyatori: «Pre-flight» — efirdan oldingi tekshiruv</h3>
+  <p><b>Vaziyat:</b> 10 daqiqadan so‘ng siz yotoqxona xonasidan Zoom’da kurs ishini himoya qilasiz va PowerPoint taqdimotini ulashasiz. Koridorda shovqin bor, xonada deraza stolning orqasida. Qurilmalar va sozlamalarni tanlang, keyin <b>«Tekshiruvni boshlash»</b>ni bosing. Maqsad — <b>90 va undan yuqori ball, birorta qizil band qolmasin</b>.</p>
+  <div class="card" id="a15-pf">
+    <style>
+      #a15-pf .a15-g{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+      @media (max-width:720px){#a15-pf .a15-g{grid-template-columns:1fr}}
+      #a15-pf label{display:block;font-size:.86rem;color:var(--text-2);margin:8px 0 3px}
+      #a15-pf select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.88rem}
+      #a15-pf .a15-chk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin:6px 0;color:var(--text)}
+      #a15-pf input[type=range]{width:100%;accent-color:var(--accent)}
+      #a15-pf .a15-tile{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#222}
+      #a15-pf .a15-head{position:absolute;left:50%;bottom:-6%;width:46%;transform:translateX(-50%)}
+      #a15-pf .a15-lbl{position:absolute;left:8px;top:8px;font:600 .75rem var(--f-mono);background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:6px}
+      #a15-pf .a15-net{position:absolute;right:8px;top:8px;display:flex;gap:2px;align-items:flex-end;height:16px}
+      #a15-pf .a15-net i{display:block;width:4px;background:rgba(255,255,255,.3);border-radius:1px}
+      #a15-pf .a15-net i.on{background:#34D399}
+      #a15-pf .a15-meter{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+      #a15-pf .a15-meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,#34D399 0 70%,#FBBF24 70% 88%,#FB7185 88%);transition:width .12s}
+      #a15-pf .a15-out{margin-top:12px}
+      #a15-pf .a15-row{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:10px;margin:4px 0;font-size:.88rem;background:var(--surface-2)}
+      #a15-pf .a15-row.ok{border-left:4px solid var(--ok)} #a15-pf .a15-row.warn{border-left:4px solid var(--warn)} #a15-pf .a15-row.bad{border-left:4px solid var(--bad)}
+      #a15-pf .a15-score{font:800 1.5rem var(--f-display);margin:6px 0}
+      #a15-pf .a15-cap{font-size:.8rem;color:var(--muted);margin-top:4px}
+    </style>
+    <h4 style="margin-top:0">:ik-video: Pre-flight simulyatori — «Himoya 10 daqiqadan so‘ng»</h4>
+    <div class="a15-g">
+      <div>
+        <label for="a15-mic">Mikrofon (Zoom → Settings → Audio)</label>
+        <select id="a15-mic"><option value="int">Noutbuk ichki mikrofoni (Microphone Array)</option><option value="cam">Veb-kamera mikrofoni (kamera javonda, 2 m uzoqda)</option><option value="usb">USB garnitura mikrofoni</option></select>
+        <label for="a15-spk">Ovoz chiqarish</label>
+        <select id="a15-spk"><option value="lap">Noutbuk dinamiklari (baland)</option><option value="bt">Bluetooth quloqchin (o‘z mikrofoni bilan, handsfree rejimi)</option><option value="usb">USB garnitura quloqchinlari</option><option value="wired">Simli quloqchin (3.5 mm)</option></select>
+        <label for="a15-cam">Kamera</label>
+        <select id="a15-cam"><option value="lid">Ichki HD kamera (qopqoq-shtorkasi yopiq)</option><option value="int">Ichki HD kamera (ochiq)</option><option value="usb">USB veb-kamera 1080p (monitor ustida)</option></select>
+        <label for="a15-lvl">Mikrofon kiritish balandligi: <b id="a15-lv">35</b></label>
+        <input type="range" id="a15-lvl" min="0" max="100" value="35" aria-label="mikrofon balandligi">
+        <label for="a15-ns">Fon shovqinini bostirish</label>
+        <select id="a15-ns"><option value="off">O‘chiq</option><option value="low">Past</option><option value="auto">Auto</option><option value="high">Yuqori</option></select>
+        <label for="a15-light">Yoritish</label>
+        <select id="a15-light"><option value="back">Deraza orqamda, kunduz</option><option value="dark">Faqat shiftdagi xira chiroq</option><option value="front">Stol chirog‘i monitor ortida, yuzga qaratilgan</option></select>
+        <label for="a15-pos">Kamera holati</label>
+        <select id="a15-pos"><option value="low">Noutbuk tizzada (pastdan)</option><option value="close">Kamera yuzdan 25 sm da</option><option value="eye">Ko‘z darajasida, yelkalar kadrda</option></select>
+        <label for="a15-bg">Orqa fon</label>
+        <select id="a15-bg"><option value="mess">Yig‘ilmagan karavot va kiyimlar</option><option value="blur">Fonni xiralashtirish (blur)</option><option value="wall">Toza devor, kitob javoni</option></select>
+        <label for="a15-net">Tarmoq</label>
+        <select id="a15-net"><option value="far">Wi‑Fi, router 2 xona narida (upload ≈ 0,8 Mbit/s)</option><option value="hot">Telefondan hotspot (upload ≈ 2 Mbit/s, o‘zgaruvchan)</option><option value="near">Wi‑Fi, router yonida (upload ≈ 8 Mbit/s)</option><option value="lan">Ethernet kabel (upload ≈ 20 Mbit/s)</option></select>
+        <label for="a15-share">Ekran ulashish</label>
+        <select id="a15-share"><option value="full">Butun ekran (Telegram ham ochiq)</option><option value="win">Faqat PowerPoint oynasi</option></select>
+        <div class="a15-chk"><input type="checkbox" id="a15-pm"><label for="a15-pm" style="margin:0;color:var(--text)">Windows: ish stoli ilovalariga mikrofonga ruxsat berilgan</label></div>
+        <div class="a15-chk"><input type="checkbox" id="a15-pc" checked><label for="a15-pc" style="margin:0;color:var(--text)">Windows: ish stoli ilovalariga kameraga ruxsat berilgan</label></div>
+        <div class="a15-chk"><input type="checkbox" id="a15-dnd"><label for="a15-dnd" style="margin:0;color:var(--text)">«Bezovta qilmang» (Do not disturb) yoqilgan</label></div>
+      </div>
+      <div>
+        <div class="a15-tile" id="a15-tile">
+          <svg class="a15-head" viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="38" r="24" id="a15-face"/><path d="M8 110 Q10 72 50 70 Q90 72 92 110 Z" id="a15-body"/></svg>
+          <span class="a15-lbl" id="a15-tl">Siz</span>
+          <span class="a15-net" id="a15-nb"><i style="height:4px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i></span>
+        </div>
+        <div class="a15-cap" id="a15-tc">Kadr ko‘rinishi tanlovlarga qarab o‘zgaradi.</div>
+        <div class="a15-meter"><b id="a15-mb"></b></div>
+        <div class="a15-cap">Mikrofon indikatori («Test Mic» bosilganda jonlanadi)</div>
+        <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">
+          <button class="btn sm" type="button" id="a15-test">:ik-mikrofon: Test Mic (3 s)</button>
+          <button class="btn sm primary" type="button" id="a15-run">:ik-tekshir: Tekshiruvni boshlash</button>
+          <button class="btn sm" type="button" id="a15-rst">:ik-takror: Qaytadan</button>
+        </div>
+        <div class="a15-score" id="a15-sc"></div>
+      </div>
+    </div>
+    <div class="a15-out" id="a15-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-pf'); if(!w) return;
+    function v(id){ var e=document.getElementById('a15-'+id); return e.type==='checkbox'?e.checked:e.value; }
+    var defs={mic:'int',spk:'lap',cam:'lid',lvl:'35',ns:'off',light:'back',pos:'low',bg:'mess',net:'far',share:'full',pm:false,pc:true,dnd:false};
+    function tile(){
+      var t=document.getElementById('a15-tile'), f=document.getElementById('a15-face'), b=document.getElementById('a15-body'), cap=document.getElementById('a15-tc');
+      var cam=v('cam'), li=v('light'), pos=v('pos'), bg=v('bg');
+      var bgc={mess:'linear-gradient(135deg,#7c5a46 0 30%,#3d5a80 30% 55%,#a3785d 55%)',blur:'radial-gradient(circle at 30% 30%,#8b93a8,#4b5368)',wall:'linear-gradient(90deg,#d9d2c3 0 70%,#8a6d4e 70% 74%,#d9d2c3 74%)'}[bg];
+      var skin='#e0b493', cloth='#4f46e5', txt='';
+      if(li==='back'){ bgc='radial-gradient(circle at 50% 40%,#ffffff 0 35%,#e8eef7 60%,#b9c6d8)'; skin='#2b2b33'; cloth='#1b1b22'; txt='Kontr-yorug‘: yuz siluetga aylandi. '; }
+      else if(li==='dark'){ skin='#5a4a40'; cloth='#22223a'; bgc='linear-gradient(#2a2a35,#15151d)'; txt='Qorong‘i: shovqinli, xira tasvir. '; }
+      else txt='Yuz bir tekis yoritilgan. ';
+      if(cam==='lid' || !v('pc')){ t.style.background='#0b0b10'; f.style.display='none'; b.style.display='none'; cap.textContent=!v('pc')?'Kamera: Windows ruxsat bermagan — ilova qora kadr ko‘rsatadi.':'Kamera: shtorka yopiq — qora kadr.'; }
+      else{ t.style.background=bgc; f.style.display=''; b.style.display=''; f.setAttribute('fill',skin); b.setAttribute('fill',cloth);
+        var hd=document.querySelector('#a15-pf .a15-head');
+        if(pos==='low'){ hd.style.width='40%'; hd.style.bottom='18%'; txt+='Pastdan burchak: shift va iyak kadrda.'; }
+        else if(pos==='close'){ hd.style.width='86%'; hd.style.bottom='-40%'; txt+='Juda yaqin: yuz kadrdan chiqib ketmoqda.'; }
+        else { hd.style.width='46%'; hd.style.bottom='-6%'; txt+='Ko‘z darajasi — to‘g‘ri kadr.'; }
+        cap.textContent=txt; }
+      var bars={far:1,hot:2,near:3,lan:4}[v('net')], is=document.querySelectorAll('#a15-nb i');
+      for(var i=0;i<4;i++) is[i].className=i<bars?'on':'';
+      document.getElementById('a15-lv').textContent=v('lvl');
+    }
+    w.addEventListener('change',tile); w.addEventListener('input',tile);
+    var timer=null;
+    document.getElementById('a15-test').addEventListener('click',function(){
+      var mb=document.getElementById('a15-mb'), n=0; clearInterval(timer);
+      timer=setInterval(function(){ n++;
+        var base=v('pm')?parseInt(v('lvl'),10):0; if(v('mic')==='cam') base=base*0.45;
+        var x=base?Math.max(0,Math.min(100,base*(0.55+Math.random()*0.5))):0; mb.style.width=x+'%';
+        if(n>25){ clearInterval(timer); mb.style.width='0';
+          var o=document.getElementById('a15-out');
+          o.innerHTML='<div class="a15-row '+(base?'ok':'bad')+'">'+(base?':ik-mikrofon: Signal bor. Indikator yashil zonaning o‘rtasidan yuqori bo‘lsa — yaxshi, qizilga tegsa — ovoz «yorilib» eshitiladi.':':ik-yoq: Indikator jim! Windows ilovalarga mikrofonni bermayapti (zanjirning 3-halqasi).')+'</div>'; }
+      },120);
+    });
+    function check(){
+      var r=[], add=function(st,pts,max,msg){ r.push({st:st,p:pts,m:max,msg:msg}); };
+      add(v('pm')?'ok':'bad', v('pm')?12:0, 12, v('pm')?'Windows mikrofon ruxsati berilgan.':'Windows → Maxfiylik va xavfsizlik → Mikrofon: «ish stoli ilovalariga ruxsat» o‘chiq. Zoom sizni umuman eshitmaydi.');
+      var camOk=v('pc')&&v('cam')!=='lid';
+      add(camOk?'ok':'bad', camOk?8:0, 8, camOk?'Kamera ishlaydi.':(!v('pc')?'Kamera ruxsati o‘chiq (Maxfiylik → Kamera).':'Kamera shtorkasi yopiq — qora kadr. Uni oching.'));
+      var mic=v('mic');
+      add(mic==='usb'?'ok':'warn', mic==='usb'?12:5, 12, mic==='usb'?'Garnitura mikrofoni og‘izga yaqin — ovoz toza.':(mic==='cam'?'Mikrofon 2 m uzoqda: ovoz past va «bo‘m-bo‘sh xona» effektli. Yaqin mikrofon tanlang.':'Ichki mikrofon klaviatura va shovqinni ham yozadi. Garnitura yaxshiroq.'));
+      var spk=v('spk');
+      if(spk==='lap' && mic!=='usb') add('bad',0,10,'Dinamik + ochiq mikrofon = aks-sado xavfi. Quloqchin ishlating.');
+      else if(spk==='lap') add('warn',5,10,'Garnitura bor, lekin ovoz noutbuk dinamigidan chiqyapti — chiqishni ham garnituraga o‘tkazing.');
+      else if(spk==='bt') add('warn',5,10,'Bluetooth quloqchin mikrofoni ishlatilganda handsfree rejimiga o‘tadi: ovoz sifati pasayadi, kechikish ortadi. Simli yoki USB yaxshiroq.');
+      else add('ok',10,10,'Quloqchin — aks-sado halqasi uzilgan.');
+      var lv=parseInt(v('lvl'),10);
+      if(lv>=60&&lv<=85) add('ok',10,10,'Mikrofon balandligi '+lv+' — me’yorda.');
+      else if(lv>90) add('bad',0,10,'Balandlik '+lv+' — juda baland, ovoz «yoriladi» (clipping). 70–85 ga tushiring.');
+      else if(lv<40) add('bad',0,10,'Balandlik '+lv+' — juda past, sizni zo‘rg‘a eshitishadi. 60–85 oralig‘iga ko‘taring.');
+      else add('warn',5,10,'Balandlik '+lv+' — chegarada. 60–85 tavsiya etiladi.');
+      var ns=v('ns');
+      add(ns==='auto'||ns==='high'?'ok':'warn', ns==='auto'||ns==='high'?8:3, 8, ns==='auto'||ns==='high'?'Shovqinni bostirish koridor shovqinini kamaytiradi.':'Koridor shovqinli — shovqinni bostirishni «Auto» yoki «Yuqori» qiling.');
+      var li=v('light');
+      add(li==='front'?'ok':'bad', li==='front'?10:0, 10, li==='front'?'Yorug‘lik old tomonda — yuz aniq.':(li==='back'?'Deraza orqada: yuz siluet. Stolni buring yoki yuzga chiroq qarating.':'Yorug‘lik yetarli emas: tasvir shovqinli. Yuzga chiroq qarating.'));
+      var pos=v('pos');
+      add(pos==='eye'?'ok':'warn', pos==='eye'?8:3, 8, pos==='eye'?'Kamera ko‘z darajasida.':(pos==='low'?'Pastdan olingan kadr — noutbukni kitoblar ustiga qo‘ying.':'Juda yaqin — 50–70 sm masofa, yelkalar kadrda bo‘lsin.'));
+      var bg=v('bg');
+      add(bg==='mess'?'warn':'ok', bg==='mess'?2:6, 6, bg==='mess'?'Fon tartibsiz — xiralashtiring yoki toza devor tanlang.':'Fon neytral.');
+      var net=v('net');
+      if(net==='far') add('bad',0,10,'Upload ≈ 0,8 Mbit/s — HD video uchun yetmaydi, ovoz uziladi. Routerga yaqinlashing yoki kabel ulang.');
+      else if(net==='hot') add('warn',5,10,'Hotspot ishlaydi, lekin tezlik o‘zgaruvchan. Zaxira variant sifatida qoldiring.');
+      else add('ok',10,10,'Tarmoq zaxirasi yetarli'+(net==='lan'?' (kabel — eng barqaror).':'.'));
+      var sh=v('share');
+      add(sh==='win'?'ok':'warn', sh==='win'?4:1, 4, sh==='win'?'Faqat taqdimot oynasi ulashiladi.':'Butun ekran ulashilsa, shaxsiy chatlar ko‘rinishi mumkin. Faqat oynani ulashing.');
+      add(v('dnd')?'ok':'warn', v('dnd')?4:1, 4, v('dnd')?'Bildirishnomalar himoya paytida chiqmaydi.':'«Bezovta qilmang» o‘chiq: Telegram xabarlari ekranda «sakrab» chiqadi.');
+      var got=0,max=0,bad=0; r.forEach(function(x){got+=x.p;max+=x.m; if(x.st==='bad') bad++;});
+      var sc=Math.round(got/max*100);
+      var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
+      document.getElementById('a15-out').innerHTML=r.map(function(x){return '<div class="a15-row '+x.st+'">'+ic[x.st]+' <span>'+x.msg+'</span></div>';}).join('');
+      var s=document.getElementById('a15-sc');
+      s.innerHTML=(sc>=90&&!bad?':ik-kubok: ':'')+'Natija: '+sc+' / 100'+(bad?' · qizil bandlar: '+bad:'');
+      s.style.color=sc>=90&&!bad?'var(--ok)':(sc>=70?'var(--warn)':'var(--bad)');
+      if(sc>=90&&!bad){ var p=document.createElement('div'); p.className='a15-row ok'; p.innerHTML=':ik-tabrik: <b>Efirga tayyorsiz!</b> Bu tanlovlarni hisobotdagi «Sozlash bayonnomasi»ga yozing.'; document.getElementById('a15-out').appendChild(p); }
+    }
+    document.getElementById('a15-run').addEventListener('click',check);
+    document.getElementById('a15-rst').addEventListener('click',function(){
+      Object.keys(defs).forEach(function(k){ var e=document.getElementById('a15-'+k); if(e.type==='checkbox') e.checked=defs[k]; else e.value=defs[k]; });
+      document.getElementById('a15-out').innerHTML=''; document.getElementById('a15-sc').innerHTML=''; tile();
+    });
+    tile();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Ikki marta «Allow»","task":"<p>Chrome’da Meet ochildi, mikrofon so‘ralganda <b>Allow</b> bosildi. Lekin Windows 11’da «Ilovalarga mikrofonga kirishga ruxsat» o‘chiq.</p>","predict":{"q":"Meet sizni eshitadimi?","o":["Ha, brauzer ruxsati yetarli","Yo‘q, Windows ruxsati ham kerak","Faqat Edge’da eshitadi","Faqat quloqchin ulansa"],"a":1},"result":"Meet «mikrofon topilmadi yoki bloklangan» deydi.","why":"Ruxsat ikki qavatli: Windows (OS darajasi) brauzerga beradi, brauzer esa saytga. Bittasi yopiq bo‘lsa — signal yo‘q.","more":"Tekshirish: <code>ms-settings:privacy-microphone</code> va manzil satridagi sayt sozlamalari."},
+   {"t":"Bluetooth quloqchin sirli «yomonlashuvi»","task":"<p>Talaba musiqani Bluetooth quloqchinda zo‘r sifatda tinglaydi. Teams qo‘ng‘irog‘iga kirgach, mikrofon sifatida ham shu quloqchinni tanlaydi.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hech narsa o‘zgarmaydi","Ovoz sifati sezilarli pasayadi","Quloqchin o‘chib qoladi","Video to‘xtaydi"],"a":1},"result":"Suhbatdoshlar ovozi «telefondagidek» bo‘g‘iq eshitiladi.","why":"Mikrofon yoqilganda ko‘pchilik Bluetooth quloqchinlar handsfree profiliga o‘tadi — ikki tomonlama, lekin tor polosali kanal.","more":"Yechim: mikrofon sifatida noutbuk yoki USB mikrofonini tanlab, Bluetooth’ni faqat tinglash uchun qoldirish (ba’zi qurilmalarda bu yuqori sifatni qaytaradi) yoki simli garnitura."},
+   {"t":"Ikki qurilma bitta xonada","task":"<p>Ikki guruhdosh bitta xonada, har biri o‘z noutbukidan bitta Zoom uchrashuviga kirgan, ikkalasining ham mikrofoni va dinamigi yoqiq.</p>","predict":{"q":"Natija?","o":["Hamma narsa joyida","Kuchli aks-sado va chiyillash (feedback)","Faqat video qotadi","Zoom ulardan birini chiqarib yuboradi"],"a":1},"result":"Chiyillash va aks-sado — butun uchrashuv xalaqit ko‘radi.","why":"Bir noutbuk dinamigidan chiqqan ovoz ikkinchisining mikrofoniga tushadi va kuchayib aylanadi.","more":"Qoida: bitta xonada — bitta audio qurilma. Qolganlar faqat videoni yoqib, mikrofon va dinamikni o‘chiradi (Zoom’da «Leave computer audio»)."},
+   {"t":"Virtual fon «yeyib qo‘yadi»","task":"<p>Xona qorong‘i, kamera arzon. Talaba Zoom’da virtual fon (dengiz manzarasi) qo‘ydi.</p>","predict":{"q":"Qanday ko‘rinadi?","o":["Mukammal","Qo‘l va soch chetlari «yo‘qolib-paydo bo‘ladi»","Fon ko‘rinmaydi","Ovoz o‘chadi"],"a":1},"result":"Siluet chetlari titraydi, qo‘l harakatida tana «eriydi».","why":"Ajratish algoritmi odam va fonni yorug‘lik/kontrast bo‘yicha ajratadi. Yorug‘lik kam bo‘lsa — chegara noaniq.","more":"Avval yorug‘lik, keyin effekt. Bir xil rangli devor yoki «Blur» kamroq xato qiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. 1-topshiriq yuqoridagi simulyatorda bajariladi (90+ ball), qolganlari shu yerda avtomatik tekshiriladi; 6–7-topshiriqlar — haqiqiy kompyuterda.</p>
+
+  <h3>1-topshiriq. Pre-flight simulyatorida 90+ ball</h3>
+  <p>Yuqoridagi simulyatorda barcha bandlarni yashil qiling. Natija ekranini skrinshot qilib hisobotga qo‘shing. <span class="xp">+10 XP</span></p>
+
+  <h3>2-topshiriq. Windows 11’da mikrofonni tayyorlash tartibi</h3>
+  <div class="w-order" data-title="Qadamlarni tartiblang" data-desc="Garnitura endi ulangan. Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Garniturani USB portga ulash","Sozlamalar → Tizim → Ovoz → Kiritish ro‘yxatida garniturani tanlash","Kiritish ovoz balandligini 70–85 ga qo‘yish","«Mikrofonni sinash» bilan indikatorni tekshirish","Maxfiylik va xavfsizlik → Mikrofon: ish stoli ilovalariga ruxsatni tekshirish","Zoom → Settings → Audio’da shu garniturani tanlash","zoom.us/test da yakuniy sinov"]
+  </script></div>
+
+  <h3>3-topshiriq. Belgi → sabab</h3>
+  <div class="w-match" data-title="Muammo va uning eng ehtimoliy sababini juftlang"><script type="application/json">
+  [["Ilova mikrofon ro‘yxatida «hech narsa topilmadi» deydi","Windows maxfiylikda mikrofonga ruxsat o‘chiq"],
+   ["Suhbatdoshlar o‘z ovozini qaytib eshitayotganidan shikoyat qilmoqda","Sizda dinamik va ochiq mikrofon — aks-sado"],
+   ["Kamera chirog‘i yonadi, lekin tasvir butunlay qora","Kamera shtorkasi yoki qopqog‘i yopiq"],
+   ["Ovoz «robot»dek bo‘lib-bo‘lib eshitiladi","Tarmoqda jitter va paket yo‘qotilishi"],
+   ["Ovoz baland, lekin xirillab «yorilib» ketadi","Kiritish balandligi juda yuqori (clipping)"],
+   ["Bluetooth quloqchinda qo‘ng‘iroq paytida ovoz bo‘g‘iq","Handsfree profili: mikrofon yoqilgani uchun sifat pasaygan"]]
+  </script></div>
+
+  <h3>4-topshiriq. Tezkor tugmalar trenajori</h3>
+  <p>Himoya paytida sichqoncha bilan tugma qidirish — vaqt yo‘qotish. Quyidagi tugmalarni yodlang (Windows uchun).</p>
+  <div class="w-kbd" data-title="Videomuloqot tezkor tugmalari"><script type="application/json">
+  [{"d":"Zoom: mikrofonni o‘chirish/yoqish","k":"Alt+A"},
+   {"d":"Zoom: videoni to‘xtatish/yoqish","k":"Alt+V"},
+   {"d":"Zoom: ekran ulashishni boshlash/to‘xtatish","k":"Alt+S"},
+   {"d":"Zoom: qo‘l ko‘tarish/tushirish","k":"Alt+Y"},
+   {"d":"Google Meet: mikrofonni o‘chirish/yoqish","k":"Ctrl+D"},
+   {"d":"Google Meet: kamerani o‘chirish/yoqish","k":"Ctrl+E"},
+   {"d":"Teams: mikrofonni o‘chirish/yoqish","k":"Ctrl+Shift+M"},
+   {"d":"Teams: kamerani o‘chirish/yoqish","k":"Ctrl+Shift+O"},
+   {"d":"Windows: «Ovoz» klassik oynasini ochish (Win+R oynasiga yoziladi)","k":"mmsys.cpl"}]
+  </script></div>
+
+  <h3>5-topshiriq. Vaziyatli savollar</h3>
+  <div class="w-quiz" data-title="Texnik qaror qabul qiling"><script type="application/json">
+  [{"q":"Ma’ruzachi auditoriyada, 25 talaba onlayn. Ma’ruzachi doska yonida yurib gapiradi. Qaysi mikrofon eng mos?","o":["Simsiz taqiladigan (lavalier) mikrofon","Noutbuk ichki mikrofoni","Veb-kamera mikrofoni","Telefon mikrofoni stol ustida"],"a":0,"e":"Taqiladigan mikrofon og‘izdan doimiy masofada bo‘ladi va harakatlanishga xalaqit bermaydi."},
+   {"q":"Tezlik o‘lchovi: download 50 Mbit/s, upload 0,7 Mbit/s. Suhbatdoshlar sizni qotib-qotib ko‘rmoqda. Birinchi chora?","o":["Yuborish (send) video aniqligini pasaytirish yoki videoni vaqtincha o‘chirish","Download tezligini oshirish","Kameraning yorqinligini oshirish","Ekranni 4K ga o‘tkazish"],"a":0,"e":"Muammo upload’da. Yuborilayotgan oqimni kichraytirish — eng tez chora; keyin kabel yoki routerga yaqinlashish."},
+   {"q":"Yuz qorong‘i, deraza orqada. Stolni burib bo‘lmaydi. Eng arzon yechim?","o":["Monitor orqasiga stol chirog‘ini yuzga qaratib qo‘yish","4K kamera sotib olish","Zoom’da HD ni yoqish","Fonni xiralashtirish"],"a":0,"e":"Muammo — yorug‘lik balansi. Old tomondan yorug‘lik qo‘shish kamera almashtirishdan ko‘ra samaraliroq."},
+   {"q":"Gibrid majlisda xonadagi 8 kishi va 5 onlayn ishtirokchi. Xona uchun ovoz yechimi?","o":["Aks-sadoni bekor qiluvchi konferens-spikerfon (stol markazida)","Har kimning noutbuk mikrofoni yoqiq","Bitta Bluetooth quloqchin","Ma’ruzachi telefoni karnay rejimida"],"a":0,"e":"Bitta xonada bitta audio qurilma. Spikerfon butun xonani eshitadi va aks-sadoni bostiradi."}]
+  </script></div>
+
+  <h3>6-topshiriq. Haqiqiy kompyuterda: uch platformada test</h3>
+  <p>Kompyuteringizda quyidagilarni bajaring va har biridan skrinshot oling. Bajarganingizni belgilang.</p>
+  <ul class="checklist">
+    <li data-pts="2"><code>zoom.us/test</code> — dinamik va mikrofon testi muvaffaqiyatli; Settings → Audio oynasi skrinshoti</li>
+    <li data-pts="2">Google Meet kirish oynasida «Check your audio and video» — yozib olingan sinov ko‘rildi</li>
+    <li data-pts="2">Teams’da «Make a test call» natijasi (yoki Teams o‘rnatilmagan bo‘lsa — Windows «Mikrofonni sinash» oynasi)</li>
+    <li data-pts="2">Windows Maxfiylik → Mikrofon va Kamera sahifalari: ish stoli ilovalariga ruxsat yoqilgan</li>
+    <li data-pts="2">Tezlik o‘lchovi: download, upload, ping yozib olingan; tarmoq turi (Wi‑Fi/kabel) ko‘rsatilgan</li>
+  </ul>
+
+  <h3>7-topshiriq. «Buzib-tuzatish» juftlikda</h3>
+  <p>Sherigingiz sizdan yashirincha bitta nosozlik yaratadi (mikrofon ruxsatini o‘chirish, chiqishni boshqa qurilmaga o‘tkazish, kirish balandligini 5 ga tushirish, kamera ruxsatini o‘chirish yoki Zoom’da noto‘g‘ri mikrofonni tanlash). Siz zanjir qoidasi bilan (qurilma → ulanish → Windows → ilova → tarmoq) uni <b>3 daqiqada</b> topasiz. Keyin rollar almashadi. Har bir holat uchun hisobotga: <i>belgi → tekshirilgan halqa → topilgan sabab → tuzatish</i>. <span class="xp">+20 XP</span></p>
+</section>
+
+<section class="sec" data-toc="Bajarish tartibi va hisobot" data-sub="Hisobot">
+  <h2>Bajarish tartibi va hisobot shakli</h2>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Ish bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Jihozlarni ulash va Windows ularni ko‘rishini tekshirish","Windows’da kirish/chiqish qurilmalari va maxfiylik ruxsatlarini sozlash","Kamera, yoritish va kadrni sozlash","Tarmoq tezligini o‘lchash va ulanish turini tanlash","Zoom/Meet/Teams’da qurilmalarni tanlash va filtrlarni sozlash","Test uchrashuv yoki test qo‘ng‘iroq o‘tkazish","Natijalarni sozlash bayonnomasiga yozish va skrinshotlarni yig‘ish"]
+  </script></div>
+  <p><b>Hisobot</b> — 2–3 betlik PDF (yoki Word) fayl. Fayl nomi: <code>Lab15_Familiya_Guruh.pdf</code>. Tarkibi:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul: fan, laboratoriya ishi nomi, talaba F.I.Sh., guruh, sana</li>
+    <li data-pts="2">Jihozlar jadvali: qurilma, model (qurilma yorlig‘idan yoki Qurilmalar dispetcheridan), ulanish turi</li>
+    <li data-pts="2">Sozlash bayonnomasi: Windows va ilova sozlamalari qiymatlari (mikrofon balandligi, shovqinni bostirish darajasi, video aniqligi)</li>
+    <li data-pts="2">Tarmoq o‘lchovi natijalari va ulanish turini tanlash asosi</li>
+    <li data-pts="2">Kamida 6 ta skrinshot (Windows Ovoz, Maxfiylik, Kamera, Zoom Audio/Video, test natijasi)</li>
+    <li data-pts="1">«Buzib-tuzatish» jadvali (kamida 2 holat) va xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat ilovada mikrofonni tanlab, Windows ruxsatini tekshirmaslik</td><td>«Sizni eshitmayapmiz», indikator jim</td><td>Avval <code>ms-settings:privacy-microphone</code>, keyin ilova</td></tr>
+    <tr><td>Quloqchinsiz, dinamik baland holda gapirish</td><td>Aks-sado, chiyillash</td><td>Garnitura yoki quloqchin; dinamikni pasaytirish</td></tr>
+    <tr><td>Kiritish balandligini 100 ga qo‘yish</td><td>Ovoz «yoriladi», shovqin kuchayadi</td><td>70–85, indikator qizilga tegmasin</td></tr>
+    <tr><td>Deraza orqada o‘tirish</td><td>Yuz — qora siluet</td><td>Yuzni yorug‘likka qaratish</td></tr>
+    <tr><td>Butun ekranni ulashish</td><td>Shaxsiy xabarlar, parollar ko‘rinib qolishi</td><td>Faqat kerakli oynani ulashish, «Bezovta qilmang»</td></tr>
+    <tr><td>Uchrashuvga 1 daqiqa qolganda test qilish</td><td>Ilova yangilanishi yoki drayver muammosiga vaqt qolmaydi</td><td>10–15 daqiqa oldin test, zaxira qurilma (telefon) tayyor</td></tr>
+    <tr><td>Bitta xonadan bir nechta qurilma bilan audio ulanish</td><td>Kuchli aks-sado</td><td>Bitta xona — bitta audio qurilma</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: gibrid himoya xonasi</h3>
+    <p>Kafedra majlislar xonasida (6×8 m) 4 ta komissiya a’zosi o‘tiradi, yana 2 a’zo va 20 talaba onlayn qatnashadi. Talaba taqdimotni xonadan turib qiladi. Ro‘yxatdan <b>xona uchun kerakli</b> vositalarni tanlang (ortiqcha va zararli vositalarni tanlamang) va «Tekshirish»ni bosing. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a15-boss">
+      <style>
+        #a15-boss .a15-bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+        #a15-boss label{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:10px;background:var(--surface-2);font-size:.88rem;cursor:pointer}
+        #a15-boss label.ok{outline:2px solid var(--ok)} #a15-boss label.bad{outline:2px solid var(--bad)} #a15-boss label.miss{outline:2px dashed var(--warn)}
+        #a15-boss .a15-bo{margin-top:10px;font-size:.9rem}
+      </style>
+      <div class="a15-bl" id="a15-bl"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary" type="button" id="a15-bc">:ik-tekshir: Tekshirish</button></div>
+      <div class="a15-bo" id="a15-bo"></div>
+    </div>
+    <script>
+    (function(){
+      var box=document.getElementById('a15-bl'); if(!box) return;
+      var items=[
+        ['Aks-sadoni bekor qiluvchi konferens-spikerfon (stol markazida)',1,'Komissiya a’zolarining savollarini butun xona bo‘yicha eshitadi.'],
+        ['Keng burchakli (ko‘p kishini oladigan) USB konferens-kamera',1,'Onlayn ishtirokchilar butun xonani ko‘radi.'],
+        ['Proyektor yoki katta displey — onlayn ishtirokchilarni ko‘rsatish uchun',1,'Xonadagilar onlayn a’zolarni ko‘rishi kerak.'],
+        ['Ma’ruzachi uchun taqiladigan simsiz mikrofon',1,'Talaba yurib gapirsa ham ovoz barqaror.'],
+        ['Ethernet kabel (noutbuk uchun)',1,'Himoya paytida Wi‑Fi uzilishi xavfi kamayadi.'],
+        ['HDMI kabel / adapter (noutbuk → displey)',1,'Taqdimotni xonadagi ekranga chiqarish uchun.'],
+        ['Har bir komissiya a’zosining noutbukida alohida audio ulanish',0,'Bir xonada ko‘p audio qurilma — aks-sado va chiyillash.'],
+        ['Bluetooth quloqchin ma’ruzachiga',0,'Xonadagilar onlayn a’zolarni eshitmay qoladi; handsfree sifati past.'],
+        ['Noutbuk ichki mikrofoni — butun xona uchun',0,'6×8 m xonada uzoqdagilar eshitilmaydi.'],
+        ['Kuchaytirgichli qo‘shimcha karnaylar, mikrofon tizimi bilan sozlanmagan',0,'Aks-sado bekor qilinmasa, karnay mikrofonga qaytadi.'],
+        ['Zaxira: telefonda shu uchrashuvga kirib turish (ovozsiz)',1,'Asosiy noutbuk uzilsa, darhol davom ettirish mumkin.'],
+        ['4K kamera, lekin uni ulaydigan USB port yo‘q',0,'Ulab bo‘lmaydigan qurilma — yechim emas.']
+      ];
+      items.forEach(function(it,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" data-i="'+i+'"> <span>'+it[0]+'</span>'; box.appendChild(l); });
+      document.getElementById('a15-bc').addEventListener('click',function(){
+        var ok=0, need=0, wrong=0, msg=[];
+        box.querySelectorAll('label').forEach(function(l){ var c=l.querySelector('input'), it=items[+c.dataset.i]; l.className='';
+          if(it[1]) need++;
+          if(c.checked && it[1]){ ok++; l.className='ok'; }
+          else if(c.checked && !it[1]){ wrong++; l.className='bad'; msg.push(':ik-yoq: '+it[0]+' — '+it[2]); }
+          else if(!c.checked && it[1]){ l.className='miss'; msg.push(':ik-ogoh: Yetishmayapti: '+it[0]+' — '+it[2]); } });
+        var o=document.getElementById('a15-bo');
+        if(ok===need && !wrong) o.innerHTML='<b style="color:var(--ok)">:ik-kubok: Boss yengildi! '+ok+'/'+need+'.</b> Bu to‘plam — «bitta xona, bitta audio qurilma» qoidasi va zaxira rejaga asoslangan.';
+        else o.innerHTML='<b>Natija: '+ok+'/'+need+' to‘g‘ri, '+wrong+' ta ortiqcha.</b><br>'+msg.join('<br>');
+      });
+    })();
+    </script>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Windows 11’da Zoom kabi ish stoli ilovalariga mikrofon ruxsati qayerda beriladi?","o":["Sozlamalar → Maxfiylik va xavfsizlik → Mikrofon","Sozlamalar → Shaxsiylashtirish → Mavzular","Boshqaruv paneli → Shriftlar","Vazifalar paneli → Kalendar"],"a":0,"e":"Sahifaning pastida «Ish stoli ilovalariga mikrofonga kirishga ruxsat berish» tanlovi bor."},
+   {"q":"Aks-sadoning eng ishonchli davosi qaysi?","o":["Quloqchin yoki garnitura ishlatish","Mikrofon balandligini 100 qilish","Videoni o‘chirish","Kamerani yaqinlashtirish"],"a":0,"e":"Quloqchin dinamik → mikrofon halqasini uzadi."},
+   {"q":"Zoom’ning test uchrashuvi manzili qaysi?","o":["zoom.us/test","zoom.us/check","meet.zoom.com","zoom.test"],"a":0,"e":"zoom.us/test — dinamik va mikrofonni sinash uchun rasmiy test uchrashuv."},
+   {"q":"Videoqo‘ng‘iroqda sizning tasviringiz sifatini asosan qaysi ko‘rsatkich cheklaydi?","o":["Upload tezligi va barqarorlik","Download tezligi","Monitor diagonali","Protsessor yadrolari soni"],"a":0,"e":"Sizning oqimingiz Internetga upload orqali ketadi."},
+   {"q":"<code>mmsys.cpl</code> oynasida «Set as Default Communication Device» nima uchun kerak?","o":["Qo‘ng‘iroq ilovalari ishlatadigan qurilmani belgilash","Drayverni yangilash","Ekran aniqligini o‘zgartirish","Bluetooth’ni yoqish"],"a":0,"e":"Windows’da oddiy standart va aloqa uchun standart qurilma alohida rollar."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Videokonferensiya signal zanjiri qanday halqalardan iborat?</summary><p>Qurilma (mikrofon, kamera) → ulanish (USB, 3.5 mm, Bluetooth) → operatsion tizim (drayver, standart qurilma, maxfiylik ruxsati) → ilova (qurilma tanlovi, filtrlar) → tarmoq (upload, kechikish, jitter).</p></details>
+    <details class="qa"><summary>Windows 11’da mikrofonni qayerda tanlaysiz va sinaysiz?</summary><p>Sozlamalar → Tizim → Ovoz → Kiritish: qurilma tanlanadi, kiritish balandligi o‘rnatiladi, «Mikrofonni sinash» bajariladi. Klassik yo‘l — <code>mmsys.cpl</code> → Recording.</p></details>
+    <details class="qa"><summary>Brauzerdagi Meet mikrofonni ko‘rmasa, qaysi ikki joyni tekshirasiz?</summary><p>Windows maxfiylik ruxsatini (ilovalarga mikrofon) va brauzerdagi sayt ruxsatini (manzil satridagi sayt sozlamalari → Microphone → Allow).</p></details>
+    <details class="qa"><summary>Aks-sado qanday paydo bo‘ladi va qanday yo‘qotiladi?</summary><p>Suhbatdosh ovozi dinamikdan chiqib mikrofoningizga tushadi va qaytib boradi. Quloqchin, dinamik balandligini kamaytirish, aks-sadoni bekor qiluvchi qurilma va «bitta xona — bitta audio» qoidasi.</p></details>
+    <details class="qa"><summary>Bluetooth quloqchin qo‘ng‘iroqda nega yomonroq eshitiladi?</summary><p>Mikrofoni ishlatilganda u ikki tomonlama, lekin tor polosali handsfree profiliga o‘tadi; ovoz sifati pasayadi, kechikish ortadi.</p></details>
+    <details class="qa"><summary>Kadr uchun yoritish va kamera joylashuvining asosiy qoidalari qaysilar?</summary><p>Asosiy yorug‘lik yuzning old tomonida; kamera ko‘z darajasida; 50–70 sm masofa, yelkalar kadrda; fon neytral yoki xiralashtirilgan.</p></details>
+    <details class="qa"><summary>Tarmoq bo‘yicha qaysi ko‘rsatkichlarni o‘lchaysiz va nima uchun?</summary><p>Upload (tasviringiz uchun), download, ping/kechikish va barqarorlik (jitter, paket yo‘qotilishi). Yuqori jitter ovozni uzib-uzib qiladi.</p></details>
+    <details class="qa"><summary>Gibrid uchrashuv xonasi uchun minimal texnik to‘plam qanday?</summary><p>Aks-sadoni bekor qiluvchi spikerfon yoki mikrofon tizimi, keng burchakli kamera, onlayn ishtirokchilarni ko‘rsatuvchi displey, ma’ruzachi mikrofoni, simli tarmoq va zaxira ulanish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Videokonferensiya tizimlari uchun texnik vositalarni tanlash va tashkil etish»</b> (6 soat). Variantingizdagi vaziyat uchun texnik vositalar to‘plamini tanlang, joylashuv sxemasini chizing, sozlash bayonnomasini va «efirdan oldingi tekshiruv» varag‘ini (checklist) tuzing. Narxlarni aniq yozish shart emas — vosita sinfini va tanlov sababini asoslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uyda masofaviy o‘qiyotgan talaba: noutbuk, yotoqxona xonasi, shovqinli koridor.","Kafedra mudiri kabineti: 1–2 kishi, haftalik onlayn majlislar, deraza stol orqasida.","Kichik majlislar xonasi (8 kishi) — gibrid kafedra yig‘ilishi.","Katta auditoriya (60 o‘rin) — ma’ruzani bir vaqtda onlayn efirga uzatish.","Til o‘rganish markazi: o‘qituvchi va 6 ta onlayn talaba, ovoz aniqligi muhim.","Tibbiyot kolleji: amaliy mashg‘ulotni hujjat kamera bilan ko‘rsatish.","Maktab: ota-onalar majlisi gibrid formatda (sinf xonasi + 15 onlayn ota-ona).","IT kompaniya: kunlik qisqa yig‘ilishlar, 5 xodim xonada, 3 tasi boshqa shaharda.","Mahalla fuqarolar yig‘ini: tuman hokimligi bilan onlayn uchrashuv, internet sust.","Sport klubi: murabbiy masofaviy mashg‘ulot o‘tkazadi, harakat ko‘p, katta zal.","Ilmiy konferensiya seksiyasi: 30 kishi zalda, 5 ma’ruzachi onlayn chiqish qiladi.","Notarial idora: mijoz bilan maxfiy videomaslahat, ma’lumot himoyasi muhim."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Vositalar to‘plami vaziyatga mos va har biri asoslangan (audio, video, displey, tarmoq, zaxira)</td><td>2</td></tr>
+    <tr><td>Joylashuv sxemasi (kamera, mikrofon, displey, ishtirokchilar, yorug‘lik)</td><td>1</td></tr>
+    <tr><td>Sozlash bayonnomasi va efirdan oldingi tekshiruv varag‘i</td><td>1</td></tr>
+    <tr><td>Xavf va zaxira rejasi (tarmoq uzilsa, mikrofon ishlamasa), rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Zanjir qoidasi</b>Qurilma → ulanish → Windows → ilova → tarmoq: muammoni chapdan o‘ngga qidiring.</div>
+    <div><b>Ikki qavatli ruxsat</b>Windows maxfiylik ruxsati va ilova/brauzer ruxsati — ikkalasi ham kerak.</div>
+    <div><b>Quloqchin — aks-sado davosi</b>Bitta xonada bitta audio qurilma; garnitura eng xavfsiz tanlov.</div>
+    <div><b>Mikrofon balandligi</b>70–85 atrofi; indikator qizil zonaga tegmasin.</div>
+    <div><b>Yorug‘lik oldinda</b>Kamera ko‘z darajasida, fon neytral yoki xiralashtirilgan.</div>
+    <div><b>Upload muhim</b>Tasviringiz upload orqali ketadi; imkon bo‘lsa — kabel.</div>
+    <div><b>Test — 10 daqiqa oldin</b>zoom.us/test, Meet «Check your audio and video», Teams «Make a test call».</div>
+  </div>
+</section>

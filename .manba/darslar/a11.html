@@ -1,0 +1,403 @@
+<!--meta
+{
+  "lead": "Videoqo‘ng‘iroqda yuzingiz sariq, qorong‘i va «donador», orqangizdagi deraza esa oppoq dog‘ — tanish manzarami? Bugun veb-kamera va videokamerani ulaymiz, Windows’da ruxsat va sozlamalarni topamiz, so‘ng <b>kamera simulyatori</b>da ekspozitsiya, oq balans, gain, fokus va miltillashga qarshi chastotani «oq varaq» bo‘yicha o‘lchab sozlaymiz.",
+  "goals": [
+    "veb-kamera va videokameraning asosiy texnik parametrlarini (ruxsat, kadr chastotasi, ko‘rish burchagi, fokus, sensor) izohlay olasiz",
+    "Windows’da kamera ruxsatlarini, «Kameralar» sozlamalarini va Kamera ilovasini ishlata olasiz",
+    "ekspozitsiya, gain (ISO) va shovqin o‘rtasidagi bog‘liqlikni tushuntirib, to‘g‘ri muvozanat tanlay olasiz",
+    "oq balansni yorug‘lik manbaining rang haroratiga (K) moslay olasiz",
+    "miltillash (flicker), kontr-yorug‘ va fokus muammolarini aniqlab, bartaraf eta olasiz",
+    "video oqimi hajmi va 180° qoidasi bo‘yicha hisob-kitoblarni bajara olasiz"
+  ],
+  "z": "Yorug‘lik — kameraning ovqati",
+  "pyto": "Kamerani sozlashni <b>yorug‘likdan</b> boshlang: yorug‘lik manbai yuzingiz oldida bo‘lsin, orqada emas. Yaxshi yorug‘lik — kam gain, kam shovqin, aniq ranglar. Hech qanday sozlama yomon yorug‘likni to‘liq «qutqara» olmaydi."
+}
+-->
+<div class="hook"><b class="q">Nega telefon kamerasi zo‘r, noutbuk kamerasi esa «loyqa»?</b><p>Kechqurun stol lampasi yonida Zoom’ga ulanasiz: yuz sarg‘ish, soyalarda «qum» (shovqin), ekranda esa miltillovchi chiziqlar. Telefon kamerasi esa xuddi shu xonada yaxshiroq ko‘rsatadi. Sabab — sensor o‘lchami, kuchli avtomatik ishlov va… yorug‘lik. Lekin veb-kamera ham to‘g‘ri sozlansa, ancha yaxshi tasvir beradi. Buning sirlari: <b>ekspozitsiya, oq balans, gain va 50 Hz</b>.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Ekspozitsiya (exposure)","d":"Sensorga tushadigan yorug‘lik miqdori: ekspozitsiya vaqti (zatvor), diafragma va sezgirlik (gain/ISO) bilan boshqariladi. EV — ekspozitsiya pog‘onasi: +1 EV = 2 baravar ko‘p yorug‘lik."},
+   {"t":"Gain / ISO","d":"Sensor signalini elektron kuchaytirish. Tasvir yorqinlashadi, lekin shovqin (donadorlik) ham ortadi."},
+   {"t":"Oq balans (white balance)","d":"Yorug‘lik manbai rangini «neytrallash»: oq narsa oq ko‘rinishi uchun ranglar kuchaytirishini sozlash. Kelvin (K) da beriladi."},
+   {"t":"Rang harorati","d":"Yorug‘lik rangi: cho‘g‘lanma lampa ≈ 2700–3200 K (iliq, sarg‘ish), kunduzgi yorug‘lik ≈ 5500–6500 K (neytral-sovuq)."},
+   {"t":"Kadr chastotasi (fps)","d":"Sekundiga kadrlar soni: 25/30 — standart video, 60 — silliq harakat. Kadr chastotasi ekspozitsiya vaqtini cheklaydi: 30 fps da bir kadr ≤ 1/30 s."},
+   {"t":"Miltillash (flicker) va 50 Hz","d":"Elektr tarmog‘i chastotasiga bog‘liq yoritgichlar miltillaydi. O‘zbekistonda tarmoq 50 Hz — kamerada «Powerline frequency» 50 Hz tanlanadi."},
+   {"t":"Ko‘rish burchagi (FOV)","d":"Kamera qamrab oladigan burchak. Keng burchak — butun xona; tor burchak — faqat yuz va yelka."},
+   {"t":"UVC (USB Video Class)","d":"Kameralarning USB orqali standart ulanish sinfi: Windows uni maxsus drayversiz taniydi. Ko‘p zamonaviy videokameralarda ham «USB webcam» rejimi bor."},
+   {"t":"Bitreyt","d":"Siqilgan video oqimining tezligi, Mbit/s. Fayl hajmi = bitreyt × vaqt / 8 (MB da)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Veb-kamera va videokamerani kompyuterga ulash, Windows’da ruxsatlar va kamera parametrlarini sozlash, ekspozitsiya, oq balans, gain, fokus va miltillashga qarshi sozlamalarni yoritish sharoitiga moslab, sifatli videotasvir olish ko‘nikmalarini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 kompyuter, ichki yoki USB veb-kamera, iloji bo‘lsa videokamera (yoki fotoapparat) va HDMI → USB capture-qurilma, shtativ, oq A4 varaq, stol lampasi; Windows «Kamera» ilovasi, bepul <b>OBS Studio</b>; shu sahifadagi kamera simulyatori.</p></div>
+  </div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Kamera(lar) modelini va texnik parametrlarini aniqlang (qurilma yorlig‘i, Qurilmalar dispetcheri, ishlab chiqaruvchi sayti).</li>
+    <li>Namunaviy topshiriq 1: ruxsatlarni tekshiring, Kamera ilovasida ruxsat va kadr chastotasini tanlang, test video yozing.</li>
+    <li>Kamera simulyatorida 3 ta stsenariyni bajaring.</li>
+    <li>Namunaviy topshiriq 2: OBS Studio’da kamerani manba qilib qo‘shing va drayver sozlamalarini (ekspozitsiya, oq balans, 50 Hz) haqiqiy xonada sozlang.</li>
+    <li>Mustaqil topshiriqlar va Boss level’ni bajaring.</li>
+    <li>Hisobotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul, ish maqsadi, kamera(lar) modeli va asosiy parametrlari jadvali</li>
+    <li data-pts="1">Ruxsatlar va Kamera ilovasi sozlamalari skrinshotlari</li>
+    <li data-pts="1">Bir xil sahnaning «sozlashdan oldin» va «keyin» kadrlari (oq varaq bilan)</li>
+    <li data-pts="1">Simulyator stsenariylari natijalari va qaysi parametr nimani o‘zgartirgani</li>
+    <li data-pts="1">Bitreyt va fayl hajmi hisob-kitobi, xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">11.1-jadval. Veb-kamera va videokamera: asosiy parametrlar</div>
+  <table><thead><tr><th>Parametr</th><th>Veb-kamera</th><th>Videokamera / fotoapparat</th><th>Tasvirga ta’siri</th></tr></thead><tbody>
+    <tr><td>Ruxsat va fps</td><td>720p30, 1080p30, ba’zan 1080p60 yoki 4K</td><td>1080p, 4K, yuqori fps</td><td>Tafsilot va harakat silliqligi</td></tr>
+    <tr><td>Sensor o‘lchami</td><td>Kichik</td><td>Kattaroq</td><td>Kam yorug‘likda shovqin, fonni xiralashtirish imkoni</td></tr>
+    <tr><td>Obyektiv</td><td>Belgilangan, keng burchak</td><td>Optik zoom, almashtiriladigan obyektivlar</td><td>Kadrlash, perspektiva</td></tr>
+    <tr><td>Fokus</td><td>Qat’iy yoki avtofokus</td><td>Avto/qo‘lda, yuzni kuzatish</td><td>Tiniqlik</td></tr>
+    <tr><td>Ulanish</td><td>USB (UVC)</td><td>HDMI chiqish, USB webcam rejimi, xotira kartasi</td><td>Kompyuterga jonli uzatish usuli</td></tr>
+    <tr><td>Stabilizatsiya</td><td>Odatda yo‘q</td><td>Optik (OIS) yoki elektron (EIS)</td><td>Qo‘lda tasvirga olishda silkinish</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 680 200" role="img" aria-label="Uch nuqtali yoritish: asosiy, to‘ldiruvchi va orqa yorug‘lik">
+      <g font-family="JetBrains Mono, monospace" font-size="12">
+        <circle cx="340" cy="100" r="26" fill="rgba(251,146,60,.25)" stroke="#FB923C" stroke-width="2"/>
+        <text x="340" y="104" text-anchor="middle" fill="#FB923C">sub’ekt</text>
+        <rect x="320" y="168" width="40" height="22" rx="4" fill="none" stroke="#A78BFA" stroke-width="2"/>
+        <text x="340" y="160" text-anchor="middle" fill="#A78BFA">kamera</text>
+        <path d="M200 160 L312 112" stroke="#FACC15" stroke-width="3"/>
+        <circle cx="190" cy="165" r="14" fill="#FACC15"/>
+        <text x="120" y="190" fill="#FACC15">asosiy (key)</text>
+        <path d="M480 160 L368 112" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="490" cy="165" r="11" fill="#FDE68A"/>
+        <text x="470" y="190" fill="#FDE68A">to‘ldiruvchi (fill)</text>
+        <path d="M430 28 L360 80" stroke="#60A5FA" stroke-width="2"/>
+        <circle cx="440" cy="22" r="10" fill="#60A5FA"/>
+        <text x="458" y="26" fill="#60A5FA">orqa (back)</text>
+        <rect x="40" y="30" width="80" height="60" fill="rgba(147,197,253,.2)" stroke="#94A3B8"/>
+        <text x="80" y="64" text-anchor="middle" fill="#94A3B8">deraza</text>
+        <text x="80" y="110" text-anchor="middle" fill="#94A3B8" font-size="10">yon tomonda — yaxshi</text>
+      </g>
+    </svg>
+    <figcaption><b>11.1-rasm.</b> Uch nuqtali yoritish: asosiy yorug‘lik yuzni yoritadi, to‘ldiruvchi soyalarni yumshatadi, orqa yorug‘lik sub’ektni fondan ajratadi. Videoqo‘ng‘iroqda oddiy variant: deraza yoki lampa — kameraning yonida, yuzga qarab.</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Gain (ISO) ni oshirish tasvirni yorqinlashtiradi va shovqinni kamaytiradi.","a":false,"e":"Yorqinlashtiradi, lekin shovqinni ham kuchaytiradi. Shovqinni kamaytirishning eng yaxshi yo‘li — ko‘proq yorug‘lik."},
+   {"s":"Cho‘g‘lanma lampa yorug‘ida oq balans taxminan 3000 K ga qo‘yilishi kerak.","a":true,"e":"Iliq lampaning rang harorati past — kamera ko‘kni kuchaytirib, sarg‘ishlikni neytrallashi kerak."},
+   {"s":"30 fps videoda bir kadrning ekspozitsiya vaqti 1/30 sekunddan uzun bo‘lishi mumkin emas.","a":true,"e":"Har 1/30 s da yangi kadr kerak, shuning uchun ekspozitsiya shu vaqtdan oshmaydi. Qorong‘ida kameralar fps ni avtomatik pasaytirishi mumkin."},
+   {"s":"Deraza orqangizda bo‘lsa, kamera yuzingizni yaxshi ko‘rsatadi.","a":false,"e":"Kontr-yorug‘da kamera yorqin derazaga moslashadi va yuz qorong‘i chiqadi. Derazaga yuzlanib yoki yonlab o‘tiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kamera bilan ishlash" data-sub="11.1-mavzu">
+  <h2>Videokamera va veb-kamera bilan ishlash</h2>
+  <p class="lead-p">Uch bosqich: <b>ulash va ruxsat</b> → <b>yorug‘lik va kadr</b> → <b>parametrlarni sozlash</b>. Har bir qadamni o‘z kompyuteringizda bajarib, «Bajardim» ni bosing.</p>
+
+  <h3>Namunaviy topshiriq 1. Ulash, ruxsatlar va Kamera ilovasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ulang va aniqlang</div><p>USB veb-kamerani ulang. <kbd>Win</kbd>+<kbd>X</kbd> → <b>Qurilmalar dispetcheri</b> → <b>Kameralar</b> (Cameras) yoki <b>Tasvir qurilmalari</b> (Imaging devices) bo‘limida kamera paydo bo‘lishi kerak. UVC kameralar odatda qo‘shimcha drayversiz ishlaydi.</p></li>
+    <li><div class="st-title">Maxfiylik ruxsatlari</div><p><b>Sozlamalar → Maxfiylik va xavfsizlik</b> (Privacy &amp; security) → <b>Kamera</b> (Camera): «Kameraga kirish» va «Ilovalarga kameraga kirishga ruxsat berish» yoqilgan bo‘lsin; kerakli ilovalar (Kamera, brauzer, Zoom) ruxsatga ega bo‘lsin. Windows 10: Settings → Privacy → Camera. Noutbuklarda kameraning <b>jismoniy pardasi</b> yoki klaviaturadagi kamera tugmasi ham bo‘lishi mumkin — tekshiring.</p></li>
+    <li><div class="st-title">Kamera sozlamalari (Windows 11)</div><p><b>Sozlamalar → Bluetooth va qurilmalar</b> (Bluetooth &amp; devices) → <b>Kameralar</b> (Cameras) → kamerangiz: <b>Yorqinlik</b> va <b>Kontrast</b> slayderlari, ba’zi kameralarda burish (rotation), Video HDR va «Windows Studio Effects» (fonni xiralashtirish, avtomatik kadrlash, ko‘z aloqasi) — bu effektlar faqat ularni qo‘llaydigan qurilmalarda chiqadi.</p></li>
+    <li><div class="st-title">Kamera ilovasi</div><p>Start → <b>Kamera</b> (Camera). Video rejimiga o‘ting, sozlamalar (tishli g‘ildirak) → <b>Video sifati</b>: mavjud ruxsat va fps ro‘yxatidan (masalan, 1080p 30 fps) tanlang. <b>To‘r</b> (Framing grid) ni yoqing — kadrlashda «uchdan bir» qoidasi uchun. 10 soniyalik test video yozing; fayl odatda <b>Rasmlar → Kamera albomi</b> (Pictures → Camera Roll) papkasiga saqlanadi.</p></li>
+    <li><div class="st-title">Kadr va joylashuv</div><p>Kamerani ko‘z darajasiga qo‘ying (noutbuk ostiga kitob qo‘yish mumkin), boshning tepasida bir oz bo‘sh joy qoldiring, ko‘zlar kadrning yuqori uchdan bir chizig‘ida bo‘lsin. Yorug‘lik manbai — oldingizda yoki yon tomonda.</p></li>
+  </ol>
+
+  <h3>:ik-kamera: Simulyator: kamera drayveri sozlamalari</h3>
+  <p>Kadrdagi <b>oq varaq</b> — o‘lchov etaloni. Uning RGB qiymatlari pastda ko‘rinadi: to‘g‘ri sozlangan kamerada varaq <b>neytral</b> (R ≈ G ≈ B) va <b>yorqin, lekin qirqilmagan</b> (taxminan 180–235). Har bir stsenariyda barcha mezonlarni bajaring va <b>Tekshirish</b> ni bosing.</p>
+  <div class="widget" id="a11-cam">
+    <style>
+      #a11-cam .a11-cv{position:relative;border-radius:12px;overflow:hidden;background:#000}
+      #a11-cam canvas{display:block;width:100%;height:auto}
+      #a11-cam .a11-rec{position:absolute;left:10px;top:8px;font:700 .72rem var(--f-mono);color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px}
+      #a11-cam .a11-rd{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 .8rem var(--f-mono);color:var(--text-2);margin-top:8px}
+      #a11-cam .a11-rd b{color:var(--text)}
+      #a11-cam .a11-sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;border:1px solid var(--line-2)}
+      #a11-cam .a11-crit{display:grid;gap:5px;margin-top:10px;font-size:.88rem}
+      #a11-cam .a11-crit div{padding:6px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+      #a11-cam .a11-crit div.ok{border-color:var(--ok)} #a11-cam .a11-crit div.no{border-color:var(--bad)}
+      #a11-cam .controls{gap:10px}
+      #a11-cam .a11-tg{display:flex;gap:8px;align-items:center;font-size:.86rem}
+    </style>
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Veb-kamera: ekspozitsiya · oq balans · gain · fokus · 50 Hz</span><span class="w-score"></span></div>
+    <div class="seg a11-sc" style="margin-bottom:10px"><button type="button" class="on" data-s="kech">Kechki xona</button><button type="button" data-s="ofis">Ofis (LED)</button><button type="button" data-s="deraza">Deraza orqada</button><button type="button" data-s="boss">Boss: kechki efir</button></div>
+    <div class="demo">
+      <div><div class="a11-cv"><canvas width="480" height="270" aria-label="Kamera tasviri"></canvas><span class="a11-rec">● 1080p30</span></div>
+        <div class="a11-rd"><span>Varaq: <span class="a11-sw"></span> R <b class="a11-r">0</b> G <b class="a11-g">0</b> B <b class="a11-b">0</b></span><span>Qirqilgan: <b class="a11-cl">0%</b></span></div></div>
+      <div class="controls">
+        <div class="ctrl"><label>Ekspozitsiya <output class="a11-o-ev">0.0 EV</output></label><input type="range" class="a11-ev" min="-2" max="1.5" step="0.1" value="0" aria-label="Ekspozitsiya"></div>
+        <div class="ctrl"><label>Gain <output class="a11-o-gn">0 dB</output></label><input type="range" class="a11-gn" min="0" max="24" step="1" value="0" aria-label="Gain"></div>
+        <div class="ctrl"><label>Oq balans <output class="a11-o-wb">6500 K</output></label><input type="range" class="a11-wb" min="2500" max="7500" step="100" value="6500" aria-label="Oq balans"></div>
+        <div class="ctrl"><label>Fokus <output class="a11-o-fo">0</output></label><input type="range" class="a11-fo" min="0" max="20" value="0" aria-label="Fokus"></div>
+        <div class="ctrl"><label>Powerline (anti-flicker)</label><select class="inp a11-pl"><option value="0">O‘chiq</option><option value="60" selected>60 Hz</option><option value="50">50 Hz</option></select></div>
+        <div class="a11-tg"><button class="btn sm a11-awb" type="button">Avto oq balans</button></div>
+        <div class="a11-tg a11-x"></div>
+      </div>
+    </div>
+    <div class="a11-crit"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a11-chk" type="button">:ik-tekshir: Tekshirish</button><span class="a11-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-cam'); if(!w) return;
+    function q(s){ return w.querySelector(s); }
+    var cv=q('canvas'), ctx=cv.getContext('2d'), W=480, H=270;
+    var base=document.createElement('canvas'); base.width=W; base.height=H; var bx=base.getContext('2d');
+    var tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; var tx=tmp.getContext('2d');
+    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'Kechki xona'},ofis:{Ts:4500,lux:.75,art:true,nm:'Ofis'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'Deraza orqada'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
+    var cur='kech', st={turned:false,ringOn:false}, f0=8, refl=null, mask=null, phase=0;
+    var CARD={x:262,y:178,w:52,h:58};
+    function tint(K){ var d=0.00012*(6500-K); return [1+d,1,Math.max(.2,1-d)]; }
+    function sc(){ var s=SC[cur], o={Ts:s.Ts,lux:s.lux,art:s.art,win:!!s.win&&!st.turned}; if(s.win&&st.turned) o.lux=.9; if(s.ring&&st.ringOn){ o.Ts=5600; o.lux=.85; } return o; }
+    function scene(){ var o=sc();
+      bx.fillStyle='rgb(200,190,175)'; bx.fillRect(0,0,W,H);
+      if(o.win){ bx.fillStyle='rgb(235,242,255)'; bx.fillRect(310,26,140,150); bx.fillStyle='rgb(120,110,100)'; bx.fillRect(378,26,4,150); bx.fillRect(310,99,140,4); }
+      else { bx.fillStyle='rgb(60,110,170)'; bx.fillRect(330,40,90,60); bx.fillStyle='rgb(230,200,90)'; bx.fillRect(345,52,60,10); bx.fillStyle='rgb(240,240,235)'; bx.fillRect(345,70,40,6); }
+      bx.fillStyle='rgb(150,60,50)'; bx.fillRect(30,60,16,70); bx.fillStyle='rgb(50,120,70)'; bx.fillRect(48,70,14,60); bx.fillStyle='rgb(70,80,160)'; bx.fillRect(64,66,12,64); bx.fillStyle='rgb(110,80,55)'; bx.fillRect(22,130,70,6);
+      bx.fillStyle='rgb(40,140,70)'; bx.beginPath(); bx.arc(60,200,26,0,7); bx.fill();
+      bx.fillStyle='rgb(125,92,62)'; bx.fillRect(0,238,W,32);
+      bx.fillStyle='rgb(40,60,110)'; bx.beginPath(); bx.ellipse(205,262,95,62,0,Math.PI,0); bx.fill();
+      bx.fillStyle='rgb(205,160,130)'; bx.fillRect(190,160,30,40); bx.beginPath(); bx.ellipse(205,128,40,50,0,0,7); bx.fill();
+      bx.fillStyle='rgb(45,32,25)'; bx.beginPath(); bx.ellipse(205,98,42,26,0,Math.PI,0); bx.fill(); bx.fillRect(163,96,10,30); bx.fillRect(237,96,10,30);
+      bx.fillStyle='rgb(40,30,30)'; bx.beginPath(); bx.arc(190,130,4,0,7); bx.arc(220,130,4,0,7); bx.fill();
+      bx.fillStyle='rgb(205,160,130)'; bx.fillRect(CARD.x-14,CARD.y+CARD.h-10,24,30);
+      bx.fillStyle='rgb(217,217,217)'; bx.fillRect(CARD.x,CARD.y,CARD.w,CARD.h);
+      var d=bx.getImageData(0,0,W,H).data; refl=new Float32Array(W*H*3); mask=new Uint8Array(W*H);
+      for(var i=0,j=0;i<W*H;i++,j+=4){ refl[i*3]=d[j]/255; refl[i*3+1]=d[j+1]/255; refl[i*3+2]=d[j+2]/255; var x=i%W, y=(i/W)|0; mask[i]=(o.win&&x>=310&&x<450&&y>=26&&y<176)?1:0; } }
+    function val(){ return {ev:+q('.a11-ev').value,gn:+q('.a11-gn').value,wb:+q('.a11-wb').value,fo:+q('.a11-fo').value,pl:q('.a11-pl').value}; }
+    function card(){ var o=sc(), v=val(), G=Math.pow(2,v.ev+v.gn/6), fs=tint(o.Ts), fw=tint(v.wb);
+      return [0,1,2].map(function(c){ return Math.min(255,255*.85*o.lux*G*fs[c]/fw[c]); }); }
+    function render(){ var o=sc(), v=val(), G=Math.pow(2,v.ev+v.gn/6), fs=tint(o.Ts), fd=tint(6500), fw=tint(v.wb);
+      var img=tx.createImageData(W,H), d=img.data, sd=1+3*(Math.pow(2,v.gn/6)-1), clip=0, mul=[fs[0]/fw[0],fs[1]/fw[1],fs[2]/fw[2]], mw=[fd[0]/fw[0],fd[1]/fw[1],fd[2]/fw[2]];
+      for(var i=0,j=0;i<W*H;i++,j+=4){ var win=mask[i], lux=win?3.0:o.lux, m=win?mw:mul, n=(Math.random()-.5)*2*sd, cl=false;
+        for(var c=0;c<3;c++){ var x=255*refl[i*3+c]*lux*G*m[c]; if(x>=254) cl=true; x+=n; d[j+c]=x<0?0:(x>255?255:x); } d[j+3]=255; if(cl) clip++; }
+      tx.putImageData(img,0,0);
+      var bl=Math.abs(v.fo-f0)*0.55; ctx.save(); ctx.filter=bl>0.05?'blur('+bl.toFixed(2)+'px)':'none'; ctx.drawImage(tmp,0,0); ctx.restore();
+      if(o.art&&v.pl!=='50'){ ctx.fillStyle='rgba(0,0,0,'+(v.pl==='0'?.22:.14)+')'; for(var y=(phase%60)-60;y<H;y+=60) ctx.fillRect(0,y,W,22); }
+      var cd=card(); q('.a11-r').textContent=Math.round(cd[0]); q('.a11-g').textContent=Math.round(cd[1]); q('.a11-b').textContent=Math.round(cd[2]);
+      q('.a11-sw').style.background='rgb('+cd.map(Math.round).join(',')+')'; q('.a11-cl').textContent=Math.round(clip/(W*H)*100)+'%';
+      q('.a11-o-ev').textContent=(v.ev>0?'+':'')+v.ev.toFixed(1)+' EV'; q('.a11-o-gn').textContent=v.gn+' dB'; q('.a11-o-wb').textContent=v.wb+' K'; q('.a11-o-fo').textContent=v.fo;
+      w._clip=clip/(W*H); crit(false); }
+    function rules(){ var o=sc(), v=val(), cd=card(), L=(cd[0]+cd[1]+cd[2])/3, sp=Math.max.apply(null,cd)-Math.min.apply(null,cd), lim=cur==='boss'?6:12, R=[];
+      R.push([L>=180&&L<=235&&Math.max.apply(null,cd)<254,'Ekspozitsiya: varaq yorqinligi 180–235, qirqilmagan (hozir '+Math.round(L)+')']);
+      R.push([sp<=14,'Oq balans: varaq neytral, R/G/B farqi ≤ 14 (hozir '+Math.round(sp)+')']);
+      R.push([v.gn<=lim,'Shovqin: gain ≤ '+lim+' dB (hozir '+v.gn+' dB)']);
+      R.push([Math.abs(v.fo-f0)<=1,'Fokus: tasvir tiniq']);
+      if(o.art) R.push([v.pl==='50','Miltillash yo‘q: anti-flicker tarmoq chastotasiga mos']);
+      else R.push([(w._clip||0)<=0.05,'Kontr-yorug‘: kadrning 5% dan kamrog‘i oq bo‘lib qirqilgan']);
+      return R; }
+    function crit(mark){ var R=rules(); q('.a11-crit').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':(mark?'no':''))+'">'+(r[0]?'✓ ':'○ ')+r[1]+'</div>'; }).join(''); return R; }
+    function extra(){ var s=SC[cur], x=q('.a11-x'); x.innerHTML='';
+      if(s.win){ x.innerHTML='<label><input type="checkbox" class="a11-turn"'+(st.turned?' checked':'')+'> Stolni burish: deraza kamera yonida, yuzga yorug‘lik tushadi</label>'; x.querySelector('input').addEventListener('change',function(){ st.turned=this.checked; scene(); render(); }); }
+      if(s.ring){ x.innerHTML='<label><input type="checkbox" class="a11-ring"'+(st.ringOn?' checked':'')+'> LED halqa chirog‘ini yoqish (5600 K)</label>'; x.querySelector('input').addEventListener('change',function(){ st.ringOn=this.checked; scene(); render(); }); } }
+    function load(name){ cur=name; st={turned:false,ringOn:false}; f0=4+Math.floor(Math.random()*13); w.querySelectorAll('.a11-sc button').forEach(function(b){ b.classList.toggle('on',b.dataset.s===name); });
+      q('.a11-ev').value=0; q('.a11-gn').value=0; q('.a11-wb').value=6500; q('.a11-fo').value=f0>10?f0-6:f0+6; q('.a11-pl').value='60'; q('.a11-res').textContent=''; extra(); scene(); render(); }
+    ['.a11-ev','.a11-gn','.a11-wb','.a11-fo'].forEach(function(s){ q(s).addEventListener('input',render); }); q('.a11-pl').addEventListener('change',render);
+    w.querySelectorAll('.a11-sc button').forEach(function(b){ b.addEventListener('click',function(){ load(b.dataset.s); }); });
+    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Avtomatika '+q('.a11-wb').value+' K tanladi — varaq bo‘yicha qo‘lda aniqlashtiring.'; });
+    q('.a11-chk').addEventListener('click',function(){ var R=crit(true), got=R.filter(function(r){return r[0];}).length;
+      q('.a11-res').textContent=SC[cur].nm+': '+got+' / '+R.length+(got===R.length?(cur==='boss'?' — Boss yengildi! Efir tayyor.':' — a’lo kadr!'):'');
+      w.querySelector('.w-score').textContent=got+' / '+R.length;
+      if(window.KG&&KG.setScore) KG.setScore('a11-cam-'+cur,got,R.length,'Kamera: '+SC[cur].nm); });
+    setInterval(function(){ var o=sc(), v=val(); if(o.art&&v.pl!=='50'&&w.getBoundingClientRect().bottom>0&&w.getBoundingClientRect().top<innerHeight){ phase+=7; render(); } },160);
+    load('kech');
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Ishchi tartib (simulyatorda ham, haqiqatda ham)</span><p>1) Yorug‘likni to‘g‘rilang (manba oldinda, deraza orqada emas). 2) Anti-flicker — <b>50 Hz</b>. 3) Ekspozitsiya — oq varaq yorqin, lekin qirqilmagan. 4) Yetmasa — gain, lekin minimal. 5) Oq balans — varaq neytral bo‘lguncha. 6) Fokus — eng oxirida, yuz va matn bo‘yicha.</p></div>
+
+  <h3>Namunaviy topshiriq 2. OBS Studio’da kamera drayveri sozlamalari</h3>
+  <ol class="steps">
+    <li><div class="st-title">Manba qo‘shing</div><p>OBS Studio → <b>Sources</b> (Manbalar) paneli → <b>+</b> → <b>Video Capture Device</b> → kamerangizni tanlang.</p></li>
+    <li><div class="st-title">Ruxsat va fps</div><p>Manba xususiyatlarida <b>Resolution/FPS Type: Custom</b> → kerakli ruxsat (masalan, 1920×1080) va FPS. Ruxsat ro‘yxati kamera qo‘llaydigan rejimlarga bog‘liq.</p></li>
+    <li><div class="st-title">Drayver oynasi</div><p>Shu oynadagi <b>Configure Video</b> tugmasi kameraning o‘z sozlamalarini ochadi: Brightness, Contrast, White Balance (Auto belgisini olib, qo‘lda), Exposure, Gain, Focus, <b>PowerLine Frequency → 50 Hz</b>. Qaysi bandlar ko‘rinishi kameraga bog‘liq.</p></li>
+    <li><div class="st-title">Oq varaq bilan sozlash</div><p>A4 varaqni yuzingiz yonida ushlang. Avval avtomatik rejimlarni o‘chiring, ekspozitsiyani varaq oqligi yo‘qolmaguncha, oq balansni esa varaq rangsiz bo‘lguncha sozlang. Natijani skrinshot qiling.</p></li>
+    <li><div class="st-title">Videokamerani veb-kamera qilish</div><p>Videokamerada «USB webcam / UVC» rejimi bo‘lsa — USB orqali ulang. Bo‘lmasa: kameraning HDMI chiqishi → <b>HDMI → USB capture</b> qurilma → kompyuter; kamera menyusida ekrandagi ma’lumotlarni (HDMI info display) o‘chiring, aks holda menyular ham efirga chiqadi.</p></li>
+  </ol>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Kamera «ko‘rinmasa»: Qurilmalar dispetcheri → Maxfiylik → Kamera → jismoniy parda.</li>
+    <li>Yorug‘lik oldinda; deraza orqada — kontr-yorug‘.</li>
+    <li>O‘zbekistonda tarmoq 50 Hz → anti-flicker 50 Hz.</li>
+    <li>Gain = yorqinlik + shovqin; avval yorug‘lik qo‘shing.</li>
+    <li>Oq balans: iliq lampa ≈ 3000 K, kunduzgi ≈ 5500–6500 K; tekshiruv — oq varaq.</li>
+  </ol></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Haqiqiy kamerada sinab ko‘ring"><script type="application/json">
+  [{"t":"Kamera ikki ilovada","task":"<p>Kamera ilovasini ochiq qoldirib, brauzerda videoqo‘ng‘iroq sahifasini oching va kamerani yoqishga urinib ko‘ring.</p>","predict":{"q":"Nima bo‘lishi mumkin?","o":["Ikkinchi ilova kamerani ololmasligi yoki qora tasvir ko‘rsatishi mumkin","Ikkalasida ham har doim tasvir bo‘ladi","Kompyuter o‘chadi","Kamera ruxsati yo‘qoladi"],"a":0},"result":"Ko‘p hollarda kamera band bo‘ladi va ikkinchi ilova xato yoki qora kadr ko‘rsatadi.","why":"Ko‘pchilik veb-kameralar bir vaqtda faqat bitta ilovaga tasvir beradi.","more":"Birinchi ilovani yopib, qayta urinib ko‘ring. Videoqo‘ng‘iroqdan oldin boshqa kamera ilovalarini yopish odat bo‘lsin."},
+   {"t":"Lampa va miltillash","task":"<p>Arzon LED yoki lyuminessent lampa yorug‘ida kamera anti-flicker sozlamasini 60 Hz ga qo‘ying.</p>","predict":{"q":"Tasvirda nima ko‘rinishi ehtimoli bor?","o":["Gorizontal qorong‘i polosalar «suzib» yuradi","Ranglar inversiyalanadi","Ruxsat pasayadi","Hech narsa"],"a":0},"result":"Ko‘pincha kadr bo‘ylab harakatlanuvchi polosalar yoki miltillash ko‘rinadi.","why":"50 Hz tarmoqda yoritgich sekundiga 100 marta yorqinlashib-xiralashadi; ekspozitsiya vaqti bu davrga karrali bo‘lmasa, kadr qatorlari turli yorqinlikda chiqadi.","more":"50 Hz ni tanlang yoki ekspozitsiya vaqtini 1/50, 1/100 s qilib ko‘ring."},
+   {"t":"Qorong‘ida fps","task":"<p>Xonani qorong‘ilashtirib, avtomatik ekspozitsiyali veb-kamerada qo‘lingizni tez silkiting.</p>","predict":{"q":"Nima kuzatiladi?","o":["Harakat «qotib-qotib» va surtilib chiqadi","Tasvir silliqlashadi","Ranglar yorqinlashadi","Fokus yaxshilanadi"],"a":0},"result":"Kamera ekspozitsiyani uzaytirish uchun fps ni pasaytiradi — harakat surtiladi va silliqligi yo‘qoladi.","why":"Ekspozitsiya vaqti kadr davridan oshmaydi; ko‘proq yorug‘lik yig‘ish uchun kadrlar siyraklashadi.","more":"Lampa yoqing va farqni solishtiring. Kamera sozlamalarida «Low light compensation» bandi bo‘lsa, uni o‘chirib ham sinang."},
+   {"t":"Kontr-yorug‘","task":"<p>Derazaga orqa o‘girib o‘tiring va avtomatik rejimdagi kamerada yuzingizga qarang.</p>","predict":{"q":"Kamera nimaga moslashadi?","o":["Yorqin derazaga — yuz qorong‘i chiqadi","Yuzga — deraza qorong‘i chiqadi","Ikkalasi ham ideal","Kamera o‘chadi"],"a":0},"result":"Avtomatika o‘rtacha yorqinlikni ushlaydi va yuz siluetga aylanadi.","why":"Deraza kadrning katta qismini egallab, juda yorqin — ekspozitsiya unga moslashadi.","more":"Stolni burang: deraza yon tomonda yoki oldingizda bo‘lsin. Simulyatordagi «Deraza orqada» stsenariysi aynan shu."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Simulyatorning dastlabki uchta stsenariysi — 1-topshiriq. Quyidagilar davomi, oson → qiyin.</p>
+
+  <div class="w-match" data-title="2. Parametr → ta’sir" data-desc="Kamera parametrini u eng ko‘p ta’sir qiladigan tasvir xususiyati bilan moslang."><script type="application/json">
+  [["Gain / ISO","Yorqinlik bilan birga shovqin (donadorlik)"],
+   ["Ekspozitsiya vaqti (zatvor)","Harakatdagi obyektlarning surtilishi"],
+   ["Diafragma (f-son)","Fonning xiralashuvi (keskinlik chuqurligi)"],
+   ["Oq balans","Umumiy rang tusi (sarg‘ish yoki ko‘kish)"],
+   ["Ko‘rish burchagi (FOV)","Kadrga xonaning qancha qismi sig‘ishi"],
+   ["Kadr chastotasi (fps)","Harakat silliqligi"]]
+  </script></div>
+
+  <h3>3. Video kalkulyator</h3>
+  <p>Fayl hajmi (MB) = bitreyt (Mbit/s) × vaqt (s) / 8. 180° qoidasi: ekspozitsiya ≈ 1 / (2 × fps). Siqilmagan oqim = eni × bo‘yi × bit/piksel × fps. 1 GB = 1000 MB deb oling. ±2% xatolikka ruxsat.</p>
+  <div class="widget" id="a11-calc">
+    <style>
+      #a11-calc .a11-q{display:grid;grid-template-columns:minmax(0,1fr) 130px 28px;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;font-size:.92rem}
+      @media (max-width:560px){#a11-calc .a11-q{grid-template-columns:1fr 110px 24px}}
+      #a11-calc .a11-q input{width:100%} #a11-calc .a11-k{font-weight:700;text-align:center}
+    </style>
+    <div class="w-head"><span class="w-badge">Hisob-kitob</span><span class="w-title">Bitreyt, hajm va ekspozitsiya</span><span class="w-score"></span></div>
+    <div class="a11-qs"></div>
+    <div class="row"><button class="btn sm primary a11-chk" type="button">:ik-tekshir: Tekshirish</button><span class="a11-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-calc'); if(!w) return;
+    var Q=[['a) 1080p30 video, bitreyt 8 Mbit/s. 10 daqiqalik yozuv necha MB?',600,'MB'],
+      ['b) 4K video, 50 Mbit/s. 32 GB karta necha daqiqaga yetadi?',85.33,'daqiqa'],
+      ['c) 180° qoidasi: 25 fps uchun ekspozitsiya 1/x s. x = ?',50,'x'],
+      ['d) 180° qoidasi: 60 fps uchun 1/x s. x = ?',120,'x'],
+      ['e) Siqilmagan 1920×1080, 24 bit, 30 fps oqim necha Mbit/s?',1492.99,'Mbit/s'],
+      ['f) (e) dagi oqim 8 Mbit/s gacha siqildi. Siqish necha marta?',186.6,'marta']];
+    var box=w.querySelector('.a11-qs');
+    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a11-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="javob"><span class="a11-k"></span>'; box.appendChild(d); });
+    w.querySelector('.a11-chk').addEventListener('click',function(){ var got=0;
+      box.querySelectorAll('.a11-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')), ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=0.02*Q[i][1]; var k=d.querySelector('.a11-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
+      w.querySelector('.a11-res').textContent=got+' / '+Q.length+(got===Q.length?' — zo‘r!':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
+      if(window.KG&&KG.setScore) KG.setScore('a11-calc',got,Q.length,'Video kalkulyator'); });
+  })();
+  </script>
+
+  <div class="w-order" data-title="4. Videokamerani efirga ulash" data-desc="Videokamerani HDMI capture orqali kompyuterga veb-kamera sifatida ulash tartibi."><script type="application/json">
+  ["Kamerani shtativga o‘rnatib, quvvat manbaiga (adapter yoki to‘liq batareya) ulash","Kamera menyusida HDMI chiqishdagi ekran ma’lumotlarini o‘chirish","Kamera HDMI chiqishini capture qurilmaga, capture qurilmani USB orqali kompyuterga ulash","Qurilmalar dispetcherida capture qurilma aniqlanganini tekshirish","OBS yoki videoqo‘ng‘iroq ilovasida kamera sifatida capture qurilmani tanlash","Ekspozitsiya, oq balans va fokusni kameraning o‘zida sozlash"]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. Windows va kamera" data-desc="4 ta savol."><script type="application/json">
+  [{"q":"Windows 11’da kameraning yorqinlik va kontrast slayderlari qayerda?","o":["Sozlamalar → Bluetooth va qurilmalar → Kameralar","Sozlamalar → Tizim → Tovush","Boshqaruv paneli → Shriftlar","Vazifalar dispetcheri"],"a":0,"e":"Windows 11’da «Kameralar» sahifasi har bir kameraning asosiy sozlamalarini ko‘rsatadi."},
+   {"q":"Brauzer kamerani ko‘rmayapti, Kamera ilovasida esa ishlaydi. Birinchi tekshiruv?","o":["Maxfiylik → Kamera ruxsatlari va brauzerning sayt ruxsati","Kamera drayverini o‘chirish","Monitor ruxsatini o‘zgartirish","Proyektor manbasini tanlash"],"a":0,"e":"Ilova va sayt darajasidagi ruxsatlar alohida beriladi."},
+   {"q":"Kamera ilovasida yozilgan video odatda qayerga saqlanadi?","o":["Rasmlar → Kamera albomi (Camera Roll)","C:\\Windows\\System32","Ish stoli, har doim","Savat"],"a":0,"e":"Standart joy — Pictures\\Camera Roll; Kamera ilovasi sozlamalarida o‘zgartirish mumkin."},
+   {"q":"Qurilmalar dispetcherida kamera qaysi bo‘limda bo‘ladi?","o":["Cameras yoki Imaging devices","Disk drives","Batteries","Ports (COM & LPT)"],"a":0,"e":"Windows versiyasi va drayverga qarab shu ikki bo‘limdan birida."}]
+  </script></div>
+
+  <h3>6. Haqiqiy kamerada</h3>
+  <ul class="checklist">
+    <li>Kamerani Qurilmalar dispetcherida topdim va ruxsatlarni tekshirdim</li>
+    <li>Kamera ilovasida ruxsat/fps ni tanladim va to‘r (grid) bilan kadrladim</li>
+    <li>Deraza orqada va deraza yonda — ikki holatda kadr oldim</li>
+    <li>OBS’da Configure Video orqali 50 Hz, oq balans va ekspozitsiyani qo‘lda sozladim</li>
+    <li>Oq varaq bilan «oldin/keyin» kadrlarini solishtirdim</li>
+    <li>Kamerani ko‘z darajasiga ko‘tarib, bosh tepasida joy qoldirdim</li>
+  </ul>
+
+  <div class="w-quiz" data-title="7. Kadr va yorug‘lik" data-desc="3 ta vaziyat."><script type="application/json">
+  [{"q":"Videoqo‘ng‘iroqda kamera pastdan (noutbuk stolda) yuzga qaragan. Qanday tuzatiladi?","o":["Kamerani ko‘z darajasiga ko‘tarish (stend yoki kitoblar)","Gain’ni oshirish","Oq balansni 7500 K qilish","fps ni 60 qilish"],"a":0,"e":"Ko‘z darajasidagi kamera tabiiy perspektiva beradi."},
+   {"q":"Yuzning bir tomoni juda qorong‘i. Eng oddiy yechim?","o":["Qarama-qarshi tomonga oq qog‘oz yoki devor yaqinida o‘tirib yorug‘likni qaytarish (to‘ldiruvchi)","Gain’ni maksimal qilish","Kontrastni oshirish","Ruxsatni pasaytirish"],"a":0,"e":"To‘ldiruvchi yorug‘lik soyalarni yumshatadi; reflektor sifatida oq yuzalar ham ishlaydi."},
+   {"q":"Kadrda yuz biroz sariq, devordagi oq qog‘oz ham sarg‘ish. Nima qilasiz?","o":["Oq balans K qiymatini pasaytirish (iliq lampaga moslash)","Oq balans K ni oshirish","Ekspozitsiyani pasaytirish","Fokusni o‘zgartirish"],"a":0,"e":"Iliq (past K) yorug‘likni neytrallash uchun kamerada ham past K tanlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Deraza orqada o‘tirish</td><td>Yuz qorong‘i siluet</td><td>Yorug‘lik oldinda yoki yon tomonda</td></tr>
+    <tr><td>Qorong‘ida faqat gain bilan yorqinlashtirish</td><td>Kuchli shovqin, «qum»</td><td>Lampa yoki halqa chiroq qo‘shish</td></tr>
+    <tr><td>Anti-flicker 60 Hz da qoldirish</td><td>Polosalar, miltillash</td><td>50 Hz (O‘zbekiston tarmog‘i)</td></tr>
+    <tr><td>Avto oq balansga to‘liq ishonish</td><td>Ranglar «suzadi», yuz sariq yoki ko‘k</td><td>Oq varaq bo‘yicha qo‘lda</td></tr>
+    <tr><td>Kamerani pastdan qaratish</td><td>Noqulay perspektiva</td><td>Ko‘z darajasida</td></tr>
+    <tr><td>Maxfiylik ruxsatlarini tekshirmaslik</td><td>Ilovada «kamera topilmadi»</td><td>Maxfiylik → Kamera</td></tr>
+    <tr><td>HDMI chiqishda kamera menyusini o‘chirmaslik</td><td>Efirda belgilar va menyular</td><td>HDMI info display — o‘chiq</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kechki jonli efir</h3>
+    <p>Simulyatorda <b>«Boss: kechki efir»</b> stsenariysini tanlang. Xonada faqat xira iliq lampa (taxminan 2700 K), siz esa 10 daqiqadan keyin kafedra nomidan jonli efir o‘tkazasiz. Talab qattiqroq: <b>gain ≤ 6 dB</b>. Barcha 5 ta mezonni bajaring. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> avval faqat slayderlar bilan urinib ko‘ring va nega bu mumkin emasligini tushuntiring (ekspozitsiya 30 fps da cheklangan). Keyin yechimni toping: kameradan tashqaridagi «sozlama» — yorug‘lik qo‘shish. Yangi yorug‘lik manbaining rang harorati boshqacha bo‘lgani uchun oq balansni ham qayta sozlashni unutmang.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="hayot">
+    <div><span class="e">:ik-video:</span><b>Blog va kurslar</b>YouTube, Telegram yoki onlayn kurs uchun video: halqa chiroq, 50 Hz, qo‘lda oq balans — arzon, lekin sifatni keskin oshiradi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Onlayn imtihon</b>Proktoring tizimlari yuzni aniq ko‘rishi kerak — kontr-yorug‘ va qorong‘i xona muammo tug‘diradi.</div>
+    <div><span class="e">:ik-kamera:</span><b>Tadbir translyatsiyasi</b>Universitet tadbirida videokamera HDMI capture orqali kompyuterga ulanib, jonli efirga uzatiladi.</div>
+  </div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Gain’ni oshirishning asosiy salbiy ta’siri?","o":["Shovqin ortadi","Ruxsat pasayadi","Ranglar inversiyalanadi","Fokus yo‘qoladi"],"a":0,"e":"Gain signal bilan birga shovqinni ham kuchaytiradi."},
+   {"q":"Cho‘g‘lanma lampa yorug‘ida oq balans uchun to‘g‘ri qiymat?","o":["Taxminan 3000 K","Taxminan 6500 K","Taxminan 10000 K","Ahamiyati yo‘q"],"a":0,"e":"Iliq yorug‘lik — past rang harorati."},
+   {"q":"O‘zbekistonda LED lampa ostida miltillashni yo‘qotish uchun anti-flicker qiymati?","o":["50 Hz","60 Hz","100 Hz","O‘chiq"],"a":0,"e":"Elektr tarmog‘i chastotasi 50 Hz."},
+   {"q":"30 fps da 180° qoidasiga mos ekspozitsiya vaqti?","o":["1/60 s","1/30 s","1/15 s","1/1000 s"],"a":0,"e":"1 / (2 × 30) = 1/60 s."},
+   {"q":"Videokamerani kompyuterga jonli tasvir uchun ulashning universal usuli (UVC rejimi bo‘lmasa)?","o":["HDMI chiqish → HDMI-USB capture qurilma","Xotira kartasini ulash","Bluetooth","Audio jek"],"a":0,"e":"Capture qurilma HDMI signalini kompyuter uchun UVC kameraga aylantiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Veb-kamera va videokameraning asosiy farqlari nimada?</summary><p>Videokamerada odatda sensor kattaroq, optik zoom, almashtiriladigan obyektiv, stabilizatsiya, HDMI chiqish va xotira kartasiga yozish bor; veb-kamera esa USB (UVC) orqali to‘g‘ridan-to‘g‘ri kompyuterga ulanadi.</p></details>
+    <details class="qa"><summary>Kamera ilovada ishlamasa, qanday tartibda tekshirasiz?</summary><p>Jismoniy parda/tugma → Qurilmalar dispetcheri → Maxfiylik → Kamera ruxsatlari → kamera boshqa ilovada bandmi → ilovaning o‘z sozlamalari.</p></details>
+    <details class="qa"><summary>Ekspozitsiya qanday parametrlar bilan boshqariladi?</summary><p>Ekspozitsiya vaqti (zatvor), diafragma va sezgirlik (gain/ISO). Veb-kameralarda diafragma odatda belgilangan.</p></details>
+    <details class="qa"><summary>Oq balans nima va uni qanday tekshirasiz?</summary><p>Yorug‘lik manbai rangini neytrallash sozlamasi. Oq varaq kadrda neytral (R ≈ G ≈ B) ko‘rinsa, oq balans to‘g‘ri.</p></details>
+    <details class="qa"><summary>Miltillash nimadan paydo bo‘ladi va qanday yo‘qotiladi?</summary><p>Tarmoq chastotasiga bog‘liq yoritgichlarning yorqinligi davriy o‘zgaradi; ekspozitsiya shu davrga mos kelmasa, polosalar paydo bo‘ladi. Anti-flicker 50 Hz yoki ekspozitsiya 1/50, 1/100 s.</p></details>
+    <details class="qa"><summary>180° qoidasi nima?</summary><p>Tabiiy harakat surtilishi uchun ekspozitsiya vaqti taxminan 1 / (2 × fps) qilib olinadi: 25 fps → 1/50 s, 30 fps → 1/60 s.</p></details>
+    <details class="qa"><summary>Video fayl hajmi qanday hisoblanadi?</summary><p>Hajm (MB) = bitreyt (Mbit/s) × vaqt (s) / 8. Masalan, 8 Mbit/s da 10 daqiqa ≈ 600 MB.</p></details>
+    <details class="qa"><summary>Uch nuqtali yoritish qanday tashkil etiladi?</summary><p>Asosiy yorug‘lik sub’ektni bir tomondan yoritadi, to‘ldiruvchi qarama-qarshi tomondan soyalarni yumshatadi, orqa yorug‘lik sub’ektni fondan ajratadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy videokamera va veb-kameralarning texnik imkoniyatlarini tahlil qilish»</b> (4 soat). Variantingizdagi vazifa uchun kamida 3 ta kamerani (veb-kamera, videokamera yoki fotoapparat) rasmiy texnik ma’lumotlar asosida taqqoslang: sensor, ruxsat va fps, obyektiv va FOV, fokus, ulanish (USB/UVC, HDMI), mikrofon, yorug‘lik sharoitiga moslashuv. Tanlangan kamerada (yoki o‘zingizdagisida) oq varaq bilan «oldin/keyin» tajribasini o‘tkazing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabaning uydagi onlayn darslari (arzon veb-kamera).",
+   "O‘qituvchining videokurs studiyasi (yuqori sifat, doimiy joy).",
+   "Kafedra yig‘ilishlari uchun konferens-kamera (keng burchak, avtokadrlash).",
+   "Universitet tadbirlarining jonli efiri (videokamera + capture qurilma).",
+   "Laboratoriya tajribalarini yaqindan ko‘rsatish (makro, hujjat kamerasi).",
+   "Sport musobaqalarini yozib olish (60 fps va undan yuqori, zoom).",
+   "Onlayn imtihon proktoringi (ishonchli yuz tasviri).",
+   "Telegram-kanal uchun vertikal formatdagi qisqa videolar.",
+   "Kam yorug‘lik sharoitidagi kechki efirlar.",
+   "Masofaviy tibbiy maslahat (rang aniqligi muhim).",
+   "Mahalla yoki maktab tadbirini mobil yozib olish (stabilizatsiya muhim).",
+   "Kompyuter o‘yinlari strimeri (veb-kamera + yashil fon)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kamida 3 ta kamera bo‘yicha qiyosiy jadval (rasmiy manbalardan)</td><td>2</td></tr>
+    <tr><td>Vazifaga mos tanlov asoslangan</td><td>1</td></tr>
+    <tr><td>Oq varaq tajribasi: oldin/keyin kadrlari va izoh</td><td>1</td></tr>
+    <tr><td>Manbalar va rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval ruxsat</b>Kamera ko‘rinmasa: parda → dispetcher → Maxfiylik → band emasmi.</div>
+    <div><b>Yorug‘lik</b>Manba oldinda; deraza orqada — kontr-yorug‘ va siluet.</div>
+    <div><b>Ekspozitsiya va gain</b>Gain — oxirgi chora; har dB yorqinlik bilan shovqin keladi.</div>
+    <div><b>Oq balans</b>Etalon — oq varaq; iliq lampa ≈ 3000 K, kunduz ≈ 5500–6500 K.</div>
+    <div><b>50 Hz</b>Anti-flicker tarmoq chastotasiga mos — polosalar yo‘qoladi.</div>
+    <div><b>Fokus oxirida</b>Kadr va yorug‘lik tayyor bo‘lgach, yuz bo‘yicha.</div>
+    <div><b>Hisob</b>Hajm = bitreyt × vaqt / 8; ekspozitsiya ≈ 1/(2 × fps).</div>
+  </div>
+</section>

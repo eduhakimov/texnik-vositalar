@@ -1,0 +1,465 @@
+<!--meta
+{
+  "lead": "Cho‘ntagingizdagi smartfon bir vaqtning o‘zida kamera, navigator, hamyon, ofis va televizor. Uning ichida kompyuterning deyarli barcha qismlari kaft kattaligidagi platada joylashgan. Bu darsda smartfon, planshet, noutbuk va aqlli soatni «unboxing» qilasiz: ichida nima borligini, batareya necha soat chidashini qanday hisoblashni va portativ qurilmani kasbiy ishga qanday moslashni o‘rganasiz.",
+  "goals": [
+    "smartfon, planshet, noutbuk, aqlli soat va boshqa portativ qurilmalarning texnik imkoniyatlarini solishtira olasiz",
+    "SoC, operativ va doimiy xotira, displey, sensorlar va batareyaning vazifalarini tushuntira olasiz",
+    "batareya sig‘imini mAh dan Wh ga o‘tkazib, qurilmaning ishlash vaqtini taxminiy hisoblay olasiz",
+    "mobil ulanish texnologiyalarini (4G/5G, Wi-Fi, Bluetooth, NFC, USB-C) va periferiya bilan ishlash usullarini ajrata olasiz",
+    "muayyan kasbiy vazifa uchun mos portativ qurilmani mezonlar asosida tanlay olasiz",
+    "mobil qurilmani ishda xavfsiz va ergonomik ishlatish qoidalarini qo‘llay olasiz"
+  ],
+  "z": "Cho‘ntakdagi kompyuter",
+  "pyto": "Unboxing qoidasi: qutidagi kichik qog‘ozlarni tashlab yubormang — u yerda batareya, zaryadlovchi va kafolat haqida muhim ma’lumot bor. Bugun ana shu raqamlarni o‘qishni o‘rganamiz."
+}
+-->
+<style>
+  .m12-svg text{font-family:var(--f-body)}
+  .m12-svg .t{fill:var(--text)} .m12-svg .m{fill:var(--muted)}
+</style>
+<div class="hook"><b class="q">Nega 5000 mAh li telefon 5000 mAh li power bankdan to‘liq bir marta ham zaryadlanmaydi?</b><p>Qutidagi raqamlar bir xil, natija esa har xil. Sabab — kuchlanish, energiya o‘zgartirishdagi yo‘qotishlar va «mAh» ning o‘zi energiya birligi emasligida. Portativ texnikani tushunish shunday kichik savollardan boshlanadi. Bugun smartfondan noutbukkacha bo‘lgan qurilmalarni «qutidan ochib», ularning ichki tuzilishi va imkoniyatlarini test-drayv qilamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Portativ qurilma (portable device)","d":"Avtonom quvvat manbai (batareya) bilan ishlaydigan, olib yurish uchun mo‘ljallangan texnik vosita: smartfon, planshet, noutbuk, aqlli soat, elektron kitob."},
+   {"t":"SoC (System on a Chip)","d":"Bitta mikrosxemadagi tizim: protsessor yadrolari, grafik protsessor, neyron protsessor, signal protsessorlari va ko‘pincha modem bir kristallda."},
+   {"t":"NPU","d":"Neural Processing Unit — sun’iy intellekt vazifalarini (yuzni tanish, foto ishlov, ovozni aniqlash) tejamkor bajaruvchi maxsus blok."},
+   {"t":"LPDDR","d":"Low Power DDR — mobil qurilmalar uchun kam quvvat sarflaydigan operativ xotira turi."},
+   {"t":"UFS / eMMC","d":"Smartfon va planshetlardagi doimiy (flesh) xotira standartlari. UFS tezroq, eMMC arzonroq qurilmalarda uchraydi."},
+   {"t":"mAh va Wh","d":"mAh — zaryad miqdori (milliamper-soat), Wh — energiya (vatt-soat). Wh = mAh × kuchlanish (V) / 1000. Turli kuchlanishli qurilmalarni faqat Wh bo‘yicha to‘g‘ri solishtirish mumkin."},
+   {"t":"Li-ion / Li-polimer batareya","d":"Zamonaviy portativ qurilmalarning qayta zaryadlanuvchi akkumulyatorlari. Vaqt va zaryad sikllari bilan sig‘imi asta-sekin kamayadi."},
+   {"t":"USB Power Delivery (USB PD)","d":"USB-C orqali tez zaryadlash standarti: qurilma va zaryadlovchi kuchlanish va quvvatni o‘zaro kelishib oladi."},
+   {"t":"NFC","d":"Near Field Communication — bir necha santimetr masofadagi simsiz aloqa: kontaktsiz to‘lov, qurilmalarni tez juftlash, elektron kalitlar."},
+   {"t":"OTG (On-The-Go)","d":"Smartfon yoki planshetga fleshka, klaviatura, sichqoncha kabi USB qurilmalarni to‘g‘ridan-to‘g‘ri ulash imkoniyati."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Portativ qurilmalar" data-sub="12.1-mavzu">
+  <h2>Smartfon, planshet, noutbuk, aqlli soat va boshqa portativ qurilmalarning texnik imkoniyatlari o‘rganiladi</h2>
+  <p class="lead-p">Uzum kuryeri smartfonda buyurtmani ochadi, dizayner planshetda eskiz chizadi, dasturchi noutbukda kod yozadi, sportchi aqlli soatda yurak urishini kuzatadi. Ularning barchasi — portativ texnik vositalar, lekin har biri o‘z vazifasi uchun «charxlangan».</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Mobil va portativ texnik vositalar</strong> — avtonom quvvat manbaiga ega, simsiz tarmoqlarga ulana oladigan va foydalanuvchi bilan birga harakatlanib, istalgan joyda axborotni qabul qilish, qayta ishlash va uzatishni ta’minlovchi qurilmalar.</p></div>
+
+  <div class="table-wrap"><div class="cap">12.1-jadval. Asosiy portativ qurilmalar va ularning imkoniyatlari (umumlashtirilgan)</div>
+  <table><thead><tr><th>Qurilma</th><th>Odatiy ekran</th><th>Kuchli tomoni</th><th>Cheklovi</th><th>Tipik vazifa</th></tr></thead><tbody>
+    <tr><td><b>Smartfon</b></td><td>taxminan 6–7 dyuym</td><td>doim yonda, mobil aloqa, kamera, sensorlar, NFC</td><td>kichik ekran, uzoq matn yozish noqulay</td><td>aloqa, to‘lov, foto-video, navigatsiya</td></tr>
+    <tr><td><b>Planshet</b></td><td>taxminan 8–13 dyuym</td><td>katta sensorli ekran, stilus, uzoq ishlash</td><td>ish stoli dasturlari cheklangan bo‘lishi mumkin</td><td>o‘qish, chizish, taqdimot, ta’lim</td></tr>
+    <tr><td><b>Noutbuk</b></td><td>taxminan 13–17 dyuym</td><td>to‘liq OT va dasturlar, klaviatura, portlar</td><td>og‘irroq, uzoq ishlash uchun zaryad kerak</td><td>dasturlash, montaj, ofis ishi</td></tr>
+    <tr><td><b>Transformer (2-in-1)</b></td><td>13–14 dyuym atrofida</td><td>noutbuk + planshet, sensorli ekran</td><td>murosaviy konstruksiya</td><td>talaba, o‘qituvchi, menejer</td></tr>
+    <tr><td><b>Aqlli soat / bilaguzuk</b></td><td>2 dyuymgacha</td><td>sensorlar (puls, qadam), bildirishnomalar</td><td>kichik ekran, smartfonga bog‘liq</td><td>salomatlik, sport, tezkor xabar</td></tr>
+    <tr><td><b>Elektron kitob</b></td><td>6–10 dyuym, e-ink</td><td>ko‘zni charchatmaydi, haftalab ishlaydi</td><td>sekin ekran, odatda oq-qora</td><td>o‘qish, hujjatlar</td></tr>
+    <tr><td><b>Power bank, portativ kolonka, ekshn-kamera</b></td><td>—</td><td>maxsus vazifa</td><td>bitta funksiya</td><td>qo‘shimcha quvvat, ovoz, tasvirga olish</td></tr>
+  </tbody></table></div>
+
+  <h3>Texnik imkoniyatlar qanday raqamlarda ifodalanadi?</h3>
+  <p>Qurilma qutisidagi yoki saytdagi «spetsifikatsiya» — bu uning pasporti. Uni o‘qiy olish — texnik mutaxassisning asosiy ko‘nikmasi:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-tez:</div><h4>Unumdorlik</h4><p>SoC sinfi, yadrolar soni, operativ xotira (GB), grafik protsessor. Noutbukda — protsessor avlodi va issiqlik paketi (TDP).</p></div>
+    <div class="feature"><div class="ic">:ik-saqlash:</div><h4>Xotira</h4><p>Doimiy xotira hajmi (GB/TB), turi (UFS, NVMe SSD), xotira kartasi uyasi borligi.</p></div>
+    <div class="feature"><div class="ic">:ik-rasm:</div><h4>Ekran</h4><p>Diagonal, ruxsat, piksel zichligi (PPI), matritsa turi (IPS, OLED), yangilanish chastotasi (60/90/120 Gs), yorqinlik.</p></div>
+    <div class="feature"><div class="ic">:ik-tez:</div><h4>Avtonomlik</h4><p>Batareya sig‘imi (mAh yoki Wh), zaryadlash quvvati (W), simsiz zaryadlash.</p></div>
+    <div class="feature"><div class="ic">:ik-wifi:</div><h4>Ulanish</h4><p>4G/5G, Wi-Fi avlodi, Bluetooth versiyasi, NFC, USB-C va uning imkoniyatlari.</p></div>
+    <div class="feature"><div class="ic">:ik-olcham:</div><h4>Ergonomika</h4><p>Og‘irlik, qalinlik, korpus materiali, chang-suvdan himoya (IP reytingi).</p></div>
+  </div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p><b>IP reytingi</b> (Ingress Protection) ikki raqamdan iborat: birinchisi — changdan (0–6), ikkinchisi — suvdan (0–9) himoya darajasi. Masalan, IP68 — changdan to‘liq himoyalangan va ishlab chiqaruvchi belgilagan sharoitda suvga botirilishga chidaydi. Lekin bu «suvda suzish uchun» kafolat emas — sharoitlar qo‘llanmada yozilgan.</p></div>
+
+  <h3>Simulyator: qurilmalarni solishtirish stendi</h3>
+  <p>Ikki qurilmani tanlang (yoki parametrlarini o‘zgartiring) va vazifa profilini belgilang. Stend har bir mezon bo‘yicha ball qo‘yadi va profilga mos <b>vaznli</b> yakuniy bahoni hisoblaydi. Raqamlar — sinf bo‘yicha odatiy qiymatlar, aniq model emas.</p>
+
+  <div class="card" id="m12-cmp">
+    <style>
+      #m12-cmp .m12-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:700px){#m12-cmp .m12-g{grid-template-columns:1fr}}
+      #m12-cmp .m12-dev{padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+      #m12-cmp label{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;color:var(--muted);margin:6px 0 2px}
+      #m12-cmp select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m12-cmp input[type=range]{width:100%;accent-color:var(--accent)}
+      #m12-cmp b.v{font-family:var(--f-mono);color:var(--accent)}
+      #m12-cmp .m12-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;align-items:center;margin:5px 0;font-size:.86rem}
+      @media (max-width:480px){#m12-cmp .m12-row{grid-template-columns:80px 1fr 1fr}}
+      #m12-cmp .m12-b{height:16px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+      #m12-cmp .m12-b i{display:block;height:100%;transition:width .3s}
+      #m12-cmp .m12-res{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent)}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: A va B: qaysi biri vazifaga mos?</h4>
+    <label style="display:block">Vazifa profili</label>
+    <select class="m12-pr">
+      <option value="kur">Kuryer / dala xodimi (navigatsiya, kun bo‘yi tashqarida)</option>
+      <option value="tal" selected>Talaba (konspekt, onlayn dars, kutubxona)</option>
+      <option value="mon">Videomontajchi (og‘ir dasturlar, katta fayllar)</option>
+      <option value="uqt">O‘qituvchi (taqdimot, ekranga chiqarish, chizish)</option>
+    </select>
+    <div class="m12-g" style="margin-top:10px">
+      <div class="m12-dev" data-d="0"></div>
+      <div class="m12-dev" data-d="1"></div>
+    </div>
+    <div style="margin-top:12px" class="m12-bars"></div>
+    <div class="m12-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-cmp'); if(!w) return;
+    var P={
+      sm:{n:'Smartfon',scr:6.7,kg:0.2,wh:19,ram:8,sto:256,cpu:3},
+      pl:{n:'Planshet',scr:11,kg:0.5,wh:30,ram:8,sto:128,cpu:3},
+      nb:{n:'Ultrabuk',scr:14,kg:1.3,wh:55,ram:16,sto:512,cpu:4},
+      wk:{n:'Kuchli noutbuk',scr:16,kg:2.3,wh:80,ram:32,sto:1024,cpu:5},
+      sw:{n:'Aqlli soat',scr:1.8,kg:0.04,wh:1.2,ram:2,sto:32,cpu:1}
+    };
+    var F=[['scr','Ekran, dyuym',1.5,17,0.1],['kg','Og‘irlik, kg',0.03,3,0.01],['wh','Batareya, Wh',1,100,1],['ram','Operativ xotira, GB',1,64,1],['sto','Doimiy xotira, GB',16,2048,16],['cpu','Unumdorlik sinfi (1–5)',1,5,1]];
+    var W={kur:{port:5,bat:5,scr:1,perf:1,sto:1},tal:{port:3,bat:3,scr:3,perf:2,sto:2},mon:{port:1,bat:2,scr:4,perf:5,sto:5},uqt:{port:2,bat:3,scr:4,perf:3,sto:2}};
+    var st=[JSON.parse(JSON.stringify(P.sm)),JSON.parse(JSON.stringify(P.nb))], pre=['sm','nb'];
+    function build(d){
+      var box=w.querySelector('.m12-dev[data-d="'+d+'"]'), h='<b>'+(d?'B':'A')+'-qurilma</b><select class="m12-ps">';
+      Object.keys(P).forEach(function(k){ h+='<option value="'+k+'"'+(k===pre[d]?' selected':'')+'>'+P[k].n+'</option>'; });
+      h+='</select>';
+      F.forEach(function(f){ h+='<label><span>'+f[1]+'</span><b class="v" data-v="'+f[0]+'"></b></label><input type="range" data-f="'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" aria-label="'+f[1]+'">'; });
+      box.innerHTML=h;
+      box.querySelector('.m12-ps').addEventListener('change',function(){ pre[d]=this.value; st[d]=JSON.parse(JSON.stringify(P[this.value])); sync(d); upd(); });
+      [].forEach.call(box.querySelectorAll('input'),function(r){ r.addEventListener('input',function(){ st[d][r.dataset.f]=+r.value; sync(d); upd(); }); });
+      sync(d);
+    }
+    function sync(d){
+      var box=w.querySelector('.m12-dev[data-d="'+d+'"]');
+      F.forEach(function(f){ box.querySelector('input[data-f="'+f[0]+'"]').value=st[d][f[0]]; box.querySelector('b[data-v="'+f[0]+'"]').textContent=st[d][f[0]]; });
+    }
+    function sc(s){
+      var port=Math.max(0,Math.min(10,10-Math.log(s.kg/0.04)/Math.log(3.2/0.04)*10));
+      var bat=Math.min(10,s.wh/8);
+      var scr=Math.min(10,s.scr/1.6);
+      var perf=Math.min(10,s.cpu*1.6+Math.log(s.ram)/Math.log(2)*0.4);
+      var sto=Math.min(10,Math.log(s.sto/16)/Math.log(2)*1.4+1);
+      return {port:port,bat:bat,scr:scr,perf:perf,sto:sto};
+    }
+    var NM={port:'Ixchamlik',bat:'Avtonomlik',scr:'Ekran',perf:'Unumdorlik',sto:'Xotira'};
+    function upd(){
+      var pr=W[w.querySelector('.m12-pr').value], a=sc(st[0]), b=sc(st[1]), h='', ta=0, tb=0, tw=0;
+      Object.keys(NM).forEach(function(k){
+        ta+=a[k]*pr[k]; tb+=b[k]*pr[k]; tw+=pr[k]*10;
+        h+='<div class="m12-row"><span>'+NM[k]+' <small style="color:var(--muted)">×'+pr[k]+'</small></span><div class="m12-b"><i style="width:'+(a[k]*10)+'%;background:#A78BFA"></i></div><div class="m12-b"><i style="width:'+(b[k]*10)+'%;background:#FB923C"></i></div></div>';
+      });
+      w.querySelector('.m12-bars').innerHTML='<div class="m12-row"><span></span><b style="color:#A78BFA">A: '+st[0].n+'</b><b style="color:#FB923C">B: '+st[1].n+'</b></div>'+h;
+      var pa=Math.round(ta/tw*100), pb=Math.round(tb/tw*100), r=w.querySelector('.m12-res');
+      var win=pa===pb?'Ikkalasi teng — qo‘shimcha mezon (narx, ekotizim, kafolat) hal qiladi.':(pa>pb?'<b>A</b> ('+st[0].n+') bu vazifaga mosroq.':'<b>B</b> ('+st[1].n+') bu vazifaga mosroq.');
+      r.innerHTML=':ik-kubok: Vaznli baho: A — <b>'+pa+'</b>, B — <b>'+pb+'</b> (100 dan). '+win+'<br><small style="color:var(--muted)">Mezon og‘irliklari (×) profilga qarab o‘zgaradi: kuryer uchun ixchamlik va batareya, montajchi uchun unumdorlik va xotira muhim.</small>';
+    }
+    build(0); build(1);
+    w.querySelector('.m12-pr').addEventListener('change',upd);
+    upd();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Esda tuting</span><p>«Eng yaxshi qurilma» degan narsa yo‘q — <b>vazifaga eng mos</b> qurilma bor. Kuryerga 2 kg li kuchli noutbuk og‘irlik qiladi, montajchiga esa smartfon ekrani torlik qiladi. Tanlashni har doim vazifa talablaridan boshlang: bu 15-ma’ruzadagi kompleks tanlash tamoyilining kichik namunasi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 12.1-mavzu"><script type="application/json">
+  [{"s":"Elektron kitobning e-ink ekrani odatda haftalab ishlashga imkon beradi, chunki tasvir o‘zgarmaganda deyarli energiya sarflamaydi.","a":true,"e":"E-ink faqat sahifa almashganda quvvat oladi."},
+   {"s":"IP68 reytingi qurilmani istalgan chuqurlikda va vaqtda suvda ishlatish mumkinligini bildiradi.","a":false,"e":"Suvga chidamlilik sharoitlari (chuqurlik, vaqt) ishlab chiqaruvchi tomonidan belgilanadi; bu cheksiz kafolat emas."},
+   {"s":"Transformer (2-in-1) noutbuk va planshet imkoniyatlarini birlashtiradi.","a":true,"e":"Sensorli ekran buriladi yoki ajraladi."},
+   {"s":"Aqlli soat odatda smartfonsiz barcha funksiyalarini to‘liq bajaradi.","a":false,"e":"Ko‘p modellar sozlash, bildirishnoma va ma’lumotlarni sinxronlash uchun smartfonga bog‘liq; ba’zilarida alohida SIM/eSIM bor, lekin bu hamma uchun emas."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Komponent va ulanish" data-sub="12.2-mavzu">
+  <h2>Mobil qurilmalarning asosiy komponentlari, ulanish texnologiyalari va periferik qurilmalar bilan ishlashi ko‘rib chiqiladi</h2>
+  <p class="lead-p">Smartfonni ochsangiz (buni ustaxonada qilish kerak!), deyarli butun «kompyuter» bitta kichik platada ekanini ko‘rasiz, qolgan hajmning katta qismini esa batareya egallaydi. Keling, ana shu platadagi asosiy «aktyorlar» bilan tanishamiz.</p>
+
+  <figure class="fig">
+    <svg class="m12-svg" viewBox="0 0 720 260" role="img" aria-label="Smartfonning ichki tuzilishi sxemasi">
+      <rect x="20" y="20" width="250" height="220" rx="28" fill="rgba(167,139,250,.08)" stroke="#A78BFA" stroke-width="2"/>
+      <rect x="40" y="40" width="210" height="60" rx="10" fill="rgba(96,165,250,.18)" stroke="#60A5FA"/>
+      <text class="t" x="145" y="66" text-anchor="middle" font-size="12.5">Asosiy plata</text><text class="m" x="145" y="84" text-anchor="middle" font-size="11">SoC + LPDDR + UFS + modem</text>
+      <rect x="40" y="110" width="210" height="100" rx="10" fill="rgba(52,211,153,.16)" stroke="#34D399"/>
+      <text class="t" x="145" y="155" text-anchor="middle" font-size="13">Batareya (Li-ion)</text><text class="m" x="145" y="173" text-anchor="middle" font-size="11">hajmning katta qismi</text>
+      <rect x="110" y="218" width="70" height="14" rx="4" fill="rgba(251,146,60,.3)" stroke="#FB923C"/><text class="m" x="145" y="252" text-anchor="middle" font-size="10.5">USB-C</text>
+      <circle cx="225" cy="55" r="9" fill="rgba(251,146,60,.35)" stroke="#FB923C"/>
+      <g font-size="12">
+        <rect x="320" y="20" width="380" height="220" rx="14" fill="rgba(255,255,255,.03)" style="stroke:var(--line-2)"/>
+        <text class="t" x="340" y="45" font-weight="700">SoC ichida:</text>
+        <text class="t" x="340" y="70">• CPU — bir necha unumdor va tejamkor yadro</text>
+        <text class="t" x="340" y="92">• GPU — grafika, o‘yinlar, interfeys</text>
+        <text class="t" x="340" y="114">• NPU — sun’iy intellekt vazifalari</text>
+        <text class="t" x="340" y="136">• ISP — kamera signalini qayta ishlash</text>
+        <text class="t" x="340" y="158">• DSP — ovoz va sensorlar uchun</text>
+        <text class="t" x="340" y="180">• Modem — 4G/5G (ko‘pincha SoC ichida)</text>
+        <text class="m" x="340" y="210" font-size="11">Wi-Fi/Bluetooth, NFC, GNSS — alohida yoki birlashgan</text>
+        <text class="m" x="340" y="226" font-size="11">radio modullar; antennalar korpus chetlarida</text>
+      </g>
+      <path d="M250 70 L320 70" stroke="#60A5FA" stroke-width="2" stroke-dasharray="4 4"/>
+    </svg>
+    <figcaption><b>12.1-rasm.</b> Smartfon ichki tuzilishining soddalashtirilgan sxemasi (doira — kamera moduli)</figcaption>
+  </figure>
+
+  <h3>Asosiy komponentlar</h3>
+  <div class="table-wrap"><div class="cap">12.2-jadval. Mobil qurilma komponentlari va ularning vazifalari</div>
+  <table><thead><tr><th>Komponent</th><th>Vazifasi</th><th>Nimaga e’tibor beriladi</th></tr></thead><tbody>
+    <tr><td><b>SoC</b></td><td>Hisoblash, grafika, SI, kamera ishlovi</td><td>sinfi (boshlang‘ich/o‘rta/flagman), qizish, ishlab chiqarish texnologiyasi</td></tr>
+    <tr><td><b>Operativ xotira (LPDDR)</b></td><td>Ochiq ilovalar va ma’lumotlar</td><td>hajmi (GB): ko‘p ilova va kamera uchun ko‘proq kerak</td></tr>
+    <tr><td><b>Doimiy xotira (UFS/eMMC)</b></td><td>OT, ilovalar, foto-video</td><td>hajmi va tezligi; 4K video tez to‘ldiradi</td></tr>
+    <tr><td><b>Displey</b></td><td>Tasvir va sensorli kiritish</td><td>OLED yoki IPS, ruxsat, yorqinlik, chastota</td></tr>
+    <tr><td><b>Kamera modullari</b></td><td>Foto-video, skanerlash, videoqo‘ng‘iroq</td><td>sensor o‘lchami, optik stabilizatsiya, obyektivlar</td></tr>
+    <tr><td><b>Sensorlar</b></td><td>Harakat, joylashuv, yorug‘lik, biometriya</td><td>akselerometr, giroskop, magnitometr, yaqinlik, yorug‘lik, barmoq izi</td></tr>
+    <tr><td><b>GNSS qabul qilgich</b></td><td>Joylashuvni aniqlash</td><td>GPS, GLONASS, Galileo, BeiDou tizimlarini qo‘llashi</td></tr>
+    <tr><td><b>Batareya va quvvat boshqaruvi</b></td><td>Avtonom ishlash, zaryadlash</td><td>sig‘im (Wh), zaryad quvvati, issiqlik nazorati</td></tr>
+  </tbody></table></div>
+
+  <h3>Batareya: mAh, Wh va real ishlash vaqti</h3>
+  <p>Qutida «5000 mAh» deb yoziladi, lekin energiya <b>vatt-soat</b>da o‘lchanadi. Telefon akkumulyatorining nominal kuchlanishi taxminan 3,6–3,9 V bo‘lgani uchun 5000 mAh ≈ 19 Wh. Noutbuk batareyasi esa odatda to‘g‘ridan-to‘g‘ri Wh da ko‘rsatiladi (masalan, 50–70 Wh). Power bank ichidagi 3,7 V li hujayralar energiyasi telefonga o‘tayotganda kuchlanish 5 V yoki undan yuqoriga ko‘tariladi, keyin telefon ichida yana pasaytiriladi — har bosqichda bir qismi issiqlikka aylanadi.</p>
+  <div class="callout def"><span class="ct">Formula</span><p><code>Energiya (Wh) = Sig‘im (mAh) × Kuchlanish (V) / 1000</code><br><code>Ishlash vaqti (soat) ≈ Energiya (Wh) / O‘rtacha quvvat sarfi (W)</code></p></div>
+
+  <div class="card" id="m12-bat">
+    <style>
+      #m12-bat .m12-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      @media (max-width:700px){#m12-bat .m12-g{grid-template-columns:1fr}}
+      #m12-bat label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin:7px 0 2px}
+      #m12-bat label b{font-family:var(--f-mono);color:var(--accent)}
+      #m12-bat input[type=range]{width:100%;accent-color:var(--accent)}
+      #m12-bat select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m12-bat .m12-big{font:800 1.8rem var(--f-mono);color:var(--accent)}
+      #m12-bat .m12-cell{display:flex;align-items:center;gap:10px;margin:8px 0}
+      #m12-bat .m12-batt{position:relative;width:150px;height:56px;border:3px solid var(--text);border-radius:10px;padding:4px}
+      #m12-bat .m12-batt:after{content:"";position:absolute;right:-10px;top:16px;width:7px;height:18px;background:var(--text);border-radius:0 3px 3px 0}
+      #m12-bat .m12-lvl{height:100%;border-radius:5px;transition:width .35s,background .35s}
+      #m12-bat .m12-box{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent)}
+      #m12-bat .m12-box p{margin:.3rem 0}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Batareya kalkulyatori</h4>
+    <div class="m12-g">
+      <div>
+        <label>Qurilma</label>
+        <select class="m12-dv"><option value="ph" selected>Smartfon</option><option value="tb">Planshet</option><option value="nb">Noutbuk</option></select>
+        <label><span>Sig‘im, mAh</span><b class="m12-mv"></b></label><input class="m12-mah" type="range" min="1000" max="15000" step="100" aria-label="sig‘im">
+        <label><span>Nominal kuchlanish, V</span><b class="m12-vv"></b></label><input class="m12-v" type="range" min="3.6" max="15.4" step="0.01" aria-label="kuchlanish">
+        <label><span>Batareya holati (eskirish), %</span><b class="m12-hv"></b></label><input class="m12-h" type="range" min="60" max="100" value="100" aria-label="holat">
+        <div class="m12-cell"><div class="m12-batt"><div class="m12-lvl"></div></div><div><span class="m12-big m12-wh"></span> <span>Wh</span></div></div>
+      </div>
+      <div>
+        <b>Kunlik foydalanish (soat):</b>
+        <label><span>Video ko‘rish / onlayn dars</span><b class="m12-a0v"></b></label><input class="m12-a" data-i="0" type="range" min="0" max="10" step="0.5" value="2">
+        <label><span>Ijtimoiy tarmoq, brauzer, ofis</span><b class="m12-a1v"></b></label><input class="m12-a" data-i="1" type="range" min="0" max="12" step="0.5" value="3">
+        <label><span>O‘yin yoki og‘ir dastur</span><b class="m12-a2v"></b></label><input class="m12-a" data-i="2" type="range" min="0" max="8" step="0.5" value="1">
+        <label><span>Navigatsiya (GPS) / kamera</span><b class="m12-a3v"></b></label><input class="m12-a" data-i="3" type="range" min="0" max="8" step="0.5" value="0.5">
+        <label>Ekran yorqinligi va tarmoq</label>
+        <select class="m12-k"><option value="0.85">past yorqinlik, Wi-Fi</option><option value="1" selected>o‘rta yorqinlik, aralash</option><option value="1.25">yuqori yorqinlik, mobil Internet, sovuq havo</option></select>
+      </div>
+    </div>
+    <div class="m12-box"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <h4 style="margin:0">:ik-quti: Power bank tekshiruvi</h4>
+    <div class="m12-g">
+      <div><label><span>Power bank sig‘imi (3,7 V hujayralar), mAh</span><b class="m12-pbv"></b></label><input class="m12-pb" type="range" min="5000" max="40000" step="1000" value="10000"></div>
+      <div><label><span>O‘zgartirish samaradorligi, %</span><b class="m12-efv"></b></label><input class="m12-ef" type="range" min="55" max="90" value="70"></div>
+    </div>
+    <div class="m12-box m12-pbo"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-bat'); if(!w) return;
+    function q(c){ return w.querySelector(c); }
+    var D={ph:{mah:5000,v:3.87,p:[1.4,1.0,3.5,2.2],idle:0.05},tb:{mah:8000,v:3.85,p:[2.5,2.0,5.5,3.0],idle:0.06},nb:{mah:4500,v:11.55,p:[7,8,25,10],idle:0.4}};
+    function f1(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
+    function preset(){ var d=D[q('.m12-dv').value]; q('.m12-mah').value=d.mah; q('.m12-v').value=d.v; upd(); }
+    function upd(){
+      var d=D[q('.m12-dv').value], mah=+q('.m12-mah').value, V=+q('.m12-v').value, hl=+q('.m12-h').value/100, k=+q('.m12-k').value;
+      q('.m12-mv').textContent=mah; q('.m12-vv').textContent=V.toFixed(2).replace('.',','); q('.m12-hv').textContent=Math.round(hl*100);
+      var wh=mah*V/1000, real=wh*hl;
+      q('.m12-wh').textContent=f1(real);
+      var lv=q('.m12-lvl'); lv.style.width=Math.round(hl*100)+'%'; lv.style.background=hl>0.85?'var(--ok)':(hl>0.75?'var(--warn)':'var(--bad)');
+      var hrs=[], e=0, act=0;
+      [].forEach.call(w.querySelectorAll('.m12-a'),function(r){ var i=+r.dataset.i, h=+r.value; q('.m12-a'+i+'v').textContent=f1(h); e+=h*d.p[i]*k; act+=h; });
+      act=Math.min(act,24); e+=(24-act)*d.idle;
+      var days=e>0?real/e:0;
+      var avgW=act>0?(e-(24-act)*d.idle)/act:0, onH=avgW>0?real/avgW:0;
+      var msg='<p>:ik-tez: Nominal energiya: <b>'+f1(wh)+' Wh</b>'+(hl<1?', holati '+Math.round(hl*100)+'% bo‘lgani uchun real ≈ <b>'+f1(real)+' Wh</b>':'')+'.</p>';
+      msg+='<p>:ik-vaqt: Tanlangan aralash rejimda ekran yoniq holatda taxminan <b>'+f1(onH)+' soat</b> ishlaydi (o‘rtacha sarf ≈ '+f1(avgW)+' W).</p>';
+      msg+='<p>:ik-kalendar: Kunlik sarf ≈ '+f1(e)+' Wh → bir zaryad taxminan <b>'+f1(days)+' kun</b>ga yetadi. '+(days<1?'<span style="color:var(--bad)">Kun oxirigacha yetmaydi — power bank yoki tejash rejimi kerak.</span>':'')+'</p>';
+      if(hl<0.8) msg+='<p>:ik-ogoh: Sig‘im 80% dan past — ko‘p ishlab chiqaruvchilar bunday holatda batareyani almashtirishni tavsiya qiladi.</p>';
+      q('.m12-box').innerHTML=msg;
+      var pb=+q('.m12-pb').value, ef=+q('.m12-ef').value/100; q('.m12-pbv').textContent=pb; q('.m12-efv').textContent=Math.round(ef*100);
+      var pwh=pb*3.7/1000, out=pwh*ef, n=real>0?out/real:0;
+      var air=pwh<=100?':ik-ok: '+f1(pwh)+' Wh — keng tarqalgan aviaqoidalarga ko‘ra 100 Wh gacha power bank qo‘l yukida olib yurilishi mumkin (faqat qo‘l yukida, bagajda emas).':':ik-ogoh: '+f1(pwh)+' Wh — 100 Wh dan ortiq. Ko‘p aviakompaniyalarda 100–160 Wh uchun ruxsat talab qilinadi, 160 Wh dan ortig‘i taqiqlanadi. Aniq qoidani aviakompaniyadan so‘rang.';
+      q('.m12-pbo').innerHTML='<p>:ik-quti: Power bank ichidagi energiya ≈ <b>'+f1(pwh)+' Wh</b>, qurilmaga yetib boradigani ≈ <b>'+f1(out)+' Wh</b>. Bu tanlangan qurilmani taxminan <b>'+f1(n)+' marta</b> to‘liq zaryadlaydi.</p><p>'+air+'</p>';
+    }
+    q('.m12-dv').addEventListener('change',preset);
+    [].forEach.call(w.querySelectorAll('input,select.m12-k'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
+    preset();
+  })();
+  </script>
+  <p>Kalkulyatordagi quvvat sarfi qiymatlari taxminiy: haqiqiy sarf ekran texnologiyasi, SoC, signal kuchi va dastur optimizatsiyasiga bog‘liq. Lekin mantiq aniq: <b>ekran va radio modullar</b> — eng katta iste’molchilar, o‘yin va navigatsiya batareyani bir necha baravar tezroq «yeydi», sovuqda Li-ion batareya vaqtincha kamroq energiya beradi.</p>
+  <div class="callout tip"><span class="ct">Batareyani asrash</span><p>Li-ion batareyalarni <b>issiqdan</b> saqlang (quyosh tushadigan mashina oynasi oldida qoldirmang), uzoq vaqt 0% yoki 100% da turishdan saqlang, sertifikatlangan zaryadlovchidan foydalaning. Ko‘p zamonaviy qurilmalarda «optimallashtirilgan zaryadlash» funksiyasi bor — uni yoqib qo‘ying. Shishib qolgan batareya — xavfli: qurilmani ishlatmang va ustaxonaga murojaat qiling.</p></div>
+
+  <h3>Ulanish texnologiyalari</h3>
+  <div class="table-wrap"><div class="cap">12.3-jadval. Mobil qurilmalarning ulanish interfeyslari</div>
+  <table><thead><tr><th>Texnologiya</th><th>Masofa / turi</th><th>Nima uchun ishlatiladi</th></tr></thead><tbody>
+    <tr><td><b>4G LTE / 5G</b></td><td>kilometrlar, uyali tarmoq</td><td>mobil Internet, qo‘ng‘iroq (VoLTE), modem rejimi</td></tr>
+    <tr><td><b>Wi-Fi</b></td><td>o‘nlab metr</td><td>uy/ofis Internet, Wi-Fi Direct, ekranni uzatish</td></tr>
+    <tr><td><b>Bluetooth</b></td><td>odatda 10 m atrofida</td><td>naushnik, soat, klaviatura, kolonka, avtomobil</td></tr>
+    <tr><td><b>NFC</b></td><td>bir necha sm</td><td>kontaktsiz to‘lov, tez juftlash, transport kartasi</td></tr>
+    <tr><td><b>USB-C</b></td><td>simli</td><td>zaryadlash (USB PD), ma’lumot, OTG, ba’zan monitor (DisplayPort Alt Mode)</td></tr>
+    <tr><td><b>GNSS</b></td><td>sun’iy yo‘ldoshlar (faqat qabul)</td><td>navigatsiya, kuryer va taksi ilovalari</td></tr>
+    <tr><td><b>eSIM</b></td><td>o‘rnatilgan SIM</td><td>jismoniy kartasiz operatorga ulanish</td></tr>
+  </tbody></table></div>
+  <p>Simsiz texnologiyalarning ishlash prinsiplari 10-ma’ruzada batafsil ko‘rilgan edi; bu yerda ularni <b>mobil qurilma nuqtai nazaridan</b> eslaymiz: har bir radio modul yoqilganda energiya sarflaydi, shuning uchun foydalanilmayotganlarini o‘chirish batareyani tejaydi.</p>
+
+  <h3>Periferik qurilmalar bilan ishlash</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">:ik-klaviatura:</div><h4>Kiritish</h4><p>Bluetooth klaviatura va sichqoncha, stilus (planshetda chizish va qo‘lyozma), OTG orqali USB klaviatura yoki shtrix-kod skaneri.</p></div>
+    <div class="feature"><div class="ic">:ik-rasm:</div><h4>Ekranga chiqarish</h4><p>USB-C → HDMI adapter (qurilma qo‘llasa), simsiz ekran uzatish (Miracast, Chromecast, AirPlay kabi texnologiyalar), ba’zi smartfonlarda «ish stoli rejimi».</p></div>
+    <div class="feature"><div class="ic">:ik-saqlash:</div><h4>Ma’lumot</h4><p>OTG fleshka, kartridjer, kompyuterga USB orqali fayl uzatish (MTP), bulutli sinxronlash.</p></div>
+    <div class="feature"><div class="ic">:ik-vilka:</div><h4>Doklar va xablar</h4><p>USB-C xab: bitta portga HDMI, USB-A, kartridjer, Ethernet va zaryad. Noutbuk bitta kabel bilan «stol kompyuteri»ga aylanadi.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Hamma USB-C portlar bir xil emas! Bir xil ko‘rinishdagi ulagich faqat zaryad va sekin ma’lumot uzatishi yoki, aksincha, monitor, yuqori tezlik va katta quvvatni qo‘llashi mumkin. Bu qurilma va kabel imkoniyatlariga bog‘liq — spetsifikatsiyani tekshiring (batafsil 13-laboratoriya ishida).</p></div>
+
+  <div class="w-match" data-title="Vazifa va ulanish texnologiyasi"><script type="application/json">
+  [["Metroda telefon bilan kontaktsiz to‘lash","NFC"],["Simsiz naushnik ulash","Bluetooth"],["Telefonga fleshkadan fayl ko‘chirish","USB OTG"],["Noutbukni bitta kabel bilan monitor va zaryadga ulash","USB-C dok / xab"],["Kuryerning manzilni topishi","GNSS (GPS va boshqalar)"],["Telefonni noutbukka modem sifatida ulash","Wi-Fi yoki USB orqali modem rejimi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kasbiy qo‘llash" data-sub="12.3-mavzu">
+  <h2>Portativ texnik vositalarni kasbiy faoliyatda qo‘llash imkoniyatlari yoritiladi</h2>
+  <p class="lead-p">Mobil qurilma — endi faqat «qo‘ng‘iroq va Telegram» emas. U ko‘plab kasblarda asosiy ish quroliga aylandi: savdo, logistika, tibbiyot, qishloq xo‘jaligi, jurnalistika, ta’lim. Multimedia texnologiyalari yo‘nalishi bitiruvchisi uchun esa smartfon — cho‘ntakdagi kichik studiya.</p>
+
+  <div class="table-wrap"><div class="cap">12.4-jadval. Portativ qurilmalarning kasbiy qo‘llanilishi</div>
+  <table><thead><tr><th>Soha</th><th>Qurilma</th><th>Qanday ishlatiladi</th></tr></thead><tbody>
+    <tr><td>Logistika va yetkazib berish</td><td>smartfon, mobil skaner</td><td>buyurtmalar, navigatsiya, shtrix-kod/QR skanerlash, mijozga qo‘ng‘iroq</td></tr>
+    <tr><td>Savdo</td><td>planshet-kassa, mobil POS-terminal</td><td>to‘lov qabul qilish, ombor qoldig‘i, chek chiqarish</td></tr>
+    <tr><td>Mobil jurnalistika (MoJo)</td><td>smartfon + gimbal + taqiladigan mikrofon</td><td>reportaj suratga olish, montaj va efirga uzatish joyida</td></tr>
+    <tr><td>Ta’lim</td><td>planshet, noutbuk, smartfon</td><td>LMS, elektron darslik, onlayn test, hujjatni skanerlash</td></tr>
+    <tr><td>Tibbiyot</td><td>planshet, aqlli soat</td><td>elektron karta, masofaviy konsultatsiya, ko‘rsatkichlarni kuzatish</td></tr>
+    <tr><td>Qishloq xo‘jaligi va geodeziya</td><td>himoyalangan planshet, GNSS qabul qilgich</td><td>dala chegaralari, xaritalar, datchik ma’lumotlari</td></tr>
+    <tr><td>Muhandislik va servis</td><td>noutbuk, planshet</td><td>diagnostika dasturlari, sxemalar, uskunani sozlash</td></tr>
+  </tbody></table></div>
+
+  <h3>Mobil studiya: multimedia mutaxassisi uchun</h3>
+  <p>Bugun ko‘plab reklama roliklari, reels va reportajlar to‘liq smartfonda suratga olinib, montaj qilinadi. Sifatni qurilma emas, <b>to‘g‘ri tanlangan aksessuarlar va usul</b> belgilaydi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-video:</div><h4>Tasvir</h4><p>Gimbal yoki shtativ (titramaslik), yorug‘lik paneli, kamera ilovasida qo‘lda ekspozitsiya va fokus, kerakli ruxsat va kadr chastotasi.</p></div>
+    <div class="feature"><div class="ic">:ik-mikrofon:</div><h4>Ovoz</h4><p>Taqiladigan (petlichka) yoki simsiz mikrofon tizimi — ichki mikrofondan ko‘ra ancha toza ovoz beradi.</p></div>
+    <div class="feature"><div class="ic">:ik-saqlash:</div><h4>Ish jarayoni</h4><p>Yetarli bo‘sh xotira, tashqi SSD (USB-C), bulutga zaxira, telefonda yoki noutbukda montaj.</p></div>
+  </div>
+
+  <h3>Xavfsizlik va ergonomika</h3>
+  <p>Ishda ishlatiladigan mobil qurilma kompaniya ma’lumotlarini olib yuradi. Yo‘qolsa yoki o‘g‘irlansa — bu faqat telefon emas, mijozlar bazasi ham ketdi degani. Shuning uchun tashkilotlar <b>MDM</b> (Mobile Device Management — mobil qurilmalarni markazlashgan boshqarish) tizimlaridan foydalanadi: masofadan bloklash, ma’lumotni o‘chirish, ilovalarni nazorat qilish. Xodim o‘z qurilmasini ishda ishlatsa — bu <b>BYOD</b> (Bring Your Own Device) yondashuvi deyiladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: Xavfsizlik minimumi</h4><ul><li>ekran qulfi: PIN, barmoq izi yoki yuz</li><li>tizim va ilovalarni o‘z vaqtida yangilash</li><li>ilovalarni faqat rasmiy do‘kondan o‘rnatish</li><li>«Qurilmani topish» funksiyasini yoqish</li><li>ommaviy Wi-Fi’da muhim ishlarni bajarmaslik</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-odam: Ergonomika</h4><ul><li>uzoq ishda noutbukni ko‘z darajasiga ko‘tarish, tashqi klaviatura</li><li>«20-20-20» qoidasi: har 20 daqiqada 20 soniya uzoqqa qarash</li><li>bo‘yinni egib uzoq yozishdan saqlanish</li><li>noutbukni yumshoq yuzada (to‘shak) ishlatmaslik — ventilyatsiya yopiladi</li></ul></div>
+  </div>
+
+  <div class="hayot">
+    <div><span class="e">:ik-mashina:</span><b>Taksi haydovchisi</b>Smartfon — navigator, buyurtma terminali va to‘lov qabul qilgich. Avtomobil zaryadlovchisi va mahkamlagich — majburiy aksessuar.</div>
+    <div><span class="e">:ik-savat:</span><b>Bozordagi sotuvchi</b>QR-kod orqali to‘lov qabul qilish uchun oddiy smartfon yetarli.</div>
+    <div><span class="e">:ik-kamera:</span><b>To‘y videografi</b>Asosiy kamera bilan birga smartfon gimbalda ikkinchi rakursni yozadi, qisqa reels esa shu kechaning o‘zida tayyor bo‘ladi.</div>
+  </div>
+
+  <div class="w-quiz" data-title="Qaysi qurilma mos?"><script type="application/json">
+  [{"q":"Dala sharoitida (chang, quyosh) xaritalar bilan ishlaydigan agronomga qaysi qurilma ko‘proq mos?","o":["Himoyalangan (IP reytingli) planshet, GNSS bilan","Kuchli o‘yin noutbuki","Elektron kitob","Stol kompyuteri"],"a":0,"e":"Katta ekran, chang-suvdan himoya va joylashuvni aniqlash kerak."},
+   {"q":"Reportaj suratga oluvchi mobil jurnalist uchun eng foydali qo‘shimcha aksessuar qaysi?","o":["Taqiladigan yoki simsiz mikrofon","Ikkinchi SIM-karta","Rangli g‘ilof","Ekran himoya plyonkasi"],"a":0,"e":"Ovoz sifati reportajda hal qiluvchi; ichki mikrofon atrof shovqinini ham yozadi."},
+   {"q":"Kompaniya xodimlarining smartfonlarini masofadan bloklash va ma’lumotni o‘chirish imkonini beruvchi tizim?","o":["MDM","NFC","OTG","GNSS"],"a":0,"e":"Mobile Device Management."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>Aslida</th></tr></thead><tbody>
+    <tr><td>«mAh ko‘p — energiya ko‘p»</td><td>Faqat bir xil kuchlanishda to‘g‘ri. Turli qurilmalarni Wh bo‘yicha solishtiring: Wh = mAh × V / 1000.</td></tr>
+    <tr><td>«10 000 mAh power bank 5000 mAh telefonni 2 marta zaryadlaydi»</td><td>Kuchlanish o‘zgartirish va issiqlik yo‘qotishlari tufayli real natija kamroq — odatda 1,3–1,6 marta atrofida.</td></tr>
+    <tr><td>«Yadro ko‘p — telefon tez»</td><td>Yadrolar arxitekturasi, chastota, xotira, sovutish va dastur optimizatsiyasi ham muhim.</td></tr>
+    <tr><td>«Har qanday USB-C kabel tez zaryadlaydi va monitorni ulaydi»</td><td>Kabel va port imkoniyatlari har xil; quvvat va video uzatish qo‘llab-quvvatlanishi kerak.</td></tr>
+    <tr><td>«Batareyani har doim 0% gacha tushirish kerak»</td><td>Bu eski nikel batareyalarga oid maslahat. Li-ion uchun chuqur razryad foydasiz va zararli.</td></tr>
+    <tr><td>Noutbukni to‘shakda yoki tizzada uzoq ishlatish</td><td>Ventilyatsiya teshiklari yopiladi, qizish unumdorlikni pasaytiradi va komponentlar umrini qisqartiradi.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Portativ qurilma = avtonom quvvat + simsiz ulanish + harakatchanlik.</li>
+    <li>SoC — bitta kristallda CPU, GPU, NPU, ISP, DSP (ko‘pincha modem ham).</li>
+    <li>Wh = mAh × V / 1000; ishlash vaqti ≈ Wh / o‘rtacha W.</li>
+    <li>Eng katta iste’molchilar — ekran, radio modullar, og‘ir hisoblash.</li>
+    <li>Ulanish: 4G/5G, Wi-Fi, Bluetooth, NFC, USB-C (PD, OTG, Alt Mode), GNSS, eSIM.</li>
+    <li>Tanlash — vazifadan: ixchamlik, avtonomlik, ekran, unumdorlik, xotira vaznlari.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Talaba</b>Planshet + stilus konspektni raqamli qiladi, telefon kamerasi esa doskadagi yozuvni skanerlaydi.</div>
+    <div><span class="e">:ik-yurak:</span><b>Sport</b>Aqlli soat puls va qadamlarni kuzatadi — ma’lumot smartfon ilovasiga Bluetooth orqali boradi.</div>
+    <div><span class="e">:ik-avtobus:</span><b>Yo‘lda</b>Uzoq safarda power bank Wh qiymati va aviaqoidalar muhim.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"5000 mAh va 3,85 V li telefon batareyasi taxminan 19 Wh energiyaga ega.","a":true,"e":"5000 × 3,85 / 1000 = 19,25 Wh."},
+   {"s":"NPU sun’iy intellekt vazifalarini tejamkor bajarish uchun mo‘ljallangan.","a":true,"e":"Yuzni tanish, fotoga ishlov, nutqni aniqlash va boshqalar."},
+   {"s":"GNSS qabul qilgich sun’iy yo‘ldoshlarga signal yuboradi.","a":false,"e":"GNSS faqat qabul qiladi — telefon yo‘ldoshlar signallaridan joylashuvini hisoblaydi."},
+   {"s":"OTG smartfonga fleshka yoki klaviatura ulash imkonini beradi.","a":true,"e":"USB On-The-Go — qurilma xost rolini bajaradi."},
+   {"s":"Shishib qolgan batareyali qurilmani zaryadlab ishlatishda davom etish mumkin.","a":false,"e":"Shishgan Li-ion batareya yong‘in xavfini tug‘diradi — darhol ishlatishni to‘xtating."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="12-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"SoC nima?","o":["Protsessor, grafika, SI bloki va boshqa tizimlar joylashgan bitta mikrosxema","Batareya turi","Ekran matritsasi","Mobil operator standarti"],"a":0,"e":"System on a Chip — bitta kristalldagi tizim."},
+   {"q":"Turli kuchlanishli batareyalar energiyasini to‘g‘ri solishtirish uchun qaysi birlik ishlatiladi?","o":["Wh (vatt-soat)","mAh","V","Gs"],"a":0,"e":"mAh faqat zaryad miqdori, Wh esa energiya."},
+   {"q":"4000 mAh, 3,8 V li batareya energiyasi taxminan qancha?","o":["15,2 Wh","4000 Wh","1,05 Wh","38 Wh"],"a":0,"e":"4000 × 3,8 / 1000 = 15,2 Wh."},
+   {"q":"20 Wh batareyali qurilma o‘rtacha 2 W sarflasa, taxminan necha soat ishlaydi?","o":["10 soat","40 soat","2 soat","22 soat"],"a":0,"e":"20 / 2 = 10 soat."},
+   {"q":"Mobil qurilmalarda kam quvvat sarflaydigan operativ xotira turi?","o":["LPDDR","HDD","UFS","SD karta"],"a":0,"e":"Low Power DDR. UFS — doimiy xotira."},
+   {"q":"Bir necha santimetr masofada kontaktsiz to‘lovni ta’minlovchi texnologiya?","o":["NFC","5G","Wi-Fi","GNSS"],"a":0,"e":"Near Field Communication."},
+   {"q":"USB-C orqali qurilma va zaryadlovchi kuchlanish hamda quvvatni kelishib oladigan standart?","o":["USB Power Delivery","Bluetooth LE","Miracast","eSIM"],"a":0,"e":"USB PD."},
+   {"q":"Kompaniya mobil qurilmalarini markazlashgan boshqarish tizimi qanday ataladi?","o":["MDM","BYOD","OTG","ISP"],"a":0,"e":"BYOD — xodimning o‘z qurilmasini ishda ishlatishi; MDM esa boshqaruv tizimi."},
+   {"q":"Kuryer uchun qurilma tanlashda qaysi mezonlar eng katta vaznga ega?","o":["Ixchamlik va avtonomlik","Unumdorlik va xotira","Ekran diagonali va grafika","Klaviatura sifati"],"a":0,"e":"Kun bo‘yi tashqarida, harakatda ishlaydi."},
+   {"q":"Li-ion batareyaga eng ko‘p zarar yetkazadigan omil qaysi?","o":["Yuqori harorat va uzoq vaqt to‘liq razryad","Wi-Fi ni yoqib qo‘yish","Qorong‘i mavzu (dark mode)","Bluetooth naushnik"],"a":0,"e":"Issiqlik va chuqur razryad sig‘imning tez kamayishiga olib keladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Portativ texnik vositalarga ta’rif bering va misollar keltiring.</summary><p>Avtonom quvvatga ega, simsiz ulana oladigan va foydalanuvchi bilan harakatlanadigan qurilmalar: smartfon, planshet, noutbuk, transformer, aqlli soat, elektron kitob, power bank, ekshn-kamera.</p></details>
+    <details class="qa"><summary>Smartfon, planshet va noutbukning kuchli va zaif tomonlarini solishtiring.</summary><p>Smartfon — doim yonda, aloqa va sensorlar, lekin kichik ekran; planshet — katta sensorli ekran va stilus, ish stoli dasturlari cheklangan bo‘lishi mumkin; noutbuk — to‘liq OT va portlar, lekin og‘irroq.</p></details>
+    <details class="qa"><summary>SoC tarkibiga qaysi bloklar kiradi?</summary><p>CPU yadrolari, GPU, NPU, ISP (kamera signali), DSP (ovoz, sensorlar), ko‘pincha modem; xotira kontrollerlari.</p></details>
+    <details class="qa"><summary>mAh va Wh farqi nimada? Formulani yozing.</summary><p>mAh — zaryad miqdori, Wh — energiya. Wh = mAh × V / 1000.</p></details>
+    <details class="qa"><summary>Power bank nega o‘z sig‘imiga teng zaryad bermaydi?</summary><p>Uning hujayralari 3,7 V da; chiqishda kuchlanish 5 V yoki undan yuqoriga ko‘tariladi, telefonda yana pasaytiriladi — har bosqichda yo‘qotish, issiqlik va kabel qarshiligi.</p></details>
+    <details class="qa"><summary>Mobil qurilmada qanday sensorlar bor va ular nima uchun kerak?</summary><p>Akselerometr va giroskop (burilish, qadam), magnitometr (kompas), yaqinlik (qo‘ng‘iroqda ekranni o‘chirish), yorug‘lik (avtoyorqinlik), barmoq izi va yuz (biometrik autentifikatsiya), GNSS (joylashuv).</p></details>
+    <details class="qa"><summary>Mobil qurilmani periferiya bilan qanday usullarda ulash mumkin?</summary><p>Bluetooth (klaviatura, naushnik), USB OTG (fleshka, skaner), USB-C xab/dok (HDMI, Ethernet, zaryad), simsiz ekran uzatish, Wi-Fi Direct.</p></details>
+    <details class="qa"><summary>IP68 reytingi nimani bildiradi?</summary><p>Birinchi raqam 6 — changdan to‘liq himoya, ikkinchi raqam 8 — ishlab chiqaruvchi belgilagan sharoitda suvga uzoq botirishga chidamlilik.</p></details>
+    <details class="qa"><summary>MDM va BYOD tushunchalarini izohlang.</summary><p>BYOD — xodimning shaxsiy qurilmasini ishda ishlatishi; MDM — tashkilot mobil qurilmalarini markazlashgan boshqarish (bloklash, o‘chirish, siyosatlar).</p></details>
+    <details class="qa"><summary>Multimedia mutaxassisi smartfonni qanday qilib «mobil studiya»ga aylantiradi?</summary><p>Gimbal yoki shtativ, yorug‘lik paneli, tashqi mikrofon, qo‘lda kamera sozlamalari, yetarli xotira yoki tashqi SSD, mobil montaj ilovasi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Mobil va portativ texnik vositalar: smartfon, planshet va noutbuklarning imkoniyatlari»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>O‘z smartfoningiz (yoki noutbukingiz) spetsifikatsiyasini sozlamalardan va rasmiy manbadan aniqlab, 12.2-jadval shaklida «pasport» tuzing.</li>
+    <li>Batareya energiyasini Wh da hisoblang va darsdagi kalkulyator yordamida o‘z kunlik foydalanishingiz uchun ishlash vaqtini baholang. Haqiqiy natija bilan solishtiring.</li>
+    <li>Variantingizdagi kasb uchun smartfon, planshet va noutbuk sinflarini vaznli mezonlar jadvali bilan solishtiring va tanlovni asoslang.</li>
+    <li>Tanlangan qurilmaga kerakli periferiya va aksessuarlar ro‘yxatini tuzing hamda xavfsizlik bo‘yicha 5 ta tavsiya yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uzum Market kuryeri","Mobil jurnalist (yangiliklar sayti uchun reportaj)","Maktab o‘qituvchisi (taqdimot va onlayn baholash)","Videomontajchi-frilanser","Agronom (dala monitoringi)","Tez yordam feldsheri","Dorixona tarmog‘i ombor xodimi (shtrix-kod)","Turistik gid (audio, xarita, foto)","Ko‘chmas mulk agenti (foto, shartnoma, mijoz bilan uchrashuv)","Talaba-dasturchi (kod yozish, onlayn dars)","Bozordagi tadbirkor (QR to‘lov, hisob-kitob)","To‘y va tadbirlar fotografi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qurilma «pasporti» to‘liq va to‘g‘ri tuzilgan</td><td>1</td></tr>
+    <tr><td>Batareya energiyasi va ishlash vaqti to‘g‘ri hisoblangan</td><td>1</td></tr>
+    <tr><td>Vaznli mezonlar asosida tanlov asoslangan</td><td>2</td></tr>
+    <tr><td>Periferiya ro‘yxati va xavfsizlik tavsiyalari amaliy</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Portativlik</b>Avtonom quvvat, simsiz ulanish va harakatchanlik — mobil qurilmaning uch belgisi.</div>
+    <div><b>Turlari</b>Smartfon, planshet, noutbuk, transformer, aqlli soat, e-kitob — har biri o‘z vazifasiga.</div>
+    <div><b>SoC</b>CPU, GPU, NPU, ISP, DSP va modem bitta kristallda.</div>
+    <div><b>Energiya</b>Wh = mAh × V / 1000; vaqt ≈ Wh / W. Power bank yo‘qotishlari 20–40%.</div>
+    <div><b>Ulanish</b>4G/5G, Wi-Fi, Bluetooth, NFC, USB-C (PD, OTG, Alt Mode), GNSS, eSIM.</div>
+    <div><b>Periferiya</b>Bluetooth klaviatura, stilus, OTG, USB-C xab, simsiz ekran uzatish.</div>
+    <div><b>Kasbda</b>Logistika, savdo, MoJo, tibbiyot, ta’lim — mobil qurilma asosiy ish quroli.</div>
+    <div><b>Xavfsizlik</b>Ekran qulfi, yangilanish, MDM; ergonomika — ko‘z va bo‘yin salomatligi.</div>
+  </div>
+</section>

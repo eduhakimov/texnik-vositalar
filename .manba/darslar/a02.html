@@ -1,0 +1,514 @@
+<!--meta
+{
+  "lead": "1-laboratoriyada qurilmaning alohida parametrlarini o‘qidingiz. Bugun — <b>to‘liq diagnostik «test-drayv»</b>: kompyuter konfiguratsiyasini Windows’ning ichki vositalari <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> va <code>tpm.msc</code> bilan aniqlaysiz, hisobotlarni faylga eksport qilasiz, keyin esa konfiguratsiyani aniq vazifa (ofis, dasturlash, video montaj, 3D) talablari bilan solishtirib, <b>tor joyni</b> (bottleneck) topasiz va eng foydali yangilashni tanlaysiz.",
+  "goals": [
+    "msinfo32, dxdiag, systeminfo va tpm.msc vositalarini ochib, ulardan kerakli ma’lumotni topa olasiz",
+    "tizim hisobotlarini (.txt) eksport qilib, hisobotga ilova qila olasiz",
+    "BIOS rejimi, Secure Boot, TPM va tizim turi kabi «yashirin» parametrlarni izohlay olasiz",
+    "videoadapterning ajratilgan va umumiy xotirasini farqlay olasiz",
+    "Vazifalar dispetcheridagi yuklama bo‘yicha konfiguratsiyaning tor joyini aniqlay olasiz",
+    "konfiguratsiyani vazifa talablari bilan solishtirib, asoslangan yangilash tavsiyasini bera olasiz"
+  ],
+  "z": "Tor joyni top — to‘g‘ri yangila",
+  "pyto": "Baholashning oltin qoidasi: <b>«yaxshi kompyuter» degan narsa yo‘q — muayyan vazifa uchun yaxshi kompyuter bor</b>. Ofis uchun a’lo bo‘lgan mashina 4K montajda «bo‘g‘iladi». Shuning uchun har doim avval <b>vazifani</b> yozing, keyin raqamlarni solishtiring."
+}
+-->
+<div class="hook"><b class="q">Kompyuter sekin: yangi protsessor olish kerakmi yoki boshqa narsa?</b><p>Dizayn studiyasidagi tanishingiz shikoyat qiladi: «Premiere’da video eksporti bir soat, Chrome ochilishi bir daqiqa. Yangi protsessor olsam bo‘ladimi?» Siz Vazifalar dispetcherini ochasiz: protsessor 18% band, disk esa 100%. Yangi protsessor bu yerda pulni shamolga sovurish bo‘lardi — aybdor eski HDD. Bugun siz xuddi shunday «diagnost» bo‘lasiz: konfiguratsiyani to‘liq yozib olasiz va qaysi komponent tizimni ushlab turganini dalillar bilan ko‘rsatasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Konfiguratsiya (configuration / конфигурация)","d":"Kompyuterni tashkil etuvchi apparat komponentlar va ularning parametrlari to‘plami: protsessor, RAM, disk, videoadapter, ona plata, OT."},
+   {"t":"msinfo32 (Tizim ma’lumotlari)","d":"Windows’ning ichki vositasi: tizim xulosasi, apparat resurslari, komponentlar va dasturiy muhit haqida batafsil ma’lumot. Faylga eksport qilinadi."},
+   {"t":"dxdiag (DirectX diagnostika vositasi)","d":"Grafika, ovoz va kiritish qurilmalari, DirectX versiyasi va drayverlar haqida hisobot beradi. «Save All Information» — DxDiag.txt."},
+   {"t":"BIOS rejimi: UEFI va Legacy","d":"Kompyuterni yuklovchi mikrodastur rejimi. Zamonaviy tizimlar — UEFI; eski «Legacy» rejim Secure Boot’ni qo‘llamaydi."},
+   {"t":"Secure Boot (xavfsiz yuklash)","d":"UEFI funksiyasi: faqat raqamli imzolangan yuklovchilarni ishga tushiradi. msinfo32 da «Secure Boot State: On/Off/Unsupported»."},
+   {"t":"TPM (Trusted Platform Module)","d":"Kriptografik kalitlarni saqlovchi apparat modul. Windows 11 TPM 2.0 ni talab qiladi. Holati: tpm.msc."},
+   {"t":"Ajratilgan va umumiy video xotira","d":"Dedicated — videokartaning o‘z xotirasi (VRAM). Shared — videoadapter RAM dan «qarzga» oladigan qism. dxdiag ikkalasini alohida ko‘rsatadi."},
+   {"t":"Tor joy (bottleneck)","d":"Butun tizim tezligini cheklovchi komponent: u 100% band, qolganlar esa «kutib turadi»."},
+   {"t":"Minimal va tavsiya etilgan talablar","d":"Minimal — dastur ishga tushadi, lekin sekin. Tavsiya etilgan — qulay, bemalol ishlash darajasi. Baholash doim tavsiya darajasiga qarab qilinadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Konfiguratsiyani aniqlash uchun bitta vosita yetmaydi: har biri o‘z «burchagi»dan ko‘radi. Quyidagi jadval — bugungi laboratoriyaning «asboblar qutisi».</p>
+  <div class="table-wrap"><div class="cap">2.1-jadval. Windows’ning diagnostika vositalari</div>
+  <table><thead><tr><th>Vosita</th><th>Qanday ochiladi</th><th>Nimani ko‘rsatadi</th><th>Eksport</th></tr></thead><tbody>
+    <tr><td>Tizim ma’lumotlari</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>msinfo32</code></td><td>OT, ishlab chiqaruvchi, model, protsessor (yadro/oqim), BIOS versiyasi va rejimi, Secure Boot, RAM, komponentlar</td><td><span class="menu">Fayl → Eksport</span> (.txt)</td></tr>
+    <tr><td>DirectX diagnostika</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code></td><td>DirectX versiyasi, videoadapter, VRAM, joriy displey rejimi, drayver, ovoz va kiritish qurilmalari</td><td>«Save All Information…» (DxDiag.txt)</td></tr>
+    <tr><td>systeminfo</td><td>cmd → <code>systeminfo</code></td><td>OT o‘rnatilgan sana, oxirgi yuklanish vaqti, RAM, o‘rnatilgan yangilanishlar, tarmoq kartalari</td><td><code>systeminfo &gt; tizim.txt</code></td></tr>
+    <tr><td>TPM boshqaruvi</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>tpm.msc</code></td><td>TPM bor-yo‘qligi, holati va spetsifikatsiya versiyasi (1.2 / 2.0)</td><td>ekran rasmi</td></tr>
+    <tr><td>Vazifalar dispetcheri</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td>komponentlarning <b>real vaqtdagi yuklamasi</b> (%), jarayonlar</td><td>ekran rasmi</td></tr>
+    <tr><td>Qurilmalar dispetcheri</td><td><kbd>Win</kbd>+<kbd>X</kbd> → Qurilmalar dispetcheri</td><td>barcha qurilmalar va ularning holati, drayverlar</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="callout def"><span class="ct">Konfiguratsiyani baholash</span><p>Baholash — konfiguratsiya parametrlarini <b>muayyan vazifa talablari</b> bilan solishtirish va har bir komponent uchun xulosa chiqarish: «yetarli emas», «minimal», «tavsiya darajasida» yoki «ortiqcha zaxira». Eng past darajadagi komponent — tizimning tor joyi; yangilash aynan undan boshlanadi.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"msinfo32 ma’lumotlarini matnli faylga saqlash mumkin.","a":true,"e":"Fayl → Eksport; natija — oddiy .txt fayl."},
+   {"s":"dxdiag dagi «Display Memory» har doim videokartaning o‘z xotirasini bildiradi.","a":false,"e":"Display Memory = ajratilgan + umumiy xotira yig‘indisi. Videokartaning o‘z xotirasi — «Dedicated Memory»."},
+   {"s":"Vazifalar dispetcherida disk 100% va protsessor 15% bo‘lsa, tor joy — disk.","a":true,"e":"Protsessor ishni kutib turibdi, disk esa ulgurmayapti."},
+   {"s":"BIOS Mode: Legacy bo‘lsa ham Secure Boot ishlaydi.","a":false,"e":"Secure Boot — UEFI funksiyasi. Legacy rejimda u «Unsupported» bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Konfiguratsiya va baholash" data-sub="2.1-mavzu">
+  <h2>Kompyuter konfiguratsiyasini aniqlash va baholash</h2>
+  <p class="lead-p">Studiyaning diagnostika stoliga «LAB-PC-14» keldi. Avval uning to‘liq «tibbiy kartasi»ni yozamiz (msinfo32, dxdiag, systeminfo, tpm.msc), keyin uni yuklama ostida kuzatamiz va nihoyat vazifa talablari bilan solishtirib, tashxis qo‘yamiz.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Kompyuterning apparat va dasturiy konfiguratsiyasini Windows diagnostika vositalari yordamida to‘liq aniqlash, hisobotlarni hujjatlashtirish, komponentlar yuklamasini tahlil qilish va konfiguratsiyani berilgan vazifa talablari asosida baholab, yangilash bo‘yicha asoslangan tavsiya ishlab chiqish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><ul>
+      <li>Windows 10/11 o‘rnatilgan laboratoriya kompyuteri</li>
+      <li>Ichki vositalar: <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code>, <code>tpm.msc</code>, Vazifalar dispetcheri</li>
+      <li>Yuklama uchun: brauzer (10–15 ta tab), video pleer, ofis dasturi</li>
+      <li>Ushbu sahifadagi msinfo32/dxdiag maketi va konfiguratsiya baholovchisi</li>
+      <li>Hisobot uchun Word yoki Google Docs; hisobot fayllari uchun fleshka yoki bulut</li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik</span><p>Barcha vositalar «faqat o‘qish» rejimida ishlatiladi. msinfo32 dagi sozlamalarni, BIOS/UEFI ni, TPM ni o‘zgartirmang: <code>tpm.msc</code> dagi «Clear TPM» tugmasi shifrlangan ma’lumotlarga kirishni yo‘qotishga olib kelishi mumkin. Hech narsani tozalamang va o‘chirmang.</p></div>
+
+  <h3>Bajarish tartibi</h3>
+  <div class="w-order" data-title="Diagnostika ketma-ketligi" data-desc="Konfiguratsiyani aniqlash va baholash bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Baholanadigan vazifani (profilni) va uning talablarini yozib olish","msinfo32: tizim xulosasini o‘qish va .txt ga eksport qilish","dxdiag: grafika, displey va DirectX ma’lumotlarini saqlash","systeminfo va tpm.msc: qo‘shimcha ma’lumotlarni olish","Vazifalar dispetcherida yuklama ostida komponentlarni kuzatish","Konfiguratsiyani talablar bilan solishtirish va tor joyni aniqlash","Yangilash tavsiyasi va xulosani yozish"]
+  </script></div>
+
+  <h3>1-bosqich. msinfo32 — tizimning «tibbiy kartasi»</h3>
+  <ol class="steps">
+    <li><div class="st-title">Oching</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>msinfo32</code> → Enter. Yoki Pusk menyusida «Tizim ma’lumotlari» (System Information) deb qidiring. Ochilishi 5–10 soniya olishi mumkin — oynani yopmang.</p></li>
+    <li><div class="st-title">Tizim xulosasi (System Summary)</div><p>Chap paneldagi eng yuqori band. Yozib oling: <b>OS Name</b> (nashr), <b>Version</b> (yig‘ilma), <b>System Manufacturer / Model</b>, <b>System Type</b> (x64-based PC), <b>Processor</b> (nomi, chastotasi, «Core(s)» va «Logical Processor(s)»), <b>BIOS Version/Date</b>, <b>BIOS Mode</b> (UEFI/Legacy), <b>Secure Boot State</b>, <b>Installed Physical Memory (RAM)</b>, <b>Total / Available Physical Memory</b>.</p></li>
+    <li><div class="st-title">Komponentlar (Components)</div><p><span class="menu">Components → Display</span> — videoadapter nomi va drayver; <span class="menu">Components → Storage → Disks</span> — disk modeli va hajmi (baytlarda ham). <span class="menu">Problem Devices</span> bandi bo‘sh bo‘lishi kerak — bo‘lmasa, uni hisobotga yozing.</p></li>
+    <li><div class="st-title">Eksport qiling</div><p><span class="menu">Fayl (File) → Eksport (Export)</span> → fayl nomi: <code>Familiya_LAB-PC-14_msinfo.txt</code> → Saqlash. Butun hisobot bitta matnli faylga yoziladi (bir necha MB bo‘lishi mumkin).</p></li>
+  </ol>
+
+  <h3>2-bosqich. dxdiag, systeminfo va TPM</h3>
+  <ol class="steps">
+    <li><div class="st-title">dxdiag ni ishga tushiring</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code>. Birinchi marta drayverlarning raqamli imzosini tekshirish so‘ralsa — «Ha» (Yes). Pastdagi yashil indikator to‘xtaguncha kuting.</p></li>
+    <li><div class="st-title">Tablarni o‘qing</div><p><b>System</b>: protsessor, xotira, page file, <b>DirectX Version</b>. <b>Display</b> (noutbukda ikkita bo‘lishi mumkin — o‘rnatilgan va diskret): <b>Name</b>, <b>Display Memory</b>, <b>Dedicated Memory</b>, <b>Shared Memory</b>, <b>Current Display Mode</b>, <b>Driver Model</b> (WDDM), <b>Feature Levels</b>. <b>Sound</b> va <b>Input</b> — ovoz va kiritish qurilmalari. Pastdagi «Notes» maydoni muammolarni yozadi («No problems found» — yaxshi).</p></li>
+    <li><div class="st-title">Saqlang</div><p>«Save All Information…» → <code>Familiya_LAB-PC-14_dxdiag.txt</code>.</p></li>
+    <li><div class="st-title">systeminfo</div><p>cmd ni oching va <code>systeminfo</code> yozing. Ayniqsa foydali qatorlar: <b>Original Install Date</b> (OT qachon o‘rnatilgan), <b>System Boot Time</b> (oxirgi yuklanish), <b>Total Physical Memory</b>, <b>Hotfix(s)</b>. Faylga yozish: <code>systeminfo &gt; tizim.txt</code>.</p></li>
+    <li><div class="st-title">TPM holati</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>tpm.msc</code>. «Status: The TPM is ready for use» va pastda «Specification Version: 2.0» — Windows 11 uchun talab bajarilgan. «Compatible TPM cannot be found» — TPM yo‘q yoki UEFI da o‘chirilgan.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Command Prompt — systeminfo (qisqartirilgan, ingliz tilidagi Windows)</span></div><pre>C:\&gt; systeminfo
+
+Host Name:                 LAB-PC-14
+OS Name:                   Microsoft Windows 11 Pro
+OS Version:                10.0.22631 N/A Build 22631
+Original Install Date:     9/2/2025, 10:14:07 AM
+System Boot Time:          11/28/2026, 8:02:51 AM
+System Type:               x64-based PC
+Processor(s):              1 Processor(s) Installed.
+Total Physical Memory:     16,231 MB
+Available Physical Memory: 9,874 MB
+Hotfix(s):                 (yangilanishlar ro‘yxati)
+
+C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></div>
+  <div class="callout tip"><span class="ct">findstr va interfeys tili</span><p><code>findstr</code> filtri qator boshidagi matnni qidiradi. Windows rus yoki o‘zbek tilida bo‘lsa, qator nomlari ham tarjima qilingan bo‘ladi — filtrdagi so‘zlarni ekrandagi nomga moslang. PowerShell’da tildan qat’i nazar ishlaydigan usul: <code>Get-ComputerInfo -Property OsName, CsTotalPhysicalMemory</code>.</p></div>
+
+  <h3>3-bosqich. Maketda mashq: msinfo32 va dxdiag ni o‘qing</h3>
+  <p>Laboratoriya kompyuterida ishlashdan oldin maketda «qo‘lingizni sindiring». Chapdagi oynada msinfo32 va dxdiag ning LAB-PC-14 dagi ko‘rinishi (ma’lumotlar o‘quv maqsadida soddalashtirilgan). Bo‘limlarni almashtirib, o‘ngdagi 8 ta savolga javob bering.</p>
+  <div class="card" id="a02-sys">
+    <style>
+      #a02-sys .a02-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+      @media (max-width:820px){#a02-sys .a02-g{grid-template-columns:1fr}}
+      #a02-sys .a02-win{border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--surface)}
+      #a02-sys .a02-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--surface-2);font:600 .82rem var(--f-body);border-bottom:1px solid var(--line)}
+      #a02-sys .a02-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-2);display:inline-block}
+      #a02-sys .a02-nav{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-bottom:1px solid var(--line)}
+      #a02-sys .a02-nav button{padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 .78rem var(--f-body);cursor:pointer}
+      #a02-sys .a02-nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #a02-sys table{width:100%;border-collapse:collapse;font:500 .78rem/1.35 var(--f-mono)}
+      #a02-sys td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+      #a02-sys td:first-child{color:var(--text-2);width:42%}
+      #a02-sys .a02-body{max-height:340px;overflow:auto}
+      #a02-sys .a02-q{display:grid;gap:8px;font-size:.88rem}
+      #a02-sys .a02-q label{display:block;font-weight:600}
+      #a02-sys .a02-q input,#a02-sys .a02-q select{width:100%;margin-top:3px;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #a02-sys .y{border-color:var(--ok)!important;box-shadow:0 0 0 2px rgba(5,150,105,.18)}
+      #a02-sys .n{border-color:var(--bad)!important;box-shadow:0 0 0 2px rgba(220,38,38,.15)}
+      #a02-sys .a02-msg{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kompyuter: LAB-PC-14: tizim hisobotlari maketi</h4>
+    <div class="a02-g">
+      <div class="a02-win"><div class="a02-bar"><i></i><i></i><i></i><span class="a02-tt">System Information</span></div><div class="a02-nav"></div><div class="a02-body"><table><tbody></tbody></table></div></div>
+      <div>
+        <div class="a02-q"></div>
+        <div class="row" style="margin-top:10px"><button class="btn sm primary a02-chk" type="button">:ik-tekshir: Tekshirish</button></div>
+        <div class="a02-msg">Hisobot bo‘limlarini ko‘zdan kechiring va javob bering.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-sys'); if(!w) return;
+    var P=[
+      {n:'msinfo32: System Summary',t:'System Information',r:[['OS Name','Microsoft Windows 11 Pro'],['Version','10.0.22631 Build 22631'],['System Name','LAB-PC-14'],['System Manufacturer','Gadjet Lab'],['System Model','GL-Desk 500'],['System Type','x64-based PC'],['Processor','Gadjet G6-4500 @ 3.40GHz, 3400 Mhz, 6 Core(s), 12 Logical Processor(s)'],['BIOS Version/Date','Gadjet Lab 1.14, 3/12/2025'],['BIOS Mode','UEFI'],['Secure Boot State','On'],['Installed Physical Memory (RAM)','16.0 GB'],['Total Physical Memory','15.8 GB'],['Available Physical Memory','9.64 GB'],['Total Virtual Memory','18.2 GB'],['Page File Space','2.38 GB']]},
+      {n:'msinfo32: Storage → Disks',t:'System Information',r:[['Description','Disk drive'],['Model','GL NVMe SSD 512GB'],['Media Type','Fixed hard disk media'],['Partitions','3'],['Size','476.94 GB (512,105,932,800 bytes)'],['Description','Disk drive'],['Model','GL HDD 1TB 7200'],['Partitions','1'],['Size','931.51 GB (1,000,202,273,280 bytes)']]},
+      {n:'dxdiag: System',t:'DirectX Diagnostic Tool',r:[['Operating System','Windows 11 Pro 64-bit (10.0, Build 22631)'],['System Model','GL-Desk 500'],['Processor','Gadjet G6-4500 @ 3.40GHz (12 CPUs), ~3.4GHz'],['Memory','16384MB RAM'],['Page file','6450MB used, 12160MB available'],['DirectX Version','DirectX 12']]},
+      {n:'dxdiag: Display 1',t:'DirectX Diagnostic Tool',r:[['Name','GL Graphics X40 (diskret)'],['Chip Type','GL X40'],['Display Memory','11.9 GB'],['Dedicated Memory','3.9 GB'],['Shared Memory','7.9 GB'],['Current Display Mode','1920 x 1080 (32 bit) (144Hz)'],['Monitor','Generic PnP Monitor'],['Driver Model','WDDM 3.1'],['Feature Levels','12_1, 12_0, 11_1, 11_0'],['Notes','No problems found.']]}
+    ];
+    var Q=[
+      ['Protsessor yadrolari soni','6','n'],
+      ['Oqimlar (mantiqiy protsessorlar) soni','12','n'],
+      ['O‘rnatilgan RAM, GB','16','n'],
+      ['BIOS rejimi',['—','UEFI','Legacy'],'UEFI'],
+      ['Secure Boot holati',['—','On','Off','Unsupported'],'On'],
+      ['Videokartaning o‘z (ajratilgan) xotirasi, GB (1 xona)','3.9','n'],
+      ['Monitor yangilanish chastotasi, Hz','144','n'],
+      ['Ikkala disk Windows’dagi jami hajmi, GB (butungacha)','1408','n1']
+    ];
+    var nav=w.querySelector('.a02-nav'), tb=w.querySelector('tbody'), tt=w.querySelector('.a02-tt'), qb=w.querySelector('.a02-q'), msg=w.querySelector('.a02-msg');
+    function show(i){ nav.querySelectorAll('button').forEach(function(b,k){ b.className=k===i?'on':''; }); tt.textContent=P[i].t; tb.innerHTML='';
+      P[i].r.forEach(function(r){ var tr=document.createElement('tr'); var a=document.createElement('td'); a.textContent=r[0]; var b=document.createElement('td'); b.textContent=r[1]; tr.appendChild(a); tr.appendChild(b); tb.appendChild(tr); }); }
+    P.forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.textContent=p.n; b.addEventListener('click',function(){ show(i); }); nav.appendChild(b); });
+    Q.forEach(function(q,i){ var l=document.createElement('label'); l.textContent=(i+1)+'. '+q[0]; var e;
+      if(Array.isArray(q[1])){ e=document.createElement('select'); q[1].forEach(function(o){ var op=document.createElement('option'); op.textContent=o; e.appendChild(op); }); }
+      else { e=document.createElement('input'); e.type='text'; e.inputMode='decimal'; }
+      e.setAttribute('data-i',i); l.appendChild(e); qb.appendChild(l); });
+    function num(s){ return parseFloat(String(s).replace(',','.').replace(/\s/g,'')); }
+    w.querySelector('.a02-chk').addEventListener('click',function(){
+      var ok=0;
+      Q.forEach(function(q,i){ var e=qb.querySelector('[data-i="'+i+'"]'), g;
+        if(Array.isArray(q[1])) g=e.value===q[2];
+        else { var v=num(e.value), tol=q[2]==='n1'?1:(String(q[1]).indexOf('.')>=0?0.05:0); g=!isNaN(v)&&Math.abs(v-num(q[1]))<=tol; }
+        e.className=g?'y':'n'; if(g) ok++; });
+      msg.innerHTML=ok===Q.length?':ik-ok: 8 / 8 — hisobotni professional diagnostdek o‘qidingiz! Endi xuddi shu savollarga laboratoriya kompyuteringiz bo‘yicha javob yozing.':':ik-xato: '+ok+' / 8. Maslahat: yadro va oqim — Processor qatorida; ajratilgan xotira — Dedicated Memory; disklar — 476,94 + 931,51.';
+    });
+    show(0);
+  })();
+  </script>
+
+  <h3>4-bosqich. Yuklama testi: tor joyni qidiring</h3>
+  <ol class="steps">
+    <li><div class="st-title">Bo‘sh holatni yozing</div><p>Barcha dasturlarni yoping. Vazifalar dispetcheri → <span class="menu">Unumdorlik</span>: CPU, Xotira, Disk va GPU foizlarini yozib oling — bu «tinch holat».</p></li>
+    <li><div class="st-title">Yuklama bering</div><p>Brauzerda 10–15 ta tab (shu jumladan 1–2 ta video), ofis hujjati va fayl nusxalashni bir vaqtda ishga tushiring. 1–2 daqiqa kuting.</p></li>
+    <li><div class="st-title">Kuzating va yozing</div><p>Qaysi grafik 90–100% ga yetdi va o‘sha yerda «yopishib» qoldi? <span class="menu">Jarayonlar (Processes)</span> tabida ustun sarlavhasini bosib, eng ko‘p resurs olayotgan dasturni toping. Disk grafigida «Faol vaqt» (Active time) 100% bo‘lsa — disk tor joy.</p></li>
+    <li><div class="st-title">Resurslar monitori (ixtiyoriy)</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>resmon</code>: diskka kim yozayotgani, xotirada «Hard Faults/sec» (xotira yetmay, diskka murojaat) ko‘rinadi.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">2.2-jadval. Yuklama belgilari bo‘yicha tashxis</div>
+  <table><thead><tr><th>Belgi (Vazifalar dispetcheri)</th><th>Tashxis</th><th>Odatiy davo</th></tr></thead><tbody>
+    <tr><td>Disk «Faol vaqt» 100%, CPU past; disk turi HDD</td><td>disk tor joy</td><td>SSD ga o‘tish — eng sezilarli yangilash</td></tr>
+    <tr><td>Xotira 90%+, disk ham band (sahifalash)</td><td>RAM yetmaydi</td><td>RAM qo‘shish (bo‘sh slot bormi — tekshiring)</td></tr>
+    <tr><td>CPU uzoq vaqt 100%, boshqalar past</td><td>protsessor tor joy</td><td>ko‘proq yadroli protsessor yoki vazifani optimallash</td></tr>
+    <tr><td>GPU 100% (o‘yin, render), CPU o‘rtacha</td><td>videoadapter tor joy</td><td>kuchliroq GPU yoki grafik sozlamalarni pasaytirish</td></tr>
+    <tr><td>Hammasi past, lekin sekin</td><td>tarmoq, drayver yoki qizish muammosi</td><td>13–18-laboratoriyalardagi diagnostika</td></tr>
+  </tbody></table></div>
+
+  <h3>5-bosqich. Konfiguratsiya baholovchisi</h3>
+  <p>Simulyatorda profil va komponentlarni tanlang: har bir komponent profil talabiga qarab rang oladi, eng zaif komponent «tor joy» deb belgilanadi. Talablar jadvali — kafedraning <b>o‘quv tavsiyasi</b> (umumlashtirilgan, aniq dasturning rasmiy talablari emas). Pastdagi uchta buyurtmani bajaring: har birida konfiguratsiyani <b>eng kam o‘zgarish</b> bilan «tavsiya» darajasiga yetkazing.</p>
+  <div class="card" id="a02-ev">
+    <style>
+      #a02-ev .a02-eg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+      @media (max-width:820px){#a02-ev .a02-eg{grid-template-columns:1fr}}
+      #a02-ev .a02-f{display:grid;grid-template-columns:120px 1fr;gap:7px 10px;align-items:center;font-size:.88rem}
+      #a02-ev select{width:100%;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #a02-ev .a02-bars div{margin:6px 0;font-size:.84rem}
+      #a02-ev .a02-bar2{height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:3px}
+      #a02-ev .a02-bar2 span{display:block;height:100%;border-radius:6px;transition:width .25s}
+      #a02-ev .a02-verd{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem}
+      #a02-ev .a02-tasks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a02-ev .a02-tasks button{padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .82rem var(--f-body);cursor:pointer}
+      #a02-ev .a02-tasks button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #a02-ev .a02-tasks button.ok::after{content:" ✓";font-weight:800}
+      #a02-ev .a02-brief{padding:9px 12px;border-left:3px solid var(--accent-2);background:var(--surface-2);border-radius:8px;font-size:.88rem;margin-bottom:10px}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Konfiguratsiya baholovchisi</h4>
+    <div class="a02-tasks"></div>
+    <div class="a02-brief"></div>
+    <div class="a02-eg">
+      <div class="a02-f"></div>
+      <div><div class="a02-bars"></div><div class="a02-verd"></div></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a02-ok" type="button">:ik-tekshir: Buyurtmani topshirish</button><button class="btn sm a02-rs" type="button">:ik-takror: Boshlang‘ich holat</button></div>
+    <div class="a02-verd a02-res" style="display:none"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-ev'); if(!w) return;
+    var K=[
+      {k:'cpu',n:'Protsessor',o:['2 yadro','4 yadro','6 yadro','8 yadro','12+ yadro']},
+      {k:'ram',n:'RAM',o:['4 GB','8 GB','16 GB','32 GB','64 GB']},
+      {k:'disk',n:'Tizim diski',o:['HDD','SATA SSD','NVMe SSD']},
+      {k:'gpu',n:'Grafika',o:['O‘rnatilgan (integrated)','Boshlang‘ich diskret (4 GB)','O‘rta diskret (8 GB)','Yuqori diskret (12+ GB)']},
+      {k:'scr',n:'Monitor',o:['1366×768','1920×1080','2560×1440','3840×2160']}
+    ];
+    var PR={
+      ofis:{n:'Ofis va o‘qish',min:{cpu:0,ram:0,disk:0,gpu:0,scr:0},rec:{cpu:1,ram:1,disk:1,gpu:0,scr:1}},
+      dev:{n:'Dasturlash',min:{cpu:1,ram:1,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:2,disk:2,gpu:0,scr:1}},
+      foto:{n:'Foto va grafik dizayn',min:{cpu:1,ram:2,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:3,disk:2,gpu:1,scr:2}},
+      video:{n:'4K video montaj',min:{cpu:2,ram:2,disk:2,gpu:1,scr:1},rec:{cpu:3,ram:3,disk:2,gpu:2,scr:2}},
+      d3:{n:'3D grafika va o‘yinlar',min:{cpu:2,ram:2,disk:1,gpu:2,scr:1},rec:{cpu:3,ram:2,disk:2,gpu:3,scr:2}}
+    };
+    var T=[
+      {n:'1-buyurtma',p:'dev',start:{cpu:2,ram:1,disk:0,gpu:0,scr:1},max:2,b:'Dasturlash kursi talabasi: «Android Studio va brauzer birga ochilsa, kompyuter qotadi». Konfiguratsiyani 2 tadan ko‘p bo‘lmagan komponentni o‘zgartirib tavsiya darajasiga yetkazing.'},
+      {n:'2-buyurtma',p:'ofis',start:{cpu:1,ram:0,disk:0,gpu:0,scr:0},max:3,b:'Dekanat kotibasi: hujjatlar, Excel, videoqo‘ng‘iroq. Eski kompyuter. Kamida «tavsiya» darajasi, lekin ortiqcha xarajat qilmang: 3 tadan ko‘p bo‘lmagan komponentni va har birini faqat kerakli darajagacha oshiring.',exact:true},
+      {n:'3-buyurtma',p:'video',start:{cpu:3,ram:2,disk:2,gpu:0,scr:1},max:3,b:'Multimedia studiyasi: 4K roliklar montaji. Protsessor kuchli, lekin montaj sekin. 3 tadan ko‘p bo‘lmagan komponentni o‘zgartiring.'}
+    ];
+    var cur=0, solved=[false,false,false], cfg={}, prof='dev';
+    var f=w.querySelector('.a02-f'), bars=w.querySelector('.a02-bars'), verd=w.querySelector('.a02-verd'), res=w.querySelector('.a02-res'), tb=w.querySelector('.a02-tasks');
+    var ps=document.createElement('select'); Object.keys(PR).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=PR[k].n; ps.appendChild(o); });
+    var pl=document.createElement('label'); pl.textContent='Profil'; f.appendChild(pl); f.appendChild(ps);
+    K.forEach(function(c){ var l=document.createElement('label'); l.textContent=c.n; var s=document.createElement('select'); s.setAttribute('data-k',c.k);
+      c.o.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t; s.appendChild(o); }); f.appendChild(l); f.appendChild(s);
+      s.addEventListener('change',function(){ cfg[c.k]=+s.value; draw(); }); });
+    ps.addEventListener('change',function(){ prof=ps.value; draw(); });
+    function level(k){ var p=PR[prof], v=cfg[k]; return v<p.min[k]?0:(v<p.rec[k]?1:(v===p.rec[k]?2:3)); }
+    var LN=['yetarli emas','minimal','tavsiya','zaxira bilan'], LC=['var(--bad)','var(--warn)','var(--ok)','var(--info)'];
+    function draw(){
+      bars.innerHTML=''; var worst=9, wk=null;
+      K.forEach(function(c){ var L=level(c.k), d=document.createElement('div'), mx=c.o.length-1;
+        d.innerHTML='<b>'+c.n+':</b> '+c.o[cfg[c.k]]+' — <span style="color:'+LC[L]+';font-weight:700">'+LN[L]+'</span><div class="a02-bar2"><span style="width:'+Math.round((cfg[c.k]+1)/(mx+1)*100)+'%;background:'+LC[L]+'"></span></div>';
+        bars.appendChild(d); if(L<worst){ worst=L; wk=c.n; } });
+      verd.innerHTML=worst>=2?':ik-ok: Konfiguratsiya «'+PR[prof].n+'» uchun tavsiya darajasida.':':ik-ogoh: Tor joy: <b>'+wk+'</b> ('+LN[worst]+'). Yangilashni shundan boshlang.';
+    }
+    function load(i){ cur=i; var t=T[i]; prof=t.p; ps.value=t.p; ps.disabled=true; cfg=JSON.parse(JSON.stringify(t.start));
+      K.forEach(function(c){ f.querySelector('[data-k="'+c.k+'"]').value=cfg[c.k]; });
+      w.querySelector('.a02-brief').innerHTML='<b>'+t.n+' · '+PR[t.p].n+'.</b> '+t.b; res.style.display='none'; tabs(); draw(); }
+    function tabs(){ tb.innerHTML=''; T.forEach(function(t,i){ var b=document.createElement('button'); b.type='button'; b.textContent=t.n; b.className=(i===cur?'on':'')+(solved[i]?' ok':''); b.addEventListener('click',function(){ load(i); }); tb.appendChild(b); });
+      var b=document.createElement('button'); b.type='button'; b.textContent='Erkin rejim'; b.addEventListener('click',function(){ cur=-1; ps.disabled=false; w.querySelector('.a02-brief').innerHTML='<b>Erkin rejim.</b> Istalgan profil va konfiguratsiyani sinab ko‘ring — masalan, o‘z kompyuteringizni.'; res.style.display='none'; tabs(); b.className='on'; draw(); }); tb.appendChild(b); }
+    w.querySelector('.a02-ok').addEventListener('click',function(){
+      res.style.display='block'; if(cur<0){ res.textContent='Erkin rejimda tekshiruv yo‘q — buyurtmalardan birini tanlang.'; return; }
+      var t=T[cur], ch=0, under=[], over=[];
+      K.forEach(function(c){ if(cfg[c.k]!==t.start[c.k]) ch++; var L=level(c.k); if(L<2) under.push(c.n); if(t.exact && L===3 && cfg[c.k]!==t.start[c.k]) over.push(c.n); });
+      if(under.length){ res.innerHTML=':ik-xato: Hali tavsiya darajasiga yetmagan: '+under.join(', ')+'.'; return; }
+      if(ch>t.max){ res.innerHTML=':ik-ogoh: Talab bajarildi, lekin '+ch+' ta komponent o‘zgartirildi (ruxsat: '+t.max+'). Ortiqcha xarajatdan qoching — keraksiz o‘zgarishni qaytaring.'; return; }
+      if(over.length){ res.innerHTML=':ik-ogoh: Ortiqcha: '+over.join(', ')+' kerakligidan yuqori darajaga ko‘tarilgan. Buyurtmachi pulini tejang.'; return; }
+      solved[cur]=true; tabs(); res.innerHTML=':ik-kubok: Buyurtma bajarildi! O‘zgartirilgan komponentlar: '+ch+'.'+(solved.every(Boolean)?' Uchala buyurtma tayyor — siz studiyaning bosh diagnostisiz.':'');
+    });
+    w.querySelector('.a02-rs').addEventListener('click',function(){ if(cur>=0) load(cur); });
+    load(0);
+  })();
+  </script>
+
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Universitet laboratoriyasi</b>30 ta kompyuterni Windows 11 ga o‘tkazishdan oldin har birida BIOS Mode, Secure Boot va TPM tekshiriladi — aynan msinfo32 va tpm.msc bilan.</div>
+    <div><span class="e">:ik-video:</span><b>Montaj studiyasi</b>Ko‘pincha kuchli protsessor «sekin» HDD yoki 8 GB RAM tufayli o‘z kuchini ko‘rsata olmaydi. Tor joy topilsa, kichik xarajat katta natija beradi.</div>
+    <div><span class="e">:ik-savat:</span><b>Ikkinchi qo‘l bozori</b>OLX’dan kompyuter olishda sotuvchidan msinfo32 va dxdiag ekran rasmini so‘rang — e’londagi «zo‘r konfiguratsiya» shunda tekshiriladi.</div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Hisobotlarni talqin qiling"><script type="application/json">
+  [{"t":"8 GB «video xotira»?","task":"<p>dxdiag: Display Memory 8,0 GB, Dedicated Memory 128 MB, Shared Memory 7,9 GB.</p>","predict":{"q":"Bu qanday videoadapter?","o":["8 GB li kuchli diskret karta","O‘rnatilgan (integrated) grafika, RAM dan foydalanadi","Videokarta yo‘q","Ikki videokarta"],"a":1},"result":"O‘rnatilgan grafika","why":"Ajratilgan xotira juda kichik, deyarli hammasi «Shared» — ya’ni operativ xotiradan olinadi.","more":"Diskret kartada Dedicated Memory bir necha GB bo‘ladi (masalan, 3,9 GB)."},
+   {"t":"Windows 11 ga o‘tish","task":"<p>msinfo32: BIOS Mode — Legacy, Secure Boot State — Unsupported. tpm.msc: «Compatible TPM cannot be found».</p>","predict":{"q":"Windows 11 ni rasmiy talablar bo‘yicha o‘rnatish mumkinmi?","o":["Ha, hech qanday muammo yo‘q","Hozirgi sozlamada yo‘q: UEFI+Secure Boot va TPM 2.0 kerak","Faqat RAM qo‘shilsa","Faqat internet bo‘lsa"],"a":1},"result":"Hozircha yo‘q","why":"Windows 11 UEFI, Secure Boot qo‘llovchi tizim va TPM 2.0 ni talab qiladi. Ba’zan bular UEFI sozlamalarida shunchaki o‘chirilgan bo‘ladi.","more":"UEFI sozlamalarini faqat o‘qituvchi ruxsati bilan o‘zgartiring."},
+   {"t":"Qotib qolgan noutbuk","task":"<p>Noutbuk: 4 yadro, 8 GB RAM, HDD. Vazifalar dispetcheri: CPU 22%, Xotira 61%, Disk 100% (Faol vaqt).</p>","predict":{"q":"Eng foydali bitta yangilash?","o":["Protsessorni almashtirish","HDD ni SSD ga almashtirish","Monitor almashtirish","Videokarta qo‘shish"],"a":1},"result":"HDD → SSD","why":"Disk 100% band, qolganlar kutib turibdi. SSD bu holatda tizim ishini bir necha barobar tezlashtiradi.","more":"Noutbuklarda protsessor odatda kavsharlangan — uni almashtirib ham bo‘lmaydi."},
+   {"t":"RAM qo‘shish rejasi","task":"<p>Vazifalar dispetcheri → Xotira: 8 GB, «Slots used: 2 of 2», form-faktor SODIMM.</p>","predict":{"q":"16 GB ga qanday chiqiladi?","o":["Yana bitta 8 GB modul qo‘shiladi","Ikki modul 2×8 GB ga almashtiriladi","Faqat Windows sozlamasi bilan","Imkonsiz"],"a":1},"result":"Ikkala modul almashtiriladi (2×8 GB)","why":"Ikkala slot band (ehtimol 2×4 GB). Bo‘sh slot yo‘q — modullarni kattarog‘iga almashtirish kerak.","more":"Ikki bir xil modul ikki kanalli (dual-channel) rejimda ishlaydi — bu ham tezlik beradi."}]
+  </script></div>
+
+  <h3>Hisobot shakli</h3>
+  <p>Hisobot — PDF hujjat va ilova fayllar (msinfo, dxdiag, systeminfo .txt). Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Baholanadigan profil va uning talablari (manbasi bilan) yozilgan</li>
+    <li data-pts="1">msinfo32 tizim xulosasi: OT, model, protsessor (yadro/oqim), BIOS rejimi, Secure Boot, RAM (ekran rasmi + .txt eksport)</li>
+    <li data-pts="1">dxdiag: DirectX versiyasi, videoadapter, ajratilgan/umumiy xotira, displey rejimi (DxDiag.txt)</li>
+    <li data-pts="1">systeminfo: OT o‘rnatilgan sana, oxirgi yuklanish; tpm.msc: TPM versiyasi</li>
+    <li data-pts="1">Yuklama testi: tinch va yuklama holatidagi CPU/RAM/Disk/GPU foizlari jadvali</li>
+    <li data-pts="1">Konfiguratsiya va talablar qiyosiy jadvali (har komponentga daraja)</li>
+    <li data-pts="1">Tor joy aniqlangan va dalil (grafik yoki raqam) bilan asoslangan</li>
+    <li data-pts="1">Yangilash tavsiyasi: nima, nima uchun, kutilayotgan natija</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq, oson → qiyin. Maketdagi 8 savol va baholovchidagi 3 buyurtma ham shu ro‘yxatga kiradi.</p>
+
+  <div class="w-match" data-title="1. Ma’lumot qaysi vositada?" data-desc="Har bir ma’lumotni uni eng tez ko‘rsatadigan vosita bilan moslang."><script type="application/json">
+  [["BIOS rejimi va Secure Boot holati","msinfo32 → System Summary"],["DirectX versiyasi va videoadapterning ajratilgan xotirasi","dxdiag"],["Windows o‘rnatilgan sana va oxirgi yuklanish vaqti","systeminfo"],["TPM spetsifikatsiya versiyasi","tpm.msc"],["Komponentlarning hozirgi yuklamasi (%)","Vazifalar dispetcheri"],["Diskka qaysi jarayon yozayotgani","resmon (Resurslar monitori)"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Tashxis qo‘ying" data-desc="Yuklama belgilariga qarab tor joyni aniqlang."><script type="application/json">
+  [{"q":"Video eksportida CPU 100%, GPU 15%, disk 20%, RAM 55%. Tor joy?","o":["Protsessor","Disk","RAM","Monitor"],"a":0,"e":"Faqat CPU to‘la band. Montaj dasturida apparat tezlatish (GPU) yoqilmagan bo‘lishi ham mumkin."},
+   {"q":"Chrome’da 30 ta tab: RAM 96%, disk faol, CPU 40%. Tor joy?","o":["RAM","Protsessor","Videokarta","Wi-Fi"],"a":0,"e":"Xotira tugagan — Windows sahifalash fayliga yozadi, shuning uchun disk ham band."},
+   {"q":"3D o‘yinda GPU 99%, CPU 45%. FPS past. Nima qilish kerak?","o":["Grafik sozlamalarni pasaytirish yoki kuchliroq GPU","Protsessorni almashtirish","RAM ni 64 GB qilish","Diskni defragmentatsiya qilish"],"a":0,"e":"GPU tor joy — unga tushadigan yuklamani kamaytirish yoki GPU ni kuchaytirish kerak."},
+   {"q":"Hamma ko‘rsatkich past (CPU 10%, RAM 40%, disk 5%), lekin fayl serverdan sekin ochiladi. Ehtimolli sabab?","o":["Tarmoq","Protsessor","RAM","Monitor"],"a":0,"e":"Kompyuter resurslari bo‘sh — muammo tashqarida: tarmoq yoki server."},
+   {"q":"Noutbuk 2 daqiqa tez ishlab, keyin keskin sekinlashadi; CPU chastotasi pasayib ketadi. Sabab?","o":["Qizish (throttling) — sovutish tizimini tekshirish","RAM yetmaydi","Diskda joy yo‘q","Windows litsenziyasi"],"a":0,"e":"Protsessor qizib, o‘zini himoya qilish uchun chastotani tushiradi. Profilaktika — 19-laboratoriyada."}]
+  </script></div>
+
+  <div class="w-py" data-title="3. DxDiag.txt dan VRAM" data-desc="DxDiag.txt dan ko‘chirilgan qator kiritiladi, masalan «Dedicated Memory: 4058 MB». MB ni GB ga o‘giring (1 GB = 1024 MB) va «VRAM: X GB» (1 xona aniqlikda) chiqaring. Ikkinchi qatorda: 1 GB dan kam bo‘lsa — «Tur: o‘rnatilgan grafika», aks holda — «Tur: diskret videokarta»." data-stdin="Dedicated Memory: 4058 MB">
+  <script type="text/plain" class="kod">
+qator = input()
+# ikki nuqtadan keyingi qismni oling, «MB» ni olib tashlang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"Dedicated Memory: 4058 MB","out":"VRAM: 4.0 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 128 MB","out":"VRAM: 0.1 GB\nTur: o‘rnatilgan grafika"},{"in":"Dedicated Memory: 8031 MB","out":"VRAM: 7.8 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 1024 MB","out":"VRAM: 1.0 GB\nTur: diskret videokarta","nom":"chegara 1 GB"},{"in":"Dedicated Memory:   512 MB","out":"VRAM: 0.5 GB\nTur: o‘rnatilgan grafika","nom":"ortiqcha bo‘sh joylar"}]</script>
+  <script type="text/plain" class="yechim">
+qator = input()
+mb = int(qator.split(":")[1].replace("MB", "").strip())
+gb = mb / 1024
+print(f"VRAM: {gb:.1f} GB")
+if gb < 1:
+    print("Tur: o‘rnatilgan grafika")
+else:
+    print("Tur: diskret videokarta")
+  </script></div>
+
+  <div class="w-py" data-title="4. RAM yetarlimi?" data-desc="Ikki qator: o‘rnatilgan RAM (GB) va yuklama testidagi eng yuqori band xotira (GB, kasr bo‘lishi mumkin). Bandlik foizini butungacha (round) «Bandlik: X%» deb chiqaring. Keyin: 70% dan kam — «RAM: yetarli», 70–90% (ikkalasi ham kiradi) — «RAM: chegarada», 90% dan ko‘p — «RAM: yetarli emas, qo‘shish kerak»." data-stdin="8\n7.6">
+  <script type="text/plain" class="kod">
+jami = float(input())
+band = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"8\n7.6","out":"Bandlik: 95%\nRAM: yetarli emas, qo‘shish kerak"},{"in":"16\n9.4","out":"Bandlik: 59%\nRAM: yetarli"},{"in":"16\n12.8","out":"Bandlik: 80%\nRAM: chegarada"},{"in":"10\n7","out":"Bandlik: 70%\nRAM: chegarada","nom":"chegara 70%"},{"in":"10\n9","out":"Bandlik: 90%\nRAM: chegarada","nom":"chegara 90%"}]</script>
+  <script type="text/plain" class="yechim">
+jami = float(input())
+band = float(input())
+foiz = band / jami * 100
+print(f"Bandlik: {round(foiz)}%")
+if foiz < 70:
+    print("RAM: yetarli")
+elif foiz <= 90:
+    print("RAM: chegarada")
+else:
+    print("RAM: yetarli emas, qo‘shish kerak")
+  </script></div>
+
+  <div class="w-order" data-title="5. msinfo32 hisobotini eksport qilish" data-desc="msinfo32 ma’lumotlarini faylga saqlash qadamlarini tartiblang."><script type="application/json">
+  ["Win+R oynasini ochish","msinfo32 yozib, Enter bosish","Ma’lumotlar to‘liq yuklanishini kutish","Fayl menyusidan Eksport bandini tanlash","Fayl nomini qoidaga ko‘ra yozish (Familiya_PK_msinfo)","Saqlash va faylni ochib tekshirish"]
+  </script></div>
+
+  <div class="w-trials" data-title="6. Talablarni o‘qish" data-desc="Dastur talablari va konfiguratsiyani solishtiring."><script type="application/json">
+  [{"t":"Minimal va tavsiya","task":"<p>Dastur talablari: <b>minimal</b> — 8 GB RAM, 4 yadro; <b>tavsiya</b> — 16 GB RAM, 6 yadro. Kompyuter: 8 GB RAM, 6 yadro.</p>","predict":{"q":"Baholash?","o":["Hammasi tavsiya darajasida","Ishlaydi, lekin RAM tor joy (minimal darajada)","Umuman ishlamaydi","Protsessor tor joy"],"a":1},"result":"RAM — minimal darajada, tor joy","why":"Protsessor tavsiyaga mos, RAM esa faqat minimal. Katta loyihalarda sekinlashuv aynan xotiradan bo‘ladi.","more":"Tavsiya: RAM ni 16 GB ga oshirish (bo‘sh slot bormi — tekshiring)."},
+   {"t":"64 bit talabi","task":"<p>Dastur faqat 64 bitli tizimda ishlaydi. msinfo32: System Type — x64-based PC; OS Name — Windows 10 Pro; systeminfo: «OS» 32-bit emas.</p>","predict":{"q":"O‘rnatsa bo‘ladimi?","o":["Ha — protsessor ham, OT ham 64 bitli","Yo‘q — x64 bu 32 bit","Faqat Windows 11 da","Aniqlab bo‘lmaydi"],"a":0,"e":""},"result":"Ha","why":"x64-based PC — 64 bitli arxitektura; OT ham 64 bitli. Talab bajarilgan.","more":"Haqida oynasida «64 bitli operatsion tizim, x64 protsessor» deb yoziladi."},
+   {"t":"Ortiqcha zaxira","task":"<p>Kotiba kompyuteri: 12+ yadro, 64 GB RAM, yuqori diskret GPU. Vazifasi — Word, Excel, pochta.</p>","predict":{"q":"Konfiguratsiya bahosi?","o":["Vazifaga nisbatan ortiqcha — mablag‘ samarasiz sarflangan","Yetarli emas","Ideal muvozanat","Protsessor tor joy"],"a":0},"result":"Ortiqcha zaxira","why":"Ofis vazifalari bunday resurslarning kichik qismini ishlatadi. Baholash — «kuchli»likni emas, vazifaga moslikni o‘lchaydi.","more":"Bu mablag‘ni, masalan, sifatli monitor va UPS ga sarflash foydaliroq edi."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Hisobotni o‘qish (msinfo32 maketi bo‘yicha)" data-desc="Yuqoridagi LAB-PC-14 maketiga qaytib, javob bering."><script type="application/json">
+  [{"q":"LAB-PC-14 Windows 11 ning BIOS/Secure Boot talabini qanoatlantiradimi?","o":["Ha: BIOS Mode — UEFI, Secure Boot — On","Yo‘q: Legacy rejim","Yo‘q: Secure Boot Off","Ma’lumot yo‘q"],"a":0,"e":"System Summary’dagi ikkala qator ham talabga mos. TPM ni alohida tpm.msc da tekshirish kerak."},
+   {"q":"Nega «Installed 16 GB», lekin «Total Physical Memory 15,8 GB»?","o":["Bir qismi apparat uchun zaxiralangan","Modul nosoz","RAM 2 xil tezlikda","Windows 32 bitli"],"a":0,"e":"Tizimga ko‘rinadigan xotira o‘rnatilganidan biroz kam bo‘lishi odatiy."},
+   {"q":"Maketdagi SSD hajmi baytlarda 512 105 932 800. Windows uni qancha ko‘rsatadi?","o":["476,94 GB","512 GB","500 GB","488 GB"],"a":0,"e":"512 105 932 800 ÷ 2³⁰ ≈ 476,94 — 1-laboratoriyadagi GB/GiB farqi."},
+   {"q":"dxdiag dagi «(12 CPUs)» yozuvi nimani bildiradi?","o":["12 ta mantiqiy protsessor (oqim)","12 ta fizik protsessor","12 yadro","12 GHz"],"a":0,"e":"dxdiag mantiqiy protsessorlarni sanaydi; fizik yadro — 6 ta (msinfo32 dagi Core(s))."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>dxdiag dagi «Display Memory» ni videokarta xotirasi deb yozish</td><td>o‘rnatilgan grafika «8 GB li karta» bo‘lib qoladi</td><td>Dedicated Memory ni oling; Shared — RAM dan olinadigan qism</td></tr>
+    <tr><td>«(12 CPUs)» ni 12 yadro deb hisoblash</td><td>konfiguratsiya oshirib baholanadi</td><td>yadrolar soni — msinfo32 dagi Core(s)</td></tr>
+    <tr><td>Konfiguratsiyani vazifasiz baholash («kuchli/kuchsiz»)</td><td>ortiqcha yoki yetarli bo‘lmagan xarid</td><td>avval profil va talablar, keyin solishtirish</td></tr>
+    <tr><td>Faqat tinch holatda kuzatish</td><td>tor joy ko‘rinmaydi</td><td>yuklama berib, 1–2 daqiqa kuzating</td></tr>
+    <tr><td>Bir vaqtning o‘zida hamma narsani yangilashni tavsiya qilish</td><td>samarasiz xarajat</td><td>avval tor joy; keyin yana o‘lchab ko‘rish</td></tr>
+    <tr><td>tpm.msc da «Clear TPM» ni sinab ko‘rish</td><td>BitLocker va boshqa kalitlar yo‘qolishi mumkin</td><td>diagnostika vositalarida faqat o‘qing</td></tr>
+    <tr><td>Hisobotga faqat ekran rasmlari qo‘yish</td><td>ma’lumotni qidirib, solishtirib bo‘lmaydi</td><td>msinfo va dxdiag ni .txt ga eksport qilib ilova qiling</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: auditoriya auditi</h3>
+    <p>Kafedra 214-auditoriyani yangi semestrga tayyorlamoqda: kompyuterlar <b>Windows 11</b> ga o‘tkazilishi va <b>foto/grafik dizayn</b> kursi uchun ishlatilishi kerak (talablar — baholovchidagi «Foto va grafik dizayn» profili: tavsiya — 6 yadro, 32 GB RAM, NVMe, boshlang‘ich diskret GPU, 2560×1440; minimal — 4 yadro, 16 GB, SATA SSD). To‘rtta kompyuterning hisobot qisqachasini o‘qib, har biri uchun <b>xulosa</b> va <b>birinchi navbatdagi ish</b>ni tanlang. <span class="xp">+60 XP</span></p>
+    <div class="card" id="a02-boss">
+      <style>
+        #a02-boss .a02-pc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface-2)}
+        #a02-boss .a02-pc code{font-size:.8rem;white-space:normal}
+        #a02-boss .a02-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+        @media (max-width:640px){#a02-boss .a02-sel{grid-template-columns:1fr}}
+        #a02-boss select{width:100%;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+        #a02-boss .y{border-color:var(--ok)!important}
+        #a02-boss .n{border-color:var(--bad)!important}
+        #a02-boss .a02-ex{display:none;font-size:.84rem;color:var(--text-2);margin-top:6px}
+        #a02-boss.shown .a02-ex{display:block}
+        #a02-boss .a02-r{margin-top:10px;font-weight:700}
+      </style>
+      <div class="a02-list"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a02-bc" type="button">:ik-tekshir: Auditni topshirish</button></div>
+      <div class="a02-r"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a02-boss'); if(!w) return;
+      var V=['— xulosa —','Tayyor: o‘tkazish va kursga berish mumkin','Komponent yangilash kerak','UEFI sozlamasi kerak (apparat mos)','Almashtirish (yangilash samarasiz)'];
+      var A=['— birinchi ish —','Hech narsa — foydalanishga topshirish','RAM ni oshirish','HDD → SSD','UEFI da Secure Boot/TPM ni yoqish (laborant)','Hisobdan chiqarishga tavsiya qilish'];
+      var PC=[
+        {n:'PC-01',d:'BIOS Mode: UEFI · Secure Boot: On · TPM 2.0 ready · 6 Core(s), 12 Logical · 32 GB RAM · NVMe 512 GB · Dedicated 3.9 GB · 2560 x 1440 (60Hz)',v:1,a:1,e:'Hamma parametr «tavsiya» darajasida, Windows 11 talablari bajarilgan.'},
+        {n:'PC-02',d:'BIOS Mode: UEFI · Secure Boot: On · TPM 2.0 ready · 6 Core(s), 12 Logical · 8 GB RAM (Slots used 1 of 2) · NVMe 512 GB · Dedicated 3.9 GB · 2560 x 1440',v:2,a:2,e:'Yagona tor joy — RAM (8 GB minimaldan ham past). Bo‘sh slot bor — modul qo‘shish arzon va tez.'},
+        {n:'PC-03',d:'BIOS Mode: Legacy · Secure Boot: Unsupported · TPM: «cannot be found» · 6 Core(s), 12 Logical · 32 GB RAM · NVMe 1 TB · Dedicated 3.9 GB · 2560 x 1440. Ona plata pasporti: UEFI va TPM 2.0 (firmware TPM) qo‘llab-quvvatlanadi.',v:3,a:4,e:'Apparat mos, faqat UEFI sozlamalari o‘chiq. Laborant UEFI rejimini, Secure Boot va TPM ni yoqadi (disk bo‘limlari sxemasini ham tekshirib).'},
+        {n:'PC-04',d:'BIOS Mode: Legacy · Secure Boot: Unsupported · TPM: yo‘q · 2 Core(s), 2 Logical · 4 GB RAM (DDR3, 2 of 2) · HDD 500 GB · Shared memory only · 1366 x 768',v:4,a:5,e:'Deyarli barcha parametr minimaldan past va Windows 11 talablariga apparat jihatdan mos emas. Yangilash yangi kompyuter narxiga yaqin — almashtirish samaraliroq.'}
+      ];
+      var L=w.querySelector('.a02-list');
+      PC.forEach(function(p,i){ var d=document.createElement('div'); d.className='a02-pc';
+        d.innerHTML='<b>'+p.n+'</b><br><code></code><div class="a02-sel"><select data-t="v"></select><select data-t="a"></select></div><div class="a02-ex"></div>';
+        d.querySelector('code').textContent=p.d; d.querySelector('.a02-ex').textContent=p.e;
+        [['v',V],['a',A]].forEach(function(x){ var s=d.querySelector('[data-t="'+x[0]+'"]'); x[1].forEach(function(t,k){ var o=document.createElement('option'); o.value=k; o.textContent=t; s.appendChild(o); }); });
+        L.appendChild(d); });
+      w.querySelector('.a02-bc').addEventListener('click',function(){
+        var ok=0, tot=0; w.classList.add('shown');
+        L.querySelectorAll('.a02-pc').forEach(function(d,i){ ['v','a'].forEach(function(t){ var s=d.querySelector('[data-t="'+t+'"]'), g=+s.value===PC[i][t]; s.className=g?'y':'n'; tot++; if(g) ok++; }); });
+        w.querySelector('.a02-r').innerHTML=ok===tot?':ik-kubok: '+ok+' / '+tot+' — audit benuqson! Endi xuddi shunday jadvalni o‘z laboratoriyangizdagi 3 ta kompyuter uchun tuzing. +60 XP':':ik-ogoh: '+ok+' / '+tot+'. Izohlarni o‘qing, tanlovni tuzating va qayta topshiring.';
+      });
+    })();
+    </script>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li><code>msinfo32</code> — tizim xulosasi (BIOS rejimi, Secure Boot, yadro/oqim, RAM); Fayl → Eksport.</li>
+    <li><code>dxdiag</code> — DirectX, videoadapter, Dedicated va Shared xotira; Save All Information.</li>
+    <li><code>systeminfo</code> — o‘rnatilgan sana, yuklanish vaqti; <code>tpm.msc</code> — TPM versiyasi.</li>
+    <li>Tor joy — yuklama ostida 100% ga yopishib qolgan komponent.</li>
+    <li>Baholash = konfiguratsiya ↔ vazifa talablari; minimal va tavsiya darajalarini farqlang.</li>
+    <li>Yangilash tor joydan boshlanadi va natija qayta o‘lchanadi.</li>
+  </ol></div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qaysi vosita videoadapterning ajratilgan xotirasini (Dedicated Memory) ko‘rsatadi?","o":["dxdiag","systeminfo","tpm.msc","ncpa.cpl"],"a":0,"e":"Display tabida Display, Dedicated va Shared Memory alohida yoziladi."},
+   {"q":"msinfo32 hisobotini qanday qilib faylga saqlaysiz?","o":["Fayl → Eksport","Ctrl+P","Save All Information","systeminfo /save"],"a":0,"e":"«Save All Information» — dxdiag tugmasi; msinfo32 da Fayl → Eksport."},
+   {"q":"«Secure Boot State: Unsupported» nimani bildiradi?","o":["Tizim Legacy rejimda yoki UEFI Secure Boot’ni qo‘llamaydi","Secure Boot yoqilgan","Antivirus yo‘q","TPM 2.0 bor"],"a":0,"e":"Unsupported — joriy rejimda Secure Boot mavjud emas; ko‘pincha BIOS Mode: Legacy bilan birga uchraydi."},
+   {"q":"Konfiguratsiyaning tor joyi qanday aniqlanadi?","o":["Yuklama ostida 100% ga yetib, shu holatda qoladigan komponent","Eng qimmat komponent","Eng eski komponent","Eng katta raqamli parametr"],"a":0,"e":"Tor joy — boshqalar uni kutib turadigan komponent; buni faqat yuklama ostida kuzatish ko‘rsatadi."},
+   {"q":"Dastur talabi: tavsiya — 16 GB RAM. Kompyuterda 16 GB. Komponent darajasi?","o":["Tavsiya darajasida","Minimal","Yetarli emas","Ortiqcha zaxira"],"a":0,"e":"Talabga aynan mos — tavsiya darajasi. Yuqorisi — zaxira."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompyuter konfiguratsiyasi deganda nimani tushunasiz?</summary><p>Kompyuterni tashkil etuvchi apparat komponentlar (protsessor, RAM, disk, videoadapter, ona plata, periferiya) va ularning parametrlari, shuningdek o‘rnatilgan OT to‘plami.</p></details>
+    <details class="qa"><summary>msinfo32 ning «System Summary» bo‘limidan qaysi ma’lumotlarni olish mumkin?</summary><p>OT nomi va versiyasi, ishlab chiqaruvchi va model, tizim turi, protsessor (chastota, yadro, oqim), BIOS versiyasi va rejimi, Secure Boot holati, o‘rnatilgan va mavjud xotira, virtual xotira.</p></details>
+    <details class="qa"><summary>dxdiag dagi Display Memory, Dedicated Memory va Shared Memory farqi nimada?</summary><p>Dedicated — videokartaning o‘z xotirasi; Shared — RAM dan ajratilishi mumkin bo‘lgan qism; Display Memory — ularning yig‘indisi. Videoadapter turini Dedicated qiymati bo‘yicha aniqlash kerak.</p></details>
+    <details class="qa"><summary>BIOS rejimi (UEFI/Legacy), Secure Boot va TPM nima uchun tekshiriladi?</summary><p>Ular xavfsiz yuklash va shifrlash imkoniyatlarini belgilaydi; Windows 11 o‘rnatish talablari tarkibiga kiradi (UEFI, Secure Boot qo‘llovchi tizim, TPM 2.0).</p></details>
+    <details class="qa"><summary>Tor joy (bottleneck) nima va uni qanday aniqlaysiz?</summary><p>Tizimning umumiy tezligini cheklovchi komponent. Yuklama berib, Vazifalar dispetcherida qaysi resurs 90–100% da qolib ketishini kuzatib aniqlanadi; resmon chuqurroq ma’lumot beradi.</p></details>
+    <details class="qa"><summary>Minimal va tavsiya etilgan talablar farqi nimada?</summary><p>Minimal — dastur ishga tushadigan eng past daraja; tavsiya — qulay va barqaror ishlash darajasi. Konfiguratsiya tavsiya darajasi bilan baholanadi.</p></details>
+    <details class="qa"><summary>Nega hisobotlar .txt shaklida eksport qilinadi?</summary><p>Matnli faylni qidirish, solishtirish, arxivlash va boshqa mutaxassisga yuborish oson; ekran rasmi esa faqat ko‘rinib turgan qismni saqlaydi.</p></details>
+    <details class="qa"><summary>Nima uchun noutbukda «RAM qo‘shish» har doim ham mumkin emas?</summary><p>Ko‘p noutbuklarda RAM ona platiga kavsharlangan yoki barcha slotlar band. Vazifalar dispetcherida «Slots used» va pasportni tekshirish kerak.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy kompyuter konfiguratsiyasini tanlash va texnik jihatdan baholash»</b> (6 soat). Variantingizdagi foydalanuvchi uchun: 1) vazifa profili va talablarini (dasturlarning rasmiy minimal/tavsiya talablari asosida) yozing; 2) ikkita muqobil konfiguratsiya tuzing; 3) har bir komponentni talablar bilan solishtiruvchi jadval va tor joy tahlilini bering; 4) asoslangan tanlov qiling. Narxlarni yozsangiz, manba va sanasini ko‘rsating.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Multimedia texnologiyalari talabasi: 1080p video montaj, foto tahrir va o‘qish uchun noutbuk.",
+   "Dekanat kotibasi: ofis dasturlari, elektron hujjat aylanishi, videoqo‘ng‘iroqlar uchun stol kompyuteri.",
+   "Mobil ilovalar dasturchisi: IDE, Android emulyatori va brauzer bir vaqtda.",
+   "4K video montaj studiyasi uchun ish stansiyasi (montaj, rang tuzatish, eksport).",
+   "Maktab informatika xonasi: 15 ta bir xil kompyuter, ta’lim dasturlari va Windows 11.",
+   "Arxitektura byurosi: 3D modellash va vizualizatsiya uchun ish stansiyasi.",
+   "Onlayn-do‘kon operatori: kassa dasturi, chek printeri, shtrix-kod skaneri, 2 monitor.",
+   "Strimer va kontent yaratuvchi: o‘yin efiri, kamera va mikrofon, OBS.",
+   "Buxgalteriya bo‘limi: 1C kabi hisob dasturi, ko‘p jadvallar, printer/MFP bilan ishlash.",
+   "Ma’lumotlar tahlili bo‘yicha magistrant: Python, Jupyter, katta jadvallar, ixcham noutbuk.",
+   "Grafik dizayner (frilanser): rastr va vektor grafika, rangga aniq monitor, planshet.",
+   "Universitet kutubxonasi: elektron katalog, skanerlash stansiyasi va o‘quvchilar uchun 10 ta kompyuter."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Vazifa profili va talablar (manbalar bilan) aniq yozilgan</td><td>1</td></tr>
+    <tr><td>Ikki muqobil konfiguratsiya, har biri barcha asosiy komponentlar bilan</td><td>1</td></tr>
+    <tr><td>Komponentlar × talablar qiyosiy jadvali, darajalar va tor joy tahlili</td><td>2</td></tr>
+    <tr><td>Asoslangan yakuniy tanlov va yangilash istiqboli (kengaytirish imkoniyati)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Besh vosita</b>msinfo32, dxdiag, systeminfo, tpm.msc va Vazifalar dispetcheri birgalikda to‘liq rasm beradi.</div>
+    <div><b>Eksport — hujjat</b>Hisobotlar .txt ga saqlanadi va ilova qilinadi; ekran rasmi — faqat tasvir.</div>
+    <div><b>Yashirin parametrlar</b>BIOS rejimi, Secure Boot va TPM — Windows 11 va xavfsizlik uchun muhim.</div>
+    <div><b>VRAM ni to‘g‘ri o‘qing</b>Dedicated — kartaning o‘zi; Shared — RAM dan olinadi.</div>
+    <div><b>Yuklama ostida kuzating</b>Tor joy faqat ish paytida ko‘rinadi.</div>
+    <div><b>Vazifaga qarab baholang</b>Minimal, tavsiya va zaxira darajalari — «kuchli/kuchsiz» o‘rniga.</div>
+    <div><b>Tejamkor yangilash</b>Eng past darajadagi komponentdan boshlang va natijani qayta o‘lchang.</div>
+  </div>
+</section>

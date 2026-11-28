@@ -1,0 +1,456 @@
+<!--meta
+{
+  "lead": "Proyektor chang bosgan filtr tufayli darsning o‘rtasida o‘chib qoldi, kafedra printeri «tiqilib» qoldi, kuchlanish sakrashi esa kompyuter blokini kuydirdi. Eng yomoni — monitorga yopishtirilgan parol tufayli begona odam elektron jurnalga kirdi. Bu darsda texnikaga g‘amxo‘rlik qilishni, uni elektr xavflaridan himoyalashni va texnik vositalardagi ma’lumotlarni xavfsiz saqlashni o‘rganasiz.",
+  "goals": [
+    "texnik vositalarga profilaktik xizmat ko‘rsatish turlari va davriyligini rejalashtira olasiz",
+    "qurilmalarni to‘g‘ri tozalash, saqlash va ekspluatatsiya qilish qoidalarini qo‘llay olasiz",
+    "elektr ta’minotidagi xavflarni (kuchlanish sakrashi, pasayishi, uzilish) va himoya vositalarini ajrata olasiz",
+    "uzluksiz quvvat manbai (UPS) quvvati va zaxira vaqtini taxminiy hisoblay olasiz",
+    "axborot xavfsizligining asosiy tamoyillari, autentifikatsiya omillari va zaxira nusxalash qoidasini tushuntira olasiz",
+    "ish joyidagi xavfsizlik zaifliklarini aniqlab, ularni bartaraf etish choralarini taklif qila olasiz"
+  ],
+  "z": "Asra, himoyala, nusxala",
+  "pyto": "Texnikaning eng arzon «ta’miri» — profilaktika. Chang tozalashga sarflangan 15 daqiqa qizib kuygan protsessorni almashtirishdan ancha arzon. Ma’lumotlarda ham shunday: zaxira nusxa — yo‘qotishdan oldin, keyin emas."
+}
+-->
+<style>
+  .m14-svg text{font-family:var(--f-body)}
+  .m14-svg .t{fill:var(--text)} .m14-svg .m{fill:var(--muted)}
+</style>
+<div class="hook"><b class="q">Qaysi biri qimmatroq: yangi kompyutermi yoki undagi ma’lumotlarmi?</b><p>Buxgalteriya kompyuterini do‘kondan bir necha kunda sotib olish mumkin. Lekin undagi yillik hisobotlar, xodimlar ro‘yxati va shartnomalar yo‘qolsa — ularni hech qaysi do‘kon sotmaydi. Shuning uchun texnik vositalarga xizmat ko‘rsatish ikki qismdan iborat: <b>apparatni</b> chang, issiqlik va elektr xavflaridan asrash hamda <b>ma’lumotlarni</b> o‘g‘irlik, yo‘qotish va ruxsatsiz kirishdan himoyalash.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Profilaktik xizmat ko‘rsatish (preventive maintenance)","d":"Nosozlik yuz berishini kutmasdan, reja asosida davriy bajariladigan tozalash, tekshirish, sozlash va eskirgan qismlarni almashtirish ishlari."},
+   {"t":"Kuchlanish sakrashi (surge)","d":"Elektr tarmog‘ida qisqa muddatli, me’yordan ancha yuqori kuchlanish impulsi. Sabab: chaqmoq, kuchli iste’molchilarning ulanishi-uzilishi."},
+   {"t":"Yerga ulash (grounding)","d":"Qurilma korpusini yer potensiali bilan bog‘lash: odamni tok urishidan va qurilmani shovqin hamda zaryadlardan himoyalaydi."},
+   {"t":"Stabilizator (AVR)","d":"Automatic Voltage Regulator — kirishdagi kuchlanish o‘zgarsa ham chiqishda uni me’yorga yaqin ushlab turuvchi qurilma."},
+   {"t":"UPS (uzluksiz quvvat manbai)","d":"Uninterruptible Power Supply — tok uzilganda o‘z akkumulyatoridan qurilmani qisqa vaqt ta’minlab, ishni saqlab o‘chirishga imkon beruvchi qurilma."},
+   {"t":"VA va W","d":"VA — to‘liq quvvat, W — aktiv (foydali) quvvat. W = VA × quvvat koeffitsiyenti (PF). UPS ni tanlashda ikkalasiga ham qaraladi."},
+   {"t":"Autentifikatsiya","d":"Foydalanuvchi o‘zi da’vo qilgan shaxs ekanini tasdiqlash jarayoni: parol, kod, barmoq izi va hokazo."},
+   {"t":"Ko‘p omilli autentifikatsiya (MFA)","d":"Kamida ikki xil turdagi omildan foydalanish: bilgan narsa (parol), ega bo‘lgan narsa (telefon, kalit), o‘zingiz (biometrika)."},
+   {"t":"Shifrlash (encryption)","d":"Ma’lumotni kalitsiz o‘qib bo‘lmaydigan ko‘rinishga aylantirish. Masalan, diskni to‘liq shifrlash noutbuk o‘g‘irlansa ham ma’lumotni himoyalaydi."},
+   {"t":"Zaxira nusxa (backup)","d":"Ma’lumotlarning asl nusxadan alohida saqlanadigan nusxasi. «3-2-1» qoidasi: 3 nusxa, 2 xil tashuvchi, 1 tasi boshqa joyda."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Profilaktika" data-sub="14.1-mavzu">
+  <h2>Texnik vositalarga profilaktik xizmat ko‘rsatish, tozalash, saqlash va foydalanish qoidalari o‘rganiladi</h2>
+  <p class="lead-p">Avtomobilda moy almashtirish va texnik ko‘rik bor — bu hech kimni ajablantirmaydi. Kompyuter, printer va proyektor ham «texnik ko‘rik»ni talab qiladi: chang, issiqlik, eskirgan rolik va qurib qolgan siyoh — ularning eng katta dushmanlari.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Texnik xizmat ko‘rsatish</strong> — qurilmaning ish qobiliyatini saqlash va tiklash bo‘yicha tadbirlar majmui. U <b>profilaktik</b> (rejali, nosozlikdan oldin), <b>tuzatuvchi</b> (nosozlikdan keyin, ta’mir) va <b>prognostik</b> (holat ko‘rsatkichlari, masalan, S.M.A.R.T. yoki lampa soatlari asosida) turlarga bo‘linadi.</p></div>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-kalendar:</div><h4>Profilaktik</h4><p>Jadval bo‘yicha: har oy chang tozalash, har chorakda tekshiruv. Kutilmagan to‘xtashlar kamayadi.</p></div>
+    <div class="feature"><div class="ic">:ik-asbob:</div><h4>Tuzatuvchi</h4><p>Buzilgandan keyin ta’mir. Eng qimmat va eng noqulay — dars yoki ish to‘xtaydi.</p></div>
+    <div class="feature"><div class="ic">:ik-grafik:</div><h4>Prognostik</h4><p>Holat ko‘rsatkichlarini kuzatish: disk sog‘ligi, batareya sig‘imi, lampa resursi — almashtirishni oldindan rejalash.</p></div>
+  </div>
+
+  <h3>Tozalash qoidalari</h3>
+  <div class="table-wrap"><div class="cap">14.1-jadval. Qurilmalarni tozalash: nima bilan va qanday</div>
+  <table><thead><tr><th>Qism</th><th>Vosita</th><th>Qoidalar</th></tr></thead><tbody>
+    <tr><td>Korpus ichidagi chang, ventilyatorlar, radiatorlar</td><td>siqilgan havo balloni, antistatik cho‘tka</td><td>quvvatni uzing; ventilyatorni aylanib ketmasligi uchun ushlab turing; ballonni tik tuting</td></tr>
+    <tr><td>Monitor, noutbuk va panel ekrani</td><td>mikrofibra salfetka, ishlab chiqaruvchi tavsiya etgan vosita</td><td>suyuqlikni ekranga emas, salfetkaga sepish; qattiq bosmaslik; agressiv kimyoviy vositalar qoplamani buzishi mumkin</td></tr>
+    <tr><td>Klaviatura, sichqoncha</td><td>siqilgan havo, namlangan salfetka</td><td>o‘chirib tozalash; ostidagi ushoqlarni ag‘darib qoqish</td></tr>
+    <tr><td>Proyektor filtri va obyektivi</td><td>filtr uchun yumshoq cho‘tka yoki changyutgich; obyektiv uchun optik salfetka</td><td>sovigandan keyin; filtr davriyligi — qo‘llanma va qurilma eslatmasi bo‘yicha</td></tr>
+    <tr><td>Lazer printer ichi</td><td>maxsus to‘kilgan toner uchun salfetka</td><td>termofiksator (fyuzer) issiq bo‘lishi mumkin — sovishini kuting; tonerni changyutgich bilan emas</td></tr>
+    <tr><td>Purkagichli printer kallagi</td><td>printerning o‘z «kallakni tozalash» funksiyasi</td><td>uzoq vaqt ishlatilmasa siyoh quriydi — vaqti-vaqti bilan chop eting</td></tr>
+  </tbody></table></div>
+
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Ventilyatorni changyutgich yoki havo bilan «aylantirib» yubormang — u generator kabi tok hosil qilib, platani shikastlashi mumkin. Suyuqlikni hech qachon qurilma ustiga to‘g‘ridan-to‘g‘ri sepmang.</p></div>
+
+  <h3>Saqlash va foydalanish qoidalari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-uy: Muhit</h4><ul>
+      <li>harorat va namlik — qo‘llanmada ko‘rsatilgan oraliqda; to‘g‘ridan-to‘g‘ri quyosh va isitgich yonida emas</li>
+      <li>sovuqdan issiq xonaga olib kirilgan qurilmani darhol yoqmang — ichida kondensat (namlik) hosil bo‘lishi mumkin; xona haroratiga kelishini kuting</li>
+      <li>ventilyatsiya teshiklari ochiq, devordan masofa bor</li>
+      <li>chang ko‘p xonada (ta’mirlash, ustaxona) — qopqoq yoki alohida joy</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-royxat: Ekspluatatsiya</h4><ul>
+      <li>lampali proyektorni o‘chirgach, ventilyator sovutishini tugatmaguncha tokdan uzmang</li>
+      <li>noutbukni yopiq sumkada yoqilgan holda tashimang</li>
+      <li>uzoq saqlanadigan Li-ion qurilmalar — qisman zaryadlangan holda</li>
+      <li>kabellarni keskin bukmang, ulagichni simidan tortmang</li>
+      <li>ovqat va ichimlik — texnikadan uzoqda</li>
+    </ul></div>
+  </div>
+
+  <h3>Simulyator: xizmat ko‘rsatish jadvali konstruktori</h3>
+  <p>Kafedra yoki ofisingizdagi qurilmalar sonini kiriting va muhit sharoitini tanlang. Konstruktor davriyligi bo‘yicha guruhlangan ishlar jadvalini va yillik mehnat sarfini hisoblaydi. Davriyliklar umumlashtirilgan tavsiya — aniq qurilma uchun uning qo‘llanmasi ustuvor.</p>
+
+  <div class="card" id="m14-pl">
+    <style>
+      #m14-pl .m14-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+      @media (max-width:760px){#m14-pl .m14-in{grid-template-columns:1fr 1fr}}
+      #m14-pl label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:2px}
+      #m14-pl input[type=number],#m14-pl select{width:100%;padding:6px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m14-pl .m14-out{margin-top:12px}
+      #m14-pl .m14-grp{margin:10px 0 4px;font-weight:700;color:var(--accent)}
+      #m14-pl table{width:100%;border-collapse:collapse;font-size:.86rem}
+      #m14-pl td,#m14-pl th{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+      #m14-pl .m14-sum{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent)}
+      #m14-pl .m14-wrap{overflow-x:auto}
+    </style>
+    <h4 style="margin-top:0">:ik-kalendar: Kafedra texnikasi uchun profilaktika rejasi</h4>
+    <div class="m14-in"></div>
+    <div class="m14-in" style="margin-top:8px;grid-template-columns:1fr 1fr">
+      <div><label>Muhit</label><select class="m14-env"><option value="0">toza auditoriya yoki ofis</option><option value="1">changli (ta’mir, yo‘l bo‘yi, ustaxona)</option></select></div>
+      <div><label>Foydalanish jadalligi</label><select class="m14-int"><option value="0">odatiy (kuniga bir necha soat)</option><option value="1">yuqori (kun bo‘yi, smenali)</option></select></div>
+    </div>
+    <div class="m14-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m14-pl'); if(!w) return;
+    var LV=[['Har kuni',250],['Har hafta',52],['Har oy',12],['Har chorakda',4],['Har yili',1]];
+    var DV=[
+      {k:'pc',n:'Stol kompyuteri',c:6,t:[['Tashqi yuzalar va klaviaturani tozalash',2,10,1],['Korpus ichini changdan tozalash',3,30,1],['Yangilanishlar va antivirus holatini tekshirish',2,10,0],['Disk sog‘ligi (S.M.A.R.T.) va bo‘sh joyni tekshirish',3,10,0],['Termopasta va ventilyatorlar holatini baholash',4,40,0]]},
+      {k:'nb',n:'Noutbuk',c:2,t:[['Ekran va klaviaturani tozalash',1,5,1],['Batareya holatini tekshirish',3,5,0],['Ventilyatsiya teshiklarini tozalash',4,30,1],['Zaxira nusxa olinganini tekshirish',2,10,0]]},
+      {k:'lp',n:'Lazer printer / MFP',c:1,t:[['Toner va qog‘oz zaxirasini tekshirish',1,2,0],['Qog‘oz yo‘li va roliklarni tozalash',2,15,1],['Skaner oynasini tozalash',1,3,1],['Servis tekshiruvi (rolik, fyuzer resursi)',4,60,0]]},
+      {k:'ip',n:'Purkagichli printer',c:0,t:[['Kallak qurimasligi uchun test sahifa chop etish',1,3,0],['Siyoh darajasini tekshirish',1,2,0],['Kallakni dasturiy tozalash (kerak bo‘lsa)',2,10,0]]},
+      {k:'pj',n:'Proyektor',c:1,t:[['O‘chirgandan keyin sovishini kutib, keyin uzish',0,2,0],['Havo filtrini tozalash',2,10,1],['Obyektivni optik salfetka bilan tozalash',2,5,1],['Lampa (yoki yorug‘lik manbai) soatlarini tekshirish',2,2,0]]},
+      {k:'ib',n:'Interaktiv panel / doska',c:1,t:[['Ekran yuzasini tozalash',1,5,1],['Sensor aniqligini (kalibrovkani) tekshirish',2,10,0],['Dasturiy ta’minot va mikrodastur yangilanishi',3,15,0]]},
+      {k:'up',n:'UPS',c:2,t:[['O‘z-o‘zini sinash (self-test) va indikatorlar',2,5,0],['Batareya holatini va ulanishlarni tekshirish',3,10,1],['Batareyani almashtirish zaruratini baholash',4,20,0]]}
+    ];
+    var inBox=w.querySelector('.m14-in');
+    DV.forEach(function(d){ var div=document.createElement('div'); div.innerHTML='<label>'+d.n+'</label><input type="number" min="0" max="200" value="'+d.c+'" data-k="'+d.k+'" aria-label="'+d.n+' soni">'; inBox.appendChild(div); });
+    function upd(){
+      var env=+w.querySelector('.m14-env').value, it=+w.querySelector('.m14-int').value;
+      var G=[[],[],[],[],[]], mins=0, devs=0;
+      DV.forEach(function(d){
+        var n=+(w.querySelector('input[data-k="'+d.k+'"]').value)||0; if(n<=0) return; devs+=n;
+        d.t.forEach(function(t){
+          var lv=t[1]; if(t[3]&&env) lv=Math.max(0,lv-1); if(it&&lv>=3&&t[3]) lv=lv-1;
+          G[lv].push([d.n,t[0],n,t[2]]); mins+=LV[lv][1]*n*t[2];
+        });
+      });
+      var h='';
+      G.forEach(function(g,i){ if(!g.length) return; h+='<div class="m14-grp">'+LV[i][0]+'</div><div class="m14-wrap"><table><thead><tr><th>Qurilma</th><th>Ish</th><th>Soni</th><th>Bir marta, daq.</th></tr></thead><tbody>';
+        g.forEach(function(r){ h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+(r[2]*r[3])+'</td></tr>'; }); h+='</tbody></table></div>'; });
+      if(!devs) h='<p style="color:var(--muted)">Kamida bitta qurilma sonini kiriting.</p>';
+      var hrs=Math.round(mins/60);
+      h+='<div class="m14-sum">:ik-soat: Jami qurilmalar: <b>'+devs+'</b>. Yillik profilaktika mehnati ≈ <b>'+hrs+' soat</b> (oyiga ≈ '+Math.round(hrs/12)+' soat).'+(env?' Changli muhit tozalash ishlarini tezlashtirdi.':'')+'<br><small style="color:var(--muted)">Taqqoslang: bitta kutilmagan nosozlik ko‘pincha dars yoki ish kunining to‘xtashiga, qism almashtirish va servis xarajatiga olib keladi.</small></div>';
+      w.querySelector('.m14-out').innerHTML=h;
+    }
+    [].forEach.call(w.querySelectorAll('input,select'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
+    upd();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 14.1-mavzu"><script type="application/json">
+  [{"s":"Prognostik xizmat ko‘rsatish qurilma holat ko‘rsatkichlarini kuzatishga asoslanadi.","a":true,"e":"Masalan, S.M.A.R.T., batareya sig‘imi, lampa soatlari."},
+   {"s":"Ekranni tozalashda suyuqlikni to‘g‘ridan-to‘g‘ri ekranga sepish to‘g‘ri usul.","a":false,"e":"Suyuqlik chetlardan ichkariga oqishi mumkin — salfetkaga seping."},
+   {"s":"Qishda sovuq mashinadan olib kirilgan noutbukni darhol yoqish tavsiya etilmaydi.","a":true,"e":"Kondensat hosil bo‘lishi mumkin — xona haroratiga kelishini kuting."},
+   {"s":"Purkagichli printerni oylab ishlatmaslik uning kallagi uchun foydali.","a":false,"e":"Siyoh quriydi va soplolarni bekitadi — vaqti-vaqti bilan chop etish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elektr himoyasi" data-sub="14.2-mavzu">
+  <h2>Qurilmalarni elektr va texnik xavflardan himoyalash masalalari ko‘rib chiqiladi</h2>
+  <p class="lead-p">Yozning issiq kunida konditsionerlar bir vaqtda yoqiladi, kuchlanish pasayadi; momaqaldiroqda esa tarmoqqa qisqa, lekin kuchli impuls «kirib keladi». Elektronika uchun bunday hodisalar ko‘pincha sezilmas, lekin halokatli — blok, plata yoki disk bir zumda ishdan chiqadi.</p>
+
+  <div class="table-wrap"><div class="cap">14.2-jadval. Elektr ta’minotidagi xavflar va himoya vositalari</div>
+  <table><thead><tr><th>Hodisa</th><th>Nima bo‘ladi</th><th>Oqibat</th><th>Himoya</th></tr></thead><tbody>
+    <tr><td><b>Impulsli sakrash</b> (surge, spike)</td><td>mikrosoniyalar–millisoniyalar davomida yuqori kuchlanish</td><td>quvvat bloki, plata, tarmoq porti kuyishi</td><td>sakrashdan himoyalovchi filtr-uzaytirgich, UPS, momaqaldiroqda uzib qo‘yish</td></tr>
+    <tr><td><b>Kuchlanish pasayishi</b> (sag, brownout)</td><td>uzoq yoki qisqa past kuchlanish</td><td>qayta yuklanish, quvvat bloki qizishi</td><td>stabilizator (AVR), line-interactive yoki online UPS</td></tr>
+    <tr><td><b>Uzoq oshib ketish</b></td><td>me’yordan yuqori kuchlanish uzoq vaqt</td><td>komponentlar tez eskiradi yoki kuyadi</td><td>stabilizator, himoya relesi</td></tr>
+    <tr><td><b>To‘liq uzilish</b> (blackout)</td><td>tok yo‘q</td><td>saqlanmagan ish yo‘qoladi, fayl tizimi shikastlanadi</td><td>UPS — ishni saqlab, to‘g‘ri o‘chirish uchun</td></tr>
+    <tr><td><b>Elektromagnit shovqin</b></td><td>tarmoqdagi yuqori chastotali xalaqitlar</td><td>ovozda g‘uvillash, tasvirda halal</td><td>tarmoq filtri, yerga ulash, sifatli kabellar</td></tr>
+    <tr><td><b>Yerga ulanmaganlik</b></td><td>korpusda potensial paydo bo‘ladi</td><td>tok urishi, «chimchilovchi» korpus, shovqin</td><td>uch kontaktli (yerga ulangan) rozetka va elektr montaji</td></tr>
+  </tbody></table></div>
+
+  <h3>UPS turlari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Rezervli (offline, standby)</h4><p>Odatda qurilma tarmoqdan to‘g‘ridan-to‘g‘ri oziqlanadi; tok uzilganda batareyaga o‘tadi. Arzon; uy kompyuteri uchun.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Interaktiv (line-interactive)</h4><p>Avtotransformator yordamida kuchlanishni batareyaga o‘tmasdan to‘g‘rilaydi. Ofis va kafedra uchun keng tarqalgan.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Ikki marta o‘zgartirish (online)</h4><p>Yuklama doim invertordan oziqlanadi: o‘tish vaqti yo‘q, chiqish eng toza. Serverlar va muhim uskunalar uchun.</p></div>
+  </div>
+
+  <h3>Simulyator: UPS tanlash kalkulyatori</h3>
+  <p>UPS ga ulanadigan qurilmalarni kiriting. Kalkulyator umumiy quvvatni, zaxira bilan kerakli VA ni va taxminiy ishlash vaqtini hisoblaydi. Qurilmalarning quvvati — ularning yorlig‘i yoki qo‘llanmasidan; bu yerda odatiy taxminiy qiymatlar qo‘yilgan.</p>
+
+  <div class="card" id="m14-up">
+    <style>
+      #m14-up .m14-r{display:grid;grid-template-columns:1.6fr .7fr .8fr;gap:8px;align-items:center;margin:5px 0;font-size:.88rem}
+      #m14-up .m14-h{color:var(--muted);font-size:.78rem}
+      #m14-up input,#m14-up select{width:100%;padding:6px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m14-up .m14-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+      @media (max-width:600px){#m14-up .m14-g{grid-template-columns:1fr}}
+      #m14-up label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:2px}
+      #m14-up .m14-res{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent)}
+      #m14-up .m14-res p{margin:.3rem 0}
+    </style>
+    <h4 style="margin-top:0">:ik-vilka: Kafedra ish joyi uchun UPS</h4>
+    <div class="m14-r m14-h"><span>Qurilma</span><span>Soni</span><span>Quvvati, W (1 dona)</span></div>
+    <div class="m14-rows"></div>
+    <div class="m14-g">
+      <div><label>UPS quvvat koeffitsiyenti (PF)</label><select class="m14-pf"><option value="0.6">0,6 (arzon modellar)</option><option value="0.7">0,7</option><option value="0.9" selected>0,9 (zamonaviy)</option></select></div>
+      <div><label>UPS batareyasi energiyasi, Wh (masalan, 12 V × 9 Ah = 108 Wh)</label><input class="m14-wh" type="number" min="20" max="5000" value="108"></div>
+    </div>
+    <div class="m14-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m14-up'); if(!w) return;
+    var R=[['Kompyuter tizim bloki (ofis)',1,150,0],['Monitor',1,30,0],['Wi-Fi router / kommutator',1,12,0],['Tashqi disk yoki NAS',0,25,0],['Lazer printer',0,500,1]];
+    var box=w.querySelector('.m14-rows');
+    R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m14-r'; d.innerHTML='<span>'+r[0]+'</span><input type="number" min="0" max="50" value="'+r[1]+'" data-i="'+i+'" data-f="n" aria-label="soni"><input type="number" min="0" max="3000" value="'+r[2]+'" data-i="'+i+'" data-f="p" aria-label="quvvat">'; box.appendChild(d); });
+    function f1(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
+    function upd(){
+      var P=0, laser=0;
+      R.forEach(function(r,i){ var n=+w.querySelector('[data-i="'+i+'"][data-f="n"]').value||0, p=+w.querySelector('[data-i="'+i+'"][data-f="p"]').value||0; if(r[3]&&n>0) laser=1; else P+=n*p; });
+      var pf=+w.querySelector('.m14-pf').value, wh=+w.querySelector('.m14-wh').value||0;
+      var W=P*1.25, VA=W/pf, t=P>0?wh*0.85/P*60:0;
+      var std=[400,600,800,1000,1500,2000,3000], pick=std.filter(function(s){return s>=VA;})[0];
+      var h='<p>:ik-tez: Umumiy yuklama: <b>'+Math.round(P)+' W</b>; 25% zaxira bilan: <b>'+Math.round(W)+' W</b>.</p>';
+      h+='<p>:ik-kalkulyator: Kerakli to‘liq quvvat: '+Math.round(W)+' / '+String(pf).replace('.',',')+' ≈ <b>'+Math.round(VA)+' VA</b> → '+(pick?'tipik qatordan <b>'+pick+' VA</b> va undan yuqori model':'bu yuklama uchun bir nechta UPS yoki kuchliroq tizim kerak')+'. Bunda UPS ning vattdagi quvvati ham kamida '+Math.round(W)+' W bo‘lishi shart.</p>';
+      h+='<p>:ik-vaqt: Taxminiy zaxira vaqti: '+wh+' Wh × 0,85 / '+Math.round(P)+' W ≈ <b>'+(P>0?f1(t):'—')+' daqiqa</b>. '+(P>0&&t<5?'Bu juda kam — faqat ishni saqlab o‘chirishga yetadi.':(P>0?'Ishni saqlash va to‘g‘ri o‘chirish uchun yetarli.':''))+'</p>';
+      h+='<p style="color:var(--muted);font-size:.85rem">Haqiqiy vaqt batareya yoshi, harorat va invertor samaradorligiga bog‘liq; katta yuklamada akkumulyator nominal energiyasini to‘liq bera olmaydi.</p>';
+      if(laser) h+='<p style="color:var(--bad)">:ik-ogoh: Lazer printerni UPS ning batareyali rozetkasiga ulamang! Termofiksator qizish paytida juda katta tok oladi va UPS ni ortiqcha yuklaydi. Ko‘p ishlab chiqaruvchilar uni oddiy filtr-uzaytirgichga ulashni tavsiya qiladi (shuning uchun u hisobga qo‘shilmadi).</p>';
+      w.querySelector('.m14-res').innerHTML=h;
+    }
+    [].forEach.call(w.querySelectorAll('input,select'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
+    upd();
+  })();
+  </script>
+
+  <h3>Texnik va jismoniy xavflar</h3>
+  <div class="table-wrap"><div class="cap">14.3-jadval. Elektrdan tashqari xavflar</div>
+  <table><thead><tr><th>Xavf</th><th>Misol</th><th>Himoya chorasi</th></tr></thead><tbody>
+    <tr><td>Qizib ketish</td><td>yopiq tokchadagi tizim bloki, changli filtr</td><td>ventilyatsiya, profilaktika, harorat monitoringi</td></tr>
+    <tr><td>Mexanik shikast</td><td>noutbuk yiqilishi, kabel ustidan stul g‘ildiragi</td><td>himoya g‘ilofi, kabel kanallari, mahkamlash</td></tr>
+    <tr><td>Suyuqlik</td><td>klaviaturaga to‘kilgan choy</td><td>ichimlikni texnikadan uzoq tutish; to‘kilsa — darhol o‘chirish va quritish</td></tr>
+    <tr><td>Uzaytirgichni ortiqcha yuklash</td><td>uzaytirgichga uzaytirgich ulash, isitgich + printer + kompyuter</td><td>quvvat hisobi, alohida liniya, sifatli uzaytirgich</td></tr>
+    <tr><td>O‘g‘irlik</td><td>auditoriyadagi proyektor yoki noutbuk</td><td>xonani qulflash, xavfsizlik qulfi (Kensington uyasi), inventar hisobi</td></tr>
+    <tr><td>Odam xavfsizligi</td><td>ochiq korpus, shikastlangan sim</td><td>quvvatni uzish, shikastlangan kabelni almashtirish, faqat malakali xodim</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Xavf va himoya"><script type="application/json">
+  [["Momaqaldiroqdagi impuls","Sakrashdan himoyalovchi filtr yoki qurilmani uzib qo‘yish"],["Uzoq past kuchlanish","Stabilizator (AVR)"],["To‘satdan tok uzilishi","UPS"],["Korpus «chimchilaydi»","Yerga ulangan rozetka va montaj"],["Proyektor o‘chib qoladi (qizib)","Filtrni tozalash va ventilyatsiya"],["Noutbuk o‘g‘irlanishi","Xavfsizlik qulfi va diskni shifrlash"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Axborot xavfsizligi" data-sub="14.3-mavzu">
+  <h2>Texnik vositalardan foydalanishda ma’lumotlarni himoyalash, autentifikatsiya va axborot xavfsizligi asoslari yoritiladi</h2>
+  <p class="lead-p">«Click orqali bonus yutdingiz, havolaga o‘ting» degan SMS, stol ustida qolgan «Maosh_jadvali» yozuvli fleshka, hamma biladigan «12345678» parolli Wi-Fi — kiberjinoyatchilar uchun murakkab texnologiya shart emas. Ko‘pincha ular texnik vositalardan noto‘g‘ri foydalanadigan odamning xatosidan foydalanadi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot xavfsizligi</strong> — ma’lumotlarning <b>maxfiyligi</b> (faqat ruxsat etilganlar o‘qiy oladi), <b>yaxlitligi</b> (ruxsatsiz o‘zgartirilmaydi) va <b>foydalanish imkoniyati</b>ni (kerak bo‘lganda mavjud) ta’minlash. Bu uchlik inglizcha CIA (Confidentiality, Integrity, Availability) deb ham ataladi.</p></div>
+
+  <h3>Autentifikatsiya omillari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-kalit:</div><h4>Bilgan narsa</h4><p>Parol, PIN-kod, maxfiy savol javobi. Eng keng tarqalgan, lekin eng zaif: taxmin qilinadi, o‘g‘irlanadi, qayta ishlatiladi.</p></div>
+    <div class="feature"><div class="ic">:ik-telefon:</div><h4>Ega bo‘lgan narsa</h4><p>Telefondagi SMS yoki ilova kodi, apparat kalit (USB/NFC token), smart-karta.</p></div>
+    <div class="feature"><div class="ic">:ik-odam:</div><h4>O‘zingiz</h4><p>Biometrika: barmoq izi, yuz, ko‘zning kamalak pardasi (iris), ovoz. Qulay, lekin almashtirib bo‘lmaydi — ehtiyotkorlik kerak.</p></div>
+  </div>
+  <p>Ikki <b>xil turdagi</b> omilni birlashtirish — ko‘p omilli autentifikatsiya (MFA). Parol + SMS kod — MFA; ikki xil parol esa MFA emas (ikkalasi ham «bilgan narsa»). Telegram’dagi «ikki bosqichli tasdiqlash» (bulutli parol) va bank ilovalaridagi SMS kod — kundalik hayotdagi misollar.</p>
+
+  <div class="table-wrap"><div class="cap">14.4-jadval. Texnik vositalardagi ma’lumotni himoyalash choralari</div>
+  <table><thead><tr><th>Chora</th><th>Nimadan himoyalaydi</th><th>Qanday amalga oshiriladi</th></tr></thead><tbody>
+    <tr><td>Kuchli, takrorlanmas parol</td><td>taxmin qilish, sizib chiqqan parol bilan kirish</td><td>uzun ibora-parol, har xizmatga alohida, parol menejeri</td></tr>
+    <tr><td>MFA</td><td>parol o‘g‘irlansa ham kirish</td><td>ilova-autentifikator, SMS, apparat kalit</td></tr>
+    <tr><td>Ekranni qulflash</td><td>yoningizdagi odamdan</td><td>ketayotganda <code>Win + L</code>, avtomatik qulf</td></tr>
+    <tr><td>Diskni shifrlash</td><td>noutbuk yoki disk o‘g‘irlanishi</td><td>Windows’da BitLocker yoki qurilma shifrlash, macOS’da FileVault</td></tr>
+    <tr><td>Yangilanishlar</td><td>ma’lum zaifliklardan foydalanish</td><td>OT, brauzer, drayver va mikrodasturni yangilab turish</td></tr>
+    <tr><td>Antivirus</td><td>zararli dasturlar</td><td>o‘rnatilgan himoya (masalan, Microsoft Defender) yoqilgan va yangilangan</td></tr>
+    <tr><td>Zaxira nusxa (3-2-1)</td><td>shifrlovchi viruslar, disk buzilishi, xato o‘chirish</td><td>3 nusxa, 2 xil tashuvchi, 1 tasi boshqa joyda yoki bulutda</td></tr>
+    <tr><td>Tarmoq himoyasi</td><td>begona ulanish, trafikni tinglash</td><td>Wi-Fi’da WPA2/WPA3, router zavod parolini almashtirish, mehmon tarmog‘i</td></tr>
+    <tr><td>Periferiya nazorati</td><td>fleshka orqali virus, ma’lumot olib chiqish</td><td>noma’lum fleshkani ulamaslik, avtoishga tushirishni o‘chirish</td></tr>
+  </tbody></table></div>
+
+  <div class="callout warn"><span class="ct">Fishing — eng keng tarqalgan hujum</span><p>Firibgarlar bank, to‘lov tizimi, davlat xizmati yoki hatto dekanat nomidan xabar yuborib, havolaga o‘tish, karta ma’lumoti yoki SMS kodni so‘raydi. Qoida oddiy: <b>SMS kodni hech kimga aytmang</b>, havolani xabardan emas, rasmiy ilova yoki manzilni o‘zingiz terib oching. Rasmiy tashkilot hech qachon parol yoki SMS kodni telefon orqali so‘ramaydi.</p></div>
+
+  <figure class="fig">
+    <svg class="m14-svg" viewBox="0 0 700 170" role="img" aria-label="3-2-1 zaxira nusxa qoidasi">
+      <g font-size="13" text-anchor="middle">
+        <rect x="20" y="30" width="200" height="110" rx="14" fill="rgba(167,139,250,.12)" stroke="#A78BFA"/><text class="t" x="120" y="70" font-size="34" font-weight="800">3</text><text class="t" x="120" y="100">nusxa</text><text class="m" x="120" y="120" font-size="11">asl + 2 zaxira</text>
+        <rect x="250" y="30" width="200" height="110" rx="14" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text class="t" x="350" y="70" font-size="34" font-weight="800">2</text><text class="t" x="350" y="100">xil tashuvchi</text><text class="m" x="350" y="120" font-size="11">masalan, SSD + tashqi disk</text>
+        <rect x="480" y="30" width="200" height="110" rx="14" fill="rgba(52,211,153,.12)" stroke="#34D399"/><text class="t" x="580" y="70" font-size="34" font-weight="800">1</text><text class="t" x="580" y="100">boshqa joyda</text><text class="m" x="580" y="120" font-size="11">bulut yoki boshqa bino</text>
+      </g>
+    </svg>
+    <figcaption><b>14.1-rasm.</b> «3-2-1» zaxira nusxalash qoidasi</figcaption>
+  </figure>
+
+  <h3>Simulyator: ish joyi xavfsizlik auditi</h3>
+  <p>Kafedra laboranti tushlikka chiqib ketdi. Uning ish stolida <b>6 ta xavfsizlik zaifligi</b> bor, lekin ba’zi narsalar aslida to‘g‘ri qilingan. Zaif joylarni bosib toping. Xavfsiz narsani bossangiz — xato hisoblanadi.</p>
+
+  <div class="card" id="m14-au">
+    <style>
+      #m14-au svg{width:100%;height:auto;display:block;border-radius:12px;background:var(--surface-2)}
+      #m14-au .m14-hs{cursor:pointer}
+      #m14-au .m14-hs:hover .m14-ring{stroke-opacity:1}
+      #m14-au .m14-ring{fill:transparent;stroke:#A78BFA;stroke-width:2;stroke-dasharray:4 3;stroke-opacity:.45}
+      #m14-au .m14-hs.found .m14-ring{stroke:var(--bad);stroke-opacity:1;stroke-dasharray:none;stroke-width:3}
+      #m14-au .m14-hs.safe .m14-ring{stroke:var(--ok);stroke-opacity:1;stroke-dasharray:none;stroke-width:3}
+      #m14-au .m14-stat{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font:600 .9rem var(--f-mono)}
+      #m14-au .m14-msg{padding:10px 12px;border-radius:10px;background:var(--surface-2);min-height:44px}
+      #m14-au ol{margin:.5rem 0 0;padding-left:1.2rem;font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Stolda nima noto‘g‘ri?</h4>
+    <svg viewBox="0 0 720 360" aria-label="Ish stoli">
+      <rect x="0" y="250" width="720" height="110" fill="#6b4f3a" opacity=".55"/>
+      <g class="m14-hs" data-i="0"><rect x="250" y="40" width="230" height="150" rx="8" fill="#1f2937" stroke="#9ca3af"/><rect x="262" y="52" width="206" height="126" fill="#2563eb" opacity=".75"/><text x="365" y="100" fill="#fff" font-size="13" text-anchor="middle" font-family="sans-serif">Elektron jurnal</text><text x="365" y="120" fill="#fff" font-size="11" text-anchor="middle" font-family="sans-serif">(tizimga kirilgan)</text><rect x="350" y="190" width="30" height="40" fill="#9ca3af"/><rect class="m14-ring" x="245" y="35" width="240" height="160" rx="10"/></g>
+      <g class="m14-hs" data-i="1"><rect x="440" y="58" width="44" height="40" fill="#fde047" transform="rotate(8 462 78)"/><text x="462" y="76" font-size="8.5" text-anchor="middle" font-family="sans-serif" fill="#111" transform="rotate(8 462 78)">parol:</text><text x="462" y="88" font-size="8.5" text-anchor="middle" font-family="sans-serif" fill="#111" transform="rotate(8 462 78)">Kaf2026</text><rect class="m14-ring" x="430" y="50" width="64" height="58" rx="8"/></g>
+      <g class="m14-hs" data-i="2"><rect x="560" y="262" width="54" height="22" rx="4" fill="#ef4444"/><rect x="614" y="267" width="14" height="12" fill="#d1d5db"/><text x="590" y="300" font-size="10" text-anchor="middle" font-family="sans-serif" style="fill:var(--text)">«Maosh_2026»</text><rect class="m14-ring" x="550" y="254" width="88" height="54" rx="8"/></g>
+      <g class="m14-hs" data-i="3"><rect x="40" y="150" width="150" height="90" rx="6" fill="#e5e7eb" stroke="#9ca3af"/><rect x="55" y="128" width="120" height="26" fill="#f9fafb" stroke="#d1d5db"/><text x="115" y="146" font-size="10" text-anchor="middle" font-family="sans-serif" fill="#111">Pasport nusxasi</text><text x="115" y="200" font-size="11" text-anchor="middle" font-family="sans-serif" fill="#374151">Printer</text><rect class="m14-ring" x="34" y="120" width="162" height="126" rx="8"/></g>
+      <g class="m14-hs" data-i="4"><rect x="600" y="150" width="90" height="34" rx="6" fill="#111827"/><circle cx="615" cy="167" r="3" fill="#22c55e"/><circle cx="627" cy="167" r="3" fill="#22c55e"/><text x="645" y="200" font-size="9" text-anchor="middle" font-family="sans-serif" style="fill:var(--text)">Wi-Fi: admin/admin</text><rect class="m14-ring" x="592" y="142" width="106" height="66" rx="8"/></g>
+      <g class="m14-hs" data-i="5"><rect x="60" y="300" width="80" height="16" rx="4" fill="#f3f4f6" stroke="#9ca3af"/><rect x="150" y="306" width="80" height="16" rx="4" fill="#f3f4f6" stroke="#9ca3af"/><path d="M140 308 L150 314" stroke="#111" stroke-width="2"/><path d="M230 314 Q260 330 300 320" stroke="#111" stroke-width="2" fill="none"/><text x="145" y="342" font-size="10" text-anchor="middle" font-family="sans-serif" style="fill:var(--text)">uzaytirgich + uzaytirgich + isitgich</text><rect class="m14-ring" x="52" y="292" width="190" height="56" rx="8"/></g>
+      <g class="m14-hs" data-i="6"><rect x="300" y="262" width="36" height="66" rx="7" fill="#111827" stroke="#6b7280"/><rect x="304" y="270" width="28" height="48" fill="#334155"/><text x="318" y="298" font-size="8" text-anchor="middle" font-family="sans-serif" fill="#e5e7eb">qulf</text><rect class="m14-ring" x="292" y="256" width="52" height="78" rx="8"/></g>
+      <g class="m14-hs" data-i="7"><rect x="390" y="270" width="140" height="44" rx="6" fill="#1f2937"/><text x="460" y="296" font-size="10" text-anchor="middle" font-family="sans-serif" fill="#e5e7eb">UPS · tarmoq: OK</text><rect class="m14-ring" x="382" y="262" width="156" height="60" rx="8"/></g>
+      <g class="m14-hs" data-i="8"><rect x="520" y="200" width="60" height="38" rx="5" fill="#e5e7eb" stroke="#9ca3af"/><text x="550" y="223" font-size="8.5" text-anchor="middle" font-family="sans-serif" fill="#111">Defender: OK</text><rect class="m14-ring" x="512" y="194" width="76" height="50" rx="8"/></g>
+    </svg>
+    <div class="m14-stat"><span class="m14-f">Topildi: 0/6</span><span class="m14-e">Xato: 0</span></div>
+    <div class="m14-msg">Stol ustidagi narsalarni bosing.</div>
+    <ol class="m14-list"></ol>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn sm m14-rst">:ik-takror: Qaytadan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m14-au'); if(!w) return;
+    var H=[
+      {b:1,t:'Ekran qulflanmagan',e:'Laborant yo‘qligida istalgan odam elektron jurnalda baho o‘zgartirishi mumkin. Ketishda Win + L, avtomatik qulf 5 daqiqa.'},
+      {b:1,t:'Monitorga yopishtirilgan parol',e:'Stikerdagi parol — hammaga ochiq parol. Parol menejeri yoki xotira, MFA.'},
+      {b:1,t:'Noma’lum fleshka «Maosh_2026»',e:'Qiziqtiruvchi yozuvli tashlab ketilgan fleshka — klassik hujum usuli. Noma’lum tashuvchini ulamang, IT bo‘limiga bering.'},
+      {b:1,t:'Printerda qolib ketgan pasport nusxasi',e:'Shaxsga doir ma’lumot — hamma ko‘radigan joyda. Hujjatni darhol olish, «xavfsiz chop etish» (PIN bilan) funksiyasi.'},
+      {b:1,t:'Router zavod logini/paroli yorliqda',e:'admin/admin — hamma biladigan kombinatsiya. Router boshqaruv parolini va Wi-Fi parolini almashtirish shart.'},
+      {b:1,t:'Uzaytirgichga uzaytirgich va isitgich',e:'Ketma-ket ulangan uzaytirgichlar va isitgich — ortiqcha yuklama va yong‘in xavfi. Alohida rozetka va quvvat hisobi.'},
+      {b:0,t:'Telefon ekrani qulflangan',e:'Bu to‘g‘ri — telefon PIN bilan qulflangan.'},
+      {b:0,t:'Kompyuter UPS orqali ulangan',e:'Bu to‘g‘ri — tok uzilsa, ish saqlanadi.'},
+      {b:0,t:'Antivirus yoqilgan va yangilangan',e:'Bu to‘g‘ri — o‘rnatilgan himoya ishlayapti.'}
+    ];
+    var found={}, err=0, nf=0;
+    function msg(s){ w.querySelector('.m14-msg').innerHTML=s; }
+    function stat(){ w.querySelector('.m14-f').textContent='Topildi: '+nf+'/6'; w.querySelector('.m14-e').textContent='Xato: '+err; }
+    [].forEach.call(w.querySelectorAll('.m14-hs'),function(g){
+      g.addEventListener('click',function(){
+        var i=+g.getAttribute('data-i'), h=H[i];
+        if(found[i]) return;
+        found[i]=1;
+        if(h.b){ nf++; g.classList.add('found'); msg(':ik-ok: <b>'+h.t+'.</b> '+h.e); var li=document.createElement('li'); li.innerHTML='<b>'+h.t+'</b> — '+h.e; w.querySelector('.m14-list').appendChild(li); }
+        else { err++; g.classList.add('safe'); msg(':ik-yoq: <b>'+h.t+'</b> — bu zaiflik emas. '+h.e); }
+        stat();
+        if(nf===6) msg(':ik-kubok: <b>Audit yakunlandi!</b> Barcha 6 zaiflik topildi, xatolar: '+err+'. '+(err===0?'<span class="xp">+30 XP</span>':'Xavfsiz narsalarni ham ajrata olish — auditorning muhim ko‘nikmasi.'));
+      });
+    });
+    w.querySelector('.m14-rst').addEventListener('click',function(){ found={}; err=0; nf=0; [].forEach.call(w.querySelectorAll('.m14-hs'),function(g){ g.classList.remove('found'); g.classList.remove('safe'); }); w.querySelector('.m14-list').innerHTML=''; msg('Stol ustidagi narsalarni bosing.'); stat(); });
+  })();
+  </script>
+
+  <h3>Huquqiy jihat</h3>
+  <p>Texnik vositalarda saqlanadigan shaxsga doir ma’lumotlar (pasport, telefon, manzil, baholar, tibbiy ma’lumotlar) O‘zbekistonda qonunchilik bilan himoya qilinadi. Tashkilot bunday ma’lumotlarni yig‘ish, saqlash va uzatishda ularning xavfsizligini ta’minlashi shart. Texnik mutaxassis uchun bu amaliy talablarga aylanadi: kirish huquqlarini cheklash, shifrlash, zaxira nusxa, eskirgan disklarni ma’lumotni qayta tiklab bo‘lmaydigan tarzda yo‘q qilish.</p>
+
+  <div class="w-quiz" data-title="Autentifikatsiya va himoya"><script type="application/json">
+  [{"q":"Qaysi kombinatsiya haqiqiy ko‘p omilli autentifikatsiya hisoblanadi?","o":["Parol + telefondagi bir martalik kod","Parol + maxfiy savol javobi","Ikki xil parol","PIN-kod + parol"],"a":0,"e":"Bilgan narsa (parol) + ega bo‘lgan narsa (telefon) — ikki xil turdagi omil."},
+   {"q":"Noutbuk o‘g‘irlansa, undagi ma’lumotni qaysi chora eng yaxshi himoyalaydi?","o":["Diskni to‘liq shifrlash","Ish stoli fon rasmini o‘zgartirish","Ovozni o‘chirib qo‘yish","Ekran yorqinligini pasaytirish"],"a":0,"e":"Shifrlangan diskni kalitsiz o‘qib bo‘lmaydi."},
+   {"q":"«3-2-1» qoidasidagi «1» nimani bildiradi?","o":["Kamida bitta nusxa boshqa joyda (bulut yoki boshqa bino)","Bitta parol","Bir kunda bir marta nusxa","Bitta tashuvchi yetarli"],"a":0,"e":"Yong‘in yoki o‘g‘irlik bitta joydagi barcha nusxalarni yo‘q qilishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur yoki harakat</th><th>Aslida</th></tr></thead><tbody>
+    <tr><td>«Oddiy uzaytirgich — himoya vositasi»</td><td>Ko‘p arzon uzaytirgichlarda sakrashdan himoya yo‘q. «Filtr» yoki «surge protection» yozuvli, sertifikatlangan qurilma kerak.</td></tr>
+    <tr><td>«UPS bo‘lsa, soatlab ishlash mumkin»</td><td>Ofis UPS lari odatda daqiqalar uchun mo‘ljallangan — ishni saqlab, to‘g‘ri o‘chirish uchun.</td></tr>
+    <tr><td>Lazer printerni UPS batareya rozetkasiga ulash</td><td>Termofiksator katta tok oladi — UPS ortiqcha yuklanadi.</td></tr>
+    <tr><td>«Bir xil kuchli parol hamma joyga — qulay»</td><td>Bitta sayt sizib chiqsa, hamma hisoblaringiz ochiladi. Har xizmatga alohida parol va parol menejeri.</td></tr>
+    <tr><td>«Zaxira nusxa — shu kompyuterning ikkinchi diskida»</td><td>Bitta kompyuter, bitta joy — yong‘in, o‘g‘irlik yoki shifrlovchi virus ikkalasini ham yo‘q qiladi.</td></tr>
+    <tr><td>Changni og‘iz bilan puflash yoki changyutgichni platalarga tiqish</td><td>Namlik va statik zaryad xavfi. Siqilgan havo va antistatik cho‘tka.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Xizmat turlari: profilaktik, tuzatuvchi, prognostik.</li>
+    <li>Tozalash: quvvat uzilgan, siqilgan havo, mikrofibra, suyuqlik salfetkaga.</li>
+    <li>Elektr xavflari: sakrash, pasayish, uzilish, shovqin, yerga ulanmaganlik.</li>
+    <li>Himoya: filtr, stabilizator (AVR), UPS (offline, line-interactive, online), yerga ulash.</li>
+    <li>UPS: W × 1,25 / PF ≈ VA; vaqt ≈ Wh × 0,85 / W.</li>
+    <li>Xavfsizlik: CIA, MFA, shifrlash, yangilanish, 3-2-1, fishingga ehtiyot.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Yotoqxonada</b>Noutbuk uchun filtr-uzaytirgich va bulutga zaxira — kurs ishingizni qutqaradi.</div>
+    <div><span class="e">:ik-karta:</span><b>Bank ilovasi</b>Parol + SMS kod + barmoq izi — kundalik MFA misoli.</div>
+    <div><span class="e">:ik-bino:</span><b>Kafedra</b>Proyektor filtrini oyiga bir tozalash — dars o‘rtasida o‘chib qolishning oldini oladi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Online (ikki marta o‘zgartirish) UPS da tarmoqdan batareyaga o‘tish vaqti amalda yo‘q.","a":true,"e":"Yuklama doim invertordan oziqlanadi."},
+   {"s":"Ikki xil parol ishlatish — ko‘p omilli autentifikatsiya.","a":false,"e":"Ikkalasi ham «bilgan narsa» — bitta tur."},
+   {"s":"Noma’lum fleshkani tekshirish uchun ish kompyuteriga ulash xavfsiz.","a":false,"e":"Zararli dastur tarqatishning klassik usuli."},
+   {"s":"Yerga ulash odamni tok urishidan himoyalashga xizmat qiladi.","a":true,"e":"Korpusdagi xavfli potensial yerga oqib ketadi."},
+   {"s":"W = VA × PF formulasi aktiv va to‘liq quvvatni bog‘laydi.","a":true,"e":"Shuning uchun 1000 VA li UPS PF=0,6 da faqat 600 W beradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="14-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Nosozlik yuz berishidan oldin reja asosida bajariladigan xizmat qanday ataladi?","o":["Profilaktik","Tuzatuvchi","Avariyaviy","Kafolatli"],"a":0,"e":"Preventive maintenance."},
+   {"q":"Korpus ichidagi changni tozalashning to‘g‘ri usuli?","o":["Quvvatni uzib, siqilgan havo va antistatik cho‘tka bilan, ventilyatorni ushlab turib","Yoqilgan holda changyutgich bilan","Nam latta bilan platalarni artish","Og‘iz bilan puflash"],"a":0,"e":"Xavfsizlik va ESD qoidalari."},
+   {"q":"Lampali proyektorni o‘chirgandan keyin nima uchun darhol tokdan uzmaslik kerak?","o":["Ventilyator lampani sovutishi kerak","Tasvir saqlanib qolishi uchun","Masofaviy pult zaryadlanishi uchun","Filtr o‘zini tozalashi uchun"],"a":0,"e":"Sovutishsiz qizigan lampa umri qisqaradi."},
+   {"q":"Uzoq davom etadigan past kuchlanishdan qaysi qurilma himoyalaydi?","o":["Stabilizator (AVR) yoki line-interactive/online UPS","Oddiy uzaytirgich","Bluetooth adapter","USB-xab"],"a":0,"e":"Kuchlanishni me’yorga keltiradi."},
+   {"q":"Yuklama 400 W, zaxira 25%, PF = 0,8. Kerakli UPS quvvati taxminan?","o":["625 VA","400 VA","320 VA","500 VA"],"a":0,"e":"400 × 1,25 = 500 W; 500 / 0,8 = 625 VA."},
+   {"q":"UPS ning batareyali rozetkasiga qaysi qurilmani ulash tavsiya etilmaydi?","o":["Lazer printer","Monitor","Wi-Fi router","Tizim bloki"],"a":0,"e":"Termofiksator katta tok oladi."},
+   {"q":"Axborot xavfsizligining CIA uchligi qaysi?","o":["Maxfiylik, yaxlitlik, foydalanish imkoniyati","Kompyuter, internet, antivirus","Parol, PIN, barmoq izi","Nusxa, arxiv, bulut"],"a":0,"e":"Confidentiality, Integrity, Availability."},
+   {"q":"Barmoq izi qaysi autentifikatsiya omili turiga kiradi?","o":["Biometrik («o‘zingiz»)","Bilgan narsa","Ega bo‘lgan narsa","Hech qaysi"],"a":0,"e":"Inson tanasining xususiyati."},
+   {"q":"«3-2-1» qoidasi bo‘yicha qaysi variant to‘g‘ri?","o":["Noutbuk + tashqi disk + bulutdagi nusxa","Noutbuk diskidagi ikki papka","Bitta fleshkada uchta nusxa","Faqat bulutdagi nusxa"],"a":0,"e":"3 nusxa, 2 xil tashuvchi, 1 tasi boshqa joyda."},
+   {"q":"«Bankdan» kelgan SMS’da havola bor va karta ma’lumotlarini kiritish so‘ralgan. To‘g‘ri harakat?","o":["Havolaga o‘tmaslik, bankning rasmiy ilovasi yoki raqami orqali tekshirish","Tezda ma’lumotlarni kiritish","Havolani do‘stlarga yuborish","SMS kodni javob sifatida yuborish"],"a":0,"e":"Bu fishingning tipik belgisi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Texnik xizmat ko‘rsatishning qanday turlari bor?</summary><p>Profilaktik (rejali, nosozlikdan oldin), tuzatuvchi (nosozlikdan keyin), prognostik (holat ko‘rsatkichlari asosida oldindan rejalash).</p></details>
+    <details class="qa"><summary>Kompyuter va periferiyani tozalashning asosiy qoidalarini ayting.</summary><p>Quvvatni uzish; siqilgan havo va antistatik cho‘tka; ventilyatorni ushlab turish; ekranga mikrofibra, suyuqlik salfetkaga; agressiv kimyoviy vositalardan saqlanish.</p></details>
+    <details class="qa"><summary>Texnik vositalarni saqlash va ekspluatatsiya qilishda nimalarga e’tibor beriladi?</summary><p>Harorat va namlik, kondensat, ventilyatsiya, chang, proyektorni sovitib o‘chirish, kabellarga ehtiyotkorlik, ovqat va suyuqlikdan uzoqlik.</p></details>
+    <details class="qa"><summary>Elektr ta’minotidagi asosiy xavflarni sanang.</summary><p>Impulsli sakrash, kuchlanish pasayishi, uzoq oshib ketish, to‘liq uzilish, elektromagnit shovqin, yerga ulanmaganlik.</p></details>
+    <details class="qa"><summary>UPS ning uch turini solishtiring.</summary><p>Offline (standby) — arzon, uzilishda batareyaga o‘tadi; line-interactive — kuchlanishni avtotransformator bilan to‘g‘rilaydi; online — doim invertordan, o‘tish vaqti yo‘q, eng toza chiqish.</p></details>
+    <details class="qa"><summary>UPS quvvatini qanday tanlash kerak?</summary><p>Ulanadigan qurilmalar quvvatlarini jamlab, 20–30% zaxira qo‘shiladi; VA = W / PF; UPS ning W dagi quvvati ham yetarli bo‘lishi kerak; zaxira vaqti batareya energiyasiga bog‘liq.</p></details>
+    <details class="qa"><summary>Axborot xavfsizligining asosiy tamoyillari qaysilar?</summary><p>Maxfiylik, yaxlitlik va foydalanish imkoniyati (CIA).</p></details>
+    <details class="qa"><summary>Autentifikatsiya omillari va MFA ni tushuntiring.</summary><p>Bilgan narsa (parol), ega bo‘lgan narsa (telefon, kalit), o‘zingiz (biometrika). MFA — kamida ikki xil turdagi omildan foydalanish.</p></details>
+    <details class="qa"><summary>«3-2-1» zaxira nusxalash qoidasi nima?</summary><p>Kamida 3 nusxa, 2 xil turdagi tashuvchida, 1 tasi boshqa joyda (bulut yoki boshqa bino).</p></details>
+    <details class="qa"><summary>Ish joyida qanday tipik xavfsizlik zaifliklari uchraydi?</summary><p>Qulflanmagan ekran, ochiq yozilgan parol, noma’lum fleshka, printerda qolgan hujjat, router zavod paroli, ortiqcha yuklangan uzaytirgich.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy ofis uchun texnik vositalar majmuasini tanlash va texnik-iqtisodiy asoslash»</b> (8 soat). Bu darsga oid qismi — majmuaning xizmat ko‘rsatish, elektr himoyasi va axborot xavfsizligi bo‘yicha asoslanishi.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi ofis uchun texnik vositalar ro‘yxatini tuzing (kompyuterlar, periferiya, tarmoq, multimedia) va har biri uchun asosiy talablarni yozing.</li>
+    <li>Darsdagi konstruktor yordamida yillik profilaktika rejasini tuzing va mehnat sarfini hisoblang.</li>
+    <li>Elektr himoyasi sxemasini taklif qiling: qaysi qurilma UPS ga, qaysi biri filtrga ulanadi; UPS quvvati va zaxira vaqtini hisoblang.</li>
+    <li>Ofis uchun axborot xavfsizligi qoidalarini (kamida 10 band: parollar, MFA, zaxira, yangilanish, fleshkalar, Wi-Fi va boshqalar) ishlab chiqing.</li>
+    <li>Texnik-iqtisodiy asoslash: profilaktika va himoya xarajatlari bilan nosozlik yoki ma’lumot yo‘qotish xavfini shartli birliklarda solishtiring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Fakultet dekanati (8 ish joyi, 2 MFP, server shkafi)","Notarial idora (4 ish joyi, skaner, shaxsiy hujjatlar ko‘p)","Kichik buxgalteriya firmasi (6 ish joyi, tez-tez tok uzilishi)","Xususiy klinika qabulxonasi (3 ish joyi, bemorlar bazasi)","Dizayn studiyasi (5 kuchli ish stansiyasi, katta fayllar)","Maktab o‘qituvchilar xonasi (6 kompyuter, umumiy printer)","Turistik agentlik (4 noutbuk, mijozlar pasport ma’lumotlari)","Logistika kompaniyasi dispetcherlik xonasi (smenali ish)","Kafedra kompyuter sinfi (20 kompyuter, proyektor, interaktiv panel)","IT-startap ofisi (10 noutbuk, NAS, mehmon Wi-Fi)","Qishloqdagi kichik bank filiali (changli muhit, kuchlanish beqaror)","Universitet kutubxonasi (katalog kompyuterlari, skanerlash stansiyasi)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Texnik vositalar majmuasi va talablar asoslangan</td><td>1</td></tr>
+    <tr><td>Profilaktika rejasi va mehnat sarfi hisoblangan</td><td>1</td></tr>
+    <tr><td>Elektr himoyasi sxemasi va UPS hisobi to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Axborot xavfsizligi qoidalari to‘liq va amaliy</td><td>1</td></tr>
+    <tr><td>Texnik-iqtisodiy taqqoslash mantiqli</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Profilaktika</b>Rejali xizmat — eng arzon «ta’mir»; prognostika esa almashtirishni oldindan rejalaydi.</div>
+    <div><b>Tozalash</b>Quvvat uzilgan, siqilgan havo, mikrofibra, suyuqlik — salfetkaga.</div>
+    <div><b>Saqlash</b>Harorat, namlik, kondensat, ventilyatsiya — qo‘llanma bo‘yicha.</div>
+    <div><b>Elektr</b>Sakrash, pasayish, uzilish → filtr, AVR, UPS, yerga ulash.</div>
+    <div><b>UPS</b>VA = W × 1,25 / PF; zaxira — daqiqalar; lazer printer — batareyaga emas.</div>
+    <div><b>CIA</b>Maxfiylik, yaxlitlik, foydalanish imkoniyati.</div>
+    <div><b>Kirish</b>Kuchli parol + MFA + ekran qulfi + diskni shifrlash.</div>
+    <div><b>Nusxa</b>3-2-1 qoidasi va fishingga «yo‘q» — eng samarali odatlar.</div>
+  </div>
+</section>

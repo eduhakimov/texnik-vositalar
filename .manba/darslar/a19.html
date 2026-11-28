@@ -1,0 +1,351 @@
+<!--meta
+{
+  "lead": "Eng arzon ta’mir — qilinmagan ta’mir. Bugun texnik vositalarga <b>profilaktik xizmat</b> ko‘rsatasiz: Windows’da diskni tozalash, xotira nazorati, disklarni optimallashtirish, ishga tushirishni tartibga solish va zaxira nusxa; jismoniy tozalash — ekran, klaviatura, tizim bloki, proyektor filtri, printer. So‘ng «Profilaktika kalendari» konstruktorida kafedra kompyuter sinfi uchun yillik reja tuzib, uning vaqt sarfini hisoblaysiz.",
+  "goals": [
+    "profilaktik va tuzatuvchi (avariya) xizmat ko‘rsatishning farqini va iqtisodiy ma’nosini tushuntira olasiz",
+    "Disk Cleanup, Xotira nazorati (Storage Sense) va disklarni optimallashtirish vositalarini to‘g‘ri qo‘llay olasiz",
+    "ishga tushirishdagi dasturlar, yangilanishlar va antivirus holatini muntazam nazorat qila olasiz",
+    "3-2-1 qoidasi asosida zaxira nusxa olishni tashkil eta olasiz va tiklashni sinay olasiz",
+    "kompyuter, monitor, klaviatura, proyektor va printerni xavfsiz jismoniy tozalay olasiz (ESD qoidalari bilan)",
+    "texnik vositalar uchun profilaktika kalendari va xizmat ko‘rsatish jurnalini tuza olasiz"
+  ],
+  "z": "Oldini ol — ta’mirlama",
+  "pyto": "Jismoniy tozalashdan oldin uch qoida: <b>o‘chir → vilkani sug‘urib ol → zaryadsizlan</b> (korpusning bo‘yalmagan metall qismiga teging yoki antistatik bilaguzuk taqing). Ventilyatorni siqilgan havo bilan tozalaganda parragini barmoq bilan ushlab turing — aylanib ketmasin :ik-asbob:"
+}
+-->
+<div class="hook"><b class="q">Nega yangi kompyuter sinfi bir yilda «qarib» qoldi?</b><p>Kafedra yangi kompyuterlarni oldi. Bir yildan so‘ng: ventilyatorlar g‘uvillaydi, Windows 4 daqiqada yuklanadi, diskda joy qolmagan, proyektor tasviri xiralashgan, printer chiziqli chop etadi. Ularning hech biri «buzilmagan» — shunchaki hech kim ularga <b>qaramagan</b>. Chang, vaqtinchalik fayllar, keraksiz ishga tushish dasturlari va tozalanmagan filtrlar sekin-asta samaradorlikni «yeydi». Profilaktika — oyiga bir necha daqiqa; uning yo‘qligi esa — ta’mir xarajati va dars vaqtida to‘xtab qolgan uskuna.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Profilaktik xizmat (preventive maintenance)","d":"Nosozlik yuz berishidan oldin rejali ravishda bajariladigan ishlar: tozalash, tekshirish, yangilash, zaxira."},
+   {"t":"Tuzatuvchi xizmat (corrective)","d":"Nosozlik yuz bergandan keyingi ta’mir. Odatda qimmatroq va kutilmagan to‘xtashlar bilan."},
+   {"t":"ESD (elektrostatik razryad)","d":"Statik elektr tokining bir lahzalik razryadi. Sezilmasligi mumkin, lekin mikrosxemalarga zarar yetkazadi."},
+   {"t":"Xotira nazorati (Storage Sense)","d":"Windows funksiyasi: vaqtinchalik fayllar, savat va yuklanmalarni jadval bo‘yicha avtomatik tozalaydi."},
+   {"t":"TRIM / optimallashtirish","d":"SSD uchun: bo‘sh bloklar haqida diskka xabar berish. HDD uchun — defragmentatsiya. Windows buni jadval bo‘yicha o‘zi bajaradi."},
+   {"t":"3-2-1 qoidasi","d":"Ma’lumotning 3 nusxasi, 2 xil tashuvchida, ulardan 1 tasi boshqa joyda (masalan, bulutda)."},
+   {"t":"Termopasta","d":"Protsessor va radiator orasidagi issiqlik o‘tkazuvchi qatlam. Vaqt o‘tishi bilan quriydi va sovutish yomonlashadi."},
+   {"t":"Xizmat ko‘rsatish jurnali","d":"Har bir qurilma bo‘yicha bajarilgan profilaktika va ta’mir ishlarining sanasi, mazmuni va ijrochisi yoziladigan hujjat."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>14-ma’ruzada xizmat ko‘rsatish va xavfsizlik asoslarini ko‘rdingiz. Profilaktika ikki yo‘nalishda olib boriladi:</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-kompyuter: Dasturiy profilaktika</h4><ul>
+      <li>Yangilanishlar (Windows, drayverlar, dasturlar) va antivirus</li>
+      <li>Disk joyini tozalash va optimallashtirish</li>
+      <li>Ishga tushirishdagi dasturlarni nazorat qilish</li>
+      <li>Zaxira nusxa va uni tiklashni sinash</li>
+      <li>Holat monitoringi: SMART, Ishonchlilik monitori, batareya</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jismoniy profilaktika</h4><ul>
+      <li>Chang tozalash: ventilyatorlar, radiatorlar, filtrlar</li>
+      <li>Ekran, klaviatura, sichqonchani tozalash</li>
+      <li>Kabel va ulagichlarni ko‘zdan kechirish</li>
+      <li>Proyektor filtri, printer mexanizmi va sarf materiallari</li>
+      <li>Muhit: harorat, namlik, ventilyatsiya, kuchlanish himoyasi (UPS)</li></ul></div>
+  </div>
+  <div class="table-wrap"><div class="cap">19.1-jadval. Tozalash vositalari: mumkin va mumkin emas</div>
+  <table><thead><tr><th>Obyekt</th><th>Mumkin</th><th>Mumkin emas</th></tr></thead><tbody>
+    <tr><td>Monitor, noutbuk ekrani</td><td>Quruq yoki biroz namlangan mikrofibra; ekran uchun maxsus vosita (mato ustiga)</td><td>Ekranga to‘g‘ridan-to‘g‘ri purkash, ammiak/atseton, qog‘oz sochiq, qattiq bosish</td></tr>
+    <tr><td>Klaviatura, sichqoncha</td><td>Teskari ag‘darib silkitish, siqilgan havo, izopropil spirtli salfetka</td><td>Ko‘p suyuqlik, yoqilgan holda tozalash</td></tr>
+    <tr><td>Tizim bloki ichi</td><td>Siqilgan havo qisqa «puflab», ventilyatorni ushlab; antistatik bilaguzuk</td><td>Oddiy changyutgichni platalarga tegizish, suv, yoqilgan holda ochish</td></tr>
+    <tr><td>Proyektor filtri</td><td>Qo‘llanmaga ko‘ra: sovigandan keyin, yumshoq cho‘tka yoki changyutgich bilan filtrning o‘zini</td><td>Issiq proyektorni ochish, filtrni yuvib nam holda qo‘yish (agar qo‘llanmada ruxsat bo‘lmasa)</td></tr>
+    <tr><td>Lazer printer</td><td>Ishlab chiqaruvchi ko‘rsatmasi, quruq mato, toner uchun maxsus changyutgich</td><td>Oddiy changyutgich bilan to‘kilgan tonerni yig‘ish (mayda zarralar)</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"SSD ni har hafta uchinchi tomon dasturi bilan defragmentatsiya qilish foydali.","a":false,"e":"SSD uchun defragmentatsiya keraksiz va ortiqcha yozuvlar qiladi. Windows SSD ga TRIM yuboradi — jadval bo‘yicha o‘zi."},
+   {"s":"Monitor ekraniga tozalash suyuqligini to‘g‘ridan-to‘g‘ri purkash mumkin emas.","a":true,"e":"Suyuqlik ramka ichiga oqib tushishi mumkin. Avval matoni namlang."},
+   {"s":"Zaxira nusxa olingan bo‘lsa, uni tiklashni sinab ko‘rish shart emas.","a":false,"e":"Tiklanmaydigan zaxira — zaxira emas. Davriy sinov tiklash kerak."},
+   {"s":"Ventilyatorni siqilgan havo bilan tozalaganda parragini ushlab turish tavsiya etiladi.","a":true,"e":"Aks holda u o‘ta tez aylanib, podshipnikka zarar yetishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Laboratoriya ishi" data-sub="19.1-mavzu">
+  <h2>Texnik vositalarga profilaktik xizmat ko‘rsatish</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Kompyuter va ofis-ta’lim texnik vositalariga dasturiy va jismoniy profilaktik xizmat ko‘rsatish tartibini amalda o‘zlashtirish; xizmatdan oldingi va keyingi holatni o‘lchab solishtirish; profilaktika kalendari va xizmat ko‘rsatish jurnalini tuzish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><p>Windows 10/11 li kompyuter (administrator huquqi bilan); mikrofibra mato, siqilgan havo ballonchasi, izopropil spirtli salfetkalar, yumshoq cho‘tka, antistatik bilaguzuk, krestli otvertka (o‘qituvchi ruxsati bilan); tashqi disk yoki bulut xotira. Vositalar: <code>cleanmgr</code>, Xotira nazorati, <code>dfrgui</code>, Vazifalar dispetcheri, Windows Update, Windows Xavfsizligi, Fayllar tarixi / Windows Backup.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik.</b> Tizim blokini ochish, proyektor va printer ichki qismlarini tozalash — faqat o‘qituvchi nazoratida va o‘chirilgan, tarmoqdan uzilgan qurilmada. Quvvat bloki (PSU — Power Supply Unit) va monitor ichini <b>ochmang</b> — ularda o‘chirilgandan keyin ham xavfli kuchlanish saqlanishi mumkin. Lazer printerning termobloki ishdan keyin juda issiq bo‘ladi.</div>
+
+  <h3>Namunaviy topshiriq 1. «Oldin» holatini o‘lchash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Disk joyi</div><p>Explorer → <b>Bu kompyuter</b>: C: diskdagi bo‘sh joyni yozing. Batafsil: <b>Sozlamalar → Tizim → Xotira (Storage)</b> — toifalar bo‘yicha (vaqtinchalik fayllar, ilovalar, boshqa).</p></li>
+    <li><div class="st-title">Yuklanish vaqti</div><p>Kompyuterni qayta yoqib, quvvat tugmasidan ish stoli tayyor bo‘lgunicha vaqtni sekundomer bilan o‘lchang. Vazifalar dispetcheri (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) → <b>Ishga tushirish ilovalari (Startup apps)</b>: yoqilgan dasturlar soni va «Ishga tushirishga ta’siri» ustuni.</p></li>
+    <li><div class="st-title">Holat</div><p>Ishonchlilik monitori (<code>perfmon /rel</code>) indeksi, Windows Update holati (<b>Sozlamalar → Windows Update</b>), Windows Xavfsizligi (<b>Viruslar va tahdidlardan himoya</b>) — oxirgi tekshiruv sanasi. Hammasini «Oldin» ustuniga yozing.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Dasturiy profilaktika</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Disk tozalash">
+      <ol class="steps">
+        <li><div class="st-title">cleanmgr</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>cleanmgr</code> → C: → <b>Tizim fayllarini tozalash (Clean up system files)</b> (administrator huquqi so‘raladi) → yana C:.</p></li>
+        <li><div class="st-title">Nimalarni belgilash</div><p>Vaqtinchalik fayllar, Windows Update’ni tozalash, Yetkazib berishni optimallashtirish fayllari, Savat, Eskiz (thumbnail) keshi. <b>«Yuklanmalar» (Downloads)</b> — ehtiyot bo‘ling: u yerdagi shaxsiy fayllar ham o‘chadi.</p></li>
+        <li><div class="st-title">Avtomatlashtirish</div><p>Windows 11: <b>Sozlamalar → Tizim → Xotira → Xotira nazorati (Storage Sense)</b> — yoqing va jadvalni sozlang (masalan, har oy; savatdagi fayllarni 30 kundan keyin o‘chirish). Shu sahifadagi <b>Tozalash bo‘yicha tavsiyalar (Cleanup recommendations)</b>ni ko‘rib chiqing.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Optimallashtirish">
+      <ol class="steps">
+        <li><div class="st-title">dfrgui</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dfrgui</code>: har bir disk turi (Qattiq holatdagi disk / Qattiq disk drayveri), oxirgi ishga tushirish sanasi va holati.</p></li>
+        <li><div class="st-title">Jadval</div><p><b>Rejalashtirilgan optimallashtirish</b> «Yoqilgan» bo‘lsin (odatda haftalik). SSD uchun Windows TRIM yuboradi, HDD uchun defragmentatsiya qiladi — qo‘lda aralashish shart emas.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Ishga tushirish">
+      <ol class="steps">
+        <li><div class="st-title">Ro‘yxat</div><p>Vazifalar dispetcheri → <b>Ishga tushirish ilovalari</b> (Windows 10’da «Автозагрузка / Startup» yorlig‘i). Yuqori ta’sirli va kundalik kerak bo‘lmagan dasturlarni (o‘yin launcherlari, yangilash yordamchilari) <b>O‘chirish</b>.</p></li>
+        <li><div class="st-title">Nima tegilmaydi</div><p>Antivirus, ovoz/sensorli panel drayveri yordamchilari, bulut sinxronizatsiyasi (agar ishlatilsa). Nomini bilmasangiz — avval nashriyotchisini qidiring.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Yangilanish va himoya">
+      <ol class="steps">
+        <li><div class="st-title">Windows Update</div><p><b>Sozlamalar → Windows Update → Yangilanishlarni tekshirish</b>; <b>Yangilanishlar tarixi</b>da muvaffaqiyatsiz o‘rnatishlar bormi?</p></li>
+        <li><div class="st-title">Windows Xavfsizligi</div><p><b>Viruslar va tahdidlardan himoya → Himoya yangilanishlari → Yangilanishlarni tekshirish</b>, so‘ng <b>Tezkor tekshiruv</b>.</p></li>
+        <li><div class="st-title">Tiklash nuqtasi</div><p>Katta o‘zgarishlardan oldin: <code>SystemPropertiesProtection</code> → <b>Yaratish</b>.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Zaxira nusxa">
+      <ol class="steps">
+        <li><div class="st-title">3-2-1</div><p>Asl fayllar (1) + tashqi disk (2) + bulut (3, boshqa joyda). Windows’da: <b>Boshqaruv paneli → Fayllar tarixi (File History)</b> — tashqi diskka avtomatik nusxa; Windows 11’da <b>Windows Backup</b> ilovasi papkalarni OneDrive ga zaxiralaydi.</p></li>
+        <li><div class="st-title">Tiklashni sinang</div><p>Sinov faylini o‘chiring va zaxiradan tiklang (Fayllar tarixi → <b>Shaxsiy fayllarni tiklash</b>). Tiklash ishlamasa — zaxira yo‘q deb hisoblang.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Namunaviy topshiriq 3. Jismoniy profilaktika</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tayyorgarlik</div><p>Kompyuterni Windows orqali o‘chiring, vilkani rozetkadan sug‘urib oling, quvvat tugmasini bir necha soniya bosib turing (qoldiq zaryad). Antistatik bilaguzukni korpusning bo‘yalmagan metall qismiga ulang yoki vaqti-vaqti bilan unga teging. Ishni gilam ustida emas, stolda bajaring.</p></li>
+    <li><div class="st-title">Tashqi qism</div><p>Ekran — quruq mikrofibra, keyin biroz namlangan mato (suyuqlik matoga purkaladi). Klaviatura — teskari ag‘darib yengil silkitish, tugmalar orasini siqilgan havo bilan; ustini spirtli salfetka bilan artish. Sichqoncha sensori atrofi — quruq paxta tayoqcha.</p></li>
+    <li><div class="st-title">Tizim bloki ichi (o‘qituvchi bilan)</div><p>Yon qopqoqni oching. Siqilgan havo ballonchasini tik ushlab, qisqa «puflash» bilan: protsessor radiatori, videokarta, korpus ventilyatorlari, quvvat bloki panjarasi (tashqi tomondan). Ventilyator parragini barmoq bilan ushlang. Chang filtrlari (old/past panel) — olib, cho‘tka bilan tozalang.</p></li>
+    <li><div class="st-title">Ulagichlar va kabellar</div><p>Kabellarning siqilgan, singan, qizib qoraygan joylari yo‘qligini tekshiring; ortiqcha kabellarni bog‘lang — havo oqimi yaxshilanadi. Uzaytirgich va kuchlanish himoyasi (UPS/filtr) indikatorlariga qarang.</p></li>
+    <li><div class="st-title">Proyektor va printer</div><p>Proyektor: to‘liq sovigandan keyin havo filtrini qo‘llanmadagidek tozalang, menyudan lampa/manba ish soati va filtr ogohlantirishini yozib oling. Purkagichli printer: <b>Chop etish sozlamalari → Xizmat ko‘rsatish (Maintenance)</b> → soplolarni tekshirish (nozzle check); kerak bo‘lsa — kallakni tozalash. Lazer printer: kartrij atrofidagi qog‘oz changini quruq mato bilan.</p></li>
+    <li><div class="st-title">«Keyin» holatini o‘lchang</div><p>Bo‘sh joy, yuklanish vaqti, ishga tushirishdagi dasturlar soni, ventilyator shovqini (sub’ektiv: past/o‘rta/baland) — «Keyin» ustuniga.</p></li>
+  </ol>
+
+  <h3>Laboratoriya konstruktori: «Profilaktika kalendari»</h3>
+  <p><b>Vaziyat:</b> kafedraning 15 o‘rinli kompyuter sinfi (kompyuterlar, proyektor, purkagichli rangli printer, UPS). Har bir ish uchun eng mos davriylikni tanlang va <b>«Tekshirish»</b>ni bosing. So‘ng <b>«Kalendar yaratish»</b> — reja jadvali va yillik vaqt sarfi hisoblanadi. Maqsad: <b>kamida 13/15 to‘g‘ri</b>.</p>
+  <div class="card" id="a19-cal">
+    <style>
+      #a19-cal .a19-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line)}
+      @media (max-width:700px){#a19-cal .a19-row{grid-template-columns:1fr}}
+      #a19-cal .a19-t{font-size:.88rem}
+      #a19-cal .a19-t small{display:block;color:var(--muted);font-size:.76rem}
+      #a19-cal .a19-seg{display:flex;flex-wrap:wrap;gap:4px}
+      #a19-cal .a19-seg button{padding:4px 8px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .74rem var(--f-body);cursor:pointer}
+      #a19-cal .a19-seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #a19-cal .a19-row.r{background:rgba(52,211,153,.10)} #a19-cal .a19-row.x{background:rgba(251,113,133,.10)}
+      #a19-cal .a19-e{grid-column:1/-1;font-size:.8rem;color:var(--text-2)}
+      #a19-cal .a19-res{font:800 1.1rem var(--f-display);margin-top:10px}
+      #a19-cal .a19-out table{width:100%;font-size:.84rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kalendar: Kompyuter sinfi — yillik profilaktika rejasi</h4>
+    <div id="a19-list"></div>
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+      <button class="btn sm primary" type="button" id="a19-chk">:ik-tekshir: Tekshirish</button>
+      <button class="btn sm" type="button" id="a19-mk">:ik-kalendar: Kalendar yaratish</button>
+      <button class="btn sm" type="button" id="a19-clr">:ik-takror: Tozalash</button>
+    </div>
+    <div class="a19-res" id="a19-res"></div>
+    <div class="a19-out" id="a19-out"></div>
+  </div>
+  <script>
+  (function(){
+    var W=document.getElementById('a19-cal'); if(!W) return;
+    var F=[['kun','Har kuni',250],['hafta','Haftalik',52],['oy','Oylik',12],['chorak','3 oyda',4],['yil','Yiliga',1]];
+    var T=[
+      ['Ish oxirida kompyuter va proyektorni to‘g‘ri o‘chirish, UPS indikatorini ko‘rish',5,['kun'],'Har kuni: proyektor sovish rejimini tugatishi, UPS ogohlantirishlari — darhol ko‘rinadi.','r'],
+      ['Muhim fayllarni zaxiralash (avtomatik — tashqi disk/bulut), natijani tekshirish',5,['kun','hafta'],'O‘zgaruvchan ma’lumotlar uchun kundalik yoki kamida haftalik.','r'],
+      ['Ekran va klaviaturalarni mikrofibra va spirtli salfetka bilan artish',2,['hafta','oy'],'Ko‘p kishi ishlatadigan sinfda — haftalik (gigiyena ham).','p'],
+      ['Windows Update va antivirus holatini tekshirish',2,['hafta'],'O‘rnatish avtomatik, lekin xatolar va to‘xtab qolgan yangilanishlarni haftada bir ko‘rish kerak.','p'],
+      ['Purkagichli printerda sinov sahifasi / soplo tekshiruvi',5,['hafta','oy'],'Uzoq ishlatilmagan purkagichli printerda siyoh qurib qolishi mumkin — muntazam chop etish foydali.','r'],
+      ['Disk tozalash (cleanmgr / Xotira nazorati natijasini ko‘rish)',5,['oy'],'Oyiga bir marta yetarli; Xotira nazorati qolganini avtomatik qiladi.','p'],
+      ['SMART holati va Ishonchlilik monitorini ko‘rib chiqish',3,['oy','chorak'],'Disk nosozligini erta sezish uchun oyiga yoki kamida chorakda.','p'],
+      ['Proyektor havo filtrini tozalash va manba ish soatini yozish',15,['oy','chorak'],'Changli muhitda va ko‘p ishlatilganda tez-tez; aniq davr — qo‘llanma bo‘yicha.','r'],
+      ['Kabellar, vilkalar, uzaytirgichlarni ko‘zdan kechirish',20,['oy','chorak'],'Shikastlangan kabel — yong‘in xavfi. Oy yoki chorakda.','r'],
+      ['Ishga tushirishdagi dasturlar va o‘rnatilgan dasturlar ro‘yxatini tartibga solish',5,['oy','chorak'],'Sinf kompyuterlarida talabalar «qo‘shib ketgan» dasturlar to‘planadi.','p'],
+      ['Zaxiradan tiklashni sinab ko‘rish (test restore)',30,['chorak','yil'],'Kamida yiliga, yaxshisi chorakda — zaxira haqiqatan ishlashini isbotlash.','r'],
+      ['Tizim bloki ichini chang tozalash (siqilgan havo)',20,['chorak','yil'],'Changli xonada 3–6 oyda, toza xonada yiliga.','p'],
+      ['UPS batareyasini sinash (o‘z-o‘zini tekshirish)',10,['chorak','yil'],'Batareya «sezdirmasdan» eskiradi; qo‘llanma bo‘yicha davriy test.','r'],
+      ['Noutbuklar uchun batareya hisoboti (powercfg /batteryreport)',3,['chorak','yil'],'Eskirish sekin jarayon — chorak yoki yarim yilda yetarli.','n'],
+      ['Inventarizatsiya va texnik pasportni yangilash; termopastani tekshirish/almashtirish rejasi',240,['yil'],'Yillik audit: qurilmalar ro‘yxati, holati, keyingi yil uchun xarid/ta’mir rejasi.','r']
+    ];
+    var ch={};
+    function render(){
+      var h=''; T.forEach(function(t,i){ h+='<div class="a19-row" data-i="'+i+'"><div class="a19-t">'+(i+1)+'. '+t[0]+'<small>~'+t[1]+' daqiqa '+({p:'(har bir kompyuter uchun)',r:'(butun sinf yoki bitta qurilma uchun)',n:'(har bir noutbuk uchun)'}[t[4]])+'</small></div><div class="a19-seg">'+F.map(function(f){return '<button type="button" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div><div class="a19-e"></div></div>'; });
+      document.getElementById('a19-list').innerHTML=h;
+    }
+    W.addEventListener('click',function(e){ var b=e.target.closest('.a19-seg button'); if(!b) return; var r=b.closest('.a19-row'); ch[r.dataset.i]=b.dataset.f;
+      r.querySelectorAll('.a19-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); });
+    document.getElementById('a19-chk').addEventListener('click',function(){
+      var ok=0; W.querySelectorAll('.a19-row').forEach(function(r){ var t=T[+r.dataset.i], v=ch[r.dataset.i], e=r.querySelector('.a19-e');
+        if(!v){ r.className='a19-row x'; e.innerHTML=':ik-savol: Tanlanmagan.'; return; }
+        if(t[2].indexOf(v)>=0){ ok++; r.className='a19-row r'; e.innerHTML=':ik-ok: '+t[3]; }
+        else { r.className='a19-row x'; e.innerHTML=':ik-yoq: Mos emas. '+t[3]; } });
+      var s=document.getElementById('a19-res'); s.innerHTML=(ok>=13?':ik-kubok: ':'')+'To‘g‘ri: '+ok+' / '+T.length+(ok>=13?' — reja tayyor!':' — 13+ kerak.'); s.style.color=ok>=13?'var(--ok)':'var(--warn)';
+    });
+    document.getElementById('a19-mk').addEventListener('click',function(){
+      var o=document.getElementById('a19-out'), n=15, rows='', tot=0, miss=0;
+      F.forEach(function(f){ var list=T.map(function(t,i){return [t,i];}).filter(function(x){return ch[x[1]]===f[0];});
+        if(!list.length) return;
+        list.forEach(function(x,k){ var t=x[0]; var per={p:n,r:1,n:5}[t[4]];
+          var min=t[1]*per*f[2]; tot+=min;
+          rows+='<tr><td>'+(k===0?'<b>'+f[1]+'</b>':'')+'</td><td>'+t[0]+'</td><td>'+per+'</td><td>'+Math.round(min/60*10)/10+'</td></tr>'; }); });
+      T.forEach(function(t,i){ if(!ch[i]) miss++; });
+      if(!rows){ o.innerHTML='<p>Avval davriyliklarni tanlang.</p>'; return; }
+      o.innerHTML='<div class="table-wrap" style="margin-top:10px"><div class="cap">Profilaktika kalendari (taxminiy: 15 kompyuter, 1 proyektor, 1 printer, 1 UPS, 5 noutbuk; 250 ish kuni)</div><table><thead><tr><th>Davriylik</th><th>Ish</th><th>Obyektlar soni</th><th>Yiliga, soat</th></tr></thead><tbody>'+rows+'</tbody></table></div><p><b>Jami: ~'+Math.round(tot/60)+' soat/yil</b> (≈ '+Math.round(tot/60/12*10)/10+' soat/oy).'+(miss?' <i>'+miss+' ta ish rejaga kiritilmagan.</i>':'')+' Bu raqamni hisobotda «profilaktikaga ketadigan ish vaqti» sifatida ishlating va bitta jiddiy nosozlikning narxi (ta’mir + dars to‘xtashi) bilan solishtiring.</p>';
+    });
+    document.getElementById('a19-clr').addEventListener('click',function(){ ch={}; render(); document.getElementById('a19-res').innerHTML=''; document.getElementById('a19-out').innerHTML=''; });
+    render();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Changyutgich va plata","task":"<p>Talaba tizim bloki ichini uy changyutgichining cho‘tkasi bilan, platalarga tegizib tozalamoqchi.</p>","predict":{"q":"Asosiy xavf?","o":["Hech qanday xavf yo‘q","Statik razryad va mayda detallarni so‘rib olish/sindirish","Faqat shovqin","Windows o‘chib qoladi"],"a":1},"result":"Statik zaryad va mexanik shikast xavfi.","why":"Plastmassa cho‘tka va havo oqimi statik zaryad hosil qiladi; kuchli so‘rish jumperlar va mayda qismlarni uzib olishi mumkin.","more":"Siqilgan havo + antistatik bilaguzuk; changyutgichni faqat tashqi panjara va filtrlar uchun, platalarga tegizmasdan."},
+   {"t":"Disk tozalash va «Yuklanmalar»","task":"<p>Disk tozalashda barcha belgilar, jumladan <b>Yuklanmalar (Downloads)</b> ham belgilandi.</p>","predict":{"q":"Nima bo‘ladi?","o":["Faqat vaqtinchalik fayllar o‘chadi","Yuklanmalar papkasidagi shaxsiy fayllar ham o‘chadi","Hech narsa o‘chmaydi","Windows qayta o‘rnatiladi"],"a":1},"result":"Yuklanmalar papkasi tozalanadi.","why":"Bu toifa — haqiqiy foydalanuvchi fayllari (o‘rnatgichlar, PDF, rasmlar).","more":"Yuklanmalarni avval ko‘rib chiqing; kerakli fayllarni Hujjatlarga ko‘chiring."},
+   {"t":"Zaxira bor, tiklash yo‘q","task":"<p>Kafedra 2 yil davomida har kuni tashqi diskka zaxira oldi. Kunlarning birida asosiy disk ishdan chiqdi.</p>","predict":{"q":"Eng katta xavf qayerda?","o":["Hech qanday xavf yo‘q","Zaxira hech qachon sinalmagan — u buzilgan yoki to‘liq bo‘lmasligi mumkin","Tashqi disk juda katta","Internet sekin"],"a":1},"result":"Ma’lum bo‘ldiki, so‘nggi 5 oyda zaxira xato bilan to‘xtab qolgan, hech kim ogohlantirishni ko‘rmagan.","why":"Zaxira jarayonini va tiklashni muntazam tekshirmaslik — eng keng tarqalgan xato.","more":"Haftalik: zaxira hisobotini ko‘rish; chorakda: sinov tiklash."},
+   {"t":"SSD va defragmentatsiya","task":"<p><code>dfrgui</code> oynasida C: disk turi «Qattiq holatdagi disk», holati «OK (oxirgi ishga tushirish: 5 kun oldin)».</p>","predict":{"q":"Qo‘shimcha nima qilish kerak?","o":["Uchinchi tomon dasturi bilan har kuni defragmentatsiya","Hech narsa — Windows TRIM ni jadval bo‘yicha bajaryapti","Diskni formatlash","SSD ni HDD ga almashtirish"],"a":1},"result":"Hammasi joyida.","why":"Windows SSD ni avtomatik «optimallashtiradi» (TRIM), defragmentatsiya qilmaydi.","more":"Jadval yoqilganini va holat «OK»ekanini tekshirish kifoya."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: 1–4 sahifada avtomatik tekshiriladi, 5–7 — haqiqiy qurilmalarda.</p>
+
+  <h3>1-topshiriq. Kalendar 13+</h3>
+  <p>Konstruktorda kamida 13/15 to‘g‘ri tanlang va «Kalendar yaratish» natijasini (jadval va yillik soatlar) hisobotga qo‘shing. <span class="xp">+15 XP</span></p>
+
+  <h3>2-topshiriq. Jismoniy tozalash tartibi</h3>
+  <div class="w-order" data-title="Qadamlarni tartiblang" data-desc="Tizim blokini ichidan tozalash."><script type="application/json">
+  ["Ochiq fayllarni saqlab, Windows orqali o‘chirish","Vilkani rozetkadan sug‘urib, quvvat tugmasini bosib turish","Antistatik bilaguzukni korpus metalliga ulash","Yon qopqoqni ochish va chang manbalarini ko‘zdan kechirish","Ventilyatorlarni ushlab turib, siqilgan havo bilan tozalash","Chang filtrlarini olib tozalash va joyiga qo‘yish","Qopqoqni yopib, yoqish va ventilyatorlar ishlashini tekshirish","Ishni xizmat ko‘rsatish jurnaliga yozish"]
+  </script></div>
+
+  <h3>3-topshiriq. Vosita va vazifa</h3>
+  <div class="w-match" data-title="Juftlang"><script type="application/json">
+  [["cleanmgr","Vaqtinchalik va yangilanish fayllarini tozalash"],
+   ["Xotira nazorati","Tozalashni jadval bo‘yicha avtomatlashtirish"],
+   ["dfrgui","SSD uchun TRIM, HDD uchun defragmentatsiya jadvali"],
+   ["Ishga tushirish ilovalari","Yuklanishni sekinlatuvchi dasturlarni o‘chirish"],
+   ["Fayllar tarixi","Shaxsiy fayllarni tashqi diskka avtomatik zaxiralash"],
+   ["Antistatik bilaguzuk","Elektrostatik razryaddan himoya"],
+   ["Mikrofibra mato","Ekranni tirnamasdan tozalash"]]
+  </script></div>
+
+  <h3>4-topshiriq. To‘g‘ri qaror</h3>
+  <div class="w-quiz" data-title="Vaziyatli savollar"><script type="application/json">
+  [{"q":"Klaviaturaga choy to‘kildi (noutbuk). Birinchi harakat?","o":["Darhol o‘chirish, quvvatdan uzish, suyuqlik oqib chiqishi uchun teskari qo‘yish","Fen bilan quritish, ishlashda davom etish","Ustidan artib, yoqilgan holda qoldirish","Klaviaturani sovuq suv bilan yuvish"],"a":0,"e":"Tok o‘tayotgan platadagi suyuqlik qisqa tutashuvga olib keladi. Avval quvvatni uzish, keyin quritish va servis."},
+   {"q":"Proyektor «filtrni tozalang» xabarini ko‘rsatmoqda va tasvir xiralashgan. Nima qilasiz?","o":["Proyektor sovigach, qo‘llanma bo‘yicha filtrni tozalab, hisoblagichni nolga tushirish","Xabarni e’tiborsiz qoldirish","Ishlab turgan proyektordan filtrni sug‘urib olish","Filtrni butunlay olib tashlash"],"a":0,"e":"Tiqilgan filtr qizishga va manba resursining tez tugashiga olib keladi."},
+   {"q":"Sinf kompyuterlari 4 daqiqada yuklanmoqda; ishga tushirishda 17 ta dastur. Eng tez va xavfsiz chora?","o":["Keraksiz yuqori ta’sirli dasturlarni ishga tushirishdan o‘chirish","Barcha xizmatlarni o‘chirish","Windows’ni har hafta qayta o‘rnatish","Antivirusni o‘chirish"],"a":0,"e":"Ishga tushirishni tartibga solish yuklanishni sezilarli tezlashtiradi va xavfsiz."},
+   {"q":"Lazer printerda toner to‘kildi. Uni qanday tozalaysiz?","o":["Quruq mato yoki toner uchun maxsus changyutgich bilan","Oddiy uy changyutgichi bilan","Issiq suv bilan yuvib","Siqilgan havo bilan xona bo‘ylab puflab"],"a":0,"e":"Toner zarralari juda mayda: oddiy changyutgich filtridan o‘tib havoga chiqadi."}]
+  </script></div>
+
+  <h3>5-topshiriq. «Oldin — keyin» o‘lchovi</h3>
+  <p>Namunaviy topshiriqlar 1–3 ni o‘z kompyuteringizda (yoki laboratoriya kompyuterida) bajarib, jadvalni to‘ldiring: bo‘sh joy (GB), yuklanish vaqti (s), ishga tushirishdagi dasturlar soni, barqarorlik indeksi, ventilyator shovqini. Farqni foizda hisoblang. <span class="xp">+15 XP</span></p>
+
+  <h3>6-topshiriq. Zaxira va tiklash</h3>
+  <ul class="checklist">
+    <li data-pts="2">Fayllar tarixi yoki Windows Backup yoqildi; zaxira manzili va jadvali skrinshoti</li>
+    <li data-pts="2">Sinov fayli o‘chirildi va zaxiradan tiklandi (skrinshot)</li>
+    <li data-pts="1">3-2-1 qoidasi bo‘yicha o‘z ma’lumotlaringiz uchun sxema chizildi</li>
+    <li data-pts="1">Xotira nazorati yoqilgan va jadvali sozlangan</li>
+  </ul>
+
+  <h3>7-topshiriq. Periferiya profilaktikasi (jihoz bo‘lsa)</h3>
+  <p>Laboratoriya proyektori yoki printeri uchun: menyudan manba/lampa ish soati va filtr holatini yozing, purkagichli printerda soplo tekshiruvi sahifasini chop eting (yoki lazer printerda sinov sahifasi), natijani rasmga oling. Qurilma qo‘llanmasidan (ishlab chiqaruvchi sayti) profilaktika davriyligini toping va havolasini yozing.</p>
+</section>
+
+<section class="sec" data-toc="Bajarish tartibi va hisobot" data-sub="Hisobot">
+  <h2>Bajarish tartibi va hisobot shakli</h2>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Ish bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Qurilmalar holatini «oldin» o‘lchash va yozib olish","Tiklash nuqtasi va zaxira nusxani tekshirish","Dasturiy profilaktika: tozalash, optimallashtirish, ishga tushirish, yangilanishlar","Jismoniy profilaktika: xavfsizlik choralari bilan tozalash","«Keyin» holatini o‘lchash va solishtirish","Profilaktika kalendarini tuzish","Xizmat ko‘rsatish jurnaliga yozish va hisobot tayyorlash"]
+  </script></div>
+  <p><b>Hisobot</b> fayli: <code>Lab19_Familiya_Guruh.pdf</code>. Tarkibi:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul, obyektlar ro‘yxati (kompyuter, periferiya) va ishlatilgan vositalar</li>
+    <li data-pts="2">«Oldin — keyin» jadvali va foizli farq</li>
+    <li data-pts="2">Dasturiy profilaktika skrinshotlari (cleanmgr, Xotira nazorati, dfrgui, ishga tushirish, Windows Update)</li>
+    <li data-pts="2">Jismoniy tozalash fotolari va xavfsizlik choralari tavsifi</li>
+    <li data-pts="2">Profilaktika kalendari (konstruktordan) va yillik vaqt sarfi</li>
+    <li data-pts="1">Xizmat ko‘rsatish jurnali namunasi (sana, qurilma, ish, ijrochi, izoh)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Yoqilgan kompyuterni ichidan tozalash</td><td>Qisqa tutashuv, shikast</td><td>O‘chirish, vilkani sug‘urish, zaryadsizlanish</td></tr>
+    <tr><td>Ekranga suyuqlik purkash</td><td>Suyuqlik matritsaga oqadi, dog‘lar</td><td>Suyuqlik — matoga, keyin ekranga</td></tr>
+    <tr><td>Ventilyatorni ushlamasdan havo puflash</td><td>Podshipnik shikasti</td><td>Parrakni barmoq bilan ushlab turish</td></tr>
+    <tr><td>SSD ni qo‘lda defragmentatsiya qilish</td><td>Ortiqcha yozuv, foyda yo‘q</td><td>Windows jadvaliga ishonish (TRIM)</td></tr>
+    <tr><td>«Tezlatgich» va «tozalovchi» noma’lum dasturlar</td><td>Reklama, zararli dastur, buzilgan sozlamalar</td><td>Windows’ning o‘rnatilgan vositalari</td></tr>
+    <tr><td>Zaxiraning tiklanishini sinamaslik</td><td>Kerakli paytda zaxira yaroqsiz</td><td>Chorakda sinov tiklash</td></tr>
+    <tr><td>Profilaktikani yozib bormaslik</td><td>Nima, qachon qilinganini hech kim bilmaydi</td><td>Xizmat ko‘rsatish jurnali</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Bir kunlik texnik kun» rejasi</h3>
+    <p>Kafedra sizga shanba kuni 4 soat berdi: 15 ta kompyuter, 1 proyektor, 1 printer, 1 UPS. Ish ketma-ketligini shunday tuzingki, <b>xavfsiz</b>, <b>ma’lumot yo‘qotmasdan</b> va <b>vaqtni tejab</b> bajarilsin (masalan, uzoq davom etadigan avtomatik jarayonlar boshqa ishlar bilan parallel ketsin). <span class="xp">+50 XP</span></p>
+    <div class="w-order" data-title="Texnik kun ketma-ketligi"><script type="application/json">
+    ["Barcha kompyuterlarda zaxira holatini tekshirish va tiklash nuqtasi yaratish","Barcha kompyuterlarda Windows Update va antivirus tekshiruvini ishga tushirish (fonda ishlaydi)","Shu vaqtda proyektor va printerga jismoniy xizmat: filtr, soplo tekshiruvi, tozalash","Yangilanishlar tugagach, kompyuterlarni o‘chirib, tizim bloklarini chang tozalash","Kompyuterlarni yoqib, disk tozalash va ishga tushirish ilovalarini tartibga solish","UPS testini o‘tkazish va kabellarni ko‘zdan kechirish","Har bir qurilmani sinab ko‘rish va xizmat ko‘rsatish jurnalini to‘ldirish"]
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Profilaktik xizmatning asosiy maqsadi?","o":["Nosozlikni yuz berishidan oldin oldini olish","Faqat buzilgan qurilmani ta’mirlash","Qurilmani tezroq almashtirish","Kafolatni bekor qilish"],"a":0,"e":"Rejali ishlar kutilmagan to‘xtash va qimmat ta’mir ehtimolini kamaytiradi."},
+   {"q":"Tizim fayllari ham tozalanishi uchun Disk tozalashda qaysi tugma bosiladi?","o":["Tizim fayllarini tozalash","Ko‘proq parametrlar","Formatlash","Optimallashtirish"],"a":0,"e":"Bu tugma Windows Update qoldiqlari kabi tizim fayllarini ham ro‘yxatga qo‘shadi."},
+   {"q":"3-2-1 qoidasidagi «1» nimani bildiradi?","o":["Bir nusxa boshqa joyda (masalan, bulutda) saqlanadi","Bitta fayl","Bir kunda bir marta","Bitta parol"],"a":0,"e":"Yong‘in yoki o‘g‘irlikda ham ma’lumot saqlanib qolishi uchun."},
+   {"q":"Tizim bloki ichini tozalashda ESD dan qanday himoyalanasiz?","o":["Antistatik bilaguzuk yoki korpus metalliga muntazam tegish","Rezina qo‘lqopsiz ishlash","Gilam ustida ishlash","Kompyuterni yoqilgan holda qoldirish"],"a":0,"e":"Tana va korpus potensialini tenglashtirish razryad xavfini kamaytiradi."},
+   {"q":"SSD uchun Windows avtomatik ravishda nima qiladi?","o":["TRIM (optimallashtirish)","Defragmentatsiya","Formatlash","Past darajali formatlash"],"a":0,"e":"dfrgui SSD ni «optimallashtiradi» — ya’ni TRIM yuboradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Profilaktik va tuzatuvchi xizmatning farqi nimada?</summary><p>Profilaktik — rejali, nosozlikdan oldin; tuzatuvchi — nosozlik yuz bergandan keyin. Profilaktika arzonroq va to‘xtashlarni kamaytiradi.</p></details>
+    <details class="qa"><summary>Windows’dagi dasturiy profilaktika vositalarini sanang.</summary><p>Disk tozalash (cleanmgr), Xotira nazorati, Disklarni optimallashtirish (dfrgui), Vazifalar dispetcheridagi ishga tushirish ilovalari, Windows Update, Windows Xavfsizligi, tiklash nuqtasi, Fayllar tarixi / Windows Backup.</p></details>
+    <details class="qa"><summary>Nima uchun SSD ni defragmentatsiya qilish kerak emas?</summary><p>SSD da ma’lumotga murojaat vaqti joylashuvga bog‘liq emas; defragmentatsiya faqat ortiqcha yozuv qiladi. Windows SSD ga TRIM yuboradi.</p></details>
+    <details class="qa"><summary>Jismoniy tozalashdagi asosiy xavfsizlik qoidalari qaysilar?</summary><p>O‘chirish va tarmoqdan uzish, qoldiq zaryadni ketkazish, ESD himoyasi, suyuqlikni matoga surtish, ventilyatorni ushlash, quvvat bloki va monitor ichini ochmaslik.</p></details>
+    <details class="qa"><summary>3-2-1 qoidasini tushuntiring.</summary><p>Ma’lumotning 3 nusxasi, 2 xil tashuvchida, 1 tasi boshqa joyda. Qo‘shimcha: zaxirani muntazam sinab tiklash.</p></details>
+    <details class="qa"><summary>Proyektorga qanday profilaktika kerak?</summary><p>Havo filtrini qo‘llanma bo‘yicha tozalash, ventilyatsiya teshiklarini to‘smaslik, sovish rejimini kutib o‘chirish, manba ish soatini kuzatish, linzani maxsus mato bilan tozalash.</p></details>
+    <details class="qa"><summary>Purkagichli printer uzoq ishlatilmasa nima bo‘ladi va qanday oldi olinadi?</summary><p>Soplolarda siyoh qurib, chiziqli yoki rangsiz chop bo‘ladi. Muntazam (masalan, haftalik) sinov sahifasi va zarur bo‘lsa kallakni tozalash.</p></details>
+    <details class="qa"><summary>Xizmat ko‘rsatish jurnalida nimalar yoziladi?</summary><p>Sana, qurilma (inventar raqami), bajarilgan ish, sarflangan material, aniqlangan muammolar, ijrochi va keyingi rejalangan sana.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy ofis uchun texnik vositalar majmuasini tanlash va texnik-iqtisodiy asoslash»</b> (8 soat). Bu laboratoriya ishi bilan bog‘liq qismi — <b>majmuaning ekspluatatsiya va profilaktika xarajatlari</b>. Variantingizdagi ofis uchun texnik vositalar ro‘yxatini tuzing, har biriga profilaktika kalendari, sarf materiallari va yillik ish vaqti sarfini hisoblang; «profilaktika xarajati — kutilgan ta’mir va to‘xtash xarajati» taqqoslovini qiling. Narxlarni joriy rasmiy manbalardan (do‘kon, ishlab chiqaruvchi) sana bilan oling.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Kichik buxgalteriya (3 kompyuter, MFP, UPS, router).","Notarial idora (4 kompyuter, hujjat skaneri, lazer printer, seyf-server).","Maktab kompyuter sinfi (16 kompyuter, proyektor, interaktiv doska).","Til o‘quv markazi (6 noutbuk, 2 proyektor, audio tizim).","Dizayn studiyasi (3 ish stansiyasi, katta formatli printer, grafik planshetlar).","Poliklinika registraturasi (5 kompyuter, termoprinter, shtrix-kod skaneri).","Bank filiali mijozlar zali (displeylar, navbat terminali, chek printerlari).","Universitet dekanati (8 kompyuter, 2 MFP, videokonferensiya to‘plami).","Kichik IT kompaniya (10 noutbuk, server shkafi, Wi‑Fi tizimi).","Kutubxona o‘quv zali (12 kompyuter, skaner, nusxa ko‘chirish apparati).","Mehmonxona qabulxonasi (3 kompyuter, karta yozuvchi, printer, kamera monitori).","Uy ofisi — frilanser (noutbuk, monitor, MFP, tashqi disk, UPS)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Texnik vositalar ro‘yxati va tanlov asoslari</td><td>1</td></tr>
+    <tr><td>Profilaktika kalendari va sarf materiallari ro‘yxati</td><td>1</td></tr>
+    <tr><td>Yillik xarajat va ish vaqti hisobi, taqqoslov</td><td>2</td></tr>
+    <tr><td>Manbalar (sana bilan), xulosa, rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Oldini olish arzon</b>Profilaktika — rejali daqiqalar; ta’mir — kutilmagan soatlar va xarajat.</div>
+    <div><b>Dasturiy gigiyena</b>cleanmgr + Xotira nazorati, dfrgui jadvali, ishga tushirishni tartibga solish, yangilanish va himoya.</div>
+    <div><b>SSD — TRIM</b>Defragmentatsiya faqat HDD uchun; Windows buni o‘zi bajaradi.</div>
+    <div><b>3-2-1 + sinov</b>Zaxira faqat tiklash sinovidan o‘tsa ishonchli.</div>
+    <div><b>Xavfsiz tozalash</b>O‘chir → uz → zaryadsizlan; ESD himoyasi; suyuqlik — matoga.</div>
+    <div><b>Periferiya ham</b>Proyektor filtri, printer soplolari, kabellar va UPS — kalendarda.</div>
+    <div><b>Hujjatlash</b>Xizmat ko‘rsatish jurnali — tizimli profilaktikaning asosi.</div>
+  </div>
+</section>

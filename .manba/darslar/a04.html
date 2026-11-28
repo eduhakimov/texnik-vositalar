@@ -1,0 +1,461 @@
+<!--meta
+{
+  "lead": "To‘rtinchi laboratoriya — <b>«ekran test-drayvi»</b>. Monitor qutidan chiqdi, kabel ulandi — endi uni to‘g‘ri sozlash kerak: mahalliy (native) ruxsat, maksimal yangilanish chastotasi, masshtab, yo‘nalish, ikki ekran rejimlari, tungi yorug‘lik va rang kalibrlash. Windows 10/11 dagi <span class=\"menu\">Sozlamalar → Tizim → Displey</span> oynasining brauzerdagi maketida to‘rtta real vaziyatni yechasiz, «o‘lik piksel» ovlaysiz, keyin hammasini haqiqiy monitorda takrorlaysiz.",
+  "goals": [
+    "monitorning mahalliy ruxsati, yangilanish chastotasi va piksel zichligi o‘rtasidagi bog‘liqlikni tushuntira olasiz",
+    "Windows 10/11 da ruxsat, masshtab, yo‘nalish va yangilanish chastotasini aniq yo‘l bo‘yicha sozlay olasiz",
+    "Win+P rejimlari (takrorlash, kengaytirish, faqat ikkinchi ekran) orasidan vaziyatga mosini tanlay olasiz",
+    "masshtabdan keyingi «ish maydoni»ni hisoblab, mos masshtabni asoslay olasiz",
+    "tungi yorug‘lik, ClearType va rang kalibrlash (dccw) vositalaridan foydalana olasiz",
+    "test tasvirlari yordamida o‘lik va qotgan piksellarni aniqlay olasiz"
+  ],
+  "z": "Native ruxsat — tiniq dunyo",
+  "pyto": "Laboratoriya qoidasi: <b>ruxsat — doim «Tavsiya etiladi» (Recommended)</b>. Matn mayda bo‘lsa, ruxsatni emas, <b>masshtabni</b> o‘zgartiring. Ruxsatni pasaytirish — tasvirni xiralashtirish demakdir."
+}
+-->
+<div class="hook"><b class="q">Nega qimmat 165 Hz li monitorda o‘yin «tormozlanadi», matn esa xira?</b><p>Kursdoshingiz stipendiyasini yig‘ib, 27 dyuymli QHD o‘yin monitori oldi. Uyda ulab ko‘rsa — tasvir «yumshoq», harflar xira, sichqoncha harakati ham eski monitordagidek. Sozlamalarni ochsak: ruxsat 1920×1080, chastota 60 Hz, kabel — qutidagi DisplayPort emas, eski HDMI. Uchta mayda xato — va pulning yarmi «havoga». Bugun monitorni qutidan chiqqan kunidayoq to‘liq kuchida ishlatishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Mahalliy ruxsat (native resolution)","d":"Matritsadagi haqiqiy piksellar soni. Faqat shu ruxsatda har bir tasvir pikseli ekranning bitta pikseliga to‘g‘ri keladi — tasvir eng tiniq."},
+   {"t":"Masshtab (Scale / Масштаб)","d":"Matn, belgi va oynalarni kattalashtirish foizi (100%, 125%, 150%…). Ruxsatni o‘zgartirmaydi, faqat elementlar o‘lchamini."},
+   {"t":"Yangilanish chastotasi (refresh rate)","d":"Ekran rasmni bir soniyada necha marta yangilashi (Hz). Monitor, kabel va videokarta birgalikda qo‘llagan eng katta qiymat tanlanadi."},
+   {"t":"Yo‘nalish (orientation)","d":"Albom (landscape) — gorizontal, kitob (portrait) — vertikal. Vertikal monitor kod, hujjat va lenta o‘qish uchun qulay."},
+   {"t":"Ko‘p displey rejimlari (Win+P)","d":"Faqat kompyuter ekrani, Takrorlash (Duplicate), Kengaytirish (Extend), Faqat ikkinchi ekran (Second screen only)."},
+   {"t":"Tungi yorug‘lik (Night light)","d":"Kechqurun ekran rangini iliqroq (sarg‘ishroq) qilib, ko‘k yorug‘likni kamaytiruvchi Windows funksiyasi."},
+   {"t":"Matritsa turi (IPS, VA, TN, OLED)","d":"Ekran panelining texnologiyasi: ko‘rish burchagi, kontrast, rang va javob vaqtiga ta’sir qiladi."},
+   {"t":"OSD menyu (On-Screen Display)","d":"Monitorning o‘z tugmalari bilan ochiladigan menyu: yorqinlik, kontrast, rang harorati, kirish manbai, rejimlar."},
+   {"t":"O‘lik va qotgan piksel","d":"O‘lik (dead) — doim qora, och fonda ko‘rinadi. Qotgan (stuck) — doim bitta rangda yonadi, qora fonda ko‘rinadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Monitor sifatini uchta «qatlam» belgilaydi: <b>panel</b> (matritsa turi va orqa yoritish), <b>signal</b> (ruxsat, chastota, kabel va videokarta imkoniyati) va <b>sozlash</b> (masshtab, yorqinlik, rang). Panelni sotib olgach o‘zgartirib bo‘lmaydi, qolgan ikkitasi esa — bugungi ishimiz.</p>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Displey texnologiyalari: qisqacha taqqoslash</div>
+  <table><thead><tr><th>Texnologiya</th><th>Qanday ishlaydi</th><th>Kuchli tomoni</th><th>E’tiborli jihati</th></tr></thead><tbody>
+    <tr><td>LCD (TN)</td><td>suyuq kristallar yorug‘likni o‘tkazadi yoki to‘sadi; orqadan yoritiladi</td><td>tez javob, arzon</td><td>tor ko‘rish burchagi, rang o‘rtacha</td></tr>
+    <tr><td>LCD (IPS)</td><td>kristallar panel tekisligida buriladi</td><td>keng ko‘rish burchagi, aniq rang</td><td>qora rang biroz «kulrang»</td></tr>
+    <tr><td>LCD (VA)</td><td>kristallar vertikal joylashgan</td><td>yuqori kontrast, chuqur qora</td><td>tez sahnalarda iz qolishi mumkin</td></tr>
+    <tr><td>LED (LED-yoritishli LCD)</td><td>LCD panel, orqa yoritish — LED lar</td><td>yupqa, tejamkor; bugungi ko‘pchilik monitorlar</td><td>«LED monitor» — aslida LCD</td></tr>
+    <tr><td>QLED</td><td>LED yoritishli LCD + kvant nuqtalar qatlami</td><td>yorqin va boy ranglar</td><td>baribir orqa yoritishli LCD</td></tr>
+    <tr><td>Mini-LED</td><td>minglab mayda LED lar zonalar bo‘yicha boshqariladi</td><td>yuqori yorqinlik, yaxshi kontrast (mahalliy xiralashtirish)</td><td>yorqin obyekt atrofida «oreol»</td></tr>
+    <tr><td>OLED</td><td>har bir piksel o‘zi yorug‘lik chiqaradi, orqa yoritish yo‘q</td><td>mukammal qora, juda tez javob</td><td>uzoq statik tasvirda «kuyish» (burn-in) xavfi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Uch tomonlama «kelishuv»</span><p>Windows taklif qiladigan maksimal chastota — monitor, kabel (port versiyasi) va videokarta <b>uchalasi</b> qo‘llaydigan eng katta qiymat. Pasportda 165 Hz bo‘lsa-yu, ro‘yxatda 60 Hz dan oshmasa — avval kabel va portni tekshiring, keyin videokarta drayverini.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Matn mayda ko‘rinsa, eng to‘g‘ri yo‘l — ruxsatni pasaytirish.","a":false,"e":"Ruxsatni pasaytirish tasvirni xiralashtiradi. Mahalliy ruxsatda qolib, masshtabni oshirish kerak."},
+   {"s":"«LED monitor» odatda LED bilan yoritiladigan LCD monitor demakdir.","a":true,"e":"Har bir pikseli o‘zi yonadigan ekran — OLED. «LED» yozuvi orqa yoritishga tegishli."},
+   {"s":"Takrorlash (Duplicate) rejimida ikki ekranda turli oynalarni ochish mumkin.","a":false,"e":"Takrorlashda ikkala ekranda bir xil tasvir. Turli oynalar uchun — Kengaytirish (Extend)."},
+   {"s":"OLED ekranning qora rangi LCD ga qaraganda chuqurroq.","a":true,"e":"OLED da qora piksel umuman yorug‘lik chiqarmaydi; LCD da orqa yoritish biroz o‘tib turadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Monitorni sozlash" data-sub="4.1-mavzu">
+  <h2>Monitor va displey qurilmalarini sozlash</h2>
+  <p class="lead-p">Bugungi test-drayv rejasi: avval haqiqiy kompyuterda Displey oynasini «xatlab» chiqamiz, keyin maket oynada to‘rtta mijoz buyurtmasini bajaramiz, oxirida test tasvirlari bilan panelni tekshiramiz.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Monitor va displey qurilmalarining asosiy parametrlarini (ruxsat, yangilanish chastotasi, masshtab, yo‘nalish, rang) Windows 10/11 va monitor OSD menyusi orqali sozlash, bir nechta displey bilan ishlash rejimlarini qo‘llash hamda ekran sifatini test tasvirlari yordamida baholash.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><ul>
+      <li>Windows 10/11 li kompyuter yoki noutbuk</li>
+      <li>Monitor va mos kabel (DisplayPort yoki HDMI); imkon bo‘lsa — ikkinchi monitor yoki proyektor</li>
+      <li>Monitor qo‘llanmasi yoki pasporti (mahalliy ruxsat va maksimal Hz uchun)</li>
+      <li>Vositalar: Sozlamalar → Displey, <code>dccw</code> (rang kalibrlash), <code>cttune</code> (ClearType)</li>
+      <li>Ushbu sahifadagi displey maketi va test tasvirlari</li>
+    </ul></div>
+  </div>
+
+  <div class="callout warn"><span class="ct">Xavfsizlik</span><p>Videokabellarni monitor va kompyuter o‘chirilgan holda ulang. Sozlamani o‘zgartirgach, Windows 15 soniya ichida «O‘zgarishlarni saqlash» (Keep changes) ni so‘raydi — ekran qorong‘ilashsa, hech narsa bosmang, u o‘zi eski holatga qaytadi. Laboratoriya oxirida barcha sozlamalarni dastlabki holatga qaytaring.</p></div>
+
+  <h3>Bajarish tartibi</h3>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Monitorni sozlash ishini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Monitor pasportidan mahalliy ruxsat va maksimal chastotani yozib olish","Dastlabki sozlamalarni (ruxsat, masshtab, Hz) hisobotga qayd etish","Ruxsatni «Tavsiya etiladi» qiymatiga o‘rnatish","Kengaytirilgan displeyda maksimal yangilanish chastotasini tanlash","Masshtabni ish masofasi va diagonalga qarab moslash","Ikkinchi ekran bilan Win+P rejimlarini sinash","Tungi yorug‘lik, ClearType va rang kalibrlashni bajarish","Test tasvirlari bilan panelni tekshirish va sozlamalarni qaytarish"]
+  </script></div>
+
+  <h3>1-bosqich. Displey oynasini «xatlab» chiqing</h3>
+  <ol class="steps">
+    <li><div class="st-title">Displey sozlamalarini oching</div><p>Ish stolida bo‘sh joyga o‘ng tugma → <span class="menu">Displey sozlamalari (Display settings)</span> yoki <kbd>Win</kbd>+<kbd>I</kbd> → <span class="menu">Tizim (System) → Displey (Display)</span>. Bir nechta ekran bo‘lsa, yuqoridagi sxemada raqamlangan to‘rtburchaklar chiqadi; <b>Aniqlash (Identify)</b> tugmasi har bir ekranga katta raqam chiqaradi.</p></li>
+    <li><div class="st-title">Ruxsat</div><p>«Masshtab va tartib» (Scale &amp; layout) blokida <span class="menu">Displey ruxsati (Display resolution)</span> — ro‘yxatdan «(Tavsiya etiladi)» / «(Recommended)» yozilgan qiymatni tanlang. Bu monitorning mahalliy ruxsati.</p></li>
+    <li><div class="st-title">Masshtab</div><p><span class="menu">Masshtab (Scale)</span>: 100%, 125%, 150%… Windows tavsiya qilgan qiymatdan boshlang; matn juda mayda yoki juda katta bo‘lsa, bir pog‘ona o‘zgartiring. Ba’zi eski dasturlar masshtabdan keyin xira ko‘rinishi mumkin — bu normal hol.</p></li>
+    <li><div class="st-title">Yo‘nalish</div><p><span class="menu">Displey yo‘nalishi (Display orientation)</span>: Albom (Landscape), Kitob (Portrait), Albom (teskari), Kitob (teskari). Monitor stendi aylansa, vertikal ishlatish mumkin.</p></li>
+    <li><div class="st-title">Yangilanish chastotasi</div><p>Windows 11: <span class="menu">Tizim → Displey → Kengaytirilgan displey (Advanced display) → Yangilanish chastotasini tanlang (Choose a refresh rate)</span>. Windows 10: <span class="menu">Displey → Kengaytirilgan displey sozlamalari → Displey adapteri xususiyatlari → Monitor yorlig‘i</span>. Ro‘yxatdagi eng katta qiymatni tanlang. Shu oynada «Displey ma’lumotlari» blokida joriy rejim va bit chuqurligi ham bor.</p></li>
+    <li><div class="st-title">Ikkinchi ekran</div><p><kbd>Win</kbd>+<kbd>P</kbd> — tezkor panel: <b>Faqat kompyuter ekrani</b>, <b>Takrorlash</b>, <b>Kengaytirish</b>, <b>Faqat ikkinchi ekran</b>. To‘liq sozlash — Displey oynasidagi <span class="menu">Bir nechta displey (Multiple displays)</span>: ekranlarni sxemada sudrab, ularning jismoniy joylashuviga moslang; «Buni asosiy displey qilish» (Make this my main display). Ekran ko‘rinmasa — <b>Aniqlash (Detect)</b>.</p></li>
+    <li><div class="st-title">Tungi yorug‘lik va HDR</div><p><span class="menu">Displey → Tungi yorug‘lik (Night light)</span>: yoqish, kuchi (Strength), jadval (quyosh botishidan chiqishigacha yoki soat bo‘yicha). HDR qo‘llovchi monitorda — <span class="menu">Displey → HDR</span> bandi.</p></li>
+    <li><div class="st-title">Matn va rang</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>cttune</code> — ClearType sozlagichi: bir necha matn namunasidan eng tiniqini tanlaysiz. <kbd>Win</kbd>+<kbd>R</kbd> → <code>dccw</code> — Displey rangini kalibrlash: gamma, yorqinlik, kontrast va rang balansi qadamma-qadam.</p></li>
+  </ol>
+  <div class="tabs">
+    <div class="tab" data-label="Monitor OSD"><p>Monitorning pastki yoki orqa qismidagi tugmalar (yoki joystik) → menyu. Asosiy bandlar: <b>Yorqinlik / Kontrast</b>, <b>Rang harorati</b> (iliq / standart ~6500 K / sovuq yoki sRGB rejimi), <b>Kirish manbai</b> (Input: HDMI1, HDMI2, DP), <b>Ko‘k yorug‘likni kamaytirish</b>, <b>Overdrive / javob vaqti</b>, <b>Adaptive-Sync / FreeSync</b>, <b>Information</b> — joriy ruxsat va chastota. Menyu tuzilishi har bir ishlab chiqaruvchida farq qiladi.</p></div>
+    <div class="tab" data-label="Noutbuk"><p>Noutbukda yorqinlik — <kbd>Fn</kbd> + quyosh belgili tugmalar yoki <span class="menu">Sozlamalar → Tizim → Displey → Yorqinlik</span>. Ba’zi modellarda «Kontentga qarab yorqinlikni o‘zgartirish» bandi bor. Tashqi monitorni ulaganda <kbd>Win</kbd>+<kbd>P</kbd> — birinchi yordamchi.</p></div>
+    <div class="tab" data-label="Grafik drayver paneli"><p>Videokarta drayveri bilan birga keladigan boshqaruv paneli (ishlab chiqaruvchiga qarab nomi turlicha) qo‘shimcha imkoniyatlar beradi: rang chuqurligi, rang diapazoni (to‘liq/cheklangan), masshtablash usuli, adaptiv sinxronizatsiya. Odatiy ish uchun Windows sozlamalari yetarli.</p></div>
+  </div>
+
+  <h3>2-bosqich. Displey sozlamalari maketi: to‘rtta buyurtma</h3>
+  <p>Har bir buyurtma — studiyaga kelgan «mijoz» vaziyati. Buyurtmani tanlang, shartini o‘qing va maketdagi sozlamalarni o‘zgartiring. O‘ngda jonli ko‘rinish: ruxsat mahalliy bo‘lmasa tasvir xiralashadi, masshtab ish maydonini o‘zgartiradi. Tayyor bo‘lgach — <b>Saqlash va tekshirish</b>.</p>
+  <div class="card" id="a04-disp">
+    <style>
+      #a04-disp .a04-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+      #a04-disp .a04-tabs button{padding:7px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .85rem var(--f-body);cursor:pointer}
+      #a04-disp .a04-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      #a04-disp .a04-tabs button.ok::after{content:" ✓";font-weight:800}
+      #a04-disp .a04-task{padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem;margin-bottom:12px}
+      #a04-disp .a04-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+      @media (max-width:760px){#a04-disp .a04-g{grid-template-columns:1fr}}
+      #a04-disp .a04-f{display:grid;grid-template-columns:1fr minmax(0,170px);gap:7px 10px;align-items:center;font-size:.88rem}
+      #a04-disp .a04-f h5{grid-column:1/-1;margin:8px 0 0;font-size:.82rem;color:var(--accent)}
+      #a04-disp select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;width:100%}
+      #a04-disp .a04-pv{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;background:var(--surface-2);border-radius:12px;min-height:250px}
+      #a04-disp .a04-mon{position:relative;background:#0f1424;border:6px solid #2a2f3d;border-radius:8px;overflow:hidden;transition:all .3s;max-width:100%}
+      #a04-disp .a04-scr{position:absolute;inset:0;padding:6px;color:#e8ecff;background:linear-gradient(135deg,#1e3a8a,#6d28d9);overflow:hidden;transition:filter .3s}
+      #a04-disp .a04-scr .a04-win{background:rgba(255,255,255,.92);color:#111;border-radius:4px;padding:3px 5px;margin:3px;display:inline-block;vertical-align:top}
+      #a04-disp .a04-night{position:absolute;inset:0;background:rgba(255,140,0,.22);pointer-events:none;display:none}
+      #a04-disp .a04-info{margin-top:8px;font:600 .82rem var(--f-mono);text-align:center}
+      #a04-disp .a04-msg{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem;min-height:1.4em}
+      #a04-disp .a04-badge{display:none;margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--ok);font-weight:700}
+      #a04-disp label.a04-sw{display:flex;align-items:center;gap:6px}
+    </style>
+    <h4 style="margin-top:0">:ik-kompyuter: Sozlamalar → Tizim → Displey (maket)</h4>
+    <div class="a04-tabs"></div>
+    <div class="a04-task"></div>
+    <div class="a04-g">
+      <div class="a04-f">
+        <h5>Bir nechta displey (Win+P)</h5>
+        <label>Rejim</label><select data-k="mode"><option value="pc">Faqat kompyuter ekrani</option><option value="dup">Takrorlash</option><option value="ext">Kengaytirish</option><option value="sec">Faqat ikkinchi ekran</option></select>
+        <h5>Masshtab va tartib</h5>
+        <label>Masshtab</label><select data-k="scale"><option>100</option><option>125</option><option>150</option><option>175</option><option>200</option><option>225</option><option>250</option></select>
+        <label>Displey ruxsati</label><select data-k="res"></select>
+        <label>Displey yo‘nalishi</label><select data-k="or"><option value="l">Albom</option><option value="p">Kitob</option><option value="lf">Albom (teskari)</option></select>
+        <h5>Kengaytirilgan displey</h5>
+        <label>Yangilanish chastotasi</label><select data-k="hz"></select>
+        <h5>Yorqinlik va rang</h5>
+        <label>Tungi yorug‘lik</label><label class="a04-sw"><input type="checkbox" data-k="night"> yoqilgan</label>
+      </div>
+      <div class="a04-pv"><div class="a04-mon"><div class="a04-scr"></div><div class="a04-night"></div></div><div class="a04-info"></div></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a04-chk" type="button">:ik-saqlash: Saqlash va tekshirish</button></div>
+    <div class="a04-msg">Buyurtmani tanlang.</div>
+    <div class="a04-badge">:ik-kubok: To‘rtala buyurtma bajarildi — siz studiyaning «displey ustasi»siz! Endi xuddi shu sozlamalarni haqiqiy monitorda bajaring.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-disp'); if(!w) return;
+    var S=[
+      {nom:'1. O‘yin monitori',task:'<b>Mijoz:</b> 27″ QHD monitor (mahalliy 2560×1440, pasportda 165 Hz), DisplayPort bilan ulangan, ekrandan ~70 sm uzoqda o‘tiradi. Talab: eng tiniq tasvir, maksimal silliqlik, matn biroz kattaroq (125%), oddiy gorizontal holat.',nat:'2560x1440',res:['2560x1440','1920x1080','1600x900','1280x720'],hz:[60,100,120,144,165],d:27,
+        req:{res:'2560x1440',hz:'165',scale:'125',or:'l'}},
+      {nom:'2. Proyektor',task:'<b>Mijoz:</b> o‘qituvchi noutbukni auditoriya proyektoriga (mahalliy 1024×768) ulagan. Talab: proyektorda ham, noutbukda ham <b>bir xil</b> tasvir, proyektor uchun tiniq ruxsat. Masshtab — 100%.',nat:'1024x768',res:['1920x1080','1366x768','1280x800','1024x768'],hz:[60],d:80,
+        req:{mode:'dup',res:'1024x768',scale:'100'}},
+      {nom:'3. Vertikal monitor',task:'<b>Mijoz:</b> dasturchi noutbukka qo‘shimcha 24″ FHD monitor (1920×1080, 75 Hz) ulab, uni stendda 90° burdi. Talab: noutbuk ekrani va monitorda <b>turli</b> oynalar, monitor vertikal, maksimal chastota, mahalliy ruxsat.',nat:'1920x1080',res:['1920x1080','1680x1050','1280x1024','1024x768'],hz:[50,60,75],d:24,
+        req:{mode:'ext',or:'p',hz:'75',res:'1920x1080'}},
+      {nom:'4. Kechki ish',task:'<b>Mijoz:</b> 14″ noutbuk, mahalliy 2880×1800, 90 Hz. Kechasi hujjat yozadi. Talab: mahalliy ruxsat, ish maydoni <b>1440×900</b> «mantiqiy piksel» bo‘lsin (matn FHD ekrandagidek o‘qilsin), maksimal chastota, ko‘k yorug‘lik kamaytirilsin.',nat:'2880x1800',res:['2880x1800','1920x1200','1680x1050','1440x900'],hz:[60,90],d:14,
+        req:{res:'2880x1800',scale:'200',hz:'90',night:true}}
+    ];
+    var cur=0, done=[false,false,false,false], st=S.map(function(s){ return {mode:'pc',scale:'100',res:s.res[1],or:'l',hz:String(s.hz[0]),night:false}; });
+    var NM={mode:'Rejim',scale:'Masshtab',res:'Ruxsat',or:'Yo‘nalish',hz:'Chastota',night:'Tungi yorug‘lik'};
+    function q(k){ return w.querySelector('[data-k="'+k+'"]'); }
+    function load(){
+      var s=S[cur], t=st[cur];
+      w.querySelector('.a04-task').innerHTML=s.task;
+      q('res').innerHTML=s.res.map(function(r){ return '<option value="'+r+'">'+r.replace('x','×')+(r===s.nat?' (Tavsiya etiladi)':'')+'</option>'; }).join('');
+      q('hz').innerHTML=s.hz.map(function(h){ return '<option>'+h+'</option>'; }).join('');
+      q('mode').value=t.mode; q('scale').value=t.scale; q('res').value=t.res; q('or').value=t.or; q('hz').value=t.hz; q('night').checked=t.night;
+      tabs(); draw();
+    }
+    function tabs(){ var b=w.querySelector('.a04-tabs'); b.innerHTML='';
+      S.forEach(function(s,i){ var e=document.createElement('button'); e.type='button'; e.textContent=s.nom; e.className=(i===cur?'on':'')+(done[i]?' ok':''); e.addEventListener('click',function(){ cur=i; load(); w.querySelector('.a04-msg').textContent=done[i]?'Bu buyurtma bajarilgan ✓':'Sozlamalarni o‘zgartiring.'; }); b.appendChild(e); }); }
+    function read(){ var t=st[cur]; t.mode=q('mode').value; t.scale=q('scale').value; t.res=q('res').value; t.or=q('or').value; t.hz=q('hz').value; t.night=q('night').checked; }
+    function draw(){
+      read(); var s=S[cur], t=st[cur], r=t.res.split('x'), W=+r[0], H=+r[1], sc=+t.scale/100, port=t.or==='p';
+      var mon=w.querySelector('.a04-mon'), scr=w.querySelector('.a04-scr'), bw=port?150:260, bh=Math.round(bw*(port?W/H:H/W));
+      mon.style.width=bw+'px'; mon.style.height=bh+'px'; scr.style.transform=t.or==='lf'?'rotate(180deg)':'none';
+      var nat=t.res===s.nat; scr.style.filter=nat?'none':'blur(1.1px)';
+      var effW=Math.round((port?H:W)/sc), effH=Math.round((port?W:H)/sc), n=Math.max(1,Math.min(8,Math.round(effW*effH/350000)));
+      var fs=Math.max(4,Math.min(14,bw/effW*40));
+      var h=''; for(var i=0;i<n;i++) h+='<span class="a04-win" style="font-size:'+fs.toFixed(1)+'px">Oyna '+(i+1)+'</span>';
+      scr.innerHTML='<div style="font:600 '+fs.toFixed(1)+'px var(--f-body)">Ish stoli</div>'+h;
+      w.querySelector('.a04-night').style.display=t.night?'block':'none';
+      var md={pc:'faqat noutbuk',dup:'ikki ekranda bir xil',ext:'ikki ekran — turli oynalar',sec:'faqat tashqi ekran'}[t.mode];
+      w.querySelector('.a04-info').textContent=(nat?'tiniq':'XIRA: ruxsat mahalliy emas')+' · ish maydoni '+effW+'×'+effH+' · '+t.hz+' Hz · '+md;
+    }
+    ['mode','scale','res','or','hz','night'].forEach(function(k){ q(k).addEventListener('change',draw); q(k).addEventListener('input',draw); });
+    w.querySelector('.a04-chk').addEventListener('click',function(){
+      read(); var s=S[cur], t=st[cur], bad=[];
+      Object.keys(s.req).forEach(function(k){ if(String(t[k])!==String(s.req[k])) bad.push(NM[k]); });
+      var m=w.querySelector('.a04-msg');
+      if(!bad.length){ done[cur]=true; tabs(); m.innerHTML=':ik-ok: Buyurtma bajarildi! '+(done.every(Boolean)?'':'Keyingisini tanlang.'); }
+      else m.innerHTML=':ik-xato: Mijoz rozi emas. Qayta ko‘ring: '+bad.join(', ')+'.'+(bad.indexOf('Masshtab')>=0&&cur===3?' Maslahat: 2880 ÷ masshtab = 1440.':'');
+      if(done.every(Boolean)) w.querySelector('.a04-badge').style.display='block';
+    });
+    load();
+  })();
+  </script>
+
+  <h3>3-bosqich. Masshtab va ish maydoni</h3>
+  <p>Masshtab ekrandagi «mantiqiy piksel»lar sonini kamaytiradi: 2560×1440 ekranda 125% masshtab 2048×1152 ish maydoniga teng — oynalar xuddi shunday ruxsatli ekrandagidek joylashadi, lekin har bir harf ko‘proq haqiqiy piksel bilan chiziladi, shuning uchun juda tiniq. Taxminiy qoida: zichlik (PPI) qancha katta va ekran ko‘zga qancha uzoq bo‘lsa, masshtab shuncha katta tanlanadi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 190" role="img" aria-label="Masshtab va ish maydoni">
+      <g font-size="13" fill="currentColor" text-anchor="middle">
+        <rect x="30" y="30" width="200" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="40" y="40" width="60" height="30" fill="#A855F7" opacity=".35"/><text x="130" y="160">100%: 2560×1440 — elementlar mayda</text>
+        <rect x="260" y="30" width="200" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="270" y="40" width="75" height="37" fill="#A855F7" opacity=".45"/><text x="360" y="160">125%: ish maydoni 2048×1152</text>
+        <rect x="490" y="30" width="200" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="500" y="40" width="90" height="45" fill="#A855F7" opacity=".55"/><text x="590" y="160">150%: ish maydoni ≈ 1707×960</text>
+        <text x="360" y="182" font-size="12" opacity=".8">jismoniy piksellar o‘zgarmaydi — faqat elementlar kattalashadi</text>
+      </g>
+    </svg>
+    <figcaption><b>4.1-rasm.</b> Bir xil 2560×1440 monitor turli masshtablarda</figcaption>
+  </figure>
+
+  <h3>4-bosqich. Test tasvirlari: piksel ovchisi</h3>
+  <p>Yangi monitorni qabul qilishda uni bir xil rangli fonlarda tekshirish odat. O‘lik piksel (doim qora) och fonda, qotgan piksel (doim rangli) qora fonda ko‘rinadi. Maket «ekran»da ikkita nuqson yashiringan. Fon rangini almashtiring, nuqsonni ko‘rsangiz — ustiga bosing, so‘ng turini tanlang. «To‘liq ekran» tugmasi xuddi shu ranglarni <b>haqiqiy monitoringizda</b> ko‘rsatadi (chiqish — <kbd>Esc</kbd>).</p>
+  <div class="card" id="a04-px">
+    <style>
+      #a04-px .a04-cols{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #a04-px .a04-cols button{width:38px;height:28px;border-radius:7px;border:2px solid var(--line-2);cursor:pointer}
+      #a04-px canvas{width:100%;max-width:640px;display:block;border:6px solid #2a2f3d;border-radius:8px;cursor:crosshair;image-rendering:pixelated}
+      #a04-px .a04-pm{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem;min-height:1.4em}
+      #a04-px select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #a04-px .a04-fs{position:fixed;inset:0;z-index:9999;display:none;cursor:pointer}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Piksel ovchisi</h4>
+    <div class="a04-cols"></div>
+    <canvas width="320" height="180" aria-label="Test ekrani"></canvas>
+    <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:8px"><span>Topilgan nuqson turi:</span><select class="a04-type"><option value="">— tanlang —</option><option value="dead">O‘lik piksel (doim qora)</option><option value="stuck">Qotgan piksel (doim qizil)</option></select><button class="btn sm primary a04-pc" type="button">:ik-tekshir: Javob</button><button class="btn sm a04-full" type="button">:ik-kompyuter: To‘liq ekran (haqiqiy monitor)</button></div>
+    <div class="a04-pm">Fon rangini tanlang va ekranni diqqat bilan ko‘zdan kechiring.</div>
+    <div class="a04-fs" title="Bosing yoki Esc — chiqish"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-px'); if(!w) return;
+    var cv=w.querySelector('canvas'), cx=cv.getContext('2d'), msg=w.querySelector('.a04-pm'), fs=w.querySelector('.a04-fs');
+    var C=[['#ffffff','Oq'],['#000000','Qora'],['#ff0000','Qizil'],['#00ff00','Yashil'],['#0000ff','Ko‘k'],['#808080','Kulrang']];
+    var col=0, D=[{x:57+Math.floor(Math.random()*90),y:30+Math.floor(Math.random()*120),t:'dead',f:false},{x:180+Math.floor(Math.random()*110),y:30+Math.floor(Math.random()*120),t:'stuck',f:false}], pick=-1;
+    function draw(){ cx.fillStyle=C[col][0]; cx.fillRect(0,0,320,180);
+      D.forEach(function(d){ cx.fillStyle=d.t==='dead'?'#000':'#ff0000'; cx.fillRect(d.x,d.y,2,2); if(d.f){ cx.strokeStyle=col===1?'#fff':'#000'; cx.lineWidth=1; cx.strokeRect(d.x-5,d.y-5,12,12); } }); }
+    var bx=w.querySelector('.a04-cols');
+    C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.style.background=c[0]; b.title=c[1]; b.setAttribute('aria-label',c[1]+' fon'); b.addEventListener('click',function(){ col=i; draw(); }); bx.appendChild(b); });
+    cv.addEventListener('click',function(e){ var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)*320/r.width, y=(e.clientY-r.top)*180/r.height; pick=-1;
+      D.forEach(function(d,i){ if(Math.abs(x-d.x-1)<=9&&Math.abs(y-d.y-1)<=9) pick=i; });
+      if(pick<0) msg.innerHTML=':ik-xato: Bu yerda nuqson yo‘q. Boshqa fon rangini sinab ko‘ring.';
+      else msg.innerHTML=':ik-qidiruv: Nuqson topildi! Endi uning turini tanlab, «Javob» ni bosing.'; });
+    w.querySelector('.a04-pc').addEventListener('click',function(){
+      if(pick<0){ msg.textContent='Avval ekrandagi nuqsonni bosing.'; return; }
+      var v=w.querySelector('.a04-type').value, d=D[pick];
+      if(v===d.t){ d.f=true; draw(); msg.innerHTML=':ik-ok: To‘g‘ri — '+(d.t==='dead'?'o‘lik piksel: och fonda qora nuqta.':'qotgan piksel: qora fonda yonib turgan qizil nuqta.')+(D[0].f&&D[1].f?' Ikkala nuqson topildi! Qabul qilish dalolatnomasiga yozing.':' Yana bitta nuqson bor.'); pick=-1; }
+      else msg.innerHTML=':ik-xato: Turi noto‘g‘ri. U qaysi fonda ko‘rindi — shunga e’tibor bering.'; });
+    var fc=0;
+    function fsShow(){ fs.style.background=C[fc][0]; }
+    w.querySelector('.a04-full').addEventListener('click',function(){ fc=0; fsShow(); fs.style.display='block';
+      try{ if(fs.requestFullscreen) fs.requestFullscreen().catch(function(){}); }catch(e){} });
+    fs.addEventListener('click',function(){ fc++; if(fc>=C.length){ fs.style.display='none'; try{ if(document.fullscreenElement) document.exitFullscreen().catch(function(){}); }catch(e){} } else fsShow(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') fs.style.display='none'; });
+    document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement) fs.style.display='none'; });
+    draw();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">To‘liq ekran testi</span><p>«To‘liq ekran» rejimida har bosishda keyingi rang chiqadi; oxirgisidan keyin rejim yopiladi. Monitorni 30–50 sm masofadan, xona yorug‘ligi o‘rtacha bo‘lganda tekshiring. Topilgan nuqson joyini va qaysi fonda ko‘ringanini hisobotga yozing.</p></div>
+
+  <div class="hayot">
+    <div><span class="e">:ik-kod:</span><b>Dasturchi</b>Vertikal 24″ monitorda bir qarashda 2–3 barobar ko‘proq kod qatori ko‘rinadi — ko‘pchilik shuning uchun monitorni buradi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Auditoriya</b>Ma’ruzachi «Takrorlash» o‘rniga «Kengaytirish» tanlasa, proyektorda slayd, noutbukda esa eslatmalar va keyingi slayd ko‘rinadi.</div>
+    <div><span class="e">:ik-oy:</span><b>Kechki tayyorgarlik</b>Imtihon oldidan tunda o‘qiyotganda tungi yorug‘lik ekranni iliqroq qiladi; ko‘pchilik uni jadval bo‘yicha avtomatik yoqib qo‘yadi.</div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Ruxsatni pasaytirish","task":"<p>27″ QHD monitorda matn mayda tuyuldi va talaba ruxsatni 2560×1440 dan 1920×1080 ga tushirdi.</p>","predict":{"q":"Natija qanday bo‘ladi?","o":["Matn katta va tiniq","Matn katta, lekin xira","Hech narsa o‘zgarmaydi","Monitor o‘chadi"],"a":1},"result":"Matn kattalashadi, lekin xiralashadi","why":"1920 piksel 2560 ta jismoniy pikselga «cho‘ziladi» — butun bo‘lmagan nisbat interpolyatsiyani talab qiladi.","more":"To‘g‘ri yechim: 2560×1440 + masshtab 125%."},
+   {"t":"HDMI va 165 Hz","task":"<p>Monitor pasportida: «165Hz (DP), 144Hz (HDMI)». Kabel — HDMI. Ro‘yxatda maksimal qiymat qancha bo‘ladi?</p>","predict":{"q":"Kutiladigan maksimal Hz?","o":["165","144 (yoki undan past)","240","30"],"a":1},"result":"144 Hz gacha","why":"HDMI orqali monitor 144 Hz dan ko‘p qabul qilmaydi; eski kabel yoki port bo‘lsa — undan ham kam.","more":"165 Hz uchun DisplayPort kabelini ishlating."},
+   {"t":"Takrorlash va turli ruxsatlar","task":"<p>Noutbuk (1920×1080) proyektorga (mahalliy 1024×768) «Takrorlash» rejimida ulandi.</p>","predict":{"q":"Windows qanday ruxsat tanlaydi?","o":["Ikkalasiga ham mos umumiy ruxsat","Har biriga o‘z mahalliy ruxsatini","Faqat 4K","Ruxsat o‘zgarmaydi"],"a":0},"result":"Umumiy (odatda kichikroq) ruxsat","why":"Takrorlashda ikkala ekranga bir xil tasvir yuboriladi, shuning uchun ikkalasi qo‘llaydigan ruxsat tanlanadi. Noutbuk ekrani biroz xira ko‘rinishi mumkin.","more":"Proyektorlar bilan ishlash — 8-laboratoriyada."},
+   {"t":"Masshtab hisobi","task":"<p>3840×2160 (4K) monitor, masshtab 150%.</p>","predict":{"q":"Ish maydoni qancha?","o":["3840×2160","2560×1440","1920×1080","5760×3240"],"a":1},"result":"2560×1440","why":"3840 ÷ 1,5 = 2560; 2160 ÷ 1,5 = 1440.","more":"Oynalar QHD ekrandagidek joylashadi, lekin 4K tiniqligida chiziladi."}]
+  </script></div>
+
+  <h3>Hisobot shakli</h3>
+  <p>Hisobot — ekran rasmlari va jadval bilan 1–2 sahifa (PDF). Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul qatori: F.I.Sh., guruh, sana, ish nomi, kompyuter va monitor raqami</li>
+    <li data-pts="1">Monitor pasporti: diagonal, mahalliy ruxsat, maksimal Hz, matritsa turi, portlar; hisoblangan PPI</li>
+    <li data-pts="1">«Oldin / keyin» jadvali: ruxsat, masshtab, chastota, yo‘nalish (2 ta ekran rasmi)</li>
+    <li data-pts="1">Kengaytirilgan displey oynasi: joriy rejim, bit chuqurligi (ekran rasmi)</li>
+    <li data-pts="1">Win+P rejimlari sinovi (ikkinchi ekran yoki proyektor bo‘lsa) va har biri qachon qo‘llanishi</li>
+    <li data-pts="1">Tungi yorug‘lik jadvali, ClearType (cttune) va rang kalibrlash (dccw) bajarilgani</li>
+    <li data-pts="1">Test tasvirlari natijasi: nuqson bor-yo‘qligi, qaysi fonda tekshirildi</li>
+    <li data-pts="1">Maket natijalari (4/4 buyurtma, piksel ovchisi) va xulosa: sozlamalar dastlabki holatga qaytarildi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq; har biri avtomatik tekshiriladi. Displey maketi va piksel ovchisi ham hisobga kiradi.</p>
+
+  <div class="w-match" data-title="1. Texnologiya va uning belgisi" data-desc="Har bir displey texnologiyasini uning asosiy xususiyati bilan moslang."><script type="application/json">
+  [["OLED","Har bir piksel o‘zi yonadi — mukammal qora"],["IPS","Keng ko‘rish burchagi va aniq rang"],["VA","Yuqori kontrast, chuqur qora (LCD ichida)"],["TN","Tez javob, lekin tor ko‘rish burchagi"],["Mini-LED","Minglab mayda LED lar zonalar bo‘yicha xiralashadi"],["QLED","LCD + kvant nuqtalar qatlami — boy ranglar"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Qaysi Win+P rejimi?" data-desc="Vaziyatga mos rejimni tanlang."><script type="application/json">
+  [{"q":"Ma’ruzachi slaydni proyektorda, eslatmalarni noutbukda ko‘rmoqchi.","o":["Kengaytirish","Takrorlash","Faqat kompyuter ekrani","Faqat ikkinchi ekran"],"a":0,"e":"Turli ekranlarda turli tarkib — Kengaytirish."},
+   {"q":"Do‘kon kassasida xaridor ham, kassir ham bir xil chekni ko‘rishi kerak.","o":["Takrorlash","Kengaytirish","Faqat ikkinchi ekran","Faqat kompyuter ekrani"],"a":0,"e":"Ikkala ekranda bir xil tasvir — Takrorlash."},
+   {"q":"Noutbuk qopqog‘i yopiq holda katta monitorda ishlash (noutbuk ekrani kerak emas).","o":["Faqat ikkinchi ekran","Takrorlash","Kengaytirish","Faqat kompyuter ekrani"],"a":0,"e":"Second screen only — tasvir faqat tashqi monitorda."},
+   {"q":"Proyektorni uzib, faqat noutbukda ishlashga qaytish.","o":["Faqat kompyuter ekrani","Takrorlash","Kengaytirish","Faqat ikkinchi ekran"],"a":0,"e":"PC screen only."}]
+  </script></div>
+
+  <div class="w-py" data-title="3. Ish maydoni va tomonlar nisbati" data-desc="Uch qator: gorizontal piksellar, vertikal piksellar, masshtab foizi (butun son). Ikki qator chiqaring: «Ish maydoni: W×H» (har biri piksel × 100 ÷ masshtab, butun bo‘lish //) va «Nisbat: a:b» (EKUB ga qisqartirilgan; math.gcd dan foydalaning). Ko‘paytirish belgisi — «×»." data-stdin="2560\n1440\n125">
+  <script type="text/plain" class="kod">
+import math
+w = int(input())
+h = int(input())
+s = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2560\n1440\n125","out":"Ish maydoni: 2048×1152\nNisbat: 16:9"},{"in":"2880\n1800\n200","out":"Ish maydoni: 1440×900\nNisbat: 8:5"},{"in":"3840\n2160\n150","out":"Ish maydoni: 2560×1440\nNisbat: 16:9"},{"in":"1280\n1024\n100","out":"Ish maydoni: 1280×1024\nNisbat: 5:4"},{"in":"1920\n1080\n175","out":"Ish maydoni: 1097×617\nNisbat: 16:9"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+w = int(input())
+h = int(input())
+s = int(input())
+print(f"Ish maydoni: {w * 100 // s}×{h * 100 // s}")
+g = math.gcd(w, h)
+print(f"Nisbat: {w // g}:{h // g}")
+  </script></div>
+
+  <div class="w-order" data-title="4. Rang kalibrlash (dccw) qadamlari" data-desc="Windows «Displey rangini kalibrlash» ustasi qaysi tartibda ishlaydi? Taxminiy tartibni tiklang."><script type="application/json">
+  ["Win+R → dccw buyrug‘ini ishga tushirish","Monitorni zavod sozlamalariga qaytarish (OSD) va kerakli monitorni tanlash","Gamma sozlash (nuqtalar fonga «singib» ketguncha)","Yorqinlikni sozlash (qora kostyum va fon farqlanadigan holat)","Kontrastni sozlash (oq ko‘ylak burmalari ko‘rinadigan holat)","Rang balansini sozlash (kulrang chiziqlar neytral bo‘lsin)","Natijani avvalgisi bilan solishtirib saqlash va ClearType sozlagichini ochish"]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. Windows yo‘llari" data-desc="Kerakli sozlama qayerda?"><script type="application/json">
+  [{"q":"Windows 11 da yangilanish chastotasi qayerda tanlanadi?","o":["Tizim → Displey → Kengaytirilgan displey","Tizim → Ovoz","Shaxsiylashtirish → Fon","Bluetooth va qurilmalar → Sichqoncha"],"a":0,"e":"«Yangilanish chastotasini tanlang» ro‘yxati."},
+   {"q":"Bir nechta monitordan qaysi biri «1» ekanini qanday bilasiz?","o":["Displey oynasidagi «Aniqlash» (Identify) tugmasi","Win+L","Vazifalar dispetcheri","Fayl boshqaruvchisi"],"a":0,"e":"Har bir ekranda katta raqam paydo bo‘ladi."},
+   {"q":"ClearType matn sozlagichini qanday ochasiz?","o":["Win+R → cttune","Win+R → dccw","Win+R → devmgmt.msc","Win+R → msinfo32"],"a":0,"e":"cttune — ClearType Text Tuner; dccw — rang kalibrlash."},
+   {"q":"Ikkinchi monitor ulangan, lekin Windows uni ko‘rmayapti. Displey oynasida qaysi tugma?","o":["Aniqlash (Detect)","Aniqlash (Identify)","Tungi yorug‘lik","HDR"],"a":0,"e":"Detect — ulangan displeylarni qayta qidiradi. Identify — raqamlarni ko‘rsatadi."},
+   {"q":"Kechki ish uchun ekran rangini avtomatik iliqroq qilish?","o":["Displey → Tungi yorug‘lik → jadval","Masshtabni 200% qilish","Ruxsatni pasaytirish","Yo‘nalishni Kitob qilish"],"a":0,"e":"Night light jadvali soat yoki quyosh botishi bo‘yicha yoqiladi."}]
+  </script></div>
+
+  <div class="w-trials" data-title="6. Studiya muammolari" data-desc="Har bir shikoyatning sababini toping."><script type="application/json">
+  [{"t":"«Monitor signal yo‘q deydi»","task":"<p>Kompyuter ishlayapti, monitor yoqilgan, ekranda «No signal». Kabel DisplayPort ga ulangan, monitor menyusida kirish manbai — HDMI1.</p>","predict":{"q":"Nima qilish kerak?","o":["OSD da kirish manbaini DisplayPort ga o‘zgartirish","Ruxsatni oshirish","Tungi yorug‘likni o‘chirish","Windows’ni qayta o‘rnatish"],"a":0},"result":"Kirish manbaini (Input source) to‘g‘rilash","why":"Monitor boshqa uyadan signal kutmoqda. Ko‘p monitorlar avtomatik qidiradi, lekin bu funksiya o‘chirilgan bo‘lishi mumkin.","more":"Shuningdek, stol kompyuterida kabel videokartaga ulanganini tekshiring."},
+   {"t":"Hamma narsa «katta va xira»","task":"<p>Yangi o‘rnatilgan Windows: ruxsat ro‘yxatida faqat 1024×768 va 800×600 bor.</p>","predict":{"q":"Eng ehtimolli sabab?","o":["Videokarta drayveri o‘rnatilmagan (asosiy displey adapteri ishlayapti)","Monitor buzilgan","Kabel juda uzun","Masshtab 100%"],"a":0},"result":"Drayver yo‘q","why":"Drayversiz Windows soddalashtirilgan «asosiy displey adapteri» bilan ishlaydi va yuqori ruxsatlarni bermasligi mumkin.","more":"Drayverlar bilan ishlash — 17-laboratoriyada."},
+   {"t":"Sichqoncha «noto‘g‘ri chetdan» o‘tadi","task":"<p>Kengaytirish rejimi. Monitor stolda noutbukning chap tomonida, lekin sichqoncha unga o‘ng chetdan o‘tadi.</p>","predict":{"q":"Nima qilish kerak?","o":["Displey oynasidagi sxemada monitorni noutbukning chap tomoniga sudrab qo‘yish","Monitorni stolda o‘ngga ko‘chirish majburiy","Takrorlash rejimiga o‘tish","Masshtabni o‘zgartirish"],"a":0},"result":"Sxemadagi joylashuvni moslash","why":"Windows ekranlarning jismoniy joylashuvini bilmaydi — siz sxemada ko‘rsatasiz.","more":"«Qo‘llash» (Apply) ni unutmang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Matnni kattalashtirish uchun ruxsatni pasaytirish</td><td>xira, «yumshoq» tasvir</td><td>mahalliy ruxsat + masshtab</td></tr>
+    <tr><td>Yangilanish chastotasini tekshirmaslik</td><td>144–165 Hz monitor 60 Hz da ishlaydi</td><td>Kengaytirilgan displey → eng katta qiymat</td></tr>
+    <tr><td>Yuqori Hz uchun noto‘g‘ri kabel/port</td><td>ro‘yxatda maksimal Hz yo‘q</td><td>pasportdagi «(DP)» / «(HDMI)» izohiga qarab kabel tanlash</td></tr>
+    <tr><td>Ma’ruzada «Takrorlash» o‘rniga «Kengaytirish» (yoki aksincha)</td><td>slayd ko‘rinmaydi yoki eslatmalar auditoriyaga chiqadi</td><td>vazifaga qarab Win+P rejimi</td></tr>
+    <tr><td>Sxemadagi ekranlar joylashuvini moslamaslik</td><td>sichqoncha «noto‘g‘ri» chetdan o‘tadi</td><td>sxemada sudrab, jismoniy joylashuvga moslash</td></tr>
+    <tr><td>Yorqinlikni maksimalda qoldirish</td><td>ko‘z charchaydi, OLED da eskirish tezlashadi</td><td>xona yorug‘ligiga mos yorqinlik, tungi yorug‘lik</td></tr>
+    <tr><td>Videokarta drayverisiz ishlash</td><td>ruxsat va Hz cheklangan</td><td>ishlab chiqaruvchi drayveri yoki Windows Update</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: konferensiya zali uchun displey sozlamasi</h3>
+    <p>Kafedra konferensiyasi. Ma’ruzachining noutbuki (15,6″, 1920×1080) chap tomonda, sahna proyektori (mahalliy 1920×1080) ekranning o‘ng tomonida. Talablar: zalda faqat slaydlar, ma’ruzachi noutbukda eslatmalar va keyingi slaydni ko‘radi; sichqoncha noutbukning <b>o‘ng</b> chetidan proyektorga o‘tadi; ish stoli belgilari va vazifalar paneli noutbukda qoladi. Sozlamani to‘ldiring. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a04-boss">
+      <style>
+        #a04-boss .a04-bf{display:grid;grid-template-columns:1fr minmax(0,240px);gap:8px 12px;align-items:center;font-size:.9rem}
+        @media (max-width:640px){#a04-boss .a04-bf{grid-template-columns:1fr}}
+        #a04-boss select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;width:100%}
+        #a04-boss .a04-br{margin-top:10px;white-space:pre-line;font-weight:600}
+      </style>
+      <div class="a04-bf">
+        <label>Win+P rejimi</label><select data-b="mode"><option value="">—</option><option value="dup">Takrorlash</option><option value="ext">Kengaytirish</option><option value="sec">Faqat ikkinchi ekran</option></select>
+        <label>Proyektor ruxsati</label><select data-b="res"><option value="">—</option><option value="1024">1024×768</option><option value="1920">1920×1080</option><option value="1280">1280×720</option></select>
+        <label>Sxemada proyektor joyi</label><select data-b="pos"><option value="">—</option><option value="r">noutbukning o‘ng tomonida</option><option value="l">noutbukning chap tomonida</option><option value="t">noutbuk ustida</option></select>
+        <label>Asosiy displey (Main display)</label><select data-b="main"><option value="">—</option><option value="nb">noutbuk ekrani</option><option value="pr">proyektor</option></select>
+        <label>Taqdimot dasturida slayd-shou monitori</label><select data-b="show"><option value="">—</option><option value="pr">proyektor</option><option value="nb">noutbuk ekrani</option><option value="auto">farqi yo‘q</option></select>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a04-bc" type="button">:ik-tekshir: Tekshirish</button></div>
+      <div class="a04-br"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a04-boss'); if(!w) return;
+      var R={mode:['ext','Kengaytirish: zalda va noutbukda turli tarkib.'],res:['1920','Proyektorning mahalliy ruxsati — 1920×1080.'],pos:['r','Proyektor sxemada o‘ngda — sichqoncha o‘ng chetdan o‘tadi.'],main:['nb','Asosiy displey — noutbuk: belgilar va vazifalar paneli unda qoladi.'],show:['pr','Slayd-shou — proyektorda, ma’ruzachi ko‘rinishi — noutbukda.']};
+      w.querySelector('.a04-bc').addEventListener('click',function(){
+        var ok=0, out=[];
+        Object.keys(R).forEach(function(k){ var v=w.querySelector('[data-b="'+k+'"]').value; if(v===R[k][0]){ ok++; out.push('✓ '+R[k][1]); } else out.push('✗ '+R[k][1]); });
+        w.querySelector('.a04-br').innerHTML=(ok===5?':ik-kubok: 5 / 5 — konferensiya tayyor! +50 XP\n':':ik-ogoh: '+ok+' / 5. Izohlarni o‘qing:\n')+out.join('\n');
+      });
+    })();
+    </script>
+    <p style="margin-top:12px"><b>Real topshiriq:</b> laboratoriyada ikkinchi monitor yoki proyektor bilan aynan shu sozlamani bajaring, taqdimot dasturida ma’ruzachi ko‘rinishini yoqing va ikkala ekranning ekran rasmini hisobotga qo‘shing.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Ruxsat — doim «Tavsiya etiladi» (mahalliy); kattalashtirish — masshtab bilan.</li>
+    <li>Ish maydoni = ruxsat ÷ masshtab (2560×1440 @125% = 2048×1152).</li>
+    <li>Maksimal Hz — monitor, kabel va videokarta kelishuvi; Kengaytirilgan displeyda tanlanadi.</li>
+    <li>Win+P: Takrorlash — bir xil, Kengaytirish — turli, Faqat ikkinchi ekran — tashqi ekran.</li>
+    <li>Tungi yorug‘lik, cttune, dccw — qulaylik va rang uchun.</li>
+    <li>O‘lik piksel — och fonda, qotgan piksel — qora fonda ko‘rinadi.</li>
+  </ol></div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"27″ QHD monitorda matn mayda. Eng to‘g‘ri yechim?","o":["Ruxsat 2560×1440 qoladi, masshtab 125%","Ruxsat 1920×1080","Ruxsat 1280×720","Yo‘nalishni o‘zgartirish"],"a":0,"e":"Mahalliy ruxsat tiniqlikni saqlaydi, masshtab elementlarni kattalashtiradi."},
+   {"q":"Monitor 165 Hz, lekin ro‘yxatda maksimal 60 Hz. Birinchi navbatda nimani tekshirasiz?","o":["Kabel va port turini, keyin videokarta drayverini","Tungi yorug‘likni","Ovoz sozlamalarini","Sichqoncha DPI sini"],"a":0,"e":"Chastota uch tomonlama kelishuv: monitor, kabel/port, videokarta."},
+   {"q":"Qaysi texnologiyada orqa yoritish yo‘q?","o":["OLED","IPS","VA","QLED"],"a":0,"e":"OLED pikseli o‘zi yorug‘lik chiqaradi; qolganlari LCD + orqa yoritish."},
+   {"q":"3840×2160 ekran, masshtab 200%. Ish maydoni?","o":["1920×1080","3840×2160","2560×1440","7680×4320"],"a":0,"e":"3840 ÷ 2 = 1920; 2160 ÷ 2 = 1080."},
+   {"q":"Qotgan qizil pikselni qaysi fonda eng yaxshi ko‘rasiz?","o":["Qora","Oq","Qizil","Sariq"],"a":0,"e":"Qora fonda yonib turgan rangli nuqta yaqqol ko‘rinadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Mahalliy ruxsat nima va nega aynan unda ishlash kerak?</summary><p>Matritsadagi haqiqiy piksellar soni. Faqat shu ruxsatda har bir tasvir pikseli bitta jismoniy pikselga to‘g‘ri keladi; boshqa ruxsatda interpolyatsiya tufayli tasvir xiralashadi.</p></details>
+    <details class="qa"><summary>Masshtab va ruxsatning farqi nimada?</summary><p>Ruxsat — piksellar soni; masshtab — interfeys elementlarining kattalashtirish foizi. Masshtab ruxsatni o‘zgartirmaydi, faqat «ish maydoni»ni kichraytiradi.</p></details>
+    <details class="qa"><summary>Windows 10 va 11 da yangilanish chastotasi qayerda o‘zgartiriladi?</summary><p>Windows 11: <span class="menu">Tizim → Displey → Kengaytirilgan displey → Yangilanish chastotasini tanlang</span>. Windows 10: Kengaytirilgan displey sozlamalari (yangi versiyalarda shu yerda) yoki Displey adapteri xususiyatlari → Monitor yorlig‘i.</p></details>
+    <details class="qa"><summary>Win+P rejimlarini sanab, har biriga misol keltiring.</summary><p>Faqat kompyuter ekrani — proyektor uzilganda; Takrorlash — kassa yoki demonstratsiya; Kengaytirish — ma’ruzachi ko‘rinishi, ikki monitorli ish; Faqat ikkinchi ekran — yopiq noutbuk va katta monitor.</p></details>
+    <details class="qa"><summary>Maksimal yangilanish chastotasini nimalar cheklaydi?</summary><p>Monitorning o‘zi, ulangan port va kabel (HDMI/DisplayPort versiyasi) hamda videokarta va uning drayveri.</p></details>
+    <details class="qa"><summary>LED, QLED, Mini-LED va OLED texnologiyalarining asosiy farqi nimada?</summary><p>LED va QLED — orqa yoritishli LCD (QLED da kvant nuqtalar qatlami bor); Mini-LED — ko‘p zonali mayda LED yoritish; OLED — har bir piksel o‘zi yonadi, orqa yoritish yo‘q.</p></details>
+    <details class="qa"><summary>dccw va cttune vositalari nima uchun kerak?</summary><p>dccw — gamma, yorqinlik, kontrast va rang balansini kalibrlash ustasi; cttune — ClearType yordamida ekrandagi matn tiniqligini moslash.</p></details>
+    <details class="qa"><summary>O‘lik va qotgan piksel qanday aniqlanadi?</summary><p>Ekranni bir xil rangli fonlarda (oq, qora, qizil, yashil, ko‘k) to‘liq ekranda ko‘zdan kechirish orqali: o‘lik piksel och fonda qora nuqta, qotgan piksel qora fonda rangli nuqta bo‘lib ko‘rinadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Monitor va displey texnologiyalari: LCD, LED, OLED, QLED va Mini-LED»</b> (6 soat). Variantingiz bo‘yicha tahliliy ish tayyorlang: texnologiyalarning ishlash tamoyili (sxema bilan), kamida 3 ta real qurilma parametrlari qiyosiy jadvali (ruxsat, PPI, Hz, yorqinlik, kontrast, javob vaqti, portlar — rasmiy manbadan) va tanlov bo‘yicha asoslangan xulosa. Hajmi — 3–4 sahifa yoki 8–10 slayd.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["IPS, VA va TN matritsalari: ofis monitori uchun qaysi biri? Ko‘rish burchagi, kontrast, javob vaqtini qiyoslang.",
+   "OLED va Mini-LED televizorlar: kontrast, yorqinlik, «kuyish» xavfi va narx-sifat nisbati.",
+   "QLED va oddiy LED-yoritishli LCD: kvant nuqtalar nima beradi? Rang qamrovi bo‘yicha tahlil.",
+   "O‘yin monitorlari: 144, 165 va 240 Hz modellar — kabel talablari, javob vaqti, adaptiv sinxronizatsiya.",
+   "Dizayner monitori: rang aniqligi (sRGB, DCI-P3), bit chuqurligi, kalibrlash imkoniyatlari.",
+   "Noutbuk ekranlari: IPS va OLED noutbuklar — batareya, yorqinlik va ko‘z charchashi nuqtai nazaridan.",
+   "Smartfon ekranlari: AMOLED va LCD — PPI, yorqinlik, yangilanish chastotasi, energiya sarfi.",
+   "Ofis uchun ikki monitorli ish o‘rni: 24″ FHD × 2 va bitta 34″ keng ekran (ultrawide) — qulaylik va sozlash.",
+   "Auditoriya uchun displey: proyektor, interaktiv panel va katta LED televizor — ko‘rish masofasi va yorqinlik.",
+   "Elektron kitob ekranlari (e-ink) va LCD/OLED planshetlar: o‘qish qulayligi, yangilanish, energiya.",
+   "HDR standartlari va HDR monitorlar: yorqinlik, mahalliy xiralashtirish, Windows’da HDR ni yoqish.",
+   "Vertikal va egilgan (curved) monitorlar: dasturchi va montajchi uchun afzallik va kamchiliklar."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Texnologiyalarning ishlash tamoyili to‘g‘ri va sxema bilan tushuntirilgan</td><td>1</td></tr>
+    <tr><td>Kamida 3 ta qurilma qiyosiy jadvali, parametrlar birligi bilan, manbalar ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Hisoblangan ko‘rsatkichlar (PPI, ish maydoni) va asoslangan xulosa</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish va taqdimot sifati</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Mahalliy ruxsat</b>«Tavsiya etiladi» — eng tiniq tasvir; boshqa ruxsat — xiralik.</div>
+    <div><b>Masshtab — kattalashtirish vositasi</b>Ish maydoni = ruxsat ÷ masshtab.</div>
+    <div><b>Hz ni tekshiring</b>Kengaytirilgan displeyda eng katta qiymat; kabel va port ham ahamiyatli.</div>
+    <div><b>Win+P</b>Takrorlash, Kengaytirish, Faqat ikkinchi ekran — vazifaga qarab.</div>
+    <div><b>Joylashuv sxemasi</b>Ekranlarni sxemada jismoniy joylashuvga moslang.</div>
+    <div><b>Ko‘z va rang</b>Tungi yorug‘lik, ClearType (cttune), kalibrlash (dccw), OSD.</div>
+    <div><b>Qabul testi</b>Bir rangli fonlar bilan o‘lik va qotgan piksellarni tekshiring.</div>
+  </div>
+</section>

@@ -1,0 +1,546 @@
+<!--meta
+{
+  "lead": "Bugun studiyaga yangi <b>ko‘p funksiyali qurilma (MFP)</b> keldi: printer, skaner va nusxa ko‘chirgich bitta korpusda. Uni Windows 10/11 ga USB va tarmoq (IP manzil) orqali qo‘shasiz, sinov sahifasini chiqarasiz, chop etish sozlamalarini moslaysiz va eng muhimi — <b>chop etish navbati</b> (print queue) bilan ishlashni o‘rganasiz: «offline», «qog‘oz tiqildi», «navbat qotib qoldi» kabi holatlarni simulyatorda va laboratoriya kompyuterida bartaraf etasiz.",
+  "goals": [
+    "printer turlarini va MFP tarkibini, ularning ulanish usullarini (USB, Ethernet, Wi-Fi) farqlay olasiz",
+    "Windows 10/11 da printerni avtomatik va qo‘lda (IP manzil bo‘yicha) qo‘sha olasiz",
+    "standart printerni tanlash va «Windows standart printerni boshqarsin» parametrini to‘g‘ri sozlay olasiz",
+    "sinov sahifasini chiqarib, chop etish sozlamalarini (ikki tomonlama, nusxalar, varaqdagi sahifalar) moslay olasiz",
+    "chop etish navbatidagi hujjatlarni to‘xtatish, davom ettirish, qayta boshlash va bekor qilishni bajara olasiz",
+    "Print Spooler xizmatini qayta ishga tushirib, qotib qolgan navbatni tozalay olasiz",
+    "varaq sarfi va bir sahifa tannarxini hisoblay olasiz"
+  ],
+  "z": "Ulandi, chiqdi, navbat toza",
+  "pyto": "Laboratoriya qoidasi: printer «ishlamayapti» desa, avval <b>printerning o‘ziga</b> qarang (ekrandagi xabar, qog‘oz, chiroqlar), keyin <b>navbatga</b>, keyin <b>xizmatga</b>. Drayverni qayta o‘rnatish — eng oxirgi qadam."
+}
+-->
+<div class="hook"><b class="q">Nega dekanatdagi printer «Kurs ishi.pdf» ni chiqarmay, butun navbatni to‘xtatib qo‘ydi?</b><p>Topshirish kuni. Dekanatdagi printerga o‘nta talaba hujjat yubordi, lekin hech narsa chiqmayapti. Navbat oynasida birinchi hujjat yonida «Xato — Qog‘oz tiqildi», qolganlari «Navbatda». Kimdir printerni o‘chirib-yoqadi, kimdir hujjatni qayta-qayta yuboradi — navbat yanada uzayadi. Aslida bu ish 2 daqiqalik: tiqilgan qog‘ozni olish, birinchi hujjatni <b>qayta boshlash</b> va navbat o‘zi yurib ketadi. Bugun aynan shu «2 daqiqalik» ko‘nikmani egallaysiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"MFP (ko‘p funksiyali qurilma, МФУ)","d":"Printer, skaner, nusxa ko‘chirgich va ba’zan faksni bitta korpusda birlashtirgan qurilma. Ofis va dekanatlarda eng keng tarqalgan."},
+   {"t":"Printer drayveri","d":"Windows’ga printer «tilini» o‘rgatuvchi dastur: hujjatni printer tushunadigan buyruqlarga aylantiradi va uning imkoniyatlarini (ikki tomonlama, lotoklar) ko‘rsatadi."},
+   {"t":"Chop etish navbati (print queue)","d":"Printerga yuborilgan, lekin hali chiqmagan hujjatlar ro‘yxati. Har bir hujjatning holati bor: navbatda, chop etilmoqda, to‘xtatilgan, xato."},
+   {"t":"Print Spooler (bufer xizmati)","d":"Windows xizmati: hujjatlarni vaqtincha diskda saqlab, printerga navbat bilan uzatadi. Qotib qolsa — butun chop etish to‘xtaydi."},
+   {"t":"Standart printer (default printer)","d":"«Chop etish» oynasida avtomatik tanlanadigan printer. Windows uni o‘zi boshqarishi (oxirgi ishlatilgan) yoki siz qat’iy belgilashingiz mumkin."},
+   {"t":"Ikki tomonlama chop etish (duplex)","d":"Varaqning ikkala tomoniga chop etish. Avtomatik duplex — printer o‘zi aylantiradi; qo‘lda — varaqlarni o‘zingiz qayta qo‘yasiz."},
+   {"t":"Sinov sahifasi (test page)","d":"Windows printer xususiyatlaridan chiqaradigan maxsus sahifa: drayver, port va ulanish to‘g‘ri ekanini tasdiqlaydi."},
+   {"t":"Kartrij resursi (page yield)","d":"Kartrij yoki toner taxminan necha sahifaga yetishi (odatda 5% to‘ldirilgan standart sahifa bo‘yicha). Sahifa tannarxini hisoblash uchun kerak."},
+   {"t":"Printer porti","d":"Windows printerga qaysi yo‘l bilan murojaat qilishi: USB001, TCP/IP port (IP manzil), WSD (tarmoqda avtomatik topilgan)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Printer turlari 5-ma’ruzada batafsil ko‘rilgan. Laboratoriya uchun eng muhimi — ularning <b>qayerda ishlatilishi</b> va ulanish usullari.</p>
+  <div class="table-wrap"><div class="cap">6.1-jadval. Printer turlari: qisqa eslatma</div>
+  <table><thead><tr><th>Tur</th><th>Ishlash tamoyili</th><th>Kuchli tomoni</th><th>Qayerda uchraydi</th></tr></thead><tbody>
+    <tr><td>Matritsali</td><td>ignalar bo‘yoqli lenta orqali qog‘ozga uradi</td><td>ko‘p qatlamli (nusxali) blankalar, juda arzon sahifa</td><td>bank, ombor, eski kassalar</td></tr>
+    <tr><td>Purkagichli (siyohli)</td><td>mayda tomchilar soplodan qog‘ozga purkaladi</td><td>rangli foto, arzon qurilma</td><td>uy, foto-salon; CISS (doimiy siyoh tizimi) bilan</td></tr>
+    <tr><td>Lazerli</td><td>lazer barabanni zaryadlaydi, toner kukuni yopishib, pechda qizdiriladi</td><td>tez, katta hajm, matn uchun arzon sahifa</td><td>ofis, dekanat, kafedra</td></tr>
+    <tr><td>Termik</td><td>issiqlik maxsus termoqog‘ozni qoraytiradi</td><td>kichik, jim, bo‘yoq kerak emas</td><td>kassa cheklari, yorliqlar, terminal</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">6.2-jadval. Ulanish usullari</div>
+  <table><thead><tr><th>Ulanish</th><th>Afzallik</th><th>Kamchilik</th><th>Windows’dagi port</th></tr></thead><tbody>
+    <tr><td>USB</td><td>oddiy, sozlash deyarli kerak emas</td><td>faqat bitta kompyuterga ulanadi (ulashish orqali — boshqalarga)</td><td>USB001</td></tr>
+    <tr><td>Ethernet (simli tarmoq)</td><td>barqaror, butun ofis foydalanadi</td><td>IP manzil kerak (ko‘pincha statik yoki rezervatsiya)</td><td>Standard TCP/IP Port</td></tr>
+    <tr><td>Wi-Fi</td><td>kabelsiz, telefon bilan ham ishlaydi</td><td>signal va IP o‘zgarishiga sezgir</td><td>TCP/IP yoki WSD</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kassa chekini chiqaruvchi printerga siyoh kartriji kerak.","a":false,"e":"Kassa printerlari odatda termik — bo‘yoq ishlatmaydi, maxsus termoqog‘oz qorayadi."},
+   {"s":"Tarmoq printerini IP manzil bo‘yicha qo‘shganda, printer IP manzili o‘zgarmasligi muhim.","a":true,"e":"IP o‘zgarsa, port eski manzilga «qaraydi» va printer offline bo‘lib qoladi. Shuning uchun printerga statik IP yoki DHCP rezervatsiya beriladi."},
+   {"s":"Print Spooler xizmati to‘xtatilsa, chop etish yanada tezlashadi.","a":false,"e":"Spooler to‘xtasa, chop etish umuman ishlamaydi — u navbatni boshqaradi."},
+   {"s":"MFP USB orqali ulangan bo‘lsa ham, uni tarmoqdagi boshqa kompyuterlar bilan ulashish mumkin.","a":true,"e":"Printer xususiyatlari → «Ulashish» (Sharing) yorlig‘i orqali. Lekin asosiy kompyuter yoqiq bo‘lishi shart."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Printer va MFP" data-sub="6.1-mavzu">
+  <h2>Printer va MFP qurilmalarini o‘rnatish va sozlash</h2>
+  <p class="lead-p">Gadjet studiyasidagi bugungi test-drayv: <b>1)</b> MFP ni qutidan chiqarib, ulaymiz; <b>2)</b> Windows’ga qo‘shamiz (avtomatik va IP bo‘yicha); <b>3)</b> sinov sahifasi va chop etish sozlamalari; <b>4)</b> navbat va xizmat bilan ishlash; <b>5)</b> varaq va tannarx hisobi.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Printer va MFP qurilmasini kompyuterga USB va tarmoq orqali ulash, Windows 10/11 da o‘rnatish, standart printer va chop etish parametrlarini sozlash, sinov sahifasini chiqarish, chop etish navbatini boshqarish hamda Print Spooler xizmati orqali tipik nosozliklarni bartaraf etish ko‘nikmalarini shakllantirish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><ul>
+      <li>Windows 10 yoki 11 o‘rnatilgan kompyuter (administrator huquqi — laborant orqali)</li>
+      <li>Lazerli yoki purkagichli printer / MFP, USB kabel (A–B turdagi), tarmoq kabeli</li>
+      <li>A4 qog‘oz (sinov uchun 5–10 varaq)</li>
+      <li>Printer ishlab chiqaruvchisining drayveri yoki Windows’ning o‘rnatilgan drayveri</li>
+      <li>Standart vositalar: Sozlamalar, Boshqaruv paneli (<code>control printers</code>), Xizmatlar (<code>services.msc</code>), buyruq satri</li>
+    </ul></div>
+  </div>
+
+  <div class="callout warn"><span class="ct">Xavfsizlik</span><p>Lazerli printerning ichida <b>pech (fuser)</b> qiziydi — tiqilgan qog‘ozni olishda faqat qurilma ko‘rsatgan joylardan, ehtiyotkorlik bilan tortib oling, o‘tkir asboblar ishlatmang. Toner kukunini to‘kmang va nafas olmang. Kartrijni almashtirishdan oldin printerni o‘chiring yoki qo‘llanmadagi tartibga amal qiling. Xizmatlarni (<code>services.msc</code>) faqat ko‘rsatilgan xizmat bilan ishlating.</p></div>
+
+  <h3>Bajarish tartibi</h3>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Printerni o‘rnatish va sozlash qaysi tartibda bajariladi?"><script type="application/json">
+  ["Qadoqdan chiqarish: transport tasmalari va himoya plyonkalarini olib tashlash, kartrijni o‘rnatish","Qog‘oz solish, quvvatga ulash va printerning o‘z sinov sahifasini (konfiguratsiya sahifasi) chiqarish","Printerni USB yoki tarmoq orqali ulash","Windows’ga printerni qo‘shish (avtomatik yoki IP manzil bo‘yicha)","Windows’dan sinov sahifasini chiqarish","Standart printer va chop etish sozlamalarini moslash","Navbat bilan ishlash va nosozlik ssenariylarini bajarish","Hisobotni rasmiylashtirish"]
+  </script></div>
+
+  <h3>1-bosqich. Unboxing va birinchi ishga tushirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Transport himoyasini oling</div><p>Yangi printerda ichki qismlarni tutib turuvchi to‘q sariq yoki ko‘k <b>transport tasmalari</b>, kartrij ustidagi himoya plyonkasi bo‘ladi. Ular olinmasa — printer «qog‘oz tiqildi» yoki «kartrij xatosi» beradi. Qaysi tasmalar borligini qutidagi tezkor qo‘llanma (Quick Start Guide) ko‘rsatadi.</p></li>
+    <li><div class="st-title">Konfiguratsiya sahifasi</div><p>Ko‘p printerlarda tugmalar kombinatsiyasi yoki menyu orqali o‘z ma’lumot sahifasini chiqarish mumkin (Configuration / Network Configuration Page). Unda: model, seriya raqami, chop etilgan sahifalar soni, tarmoqqa ulangan bo‘lsa — <b>IP manzil</b>. Bu IP keyin kerak bo‘ladi.</p></li>
+    <li><div class="st-title">USB orqali ulash</div><p>Ko‘p ishlab chiqaruvchilar drayver o‘rnatuvchisi kabelni <b>qachon</b> ulashni o‘zi so‘rashini tavsiya qiladi. Windows o‘rnatilgan drayverni ko‘pincha o‘zi topadi: kabel ulanishi bilan pastki o‘ng burchakda «Qurilma sozlanmoqda» xabari chiqadi.</p></li>
+  </ol>
+
+  <h3>2-bosqich. Windows 10/11 ga printer qo‘shish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Avtomatik qidiruv</div><p><kbd>Win</kbd>+<kbd>I</kbd> → <span class="menu">Bluetooth va qurilmalar (Bluetooth &amp; devices) → Printerlar va skanerlar (Printers &amp; scanners)</span> → <b>Qurilma qo‘shish</b> (Add device). Windows USB va shu tarmoqdagi printerlarni qidiradi. Topilganini tanlab «Qurilma qo‘shish». Windows 10 da: <span class="menu">Sozlamalar → Qurilmalar → Printerlar va skanerlar → Printer yoki skaner qo‘shish</span>.</p></li>
+    <li><div class="st-title">Qo‘lda: IP manzil bo‘yicha</div><p>Printer ro‘yxatda chiqmasa, bir necha soniyadan keyin paydo bo‘ladigan <b>«Qo‘lda qo‘shish»</b> (Add manually / «Kerakli printer ro‘yxatda yo‘q») havolasini bosing → <b>«TCP/IP manzil yoki tugun nomi yordamida printer qo‘shish»</b> (Add a printer using an IP address or hostname) → qurilma turi «Avtomatik aniqlash» yoki «TCP/IP qurilma» → IP manzilni (konfiguratsiya sahifasidagi) kiriting → drayverni tanlang → nom bering.</p></li>
+    <li><div class="st-title">Avval ulanishni tekshiring</div><p>IP bo‘yicha qo‘shishdan oldin buyruq satrida <code>ping 192.168.1.50</code> (printer manzili) — javob kelsa, tarmoq yo‘li bor. Javob bo‘lmasa, muammo Windows’da emas, tarmoqda.</p></li>
+    <li><div class="st-title">Standart printer</div><p>«Printerlar va skanerlar» sahifasining pastida <b>«Windows standart printerimni boshqarsin»</b> (Let Windows manage my default printer). Yoqilgan bo‘lsa, standart printer — oxirgi ishlatilgani. Uni <b>o‘chirib</b>, keyin printer sahifasida <b>«Standart sifatida o‘rnatish»</b> (Set as default) tugmasini bosing.</p></li>
+    <li><div class="st-title">Printer sahifasi</div><p>Printer nomini bosing: <b>Chop etish navbatini ochish</b> (Open print queue), <b>Sinov sahifasini chop etish</b> (Print test page), <b>Printer xususiyatlari</b> (Printer properties — portlar, ulashish), <b>Chop etish sozlamalari</b> (Printing preferences — qog‘oz, duplex, sifat). Klassik oyna: <kbd>Win</kbd>+<kbd>R</kbd> → <code>control printers</code>.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Windows PowerShell — printerlar haqida ma’lumot (o‘qish uchun)</span></div><pre>PS C:\&gt; Get-Printer | Select-Object Name, PortName, DriverName, PrinterStatus
+PS C:\&gt; Get-PrintJob -PrinterName "Ofis MFP"
+PS C:\&gt; Get-Service Spooler
+
+Status   Name      DisplayName
+------   ----      -----------
+Running  Spooler   Print Spooler</pre></div>
+
+  <h3>3-bosqich. Sinov sahifasi va chop etish sozlamalari</h3>
+  <ol class="steps">
+    <li><div class="st-title">Windows sinov sahifasi</div><p>Printer sahifasi → <b>Sinov sahifasini chop etish</b>. Chiqqan sahifada printer nomi, drayver nomi va versiyasi, port nomi yoziladi — hisobotga rasmini qo‘shing. Sahifa chiqmasa — navbatni oching.</p></li>
+    <li><div class="st-title">Chop etish sozlamalari</div><p><b>Chop etish sozlamalari</b> (Printing preferences): qog‘oz o‘lchami (A4), yo‘nalish, <b>ikki tomonlama</b> (Print on both sides — uzun yoki qisqa tomon bo‘yicha), <b>varaqdagi sahifalar</b> (Pages per sheet), sifat yoki toner tejash rejimi. Bu yerda o‘rnatilgan qiymat barcha dasturlar uchun standart bo‘ladi.</p></li>
+    <li><div class="st-title">Bitta hujjat uchun</div><p>Dasturdagi «Chop etish» oynasida (<kbd>Ctrl</kbd>+<kbd>P</kbd>) faqat shu hujjat uchun: nusxalar soni, «Saralash» (Collate — 1,2,3, 1,2,3 tartibida), sahifalar diapazoni (masalan, <code>1-5, 8</code>), ikki tomonlama.</p></li>
+    <li><div class="st-title">Ulashish (ixtiyoriy)</div><p>USB printer: <b>Printer xususiyatlari → Ulashish (Sharing) → «Ushbu printerni ulashish»</b>. Boshqa kompyuterda: <code>\\KOMPYUTER-NOMI</code> → printer ustida ikki marta bosish. Laboratoriyada buni laborant ruxsati bilan bajaring.</p></li>
+  </ol>
+
+  <h3>4-bosqich. Navbat simulyatori: «Printer chiqarmayapti»</h3>
+  <p>Chapda — «Ofis MFP» navbati, o‘ngda — printer menyusi, qurilmaning o‘zi va <code>services.msc</code>. Hujjatni tanlash uchun uning qatorini bosing. Printer real vaqtda ishlaydi: shartlar to‘g‘ri bo‘lsa, sahifalar «chiqa» boshlaydi. Har bir ssenariy maqsadiga erishilganda u avtomatik belgilanadi.</p>
+  <div class="card" id="a06-q">
+    <style>
+      #a06-q .a06-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+      #a06-q .a06-tabs button{padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .86rem var(--f-body);cursor:pointer}
+      #a06-q .a06-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      #a06-q .a06-tabs button.ok::after{content:" ✓";font-weight:800}
+      #a06-q .a06-sc{padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem;margin-bottom:10px}
+      #a06-q .a06-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+      @media (max-width:780px){#a06-q .a06-g{grid-template-columns:1fr}}
+      #a06-q .a06-win{border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+      #a06-q .a06-tb{padding:6px 10px;background:var(--surface-2);font:700 .84rem var(--f-body);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+      #a06-q .a06-tw{overflow-x:auto}
+      #a06-q table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:360px}
+      #a06-q th,#a06-q td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+      #a06-q tbody tr{cursor:pointer}
+      #a06-q tbody tr.sel{background:rgba(var(--accent-rgb),.15)}
+      #a06-q td.err{color:var(--bad);font-weight:700}
+      #a06-q td.okc{color:var(--ok);font-weight:700}
+      #a06-q .a06-act{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+      #a06-q .a06-box{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px}
+      #a06-q .a06-box h5{margin:0 0 6px;font-size:.85rem;color:var(--accent)}
+      #a06-q .a06-box .row{gap:6px}
+      #a06-q .a06-lcd{font:600 .82rem var(--f-mono);padding:6px 8px;border-radius:8px;background:#1d2a1d;color:#b7f5b7;margin-bottom:6px}
+      #a06-q .a06-chk{display:flex;align-items:center;gap:8px;font-size:.84rem;margin:4px 0}
+      #a06-q .a06-out{font:600 .82rem var(--f-mono);margin-top:6px;color:var(--text-2)}
+      #a06-q .a06-g>div{min-width:0} #a06-q .a06-out{overflow-wrap:anywhere}
+      #a06-q .a06-msg{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: Chop etish navbati simulyatori</h4>
+    <div class="a06-tabs"></div>
+    <div class="a06-sc"></div>
+    <div class="a06-g">
+      <div>
+        <div class="a06-win">
+          <div class="a06-tb"><span class="a06-title">Ofis MFP</span><span class="a06-pst"></span></div>
+          <div class="a06-tw"><table><thead><tr><th>Hujjat</th><th>Holat</th><th>Sahifa</th></tr></thead><tbody></tbody></table></div>
+          <div class="a06-act">
+            <button class="btn sm" type="button" data-a="pause">:ik-pauza: To‘xtatish</button>
+            <button class="btn sm" type="button" data-a="resume">:ik-ijro: Davom ettirish</button>
+            <button class="btn sm" type="button" data-a="restart">:ik-takror: Qayta boshlash</button>
+            <button class="btn sm" type="button" data-a="cancel">:ik-axlat: Bekor qilish</button>
+          </div>
+        </div>
+        <div class="a06-out"></div>
+      </div>
+      <div>
+        <div class="a06-box"><h5>Printer menyusi (navbat oynasi)</h5>
+          <label class="a06-chk"><input type="checkbox" data-p="paused"> Chop etishni to‘xtatish (Pause printing)</label>
+          <label class="a06-chk"><input type="checkbox" data-p="offline"> Printerdan oflayn foydalanish (Use printer offline)</label>
+          <div class="row"><button class="btn sm" type="button" data-a="cancelall">Barcha hujjatlarni bekor qilish</button></div>
+        </div>
+        <div class="a06-box"><h5>Sozlamalar → Printerlar va skanerlar</h5>
+          <label class="a06-chk"><input type="checkbox" data-p="manage"> Windows standart printerimni boshqarsin</label>
+          <div class="a06-out a06-def"></div>
+          <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="default">«Ofis MFP» — standart sifatida</button><button class="btn sm" type="button" data-a="send">:ik-yuborish: Hujjatni yuborish</button></div>
+        </div>
+        <div class="a06-box"><h5>Qurilmaning o‘zi</h5>
+          <div class="a06-lcd"></div>
+          <div class="row"><button class="btn sm" type="button" data-a="jam">Tiqilgan qog‘ozni olish</button></div>
+        </div>
+        <div class="a06-box"><h5>services.msc → Print Spooler</h5>
+          <div class="a06-out a06-svc"></div>
+          <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="stop">To‘xtatish</button><button class="btn sm" type="button" data-a="clear">spool\PRINTERS ni tozalash</button><button class="btn sm" type="button" data-a="start">Ishga tushirish</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:6px"><button class="btn sm primary" type="button" data-a="check">:ik-tekshir: Tekshirish</button><button class="btn sm" type="button" data-a="reset">Ssenariyni qayta boshlash</button></div>
+    <div class="a06-msg">Ssenariyni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-q'); if(!w) return;
+    var S=[
+      {nom:'1. Oflayn',txt:'Kafedra kotibasi: «Ikki hujjat yubordim, printer yoniq, qog‘oz bor, lekin hech narsa chiqmayapti. Navbat oynasi sarlavhasida nimadir yozilgan.» Maqsad: ikkala hujjat chop etilsin.',
+       st:{paused:false,offline:true,jam:false,spool:true,manage:false,def:'mfp'},jobs:[['Referat.docx',6,'wait',0],['Jadval.xlsx',2,'wait',0]],target:'Jadval.xlsx',tp:2,goal:function(){ return printed('Referat.docx')&&printed('Jadval.xlsx'); }},
+      {nom:'2. Qog‘oz tiqildi',txt:'Dekanat: «Kurs ishi.pdf (12 bet) 4-betda to‘xtadi, printer ekranida xato. Orqasidagi bilet ham chiqmayapti.» Maqsad: kurs ishi <b>to‘liq</b> (12 bet, boshdan) va bilet chop etilsin, hech biri bekor qilinmasin.',
+       st:{paused:false,offline:false,jam:true,spool:true,manage:false,def:'mfp'},jobs:[['Kurs ishi.pdf',12,'error',4],['Bilet.pdf',1,'wait',0]],target:'Bilet.pdf',tp:1,goal:function(){ return printed('Kurs ishi.pdf',true)&&printed('Bilet.pdf'); }},
+      {nom:'3. Navbat qotdi',txt:'Kecha bekor qilingan «Eski.docx» navbatda «O‘chirilmoqda» holatida osilib qolgan va hech narsa o‘tkazmayapti. Uni yana bekor qilish yordam bermayapti. Maqsad: osilgan hujjat yo‘qolsin, Spooler ishlab tursin va «Diplom.pdf» (8 bet) chop etilsin.',
+       st:{paused:false,offline:false,jam:false,spool:true,manage:false,def:'mfp'},jobs:[['Eski.docx',3,'deleting',0],['Diplom.pdf',8,'wait',0]],target:'Diplom.pdf',tp:8,goal:function(){ return st.spool&&!jobs.some(function(j){return j.s==='deleting';})&&printed('Diplom.pdf'); }},
+      {nom:'4. Boshqa printerga',txt:'Laborant: «Hujjatni yuborsam, printer jim, lekin fayl saqlash oynasi chiqadi.» Standart printer — Microsoft Print to PDF, Windows uni o‘zi boshqaryapti. Maqsad: Ofis MFP doimiy standart printer bo‘lsin va «Buyruq.docx» unda chop etilsin.',
+       st:{paused:false,offline:false,jam:false,spool:true,manage:true,def:'pdf'},jobs:[],target:'Buyruq.docx',tp:2,goal:function(){ return !st.manage&&st.def==='mfp'&&printed('Buyruq.docx'); }}
+    ];
+    var cur=0, ok=[false,false,false,false], st={}, jobs=[], sel=-1, log=[], seq=0;
+    var N={wait:'Navbatda',printing:'Chop etilmoqda',paused:'To‘xtatilgan',error:'Xato — qog‘oz tiqildi',deleting:'O‘chirilmoqda…',printed:'Chop etildi'};
+    function printed(n,full){ return jobs.some(function(j){ return j.n===n&&j.s==='printed'&&(!full||j.clean); }); }
+    function q(s){ return w.querySelector(s); }
+    function load(){ var s=S[cur]; st=JSON.parse(JSON.stringify(s.st)); jobs=s.jobs.map(function(j){ return {id:++seq,n:j[0],p:j[1],s:j[2],d:j[3],clean:j[3]===0}; }); sel=-1; log=[]; tabs(); q('.a06-sc').innerHTML='<b>Ssenariy:</b> '+s.txt; q('.a06-msg').textContent=ok[cur]?'Bu ssenariy hal qilingan ✓':'Nosozlikni toping va tuzating.'; draw(); }
+    function tabs(){ var t=q('.a06-tabs'); t.innerHTML=''; S.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
+    function say(m){ log.unshift(m); log=log.slice(0,3); }
+    function draw(){
+      var tb=q('tbody'); tb.innerHTML='';
+      jobs.forEach(function(j,i){ var tr=document.createElement('tr'); if(i===sel) tr.className='sel';
+        var c=j.s==='error'?' class="err"':(j.s==='printed'?' class="okc"':'');
+        tr.innerHTML='<td>'+j.n+'</td><td'+c+'>'+N[j.s]+'</td><td>'+j.d+' / '+j.p+'</td>';
+        tr.addEventListener('click',function(){ sel=i; draw(); }); tb.appendChild(tr); });
+      if(!jobs.length){ var tr=document.createElement('tr'); tr.innerHTML='<td colspan="3" style="color:var(--muted)">Navbat bo‘sh</td>'; tb.appendChild(tr); }
+      var ps=[]; if(!st.spool) ps.push('Spooler ishlamayapti'); if(st.offline) ps.push('Oflayn foydalanish'); if(st.paused) ps.push('To‘xtatilgan'); if(st.jam) ps.push('Xato');
+      q('.a06-pst').textContent=ps.length?'— '+ps.join(', '):'— Tayyor';
+      w.querySelector('[data-p="paused"]').checked=st.paused; w.querySelector('[data-p="offline"]').checked=st.offline; w.querySelector('[data-p="manage"]').checked=st.manage;
+      q('.a06-def').textContent='Standart printer: '+(st.def==='mfp'?'Ofis MFP':'Microsoft Print to PDF')+(st.manage?' (Windows boshqaradi)':'');
+      q('.a06-lcd').textContent=st.jam?'XATO: Qog‘oz tiqildi. Orqa qopqoqni oching.':'Tayyor. A4 lotok: qog‘oz bor.';
+      q('.a06-svc').textContent='Holat: '+(st.spool?'Ishlamoqda (Running)':'To‘xtatilgan (Stopped)');
+      q('.a06-out').textContent=log.join(' · ');
+    }
+    function act(a){
+      var j=jobs[sel];
+      if(['pause','resume','restart','cancel'].indexOf(a)>=0&&!j){ say('Avval hujjatni tanlang'); draw(); return; }
+      if(['pause','resume','restart','cancel','cancelall','send'].indexOf(a)>=0&&!st.spool&&a!=='send'){ say('Spooler ishlamayapti — navbat oynasi javob bermaydi'); draw(); return; }
+      switch(a){
+        case 'pause': if(j.s==='wait'||j.s==='printing'){ j.s='paused'; say(j.n+' to‘xtatildi'); } else say('Bu holatda to‘xtatib bo‘lmaydi'); break;
+        case 'resume': if(j.s==='paused'){ j.s='wait'; say(j.n+' davom ettirildi'); } else if(j.s==='error') say('Xatodagi hujjat «Davom ettirish» bilan tiklanmaydi — qayta boshlang'); else say('Hujjat to‘xtatilmagan'); break;
+        case 'restart': if(j.s==='printed'||j.s==='deleting') say('Bu hujjatni qayta boshlab bo‘lmaydi'); else { j.s='wait'; j.d=0; j.clean=true; say(j.n+' boshidan qayta boshlanadi'); } break;
+        case 'cancel': if(j.s==='deleting') say(j.n+' hali ham «O‘chirilmoqda…» — navbat qotgan'); else if(j.s==='printed') say('Allaqachon chop etilgan'); else { j.s='deleting'; var jj=j; setTimeout(function(){ if(jj.s==='deleting'){ jobs.splice(jobs.indexOf(jj),1); sel=-1; draw(); } },500); say(j.n+' bekor qilinmoqda'); } break;
+        case 'cancelall': jobs.forEach(function(x){ if(x.s!=='printed'&&x.s!=='deleting'){ x.s='deleting'; (function(xx){ setTimeout(function(){ var k=jobs.indexOf(xx); if(k>=0&&xx.s==='deleting'){ jobs.splice(k,1); sel=-1; draw(); } },500); })(x); } }); say('Barcha hujjatlar bekor qilinmoqda'); break;
+        case 'default': if(st.manage) say('«Windows boshqarsin» yoqilgan — «Standart sifatida o‘rnatish» tugmasi chiqmaydi'); else { st.def='mfp'; say('Ofis MFP standart printer bo‘ldi'); } break;
+        case 'send': var s=S[cur]; if(!st.spool){ say('Spooler ishlamayapti — hujjat yuborilmadi'); break; } if(st.def==='pdf'){ say(s.target+' → Microsoft Print to PDF: «Faylni saqlash» oynasi chiqdi, qog‘oz chiqmadi'); break; } jobs.push({id:++seq,n:s.target,p:s.tp,s:'wait',d:0,clean:true}); say(s.target+' Ofis MFP navbatiga qo‘shildi'); break;
+        case 'jam': if(st.jam){ st.jam=false; say('Tiqilgan varaq olindi, qopqoq yopildi'); } else say('Tiqilgan qog‘oz yo‘q'); break;
+        case 'stop': st.spool=false; say('Print Spooler to‘xtatildi'); break;
+        case 'clear': if(st.spool){ say('Papkani tozalash uchun avval Spooler’ni to‘xtating — fayllar band'); } else { jobs=jobs.filter(function(x){ return x.s==='printed'; }); sel=-1; say('C:\\Windows\\System32\\spool\\PRINTERS tozalandi'); } break;
+        case 'start': st.spool=true; jobs.forEach(function(x){ if(x.s==='printing') x.s='wait'; }); say('Print Spooler ishga tushdi'); break;
+        case 'reset': load(); return;
+        case 'check': check(true); return;
+      }
+      draw(); check(false);
+    }
+    w.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){ act(b.getAttribute('data-a')); }); });
+    w.querySelectorAll('[data-p]').forEach(function(c){ c.addEventListener('change',function(){ var k=c.getAttribute('data-p'); if(!st.spool&&k!=='manage'){ c.checked=st[k]; say('Spooler ishlamayapti'); draw(); return; } st[k]=c.checked; if(k==='manage'&&c.checked) st.def='pdf'; say(c.parentNode.textContent.trim()+': '+(c.checked?'yoqildi':'o‘chirildi')); draw(); }); });
+    function check(btn){ var g=S[cur].goal(); if(g&&!ok[cur]){ ok[cur]=true; tabs(); }
+      if(g) q('.a06-msg').innerHTML=':ik-ok: Ssenariy hal qilindi! '+(ok.every(Boolean)?'To‘rttala ssenariy bajarildi — siz printer «doktori»siz.':'Keyingi ssenariyga o‘ting.');
+      else if(btn) q('.a06-msg').innerHTML=':ik-xato: Maqsadga hali erishilmadi. Navbat sarlavhasi, qurilma ekrani va xizmat holatiga qarang.'; }
+    setInterval(function(){
+      if(!st.spool||st.offline||st.paused) return;
+      var a=null; for(var i=0;i<jobs.length;i++){ if(jobs[i].s!=='printed'&&jobs[i].s!=='paused'){ a=jobs[i]; break; } }
+      if(!a||a.s==='deleting'||a.s==='error') return;
+      if(st.jam){ a.s='error'; draw(); return; }
+      a.s='printing'; a.d++; if(a.d>=a.p){ a.d=a.p; a.s='printed'; }
+      draw(); check(false);
+    },450);
+    load();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Haqiqiy kompyuterda navbatni tozalash</span><p>Navbat qotib qolganda: <kbd>Win</kbd>+<kbd>R</kbd> → <code>services.msc</code> → <b>Print Spooler</b> (Диспетчер печати) ustida o‘ng tugma → <b>To‘xtatish</b> (Stop). Keyin Explorer’da <code>C:\Windows\System32\spool\PRINTERS</code> papkasidagi fayllarni o‘chiring (papkaning o‘zini emas!). So‘ng xizmatni <b>Ishga tushirish</b> (Start). Administrator buyruq satrida xuddi shu: <code>net stop spooler</code> → fayllarni o‘chirish → <code>net start spooler</code>. Papka tozalansa, navbatdagi <b>barcha</b> hujjatlar yo‘qoladi — keraklilarini qayta yuborasiz.</p></div>
+
+  <h3>5-bosqich. Varaq va tannarx kalkulyatori</h3>
+  <p>Kafedra uchun qancha qog‘oz sotib olish kerak? Bir sahifa necha so‘mga tushadi? Kalkulyatorga qiymatlarni kiriting. Narxlarni o‘zingiz bilgan do‘kon yoki ta’minotchidan oling — biz aniq narx bermaymiz, chunki ular o‘zgarib turadi. Pastdagi uchta savolga javob yozib tekshiring.</p>
+  <div class="card" id="a06-calc">
+    <style>
+      #a06-calc .a06-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      @media (max-width:760px){#a06-calc .a06-g{grid-template-columns:1fr}}
+      #a06-calc .a06-c{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+      #a06-calc h5{margin:0 0 6px;font-size:.92rem;color:var(--accent)}
+      #a06-calc label{display:block;font-size:.82rem;margin-top:6px;color:var(--text-2)}
+      #a06-calc input,#a06-calc select{width:100%;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #a06-calc .a06-r{margin-top:8px;font:700 .95rem var(--f-mono)}
+      #a06-calc .a06-t{display:grid;grid-template-columns:1fr 110px;gap:8px 10px;align-items:center;margin-top:12px;font-size:.9rem}
+      #a06-calc .a06-t input.y{border-color:var(--ok)}
+      #a06-calc .a06-t input.n{border-color:var(--bad)}
+      #a06-calc .a06-m{margin-top:8px;font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Chop etish kalkulyatori</h4>
+    <div class="a06-g">
+      <div class="a06-c"><h5>Varaq sarfi</h5>
+        <label>Hujjatdagi sahifalar</label><input type="number" min="1" value="50" data-k="n">
+        <label>Nusxalar soni</label><input type="number" min="1" value="3" data-k="c">
+        <label>Varaqdagi sahifalar (Pages per sheet)</label><select data-k="pps"><option>1</option><option>2</option><option>4</option></select>
+        <label>Chop etish</label><select data-k="dup"><option value="0">Bir tomonlama</option><option value="1" selected>Ikki tomonlama</option></select>
+        <div class="a06-r" data-o="sheets"></div></div>
+      <div class="a06-c"><h5>Bir sahifa tannarxi</h5>
+        <label>Kartrij narxi, so‘m (o‘zingiz kiriting)</label><input type="number" min="0" value="0" data-k="cp">
+        <label>Kartrij resursi, sahifa (pasportdan)</label><input type="number" min="1" value="1500" data-k="y">
+        <label>500 varaqlik pachka narxi, so‘m</label><input type="number" min="0" value="0" data-k="pp">
+        <div class="a06-r" data-o="cost"></div></div>
+    </div>
+    <div class="a06-t">
+      <span>1) 50 betlik kurs ishi, 3 nusxa, ikki tomonlama, varaqda 1 sahifa. Necha varaq?</span><input type="number" data-a="0" aria-label="1-savol javobi">
+      <span>2) 37 betlik ma’ruza matni, 2 nusxa, ikki tomonlama, varaqda 2 sahifa. Necha varaq?</span><input type="number" data-a="1" aria-label="2-savol javobi">
+      <span>3) 120 betlik slaydlar, 1 nusxa, bir tomonlama, varaqda 4 sahifa. Necha varaq?</span><input type="number" data-a="2" aria-label="3-savol javobi">
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a06-cc" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="a06-m"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-calc'); if(!w) return;
+    function g(k){ return w.querySelector('[data-k="'+k+'"]').value; }
+    function sheets(n,c,pps,dup){ var sides=Math.ceil(n/pps); return c*(dup?Math.ceil(sides/2):sides); }
+    function fm(x){ return Math.round(x).toLocaleString('ru-RU'); }
+    function upd(){
+      var n=Math.max(1,parseInt(g('n'),10)||1), c=Math.max(1,parseInt(g('c'),10)||1), pps=+g('pps'), dup=g('dup')==='1', sh=sheets(n,c,pps,dup);
+      w.querySelector('[data-o="sheets"]').textContent='Varaq: '+sh+' · sahifa yuzasi: '+(c*Math.ceil(n/pps));
+      var cp=+g('cp')||0, y=Math.max(1,+g('y')||1), pp=+g('pp')||0;
+      if(!cp&&!pp){ w.querySelector('[data-o="cost"]').textContent='Narxlarni kiriting'; return; }
+      var t=cp/y, s=pp/500, tot=c*Math.ceil(n/pps)*t+sh*s;
+      w.querySelector('[data-o="cost"]').textContent='1 sahifa toneri: '+t.toFixed(1)+' so‘m · 1 varaq: '+s.toFixed(1)+' so‘m · jami: '+fm(tot)+' so‘m';
+    }
+    w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
+    var A=[sheets(50,3,1,true),sheets(37,2,2,true),sheets(120,1,4,false)];
+    w.querySelector('.a06-cc').addEventListener('click',function(){ var ins=w.querySelectorAll('.a06-t input'), ok=0;
+      ins.forEach(function(inp,i){ var good=parseInt(inp.value,10)===A[i]; inp.className=good?'y':'n'; if(good) ok++; });
+      w.querySelector('.a06-m').innerHTML=ok===3?':ik-ok: 3 / 3 — to‘g‘ri! Kalkulyatorda ham tekshirib ko‘ring.':':ik-xato: '+ok+' / 3. Formula: tomonlar = ⌈sahifa ÷ varaqdagi sahifa⌉; ikki tomonlamada varaq = ⌈tomonlar ÷ 2⌉; keyin × nusxa.'; });
+    upd();
+  })();
+  </script>
+
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Dekanat va kafedra</b>Bitta tarmoq MFP ga 10–20 ta kompyuter ulanadi. Printerga statik IP berilmasa, router uni qayta ishga tushirgach printer «yo‘qolib» qoladi.</div>
+    <div><span class="e">:ik-savat:</span><b>Kassa va yetkazib berish</b>Do‘kon cheki va kuryer yorliqlari — termik printerlar. Ular siyoh so‘ramaydi, lekin termoqog‘oz yorug‘da vaqt o‘tishi bilan xiralashadi.</div>
+    <div><span class="e">:ik-pul:</span><b>Tejamkorlik</b>Ikki tomonlama va «varaqda 2 sahifa» qog‘ozni 4 barobargacha tejaydi — konspekt va qoralamalar uchun ideal.</div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Navbat sarlavhasi","task":"<p>Navbat oynasi sarlavhasida: <b>«Ofis MFP — Printerdan oflayn foydalanish»</b>. Printer yoniq va tarmoqda.</p>","predict":{"q":"Hujjatlar chiqadimi?","o":["Ha, darhol","Yo‘q — oflayn rejimdagi hujjatlar printerga yuborilmaydi","Faqat birinchisi","Faqat qora-oq"],"a":1},"result":"Chiqmaydi","why":"«Use printer offline» belgilangan bo‘lsa, Windows hujjatlarni navbatda ushlab turadi.","more":"Navbat oynasi → Printer menyusi → belgini olib tashlang."},
+   {"t":"Xato va «Davom ettirish»","task":"<p>Hujjat «Xato — qog‘oz tiqildi» holatida. Talaba tiqilgan varaqni oldi va navbatda hujjat uchun «Davom ettirish» ni qidirmoqda.</p>","predict":{"q":"Eng to‘g‘ri harakat?","o":["Hujjatni «Qayta boshlash» (Restart)","Hujjatni yana bir marta yuborish","Kompyuterni o‘chirish","Drayverni o‘chirish"],"a":0},"result":"Qayta boshlash","why":"Restart hujjatni boshidan chop etadi va navbat yuradi. Qayta yuborish esa ikkinchi nusxani navbat oxiriga qo‘shadi, birinchisi xato holatida qoladi.","more":"Ba’zi printerlar varaq olingach o‘zi davom etadi — lekin chala sahifa qolishi mumkin."},
+   {"t":"IP o‘zgardi","task":"<p>Printer TCP/IP port 192.168.1.50 orqali qo‘shilgan. Router qayta yoqildi, printer endi 192.168.1.73 manzilni oldi.</p>","predict":{"q":"Windows’da nima bo‘ladi?","o":["Hech narsa o‘zgarmaydi","Printer oflayn ko‘rinadi, hujjatlar navbatda qoladi","Printer o‘zi yangi manzilni topadi","Kompyuterning IP si o‘zgaradi"],"a":1},"result":"Printer oflayn","why":"TCP/IP port eski manzilga murojaat qiladi. Javob yo‘q — printer «oflayn».","more":"Yechim: printerga statik IP yoki routerda DHCP rezervatsiya; yoki portni yangi IP ga o‘zgartirish (Printer xususiyatlari → Portlar)."},
+   {"t":"Varaqda 4 sahifa","task":"<p>30 ta slayd, varaqda 4 sahifa, ikki tomonlama, 1 nusxa.</p>","predict":{"q":"Necha varaq kerak?","o":["4","8","15","30"],"a":0},"result":"4 varaq","why":"⌈30 ÷ 4⌉ = 8 tomon; ikki tomonlama ⌈8 ÷ 2⌉ = 4 varaq.","more":"Matn juda kichrayadi — slaydlar uchun 2 yoki 4 sahifa mos, matn uchun emas."}]
+  </script></div>
+
+  <h3>Hisobot shakli</h3>
+  <p>Hisobot 1–2 sahifa, har bir band uchun ekran rasmi yoki chiqqan sahifaning surati:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul qatori: F.I.Sh., guruh, sana, ish nomi, printer modeli va ulanish turi</li>
+    <li data-pts="1">Printerning konfiguratsiya sahifasi (IP manzil, chop etilgan sahifalar soni) surati</li>
+    <li data-pts="1">Windows’ga qo‘shish jarayoni: Printerlar va skanerlar sahifasi, IP bo‘yicha qo‘shishda kiritilgan manzil (ekran rasmi)</li>
+    <li data-pts="1">Windows sinov sahifasi surati (drayver va port ko‘rinib tursin)</li>
+    <li data-pts="1">Standart printer sozlamasi va «Windows standart printerimni boshqarsin» holati</li>
+    <li data-pts="1">Chop etish sozlamalari: ikki tomonlama, varaqdagi sahifalar — natija sahifalari surati</li>
+    <li data-pts="1">Navbat bilan ishlash: to‘xtatish, davom ettirish, qayta boshlash va bekor qilish (ekran rasmlari); simulyatordagi 4 ssenariy natijasi</li>
+    <li data-pts="1">Print Spooler xizmati holati (services.msc) va navbatni tozalash tartibi o‘z so‘zlaringiz bilan; varaq/tannarx hisobi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq, hammasi avtomatik tekshiriladi. Navbat simulyatori (4 ssenariy) va kalkulyatordagi 3 savol ham bahoga kiradi.</p>
+
+  <div class="w-match" data-title="1. Printer turi va qo‘llanish joyi" data-desc="Har bir vazifaga eng mos printer turini moslang."><script type="application/json">
+  [["Do‘kon kassasidagi cheklar","Termik printer"],["Bank blankasining bir yo‘la uch nusxasi","Matritsali printer"],["Dekanatda kuniga yuzlab matn sahifasi","Lazerli printer / MFP"],["Uyda rangli foto chop etish","Purkagichli printer"],["Hujjatni skanerlab, nusxa ko‘chirib, chop etish","MFP"],["Kuryer posilkalari uchun yorliqlar","Termik yorliq printeri"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Qayerda bajariladi?" data-desc="Windows 10/11 dagi to‘g‘ri yo‘lni tanlang."><script type="application/json">
+  [{"q":"Tarmoq printerini IP manzil bo‘yicha qo‘shish yo‘li qaysi?","o":["Printerlar va skanerlar → Qurilma qo‘shish → Qo‘lda qo‘shish → TCP/IP manzil bo‘yicha","Qurilmalar dispetcheri → Klaviaturalar","Sozlamalar → Tarmoq → Proksi","Boshqaruv paneli → Shriftlar"],"a":0,"e":"«Qo‘lda qo‘shish» havolasi qidiruvdan bir necha soniya keyin chiqadi."},
+   {"q":"Sinov sahifasi qayerdan chiqariladi?","o":["Printerlar va skanerlar → printer nomi → Sinov sahifasini chop etish","Word → Fayl → Yangi","Vazifalar dispetcheri → Jarayonlar","services.msc"],"a":0,"e":"Klassik usul: Printer xususiyatlari → Umumiy → Sinov sahifasi."},
+   {"q":"Print Spooler xizmatini qayta ishga tushirish uchun qaysi vosita ochiladi?","o":["services.msc","msinfo32","dxdiag","devmgmt.msc"],"a":0,"e":"Xizmatlar oynasida Print Spooler → Qayta ishga tushirish (Restart)."},
+   {"q":"Har safar oxirgi ishlatilgan printer standart bo‘lib qolyapti. Qaysi parametr sababchi?","o":["«Windows standart printerimni boshqarsin»","«Printerdan oflayn foydalanish»","«Saralash» (Collate)","«Varaqdagi sahifalar»"],"a":0,"e":"Uni o‘chirib, kerakli printerni «Standart sifatida o‘rnatish» kerak."},
+   {"q":"USB printerni tarmoqdagi boshqa kompyuterlar ham ishlatishi uchun nima qilinadi?","o":["Printer xususiyatlari → Ulashish → «Ushbu printerni ulashish»","Printerni Wi-Fi ga ulash shart","Drayverni o‘chirish","Spooler’ni to‘xtatish"],"a":0,"e":"Bunda printer ulangan kompyuter yoniq bo‘lishi shart."}]
+  </script></div>
+
+  <div class="w-py" data-title="3. Necha varaq qog‘oz?" data-desc="To‘rt qator: hujjat sahifalari soni, nusxalar soni, varaqdagi sahifalar (1, 2 yoki 4), chop etish turi (1 — bir tomonlama, 2 — ikki tomonlama). Kerakli varaqlar sonini «Varaq: X» ko‘rinishida chiqaring." data-stdin="50\n3\n1\n2">
+  <script type="text/plain" class="kod">
+n = int(input())
+c = int(input())
+pps = int(input())
+tomon = int(input())
+# maslahat: butunga yuqoriga yaxlitlash — (a + b - 1) // b
+  </script>
+  <script type="application/json" class="testlar">[{"in":"50\n3\n1\n2","out":"Varaq: 75"},{"in":"37\n2\n2\n2","out":"Varaq: 20"},{"in":"120\n1\n4\n1","out":"Varaq: 30"},{"in":"7\n10\n1\n2","out":"Varaq: 40","nom":"toq sahifa, ikki tomonlama"},{"in":"1\n25\n1\n1","out":"Varaq: 25"},{"in":"30\n1\n4\n2","out":"Varaq: 4"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+c = int(input())
+pps = int(input())
+tomon = int(input())
+yuzalar = (n + pps - 1) // pps
+varaq = (yuzalar + tomon - 1) // tomon
+print(f"Varaq: {varaq * c}")
+  </script></div>
+
+  <div class="w-py" data-title="4. Kartrij qachon tugaydi?" data-desc="Uch qator: kartrij resursi (sahifa), kafedrada kuniga chop etiladigan sahifalar soni, haftada ish kunlari soni. Kartrij necha ish kuniga yetishini (butun kunlar, pastga yaxlitlang) va necha to‘liq haftaga yetishini chiqaring: «Kun: X» va «Hafta: Y»." data-stdin="1600\n60\n5">
+  <script type="text/plain" class="kod">
+resurs = int(input())
+kunlik = int(input())
+kun_hafta = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1600\n60\n5","out":"Kun: 26\nHafta: 5"},{"in":"3000\n100\n6","out":"Kun: 30\nHafta: 5"},{"in":"1000\n150\n5","out":"Kun: 6\nHafta: 1"},{"in":"700\n200\n5","out":"Kun: 3\nHafta: 0","nom":"bir haftaga ham yetmaydi"}]</script>
+  <script type="text/plain" class="yechim">
+resurs = int(input())
+kunlik = int(input())
+kun_hafta = int(input())
+kun = resurs // kunlik
+print(f"Kun: {kun}")
+print(f"Hafta: {kun // kun_hafta}")
+  </script></div>
+
+  <div class="w-order" data-title="5. Qotib qolgan navbatni tozalash" data-desc="Haqiqiy kompyuterda bajariladigan qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Navbat oynasida hujjatni oddiy usulda bekor qilishga urinish","Win+R → services.msc ni ochish","Print Spooler xizmatini to‘xtatish","C:\\Windows\\System32\\spool\\PRINTERS papkasidagi fayllarni o‘chirish","Print Spooler xizmatini ishga tushirish","Kerakli hujjatni qayta yuborish va sinov sahifasini chiqarish"]
+  </script></div>
+
+  <div class="w-trials" data-title="6. Belgiga qarab tashxis" data-desc="Har bir holatda sababni bashorat qiling."><script type="application/json">
+  [{"t":"Sahifada chiziqlar","task":"<p>Lazerli printer har bir sahifada bir xil joyda vertikal kulrang chiziq qoldiryapti.</p>","predict":{"q":"Eng ehtimolli sabab?","o":["Baraban (drum) yoki kartrijdagi nuqson/ifloslanish","Drayver eskirgan","Wi-Fi signali kuchsiz","Qog‘oz juda oq"],"a":0},"result":"Baraban yoki kartrij","why":"Sahifadagi takrorlanuvchi nuqson — mexanik qism (baraban, valik) belgisi. Dasturiy muammo bunday bir xil chiziq bermaydi.","more":"Profilaktika va tozalash 19-laboratoriyada."},
+   {"t":"Iyeroglif belgilar","task":"<p>Yangi o‘rnatilgan printer hujjat o‘rnida ko‘p varaqqa tushunarsiz belgilar chiqaryapti.</p>","predict":{"q":"Sabab?","o":["Noto‘g‘ri drayver (boshqa model yoki til) tanlangan","Toner tugagan","Qog‘oz nam","Monitor ruxsati past"],"a":0},"result":"Drayver mos emas","why":"Printer kelgan buyruqlarni tushunmay, ularni matn sifatida chiqaradi.","more":"Ishlab chiqaruvchining shu modelga mo‘ljallangan drayverini o‘rnating."},
+   {"t":"Rangli emas","task":"<p>Purkagichli printerda rangli rasm faqat qizg‘ish-ko‘k tuslarda chiqyapti, sariq yo‘q.</p>","predict":{"q":"Nimani tekshirasiz?","o":["Sariq siyoh darajasi va soplolarni tozalash","Print Spooler","IP manzil","Ikki tomonlama rejim"],"a":0},"result":"Sariq kartrij/soplo","why":"Bitta rangning yo‘qligi — shu rangning siyohi tugagan yoki soplosi qurigan.","more":"Printer xizmat menyusidagi «Soplolarni tekshirish» sahifasi qaysi rang yo‘qligini ko‘rsatadi."}]
+  </script></div>
+
+  <div class="w-tf" data-title="7. Chop etish sozlamalari" data-desc="Fikrlar to‘g‘rimi?"><script type="application/json">
+  [{"s":"«Saralash» (Collate) yoqilgan bo‘lsa, 3 nusxa 1,2,3 · 1,2,3 · 1,2,3 tartibida chiqadi.","a":true,"e":"O‘chiq bo‘lsa: 1,1,1 · 2,2,2 · 3,3,3."},
+   {"s":"«1-5, 8» diapazoni 6 ta sahifani chop etadi.","a":true,"e":"1, 2, 3, 4, 5 va 8."},
+   {"s":"Printing preferences’da o‘rnatilgan ikki tomonlama rejim faqat bitta hujjatga ta’sir qiladi.","a":false,"e":"Printing preferences — standart qiymatlar, barcha keyingi hujjatlarga ta’sir qiladi. Bitta hujjat uchun Ctrl+P oynasidan o‘zgartiriladi."},
+   {"s":"Microsoft Print to PDF — haqiqiy printer emas, hujjatni PDF faylga saqlaydi.","a":true,"e":"U virtual printer: «chop etish» o‘rniga fayl saqlash oynasi chiqadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Hujjat chiqmasa, uni yana va yana yuborish</td><td>navbat uzayadi, keyin hammasi birdan chiqib qog‘oz isrof bo‘ladi</td><td>avval navbatni oching va birinchi hujjat holatiga qarang</td></tr>
+    <tr><td>Transport tasmalarini olib tashlamaslik</td><td>«qog‘oz tiqildi», «kartrij xatosi»</td><td>Quick Start Guide bo‘yicha barcha himoyani oling</td></tr>
+    <tr><td>Tarmoq printeriga statik IP bermaslik</td><td>router qayta yoqilganda printer oflayn</td><td>statik IP yoki DHCP rezervatsiya</td></tr>
+    <tr><td>Spooler ishlab turganda PRINTERS papkasini tozalashga urinish</td><td>«fayl band» xatosi</td><td>avval xizmatni to‘xtatish, keyin tozalash, keyin ishga tushirish</td></tr>
+    <tr><td>PRINTERS papkasining o‘zini o‘chirish</td><td>Spooler ishlamay qolishi mumkin</td><td>faqat papka ichidagi fayllarni o‘chiring</td></tr>
+    <tr><td>«Windows standart printerimni boshqarsin» yoqiq qoldirish</td><td>hujjat PDF yoki boshqa printerga ketadi</td><td>o‘chirib, standartni qat’iy belgilash</td></tr>
+    <tr><td>Tiqilgan qog‘ozni kuch bilan yoki o‘tkir narsa bilan tortish</td><td>valik va pech shikastlanadi, kuyish xavfi</td><td>qurilma ko‘rsatgan qopqoqlardan, qog‘oz harakati yo‘nalishida sekin tortish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kafedraga MFP o‘rnatish rejasi</h3>
+    <p>Kafedrada 6 ta kompyuter bor, yangi tarmoq MFP olindi. Kafedra mudiri: «Ertaga ertalabdan hamma chop eta olsin». Quyidagi 10 ta harakatdan <b>ortiqcha yoki zararli</b> bo‘lgan 3 tasini chiqarib tashlang (bosing), qolganlarini esa to‘g‘ri tartibga keltiring. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a06-boss">
+      <style>
+        #a06-boss ul{list-style:none;padding:0;margin:0}
+        #a06-boss li{display:flex;gap:8px;align-items:center;padding:7px 10px;margin:6px 0;border:1px solid var(--line);border-radius:10px;font-size:.9rem;background:var(--surface)}
+        #a06-boss li.x{opacity:.5;text-decoration:line-through}
+        #a06-boss li.good{border-color:var(--ok)}
+        #a06-boss li.bad{border-color:var(--bad)}
+        #a06-boss li span{flex:1}
+        #a06-boss li button{padding:2px 8px;border-radius:7px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer;font:inherit;font-size:.8rem}
+        #a06-boss .a06-r{margin-top:10px;font-weight:700}
+      </style>
+      <ul></ul>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a06-bc" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a06-br" type="button">:ik-aralash: Aralashtirish</button></div>
+      <div class="a06-r"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a06-boss'); if(!w) return;
+      var GOOD=['MFP ni qutidan chiqarib, transport himoyasini olish va qog‘oz solish','Printerni Ethernet orqali kafedra kommutatoriga ulash','Konfiguratsiya sahifasidan IP manzilni bilish','Routerda printer uchun DHCP rezervatsiya (doimiy IP) qilish','Har bir kompyuterga printerni IP manzil bo‘yicha qo‘shish','«Windows standart printerimni boshqarsin» ni o‘chirib, MFP ni standart qilish','Har bir kompyuterdan sinov sahifasini chiqarish'];
+      var BAD=['Har bir kompyuterda Print Spooler xizmatini o‘chirib qo‘yish','MFP ni bitta kompyuterga USB bilan ulab, qolganlariga Wi-Fi parolini berish','Printer IP manzilini har kuni o‘zgartirib turish'];
+      var ul=w.querySelector('ul'), items=[];
+      function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+      function build(){ items=shuffle(GOOD.map(function(t){return {t:t,g:true,x:false};}).concat(BAD.map(function(t){return {t:t,g:false,x:false};}))); draw(); w.querySelector('.a06-r').textContent=''; }
+      function draw(){ ul.innerHTML=''; items.forEach(function(it,i){ var li=document.createElement('li'); if(it.x) li.className='x';
+        var sp=document.createElement('span'); sp.textContent=it.t; var u=document.createElement('button'); u.type='button'; u.textContent='↑'; u.setAttribute('aria-label','Yuqoriga');
+        var x=document.createElement('button'); x.type='button'; x.textContent=it.x?'↺':'✕'; x.setAttribute('aria-label','Chiqarib tashlash');
+        u.addEventListener('click',function(){ if(i>0){ var t=items[i-1]; items[i-1]=items[i]; items[i]=t; draw(); } });
+        x.addEventListener('click',function(){ it.x=!it.x; draw(); });
+        li.appendChild(sp); li.appendChild(u); li.appendChild(x); ul.appendChild(li); }); }
+      w.querySelector('.a06-bc').addEventListener('click',function(){
+        var lis=ul.querySelectorAll('li'), exOk=items.every(function(it){ return it.x===!it.g; }), kept=items.filter(function(it){ return !it.x; }), ord=kept.length===GOOD.length&&kept.every(function(it,i){ return it.t===GOOD[i]; });
+        var k=0; items.forEach(function(it,i){ if(it.x){ lis[i].classList.add(it.g?'bad':'good'); } else { lis[i].classList.add(it.g&&GOOD[k]===it.t?'good':'bad'); k++; } });
+        w.querySelector('.a06-r').innerHTML=exOk&&ord?':ik-kubok: Reja mukammal! Ertaga ertalab kafedra chop etadi. +50 XP':(exOk?':ik-ogoh: Ortiqchalar to‘g‘ri topildi, lekin tartibda xato bor (qizil qatorlar).':':ik-xato: Chiqarib tashlanganlar orasida xato bor — zararli 3 ta harakatni toping.');
+      });
+      w.querySelector('.a06-br').addEventListener('click',build);
+      build();
+    })();
+    </script>
+    <p style="margin-top:12px"><b>Real topshiriq:</b> laboratoriyadagi printerni Windows’dan <b>o‘chirib</b> (Printerlar va skanerlar → printer → O‘chirish), uni IP manzil bo‘yicha qaytadan qo‘shing, sinov sahifasini chiqaring va jarayonni ekran rasmlari bilan hujjatlashtiring. Laborant ruxsatisiz drayverlarni o‘chirmang.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Qo‘shish: <span class="menu">Bluetooth va qurilmalar → Printerlar va skanerlar → Qurilma qo‘shish</span>; topilmasa — «Qo‘lda qo‘shish» → IP manzil.</li>
+    <li>Tarmoq printeriga doimiy IP — aks holda «oflayn».</li>
+    <li>Standart printer: «Windows boshqarsin» ni o‘chiring → «Standart sifatida o‘rnatish».</li>
+    <li>Navbat: to‘xtatish, davom ettirish, qayta boshlash (xatodan keyin), bekor qilish.</li>
+    <li>Qotgan navbat: Spooler’ni to‘xtatish → spool\PRINTERS fayllarini o‘chirish → ishga tushirish.</li>
+    <li>Varaq = nusxa × ⌈⌈sahifa ÷ varaqdagi sahifa⌉ ÷ tomonlar⌉.</li>
+  </ol></div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Navbat oynasi sarlavhasida «To‘xtatilgan» (Paused) yozuvi bor. Nima qilish kerak?","o":["Printer menyusida «Chop etishni to‘xtatish» belgisini olib tashlash","Drayverni o‘chirish","Kompyuterni qayta o‘rnatish","Qog‘ozni almashtirish"],"a":0,"e":"Butun printer to‘xtatilgan — hujjatlar navbatda kutib turadi."},
+   {"q":"Windows sinov sahifasi chiqdi. Bu nimani tasdiqlaydi?","o":["Drayver, port va ulanish to‘g‘ri ishlayapti","Kartrij to‘la","Printer rangli","Spooler o‘chirilgan"],"a":0,"e":"Sinov sahifasi butun yo‘lni — Windows’dan printergacha — tekshiradi."},
+   {"q":"Print Spooler to‘xtatilgan bo‘lsa nima bo‘ladi?","o":["Hech qanday dasturdan chop etib bo‘lmaydi","Faqat rangli chop etilmaydi","Printer tezroq ishlaydi","Faqat PDF printer ishlaydi"],"a":0,"e":"Barcha printerlar (virtual ham) Spooler orqali ishlaydi."},
+   {"q":"25 betlik hujjat, 4 nusxa, ikki tomonlama, varaqda 1 sahifa. Necha varaq?","o":["52","50","100","26"],"a":0,"e":"⌈25 ÷ 2⌉ = 13 varaq × 4 = 52."},
+   {"q":"Kartrij narxi K so‘m, resursi R sahifa. Bir sahifaning toner tannarxi qanday hisoblanadi?","o":["K ÷ R","K × R","R ÷ K","K − R"],"a":0,"e":"Kartrij narxini u chop etadigan sahifalar soniga bo‘lamiz; unga varaq narxi qo‘shiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>MFP nima va u oddiy printerdan nimasi bilan farq qiladi?</summary><p>Printer, skaner, nusxa ko‘chirgich (ba’zan faks) birlashtirilgan qurilma. Joy va xarajatni tejaydi, odatda tarmoqqa ulanib, butun ofisga xizmat qiladi.</p></details>
+    <details class="qa"><summary>Windows 10/11 da printerni IP manzil bo‘yicha qanday qo‘shasiz?</summary><p><span class="menu">Sozlamalar → Bluetooth va qurilmalar → Printerlar va skanerlar → Qurilma qo‘shish → Qo‘lda qo‘shish</span> → «TCP/IP manzil yoki tugun nomi yordamida» → IP → drayver → nom → sinov sahifasi.</p></details>
+    <details class="qa"><summary>«Windows standart printerimni boshqarsin» parametri nima qiladi?</summary><p>Yoqilgan bo‘lsa, standart printer har safar oxirgi ishlatilgan printerga o‘zgaradi. Qat’iy standart kerak bo‘lsa, uni o‘chirib, printerni «Standart sifatida o‘rnatish» kerak.</p></details>
+    <details class="qa"><summary>Navbatdagi hujjatning qanday holatlari bo‘ladi va ularning har biriga qanday harakat qilinadi?</summary><p>Navbatda (kutish), chop etilmoqda, to‘xtatilgan (Davom ettirish), xato (sababni bartaraf etib Qayta boshlash), o‘chirilmoqda (qotsa — Spooler orqali tozalash).</p></details>
+    <details class="qa"><summary>Print Spooler nima va qotib qolgan navbat qanday tozalanadi?</summary><p>Hujjatlarni vaqtincha saqlab printerga navbat bilan uzatadigan xizmat. Tozalash: <code>services.msc</code> → Print Spooler → To‘xtatish → <code>C:\Windows\System32\spool\PRINTERS</code> ichidagi fayllarni o‘chirish → Ishga tushirish.</p></details>
+    <details class="qa"><summary>Tarmoq printeri nima uchun doimiy IP manzilga ega bo‘lishi kerak?</summary><p>Kompyuterlardagi TCP/IP port aniq manzilga murojaat qiladi. Manzil o‘zgarsa, printer «oflayn» bo‘lib qoladi.</p></details>
+    <details class="qa"><summary>Ikki tomonlama chop etish va «varaqdagi sahifalar» varaq sarfiga qanday ta’sir qiladi?</summary><p>Ikki tomonlama varaqlarni taxminan 2 barobar, varaqda 2 yoki 4 sahifa — yana 2–4 barobar kamaytiradi: varaq = nusxa × ⌈⌈sahifa ÷ pps⌉ ÷ tomonlar⌉.</p></details>
+    <details class="qa"><summary>Qog‘oz tiqilganda qanday tartibda harakat qilasiz?</summary><p>Printer ekranidagi ko‘rsatmaga qarab qopqoqni ochish, varaqni harakat yo‘nalishida sekin tortib olish (lazerlida pech issiq!), qopqoqni yopish, navbatdagi xatodagi hujjatni «Qayta boshlash».</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Printer, skaner va MFP qurilmalarini qiyosiy tahlil qilish»</b> (4 soat). Variantingizdagi foydalanuvchi uchun kamida <b>uchta</b> qurilmani (turli texnologiya yoki toifadagi) rasmiy manbalardan tanlang. Qiyosiy jadvalga kiriting: chop etish texnologiyasi, tezlik (sahifa/daqiqa), ruxsat (dpi), ikki tomonlama, ulanish (USB, Ethernet, Wi-Fi), MFP funksiyalari, kartrij/siyoh resursi va bir sahifa tannarxi (narxlarni manba va sanasi bilan). Xulosada tanlovingizni asoslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talaba uyi uchun: oyiga 100–200 sahifa matn, ba’zan rangli rasm.",
+   "Kafedra (8 o‘qituvchi): kuniga 150–300 sahifa, skanerlash va tarmoqqa ulanish majburiy.",
+   "Dekanat: katta hajm, ikki tomonlama, avtomatik hujjat uzatgich (ADF) bilan skanerlash.",
+   "Foto-salon: yuqori sifatli rangli foto, turli qog‘oz o‘lchamlari.",
+   "Kichik do‘kon: kassa cheklari va mahsulot yorliqlari (termik printerlar qiyosi).",
+   "Buxgalteriya: ko‘p nusxali blankalar (matritsali) va oddiy lazerli MFP qiyosi.",
+   "Maktab kutubxonasi: kitob sahifalarini skanerlash va nusxa ko‘chirish.",
+   "Arxitektura byurosi: A3 formatdagi chizmalar chop etish va skanerlash.",
+   "Uydan ishlaydigan dizayner: rangli chop etish sifati va tannarxi (siyoh tanki vs kartrij).",
+   "Bank filiali: ishonchlilik, xavfsiz chop etish (PIN bilan chiqarish), tarmoq boshqaruvi.",
+   "Kuryerlik xizmati: posilka yorliqlari, mobil (Bluetooth) termik printerlar.",
+   "Universitet kompyuter sinfi: 30 talaba uchun umumiy tarmoq MFP, hisob-kitob va kvota."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kamida 3 ta qurilma, har birida kamida 7 ta parametr; rasmiy manbalar ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Bir sahifa tannarxi va oylik xarajat hisob-kitobi (narx manbasi va sanasi bilan)</td><td>1</td></tr>
+    <tr><td>Foydalanuvchi talablariga mos tanlov va asoslangan xulosa</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish: jadval, birliklar, PDF</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Turini bil</b>Matritsali, purkagichli, lazerli, termik — har biri o‘z vazifasi uchun; MFP — ofisning «shveytsar pichog‘i».</div>
+    <div><b>Ikki yo‘l bilan qo‘shish</b>Avtomatik qidiruv yoki «Qo‘lda qo‘shish» → IP manzil.</div>
+    <div><b>Doimiy IP</b>Tarmoq printeriga statik IP yoki rezervatsiya — «oflayn» muammosining oldini oladi.</div>
+    <div><b>Standart printer</b>«Windows boshqarsin» o‘chiq bo‘lsa, hujjat doim kerakli printerga ketadi.</div>
+    <div><b>Navbatni o‘qing</b>Birinchi hujjat holati butun navbat taqdirini hal qiladi; xatodan keyin — Qayta boshlash.</div>
+    <div><b>Spooler — oxirgi qurol</b>To‘xtatish → PRINTERS fayllarini o‘chirish → ishga tushirish.</div>
+    <div><b>Hisoblab chop eting</b>Ikki tomonlama va varaqdagi sahifalar qog‘ozni, tannarx hisobi esa byudjetni tejaydi.</div>
+  </div>
+</section>

@@ -1,0 +1,393 @@
+<!--meta
+{
+  "lead": "Alohida-alohida proyektor, mikrofon, kamera va interaktiv panelni sozlashni bilasiz. Bugun ularni <b>bitta dars ssenariysida</b> birlashtirasiz: noutbuk → proyektor (Win+P, Presenter View), hujjat kamerasi, mikrofon va karnaylar, gibrid dars uchun videokonferensiya. «Auditoriya AV-rejalashtiruvchisi»da xona o‘lchami va kontentga qarab ekran, yorqinlik, ovoz va kamerani tanlab, texnik topshiriq varag‘ini olasiz.",
+  "goals": [
+    "dars maqsadidan kelib chiqib texnik vositalar majmuasini (displey, ovoz, kamera, ulanish) tanlay olasiz",
+    "4-6-8 qoidasi bo‘yicha xona uchun zarur tasvir o‘lchamini hisoblay olasiz",
+    "Win+P rejimlari, displey sozlamalari va PowerPoint Presenter View bilan ikki ekranli taqdimotni boshqara olasiz",
+    "ovozni HDMI/karnay/mikrofon orqali to‘g‘ri yo‘naltirib, gibrid darsda onlayn ishtirokchilarga uzata olasiz",
+    "hujjat kamerasi va interaktiv panelni dars jarayoniga qo‘sha olasiz",
+    "darsdan oldingi, dars davomidagi va keyingi texnik tekshiruv varag‘ini tuzib, qo‘llay olasiz"
+  ],
+  "z": "Bir dars — bitta tizim",
+  "pyto": "Kompleks tizimning eng zaif joyi — <b>ulanishlar o‘rtasidagi «choklar»</b>: adapter, ovoz chiqishi, kirish manbai. Darsdan 15 daqiqa oldin butun zanjirni bir marta «quruq» o‘tkazing: slayd → video ovozi → mikrofon → onlayn ishtirokchi :ik-royxat:"
+}
+-->
+<div class="hook"><b class="q">Proyektor ishlaydi, mikrofon ishlaydi, Zoom ishlaydi. Dars esa barbod. Qanday qilib?</b><p>O‘qituvchi videoni ko‘rsatdi — zal eshitdi, onlayn talabalar esa yo‘q: «Share sound» belgilanmagan. Keyin hujjat kamerasiga o‘tdi — proyektor «No signal», chunki kirish manbai boshqa portda. Oxirida orqa qatordagi talabalar slayddagi formulani o‘qiy olmadi — ekran xona uchun kichik. Har bir qurilma «soz», lekin <b>tizim</b> sifatida ishlamadi. Bugungi laboratoriya — aynan tizim haqida.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"AV-tizim (audio-video)","d":"Auditoriyadagi displey, ovoz, kamera, boshqaruv va ulanish vositalarining yagona majmuasi."},
+   {"t":"4-6-8 qoidasi","d":"Eng uzoq tomoshabin masofasi tasvir balandligining taxminan 4 (mayda detal), 6 (matn, jadval) yoki 8 (video, umumiy ko‘rish) baravaridan oshmasligi kerak."},
+   {"t":"Win+P rejimlari","d":"Faqat kompyuter ekrani, Takrorlash (Duplicate), Kengaytirish (Extend), Faqat ikkinchi ekran."},
+   {"t":"Presenter View (Ma’ruzachi rejimi)","d":"PowerPoint: zalda slayd, noutbuk ekranida — izohlar, keyingi slayd va taymer. Kengaytirish rejimida ishlaydi."},
+   {"t":"Hujjat kamerasi","d":"Stol ustidagi qog‘oz, kitob yoki buyumni real vaqtda ekranga chiqaruvchi kamera. Ko‘pincha USB veb-kamera (UVC) sifatida ulanadi."},
+   {"t":"ANSI lumen","d":"Proyektor yorqinligining standart o‘lchovi. Xona qanchalik yorug‘ va tasvir qanchalik katta bo‘lsa, shuncha ko‘p kerak."},
+   {"t":"Gibrid dars","d":"Bir vaqtning o‘zida auditoriyadagi va onlayn ishtirokchilar bilan dars. Ikkala guruh ham ko‘rishi va eshitishi kerak."},
+   {"t":"Mahalliy aniqlik (native resolution)","d":"Proyektor yoki panelning haqiqiy piksel soni. Kompyuter chiqishi shunga mos bo‘lsa, matn eng aniq ko‘rinadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>15-ma’ruzada texnik vositalarni muayyan vazifa uchun tanlash va kompleks qo‘llash tamoyillarini ko‘rdingiz. Auditoriya AV-tizimini to‘rt «qatlam»da o‘ylaymiz:</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Ko‘rish</h4><p>Proyektor + ekran yoki interaktiv panel/displey. O‘lcham — eng uzoq qatorga qarab, yorqinlik — xona yorug‘ligiga qarab.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Eshitish</h4><p>Ma’ruzachi mikrofoni, karnaylar, video ovozi. Katta xonada ovoz kuchaytirilmasa, orqa qatorlar «tushib qoladi».</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Kirish manbalari</h4><p>Noutbuk (HDMI/USB‑C), hujjat kamerasi, simsiz taqdimot, talaba qurilmasi. Har biri — alohida kirish yoki kommutator orqali.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Uzatish (gibrid)</h4><p>Kamera, ovoz va kontentni videokonferensiyaga yuborish; onlayn ishtirokchilarni zalga ko‘rsatish va eshittirish.</p></div>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 760 230" role="img" aria-label="Auditoriya AV-tizimi sxemasi" style="width:100%;height:auto">
+      <defs><marker id="a20-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" class="svg-accent"/></marker></defs>
+      <g font-size="12.5" text-anchor="middle">
+        <rect x="20" y="20" width="150" height="44" rx="10" fill="none" stroke="currentColor" class="svg-stroke"/><text x="95" y="47" fill="currentColor" class="svg-text">Hujjat kamerasi (USB)</text>
+        <rect x="20" y="90" width="150" height="44" rx="10" fill="none" stroke="currentColor" class="svg-stroke"/><text x="95" y="117" fill="currentColor" class="svg-text">Simsiz mikrofon</text>
+        <rect x="20" y="160" width="150" height="44" rx="10" fill="none" stroke="currentColor" class="svg-stroke"/><text x="95" y="187" fill="currentColor" class="svg-text">Keng burchakli kamera</text>
+        <rect x="290" y="70" width="170" height="84" rx="14" fill="none" stroke="currentColor" class="svg-accent" stroke-width="2.5"/><text x="375" y="104" fill="currentColor" class="svg-text" font-weight="700">O‘qituvchi noutbuki</text><text x="375" y="126" fill="currentColor" class="svg-muted">PowerPoint + Zoom</text>
+        <rect x="580" y="20" width="160" height="44" rx="10" fill="none" stroke="currentColor" class="svg-stroke"/><text x="660" y="47" fill="currentColor" class="svg-text">Proyektor / panel</text>
+        <rect x="580" y="90" width="160" height="44" rx="10" fill="none" stroke="currentColor" class="svg-stroke"/><text x="660" y="117" fill="currentColor" class="svg-text">Karnaylar (zal)</text>
+        <rect x="580" y="160" width="160" height="44" rx="10" fill="none" stroke="currentColor" class="svg-stroke"/><text x="660" y="187" fill="currentColor" class="svg-text">Internet → onlayn talabalar</text>
+      </g>
+      <g stroke="currentColor" class="svg-accent" stroke-width="2" fill="none" marker-end="url(#a20-ar)">
+        <line x1="172" y1="42" x2="288" y2="88"/><line x1="172" y1="112" x2="288" y2="112"/><line x1="172" y1="182" x2="288" y2="136"/>
+        <line x1="462" y1="88" x2="578" y2="42"/><line x1="462" y1="112" x2="578" y2="112"/><line x1="462" y1="136" x2="578" y2="182"/>
+      </g>
+      <text x="230" y="222" font-size="11.5" fill="currentColor" class="svg-muted" text-anchor="middle">USB / simsiz</text>
+      <text x="520" y="222" font-size="11.5" fill="currentColor" class="svg-muted" text-anchor="middle">HDMI (tasvir + ovoz) / tarmoq</text>
+    </svg>
+    <figcaption>20.1-rasm. Gibrid auditoriyaning soddalashtirilgan AV-sxemasi: noutbuk — markaziy «kommutator»</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Presenter View ishlashi uchun Win+P da «Kengaytirish» rejimi kerak.","a":true,"e":"Ikki ekran alohida bo‘lishi kerak: zalga slayd, sizga — izohlar."},
+   {"s":"Xona qancha katta bo‘lsa, ekran ham shuncha katta bo‘lishi kerak — bu faqat did masalasi.","a":false,"e":"Bu o‘qilishi masalasi: 4-6-8 qoidasi eng uzoq qatordan tasvir balandligini hisoblaydi."},
+   {"s":"HDMI kabel tasvir bilan birga ovozni ham uzatadi.","a":true,"e":"Shuning uchun ovoz proyektor/panel dinamigiga «ketib qolishi» mumkin — Windows’da chiqish qurilmasini tekshiring."},
+   {"s":"VGA ulanishi orqali kompyuterdan proyektorga video ovozi ham boradi.","a":false,"e":"VGA — faqat analog tasvir. Ovoz uchun alohida audio kabel kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Laboratoriya ishi" data-sub="20.1-mavzu">
+  <h2>Zamonaviy texnik vositalardan ta’lim jarayonida kompleks foydalanish</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Proyektor yoki interaktiv panel, hujjat kamerasi, mikrofon, karnaylar va videokonferensiya vositalarini yagona dars ssenariysida birgalikda ishlatish; auditoriya parametrlariga qarab texnik vositalar majmuasini tanlash va asoslash; darsning texnik tekshiruv varag‘ini ishlab chiqish va sinovdan o‘tkazish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><p>Windows 10/11 li noutbuk; proyektor va ekran yoki interaktiv panel; HDMI kabel (zarur bo‘lsa USB‑C → HDMI adapter); hujjat kamerasi yoki USB veb-kamera; mikrofon (simsiz yoki garnitura); karnaylar. Dasturlar: PowerPoint (yoki LibreOffice Impress), Zoom/Meet/Teams, Windows «Kamera» ilovasi. Ishtirokchi: kamida bitta guruhdosh onlayn (smartfondan).</p></div>
+  </div>
+
+  <h3>Namunaviy topshiriq 1. Ikki ekranli taqdimot</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ulang va rejimni tanlang</div><p>HDMI kabelni ulang, proyektorda mos kirishni (HDMI 1/2) tanlang. <kbd>Win</kbd>+<kbd>P</kbd> → <b>Kengaytirish (Extend)</b>.</p></li>
+    <li><div class="st-title">Displey sozlamalari</div><p><b>Sozlamalar → Tizim → Displey</b>: 1 va 2 raqamli ekranlar sxemasi. Proyektor ekranini tanlab, <b>Displey aniqligi</b>ni proyektorning mahalliy aniqligiga (masalan, 1920×1080 yoki 1280×800) qo‘ying, <b>Masshtab</b>ni orqa qatordan o‘qilishiga qarab (100–150%). «Identify» (Aniqlash) bilan raqamlarni tekshiring.</p></li>
+    <li><div class="st-title">Presenter View</div><p>PowerPoint → <b>Slayd-shou → Monitor</b>: «Avtomatik» yoki proyektorni tanlang, <b>Ma’ruzachi rejimidan foydalanish (Use Presenter View)</b> belgisi. <kbd>F5</kbd> — boshidan, <kbd>Shift</kbd>+<kbd>F5</kbd> — joriy slayddan. Ekranlar teskari bo‘lsa — Presenter View yuqorisidagi <b>Display Settings → Swap Presenter View and Slide Show</b>.</p></li>
+    <li><div class="st-title">Ovoz yo‘nalishi</div><p>Video slaydni sinang. Ovoz proyektor/panel dinamigidan chiqsa, lekin siz karnaylarni xohlasangiz: vazifalar panelidagi ovoz belgisi → chiqish qurilmasini tanlang (masalan, «Speakers» yoki ulangan kolonkalar). Proyektordan ovoz kerak bo‘lsa — HDMI qurilmasini tanlang.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Hujjat kamerasi va interaktiv panel</h3>
+  <ol class="steps">
+    <li><div class="st-title">Hujjat kamerasi</div><p>USB orqali ulang → Windows <b>Kamera</b> ilovasida oching, fokus va yorug‘likni sozlang. Zoom’da: <b>Share Screen → Advanced → Content from 2nd Camera</b> — onlayn talabalar ham ko‘radi. Qog‘ozni «yorug‘lik dog‘i»dan uzoqroq qo‘ying.</p></li>
+    <li><div class="st-title">Interaktiv panel</div><p>Panel noutbukka HDMI (tasvir) va USB (sensor) kabellari bilan ulanadi. Sensor noto‘g‘ri joyga «bosayotgan» bo‘lsa: <b>Boshqaruv paneli → Planshet kompyuter sozlamalari (Tablet PC Settings) → Kalibrlash</b> va «Sozlash (Setup)» — qaysi ekran sensorli ekanini ko‘rsatish.</p></li>
+    <li><div class="st-title">Slaydga yozish</div><p>Slayd-shou paytida <kbd>Ctrl</kbd>+<kbd>P</kbd> — qalam, <kbd>E</kbd> — yozuvlarni o‘chirish, <kbd>Ctrl</kbd>+<kbd>A</kbd> — strelka. Panelda barmoq bilan ham yozish mumkin; dars oxirida PowerPoint yozuvlarni saqlashni taklif qiladi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. Gibrid dars: zal + onlayn</h3>
+  <ol class="steps">
+    <li><div class="st-title">Uchrashuvni noutbukdan oching</div><p>Zoom/Meet/Teams — noutbukdan. Audio: mikrofon — zal mikrofoni yoki garnitura (bitta xonada <b>bitta</b> audio qurilma!), dinamik — zal karnaylari (onlayn savollar zalda eshitilsin).</p></li>
+    <li><div class="st-title">Kontentni ulashing</div><p><b>Share Screen</b> → PowerPoint slayd-shou oynasi (butun ekran emas). Video bo‘lsa — <b>Share sound</b> (Zoom) yoki brauzer yorlig‘ini ovoz bilan ulashish (Meet). Kamerani zal tomonga yoki o‘qituvchiga yo‘naltiring.</p></li>
+    <li><div class="st-title">Onlayn talabalarni zalga ko‘rsating</div><p>Kengaytirish rejimida Zoom galereya oynasini noutbuk ekranida qoldiring yoki ikkinchi displeyga chiqaring — zal ham onlayn savol berganlarni ko‘rsin.</p></li>
+    <li><div class="st-title">Sinov</div><p>Onlayn guruhdosh smartfondan kirib tekshiradi: slayd o‘qiladimi, video ovozi bormi, o‘qituvchi ovozi aniqmi, zal savollari eshitiladimi. Natijani tekshiruv varag‘iga yozing.</p></li>
+  </ol>
+
+  <h3>Laboratoriya rejalashtiruvchisi: «Auditoriya AV-konfiguratori»</h3>
+  <p>Xona parametrlarini kiriting (chap), keyin texnik vositalarni tanlang (o‘ng) va <b>«Tekshirish»</b>ni bosing. Rejalashtiruvchi 4-6-8 qoidasi, yoritish, ovoz va gibrid talablar bo‘yicha tanlovingizni baholaydi va texnik topshiriq varag‘ini tuzadi. Maqsad: <b>3 xil xona</b> uchun (kichik, o‘rta, katta) barcha bandlar yashil bo‘lsin.</p>
+  <div class="card" id="a20-av">
+    <style>
+      #a20-av .a20-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      @media (max-width:720px){#a20-av .a20-g{grid-template-columns:1fr}}
+      #a20-av label{display:block;font-size:.84rem;color:var(--text-2);margin:8px 0 3px}
+      #a20-av select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.86rem}
+      #a20-av input[type=range]{width:100%;accent-color:var(--accent)}
+      #a20-av .a20-box{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #a20-av .a20-box h5{margin:0 0 4px;font-size:.92rem}
+      #a20-av .a20-r{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:10px;margin:4px 0;font-size:.87rem;background:var(--surface-2)}
+      #a20-av .a20-r.ok{border-left:4px solid var(--ok)} #a20-av .a20-r.warn{border-left:4px solid var(--warn)} #a20-av .a20-r.bad{border-left:4px solid var(--bad)}
+      #a20-av .a20-sc{font:800 1.15rem var(--f-display);margin:10px 0 4px}
+      #a20-av .a20-plan{width:100%;height:auto;margin-top:8px}
+      #a20-av .a20-calc{font:600 .85rem var(--f-mono);margin-top:6px}
+      #a20-av .a20-rooms{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font:600 .8rem var(--f-mono)}
+      #a20-av .a20-rooms span{padding:3px 8px;border-radius:999px;border:1px solid var(--line-2)}
+      #a20-av .a20-rooms span.on{border-color:var(--ok);color:var(--ok)}
+    </style>
+    <h4 style="margin-top:0">:ik-bino: Auditoriya AV-konfiguratori</h4>
+    <div class="a20-g">
+      <div class="a20-box">
+        <h5>1. Xona</h5>
+        <label for="a20-d">Ekrandan eng uzoq o‘rindiqgacha masofa: <b id="a20-dv">9</b> m</label>
+        <input type="range" id="a20-d" min="4" max="20" step="0.5" value="9">
+        <label for="a20-n">Talabalar soni: <b id="a20-nv">45</b></label>
+        <input type="range" id="a20-n" min="8" max="150" step="1" value="45">
+        <label for="a20-l">Yoritish</label>
+        <select id="a20-l"><option value="dark">Parda bilan qorong‘ilashtiriladi</option><option value="mid" selected>O‘rtacha: kunduz, yarim parda</option><option value="bright">Juda yorug‘: katta derazalar, parda yo‘q</option></select>
+        <label for="a20-c">Asosiy kontent</label>
+        <select id="a20-c"><option value="text" selected>Matn, jadval, formula, kod (6×)</option><option value="video">Video, rasm, umumiy ko‘rish (8×)</option></select>
+        <label for="a20-h">Gibrid (onlayn talabalar)</label>
+        <select id="a20-h"><option value="no">Yo‘q</option><option value="yes" selected>Ha</option></select>
+        <label for="a20-m">O‘qituvchi harakati</label>
+        <select id="a20-m"><option value="move" selected>Doska yonida yurib gapiradi</option><option value="sit">Stol ortida o‘tiradi</option></select>
+        <div class="a20-calc" id="a20-calc"></div>
+        <svg class="a20-plan" id="a20-plan" viewBox="0 0 320 150" aria-label="xona rejasi"></svg>
+      </div>
+      <div class="a20-box">
+        <h5>2. Texnik vositalar</h5>
+        <label for="a20-disp">Displey</label>
+        <select id="a20-disp"><option value="tv65">Televizor / panel 65″</option><option value="p75">Interaktiv panel 75″</option><option value="p86">Interaktiv panel 86″</option><option value="pr100">Proyektor, tasvir 100″</option><option value="pr120">Proyektor, tasvir 120″</option><option value="pr150">Proyektor, tasvir 150″</option><option value="pr180">Proyektor, tasvir 180″</option><option value="pr200">Proyektor, tasvir 200″</option></select>
+        <label for="a20-lm">Proyektor yorqinligi (proyektor tanlansa)</label>
+        <select id="a20-lm"><option value="0">— (panel/TV)</option><option value="3000">~3000 ANSI lm</option><option value="4500">~4500 ANSI lm</option><option value="6000">~6000 ANSI lm</option><option value="8000">~8000+ ANSI lm (installyatsion)</option></select>
+        <label for="a20-mic">Mikrofon</label>
+        <select id="a20-mic"><option value="none">Yo‘q (ovozni ko‘tarib gapiradi)</option><option value="lav">Simsiz taqiladigan (lavalier)</option><option value="desk">Stol mikrofoni</option><option value="lap">Noutbuk ichki mikrofoni</option></select>
+        <label for="a20-spk">Karnaylar</label>
+        <select id="a20-spk"><option value="lap">Noutbuk dinamiklari</option><option value="disp">Displey/proyektor ichki dinamigi</option><option value="act">Faol kolonkalar (juft)</option><option value="ceil">Kuchaytirgich + devor/shift karnaylari</option></select>
+        <label for="a20-cam">Kamera</label>
+        <select id="a20-cam"><option value="none">Yo‘q</option><option value="lap">Noutbuk kamerasi</option><option value="wide">Keng burchakli USB kamera (zal/o‘qituvchi)</option></select>
+        <label for="a20-con">Ulanish</label>
+        <select id="a20-con"><option value="vga">Faqat VGA kabel</option><option value="hdmi">HDMI kabel</option><option value="full">HDMI + USB‑C adapter + simsiz taqdimot (zaxira)</option></select>
+        <label for="a20-doc">Hujjat kamerasi</label>
+        <select id="a20-doc"><option value="no">Yo‘q</option><option value="yes">Bor (USB)</option></select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn sm primary" type="button" id="a20-go">:ik-tekshir: Tekshirish</button><button class="btn sm" type="button" id="a20-tz">:ik-hujjat: Texnik topshiriq varag‘i</button></div>
+    <div class="a20-sc" id="a20-sc"></div>
+    <div id="a20-out"></div>
+    <div class="a20-rooms" id="a20-rooms"><span data-k="s">Kichik xona (≤ 7 m)</span><span data-k="m">O‘rta xona (7,5–12 m)</span><span data-k="l">Katta xona (&gt; 12 m)</span></div>
+  </div>
+  <script>
+  (function(){
+    var W=document.getElementById('a20-av'); if(!W) return;
+    function g(id){ return document.getElementById('a20-'+id).value; }
+    var DI={tv65:65,p75:75,p86:86,pr100:100,pr120:120,pr150:150,pr180:180,pr200:200};
+    var won={};
+    function need(){ var d=parseFloat(g('d')), k=g('c')==='text'?6:8; var H=d/k; var diag=H*Math.sqrt(16*16+9*9)/9/0.0254; return {d:d,k:k,H:H,diag:diag}; }
+    function plan(){
+      var n=need(); document.getElementById('a20-dv').textContent=n.d; document.getElementById('a20-nv').textContent=g('n');
+      document.getElementById('a20-calc').innerHTML='Kerakli tasvir balandligi ≥ '+n.d+' / '+n.k+' = '+n.H.toFixed(2)+' m<br>16:9 uchun diagonal ≥ ~'+Math.ceil(n.diag)+'″ ('+(n.diag*0.0254).toFixed(2)+' m)';
+      var s=document.getElementById('a20-plan'), sc=280/20, L=n.d*sc, chosen=DI[g('disp')], wd=chosen*0.0254*16/Math.sqrt(337)*sc, wn=n.diag*0.0254*16/Math.sqrt(337)*sc;
+      var rows=''; for(var y=30;y<=L+14;y+=14){ rows+='<line x1="'+(160-60)+'" y1="'+(y+14)+'" x2="'+(160+60)+'" y2="'+(y+14)+'" stroke="currentColor" class="svg-muted" stroke-dasharray="3 3"/>'; }
+      s.setAttribute('viewBox','0 0 320 '+Math.max(80,L+40));
+      s.innerHTML='<rect x="20" y="10" width="280" height="'+(L+20)+'" fill="none" stroke="currentColor" class="svg-stroke"/>'+rows+
+        '<rect x="'+(160-wn/2)+'" y="12" width="'+wn+'" height="5" fill="#FBBF24" opacity=".55"/>'+
+        '<rect x="'+(160-wd/2)+'" y="18" width="'+wd+'" height="6" fill="currentColor" class="svg-accent"/>'+
+        '<text x="160" y="'+(L+26)+'" text-anchor="middle" font-size="10" fill="currentColor" class="svg-muted">eng uzoq qator: '+n.d+' m</text>'+
+        '<text x="24" y="'+(L+26)+'" font-size="9" fill="#FBBF24">kerakli</text><text x="270" y="'+(L+26)+'" font-size="9" fill="currentColor" class="svg-accent">tanlangan</text>';
+    }
+    W.addEventListener('input',plan); W.addEventListener('change',plan);
+    function check(){
+      var n=need(), r=[], add=function(st,m){r.push([st,m]);};
+      var disp=g('disp'), dia=DI[disp], isP=disp.indexOf('pr')===0, lm=parseInt(g('lm'),10), L=g('l'), N=parseInt(g('n'),10), hy=g('h')==='yes';
+      if(dia>=n.diag) add('ok','Ekran o‘lchami: '+dia+'″ ≥ kerakli ~'+Math.ceil(n.diag)+'″ — orqa qator ham o‘qiydi.');
+      else if(dia>=n.diag*0.85) add('warn','Ekran '+dia+'″ — kerakli ~'+Math.ceil(n.diag)+'″ dan biroz kichik. Shriftni kattalashtiring yoki kattaroq tasvir tanlang.');
+      else add('bad','Ekran '+dia+'″ juda kichik (kerak ~'+Math.ceil(n.diag)+'″). '+(dia<=86?'Panel bu xona uchun yetmaydi — proyektor yoki qo‘shimcha displeylar kerak.':'Kattaroq tasvir tanlang.'));
+      if(isP){
+        var req={dark:3000,mid:4500,bright:6000}[L]; if(dia>=150) req+=1500;
+        if(!lm) add('bad','Proyektor tanlangan, lekin yorqinlik ko‘rsatilmagan.');
+        else if(lm>=req) add('ok','Yorqinlik ~'+lm+' lm — bu yoritish va tasvir o‘lchami uchun yetarli (taxminiy mo‘ljal).');
+        else if(lm>=req-1500) add('warn','Yorqinlik ~'+lm+' lm — chegarada; xonani qorong‘ilashtirish yoki yorqinroq model kerak (mo‘ljal ≥ ~'+req+').');
+        else add('bad','Yorqinlik ~'+lm+' lm — bu xonada tasvir xira bo‘ladi (mo‘ljal ≥ ~'+req+').');
+      } else {
+        if(lm) add('warn','Panel/TV tanlangan — proyektor yorqinligi ahamiyatsiz, «—» ni tanlang.');
+        add(L==='bright'?'warn':'ok', L==='bright'?'Panel yorug‘ xonada ham ko‘rinadi, lekin derazadan aks (blik) bo‘lishi mumkin — joylashuvni o‘ylang.':'Panel yorqinligi bu yoritishga yetarli.');
+      }
+      var spk=g('spk'), big=n.d>10||N>50, mid=n.d>7||N>25;
+      if(spk==='ceil') add('ok','Kuchaytirgichli karnaylar — butun xona bir tekis eshitadi.');
+      else if(spk==='act') add(big?'warn':'ok', big?'Faol kolonkalar katta xonaning orqa qatoriga yetmasligi mumkin.':'Faol kolonkalar bu xona uchun yetarli.');
+      else if(spk==='disp') add(mid?'warn':'ok', mid?'Displey ichki dinamigi o‘rta/katta xonada sust.':'Kichik xonada displey dinamigi yetarli.');
+      else add(mid?'bad':'warn', mid?'Noutbuk dinamiklari bu xona uchun mutlaqo yetmaydi.':'Noutbuk dinamiklari — faqat juda kichik guruh uchun.');
+      var mic=g('mic');
+      var needMic=mid||hy;
+      if(mic==='none') add(needMic?'bad':'ok', needMic?(hy?'Gibrid dars: onlayn talabalar o‘qituvchini mikrofonsiz yaxshi eshitmaydi.':'Bu xonada ovozni kuchaytirish kerak — mikrofon tanlang.'):'Kichik xona, onlayn yo‘q — mikrofonsiz ham bo‘ladi.');
+      else if(mic==='lap') add(needMic?'bad':'warn','Noutbuk mikrofoni o‘qituvchidan uzoqda — shovqin va «bo‘m-bo‘sh xona» ovozi.');
+      else if(mic==='desk') add(g('m')==='move'?'warn':'ok', g('m')==='move'?'O‘qituvchi yurib gapiradi — stol mikrofonidan uzoqlashganda ovoz tushadi. Taqiladigan mikrofon yaxshiroq.':'O‘tirib gapirish uchun stol mikrofoni mos.');
+      else add('ok','Taqiladigan mikrofon: masofa doim bir xil, harakat erkin.');
+      if(mic!=='none'&&mic!=='lap'&&spk==='lap') add('warn','Mikrofon bor, lekin ovozni kuchaytiradigan karnay yo‘q.');
+      var cam=g('cam');
+      if(hy){ if(cam==='wide') add('ok','Keng burchakli kamera — onlayn talabalar o‘qituvchi va doskani ko‘radi.'); else if(cam==='lap') add('warn','Noutbuk kamerasi faqat o‘qituvchi yuzini (pastdan) ko‘rsatadi; doska va zal ko‘rinmaydi.'); else add('bad','Gibrid darsda kamera yo‘q — onlayn talabalar «qora ekran»ga qarashadi.'); }
+      else if(cam!=='none') add('ok','Kamera ixtiyoriy (onlayn yo‘q), lekin darsni yozib olish uchun foydali.');
+      var con=g('con');
+      if(con==='full') add('ok','HDMI + adapter + simsiz zaxira — har qanday noutbuk ulanadi, nosozlikda zaxira bor.');
+      else if(con==='hdmi') add('warn','Faqat HDMI: USB‑C li yangi noutbuklar uchun adapter va zaxira yo‘l kerak.');
+      else add('bad','Faqat VGA: analog tasvir, ovoz o‘tmaydi, zamonaviy noutbuklarda VGA porti yo‘q.');
+      if(g('c')==='text'&&g('doc')==='no') add('warn','Matn/formula ko‘p bo‘lgan darsda hujjat kamerasi qo‘lda yechilgan masalalarni ko‘rsatishga yordam beradi.');
+      else if(g('doc')==='yes') add('ok','Hujjat kamerasi bor — qo‘lyozma va buyumlarni zal hamda onlayn ko‘radi.');
+      var bad=r.filter(function(x){return x[0]==='bad';}).length, warn=r.filter(function(x){return x[0]==='warn';}).length;
+      var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
+      document.getElementById('a20-out').innerHTML=r.map(function(x){return '<div class="a20-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
+      var s=document.getElementById('a20-sc'), perfect=!bad&&!warn;
+      s.innerHTML=perfect?':ik-kubok: Barcha bandlar yashil — bu xona uchun konfiguratsiya tayyor!':'Qizil: '+bad+', sariq: '+warn+'. Tanlovni yaxshilang.';
+      s.style.color=perfect?'var(--ok)':(bad?'var(--bad)':'var(--warn)');
+      if(perfect){ var k=n.d<=7?'s':(n.d<=12?'m':'l'); won[k]=1; W.querySelectorAll('#a20-rooms span').forEach(function(sp){ sp.classList.toggle('on',!!won[sp.dataset.k]); }); }
+      return perfect;
+    }
+    document.getElementById('a20-go').addEventListener('click',check);
+    document.getElementById('a20-tz').addEventListener('click',function(){
+      check(); var n=need(), sel=function(id){ var e=document.getElementById('a20-'+id); return e.options[e.selectedIndex].text; };
+      var t='<div class="table-wrap" style="margin-top:10px"><div class="cap">Texnik topshiriq varag‘i (nusxalab hisobotga qo‘ying)</div><table><tbody>'+
+        [['Xona','eng uzoq qator '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Kontent / gibrid',sel('c')+'; gibrid: '+sel('h')],['Kerakli tasvir','balandlik ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['Ovoz',sel('mic')+'; '+sel('spk')],['Kamera',sel('cam')+'; hujjat kamerasi: '+sel('doc')],['Ulanish',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+      document.getElementById('a20-out').insertAdjacentHTML('beforeend',t);
+    });
+    plan();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Duplicate va Presenter View","task":"<p>O‘qituvchi Win+P da <b>Takrorlash (Duplicate)</b> rejimini tanladi va PowerPoint’da Presenter View yoqilgan holda F5 bosdi.</p>","predict":{"q":"Zal nimani ko‘radi?","o":["Faqat slaydlarni","Izohlar va keyingi slaydli Presenter View’ni","Qora ekran","Ish stolini"],"a":1},"result":"Zal ham Presenter View’ni — izohlaringizni ko‘radi.","why":"Takrorlash rejimida ikkala ekran bir xil tasvirni ko‘rsatadi.","more":"Presenter View uchun Win+P → Kengaytirish."},
+   {"t":"Video ovozi qayerda?","task":"<p>Noutbuk proyektorga HDMI bilan ulangan, xonada alohida faol kolonkalar 3.5 mm orqali noutbukka ulangan. Video slayd ishga tushirildi.</p>","predict":{"q":"Ovoz qayerdan chiqishi mumkin?","o":["Doim kolonkalardan","Windows tanlagan chiqish qurilmasidan — ko‘pincha HDMI (proyektor dinamigi)","Hech qayerdan","Ikkalasidan birdaniga"],"a":1},"result":"Ovoz proyektorning kichik dinamigidan zo‘rg‘a eshitiladi.","why":"HDMI ulanganda Windows uni standart chiqish qilib olishi mumkin.","more":"Ovoz belgisi → chiqish qurilmasini kolonkalarga o‘zgartiring va darsdan oldin sinang."},
+   {"t":"Panelni kichik ko‘rinishda","task":"<p>Uzunligi 12 m bo‘lgan auditoriyaga 75″ interaktiv panel o‘rnatildi. Asosiy kontent — formulalar.</p>","predict":{"q":"Orqa qatordagi talabalar uchun natija?","o":["Mukammal o‘qiladi","Formula va mayda matn o‘qilmaydi","Faqat rang o‘zgaradi","Ovoz eshitilmaydi"],"a":1},"result":"Orqa qatorlar formulalarni o‘qiy olmaydi.","why":"6× qoidasi: 12 m / 6 = 2 m tasvir balandligi kerak (~160″ dan kattaroq). 75″ panel balandligi ~0,93 m.","more":"Yechim: proyektor + katta ekran, yoki xona o‘rtasiga qo‘shimcha displeylar."},
+   {"t":"Hujjat kamerasi «yo‘qoldi»","task":"<p>Zoom’da ekran ulashilmoqda. O‘qituvchi hujjat kamerasini noutbukka ulab, Windows «Kamera» ilovasida ochdi va uni proyektor ekraniga chiqardi.</p>","predict":{"q":"Onlayn talabalar hujjat kamerasini ko‘radimi?","o":["Ha, avtomatik","Faqat ulashilayotgan oyna yoki ekranda u bo‘lsa yoki Zoom’da «Content from 2nd Camera» tanlansa","Hech qachon","Faqat telefondan"],"a":1},"result":"Agar Zoom faqat PowerPoint oynasini ulashayotgan bo‘lsa — ko‘rmaydi.","why":"Onlayn ishtirokchilar faqat ulashilgan narsani ko‘radi.","more":"Zoom: Share → Advanced → Content from 2nd Camera, yoki ulashilayotgan manbani almashtiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: 1–4 sahifada avtomatik tekshiriladi, 5–7 — haqiqiy auditoriyada.</p>
+
+  <h3>1-topshiriq. Uch xona — uch konfiguratsiya</h3>
+  <p>Konfiguratorda kichik (≤ 7 m), o‘rta (7,5–12 m) va katta (&gt; 12 m) xonalar uchun barcha bandlari yashil konfiguratsiyani toping (pastdagi uchta yorliq yashil bo‘lsin). Har biri uchun «Texnik topshiriq varag‘i»ni hisobotga qo‘ying. <span class="xp">+20 XP</span></p>
+
+  <h3>2-topshiriq. 4-6-8 hisob-kitobi</h3>
+  <div class="w-quiz" data-title="Ekran o‘lchamini hisoblang"><script type="application/json">
+  [{"q":"Eng uzoq qator 9 m, kontent — matn va jadvallar (6×). Tasvir balandligi kamida qancha bo‘lishi kerak?","o":["1,5 m","0,9 m","2,25 m","1,1 m"],"a":0,"e":"9 / 6 = 1,5 m."},
+   {"q":"Eng uzoq qator 8 m, asosan video (8×). Kerakli tasvir balandligi?","o":["1 m","0,5 m","2 m","1,33 m"],"a":0,"e":"8 / 8 = 1 m."},
+   {"q":"16:9 tasvir balandligi 1,5 m bo‘lsa, eni taxminan qancha?","o":["2,67 m","1,5 m","2 m","3,5 m"],"a":0,"e":"Eni = balandlik × 16/9 = 1,5 × 1,78 ≈ 2,67 m."},
+   {"q":"Xonani 2 baravar uzaytirsak (kontent bir xil), kerakli tasvir balandligi qanday o‘zgaradi?","o":["2 baravar ortadi","O‘zgarmaydi","4 baravar ortadi","Yarmiga kamayadi"],"a":0,"e":"Balandlik masofaga to‘g‘ri proporsional: H = D / k."}]
+  </script></div>
+
+  <h3>3-topshiriq. PowerPoint slayd-shou tezkor tugmalari</h3>
+  <div class="w-kbd" data-title="Taqdimotchi trenajori"><script type="application/json">
+  [{"d":"Slayd-shouni boshidan boshlash","k":"F5"},
+   {"d":"Slayd-shouni joriy slayddan boshlash","k":"Shift+F5"},
+   {"d":"Ekranni vaqtincha qora qilish (diqqatni o‘zingizga qaratish)","k":"B"},
+   {"d":"Ekranni vaqtincha oq qilish","k":"W"},
+   {"d":"Qalamga o‘tish (slaydga yozish)","k":"Ctrl+P"},
+   {"d":"Slayddagi barcha yozuvlarni o‘chirish","k":"E"},
+   {"d":"Ko‘rsatkichni strelkaga qaytarish","k":"Ctrl+A"},
+   {"d":"Displey rejimini tanlash (Windows)","k":"Win+P"},
+   {"d":"Simsiz displeyga ulanish (Windows)","k":"Win+K"}]
+  </script></div>
+
+  <h3>4-topshiriq. Dars kuni ssenariysi</h3>
+  <div class="w-order" data-title="Gibrid dars: to‘g‘ri tartib" data-desc="Darsdan oldingi va dars boshidagi harakatlar ketma-ketligi."><script type="application/json">
+  ["Auditoriyaga 15 daqiqa oldin kelib, proyektor/panel va kolonkalarni yoqish","Noutbukni HDMI orqali ulash, Win+P → Kengaytirish, aniqlikni tekshirish","Ovoz chiqishini kolonkalarga, mikrofonni zal mikrofoniga sozlash","Zoom uchrashuvini ochib, kamera va audio qurilmalarni tanlash","Onlayn sinov ishtirokchisi bilan slayd, video ovozi va mikrofonni tekshirish","PowerPoint’ni Presenter View bilan boshlab, ekranni Zoom’da ulashish","Darsni boshlash va onlayn chatni kuzatish uchun yordamchini belgilash"]
+  </script></div>
+
+  <h3>5-topshiriq. Haqiqiy auditoriyada «quruq yugurish»</h3>
+  <ul class="checklist">
+    <li data-pts="2">Ikki ekranli taqdimot: Kengaytirish + Presenter View ishladi (ikkala ekran fotosi)</li>
+    <li data-pts="2">Video slayd ovozi zal karnaylaridan va onlayn ishtirokchiga yetib bordi</li>
+    <li data-pts="2">Hujjat kamerasi (yoki veb-kamera) orqali qog‘ozdagi yozuv zal va onlaynda ko‘rindi</li>
+    <li data-pts="2">Interaktiv panel/qalam bilan slaydga yozish va saqlash</li>
+    <li data-pts="2">Orqa qatordan o‘qilish sinovi: eng kichik shrift o‘lchami qayd etildi</li>
+  </ul>
+
+  <h3>6-topshiriq. Auditoriya pasporti</h3>
+  <p>Sizning darslaringiz o‘tadigan auditoriyani o‘lchang (uzunlik, eng uzoq qator, o‘rindiqlar soni, derazalar), mavjud texnik vositalarni (model, aniqlik, ulanish portlari) yozing va konfigurator yordamida «mavjud holat → tavsiya» jadvalini tuzing. <span class="xp">+15 XP</span></p>
+
+  <h3>7-topshiriq. 10 daqiqalik mini-dars</h3>
+  <p>3 kishilik guruh: biri o‘qituvchi, biri texnik, biri onlayn talaba. Mavzu — istalgan fan bo‘yicha 10 daqiqalik mini-dars, unda <b>kamida 4 ta vosita</b> ishlatiladi (masalan, slayd + video + hujjat kamerasi + onlayn ishtirok). Rollarni almashtirib, har biri bir marta o‘qituvchi bo‘ladi. Texnik muammolar va ularning yechimini yozib boring.</p>
+</section>
+
+<section class="sec" data-toc="Bajarish tartibi va hisobot" data-sub="Hisobot">
+  <h2>Bajarish tartibi va hisobot shakli</h2>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Ish bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Auditoriya parametrlarini o‘lchash va mavjud vositalarni ro‘yxatga olish","Konfiguratorda talablarni hisoblash va majmuani tanlash","Vositalarni ulash: displey, ovoz, kameralar","Ikki ekranli taqdimot va ovoz yo‘nalishini sozlash","Gibrid uchrashuvni sozlab, onlayn ishtirokchi bilan sinash","Mini-dars o‘tkazish va muammolarni qayd etish","Tekshiruv varag‘ini yakunlash va hisobot tuzish"]
+  </script></div>
+  <p><b>Hisobot</b> fayli: <code>Lab20_Familiya_Guruh.pdf</code>. Tarkibi:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul, auditoriya pasporti (o‘lchamlar, o‘rindiqlar, yoritish, mavjud vositalar)</li>
+    <li data-pts="2">Hisob-kitob: 4-6-8 qoidasi, kerakli tasvir o‘lchami, mavjud bilan solishtirish</li>
+    <li data-pts="2">Ulanish sxemasi (20.1-rasm kabi, o‘z auditoriyangiz uchun)</li>
+    <li data-pts="2">Uch xona uchun texnik topshiriq varaqlari (konfiguratordan)</li>
+    <li data-pts="2">Darsning texnik tekshiruv varag‘i (oldin / davomida / keyin) va mini-dars bayonnomasi</li>
+    <li data-pts="1">Fotolar/skrinshotlar va xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Takrorlash rejimida Presenter View</td><td>Zal izohlarni ko‘radi</td><td>Win+P → Kengaytirish</td></tr>
+    <tr><td>Ekran o‘lchamini «ko‘zda chamalab» tanlash</td><td>Orqa qatorlar o‘qiy olmaydi</td><td>4-6-8 qoidasi bilan hisoblash</td></tr>
+    <tr><td>HDMI ulanganda ovoz chiqishini tekshirmaslik</td><td>Video ovozi proyektor dinamigidan zo‘rg‘a eshitiladi</td><td>Chiqish qurilmasini tanlash va sinash</td></tr>
+    <tr><td>Gibrid darsda «Share sound»siz video</td><td>Onlayn talabalar ovozni eshitmaydi</td><td>Ulashishda ovozni yoqish</td></tr>
+    <tr><td>Bitta xonada bir nechta audio qurilma</td><td>Aks-sado, chiyillash</td><td>Bitta mikrofon tizimi, qolganlari ovozsiz</td></tr>
+    <tr><td>Kirish manbaini tekshirmaslik (HDMI 1/2)</td><td>«No signal»</td><td>Proyektor/panel pultidan manba tanlash</td></tr>
+    <tr><td>Adapter va zaxira yo‘lsiz kelish</td><td>Noutbuk ulanmaydi, dars kechikadi</td><td>USB‑C → HDMI adapter, simsiz zaxira, fleshkada nusxa</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Ochiq dars» — kafedra mudiri tomosha qiladi</h3>
+    <p>Siz 60 o‘rinli (eng uzoq qator 14 m), katta derazali auditoriyada ochiq dars texnik ta’minotiga javobgarsiz. 20 nafar talaba onlayn, dars davomida video, formulalar va qo‘lda masala yechish bo‘ladi; o‘qituvchi doska yonida harakatlanadi. Konfiguratorda shu xona uchun <b>barcha bandlari yashil</b> konfiguratsiyani toping va tavsiyalaringizni yozing. <span class="xp">+50 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="3">Konfiguratorda 14 m, 60 talaba, «Juda yorug‘», «Matn», gibrid «Ha», «Yurib gapiradi» parametrlari bilan barcha bandlar yashil</li>
+      <li data-pts="2">Yorqinlik muammosiga qo‘shimcha chora (parda, ekranni derazaga perpendikulyar joylash) yozildi</li>
+      <li data-pts="2">Zaxira reja: proyektor yoki internet uzilsa nima qilinadi</li>
+      <li data-pts="3">Darsning daqiqama-daqiqa texnik ssenariysi (kim, qachon, qaysi manbaga o‘tadi)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Presenter View uchun qaysi Win+P rejimi kerak?","o":["Kengaytirish (Extend)","Takrorlash (Duplicate)","Faqat kompyuter ekrani","Faqat ikkinchi ekran"],"a":0,"e":"Ikki mustaqil ekran kerak."},
+   {"q":"Eng uzoq qator 12 m, kontent — matn (6×). Kerakli tasvir balandligi?","o":["2 m","1,2 m","3 m","1,5 m"],"a":0,"e":"12 / 6 = 2 m."},
+   {"q":"Gibrid darsda video ovozini onlayn talabalarga yetkazish uchun Zoom’da nima qilinadi?","o":["Ekran ulashishda «Share sound» ni yoqish","Kamerani o‘chirish","Mikrofonni 100% ga qo‘yish","Proyektorni o‘chirish"],"a":0,"e":"Kompyuter ovozi ulashish oqimiga qo‘shiladi."},
+   {"q":"Qaysi ulanish tasvir bilan birga ovozni ham uzatadi?","o":["HDMI","VGA","PS/2","Faqat 3.5 mm"],"a":0,"e":"HDMI raqamli tasvir va ovozni bitta kabelda uzatadi."},
+   {"q":"Yurib gapiradigan o‘qituvchi uchun eng mos mikrofon?","o":["Simsiz taqiladigan (lavalier)","Stol mikrofoni","Noutbuk ichki mikrofoni","Veb-kamera mikrofoni"],"a":0,"e":"Og‘izgacha masofa doim bir xil va harakat erkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Auditoriya AV-tizimining qanday qatlamlari bor?</summary><p>Ko‘rish (displey), eshitish (mikrofon, karnay), kirish manbalari (noutbuk, hujjat kamerasi, simsiz taqdimot) va uzatish (gibrid uchun kamera, ovoz, videokonferensiya).</p></details>
+    <details class="qa"><summary>4-6-8 qoidasini tushuntiring va misol keltiring.</summary><p>Eng uzoq tomoshabin masofasi tasvir balandligining 4 (mayda detal), 6 (matn) yoki 8 (video) baravaridan oshmasligi kerak. 9 m va matn uchun: 9/6 = 1,5 m balandlik.</p></details>
+    <details class="qa"><summary>Win+P ning to‘rt rejimi qachon ishlatiladi?</summary><p>Faqat kompyuter ekrani — proyektorsiz; Takrorlash — bir xil tasvir (demonstratsiya); Kengaytirish — Presenter View, alohida oynalar; Faqat ikkinchi ekran — noutbuk ekrani yopiq.</p></details>
+    <details class="qa"><summary>HDMI ulanganda ovoz qayerdan chiqadi va uni qanday boshqarasiz?</summary><p>Windows HDMI qurilmasini (proyektor/panel dinamigi) standart chiqish qilishi mumkin. Vazifalar panelidagi ovoz belgisidan yoki Sozlamalar → Tizim → Ovoz → Chiqish orqali kerakli qurilma tanlanadi.</p></details>
+    <details class="qa"><summary>Proyektor yorqinligini tanlashda nimalar hisobga olinadi?</summary><p>Xona yoritilganligi (derazalar, pardalar), tasvir o‘lchami (kattaroq tasvir — ko‘proq lumen), ekran materiali va kontent turi.</p></details>
+    <details class="qa"><summary>Gibrid darsda onlayn talabalar nimalarni ko‘rishi va eshitishi kerak?</summary><p>Slayd/kontent, o‘qituvchi (kamera), doska yoki hujjat kamerasi, o‘qituvchi ovozi, video ovozi va zaldagi savollar; ular ham savol bera olishi va zalda eshitilishi kerak.</p></details>
+    <details class="qa"><summary>Hujjat kamerasini onlayn ishtirokchilarga qanday ko‘rsatasiz?</summary><p>Ulashilgan ekranda uning oynasini ko‘rsatish yoki Zoom’da Share → Advanced → Content from 2nd Camera.</p></details>
+    <details class="qa"><summary>Darsning texnik tekshiruv varag‘ida qaysi bosqichlar bo‘ladi?</summary><p>Darsdan oldin (ulash, sozlash, sinov), dars davomida (manba almashtirish, chatni kuzatish, zaxira), darsdan keyin (o‘chirish tartibi, yozuvlarni saqlash, nosozliklarni qayd etish).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ta’lim auditoriyasi uchun zamonaviy multimedia texnik vositalari majmuasini loyihalash»</b> (6 soat). Variantingizdagi auditoriya uchun: talablar tahlili, 4-6-8 hisob-kitobi, vositalar majmuasi (displey, ovoz, kamera, ulanish, boshqaruv), ulanish sxemasi, joylashuv rejasi (yuqoridan ko‘rinish) va darsning texnik tekshiruv varag‘ini tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ma’ruza zali: 120 o‘rin, eng uzoq qator 18 m, amfiteatr.","Kompyuter sinfi: 16 o‘rin, 8 m, dasturlash darslari (kod o‘qilishi muhim).","Til laboratoriyasi: 20 o‘rin, audio va video ko‘p.","Seminar xonasi: 25 o‘rin, gibrid format, doira shaklida o‘tirish.","Kimyo laboratoriyasi: tajribalarni hujjat kamerasi bilan ko‘rsatish, 30 o‘rin.","Maktab sinfi: 32 o‘quvchi, 9 m, katta derazalar, parda yo‘q.","Musiqa xonasi: ovoz sifati birinchi o‘rinda, 20 o‘rin.","Majlislar zali: 40 o‘rin, videokonferensiya va taqdimotlar.","Kutubxona multimedia zali: 15 o‘rin, kichik guruhlar uchun bir nechta displey.","Sport zali: tadbir va ma’ruzalar uchun mobil AV-to‘plam.","Masofaviy ta’lim studiyasi: o‘qituvchi + yashil fon, faqat onlayn auditoriya.","Inklyuziv sinf: eshitishi va ko‘rishi zaif talabalar uchun qo‘shimcha yechimlar."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Talablar tahlili va hisob-kitoblar (4-6-8, yorqinlik, ovoz qamrovi)</td><td>1</td></tr>
+    <tr><td>Vositalar majmuasi va tanlov asoslari</td><td>1</td></tr>
+    <tr><td>Ulanish sxemasi va joylashuv rejasi</td><td>2</td></tr>
+    <tr><td>Texnik tekshiruv varag‘i, rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tizim — choklarda</b>Adapter, kirish manbai va ovoz yo‘nalishi — eng ko‘p uziladigan joylar.</div>
+    <div><b>4-6-8</b>Tasvir balandligi = eng uzoq masofa / 6 (matn) yoki / 8 (video).</div>
+    <div><b>Kengaytirish + Presenter View</b>Zalga — slayd, sizga — izoh va taymer.</div>
+    <div><b>Ovoz</b>HDMI ovozni «olib ketadi» — chiqish qurilmasini tekshiring; katta xonada mikrofon va karnay.</div>
+    <div><b>Gibrid</b>Bitta audio qurilma, keng burchakli kamera, Share sound, onlayn yordamchi.</div>
+    <div><b>Hujjat kamerasi va panel</b>Qo‘lyozma va interaktiv yozuvni zal hamda onlayn ko‘radi.</div>
+    <div><b>15 daqiqa oldin</b>To‘liq zanjirni «quruq» sinash — dars davomidagi muammolarning oldini oladi.</div>
+  </div>
+</section>

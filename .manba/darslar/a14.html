@@ -1,0 +1,488 @@
+<!--meta
+{
+  "lead": "Naushnik ulanmayapti, ulansa ham ovoz «telefondagidek» xira; Wi-Fi esa kechqurun sekinlashib qoladi. Bugun Windows’da Bluetooth qurilmalarni <b>juftlash simulyatori</b>da sichqoncha, klaviatura (PIN), telefon (raqamni solishtirish) va naushnikni ulaymiz, begona so‘rovni rad etamiz, so‘ng Wi-Fi’ni <b>netsh</b> bilan tahlil qilib, tirband efirda eng yaxshi kanalni tanlaymiz.",
+  "goals": [
+    "Windows 10/11 da Bluetooth qurilmani qo‘shish, ulash, uzish va o‘chirish yo‘llarini bila olasiz",
+    "juftlash usullarini (Just Works, PIN kiritish, raqamni solishtirish) farqlab, xavfsiz qo‘llay olasiz",
+    "Bluetooth profillarini (A2DP, HFP, HID, AVRCP) va naushnikdagi «Stereo / Hands-Free» farqini tushuntira olasiz",
+    "Wi-Fi tarmog‘iga ulanib, xususiyatlarini Sozlamalar va netsh wlan buyruqlari orqali o‘qiy olasiz",
+    "2,4 va 5 GHz diapazonlar, kanallar va signal sathi asosida ulanish sifatini baholay olasiz",
+    "simsiz ulanishdagi asosiy nosozliklarni tashxislab, bartaraf eta olasiz"
+  ],
+  "z": "Juftla. Tekshir. Kanal tanla.",
+  "pyto": "Bluetooth’da yangi qurilma ko‘rinmasa, 90% hollarda u <b>juftlash rejimida emas</b>: oddiy yoqilgan qurilma va juftlash rejimidagi qurilma — boshqa-boshqa narsa. Odatda tugmani bir necha soniya bosib turish kerak, chiroqcha tez miltillay boshlaydi."
+}
+-->
+<div class="hook"><b class="q">Nega Bluetooth naushnikda Zoom paytida musiqa «radio kabi» xira bo‘lib qoladi?</b><p>Siz yangi simsiz naushnikda musiqa tinglayapsiz — ovoz zo‘r. Zoom’ga kirdingiz, mikrofon yoqildi — va birdan hammasi telefon go‘shagidagidek bo‘g‘iq. Naushnik buzilmadi: Windows uni boshqa <b>profil</b>ga o‘tkazdi, chunki ikki tomonlama ovoz uchun boshqa rejim kerak. Shunga o‘xshash «sirlar» Wi-Fi’da ham bor: router yonida signal 100%, lekin internet sekin — chunki qo‘shni 15 ta tarmoq bilan bitta <b>kanal</b>da «turtinib» turibsiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Juftlash (pairing)","d":"Ikki Bluetooth qurilmaning bir-birini «tanishi» va shifrlash kalitlarini almashishi. Bir marta qilinadi, keyin ulanish avtomatik."},
+   {"t":"Juftlash rejimi","d":"Qurilma boshqalarga ko‘rinadigan va juftlashga tayyor holat. Odatda tugmani bosib turish bilan yoqiladi, chiroqcha tez miltillaydi."},
+   {"t":"Raqamni solishtirish (Numeric Comparison)","d":"Ikkala ekranda 6 xonali raqam chiqadi; mos kelsa — tasdiqlanadi. Telefon va kompyuter uchun."},
+   {"t":"PIN kiritish (Passkey Entry)","d":"Kompyuter raqam ko‘rsatadi, uni klaviaturada terib Enter bosiladi. Bluetooth klaviaturalar uchun."},
+   {"t":"Profil (A2DP, HFP, HID…)","d":"Bluetooth orqali bajariladigan vazifa turi: A2DP — stereo musiqa, HFP — mikrofonli gaplashish, HID — klaviatura/sichqoncha, AVRCP — pult boshqaruvi."},
+   {"t":"BLE (Bluetooth Low Energy)","d":"Kam quvvatli Bluetooth (4.0 versiyadan): aqlli soatlar, fitnes bilaguzuklar, sensorlar."},
+   {"t":"SSID","d":"Wi-Fi tarmog‘ining nomi. BSSID — aniq kirish nuqtasining MAC manzili."},
+   {"t":"Kanal va diapazon","d":"2,4 GHz da kanallar qisman bir-birini qoplaydi (o‘zaro qoplanmaydiganlari — 1, 6, 11); 5 GHz da kanallar ko‘p va keng."},
+   {"t":"Signal sathi (dBm)","d":"Qabul qilinayotgan quvvat: −50 dBm — a’lo, −67 dBm — videoqo‘ng‘iroq uchun yaxshi, −80 dBm — zaif. Windows foizda (%) ko‘rsatadi."},
+   {"t":"WPA2 / WPA3","d":"Wi-Fi xavfsizlik standartlari. «Ochiq» (Open) tarmoqda trafik shifrlanmaydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Bluetooth qurilmalarni Windows’da xavfsiz juftlash, ulash va boshqarish, Wi-Fi tarmoqlariga ulanish va ularning parametrlarini (diapazon, kanal, signal, xavfsizlik) aniqlash, simsiz ulanish sifatini baholash va nosozliklarni bartaraf etish ko‘nikmalarini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Bluetooth va Wi-Fi adapterli Windows 10/11 noutbuk, Bluetooth qurilmalar (sichqoncha, klaviatura, naushnik yoki kolonka), smartfon, Wi-Fi router yoki laboratoriya kirish nuqtasi; Sozlamalar, Qurilmalar dispetcheri, buyruqlar satri (<code>netsh wlan</code>), shu sahifadagi juftlash va kanal simulyatorlari.</p></div>
+  </div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Noutbukning Bluetooth va Wi-Fi adapterlarini Qurilmalar dispetcherida aniqlang (model, drayver versiyasi).</li>
+    <li>Juftlash simulyatorida 7 ta missiyani bajaring.</li>
+    <li>Namunaviy topshiriq 1: haqiqiy Bluetooth qurilmani (naushnik yoki sichqoncha) va smartfonni ulang; naushnikda Stereo va Hands-Free chiqishlarini solishtiring.</li>
+    <li>Namunaviy topshiriq 2: Wi-Fi’ga ulanib, Sozlamalar va <code>netsh wlan show interfaces</code> orqali parametrlarni yozing.</li>
+    <li>Kanal simulyatorida 3 raundni bajaring; mustaqil topshiriqlar va Boss level.</li>
+    <li>Hisobotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul, ish maqsadi, Bluetooth va Wi-Fi adapterlari ma’lumotlari</li>
+    <li data-pts="1">Juftlangan qurilmalar ro‘yxati (skrinshot), qo‘llangan juftlash usuli</li>
+    <li data-pts="1">Naushnik: Stereo va Hands-Free rejimlari farqi bo‘yicha kuzatish</li>
+    <li data-pts="1">netsh wlan show interfaces natijasi va izohi (SSID, diapazon, kanal, signal, tezlik, xavfsizlik)</li>
+    <li data-pts="1">Kanal tanlash raundlari natijasi va xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">14.1-jadval. Bluetooth va Wi-Fi qisqacha</div>
+  <table><thead><tr><th></th><th>Bluetooth</th><th>Wi-Fi</th></tr></thead><tbody>
+    <tr><td>Vazifasi</td><td>Shaxsiy qurilmalar (periferiya, audio, sensorlar)</td><td>Lokal tarmoq va internetga ulanish</td></tr>
+    <tr><td>Diapazon</td><td>2,4 GHz</td><td>2,4 GHz, 5 GHz, yangi avlodlarda 6 GHz</td></tr>
+    <tr><td>Ish masofasi</td><td>Odatda xona doirasida (taxminan 10 m), sinf/versiyaga bog‘liq</td><td>Kvartira yoki qavat doirasida, devorlar kamaytiradi</td></tr>
+    <tr><td>Ulanish</td><td>Juftlash (kalit almashish)</td><td>SSID + parol (WPA2/WPA3)</td></tr>
+    <tr><td>Interferensiyaga qarshi</td><td>Chastota sakrashi (sekundiga ko‘p marta kanal almashtiradi)</td><td>Kanal tanlash, diapazonni almashtirish</td></tr>
+    <tr><td>Windows’da</td><td>Sozlamalar → Bluetooth va qurilmalar</td><td>Sozlamalar → Tarmoq va internet → Wi-Fi</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">14.2-jadval. Wi-Fi avlodlari</div>
+  <table><thead><tr><th>Avlod</th><th>Standart</th><th>Diapazonlar</th></tr></thead><tbody>
+    <tr><td>Wi-Fi 4</td><td>802.11n</td><td>2,4 va 5 GHz</td></tr>
+    <tr><td>Wi-Fi 5</td><td>802.11ac</td><td>5 GHz</td></tr>
+    <tr><td>Wi-Fi 6 / 6E</td><td>802.11ax</td><td>2,4 va 5 GHz / qo‘shimcha 6 GHz</td></tr>
+    <tr><td>Wi-Fi 7</td><td>802.11be</td><td>2,4, 5 va 6 GHz</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 680 170" role="img" aria-label="2,4 GHz diapazondagi 1–13 kanallar: 1, 6 va 11 kanallar bir-birini qoplamaydi">
+      <g font-family="JetBrains Mono, monospace" font-size="11">
+        <path d="M30 140 H650" stroke="#94A3B8"/>
+        <g fill="none" stroke-width="2.5">
+          <path d="M50 140 Q110 20 170 140" stroke="#34D399"/>
+          <path d="M200 140 Q260 20 320 140" stroke="#60A5FA"/>
+          <path d="M350 140 Q410 20 470 140" stroke="#FB923C"/>
+          <path d="M110 140 Q170 60 230 140" stroke="#94A3B8" stroke-dasharray="4 4"/>
+        </g>
+        <g fill="#94A3B8" text-anchor="middle">
+          <text x="110" y="158">1</text><text x="140" y="158">2</text><text x="170" y="158">3</text><text x="200" y="158">4</text><text x="230" y="158">5</text><text x="260" y="158">6</text><text x="290" y="158">7</text><text x="320" y="158">8</text><text x="350" y="158">9</text><text x="380" y="158">10</text><text x="410" y="158">11</text><text x="440" y="158">12</text><text x="470" y="158">13</text>
+        </g>
+        <text x="110" y="50" text-anchor="middle" fill="#34D399">1</text><text x="260" y="50" text-anchor="middle" fill="#60A5FA">6</text><text x="410" y="50" text-anchor="middle" fill="#FB923C">11</text>
+        <text x="170" y="85" text-anchor="middle" fill="#94A3B8">3 — 1 va 6 ga «tegadi»</text>
+        <text x="560" y="70" fill="#94A3B8">kanallar oralig‘i 5 MHz,</text>
+        <text x="560" y="86" fill="#94A3B8">kengligi ≈ 20 MHz</text>
+      </g>
+    </svg>
+    <figcaption><b>14.1-rasm.</b> 2,4 GHz diapazon: kanallar markazlari 5 MHz oraliqda, kengligi esa taxminan 20 MHz — qo‘shni kanallar bir-birini qoplaydi. Shuning uchun amalda 1, 6 va 11 kanallar tavsiya etiladi.</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Bluetooth qurilma yoqilgan bo‘lsa, u avtomatik ravishda juftlash rejimida bo‘ladi.","a":false,"e":"Ko‘p qurilmalar juftlash rejimiga alohida (tugmani bosib turish bilan) o‘tadi."},
+   {"s":"2,4 GHz da 1, 6 va 11 kanallar bir-birini qoplamaydi.","a":true,"e":"20 MHz kenglikda ular orasida yetarli masofa bor."},
+   {"s":"5 GHz signal devorlardan 2,4 GHz ga qaraganda yaxshiroq o‘tadi.","a":false,"e":"Yuqori chastota to‘siqlarda ko‘proq so‘nadi; 5 GHz tezroq va kamroq tirband, lekin masofasi qisqaroq."},
+   {"s":"Raqamni solishtirishda raqamlar mos kelmasa, juftlashni bekor qilish kerak.","a":true,"e":"Mos kelmaslik — boshqa qurilma bilan juftlashayotganingiz yoki hujum belgisi bo‘lishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bluetooth va Wi-Fi" data-sub="14.1-mavzu">
+  <h2>Bluetooth va Wi-Fi qurilmalarini ulash va sozlash</h2>
+  <p class="lead-p">Avval Bluetooth: <b>yoqish → juftlash rejimi → qo‘shish → tasdiqlash → profil</b>. Keyin Wi-Fi: <b>ulanish → parametrlarni o‘qish → kanal va diapazonni baholash</b>.</p>
+
+  <h3>Namunaviy topshiriq 1. Bluetooth qurilmani ulash (Windows 11 / 10)</h3>
+  <ol class="steps">
+    <li><div class="st-title">Bluetooth’ni yoqing</div><p><kbd>Win</kbd>+<kbd>A</kbd> (tezkor sozlamalar) → Bluetooth tugmasi, yoki <b>Sozlamalar → Bluetooth va qurilmalar</b> (Bluetooth &amp; devices) → Bluetooth: Yoqilgan. Windows 10: Settings → Devices → Bluetooth &amp; other devices.</p></li>
+    <li><div class="st-title">Qurilmani juftlash rejimiga o‘tkazing</div><p>Qo‘llanmaga qarab tugmani bosib turing (ko‘pincha 3–7 s) — chiroqcha tez miltillay boshlaydi. Naushnik boshqa telefonga ulanib qolgan bo‘lsa, avval u yerdan uzing.</p></li>
+    <li><div class="st-title">Qurilma qo‘shing</div><p><b>Qurilma qo‘shish</b> (Add device) → <b>Bluetooth</b>. Ro‘yxatdan qurilmani tanlang. Ko‘rinmasa: Windows 11’da «Bluetooth qurilmalarini aniqlash» (Bluetooth devices discovery) ni <b>Kengaytirilgan</b> (Advanced) ga o‘tkazing yoki qurilmani yaqinlashtiring.</p></li>
+    <li><div class="st-title">Tasdiqlang</div><p>Klaviatura uchun — ekrandagi PIN kodni klaviaturada terib Enter; telefon uchun — ikkala ekrandagi 6 xonali raqam mos kelsa «Ulash/Juftlash»; sichqoncha va naushnik odatda tasdiqsiz (Just Works).</p></li>
+    <li><div class="st-title">Naushnik profillari</div><p>Ulangan naushnik ovoz qurilmalari ro‘yxatida ko‘pincha ikki xil ko‘rinadi: <b>Stereo</b> (A2DP — musiqa, yuqori sifat, mikrofonsiz) va <b>Hands-Free</b> (HFP — mikrofonli, sifati pastroq). Musiqa uchun Sozlamalar → Tizim → Tovush → Chiqish’da stereo variantni tanlang. Mikrofon yoqilganda tizim Hands-Free ga o‘tadi — bu klassik Bluetooth’ning tabiiy cheklovi (yangi LE Audio qurilmalarida bu farq kamayadi).</p></li>
+    <li><div class="st-title">Boshqarish</div><p>Qurilma yonidagi <b>…</b> menyusi: Uzish (Disconnect) yoki <b>Qurilmani o‘chirish</b> (Remove device) — juftlikni butunlay unutish. Muammoli qurilmani o‘chirib, qayta juftlash — eng samarali «davolash» usullaridan biri. Fayl almashish: <kbd>Win</kbd>+<kbd>R</kbd> → <code>fsquirt</code> (Bluetooth fayl uzatish ustasi).</p></li>
+  </ol>
+
+  <h3>:ik-oyin: Simulyator: Bluetooth juftlash</h3>
+  <p>Chapda — Windows 11 sozlamalari, o‘ngda — «stol ustidagi» qurilmalar. Juftlash rejimi uchun qurilma tugmasini <b>bosib turing</b> (3 soniya). Missiyalar istalgan tartibda bajariladi, natija avtomatik belgilanadi.</p>
+  <div class="widget" id="a14-bt">
+    <style>
+      #a14-bt .a14-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+      @media (max-width:720px){#a14-bt .a14-g{grid-template-columns:1fr}}
+      #a14-bt .a14-win{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:.88rem;position:relative;min-height:300px}
+      #a14-bt .a14-win h5{margin:0 0 8px;font:700 .95rem var(--f-display)}
+      #a14-bt .a14-tg{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+      #a14-bt .a14-sw{width:44px;height:24px;border-radius:12px;background:var(--line-2);position:relative;cursor:pointer;border:0}
+      #a14-bt .a14-sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+      #a14-bt .a14-sw.on{background:var(--accent)} #a14-bt .a14-sw.on::after{left:23px}
+      #a14-bt .a14-dl > div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);margin-bottom:6px}
+      #a14-bt .a14-dl small{color:var(--text-2)}
+      #a14-bt .a14-dl button,#a14-bt .a14-mod button{font-size:.78rem;padding:4px 8px}
+      #a14-bt .a14-mod{position:absolute;inset:8px;background:var(--bg-2);border:1px solid var(--accent);border-radius:12px;padding:12px;display:none;overflow:auto;z-index:2}
+      #a14-bt .a14-mod.on{display:block}
+      #a14-bt .a14-code{font:800 1.5rem var(--f-mono);letter-spacing:.15em;color:var(--accent);margin:6px 0}
+      #a14-bt .a14-devs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+      #a14-bt .a14-d{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:.82rem}
+      #a14-bt .a14-d b{display:block;font-size:.88rem}
+      #a14-bt .a14-led{display:inline-block;width:10px;height:10px;border-radius:50%;background:#444;margin:6px 0}
+      #a14-bt .a14-led.pair{background:#3B82F6;animation:a14b .4s infinite alternate}
+      #a14-bt .a14-led.con{background:#22C55E}
+      @keyframes a14b{to{opacity:.15}}
+      #a14-bt .a14-d button{width:100%;margin-top:4px;font-size:.76rem;padding:6px 4px;user-select:none;-webkit-user-select:none;touch-action:none}
+      #a14-bt .a14-d input{width:100%;margin-top:4px;font-size:.8rem;padding:5px}
+      #a14-bt .a14-hold{position:relative;overflow:hidden}
+      #a14-bt .a14-hold i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
+      #a14-bt .a14-ms{display:grid;gap:5px;margin-top:10px;font-size:.88rem}
+      #a14-bt .a14-ms div{padding:6px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+      #a14-bt .a14-ms div.ok{border-color:var(--ok)} #a14-bt .a14-ms div.bad{border-color:var(--bad)}
+      #a14-bt .a14-out{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.84rem}
+    </style>
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Bluetooth va qurilmalar</span><span class="w-score"></span></div>
+    <div class="a14-g">
+      <div class="a14-win">
+        <h5>Sozlamalar › Bluetooth va qurilmalar</h5>
+        <div class="a14-tg"><span>Bluetooth</span><button type="button" class="a14-sw" aria-label="Bluetooth yoqish"></button></div>
+        <div class="a14-tg"><span>Qurilmalar</span><button type="button" class="btn sm a14-add">+ Qurilma qo‘shish</button></div>
+        <div class="a14-dl"></div>
+        <div class="a14-out">Ovoz chiqishi: <select class="inp a14-so" style="padding:4px 6px;font-size:.82rem"><option value="spk">Noutbuk karnaylari</option></select></div>
+        <div class="a14-mod"></div>
+      </div>
+      <div><div class="a14-devs"></div></div>
+    </div>
+    <div class="a14-ms"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm a14-rs" type="button">:ik-takror: Boshidan</button><span class="a14-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a14-bt'); if(!w) return;
+    function q(s){ return w.querySelector(s); }
+    function code(){ return String(100000+Math.floor(Math.random()*900000)); }
+    var D, S, M=[['Bluetooth’ni yoqing'],['Sichqonchani juftlash rejimiga o‘tkazib, ulang'],['Klaviaturani PIN kod bilan ulang'],['Telefonni raqamni solishtirib ulang'],['Begona juftlash so‘rovini rad eting'],['Naushnikni ulang va musiqa uchun Stereo chiqishni tanlang'],['Endi kerak bo‘lmagan sichqonchani o‘chiring (Remove)']];
+    function reset(){ D={mouse:{nm:'Sichqoncha MX-2',t:'Sichqoncha',st:'off',m:'just'},kb:{nm:'Klaviatura K-380',t:'Klaviatura',st:'off',m:'pin'},hp:{nm:'Naushnik Air-5',t:'Naushnik',st:'off',m:'just'},ph:{nm:'Telefon Aziza',t:'Telefon',st:'off',m:'num'}};
+      S={bt:false,done:[0,0,0,0,0,0,0],fail:false,pin:null,ncode:null,pcode:null,popup:false}; q('.a14-res').textContent=''; q('.a14-mod').className='a14-mod'; render(); }
+    function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7 — Bluetooth ustasi! Endi haqiqiy qurilmalaringizda takrorlang.'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missiyalari'); } }
+    function render(){
+      q('.a14-sw').classList.toggle('on',S.bt);
+      var dl=q('.a14-dl'); dl.innerHTML=''; Object.keys(D).forEach(function(k){ var d=D[k]; if(d.st!=='paired') return; var r=document.createElement('div');
+        r.innerHTML='<span><b>'+d.nm+'</b><br><small>'+(S.bt?'Ulangan':'Ulanmagan')+'</small></span><button type="button" class="btn sm" data-rm="'+k+'">O‘chirish</button>'; dl.appendChild(r); });
+      if(!dl.children.length) dl.innerHTML='<div><small>Juftlangan qurilmalar yo‘q</small></div>';
+      dl.querySelectorAll('[data-rm]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.rm; D[k].st='off'; if(k==='hp') audio(); if(k==='mouse'&&S.done[1]) done(6); render(); }); });
+      var dv=q('.a14-devs'); dv.innerHTML='';
+      Object.keys(D).forEach(function(k){ var d=D[k], c=document.createElement('div'); c.className='a14-d';
+        var led=d.st==='pair'?'pair':(d.st==='paired'&&S.bt?'con':'');
+        var h='<b>'+d.nm+'</b><span class="a14-led '+led+'"></span><br><small>'+(d.st==='pair'?'juftlash rejimi':(d.st==='paired'?(S.bt?'ulangan':'kutmoqda'):'yoqilgan'))+'</small>';
+        if(k==='ph') h+='<button type="button" class="btn sm" data-vis>'+(d.st==='pair'?'Ko‘rinadigan: yoqiq':'Bluetooth’ni ochib, ko‘rinadigan qilish')+'</button>'+(S.pcode&&S.cur==='ph'?'<div style="margin-top:6px">Telefon ekranida:<div class="a14-code" style="font-size:1.05rem">'+S.pcode+'</div><button type="button" class="btn sm" data-ok>Juftlash</button></div>':'');
+        else if(d.st!=='paired') h+='<button type="button" class="btn sm a14-hold" data-hold="'+k+'">Juftlash tugmasini bosib turing<i></i></button>';
+        if(k==='kb'&&S.pin) h+='<input class="inp" data-kbin placeholder="klaviaturada tering + Enter" inputmode="numeric" aria-label="klaviatura PIN">';
+        c.innerHTML=h; dv.appendChild(c);
+        var hb=c.querySelector('[data-hold]'); if(hb){ var tm=null, t0=0, bar=hb.querySelector('i');
+          function stop(){ clearInterval(tm); tm=null; bar.style.width='0'; }
+          hb.addEventListener('pointerdown',function(e){ e.preventDefault(); t0=Date.now(); tm=setInterval(function(){ var p=(Date.now()-t0)/3000; bar.style.width=Math.min(100,p*100)+'%'; if(p>=1){ stop(); D[k].st='pair'; render(); } },50); });
+          hb.addEventListener('pointerup',stop); hb.addEventListener('pointerleave',stop); hb.addEventListener('pointercancel',stop); }
+        var vb=c.querySelector('[data-vis]'); if(vb) vb.addEventListener('click',function(){ if(D.ph.st==='off'){ D.ph.st='pair'; render(); } });
+        var ok=c.querySelector('[data-ok]'); if(ok) ok.addEventListener('click',function(){ S.phoneOk=true; finishPhone(); });
+        var ki=c.querySelector('[data-kbin]'); if(ki) ki.addEventListener('keydown',function(e){ if(e.key==='Enter'){ if(ki.value.trim()===S.pin){ D.kb.st='paired'; S.pin=null; closeMod(); done(2); render(); } else { ki.value=''; ki.placeholder='Noto‘g‘ri — qayta tering'; } } });
+      });
+      q('.a14-ms').innerHTML=M.map(function(m,i){ return '<div class="'+(S.done[i]?'ok':(i===4&&S.fail?'bad':''))+'">'+(S.done[i]?'✓ ':'○ ')+(i+1)+'. '+m[0]+'</div>'; }).join('');
+      w.querySelector('.w-score').textContent=S.done.reduce(function(a,b){return a+b;},0)+' / 7';
+    }
+    function audio(){ var so=q('.a14-so'), v=so.value; so.innerHTML='<option value="spk">Noutbuk karnaylari</option>'+(D.hp.st==='paired'?'<option value="hf">Naushnik Air-5 (Hands-Free)</option><option value="st">Naushnik Air-5 (Stereo)</option>':''); so.value=D.hp.st==='paired'&&(v==='st'||v==='hf')?v:(D.hp.st==='paired'?'hf':'spk'); }
+    q('.a14-so').addEventListener('change',function(){ if(this.value==='st'&&D.hp.st==='paired') done(5); });
+    function mod(h){ var m=q('.a14-mod'); m.innerHTML=h+'<div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-x>Yopish</button></div>'; m.className='a14-mod on'; m.querySelector('[data-x]').addEventListener('click',closeMod); return m; }
+    function closeMod(){ q('.a14-mod').className='a14-mod'; S.pin=null; S.pcode=null; S.cur=null; S.phoneOk=false; S.pcOk=false; render(); }
+    function finishPhone(){ if(S.phoneOk&&S.pcOk){ D.ph.st='paired'; closeMod(); done(3); render(); setTimeout(intruder,1500); } else render(); }
+    function intruder(){ if(S.done[4]||S.popup) return; S.popup=true; var c=code();
+      var m=mod('<h5>Juftlash so‘rovi</h5><p>«<b>BT-Device-7F</b>» qurilmasi sizning kompyuteringiz bilan juftlashmoqchi. Kod: <span class="a14-code" style="font-size:1.1rem">'+c+'</span></p><p><small>Siz hech qanday yangi qurilmani ulamayapsiz.</small></p><div class="row"><button type="button" class="btn sm" data-a>Ruxsat berish</button><button type="button" class="btn sm primary" data-r>Rad etish</button></div>');
+      m.querySelector('[data-a]').addEventListener('click',function(){ S.fail=true; S.popup=false; closeMod(); q('.a14-res').textContent='Xavfli! Siz kutmagan juftlash so‘rovini qabul qilish — begona qurilmaga kirish berish demak. «Boshidan» bilan qayta urinib ko‘ring.'; });
+      m.querySelector('[data-r]').addEventListener('click',function(){ S.popup=false; done(4); closeMod(); }); }
+    q('.a14-sw').addEventListener('click',function(){ S.bt=!S.bt; if(S.bt) done(0); render(); });
+    q('.a14-add').addEventListener('click',function(){ if(!S.bt){ mod('<h5>Qurilma qo‘shish</h5><p>Avval Bluetooth’ni yoqing.</p>'); return; }
+      var list=Object.keys(D).filter(function(k){ return D[k].st==='pair'; });
+      var m=mod('<h5>Qurilma qo‘shish › Bluetooth</h5><p><small>Qurilma juftlash rejimida ekanini tekshiring.</small></p>'+(list.length?list.map(function(k){ return '<div class="a14-tg"><span><b>'+D[k].nm+'</b><br><small>'+D[k].t+'</small></span><button type="button" class="btn sm" data-p="'+k+'">Tanlash</button></div>'; }).join(''):'<p>Hech narsa topilmadi. Qurilmani juftlash rejimiga o‘tkazing (tugmani bosib turing).</p>'));
+      m.querySelectorAll('[data-p]').forEach(function(b){ b.addEventListener('click',function(){ pair(b.dataset.p); }); }); });
+    function pair(k){ var d=D[k];
+      if(d.m==='just'){ d.st='paired'; closeMod(); if(k==='mouse') done(1); if(k==='hp') audio(); render(); return; }
+      if(d.m==='pin'){ S.pin=code(); render(); mod('<h5>'+d.nm+'</h5><p>Klaviaturada quyidagi PIN kodni tering va Enter ni bosing:</p><div class="a14-code">'+S.pin+'</div><p><small>(o‘ngdagi klaviatura maydoniga kiriting)</small></p>'); return; }
+      if(d.m==='num'){ var c=code(); S.pcode=c; S.cur='ph'; S.phoneOk=false; S.pcOk=false;
+        var m=mod('<h5>'+d.nm+'</h5><p>Telefoningizdagi PIN quyidagiga mos kelishini tekshiring:</p><div class="a14-code">'+c+'</div><div class="row"><button type="button" class="btn sm primary" data-y>Ulash</button><button type="button" class="btn sm" data-n>Bekor qilish</button></div><p><small>Telefonda ham «Juftlash» ni bosing.</small></p>');
+        m.querySelector('[data-y]').addEventListener('click',function(){ S.pcOk=true; this.disabled=true; this.textContent='Tasdiqlandi'; finishPhone(); });
+        m.querySelector('[data-n]').addEventListener('click',closeMod); S.pcode=c; S.cur='ph'; renderKeepMod(); } }
+    function renderKeepMod(){ render(); }
+    q('.a14-rs').addEventListener('click',function(){ reset(); audio(); });
+    reset(); audio();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Xavfsizlik: kutmagan so‘rov — rad eting</span><p>Siz hech narsa ulamayotgan paytda chiqqan juftlash so‘rovi, mos kelmaydigan raqamlar, jamoat joyida noma’lum qurilmalardan kelgan fayllar — barchasi rad etiladi. Bluetooth’dan foydalanmayotganda uni o‘chirib qo‘yish ham yaxshi odat.</p></div>
+
+  <h3>Namunaviy topshiriq 2. Wi-Fi: ulanish va parametrlarni o‘qish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ulaning</div><p>Vazifalar panelidagi tarmoq belgisi yoki <kbd>Win</kbd>+<kbd>A</kbd> → Wi-Fi → tarmoqni tanlang → parol. Windows 11: <b>Sozlamalar → Tarmoq va internet → Wi-Fi</b>.</p></li>
+    <li><div class="st-title">Xususiyatlar</div><p>Wi-Fi sahifasida ulangan tarmoq → <b>… xususiyatlari</b> yoki <b>Uskuna xususiyatlari</b> (Hardware properties): SSID, protokol (masalan, Wi-Fi 6 (802.11ax)), xavfsizlik turi, <b>tarmoq diapazoni</b>, <b>kanal</b>, ulanish tezligi, IPv4 manzil.</p></li>
+    <li><div class="st-title">netsh</div><p>Buyruqlar satrida quyidagi buyruqlarni bajaring va natijani hisobotga ko‘chiring.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Command Prompt</span></div><pre>C:\&gt; netsh wlan show interfaces
+
+    Name                   : Wi-Fi
+    Description            : Intel(R) Wi-Fi 6 AX201 160MHz
+    State                  : connected
+    SSID                   : ADU-Kafedra
+    Network type           : Infrastructure
+    Radio type             : 802.11ax
+    Authentication         : WPA2-Personal
+    Cipher                 : CCMP
+    Band                   : 5 GHz
+    Channel                : 36
+    Receive rate (Mbps)    : 573.5
+    Transmit rate (Mbps)   : 573.5
+    Signal                 : 86%
+    Profile                : ADU-Kafedra
+
+C:\&gt; netsh wlan show networks mode=bssid     &lt;- atrofdagi tarmoqlar, kanallar, signal
+C:\&gt; netsh wlan show profiles                &lt;- saqlangan tarmoqlar
+C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan standartlar</pre></div>
+  <div class="callout info"><span class="ct">Foiz va dBm</span><p>Windows signalni foizda ko‘rsatadi. Taxminiy bog‘liqlik: <b>foiz ≈ 2 × (dBm + 100)</b>, ya’ni 86% ≈ −57 dBm, 50% ≈ −75 dBm. Videoqo‘ng‘iroq uchun taxminan −67 dBm (≈ 66%) va undan kuchliroq signal tavsiya etiladi.</p></div>
+
+  <h3>:ik-wifi: Simulyator: kanal tanlash (3 raund)</h3>
+  <p>Siz kafedra routerini sozlayapsiz. Spektrda qo‘shni tarmoqlar ko‘rinib turibdi (signal qancha kuchli bo‘lsa, «tepa» shuncha baland). Har raundda routeringiz uchun eng kam xalaqitli kanalni tanlang. Model soddalashtirilgan: qisman qoplanish bir kanalni bo‘lishishdan ham yomonroq hisoblanadi — amaliyotdagidek.</p>
+  <div class="widget" id="a14-ch">
+    <style>
+      #a14-ch svg{width:100%;height:auto;display:block;background:var(--bg-2);border-radius:12px}
+      #a14-ch .a14-ctx{font-size:.9rem;margin:8px 0;color:var(--text-2)}
+      #a14-ch .a14-pick{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+      #a14-ch .a14-pick button{min-width:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:700 .84rem var(--f-mono);cursor:pointer}
+      #a14-ch .a14-pick button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.2)}
+      #a14-ch .a14-sc{font:600 .84rem var(--f-mono);color:var(--text-2)}
+    </style>
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">2,4 GHz spektri: eng yaxshi kanal</span><span class="w-score"></span></div>
+    <div class="seg a14-rd"><button type="button" class="on" data-r="0">1-raund</button><button type="button" data-r="1">2-raund</button><button type="button" data-r="2">3-raund</button></div>
+    <div class="a14-ctx"></div>
+    <svg viewBox="0 0 640 220" aria-label="Wi-Fi spektri"><g class="a14-sp"></g></svg>
+    <div class="a14-pick"></div>
+    <div class="a14-sc">Xalaqit ko‘rsatkichi: —</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a14-chk" type="button">:ik-tekshir: Raundni tekshirish</button><span class="a14-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a14-ch'); if(!w) return;
+    var R=[{ctx:'Ofisdagi aqlli rozetkalar va eski printer faqat 2,4 GHz ni qo‘llaydi. Kanal 1–11 dan tanlang.',n:[[1,-45,'Uzum-Office'],[1,-60,'TP-Link_77'],[6,-50,'Kafe_WiFi'],[11,-80,'Home_5']],g5:false},
+      {ctx:'Laboratoriyadagi IoT sensorlar faqat 2,4 GHz da ishlaydi. Kanal 1–11 dan tanlang.',n:[[6,-40,'ADU-Lab'],[7,-55,'Printer-Direct'],[11,-50,'Dekanat'],[1,-85,'Mehmon']],g5:false},
+      {ctx:'Kafedra xodimlarining noutbuk va telefonlari 5 GHz ni ham qo‘llaydi. Efir juda tirband.',n:[[1,-50,'Net-1'],[6,-48,'Net-2'],[11,-52,'Net-3'],[3,-70,'Old-AP'],[9,-75,'Repeater']],g5:true}];
+    var PEN=[0.7,1.0,0.8,0.5,0.2], r=0, pick=[null,null,null], res=[0,0,0];
+    function score(ch,set){ if(ch==='g5') return 0; var s=0; set.forEach(function(n){ var d=Math.abs(n[0]-ch); if(d<5) s+=PEN[d]*(n[1]+100); }); return s; }
+    function best(set,g5){ var m=Infinity, b=[]; var opts=[1,2,3,4,5,6,7,8,9,10,11]; if(g5) opts.push('g5'); opts.forEach(function(c){ var s=score(c,set); if(s<m-1e-9){ m=s; b=[c]; } else if(Math.abs(s-m)<1e-9) b.push(c); }); return b; }
+    function x(ch){ return 40+(ch-1)*45; }
+    function bump(ch,db,col,lab,dash){ var h=(db+100)*2.4, cx=x(ch); return '<path d="M'+(cx-60)+' 190 Q'+cx+' '+(190-h*2)+' '+(cx+60)+' 190" fill="'+col+'" fill-opacity=".14" stroke="'+col+'" stroke-width="2"'+(dash?' stroke-dasharray="5 4"':'')+'/><text x="'+cx+'" y="'+(186-h-4)+'" text-anchor="middle" fill="'+col+'" font-size="10" font-family="JetBrains Mono, monospace">'+lab+'</text>'; }
+    function draw(){ var Rr=R[r], g='<path d="M20 190 H620" stroke="#94A3B8"/>';
+      for(var c=1;c<=13;c++) g+='<text x="'+x(c)+'" y="208" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="JetBrains Mono, monospace">'+c+'</text>';
+      var cols=['#94A3B8','#60A5FA','#F472B6','#FBBF24','#34D399'];
+      Rr.n.forEach(function(n,i){ g+=bump(n[0],n[1],cols[i%cols.length],n[2]+' '+n[1],false); });
+      var p=pick[r]; if(p&&p!=='g5') g+=bump(p,-40,'#A78BFA','SIZ',true);
+      if(p==='g5') g+='<text x="600" y="40" text-anchor="end" fill="#A78BFA" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">SIZ → 5 GHz, 36-kanal</text>';
+      w.querySelector('.a14-sp').innerHTML=g; w.querySelector('.a14-ctx').textContent=(r+1)+'-raund. '+Rr.ctx;
+      var pk=w.querySelector('.a14-pick'), opts=[1,2,3,4,5,6,7,8,9,10,11]; if(Rr.g5) opts.push('g5');
+      pk.innerHTML=opts.map(function(c){ return '<button type="button" data-c="'+c+'" class="'+(String(p)===String(c)?'on':'')+'">'+(c==='g5'?'5 GHz':c)+'</button>'; }).join('');
+      pk.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ pick[r]=b.dataset.c==='g5'?'g5':+b.dataset.c; w.querySelector('.a14-res').textContent=''; draw(); }); });
+      w.querySelector('.a14-sc').textContent='Xalaqit ko‘rsatkichi: '+(p===null?'—':score(p,Rr.n).toFixed(1)+' (kichik — yaxshi)');
+      w.querySelectorAll('.a14-rd button').forEach(function(b){ b.classList.toggle('on',+b.dataset.r===r); }); }
+    w.querySelectorAll('.a14-rd button').forEach(function(b){ b.addEventListener('click',function(){ r=+b.dataset.r; w.querySelector('.a14-res').textContent=''; draw(); }); });
+    w.querySelector('.a14-chk').addEventListener('click',function(){ var p=pick[r], Rr=R[r], b=best(Rr.n,Rr.g5); if(p===null){ w.querySelector('.a14-res').textContent='Avval kanal tanlang.'; return; }
+      var ok=b.map(String).indexOf(String(p))>=0; res[r]=ok?1:0;
+      w.querySelector('.a14-res').textContent=ok?'✓ To‘g‘ri! '+(p==='g5'?'5 GHz — tirband 2,4 GHz dan qochishning eng yaxshi yo‘li.':'Bu kanalda xalaqit eng kam.'):'✗ Yaxshiroq variant bor. Qisman qoplanadigan qo‘shni kanallarga e’tibor bering'+(Rr.g5?' yoki boshqa diapazonni o‘ylab ko‘ring.':'.');
+      var g=res[0]+res[1]+res[2]; w.querySelector('.w-score').textContent=g+' / 3'; if(window.KG&&KG.setScore) KG.setScore('a14-ch',g,3,'Wi-Fi kanal tanlash'); });
+    draw();
+  })();
+  </script>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Bluetooth: yoqish → juftlash rejimi (tugmani bosib turish) → Qurilma qo‘shish → tasdiqlash.</li>
+    <li>Klaviatura — PIN terish; telefon — raqamni solishtirish; mos kelmasa — bekor.</li>
+    <li>Naushnik: Stereo (A2DP) — musiqa; Hands-Free (HFP) — mikrofonli, sifati past.</li>
+    <li><code>netsh wlan show interfaces</code> — SSID, diapazon, kanal, signal, tezlik, xavfsizlik.</li>
+    <li>2,4 GHz: 1/6/11; tirband bo‘lsa — 5 GHz.</li>
+  </ol></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Haqiqiy qurilmalarda sinab ko‘ring"><script type="application/json">
+  [{"t":"Naushnik va mikrofon","task":"<p>Bluetooth naushnikda musiqa qo‘ying, so‘ng Windows «Ovoz yozgich» ilovasida naushnik mikrofonidan yozishni boshlang.</p>","predict":{"q":"Musiqa sifati qanday o‘zgaradi?","o":["Bo‘g‘iq, telefondagidek bo‘lib qoladi","Yaxshilanadi","O‘zgarmaydi","Musiqa butunlay o‘chadi va qaytmaydi"],"a":0},"result":"Ko‘pincha sifat sezilarli pasayadi.","why":"Mikrofon kerak bo‘lganda klassik Bluetooth naushnik HFP profiliga o‘tadi: ikki tomonlama, lekin tor chastota diapazonli ovoz.","more":"Yozuvni to‘xtatib, Stereo chiqishni qayta tanlang. Videoqo‘ng‘iroqda yaxshi ovoz uchun alohida mikrofon (noutbuk yoki USB) va naushnikning Stereo chiqishi kombinatsiyasini sinab ko‘ring."},
+   {"t":"Masofa va devor","task":"<p><code>netsh wlan show interfaces</code> dagi Signal qiymatini router yonida, keyin ikki devor orqasida yozib oling.</p>","predict":{"q":"5 GHz da signal qanday o‘zgaradi?","o":["2,4 GHz ga qaraganda kuchliroq pasayadi","Umuman o‘zgarmaydi","Ko‘tariladi","Faqat tezlik o‘zgaradi, signal emas"],"a":0},"result":"Devorlar orqali 5 GHz signal sezilarli kamayadi, ulanish tezligi ham tushadi.","why":"Yuqori chastotali radioto‘lqinlar to‘siqlarda ko‘proq so‘nadi.","more":"Xuddi shu joyda 2,4 GHz tarmoqqa ulanib, solishtiring."},
+   {"t":"Qo‘shni tarmoqlar","task":"<p><code>netsh wlan show networks mode=bssid</code> ni ishga tushiring va har bir tarmoqning kanalini yozing.</p>","predict":{"q":"2,4 GHz da qaysi kanallar eng ko‘p uchraydi deb kutasiz?","o":["1, 6 va 11","Faqat 13","Faqat 3 va 8","Hammasi teng"],"a":0},"result":"Ko‘pincha 1, 6, 11 atrofida to‘planish ko‘rinadi (routerlar avtomatik shulardan tanlaydi).","why":"Bu uch kanal o‘zaro qoplanmaydi — tavsiya etilgan reja.","more":"Natijani kanal simulyatoridagi raundlar bilan solishtiring."},
+   {"t":"«Qurilmani o‘chirish» va qayta juftlash","task":"<p>Muammoli (uzilib qoladigan) Bluetooth qurilmani Remove device bilan o‘chirib, qayta juftlang.</p>","predict":{"q":"Nega bu ko‘p hollarda yordam beradi?","o":["Eski kalitlar va sozlamalar o‘chib, yangidan kelishiladi","Drayver o‘chadi va qaytmaydi","Bluetooth versiyasi oshadi","Batareya to‘ladi"],"a":0},"result":"Ko‘p uzilish va «ulanmaydi» muammolari yo‘qoladi.","why":"Juftlash ma’lumotlari ikkala tomonda mos bo‘lmay qolsa (masalan, qurilma boshqa kompyuterga ulangan), qayta juftlash ularni yangilaydi.","more":"Yordam bermasa — Qurilmalar dispetcheri → Bluetooth adapteri drayverini yangilang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Ikkala simulyator — 1 va 2-topshiriqlar. Quyidagilar davomi, oson → qiyin.</p>
+
+  <div class="w-match" data-title="3. Bluetooth profili → vazifa" data-desc="Profilni u bajaradigan vazifa bilan moslang."><script type="application/json">
+  [["A2DP","Yuqori sifatli stereo musiqa uzatish"],
+   ["HFP / HSP","Mikrofonli gaplashish (garnitura)"],
+   ["HID","Klaviatura, sichqoncha, geympad"],
+   ["AVRCP","Ijroni boshqarish: pauza, keyingi trek"],
+   ["OPP / fayl uzatish","Fayl yuborish (Windows’da fsquirt)"],
+   ["BLE","Kam quvvatli sensorlar va aqlli soatlar"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="4. netsh natijasini o‘qing" data-desc="Yuqoridagi netsh wlan show interfaces natijasi bo‘yicha 4 ta savol."><script type="application/json">
+  [{"q":"Noutbuk qaysi diapazon va kanalda ishlayapti?","o":["5 GHz, 36-kanal","2,4 GHz, 6-kanal","6 GHz, 1-kanal","Aniqlab bo‘lmaydi"],"a":0,"e":"Band: 5 GHz, Channel: 36."},
+   {"q":"Qaysi Wi-Fi avlodi ishlatilmoqda?","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
+   {"q":"Signal 86% taxminan qancha dBm?","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
+   {"q":"Tarmoq xavfsizligi qanday?","o":["WPA2-Personal, CCMP (AES) shifrlash","Ochiq tarmoq","WEP","Shifrlash yo‘q"],"a":0,"e":"Authentication: WPA2-Personal, Cipher: CCMP."}]
+  </script></div>
+
+  <div class="w-order" data-title="5. Naushnik ulanmayapti" data-desc="Bluetooth naushnik muammosini bartaraf etish qadamlarini oddiydan murakkabga tartiblang."><script type="application/json">
+  ["Naushnik zaryadini va yoqilganini tekshirish","Kompyuterda Bluetooth yoqilganini tekshirish","Naushnikni boshqa (telefon) ulanishdan uzish","Naushnikni juftlash rejimiga o‘tkazish (tugmani bosib turish)","Kompyuterda eski juftlikni o‘chirib (Remove), qayta qo‘shish","Qurilmalar dispetcherida Bluetooth adapteri drayverini yangilash"]
+  </script></div>
+
+  <h3>6. Haqiqiy kompyuterda</h3>
+  <ul class="checklist">
+    <li>Qurilmalar dispetcherida Bluetooth va Wi-Fi adapter modelini va drayver versiyasini yozdim</li>
+    <li>Bluetooth qurilmani juftladim, uzdim va qayta uladim</li>
+    <li>Naushnikning Stereo va Hands-Free chiqishlarini solishtirdim</li>
+    <li>Telefondan kompyuterga fsquirt orqali fayl yubordim</li>
+    <li>Wi-Fi uskuna xususiyatlaridan diapazon va kanalni topdim</li>
+    <li>netsh wlan show interfaces va show networks mode=bssid natijalarini saqladim</li>
+    <li>Router yonida va uzoqda signal foizini solishtirdim</li>
+  </ul>
+
+  <div class="w-tf" data-title="7. Xavfsizlik" data-desc="5 ta fikr."><script type="application/json">
+  [{"s":"Jamoat Wi-Fi’ida (ochiq tarmoq) internet-bank va shaxsiy kabinetlarga kirishdan saqlanish yoki VPN ishlatish ma’qul.","a":true,"e":"Ochiq tarmoqda trafik radio orqali shifrlanmagan holda uzatiladi."},
+   {"s":"Bluetooth hamisha yoqiq va ko‘rinadigan bo‘lishi xavfsizroq.","a":false,"e":"Kerak bo‘lmaganda o‘chiring; ko‘rinadiganlik faqat juftlash paytida kerak."},
+   {"s":"Uy routerida WPA2 yoki WPA3 va murakkab parol ishlatilishi kerak.","a":true,"e":"Ochiq yoki eskirgan WEP tarmoq qo‘shnilar va begonalar uchun ochiq eshik."},
+   {"s":"Noma’lum qurilmadan kelgan Bluetooth faylni ochish xavfsiz, chunki u yaqin masofadan keladi.","a":false,"e":"Yaqin masofa — xavfsizlik kafolati emas. Kutmagan fayllarni rad eting."},
+   {"s":"Windows’da saqlangan Wi-Fi tarmoqlarni Sozlamalar → Tarmoq va internet → Wi-Fi → Ma’lum tarmoqlarni boshqarish orqali o‘chirish mumkin.","a":true,"e":"Manage known networks → Forget: ishlatilmaydigan tarmoqlarni unutish foydali."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Qurilma juftlash rejimida emas</td><td>Ro‘yxatda ko‘rinmaydi</td><td>Tugmani bosib turish, tez miltillash</td></tr>
+    <tr><td>Naushnik boshqa telefonga ulangan</td><td>Kompyuter bilan ulana olmaydi</td><td>Avval telefondan uzish</td></tr>
+    <tr><td>Musiqa uchun Hands-Free chiqish</td><td>Bo‘g‘iq, mono ovoz</td><td>Stereo (A2DP) chiqishni tanlash</td></tr>
+    <tr><td>Kutmagan juftlash so‘rovini qabul qilish</td><td>Begona qurilmaga kirish</td><td>Rad etish</td></tr>
+    <tr><td>Tirband 2,4 GHz da qolish</td><td>Kechqurun sekinlik, uzilishlar</td><td>1/6/11 yoki 5 GHz</td></tr>
+    <tr><td>Router shkaf ichida yoki pol ostida</td><td>Signal zaif</td><td>Ochiq, baland, markaziy joy</td></tr>
+    <tr><td>Ochiq tarmoqda maxfiy ma’lumot bilan ishlash</td><td>Ma’lumotlar oshkor bo‘lishi mumkin</td><td>WPA2/WPA3 tarmoq yoki VPN</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kafedra Wi-Fi diagnostikasi</h3>
+    <p>Kafedra xodimlari beshta shikoyat bilan keldi. Har birida <code>netsh</code> yoki <code>ipconfig</code> dan parcha bor. Eng ehtimolli sababni tanlang. <span class="xp">+50 XP</span></p>
+    <div id="a14-boss">
+      <style>
+        #a14-boss .a14-c{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+        #a14-boss .a14-c.ok{border-color:var(--ok)} #a14-boss .a14-c.no{border-color:var(--bad)}
+        #a14-boss pre{margin:6px 0;padding:8px 10px;border-radius:8px;background:var(--code-bg);color:#E2E8F0;font:500 .78rem var(--f-mono);white-space:pre-wrap;overflow-x:auto}
+        #a14-boss select{width:100%}
+      </style>
+      <div class="a14-cs"></div>
+      <div class="row"><button class="btn sm primary a14-chk" type="button">:ik-tekshir: Diagnozni tekshirish</button><span class="a14-res" style="font-weight:600"></span></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a14-boss'); if(!w) return;
+      var O=['Signal zaif: router uzoq yoki to‘siqlar ko‘p','Kanal tirband: boshqa kanal yoki 5 GHz kerak','Wi-Fi radiosi dasturiy o‘chirilgan (samolyot rejimi yoki Wi-Fi tugmasi)','Ochiq tarmoq: ma’lumotlar shifrlanmaydi','IP manzil DHCP’dan olinmagan (169.254.x.x)'];
+      var C=[['«Internet juda sekin, xonamda faqat bir-ikki «tayoqcha».»','Radio type : 802.11n\nBand       : 2.4 GHz\nChannel    : 6\nReceive rate (Mbps) : 26\nSignal     : 28%',0],
+        ['«Router yonida o‘tiraman, signal a’lo, lekin kechqurun videolar qotadi.»','Band    : 2.4 GHz\nChannel : 1\nSignal  : 95%\n(show networks: atrofda 1-kanalda 14 ta tarmoq)',1],
+        ['«Wi-Fi ro‘yxati umuman chiqmayapti.»','There is 1 interface on the system:\n    Name          : Wi-Fi\n    State         : disconnected\n    Radio status  : Hardware On\n                    Software Off',2],
+        ['«Mehmonxonada bepul Wi-Fi’ga ulandim, bank ilovasiga kirmoqchiman.»','SSID           : Hotel_Free\nAuthentication : Open\nCipher         : None\nSignal         : 80%',3],
+        ['«Ulandi deyapti, signal 90%, lekin hech bir sayt ochilmayapti.»','Wireless LAN adapter Wi-Fi:\n   Autoconfiguration IPv4 Address : 169.254.23.117\n   Subnet Mask : 255.255.0.0\n   Default Gateway :',4]];
+      var box=w.querySelector('.a14-cs');
+      C.forEach(function(c,i){ var d=document.createElement('div'); d.className='a14-c'; d.innerHTML='<b>'+(i+1)+'.</b> '+c[0]+'<pre>'+c[1]+'</pre><select class="inp" aria-label="sabab"><option value="">— sababni tanlang —</option>'+O.map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select>'; box.appendChild(d); });
+      w.querySelector('.a14-chk').addEventListener('click',function(){ var got=0;
+        box.querySelectorAll('.a14-c').forEach(function(d,i){ var ok=d.querySelector('select').value===String(C[i][2]); d.className='a14-c '+(ok?'ok':'no'); if(ok) got++; });
+        w.querySelector('.a14-res').textContent=got===5?'5 / 5 — siz kafedraning simsiz tarmoq «shifokori»siz!':got+' / 5. Har bir parchadagi kalit qatorga qarang: Signal, Channel, Radio status, Authentication, IPv4.';
+        if(window.KG&&KG.setScore) KG.setScore('a14-boss',got,5,'Boss: Wi-Fi diagnostikasi'); });
+    })();
+    </script>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="hayot">
+    <div><span class="e">:ik-musiqa:</span><b>Simsiz naushnik</b>Metroda musiqa — A2DP; Telegram qo‘ng‘irog‘ida — HFP. Ovoz sifati farqi endi sizga sir emas.</div>
+    <div><span class="e">:ik-uy:</span><b>Uydagi router</b>Kechqurun internet sekinlashsa — avval kanal va diapazonni tekshiring, provayderga keyin qo‘ng‘iroq qiling.</div>
+    <div><span class="e">:ik-qalqon:</span><b>Kafe va aeroport</b>Ochiq Wi-Fi’da bank ilovasi — faqat mobil internet yoki VPN orqali.</div>
+  </div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Bluetooth klaviatura odatda qaysi usul bilan juftlanadi?","o":["Ekrandagi PIN ni klaviaturada terib Enter bosish","Raqamni solishtirish","QR kod","Parolsiz, avtomatik har doim"],"a":0,"e":"Passkey Entry — klaviaturasi bor qurilma uchun tabiiy usul."},
+   {"q":"Bluetooth naushnikda musiqa uchun qaysi chiqish tanlanadi?","o":["Stereo (A2DP)","Hands-Free (HFP)","Noutbuk karnaylari","HDMI"],"a":0,"e":"Stereo — yuqori sifatli, faqat chiqish."},
+   {"q":"2,4 GHz da o‘zaro qoplanmaydigan kanallar?","o":["1, 6, 11","1, 2, 3","5, 10, 13","Barchasi qoplanmaydi"],"a":0,"e":"Kanal oralig‘i 5 MHz, kenglik ≈ 20 MHz."},
+   {"q":"Wi-Fi ning joriy kanali va signalini ko‘rsatadigan buyruq?","o":["netsh wlan show interfaces","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"show interfaces — SSID, Band, Channel, Signal, tezliklar."},
+   {"q":"Wi-Fi ulangan, IP esa 169.254.x.x. Sabab?","o":["Manzil DHCP serverdan olinmagan","Signal juda kuchli","Kanal 36","WPA3 ishlatilmoqda"],"a":0,"e":"169.254.x.x — APIPA: DHCP javob bermaganda Windows o‘zi beradigan manzil."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Windows 11 da Bluetooth qurilma qanday qo‘shiladi?</summary><p>Sozlamalar → Bluetooth va qurilmalar → Bluetooth yoqiladi → Qurilma qo‘shish → Bluetooth → juftlash rejimidagi qurilma tanlanadi → kerak bo‘lsa PIN yoki raqam tasdiqlanadi.</p></details>
+    <details class="qa"><summary>Juftlash va ulanish farqi nimada?</summary><p>Juftlash — bir martalik tanishuv va kalit almashish; ulanish — juftlangan qurilmalar orasida har safar o‘rnatiladigan aloqa.</p></details>
+    <details class="qa"><summary>Juftlash usullarini sanang va qaysi qurilmalarda ishlatilishini ayting.</summary><p>Just Works (sichqoncha, naushnik), Passkey Entry (klaviatura), Numeric Comparison (telefon, kompyuter), Out of Band (masalan, NFC orqali).</p></details>
+    <details class="qa"><summary>Nega Bluetooth naushnikda mikrofon yoqilganda ovoz sifati pasayadi?</summary><p>Klassik Bluetooth’da ikki tomonlama ovoz uchun HFP profili ishlatiladi, u A2DP ga nisbatan tor chastota va past sifatli kodekdan foydalanadi.</p></details>
+    <details class="qa"><summary>2,4 va 5 GHz diapazonlarining afzallik va kamchiliklari?</summary><p>2,4 GHz — uzoqroq masofa, to‘siqlardan yaxshiroq o‘tadi, lekin tirband va kanallar kam; 5 GHz — tezroq, kanallar ko‘p, kamroq xalaqit, ammo masofa qisqaroq.</p></details>
+    <details class="qa"><summary>netsh wlan show interfaces qanday ma’lumot beradi?</summary><p>Holat, SSID, BSSID, radio turi (standart), autentifikatsiya va shifrlash, diapazon va kanal, qabul/uzatish tezligi, signal foizi, profil.</p></details>
+    <details class="qa"><summary>Wi-Fi sekin ishlasa, nimalarni tekshirasiz?</summary><p>Signal sathi va masofa, kanal tirbandligi (show networks mode=bssid), diapazon (5 GHz ga o‘tish), router joylashuvi, IP manzil (DHCP), adapter drayveri.</p></details>
+    <details class="qa"><summary>Simsiz ulanishlarda qanday xavfsizlik qoidalariga amal qilinadi?</summary><p>Kutmagan juftlash so‘rovlarini rad etish, Bluetooth’ni keraksiz paytda o‘chirish, WPA2/WPA3 va kuchli parol, ochiq tarmoqda VPN yoki mobil internet, keraksiz tarmoq profillarini unutish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Wi-Fi va Bluetooth texnologiyalarining ishlash prinsipi va amaliy qo‘llanilishi»</b> (4 soat). Variantingizdagi joy yoki vazifa uchun simsiz ulanish rejasini tuzing: qaysi qurilmalar Bluetooth, qaysilari Wi-Fi orqali ulanadi, diapazon va kanal rejasi, xavfsizlik sozlamalari. Kamida bitta joyda <code>netsh wlan show networks mode=bssid</code> bilan atrofdagi tarmoqlarni o‘rganib, kanal tanlovingizni asoslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talabalar turar joyi qavati: 20 ta xona, qo‘shni tarmoqlar ko‘p.",
+   "Kafedra ofisi: 8 ta xodim, tarmoq printeri, Bluetooth garnituralar.",
+   "Kompyuter laboratoriyasi: 25 ta noutbuk bir vaqtda videodars ko‘radi.",
+   "Kichik kafe: mehmonlar uchun alohida tarmoq va kassa terminali.",
+   "Uy: aqlli rozetkalar va kameralar (faqat 2,4 GHz), televizor va noutbuklar.",
+   "Konferens-zal: simsiz mikrofonlar, Bluetooth pult va 100 ta mehmon qurilmasi.",
+   "Sport zali: fitnes bilaguzuklar (BLE) va trenajyorlar.",
+   "Kutubxona: o‘quv zali, jim joy, ko‘p foydalanuvchi.",
+   "Maktab sinfi: interaktiv panel, planshetlar va hujjat kamerasi.",
+   "Ombor: skanerlar va katta masofa, metall javonlar.",
+   "Klinika qabulxonasi: maxfiy ma’lumotlar, mehmon tarmog‘i ajratilgan bo‘lishi kerak.",
+   "O‘yin klubi: past kechikish talab qilinadi, simsiz geympadlar."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qurilmalar va ulanish turlari jadvali (Bluetooth/Wi-Fi, profil/diapazon)</td><td>2</td></tr>
+    <tr><td>Kanal va diapazon rejasi netsh natijalari bilan asoslangan</td><td>1</td></tr>
+    <tr><td>Xavfsizlik sozlamalari (WPA2/WPA3, mehmon tarmog‘i, Bluetooth qoidalari)</td><td>1</td></tr>
+    <tr><td>Manbalar va rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Juftlash rejimi</b>Yoqilgan ≠ juftlashga tayyor: tugmani bosib turing, chiroqcha tez miltillasin.</div>
+    <div><b>Tasdiqlash usullari</b>Klaviatura — PIN; telefon — raqamni solishtirish; mos kelmasa — bekor.</div>
+    <div><b>Profillar</b>A2DP — musiqa, HFP — gaplashish, HID — klaviatura va sichqoncha.</div>
+    <div><b>Remove va qayta juftlash</b>Ko‘p Bluetooth muammolarining tez davosi.</div>
+    <div><b>netsh wlan</b>show interfaces — joriy ulanish; show networks mode=bssid — atrofdagi efir.</div>
+    <div><b>Kanal va diapazon</b>2,4 GHz: 1/6/11; tirband bo‘lsa — 5 GHz.</div>
+    <div><b>Xavfsizlik</b>Kutmagan so‘rov — rad; ochiq tarmoq — VPN; router — WPA2/WPA3.</div>
+  </div>
+</section>

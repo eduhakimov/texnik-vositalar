@@ -1,0 +1,363 @@
+<!--meta
+{
+  "lead": "«Kompyuter sekinlashdi», «o‘zi o‘chib qoladi», «internet bor, saytlar ochilmaydi» — bular sabab emas, <b>belgilar</b>. Bugun texnik shifokor kabi ishlaysiz: belgilarni yig‘asiz, gipoteza qo‘yasiz va uni Windows’ning o‘z vositalari — Ishonchlilik monitori, Hodisalar jurnali, Vazifalar dispetcheri, xotira va disk tekshiruvlari, batareya hisoboti — bilan tasdiqlaysiz. «Belgi → sabab» o‘yinida 10 ta real holatni yechasiz.",
+  "goals": [
+    "nosozlikni bartaraf etishning 6 bosqichli uslubini (aniqlash → gipoteza → tekshirish → reja → tasdiqlash → hujjatlash) qo‘llay olasiz",
+    "Ishonchlilik monitori (perfmon /rel) va Hodisalar jurnali (eventvwr.msc) orqali muammo qachon va nimadan boshlanganini aniqlay olasiz",
+    "muhim hodisa kodlarini (Kernel-Power 41, Disk 7/153, Application Error 1000, WHEA-Logger) talqin qila olasiz",
+    "xotira, disk, tizim fayllari va batareya holatini Windows vositalari bilan tekshira olasiz",
+    "tarmoq muammosini ping, ipconfig va nslookup yordamida bosqichma-bosqich ajrata olasiz",
+    "apparat va dasturiy nosozliklarni belgilariga qarab farqlay va diagnostika hisobotini tuza olasiz"
+  ],
+  "z": "Belgi → gipoteza → dalil",
+  "pyto": "Eng muhim savol: <b>«Muammodan oldin nima o‘zgardi?»</b> Yangilanish, yangi dastur, yangi qurilma, elektr uzilishi, kompyuterni ko‘chirish… Ishonchlilik monitori aynan shu savolga kunma-kun javob beradi :ik-grafik:"
+}
+-->
+<div class="hook"><b class="q">Kompyuter har kuni soat 3 larda «o‘lib» qoladi. Ruhlar ishimi?</b><p>Kafedra kompyuteri har kuni tushdan keyin o‘z-o‘zidan qayta yonadi. Kimdir virus deydi, kimdir Windows’ni qayta o‘rnatishni taklif qiladi. Texnik navbatchi esa 2 daqiqada Ishonchlilik monitorini ochadi: har kuni bir xil vaqtda <i>«Windows to‘g‘ri o‘chirilmadi»</i>, Hodisalar jurnalida <i>Kernel-Power 41</i>. Keyin derazaga qaraydi: tushdan keyin quyosh aynan tizim blokiga tushadi, ventilyator chang bilan to‘lgan. Sabab — qizib ketish. Dalilga asoslangan diagnostika «taxmin»ni ishonchli xulosaga aylantiradi. Bugun shuni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Belgi (simptom)","d":"Foydalanuvchi ko‘rgan yoki eshitgan holat: sekinlik, qotish, ko‘k ekran, shovqin. Belgi — sabab emas."},
+   {"t":"Gipoteza (ehtimoliy sabab)","d":"Belgilarni tushuntiruvchi taxmin. Diagnostika uni dalil bilan tasdiqlaydi yoki rad etadi."},
+   {"t":"Ishonchlilik monitori","d":"Windows vositasi (perfmon /rel): kunlar bo‘yicha barqarorlik indeksi (1–10), ilova xatolari, Windows xatolari, yangilanishlar va o‘rnatishlar."},
+   {"t":"Hodisalar jurnali (Event Viewer)","d":"eventvwr.msc: tizim, ilovalar va xavfsizlik hodisalari. Har bir hodisaning manbai (Source), kodi (Event ID) va darajasi bor."},
+   {"t":"Kernel-Power 41","d":"Tizim to‘g‘ri o‘chirilmasdan qayta yonganini bildiradi. Sababni o‘zi aytmaydi: quvvat, qizish, apparat yoki muzlab qolish."},
+   {"t":"S.M.A.R.T.","d":"Disklarning o‘z-o‘zini kuzatish tizimi: qayta ajratilgan sektorlar, xatolar, harorat, eskirish. Diskning «tibbiy kartasi»."},
+   {"t":"sfc va DISM","d":"sfc /scannow — buzilgan tizim fayllarini tekshirib tiklaydi; DISM /RestoreHealth — sfc foydalanadigan tizim tasvirini tuzatadi."},
+   {"t":"Ajratish usuli (izolyatsiya)","d":"Muammoni bitta qismga qisqartirish: boshqa kabel, boshqa port, boshqa kompyuter, xavfsiz rejim. Bir vaqtda faqat bitta narsani o‘zgartiring."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Professional texniklar nosozlikni «tasodifiy tugma bosish» bilan emas, <b>uslub</b> bilan hal qiladi. Keng tarqalgan 6 bosqichli model (xalqaro IT sertifikatlash dasturlarida ham shunday o‘qitiladi):</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Muammoni aniqlash</h4><p>Foydalanuvchidan so‘rash, belgilarni qayta yuzaga keltirish, «nima o‘zgardi?», zaxira nusxa borligini bilish.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Gipoteza</h4><p>Ehtimoliy sabablar ro‘yxati: avval eng oddiy va ehtimoli yuqorisi (kabel, quvvat, sozlama).</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Gipotezani tekshirish</h4><p>Dalil yig‘ish: jurnallar, testlar, ajratish. Rad etilsa — keyingi gipoteza.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Reja va bajarish</h4><p>Yechimni rejalash (zaxira, ruxsat, vaqt) va amalga oshirish.</p></div>
+    <div class="feature"><div class="ic">5</div><h4>Tasdiqlash</h4><p>Hammasi ishlayotganini tekshirish va takrorlanmasligi uchun profilaktika choralarini ko‘rish.</p></div>
+    <div class="feature"><div class="ic">6</div><h4>Hujjatlash</h4><p>Belgi, sabab, yechim va natijani jurnalga yozish — keyingi safar 5 daqiqada hal bo‘ladi.</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">18.1-jadval. Windows diagnostika vositalari — «qaysi savolga qaysi asbob»</div>
+  <table><thead><tr><th>Savol</th><th>Vosita</th><th>Qanday ochiladi</th></tr></thead><tbody>
+    <tr><td>Muammo qachon boshlangan, oldin nima o‘zgargan?</td><td>Ishonchlilik monitori</td><td><code>perfmon /rel</code> yoki Boshqaruv paneli → Xavfsizlik va texnik xizmat → Texnik xizmat → Ishonchlilik tarixini ko‘rish</td></tr>
+    <tr><td>Aniq qaysi xato, qaysi manba?</td><td>Hodisalar jurnali</td><td><code>eventvwr.msc</code> → Windows jurnallari → Tizim / Ilova</td></tr>
+    <tr><td>Hozir nima resursni «yeyapti»?</td><td>Vazifalar dispetcheri, Resurs monitori</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>; <code>resmon</code></td></tr>
+    <tr><td>Operativ xotira sozmi?</td><td>Windows xotira diagnostikasi</td><td><code>mdsched.exe</code> (qayta yuklanishda tekshiradi)</td></tr>
+    <tr><td>Disk sog‘lommi?</td><td>S.M.A.R.T., chkdsk</td><td><code>Get-PhysicalDisk</code>, <code>chkdsk C: /scan</code>, ishlab chiqaruvchi yoki bepul SMART dasturlari</td></tr>
+    <tr><td>Tizim fayllari butunmi?</td><td>sfc, DISM</td><td><code>sfc /scannow</code>; <code>DISM /Online /Cleanup-Image /RestoreHealth</code></td></tr>
+    <tr><td>Batareya qancha «charchagan»?</td><td>Batareya hisoboti</td><td><code>powercfg /batteryreport</code></td></tr>
+    <tr><td>Tarmoqning qaysi halqasi uzilgan?</td><td>ipconfig, ping, nslookup, tracert</td><td>Buyruqlar satri</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kernel-Power 41 hodisasi har doim quvvat bloki nosozligini bildiradi.","a":false,"e":"U faqat tizim to‘g‘ri o‘chmaganini aytadi. Sabab qizish, quvvat, apparat xatosi yoki tugma bilan majburan o‘chirish bo‘lishi mumkin."},
+   {"s":"Diagnostikada bir vaqtda faqat bitta narsani o‘zgartirish kerak.","a":true,"e":"Aks holda qaysi o‘zgarish yordam berganini (yoki buzganini) bilmaysiz."},
+   {"s":"Ishonchlilik monitori muammo boshlangan kunni va o‘sha kuni o‘rnatilgan yangilanishlarni ko‘rsatadi.","a":true,"e":"Grafik ostidagi kunlik tafsilotlarda xatolar va «Axborot» qatorida o‘rnatishlar ko‘rinadi."},
+   {"s":"Muammo chiqsa, birinchi qadam — Windows’ni qayta o‘rnatish.","a":false,"e":"Bu eng oxirgi chora: vaqt va ma’lumot yo‘qotish xavfi katta, sabab esa noma’lumligicha qolishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Laboratoriya ishi" data-sub="18.1-mavzu">
+  <h2>Texnik vositalarni diagnostika qilish va nosozliklarni aniqlash</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Kompyuter va periferik qurilmalarning texnik holatini Windows’ning o‘rnatilgan diagnostika vositalari bilan tekshirish; nosozlik belgilaridan ehtimoliy sababni aniqlash va uni dalil bilan tasdiqlash; diagnostika natijalarini standart hisobot shaklida hujjatlashtirish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><p>Windows 10/11 li kompyuter yoki noutbuk (administrator huquqi bilan), Internet. Vositalar: <code>perfmon /rel</code>, <code>eventvwr.msc</code>, Vazifalar dispetcheri, <code>resmon</code>, <code>mdsched.exe</code>, <code>chkdsk</code>, <code>sfc</code>, <code>DISM</code>, <code>powercfg</code>, <code>ping</code>, <code>ipconfig</code>, <code>nslookup</code>, PowerShell. Ixtiyoriy: harorat va SMART ko‘rsatkichlarini ko‘rsatuvchi bepul dastur (rasmiy saytdan).</p></div>
+  </div>
+  <div class="callout warn"><b>Ehtiyot bo‘ling.</b> <code>chkdsk /f</code> va <code>/r</code> tizim diskida qayta yuklashni talab qiladi va uzoq davom etishi mumkin — laboratoriyada faqat o‘qituvchi ruxsati bilan. Xotira testi kompyuterni qayta yuklaydi: avval barcha fayllarni saqlang.</div>
+
+  <h3>Namunaviy topshiriq 1. Ishonchlilik monitori — «kompyuter kundaligi»</h3>
+  <ol class="steps">
+    <li><div class="st-title">Oching</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>perfmon /rel</code>. Yoki Start → «ishonchlilik» deb yozing → «Ishonchlilik tarixini ko‘rish».</p></li>
+    <li><div class="st-title">Grafikni o‘qing</div><p>Ko‘k chiziq — <b>barqarorlik indeksi</b> (1 dan 10 gacha). Pastdagi qatorlar: ilova xatolari, Windows xatolari, boshqa xatolar (qizil X), ogohlantirishlar (sariq), axborot (ko‘k «i» — yangilanish va o‘rnatishlar). Ko‘rinishni <b>Kunlar / Haftalar</b> bo‘yicha almashtiring.</p></li>
+    <li><div class="st-title">Kunni tanlang</div><p>Indeks keskin tushgan kunni bosing: pastda tafsilotlar — qaysi dastur to‘xtagan, qaysi yangilanish o‘rnatilgan. Qatorni ikki marta bosib «Texnik tafsilotlar»ni oching (xato moduli, kod).</p></li>
+    <li><div class="st-title">Hisobot uchun</div><p>Pastdagi <b>«Ishonchlilik tarixini saqlash»</b> — XML fayl. So‘nggi 2 hafta grafigining skrinshotini oling va eng yomon kunni izohlang.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Hodisalar jurnalida qidirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Kerakli jurnal</div><p><code>eventvwr.msc</code> → <b>Windows jurnallari → Tizim (System)</b> — apparat, drayver, o‘chirish/yonish; <b>Ilova (Application)</b> — dasturlar xatolari.</p></li>
+    <li><div class="st-title">Filtr</div><p>O‘ng paneldagi <b>Joriy jurnalni filtrlash (Filter Current Log)</b>: daraja — Kritik va Xato; vaqt — So‘nggi 7 kun; kerak bo‘lsa Event ID — masalan, <code>41,6008</code>. Tez-tez kerak bo‘ladigan filtrni <b>Maxsus ko‘rinish yaratish (Create Custom View)</b> bilan saqlang.</p></li>
+    <li><div class="st-title">Hodisani o‘qing</div><p>Umumiy yorlig‘ida matn; muhim maydonlar: <b>Manba (Source)</b>, <b>Hodisa kodi (Event ID)</b>, vaqt. Bir xil hodisa muntazam takrorlansa — bu iz. Bitta tasodifiy ogohlantirish — ko‘pincha shovqin.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">18.2-jadval. Diagnostikada tez-tez uchraydigan hodisalar</div>
+  <table><thead><tr><th>Manba / ID</th><th>Ma’nosi</th><th>Qayerga qarash kerak</th></tr></thead><tbody>
+    <tr><td>Kernel-Power 41</td><td>Tizim to‘g‘ri o‘chirilmasdan qayta ishga tushgan</td><td>Qizish, quvvat bloki, elektr tarmog‘i, majburan o‘chirish</td></tr>
+    <tr><td>EventLog 6008</td><td>Oldingi o‘chirish kutilmagan bo‘lgan</td><td>Qachon sodir bo‘lganini 41 bilan solishtiring</td></tr>
+    <tr><td>BugCheck 1001</td><td>Ko‘k ekrandan (stop xatosi) keyin qayta yuklangan</td><td>Xato kodi va dump fayl; drayver yoki xotira</td></tr>
+    <tr><td>Disk 7 / Disk 153</td><td>Diskda yomon blok / kiritish-chiqarish amali qayta urinilgan</td><td>SMART, kabel (kompyuterda), zaxira nusxa — zudlik bilan</td></tr>
+    <tr><td>WHEA-Logger</td><td>Apparat xatosi haqida xabar (protsessor, xotira, PCIe)</td><td>Harorat, overklok, xotira, drayverlar</td></tr>
+    <tr><td>Application Error 1000</td><td>Ilova kutilmaganda to‘xtagan</td><td>«Xatolik moduli» nomi: plagin, kutubxona, ilovaning o‘zi</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 3. Apparat holatini tekshirish</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Xotira">
+      <ol class="steps">
+        <li><div class="st-title">Test</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mdsched.exe</code> → <b>Hozir qayta yuklash va muammolarni tekshirish</b>. Test bir necha daqiqa davom etadi (F1 bilan kengaytirilgan rejim tanlash mumkin).</p></li>
+        <li><div class="st-title">Natija</div><p>Qayta kirgach, natija bildirishnomada chiqadi; topilmasa — <code>eventvwr.msc</code> → Tizim → manba <b>MemoryDiagnostics-Results</b>.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Disk">
+      <ol class="steps">
+        <li><div class="st-title">SMART holati</div><p>PowerShell (administrator): <code>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</code>. «Healthy» bo‘lmasa yoki jurnalda Disk 7/153 bo‘lsa — <b>avval zaxira nusxa</b>, keyin tahlil.</p></li>
+        <li><div class="st-title">Fayl tizimi</div><p><code>chkdsk C: /scan</code> — Windows ishlab turgan holda NTFS ni tekshiradi. Xato topilsa, tuzatish keyingi qayta yuklashga rejalashtiriladi.</p></li>
+        <li><div class="st-title">Optimallashtirish holati</div><p>Start → «Disklarni defragmentatsiyalash va optimallashtirish» (<code>dfrgui</code>): disk turi (SSD/HDD) va oxirgi optimallashtirish sanasi ko‘rinadi.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Tizim fayllari">
+      <ol class="steps">
+        <li><div class="st-title">DISM, keyin sfc</div><p>Buyruqlar satri (administrator): <code>DISM /Online /Cleanup-Image /RestoreHealth</code> (Internet kerak bo‘lishi mumkin), so‘ng <code>sfc /scannow</code>.</p></li>
+        <li><div class="st-title">Natijani o‘qing</div><p>«Windows Resource Protection did not find any integrity violations» — buzilish yo‘q; «found corrupt files and successfully repaired them» — tuzatildi. Har ikkala buyruq natijasini skrinshot qiling.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Batareya">
+      <ol class="steps">
+        <li><div class="st-title">Hisobot</div><p>Buyruqlar satrida: <code>powercfg /batteryreport</code>. HTML hisobot joriy papkaga saqlanadi (yo‘li ekranda yoziladi).</p></li>
+        <li><div class="st-title">O‘qing</div><p><b>Design capacity</b> (zavod sig‘imi) va <b>Full charge capacity</b> (hozirgi to‘liq zaryad). Ularning nisbati — batareya «salomatligi». <b>Battery capacity history</b> jadvali eskirish dinamikasini ko‘rsatadi.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Namunaviy topshiriq 4. Tarmoq muammosini qatlamma-qatlam ajratish</h3>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd — «saytlar ochilmayapti»</span></div><pre>C:\&gt; ipconfig                 ← IP manzil bormi? 169.254.x.x bo‘lsa — DHCP dan manzil olinmagan
+C:\&gt; ping 192.168.1.1          ← shlyuz (router) javob beradimi?
+C:\&gt; ping 8.8.8.8              ← Internetgacha IP orqali yetib boramizmi?
+C:\&gt; nslookup google.com       ← DNS nom → IP ni topadimi?
+C:\&gt; ipconfig /flushdns        ← DNS keshini tozalash
+C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pre></div>
+  <p>Mantiq: <b>pastdan yuqoriga</b>. IP manzil yo‘q → kabel/Wi‑Fi/DHCP; shlyuz javob bermaydi → lokal tarmoq; 8.8.8.8 javob beradi, lekin nomlar topilmaydi → <b>DNS</b>; hammasi ishlaydi, faqat bitta sayt ochilmaydi → saytning o‘zi yoki brauzer.</p>
+
+  <h3>Laboratoriya o‘yini: «Belgi → sabab»</h3>
+  <p>10 ta real holat. Har birida belgilar va dalillar berilgan. <b>Ehtimoliy sababni</b> va uni <b>tasdiqlovchi vositani</b> tanlang. Har to‘g‘ri tanlov — 1 ball (jami 20). «Maslahat» 1 ball oladi. Maqsad: <b>16+ ball</b>.</p>
+  <div class="card" id="a18-g">
+    <style>
+      #a18-g .a18-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+      #a18-g .a18-prog{font:600 .85rem var(--f-mono);color:var(--text-2)}
+      #a18-g .a18-case{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #a18-g .a18-case h5{margin:0 0 6px;font-size:1rem}
+      #a18-g .a18-ev{font:.8rem/1.5 var(--f-mono);background:var(--code-bg,#0F172A);color:#E2E8F0;padding:8px 10px;border-radius:8px;margin:8px 0;white-space:pre-wrap;overflow-x:auto}
+      #a18-g .a18-q{font-weight:700;margin:10px 0 6px;font-size:.9rem}
+      #a18-g .a18-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+      #a18-g .a18-opts button{text-align:left;padding:7px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.85rem;cursor:pointer}
+      #a18-g .a18-opts button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.25)}
+      #a18-g .a18-opts button.r{border-color:var(--ok);background:rgba(52,211,153,.15)} #a18-g .a18-opts button.x{border-color:var(--bad);background:rgba(251,113,133,.15)}
+      #a18-g .a18-fb{margin-top:10px;font-size:.88rem}
+      #a18-g .a18-sum{font:800 1.2rem var(--f-display);margin-top:10px}
+    </style>
+    <div class="a18-top"><h4 style="margin:0">:ik-qidiruv: Diagnostika klinikasi</h4><span class="a18-prog" id="a18-pr"></span></div>
+    <div id="a18-body"></div>
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+      <button class="btn sm" type="button" id="a18-hint">:ik-savol: Maslahat (−1)</button>
+      <button class="btn sm primary" type="button" id="a18-ok">:ik-tekshir: Javobni tekshirish</button>
+      <button class="btn sm" type="button" id="a18-next">Keyingi holat ▶</button>
+      <button class="btn sm" type="button" id="a18-re">:ik-takror: Qaytadan</button>
+    </div>
+    <div class="a18-sum" id="a18-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var W=document.getElementById('a18-g'); if(!W) return;
+    var T=['Harorat monitoringi + fizik tekshiruv (ventilyator, chang)','S.M.A.R.T. holati + chkdsk','Windows xotira diagnostikasi (mdsched.exe)','powercfg /batteryreport','Ishonchlilik monitori + Hodisalar jurnali (Application)','DISM + sfc /scannow','ping / nslookup / ipconfig','Kabel va portlarni vizual tekshirish, ajratish','Vazifalar dispetcheri (Jarayonlar, Ishga tushirish) + antivirus'];
+    var C=[
+      {h:'Tushdan keyin o‘z-o‘zidan qayta yonish',s:'Kompyuter og‘ir ish (video montaj) paytida 20–30 daqiqada o‘chib, qayta yonadi. Ventilyator juda baland ishlaydi, korpus tepasi issiq.',e:'System | Kernel-Power | ID 41 | Critical\nThe system has rebooted without cleanly shutting down first.\n(har kuni 14:00–16:00 oralig‘ida, 9 marta)',c:['Qizib ketish (chang, ventilyator)','Windows litsenziyasi tugagan','Brauzer kengaytmasi','DNS server ishlamayapti'],a:0,t:0,hint:'Ventilyator va issiqlik — eng muhim dalil. 41 faqat «to‘g‘ri o‘chmadi» deydi.',why:'Yuklama ostida o‘chish + baland ventilyator + issiq korpus = termik himoya. Harorat dasturi va chang tozalash bilan tasdiqlanadi.'},
+      {h:'Fayllar sekin ochiladi, Explorer qotadi',s:'Bir oydan beri papkalar sekin ochiladi, ba’zan «Fayl o‘qilmadi» xatosi. Disk faolligi tez-tez 100%. Kompyuter 6 yillik, HDD.',e:'System | Disk | ID 7 | Error\nThe device, \\Device\\Harddisk0\\DR0, has a bad block.\nSystem | Disk | ID 153 | Warning\nThe IO operation at logical block address … was retried.',c:['Disk nosozligi boshlangan','Klaviatura drayveri','Monitor kabeli','Ekran aniqligi past'],a:0,t:1,hint:'Hodisalar manbai — «Disk». Bad block nimani anglatadi?',why:'Disk 7 va 153 — yomon bloklar va qayta urinishlar. Zudlik bilan zaxira nusxa, so‘ng SMART tahlili va almashtirish.'},
+      {h:'Turli xil ko‘k ekranlar',s:'Kecha 8 GB qo‘shimcha xotira moduli o‘rnatildi. Shundan beri tasodifiy paytlarda ko‘k ekran: MEMORY_MANAGEMENT, ba’zan boshqa kodlar.',e:'System | BugCheck | ID 1001 | Error\nThe computer has rebooted from a bugcheck.\nThe bugcheck was: 0x0000001a (…)',c:['Yangi xotira moduli nosoz yoki mos emas','Printer drayveri','Router sozlamalari','Sichqoncha batareyasi'],a:0,t:2,hint:'Nima o‘zgardi? Kecha nima o‘rnatildi?',why:'O‘zgarish + xotira bilan bog‘liq ko‘k ekranlar. mdsched.exe bilan sinang; yangi modulni olib, xato yo‘qolishini ham tekshiring (ajratish).'},
+      {h:'Noutbuk zaryadni ushlamaydi',s:'3 yillik noutbuk 100% dan 40 daqiqada o‘chadi. Yangi paytida 5 soatcha ishlagan. Yuklama odatdagidek.',e:'powercfg /batteryreport\nDESIGN CAPACITY        52 000 mWh\nFULL CHARGE CAPACITY   19 800 mWh',c:['Batareya eskirgan (sig‘im kamaygan)','Ekran juda yorqin','Wi‑Fi drayveri','Windows yangilanmagan'],a:0,t:3,hint:'Ikki sig‘imni bir-biriga bo‘ling.',why:'19 800 / 52 000 ≈ 38%. Batareya o‘z sig‘imining katta qismini yo‘qotgan — almashtirish kerak.'},
+      {h:'Word har kuni yopilib qoladi',s:'Faqat Word (boshqa dasturlar emas) ishlash paytida to‘satdan yopiladi. Muammo bir hafta oldin tarjima plaginini o‘rnatgandan keyin boshlangan.',e:'Application | Application Error | ID 1000 | Error\nFaulting application name: WINWORD.EXE\nFaulting module name: translatorAddin.dll',c:['Plagin (qo‘shimcha modul) nosozligi','Operativ xotira nosozligi','Quvvat bloki','Monitor drayveri'],a:0,t:4,hint:'«Faulting module» qatoriga qarang.',why:'Xato modul — plagin DLL. Word’ni xavfsiz rejimda (Ctrl bosib ochish) sinab, plaginni o‘chirish yoki yangilash.'},
+      {h:'Elektr uzilishidan keyingi «g‘alatiliklar»',s:'Ish paytida elektr o‘chib qoldi. Shundan beri «Sozlamalar» oynasi ochilmaydi, ba’zi tizim ilovalari xato beradi. Disk SMART holati — Healthy.',e:'sfc /verifyonly\nWindows Resource Protection found integrity violations.',c:['Tizim fayllari buzilgan','Klaviatura nosoz','Internet tezligi past','Kamera o‘chirilgan'],a:0,t:5,hint:'Disk sog‘lom, lekin tizim fayllari tekshiruvi nima dedi?',why:'Kutilmagan o‘chish tizim fayllarini buzgan. DISM /RestoreHealth, keyin sfc /scannow — tuzatadi. UPS kelajakda himoya qiladi.'},
+      {h:'Wi‑Fi bor, saytlar ochilmaydi',s:'Wi‑Fi belgisi to‘liq. Telegram ishlaydi, lekin brauzer «Server topilmadi» deydi.',e:'C:\\> ping 8.8.8.8\nReply from 8.8.8.8: bytes=32 time=38ms TTL=115\nC:\\> nslookup google.com\n*** Request to … timed-out',c:['DNS muammosi','Wi‑Fi adapter buzuq','Monitor kabeli','Protsessor qizigan'],a:0,t:6,hint:'IP orqali Internet bor-yo‘qligini 1-qator ko‘rsatadi.',why:'IP orqali Internetga yetib boriladi, nomlar esa topilmaydi — DNS. ipconfig /flushdns, DNS serverni tekshirish yoki almashtirish.'},
+      {h:'Monitor «No signal», kompyuter esa ishlaydi',s:'Tozalashdan keyin kompyuter yonadi, ventilyatorlar aylanadi, lekin monitor «No signal». Kompyuterda diskret videokarta bor; kabel onaplata panelidagi HDMI portiga ulangan.',e:'(jurnal yo‘q — tasvir umuman chiqmayapti)',c:['Kabel noto‘g‘ri portga ulangan (onaplata o‘rniga videokarta)','Windows virus','Batareya eskirgan','DNS muammosi'],a:0,t:7,hint:'Diskret karta bo‘lsa, tasvir qaysi portdan chiqadi?',why:'Diskret videokarta o‘rnatilganda tasvir odatda uning portlaridan chiqadi. Kabelni videokarta portiga ulash — 10 soniyalik yechim.'},
+      {h:'Hamma narsa sekin, ventilyator tinmaydi',s:'Yangi o‘rnatilgan «bepul tezlatgich»dan keyin kompyuter sekinlashdi. Vazifalar dispetcherida noma’lum jarayon doimiy 80–90% CPU oladi; Ishga tushirish ro‘yxatida 14 ta dastur.',e:'Vazifalar dispetcheri › Jarayonlar\nsvc_update_helper.exe    CPU 87%    Noma’lum nashriyotchi',c:['Keraksiz yoki zararli dastur yuklamasi','Monitor nosozligi','Klaviatura drayveri','Printer navbati'],a:0,t:8,hint:'Kim CPU ni «yeyapti» va qachondan beri?',why:'Noma’lum nashriyotchidagi jarayon + yangi «tezlatgich». Dasturni o‘chirish, ishga tushirishni tozalash, antivirus bilan to‘liq tekshirish.'},
+      {h:'Printer «Offline», lekin boshqalar chop etadi',s:'Tarmoq printeri sizning kompyuteringizda «Offline». Hamkasblar boshqa usulda qo‘shgan va chop etmoqda. Printer menyusidagi IP manzil kechagidan boshqacha.',e:'C:\\> ping 192.168.1.45\nRequest timed out.\nPrinter ekrani: IP 192.168.1.52',c:['Printer IP manzili o‘zgargan, port eski manzilga qarab turibdi','Printer kartriji tugagan','Kompyuter qizigan','Ovoz drayveri'],a:0,t:6,hint:'Eski IP ga ping va printerdagi yangi IP ni solishtiring.',why:'DHCP printer manzilini o‘zgartirgan. Portni yangi IP ga yo‘naltirish va printerga routerda doimiy manzil (rezervatsiya) berish.'}
+    ];
+    var i, sc, sel, done, hinted, res;
+    function shuffle(a){ for(var k=a.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=a[k];a[k]=a[j];a[j]=t; } return a; }
+    function start(){ i=0; sc=0; res=[]; shuffle(C); show(); document.getElementById('a18-sum').innerHTML=''; }
+    function show(){
+      sel={c:-1,t:-1}; done=false; hinted=false; var c=C[i];
+      c.co=shuffle(c.c.map(function(x,k){return k;}));
+      var h='<div class="a18-case"><h5>'+(i+1)+'. '+c.h+'</h5><p style="margin:0;font-size:.9rem">'+c.s+'</p><div class="a18-ev">'+c.e+'</div>';
+      h+='<div class="a18-q">Ehtimoliy sabab:</div><div class="a18-opts" data-g="c">'+c.co.map(function(k){return '<button type="button" data-k="'+k+'">'+c.c[k]+'</button>';}).join('')+'</div>';
+      h+='<div class="a18-q">Tasdiqlovchi vosita:</div><div class="a18-opts" data-g="t">'+T.map(function(x,k){return '<button type="button" data-k="'+k+'">'+x+'</button>';}).join('')+'</div><div class="a18-fb" id="a18-fb"></div></div>';
+      document.getElementById('a18-body').innerHTML=h;
+      document.getElementById('a18-pr').textContent='Holat '+(i+1)+' / '+C.length+' · ball: '+sc;
+    }
+    W.addEventListener('click',function(e){
+      var b=e.target.closest('.a18-opts button'); if(!b||done) return;
+      var g=b.parentNode.dataset.g; b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel[g]=+b.dataset.k;
+    });
+    document.getElementById('a18-hint').addEventListener('click',function(){ if(done||hinted) return; hinted=true; sc=Math.max(0,sc-1); document.getElementById('a18-fb').innerHTML=':ik-savol: '+C[i].hint; document.getElementById('a18-pr').textContent='Holat '+(i+1)+' / '+C.length+' · ball: '+sc; });
+    document.getElementById('a18-ok').addEventListener('click',function(){
+      if(done) return; if(sel.c<0||sel.t<0){ document.getElementById('a18-fb').innerHTML=':ik-ogoh: Sabab va vositani tanlang.'; return; }
+      done=true; var c=C[i], p=0;
+      W.querySelectorAll('[data-g=c] button').forEach(function(x){ if(+x.dataset.k===c.a) x.classList.add('r'); else if(x.classList.contains('sel')) x.classList.add('x'); });
+      W.querySelectorAll('[data-g=t] button').forEach(function(x){ if(+x.dataset.k===c.t) x.classList.add('r'); else if(x.classList.contains('sel')) x.classList.add('x'); });
+      if(sel.c===c.a) p++; if(sel.t===c.t) p++; sc+=p; res.push(p);
+      document.getElementById('a18-fb').innerHTML=(p===2?':ik-ok: ':p===1?':ik-ogoh: ':':ik-yoq: ')+'<b>+'+p+'</b> · '+c.why;
+      document.getElementById('a18-pr').textContent='Holat '+(i+1)+' / '+C.length+' · ball: '+sc;
+      if(i===C.length-1){ var s=document.getElementById('a18-sum'); s.innerHTML=(sc>=16?':ik-kubok: ':'')+'Yakuniy natija: '+sc+' / 20'+(sc>=16?' — diagnost darajasi!':' — 16+ uchun qaytadan urinib ko‘ring.'); s.style.color=sc>=16?'var(--ok)':'var(--warn)'; }
+    });
+    document.getElementById('a18-next').addEventListener('click',function(){ if(!done){ document.getElementById('a18-fb').innerHTML=':ik-info: Avval javobni tekshiring.'; return; } if(i<C.length-1){ i++; show(); } });
+    document.getElementById('a18-re').addEventListener('click',start);
+    start();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"169.254 manzili","task":"<p><code>ipconfig</code> natijasida Wi‑Fi adapterining IPv4 manzili <code>169.254.23.7</code>.</p>","predict":{"q":"Bu nimani bildiradi?","o":["Hammasi joyida","Kompyuter DHCP serverdan manzil ololmagan","DNS server manzili","Provayder bergan tashqi IP"],"a":1},"result":"APIPA manzil: DHCP javob bermagan.","why":"Windows DHCP’dan manzil ololmasa, o‘ziga 169.254.x.x manzil beradi — Internetga chiqib bo‘lmaydi.","more":"Router, Wi‑Fi paroli, DHCP xizmati va kabelni tekshiring; <code>ipconfig /release</code> va <code>/renew</code>."},
+   {"t":"Xavfsiz rejim testi","task":"<p>Kompyuter oddiy rejimda har 10 daqiqada qotadi. Xavfsiz rejimda (Safe Mode) bir soat muammosiz ishladi.</p>","predict":{"q":"Gipoteza qaysi tomonga siljiydi?","o":["Apparat nosozligi (protsessor)","Uchinchi tomon drayveri yoki dasturi","Monitor kabeli","Klaviatura"],"a":1},"result":"Ehtimol, ishga tushishda yuklanadigan dastur yoki drayver.","why":"Xavfsiz rejim minimal drayver va xizmatlar bilan yuklanadi. Unda muammo yo‘qolsa, apparatdan ko‘ra dasturiy qism shubhali.","more":"Keyingi qadam: «toza yuklash» (msconfig) bilan xizmatlarni guruh-guruh yoqib, aybdorni topish."},
+   {"t":"Bitta o‘zgarish qoidasi","task":"<p>Texnik bir vaqtda: RAM’ni almashtirdi, drayverlarni yangiladi va termopastani almashtirdi. Ko‘k ekran yo‘qoldi.</p>","predict":{"q":"Sabab nima edi?","o":["RAM","Drayver","Qizish","Aniqlab bo‘lmaydi"],"a":3},"result":"Sababni bilmaymiz.","why":"Uchta o‘zgarish bir vaqtda — qaysi biri yordam bergani noma’lum. Muammo qaytsa, yana noldan boshlanadi.","more":"Bir vaqtda bitta o‘zgarish va har birini sinash — sekinroq ko‘rinadi, lekin aniqroq va arzonroq."},
+   {"t":"Ping ishlaydi, sayt yo‘q","task":"<p><code>ping 8.8.8.8</code> — javob bor. <code>ping google.com</code> — «Ping request could not find host google.com».</p>","predict":{"q":"Qaysi halqa uzilgan?","o":["Wi‑Fi","Router","DNS","Monitor"],"a":2},"result":"DNS: nom IP manzilga o‘girilmayapti.","why":"IP orqali aloqa bor; nom bilan esa yo‘q — demak nomlarni hal qilish ishlamayapti.","more":"<code>nslookup</code>, <code>ipconfig /flushdns</code>, adapter DNS sozlamalari."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: 1–4 sahifada avtomatik tekshiriladi, 5–7 — o‘z kompyuteringizda.</p>
+
+  <h3>1-topshiriq. Klinikada 16+ ball</h3>
+  <p>«Belgi → sabab» o‘yinida maslahatlarsiz 16 va undan ko‘p ball to‘plang. Natija skrinshotini hisobotga qo‘shing. <span class="xp">+15 XP</span></p>
+
+  <h3>2-topshiriq. 6 bosqichli uslub</h3>
+  <div class="w-order" data-title="Bosqichlarni tartiblang" data-desc="Nosozlikni bartaraf etish uslubining to‘g‘ri ketma-ketligi."><script type="application/json">
+  ["Muammoni aniqlash: so‘rash, belgilarni qayta yuzaga keltirish, «nima o‘zgardi?»","Ehtimoliy sabab haqida gipoteza qo‘yish","Gipotezani dalil bilan tekshirish","Yechim rejasini tuzish va amalga oshirish","To‘liq ishlashini tasdiqlash va profilaktika choralari","Belgi, sabab, yechim va natijani hujjatlash"]
+  </script></div>
+
+  <h3>3-topshiriq. Vosita va uning vazifasi</h3>
+  <div class="w-match" data-title="Juftlang"><script type="application/json">
+  [["perfmon /rel","Kunlar bo‘yicha barqarorlik va xatolar tarixi"],
+   ["eventvwr.msc","Manba va kodli batafsil hodisalar"],
+   ["mdsched.exe","Operativ xotirani qayta yuklanishda tekshirish"],
+   ["chkdsk C: /scan","NTFS fayl tizimini onlayn tekshirish"],
+   ["sfc /scannow","Himoyalangan tizim fayllarini tekshirish va tiklash"],
+   ["powercfg /batteryreport","Batareya sig‘imi va eskirish tarixi"],
+   ["nslookup","Domen nomi bo‘yicha DNS javobini tekshirish"]]
+  </script></div>
+
+  <h3>4-topshiriq. Hodisani talqin qiling</h3>
+  <div class="w-quiz" data-title="Jurnal o‘qish"><script type="application/json">
+  [{"q":"Tizim jurnalida bir vaqtda «Kernel-Power 41» va «EventLog 6008» bor. Bu nimani tasdiqlaydi?","o":["Tizim kutilmaganda, to‘g‘ri o‘chirilmasdan to‘xtagan","Windows muvaffaqiyatli yangilangan","Printer qog‘ozi tugagan","Foydalanuvchi parolni noto‘g‘ri kiritgan"],"a":0,"e":"Ikkalasi ham kutilmagan o‘chishni qayd etadi; sabab esa boshqa dalillardan topiladi."},
+   {"q":"«Application Error 1000» hodisasida «Faulting module name: nvlddmkm.sys» emas, balki «someplugin.dll» ko‘rsatilgan. Birinchi gipoteza?","o":["Shu plagin/kutubxona aybdor","Videokarta kuygan","Disk nosoz","Elektr tarmog‘i"],"a":0,"e":"Xatolik moduli — eng aniq iz. Plaginni o‘chirib, qayta sinang."},
+   {"q":"Bir hafta davomida barqarorlik indeksi 10 da edi, 12-kuni 4 ga tushdi va o‘sha kuni «Axborot» qatorida grafika drayveri yangilanishi bor. Xulosa?","o":["Drayver yangilanishi — kuchli gumondor, orqaga qaytarib sinash kerak","Indeks ahamiyatsiz","Disk almashtirilsin","Monitor yangisi olinsin"],"a":0,"e":"Vaqt bo‘yicha moslik — kuchli dalil; Roll Back bilan gipotezani tekshirish mumkin."},
+   {"q":"Disk 153 ogohlantirishlari kundan-kunga ko‘paymoqda. Birinchi navbatdagi harakat?","o":["Muhim ma’lumotlarning zaxira nusxasini olish","Diskni defragmentatsiya qilish","Windows’ni qayta o‘rnatish","Hech narsa qilmaslik"],"a":0,"e":"Disk nosozligi rivojlanayotgan bo‘lishi mumkin — ma’lumot birinchi o‘rinda."}]
+  </script></div>
+
+  <h3>5-topshiriq. Kompyuteringiz «tibbiy ko‘rigi»</h3>
+  <ul class="checklist">
+    <li data-pts="2">Ishonchlilik monitori: so‘nggi 2 hafta grafigi va eng past indeksli kun tahlili</li>
+    <li data-pts="2">Hodisalar jurnali: «Kritik + Xato, 7 kun» maxsus ko‘rinishi; 3 ta hodisa (manba, ID, ma’nosi) jadvali</li>
+    <li data-pts="2"><code>Get-PhysicalDisk</code> va <code>chkdsk C: /scan</code> natijalari</li>
+    <li data-pts="2"><code>DISM … /RestoreHealth</code> va <code>sfc /scannow</code> natijalari</li>
+    <li data-pts="1">Noutbuk bo‘lsa — <code>powercfg /batteryreport</code>: dizayn va to‘liq sig‘im, salomatlik foizi</li>
+    <li data-pts="1">Vazifalar dispetcheri: eng ko‘p CPU/xotira oladigan 3 ta jarayon va ishga tushirishdagi keraksiz dasturlar</li>
+  </ul>
+
+  <h3>6-topshiriq. Xotira testi (o‘qituvchi ruxsati bilan)</h3>
+  <p><code>mdsched.exe</code> bilan standart test o‘tkazing, natijani Hodisalar jurnalidagi <b>MemoryDiagnostics-Results</b> hodisasidan oling va hisobotga kiriting. <span class="xp">+10 XP</span></p>
+
+  <h3>7-topshiriq. Juftlikda «sun’iy nosozlik»</h3>
+  <p>Sherigingiz sizdan yashirincha xavfsiz nosozlik yaratadi: DNS serverni noto‘g‘ri manzilga o‘zgartirish, monitor kabelini boshqa kirishga o‘tkazish va monitorda kirish manbaini o‘zgartirmaslik, ovoz chiqarishni boshqa qurilmaga yo‘naltirish, printerni «Pauza»ga qo‘yish yoki USB qurilmani Qurilmalar dispetcherida o‘chirish. Siz 6 bosqichli uslub bo‘yicha diagnostika qilib, har bosqichni yozib borasiz. Keyin rollar almashadi. <span class="xp">+20 XP</span></p>
+</section>
+
+<section class="sec" data-toc="Bajarish tartibi va hisobot" data-sub="Hisobot">
+  <h2>Bajarish tartibi va hisobot shakli</h2>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Ish bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Kompyuter haqida asosiy ma’lumotlarni yozib olish (model, OT, disk turi)","Ishonchlilik monitori bilan umumiy holatni baholash","Hodisalar jurnalida kritik va xato hodisalarni filtrlash","Xotira, disk, tizim fayllari va batareyani tekshirish","Tarmoqni pastdan yuqoriga qarab tekshirish","Topilgan muammolar uchun gipoteza va dalillarni jadvalga yozish","Tavsiyalar va diagnostika hisobotini tuzish"]
+  </script></div>
+  <p><b>Hisobot</b> fayli: <code>Lab18_Familiya_Guruh.pdf</code>. Shakli — «Diagnostika dalolatnomasi»:</p>
+  <ul class="checklist">
+    <li data-pts="1">Obyekt: kompyuter modeli, OT versiyasi, disk turi, tekshiruv sanasi, tekshiruvchi</li>
+    <li data-pts="2">Tekshiruvlar jadvali: vosita, buyruq, natija, me’yor/me’yordan chetlanish</li>
+    <li data-pts="2">Topilgan muammolar: belgi → gipoteza → dalil → xulosa (kamida 2 ta; muammo bo‘lmasa — o‘yindagi 2 ta holat)</li>
+    <li data-pts="2">Skrinshotlar: Ishonchlilik monitori, filtrlangan jurnal, disk/sfc natijalari</li>
+    <li data-pts="2">Tavsiyalar: zudlik bilan, rejali, profilaktik</li>
+    <li data-pts="1">Juftlikdagi «sun’iy nosozlik» bayonnomasi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Belgini sabab deb qabul qilish («sekin — demak virus»)</td><td>Noto‘g‘ri «davolash»</td><td>Gipoteza → dalil → xulosa</td></tr>
+    <tr><td>Bir vaqtda ko‘p narsani o‘zgartirish</td><td>Sabab noma’lum qoladi</td><td>Bitta o‘zgarish — bitta sinov</td></tr>
+    <tr><td>Disk xatolarida zaxira nusxasiz «tuzatish»ga urinish</td><td>Ma’lumot yo‘qolishi</td><td>Avval zaxira, keyin chkdsk/almashtirish</td></tr>
+    <tr><td>Har bir jurnal ogohlantirishidan vahimaga tushish</td><td>Vaqt yo‘qotiladi</td><td>Takrorlanuvchi va belgilarga mos hodisalarni izlash</td></tr>
+    <tr><td>Oddiy narsalarni tekshirmaslik (kabel, quvvat, kirish manbai)</td><td>Soatlab «murakkab» qidiruv</td><td>Avval oddiy va arzon tekshiruvlar</td></tr>
+    <tr><td>Natijani yozmaslik</td><td>Keyingi safar yana noldan</td><td>Jurnal: belgi, sabab, yechim, sana</td></tr>
+    <tr><td>Darhol Windows’ni qayta o‘rnatish</td><td>Ma’lumot va vaqt yo‘qotish, apparat sababi qoladi</td><td>Oxirgi chora sifatida, zaxira bilan</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Kafedra kompyuteri — 3 ta shikoyat»</h3>
+    <p>Bitta kompyuter haqida uchta shikoyat: (1) ertalab birinchi yoqishda 5 daqiqa yuklanadi; (2) tushdan keyin vaqti-vaqti bilan o‘chib qoladi; (3) Excel katta fayllarda qotadi. Ishonchlilik monitori: 3 hafta oldin «yangi antivirus» o‘rnatilgan, shundan keyin indeks 6–7. Jurnal: har kuni 1–2 ta Kernel-Power 41; Disk xatolari yo‘q. Vazifalar dispetcheri: ishga tushirishda 11 ta dastur; RAM 4 GB, Excel ochilganda 95% band. Ventilyator teshiklarida chang qatlami. <span class="xp">+50 XP</span></p>
+    <div class="w-match" data-title="Har bir shikoyatni sabab va yechim bilan bog‘lang"><script type="application/json">
+    [["Ertalabki sekin yuklanish","Ishga tushirishdagi keraksiz dasturlar va ikkinchi antivirus — ortiqchasini o‘chirish"],
+     ["Tushdan keyin o‘chib qolish (Kernel-Power 41)","Qizish: chang tozalash va harorat monitoringi"],
+     ["Excel katta fayllarda qotishi","Operativ xotira yetishmasligi — RAM ni oshirish yoki ish usulini optimallash"],
+     ["Disk xatolari yo‘qligi","Disk almashtirish hozircha shart emas"],
+     ["Barqarorlik indeksining 3 hafta oldin tushishi","Vaqt bo‘yicha moslik: shu kuni o‘rnatilgan dasturni tekshirish"]]
+    </script></div>
+    <p style="margin-top:10px"><b>Qo‘shimcha (hisobotga):</b> shu kompyuter uchun «Diagnostika dalolatnomasi»ni to‘ldiring: har bir shikoyat uchun dalil, xulosa, birinchi navbatdagi va rejali tavsiyalar.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Ishonchlilik monitorini ochadigan buyruq?","o":["perfmon /rel","eventvwr","mdsched","msinfo"],"a":0,"e":"perfmon /rel — barqarorlik indeksi va xatolar tarixi."},
+   {"q":"Diagnostikaning birinchi bosqichi?","o":["Muammoni aniqlash: so‘rash va belgilarni qayta yuzaga keltirish","Windows’ni qayta o‘rnatish","Barcha drayverlarni yangilash","Diskni formatlash"],"a":0,"e":"Belgilar va «nima o‘zgardi?» savolisiz to‘g‘ri gipoteza bo‘lmaydi."},
+   {"q":"ping 8.8.8.8 ishlaydi, ping google.com — «could not find host». Muammo qayerda?","o":["DNS","Wi‑Fi adapter","Kabel","Router quvvati"],"a":0,"e":"IP aloqa bor, nomni hal qilish yo‘q."},
+   {"q":"Batareya hisobotida Design capacity 50 000 mWh, Full charge capacity 25 000 mWh. Batareya «salomatligi»?","o":["Taxminan 50%","Taxminan 100%","Taxminan 25%","Aniqlab bo‘lmaydi"],"a":0,"e":"25 000 / 50 000 = 0,5."},
+   {"q":"Buzilgan tizim fayllarini tiklash uchun to‘g‘ri juftlik?","o":["DISM /RestoreHealth, keyin sfc /scannow","chkdsk /f, keyin format","ping, keyin tracert","powercfg, keyin mdsched"],"a":0,"e":"DISM tizim tasvirini tuzatadi, sfc esa undan foydalanib fayllarni tiklaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Belgi va sabab o‘rtasidagi farq nima? Misol keltiring.</summary><p>Belgi — kuzatilgan holat (kompyuter o‘chib qoladi), sabab — uni keltirib chiqargan omil (chang tufayli qizish). Bir belgi turli sabablardan bo‘lishi mumkin, shuning uchun dalil kerak.</p></details>
+    <details class="qa"><summary>Nosozlikni bartaraf etishning 6 bosqichini sanang.</summary><p>Muammoni aniqlash; gipoteza; gipotezani tekshirish; reja va bajarish; to‘liq ishlashni tasdiqlash va profilaktika; hujjatlash.</p></details>
+    <details class="qa"><summary>Ishonchlilik monitori Hodisalar jurnalidan nimasi bilan qulay?</summary><p>Kunlar bo‘yicha vizual grafik, barqarorlik indeksi va o‘rnatishlar bilan xatolarni yonma-yon ko‘rsatadi — «qachondan va nimadan keyin» savoliga tez javob beradi. Jurnal esa batafsil manba va kodlarni beradi.</p></details>
+    <details class="qa"><summary>Kernel-Power 41 hodisasi nimani bildiradi va nimani bildirmaydi?</summary><p>Tizim to‘g‘ri o‘chirilmasdan qayta yonganini bildiradi; sababni (qizish, quvvat, apparat, majburan o‘chirish) o‘zi aytmaydi.</p></details>
+    <details class="qa"><summary>Disk nosozligining qanday belgilari va dalillari bor?</summary><p>Sekin ochilish, qotish, o‘qish xatolari; jurnalda Disk 7 (bad block), 153 (qayta urinish); SMART holati «Healthy» emas. Birinchi chora — zaxira nusxa.</p></details>
+    <details class="qa"><summary>Tarmoq muammosini qaysi tartibda tekshirasiz?</summary><p>ipconfig (IP manzil bormi) → shlyuzga ping → 8.8.8.8 ga ping → nslookup (DNS) → tracert. Pastdan yuqoriga.</p></details>
+    <details class="qa"><summary>Xavfsiz rejimdagi sinov nimani aniqlashga yordam beradi?</summary><p>Muammo xavfsiz rejimda yo‘qolsa, uchinchi tomon drayveri yoki dasturi aybdor bo‘lishi ehtimoli yuqori; saqlansa — apparat yoki tizim yadrosi tomon izlash kerak.</p></details>
+    <details class="qa"><summary>Diagnostika hisobotida nimalar bo‘lishi kerak?</summary><p>Obyekt ma’lumotlari, bajarilgan tekshiruvlar va natijalar, topilgan muammolar (belgi → dalil → xulosa), tavsiyalar va sana/tekshiruvchi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy texnik vositalarni diagnostika qilish va nosozliklarni aniqlash usullari»</b> (8 soat; 17- va 18-laboratoriya ishlari bilan birgalikda bajariladi). Bu qismda — <b>apparat va tizim diagnostikasi</b>. Variantingizdagi texnik vosita uchun: tipik nosozliklar va ularning belgilari jadvali, diagnostika vositalari (o‘rnatilgan va ishlab chiqaruvchi), «belgi → sabab → tekshiruv → yechim» daraxti (blok-sxema) va diagnostika dalolatnomasi shaklini tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ish stoli kompyuteri: o‘z-o‘zidan o‘chish va qayta yonish.","Noutbuk: batareya, qizish va quvvat bilan bog‘liq nosozliklar.","HDD va SSD: nosozlik belgilari, SMART va ma’lumotni saqlab qolish.","Operativ xotira: ko‘k ekranlar va xotira testlari.","Lazerli printer/MFP: qog‘oz tiqilishi, xira chop, «Offline» holati.","Proyektor: tasvir yo‘q, xira, qizib o‘chish, lampa/manba resursi.","Monitor: «No signal», chiziqlar, lipillash — kabel, port, panel.","Wi‑Fi va lokal tarmoq: ulanish bor, Internet yo‘q holatlari.","Veb-kamera va mikrofon: videokonferensiyada tasvir/ovoz yo‘qligi.","Interaktiv panel: sensor ishlamasligi, kalibrlash, kompyuter bilan aloqa.","Smartfon: tez zaryadsizlanish, qizish, ulanish muammolari.","Laboratoriya kompyuter sinfi: 15 ta kompyuterni bir kunda tekshirish rejasi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Nosozliklar va belgilar jadvali to‘liq va texnik jihatdan to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Diagnostika vositalari va ularni qo‘llash tartibi</td><td>1</td></tr>
+    <tr><td>«Belgi → sabab → tekshiruv → yechim» daraxti</td><td>2</td></tr>
+    <tr><td>Dalolatnoma shakli, manbalar, rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Belgi ≠ sabab</b>Sabab gipoteza va dalil orqali topiladi.</div>
+    <div><b>6 bosqich</b>Aniqlash → gipoteza → tekshirish → reja → tasdiqlash → hujjatlash.</div>
+    <div><b>«Nima o‘zgardi?»</b>Ishonchlilik monitori (perfmon /rel) — vaqt bo‘yicha iz.</div>
+    <div><b>Jurnal kodlari</b>41/6008 — kutilmagan o‘chish, 1001 — ko‘k ekran, Disk 7/153 — disk, 1000 — ilova xatosi.</div>
+    <div><b>Apparat testlari</b>mdsched, SMART + chkdsk, DISM + sfc, powercfg /batteryreport.</div>
+    <div><b>Tarmoq — pastdan yuqoriga</b>ipconfig → shlyuz → 8.8.8.8 → nslookup → tracert.</div>
+    <div><b>Bitta o‘zgarish</b>Har safar bittasini o‘zgartiring va natijani yozing.</div>
+  </div>
+</section>

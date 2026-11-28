@@ -1,0 +1,502 @@
+<!--meta
+{
+  "lead": "Onlayn darsda ustoz «sizni eshitmayapmiz» deydi, siz esa kamerada qorong‘i soyaga o‘xshab ko‘rinasiz — tanish manzara? Videoqo‘ng‘iroq — bu kamera, mikrofon, kodek, tarmoq va server birgalikda ishlaydigan butun bir texnik tizim. Bu darsda videokonferensiya «qutisini ochib», uning qismlarini, har bir qurilmaning vazifasini va masofaviy ta’limda ulardan to‘g‘ri foydalanishni simulyatorlarda test-drayv qilasiz.",
+  "goals": [
+    "videokonferensiya tizimining apparat, dasturiy va tarmoq komponentlarini ajrata olasiz",
+    "P2P, MCU va SFU arxitekturalarining farqini va kodeklarning vazifasini tushuntira olasiz",
+    "videomuloqot uchun zarur o‘tkazish qobiliyatini taxminiy hisoblab, ulanishingizni baholay olasiz",
+    "veb-kamera, mikrofon, naushnik, monitor va yoritishni to‘g‘ri tanlab, joylashtira olasiz",
+    "aks-sado, shovqin va qorong‘i kadr kabi muammolarning texnik sababini aniqlay olasiz",
+    "masofaviy va gibrid dars yoki yig‘ilishni texnik jihatdan tayyorlash tartibini qo‘llay olasiz"
+  ],
+  "z": "Kamera, mikrofon, ulandi!",
+  "pyto": "Test-drayv qoidasi: muhim onlayn uchrashuvdan 10 daqiqa oldin kamera, mikrofon va naushnikni sinab ko‘ring. Bu darsdagi ikki simulyator aynan shu «generalni repetitsiya»ni o‘rgatadi."
+}
+-->
+<style>
+  .m11-svg text{font-family:var(--f-body)}
+  .m11-svg .t{fill:var(--text)} .m11-svg .m{fill:var(--muted)}
+  .m11-svg .ln{stroke:var(--line-2)}
+</style>
+<div class="hook"><b class="q">Nega bir xil Internetda kimdir HD sifatda ko‘rinadi, kimdir esa «qotib» qoladi?</b><p>Videoqo‘ng‘iroqda sifatni faqat Internet tezligi belgilamaydi. Kamera qanday yoritilgan, mikrofon og‘izdan qancha uzoqda, ovoz kolonkadan chiqib yana mikrofonga qaytmayaptimi, kodek tasvirni qanchalik siqyapti, server oqimlarni qanday tarqatyapti — bularning har biri natijaga ta’sir qiladi. Bugun ana shu zanjirning har bir halqasini ochib ko‘ramiz va «ideal onlayn ish joyi»ni yig‘amiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Videokonferensiya (videoconferencing)","d":"Ikki yoki undan ortiq ishtirokchi o‘rtasida tasvir, ovoz va ma’lumotni (ekran, fayl, chat) real vaqtda tarmoq orqali almashish texnologiyasi."},
+   {"t":"Oxirgi qurilma (endpoint)","d":"Ishtirokchi foydalanadigan qurilma: kompyuter, smartfon yoki maxsus zal tizimi (room system) — kamera, mikrofon, ekran va dasturiy mijoz bilan."},
+   {"t":"Kodek (codec)","d":"Koder-dekoder: tasvir va ovozni uzatishdan oldin siqadigan va qabul qilganda tiklaydigan algoritm. Video: H.264, VP8, VP9, AV1; audio: Opus va boshqalar."},
+   {"t":"O‘tkazish qobiliyati (bandwidth)","d":"Kanal orqali vaqt birligida uzatiladigan ma’lumot hajmi. Odatda Mbit/s da o‘lchanadi. Yuklash (upload) va qabul qilish (download) alohida baholanadi."},
+   {"t":"Kechikish (latency)","d":"Signalning bir tomondan ikkinchi tomonga yetib borish vaqti (ms). Katta kechikishda suhbatdoshlar bir-birining gapini bo‘lib yuboradi."},
+   {"t":"Jitter","d":"Paketlar kelish vaqtining notekisligi. Jitter katta bo‘lsa, ovoz «uzilib-uzilib» eshitiladi, tasvir sakraydi."},
+   {"t":"Aks-sadoni bekor qilish (AEC)","d":"Acoustic Echo Cancellation — kolonkadan chiqib, mikrofonga qaytgan suhbatdosh ovozini algoritm yordamida olib tashlash."},
+   {"t":"SFU","d":"Selective Forwarding Unit — har bir ishtirokchidan bitta oqim olib, uni kerakli sifatda boshqalarga tarqatuvchi server. Zamonaviy platformalarning asosiy arxitekturasi."},
+   {"t":"WebRTC","d":"Brauzerlarda qo‘shimcha dastursiz real vaqtli audio-video aloqani ta’minlovchi ochiq standartlar va API to‘plami."},
+   {"t":"Gibrid format (hybrid)","d":"Ishtirokchilarning bir qismi xonada (auditoriyada), boshqalari masofadan qatnashadigan dars yoki yig‘ilish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tizim komponentlari" data-sub="11.1-mavzu">
+  <h2>Videokonferensiya tizimlarining texnik va dasturiy komponentlari o‘rganiladi</h2>
+  <p class="lead-p">Videokonferensiyani «quti ichidagi zanjir» deb tasavvur qiling: kamera va mikrofon signalni oladi, kompyuter uni siqadi, tarmoq uzatadi, server tarqatadi, boshqa tomonda esa hammasi teskari tartibda tiklanadi. Zanjirning bitta halqasi zaif bo‘lsa, butun suhbat sifati shu halqa darajasiga tushadi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Videokonferensiya tizimi</strong> — ishtirokchilarning <b>oxirgi qurilmalari</b> (kamera, mikrofon, ekran, akustika), <b>dasturiy ta’minot</b> (mijoz ilovasi yoki brauzer, kodeklar), <b>tarmoq</b> va oqimlarni boshqaruvchi <b>server infratuzilmasi</b>dan iborat, real vaqtda audio-video aloqani ta’minlovchi apparat-dasturiy majmua.</p></div>
+
+  <figure class="fig">
+    <svg class="m11-svg" viewBox="0 0 760 230" role="img" aria-label="Videokonferensiya signal zanjiri">
+      <g font-size="12.5" text-anchor="middle">
+        <rect x="10" y="40" width="110" height="56" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="65" y="64">Kamera +</text><text class="t" x="65" y="81">mikrofon</text>
+        <rect x="150" y="40" width="110" height="56" rx="10" fill="rgba(251,146,60,.14)" stroke="#FB923C"/><text class="t" x="205" y="64">Kodlash</text><text class="m" x="205" y="81" font-size="11">(siqish, kodek)</text>
+        <rect x="290" y="40" width="100" height="56" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="340" y="64">Tarmoq</text><text class="m" x="340" y="81" font-size="11">(Wi-Fi, LAN, 4G)</text>
+        <rect x="420" y="30" width="120" height="76" rx="12" fill="rgba(52,211,153,.14)" stroke="#34D399"/><text class="t" x="480" y="60">Server</text><text class="m" x="480" y="77" font-size="11">(SFU / MCU,</text><text class="m" x="480" y="92" font-size="11">bulutda)</text>
+        <rect x="570" y="40" width="80" height="56" rx="10" fill="rgba(251,146,60,.14)" stroke="#FB923C"/><text class="t" x="610" y="64">Dekodlash</text><text class="m" x="610" y="81" font-size="11">(tiklash)</text>
+        <rect x="670" y="40" width="80" height="56" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="710" y="64">Ekran +</text><text class="t" x="710" y="81">naushnik</text>
+      </g>
+      <g stroke-width="2.5" fill="none" stroke="#A78BFA"><path d="M120 68 H150 M260 68 H290 M390 68 H420 M540 68 H570 M650 68 H670"/></g>
+      <g font-size="11.5" class="m" text-anchor="middle">
+        <text x="65" y="128">Yig‘ish</text><text x="205" y="128">Siqish</text><text x="340" y="128">Uzatish</text><text x="480" y="128">Tarqatish</text><text x="610" y="128">Tiklash</text><text x="710" y="128">Namoyish</text>
+      </g>
+      <path class="ln" d="M40 160 H720" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text class="t" x="380" y="185" font-size="13" text-anchor="middle">Butun zanjir bo‘ylab kechikish (og‘izdan quloqqacha) — imkon qadar 150 ms dan kam</text>
+      <text class="m" x="380" y="205" font-size="11.5" text-anchor="middle">ITU-T G.114 tavsiyasi: bir tomonlama kechikish taxminan 150 ms gacha bo‘lsa, suhbat tabiiy seziladi</text>
+    </svg>
+    <figcaption><b>11.1-rasm.</b> Videokonferensiyadagi signal zanjiri: yig‘ish → siqish → uzatish → tarqatish → tiklash → namoyish</figcaption>
+  </figure>
+
+  <h3>Apparat komponentlari</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">:ik-kamera:</div><h4>Tasvirni yig‘ish</h4><p>Noutbukning o‘rnatilgan kamerasi, USB veb-kamera, auditoriya uchun PTZ kamera (masofadan burilib, yaqinlashadigan), hujjat kamerasi.</p></div>
+    <div class="feature"><div class="ic">:ik-mikrofon:</div><h4>Ovozni yig‘ish</h4><p>Ichki mikrofon, garnitura, USB stol mikrofoni, «petlichka» (taqiladigan), shift yoki stol mikrofon massivlari, spikerfon.</p></div>
+    <div class="feature"><div class="ic">:ik-kompyuter:</div><h4>Hisoblash qurilmasi</h4><p>Kompyuter, smartfon, planshet yoki maxsus kodek-qurilma: tasvirni kodlaydi va dekodlaydi. Kuchsiz protsessor HD oqimda «qotadi».</p></div>
+    <div class="feature"><div class="ic">:ik-karnay:</div><h4>Namoyish va eshittirish</h4><p>Monitor, televizor, interaktiv panel, proyektor; naushnik, kolonka, zal akustikasi.</p></div>
+  </div>
+
+  <h3>Dasturiy komponentlar</h3>
+  <div class="table-wrap"><div class="cap">11.1-jadval. Videokonferensiyaning dasturiy qatlami</div>
+  <table><thead><tr><th>Komponent</th><th>Vazifasi</th><th>Misollar</th></tr></thead><tbody>
+    <tr><td><b>Mijoz ilovasi</b></td><td>Qurilmalarni boshqaradi, interfeys, chat, ekran namoyishi</td><td>Zoom, Microsoft Teams ilovalari; Google Meet brauzerda ishlaydi</td></tr>
+    <tr><td><b>Brauzer + WebRTC</b></td><td>O‘rnatishsiz real vaqtli aloqa (kamera/mikrofonga ruxsat so‘raydi)</td><td>Chrome, Edge, Firefox, Safari</td></tr>
+    <tr><td><b>Video kodek</b></td><td>Tasvirni bir necha yuz baravargacha siqadi</td><td>H.264 (AVC), VP8, VP9, AV1</td></tr>
+    <tr><td><b>Audio kodek</b></td><td>Ovozni siqadi, yo‘qolgan paketlarni «yashiradi»</td><td>Opus (WebRTC’da majburiy), G.711, G.722</td></tr>
+    <tr><td><b>Audio ishlov</b></td><td>Aks-sado, shovqin, ovoz balandligini avtomatik boshqarish</td><td>AEC, shovqinni bostirish (NS), AGC</td></tr>
+    <tr><td><b>Signalizatsiya va standartlar</b></td><td>Qo‘ng‘iroqni boshlash, ishtirokchilarni ulash</td><td>SIP, H.323 (zal tizimlari), platformalarning o‘z protokollari</td></tr>
+    <tr><td><b>Xavfsizlik</b></td><td>Oqimni shifrlash, kirishni nazorat qilish</td><td>TLS/SRTP shifrlash, parol, kutish zali (waiting room)</td></tr>
+  </tbody></table></div>
+
+  <h3>Server arxitekturasi: P2P, MCU yoki SFU?</h3>
+  <p>Ikki kishi gaplashganda oqim to‘g‘ridan-to‘g‘ri bir qurilmadan ikkinchisiga borishi mumkin (P2P). Ammo 30 talaba bo‘lsa-chi? Har bir talaba qolgan 29 kishiga alohida oqim yuborsa, oddiy uy Internetining yuklash kanali «bo‘g‘ilib» qoladi. Shuning uchun ko‘p ishtirokchili qo‘ng‘iroqlarda <b>server</b> vositachi bo‘ladi.</p>
+  <div class="table-wrap"><div class="cap">11.2-jadval. Uch asosiy arxitektura</div>
+  <table><thead><tr><th>Arxitektura</th><th>Qanday ishlaydi</th><th>Afzalligi</th><th>Kamchiligi</th></tr></thead><tbody>
+    <tr><td><b>P2P</b> (peer-to-peer)</td><td>Har bir ishtirokchi boshqalarga to‘g‘ridan-to‘g‘ri oqim yuboradi</td><td>Server kerak emas, kechikish kichik</td><td>3–4 kishidan keyin yuklash kanali yetmaydi</td></tr>
+    <tr><td><b>MCU</b> (Multipoint Control Unit)</td><td>Server hamma oqimni dekodlab, bitta «mozaika» tasvirga birlashtiradi va har kimga bitta oqim yuboradi</td><td>Mijozga yuk kam (bitta oqim qabul qiladi)</td><td>Server qimmat va og‘ir, qo‘shimcha kechikish</td></tr>
+    <tr><td><b>SFU</b> (Selective Forwarding Unit)</td><td>Server oqimlarni dekodlamaydi, faqat kerakli sifatdagisini kerakli ishtirokchiga «uzatib qo‘yadi»</td><td>Masshtablanadi, kechikish kam, moslashuvchan</td><td>Mijoz bir nechta oqimni qabul qilib dekodlaydi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>SFU bilan birga ko‘pincha <b>simulcast</b> ishlatiladi: kamerangiz bir vaqtda bir necha sifatda (masalan, kichik, o‘rta va HD) kodlanadi. Server katta ekranda sizni ko‘rayotganlarga HD qatlamni, galereyadagi kichik «katakcha»da ko‘rayotganlarga esa kichik qatlamni yuboradi. Shuning uchun sekin Internetli talaba ham darsdan chiqib ketmaydi — u shunchaki pastroq sifatni oladi.</p></div>
+
+  <h3>Simulyator: o‘tkazish qobiliyati kalkulyatori</h3>
+  <p>Endi o‘z ulanishingizni sinab ko‘ring. Avval telefon yoki kompyuterda tezlikni o‘lchang (masalan, speedtest saytida), natijalarni pastga kiriting va dars sozlamalarini tanlang. Kalkulyator <b>taxminiy model</b> asosida ishlaydi: haqiqiy sarf platformaga, kodekka, kadr harakatiga va dastur versiyasiga qarab farq qiladi. Aniq talablarni har bir platformaning rasmiy «tizim talablari» sahifasidan tekshiring.</p>
+
+  <div class="card" id="m11-bw">
+    <style>
+      #m11-bw .m11-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+      @media (max-width:700px){#m11-bw .m11-g{grid-template-columns:1fr}}
+      #m11-bw label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:3px}
+      #m11-bw select,#m11-bw input[type=number]{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m11-bw input[type=range]{width:100%;accent-color:var(--accent)}
+      #m11-bw .m11-v{font:700 1rem var(--f-mono);color:var(--accent)}
+      #m11-bw .m11-bar{position:relative;height:28px;border-radius:9px;background:var(--surface-2);margin:6px 0 2px;overflow:hidden}
+      #m11-bw .m11-fill{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width .35s}
+      #m11-bw .m11-cap{position:absolute;top:0;bottom:0;width:3px;background:var(--text);opacity:.7}
+      #m11-bw .m11-bl{display:flex;justify-content:space-between;font:600 .82rem var(--f-mono);color:var(--muted)}
+      #m11-bw .m11-out{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent)}
+      #m11-bw .m11-out p{margin:.35rem 0 0}
+      #m11-bw .m11-note{font-size:.84rem;color:var(--muted);margin-top:8px}
+    </style>
+    <h4 style="margin-top:0">:ik-wifi: Videodars uchun Internet yetadimi?</h4>
+    <div class="m11-g">
+      <div><label>Platforma</label><select class="m11-pl"><option value="z">Zoom</option><option value="g">Google Meet</option><option value="t">Microsoft Teams</option></select></div>
+      <div><label>Mening kameram</label><select class="m11-q"><option value="0">o‘chiq</option><option value="0.6">360p (past)</option><option value="1.5" selected>720p (HD)</option><option value="3">1080p (Full HD)</option></select></div>
+      <div><label>Ko‘rinish rejimi</label><select class="m11-vw"><option value="s">Spiker (bitta katta oyna)</option><option value="g">Galereya (hamma kataklarda)</option></select></div>
+      <div><label>Ishtirokchilar: <span class="m11-v m11-nv">12</span></label><input class="m11-n" type="range" min="2" max="50" value="12" aria-label="ishtirokchilar soni"></div>
+      <div><label>Ekran namoyishi</label><select class="m11-sh"><option value="0">yo‘q</option><option value="me">men namoyish qilaman</option><option value="oth" selected>boshqa ishtirokchi (ustoz) namoyish qiladi</option></select></div>
+      <div><label>Dars davomiyligi (daqiqa)</label><input class="m11-dur" type="number" min="10" max="300" value="80"></div>
+      <div><label>O‘lchangan yuklab olish, Mbit/s</label><input class="m11-dl" type="number" min="0" step="0.5" value="20"></div>
+      <div><label>O‘lchangan yuklash (upload), Mbit/s</label><input class="m11-ul" type="number" min="0" step="0.5" value="3"></div>
+      <div><label>Ping (kechikish), ms</label><input class="m11-pg" type="number" min="1" value="45"></div>
+    </div>
+    <div style="margin-top:12px"><b>Yuklash (siz yuborasiz)</b>
+      <div class="m11-bar"><div class="m11-fill m11-fu"></div><div class="m11-cap m11-cu"></div></div>
+      <div class="m11-bl"><span class="m11-tu"></span><span>chiziq — sizning kanalingiz</span></div></div>
+    <div style="margin-top:8px"><b>Yuklab olish (siz qabul qilasiz)</b>
+      <div class="m11-bar"><div class="m11-fill m11-fd"></div><div class="m11-cap m11-cd"></div></div>
+      <div class="m11-bl"><span class="m11-td"></span><span>chiziq — sizning kanalingiz</span></div></div>
+    <div class="m11-out"></div>
+    <div class="m11-note">Model: ovoz ≈ 0,1 Mbit/s; kamera 360p ≈ 0,6, 720p ≈ 1,5, 1080p ≈ 3 Mbit/s; galereyadagi har katak 0,15–0,6 Mbit/s; ekran namoyishi ≈ 1 Mbit/s. Zaxira — 1,5 baravar. Bular darslik uchun soddalashtirilgan o‘rtacha qiymatlar.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-bw'); if(!w) return;
+    function q(c){ return w.querySelector(c); }
+    var notes={
+      z:'Zoom odatda alohida mijoz ilovasi orqali ishlaydi (brauzer versiyasi ham bor). Sozlamalarda «HD video» va galereyadagi kataklar sonini o‘zgartirish mumkin.',
+      g:'Google Meet brauzerda WebRTC asosida ishlaydi — o‘rnatish shart emas. Video sifatini sozlamalardagi «Video» bo‘limidan cheklash mumkin.',
+      t:'Microsoft Teams Microsoft 365 bilan integratsiyalangan: dars jadvali, fayllar va topshiriqlar bitta joyda. Ilova va brauzer versiyalari bor.'
+    };
+    function f(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
+    function upd(){
+      var n=+q('.m11-n').value, cam=+q('.m11-q').value, vw=q('.m11-vw').value, sh=q('.m11-sh').value;
+      var dur=Math.max(1,+q('.m11-dur').value||0), DL=+q('.m11-dl').value||0, UL=+q('.m11-ul').value||0, pg=+q('.m11-pg').value||0;
+      q('.m11-nv').textContent=n;
+      var up=0.1+cam+(sh==='me'?1:0);
+      var others=n-1, down=0.1*Math.min(others,3);
+      if(vw==='s'){ down+=1.5+0.15*Math.min(Math.max(others-1,0),4); }
+      else { var tiles=Math.min(others,25), per=tiles<=4?0.6:(tiles<=9?0.35:0.15); down+=tiles*per; }
+      if(sh==='oth') down+=1;
+      var needU=up*1.5, needD=down*1.5;
+      var mx=Math.max(needU,UL,0.5)*1.1, md=Math.max(needD,DL,0.5)*1.1;
+      var fu=q('.m11-fu'), fd=q('.m11-fd');
+      fu.style.width=(needU/mx*100)+'%'; fd.style.width=(needD/md*100)+'%';
+      fu.style.background=needU<=UL?'var(--ok)':'var(--bad)'; fd.style.background=needD<=DL?'var(--ok)':'var(--bad)';
+      q('.m11-cu').style.left=Math.min(99,UL/mx*100)+'%'; q('.m11-cd').style.left=Math.min(99,DL/md*100)+'%';
+      q('.m11-tu').textContent='kerak ≈ '+f(needU)+' Mbit/s (zaxira bilan)';
+      q('.m11-td').textContent='kerak ≈ '+f(needD)+' Mbit/s (zaxira bilan)';
+      var gb=(up+down)*dur*60/8/1024;
+      var msg=[], ok=true;
+      if(needU>UL){ ok=false; msg.push(':ik-ogoh: <b>Yuklash kanali yetmaydi.</b> '+(cam>0.6?'Kamera sifatini 360p ga tushiring yoki faqat gapirganda yoqing.':'Ekran namoyishini to‘xtating yoki simli ulanishga o‘ting.')); }
+      if(needD>DL){ ok=false; msg.push(':ik-ogoh: <b>Qabul kanali yetmaydi.</b> '+(vw==='g'?'Galereya o‘rniga spiker rejimiga o‘ting — kataklar soni kamayadi.':'Boshqa qurilmalardagi yuklab olishlarni (video, yangilanishlar) to‘xtating.')); }
+      if(pg>150){ ok=false; msg.push(':ik-soat: <b>Ping '+pg+' ms</b> — juda katta. Suhbatda gaplar ustma-ust tushadi. Routerga yaqinlashing yoki kabel ulang.'); }
+      else if(pg>80){ msg.push(':ik-soat: Ping '+pg+' ms — qoniqarli, lekin Wi-Fi o‘rniga kabel yaxshiroq.'); }
+      if(ok) msg.unshift(':ik-ok: <b>Ulanish yetarli.</b> Tanlangan sozlamalarda dars barqaror o‘tishi kutiladi.');
+      msg.push(':ik-grafik: '+dur+' daqiqalik dars taxminan <b>'+f(gb)+' GB</b> trafik sarflaydi'+(gb>1.5?' — mobil tarifda buni hisobga oling.':'.'));
+      msg.push(':ik-info: '+notes[q('.m11-pl').value]);
+      q('.m11-out').innerHTML=msg.map(function(s){return '<p>'+s+'</p>';}).join('');
+    }
+    [].forEach.call(w.querySelectorAll('select,input'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
+    upd();
+  })();
+  </script>
+
+  <p>Kalkulyatorda bir qiziq qonuniyatni ko‘rasiz: <b>yuklash</b> asosan sizning kamerangizga bog‘liq va ishtirokchilar soni oshganda deyarli o‘zgarmaydi (SFU tufayli!), <b>qabul qilish</b> esa ko‘rinish rejimiga bog‘liq. Uy Internet tariflarida yuklash tezligi odatda yuklab olishdan ancha kam bo‘ladi — shuning uchun «meni ko‘rishmayapti, lekin men hammani ko‘ryapman» holati tez-tez uchraydi.</p>
+
+  <div class="w-match" data-title="Komponent va uning vazifasi"><script type="application/json">
+  [["Kodek","Tasvir va ovozni siqish va tiklash"],["SFU server","Oqimlarni dekodlamasdan kerakli ishtirokchilarga tarqatish"],["MCU server","Barcha oqimlarni bitta mozaika tasvirga birlashtirish"],["WebRTC","Brauzerda o‘rnatishsiz real vaqtli aloqa"],["AEC","Kolonkadan mikrofonga qaytgan aks-sadoni olib tashlash"],["PTZ kamera","Masofadan burilish, egilish va yaqinlashtirish"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 11.1-mavzu"><script type="application/json">
+  [{"s":"Ko‘p ishtirokchili qo‘ng‘iroqda P2P arxitektura eng tejamkor yechim hisoblanadi.","a":false,"e":"P2P da har bir ishtirokchi har kimga alohida oqim yuboradi — yuklash kanali tez to‘lib qoladi. Ko‘p ishtirokchida SFU yoki MCU ishlatiladi."},
+   {"s":"Kodek tasvirni siqmasa, HD video oqimini oddiy uy Internetida uzatish deyarli imkonsiz bo‘lardi.","a":true,"e":"Siqilmagan Full HD video sekundiga taxminan 1,5 Gbit/s (minglab megabit) ni tashkil etadi; kodek uni bir necha megabitgacha kamaytiradi."},
+   {"s":"Google Meet brauzerda ishlashi WebRTC texnologiyasi bilan bog‘liq.","a":true,"e":"WebRTC brauzerga kamera, mikrofon va real vaqtli uzatish imkonini beradi."},
+   {"s":"Videoqo‘ng‘iroq sifati faqat yuklab olish (download) tezligiga bog‘liq.","a":false,"e":"Sizni boshqalar qanday ko‘rishi yuklash (upload) tezligiga, umumiy qulaylik esa kechikish va jitterga ham bog‘liq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qurilmalar vazifasi" data-sub="11.2-mavzu">
+  <h2>Veb-kamera, mikrofon, monitor, naushnik va boshqa qurilmalarning videomuloqotdagi vazifalari yoritiladi</h2>
+  <p class="lead-p">Eng qimmat platforma ham yomon mikrofonni «qutqara olmaydi». Tajribali muhandislar aytadi: videomuloqotda tinglovchilar xira tasvirga chidaydi, lekin yomon ovozga chidamaydi. Shuning uchun qurilmalarni «qutidan chiqarib», ularning videomuloqotdagi rolini birma-bir ko‘ramiz.</p>
+
+  <div class="table-wrap"><div class="cap">11.3-jadval. Videomuloqot qurilmalari va ularning asosiy parametrlari</div>
+  <table><thead><tr><th>Qurilma</th><th>Vazifasi</th><th>Nimaga qarab tanlanadi</th><th>Amaliy maslahat</th></tr></thead><tbody>
+    <tr><td><b>Veb-kamera</b></td><td>Ishtirokchi tasvirini yig‘ish</td><td>ruxsat (720p/1080p/4K), kadr chastotasi (30/60 fps), ko‘rish burchagi, avtofokus, kam yorug‘likda ishlashi</td><td>Ko‘z darajasida, yuzdan 50–80 sm uzoqda joylashtiring</td></tr>
+    <tr><td><b>Mikrofon</b></td><td>Nutqni yig‘ish</td><td>yo‘nalganlik diagrammasi (kardioid, har tomonlama), sezgirlik, ulanish (USB, 3,5 mm)</td><td>Og‘izga yaqin bo‘lgani sari shovqin nisbatan kamayadi</td></tr>
+    <tr><td><b>Naushnik / garnitura</b></td><td>Suhbatdoshni eshitish, aks-sadoni yo‘qotish</td><td>yopiq yoki ochiq tur, simli yoki Bluetooth, mikrofon borligi</td><td>Naushnik — aks-sadoga qarshi eng oddiy va ishonchli chora</td></tr>
+    <tr><td><b>Kolonka / spikerfon</b></td><td>Xonadagi hammaga ovoz eshittirish</td><td>quvvat, AEC borligi, mikrofon massivi</td><td>Zal uchun aks-sado bekor qilinadigan spikerfon tanlanadi</td></tr>
+    <tr><td><b>Monitor</b></td><td>Ishtirokchilar va materialni ko‘rish</td><td>diagonal, ruxsat, ikkinchi monitor imkoniyati</td><td>Bir ekranda suhbatdoshlar, ikkinchisida taqdimot — qulay</td></tr>
+    <tr><td><b>Yoritish</b></td><td>Yuzni tekis yoritish</td><td>halqa lampa, LED panel, rang harorati</td><td>Asosiy yorug‘lik yuzga oldindan tushsin, deraza orqada bo‘lmasin</td></tr>
+    <tr><td><b>Hujjat kamerasi</b></td><td>Daftar, chizma yoki detalni ko‘rsatish</td><td>ruxsat, shtativ, yoritgich</td><td>Matematika va chizmachilik darslarida juda qo‘l keladi</td></tr>
+  </tbody></table></div>
+
+  <h3>Mikrofonning yo‘nalganligi</h3>
+  <p>Mikrofonlar ovozni turli yo‘nalishdan turlicha qabul qiladi. <b>Har tomonlama</b> (omnidirectional) mikrofon xonadagi barcha tovushni teng yozadi — stol atrofidagi yig‘ilish uchun qulay, lekin shovqinli joyda yomon. <b>Kardioid</b> (yurak shaklidagi diagramma) mikrofon asosan old tomondagi ovozni oladi, orqadan keladigan tovushni susaytiradi — uyda yoki yotoqxonada ishlash uchun eng yaxshi tanlov.</p>
+  <figure class="fig">
+    <svg class="m11-svg" viewBox="0 0 620 200" role="img" aria-label="Mikrofon yo‘nalganlik diagrammalari">
+      <g transform="translate(150,100)">
+        <circle r="70" fill="rgba(96,165,250,.15)" stroke="#60A5FA" stroke-width="2.5"/>
+        <circle r="7" fill="#A78BFA"/>
+        <text class="t" y="92" text-anchor="middle" font-size="13">Har tomonlama</text>
+      </g>
+      <g transform="translate(450,100)">
+        <path d="M0 -70 C 55 -70 80 -25 70 10 C 60 50 25 62 0 30 C -25 62 -60 50 -70 10 C -80 -25 -55 -70 0 -70 Z" fill="rgba(52,211,153,.15)" stroke="#34D399" stroke-width="2.5"/>
+        <circle r="7" fill="#A78BFA"/>
+        <text class="m" y="-78" text-anchor="middle" font-size="11">old tomon (spiker)</text>
+        <text class="t" y="92" text-anchor="middle" font-size="13">Kardioid</text>
+      </g>
+    </svg>
+    <figcaption><b>11.2-rasm.</b> Mikrofon yo‘nalganligi: har tomonlama va kardioid diagrammalar (yuqori — mikrofonning old tomoni)</figcaption>
+  </figure>
+
+  <h3>Aks-sado qayerdan paydo bo‘ladi?</h3>
+  <p>Siz kolonkadan ustozning ovozini eshityapsiz. Bu ovoz xonaga tarqaladi, mikrofoningizga tushadi va… ustozga qaytib boradi. U o‘z ovozini yarim soniya kechikish bilan eshitadi — bu <b>akustik aks-sado</b>. Platformalarda aks-sadoni bekor qiluvchi algoritm (AEC) bor, lekin kolonka baland bo‘lsa yoki xona «jarangdor» bo‘lsa, u to‘liq ishlamaydi. Eng ishonchli yechim — <b>naushnik</b>.</p>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Bitta xonada ikki kishi bir darsga ikkita qurilmadan ovozi yoqilgan holda kirsa, qattiq «chiyillash» (akustik teskari aloqa) paydo bo‘ladi. Bir xonada — bitta faol mikrofon va bitta kolonka qoidasi.</p></div>
+
+  <h3>Simulyator: onlayn ish joyi studiyasi</h3>
+  <p>Quyida yotoqxona xonasidagi ish joyini sozlaysiz. Har bir parametrni o‘zgartirib, kadr qanday o‘zgarishini va «sifat ko‘rsatkichi» qanday o‘sishini kuzating. Maqsad — kamida <b>85 ball</b> va qizil ogohlantirishlarsiz natija.</p>
+
+  <div class="card" id="m11-st">
+    <style>
+      #m11-st .m11-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+      @media (max-width:700px){#m11-st .m11-w{grid-template-columns:1fr}}
+      #m11-st svg{width:100%;height:auto;display:block;border-radius:12px}
+      #m11-st label{display:block;font-size:.85rem;color:var(--muted);margin:8px 0 3px}
+      #m11-st select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m11-st .m11-sc{font:800 2rem var(--f-mono);color:var(--accent)}
+      #m11-st .m11-meter{height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin:4px 0 10px}
+      #m11-st .m11-meter i{display:block;height:100%;transition:width .35s}
+      #m11-st ul{margin:.2rem 0 0;padding-left:1.1rem;font-size:.9rem}
+      #m11-st li{margin:.2rem 0}
+    </style>
+    <h4 style="margin-top:0">:ik-kamera: Kadr va ovoz test-drayvi</h4>
+    <div class="m11-w">
+      <div>
+        <svg viewBox="0 0 320 200" aria-label="Kamera kadri">
+          <rect class="m11-bg" x="0" y="0" width="320" height="200" fill="#3b3456"/>
+          <g class="m11-room"><rect x="20" y="30" width="60" height="80" fill="#6b5b3e" opacity=".6"/><rect x="230" y="20" width="70" height="50" fill="#8a6f4a" opacity=".6"/><rect x="250" y="120" width="50" height="60" fill="#5a4a7a" opacity=".6"/></g>
+          <rect class="m11-win" x="110" y="10" width="100" height="70" fill="#fdf6d8" opacity="0"/>
+          <g class="m11-face"><ellipse cx="160" cy="185" rx="80" ry="45" fill="#4c5b8a"/><circle class="m11-head" cx="160" cy="105" r="42" fill="#e0b48c"/></g>
+          <text class="m11-tag" x="10" y="192" font-size="11" fill="#fff" font-family="monospace"></text>
+        </svg>
+        <div style="margin-top:10px"><span>Sifat ko‘rsatkichi:</span> <span class="m11-sc">0</span><span style="color:var(--muted)">/100</span></div>
+        <div>Tasvir<div class="m11-meter"><i class="m11-mv"></i></div>Ovoz<div class="m11-meter"><i class="m11-ma"></i></div></div>
+      </div>
+      <div>
+        <label>Asosiy yorug‘lik manbai</label><select class="m11-l"><option value="back">deraza kamera ortida emas, mening orqamda</option><option value="top" selected>faqat shiftdagi chiroq</option><option value="front">deraza yoki lampa yuzimga oldindan</option></select>
+        <label>Kamera balandligi</label><select class="m11-h"><option value="low" selected>noutbuk stolda — kamera pastdan</option><option value="eye">ko‘z darajasida (noutbuk tagiga kitoblar)</option><option value="high">juda baland, tepadan pastga</option></select>
+        <label>Fon</label><select class="m11-b"><option value="mess" selected>tartibsiz xona, kiyimlar</option><option value="blur">virtual fon / xiralashtirish</option><option value="clean">toza devor yoki javon</option></select>
+        <label>Ovoz chiqishi</label><select class="m11-o"><option value="spk" selected>noutbuk kolonkasi</option><option value="hp">naushnik</option></select>
+        <label>Mikrofon</label><select class="m11-m"><option value="int" selected>noutbuk ichki mikrofoni</option><option value="head">garnitura mikrofoni</option><option value="usb">USB kardioid mikrofon (20–30 sm)</option></select>
+        <label>Shovqinni bostirish (dastur sozlamasi)</label><select class="m11-ns"><option value="off" selected>o‘chiq</option><option value="on">yoqilgan</option></select>
+      </div>
+    </div>
+    <ul class="m11-adv"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-st'); if(!w) return;
+    function v(c){ return w.querySelector(c).value; }
+    function upd(){
+      var L=v('.m11-l'), H=v('.m11-h'), B=v('.m11-b'), O=v('.m11-o'), M=v('.m11-m'), NS=v('.m11-ns');
+      var vid=0, aud=0, adv=[];
+      var head=w.querySelector('.m11-head'), win=w.querySelector('.m11-win'), face=w.querySelector('.m11-face'), bg=w.querySelector('.m11-bg'), room=w.querySelector('.m11-room');
+      if(L==='front'){ vid+=40; head.setAttribute('fill','#f1c9a1'); win.setAttribute('opacity','0'); bg.setAttribute('fill','#5a5280'); }
+      else if(L==='top'){ vid+=22; head.setAttribute('fill','#b98d68'); win.setAttribute('opacity','0'); bg.setAttribute('fill','#3b3456'); adv.push(':ik-ogoh: Faqat shift chirog‘i ko‘z ostiga soya tushiradi. Oldingizga stol lampasi yoki halqa lampa qo‘ying.'); }
+      else { vid+=5; head.setAttribute('fill','#2a2233'); win.setAttribute('opacity','1'); bg.setAttribute('fill','#6d6496'); adv.push(':ik-xato: Kontrjur: deraza orqangizda — kamera yorug‘ fonga moslashib, yuzingizni qoraytirib yuboradi. Derazaga qarab o‘tiring yoki pardani yoping.'); }
+      var dy=0;
+      if(H==='eye'){ vid+=30; }
+      else if(H==='low'){ vid+=10; dy=-28; adv.push(':ik-ogoh: Kamera pastda: tomosha qiluvchilar iyagingiz va shiftni ko‘radi. Noutbukni 10–15 sm ko‘taring.'); }
+      else { vid+=12; dy=30; adv.push(':ik-ogoh: Kamera juda baland: yuz kichrayib, «tepadan qarash» effekti paydo bo‘ladi.'); }
+      face.setAttribute('transform','translate(0,'+dy+')');
+      if(B==='clean'){ vid+=30; room.setAttribute('opacity','0'); }
+      else if(B==='blur'){ vid+=24; room.setAttribute('opacity','.25'); adv.push(':ik-info: Virtual fon protsessorni yuklaydi va soch, qo‘l chetlarida «xatolik» beradi. Toza haqiqiy fon yaxshiroq.'); }
+      else { vid+=8; room.setAttribute('opacity','1'); adv.push(':ik-ogoh: Tartibsiz fon diqqatni chalg‘itadi va shaxsiy hayotingizni ko‘rsatadi.'); }
+      if(O==='hp'){ aud+=35; } else { aud+=M==='head'?28:10; if(M!=='head') adv.push(':ik-xato: Kolonka + ochiq mikrofon = aks-sado xavfi. Naushnik taqing.'); }
+      if(M==='usb'){ aud+=40; } else if(M==='head'){ aud+=36; } else { aud+=18; adv.push(':ik-ogoh: Ichki mikrofon klaviatura va ventilyator shovqinini ham yozadi.'); }
+      if(NS==='on'){ aud+=25; } else { aud+=8; adv.push(':ik-info: Yotoqxonada shovqin ko‘p — dasturdagi shovqinni bostirishni yoqing.'); }
+      vid=Math.min(100,vid); aud=Math.min(100,aud);
+      var sc=Math.round((vid+aud)/2);
+      w.querySelector('.m11-sc').textContent=sc;
+      var mv=w.querySelector('.m11-mv'), ma=w.querySelector('.m11-ma');
+      mv.style.width=vid+'%'; ma.style.width=aud+'%';
+      mv.style.background=vid>=85?'var(--ok)':(vid>=60?'var(--warn)':'var(--bad)');
+      ma.style.background=aud>=85?'var(--ok)':(aud>=60?'var(--warn)':'var(--bad)');
+      w.querySelector('.m11-tag').textContent='720p · '+(L==='back'?'kontrjur':'OK')+' · '+sc+'/100';
+      if(sc>=85 && !adv.some(function(a){return a.indexOf('xato')>=0;})) adv.unshift(':ik-kubok: <b>Ajoyib!</b> Bunday ish joyida siz professional ko‘rinasiz va aniq eshitilasiz. <span class="xp">+20 XP</span>');
+      w.querySelector('.m11-adv').innerHTML=adv.map(function(a){return '<li>'+a+'</li>';}).join('');
+    }
+    [].forEach.call(w.querySelectorAll('select'),function(s){ s.addEventListener('change',upd); });
+    upd();
+  })();
+  </script>
+
+  <h3>Yoritish: uch nuqtali sxema</h3>
+  <p>Televideniye va blogerlar foydalanadigan klassik sxema videodarsda ham ishlaydi. <b>Asosiy yorug‘lik</b> (key light) yuzga oldindan va biroz yon tomondan tushadi; <b>to‘ldiruvchi yorug‘lik</b> (fill light) qarama-qarshi tomondagi soyani yumshatadi; <b>orqa yorug‘lik</b> (back light) sizni fondan «ajratib» turadi. Uy sharoitida ikkitasi — deraza oldida o‘tirish va stol lampasi — ko‘pincha yetarli.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Yomon ish joyi</h4><ul><li>deraza orqada, yuz qorong‘i</li><li>noutbuk tizzada, kamera pastdan</li><li>kolonka baland, naushnik yo‘q</li><li>Wi-Fi routerdan ikki xona narida</li><li>orqada televizor yoqilgan</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Yaxshi ish joyi</h4><ul><li>yorug‘lik yuzga oldindan</li><li>kamera ko‘z darajasida</li><li>garnitura yoki naushnik + yaxshi mikrofon</li><li>kabel yoki routerga yaqin joy</li><li>toza fon, sokin xona</li></ul></div>
+  </div>
+
+  <div class="w-quiz" data-title="Qurilmalarni tanlash"><script type="application/json">
+  [{"q":"Yotoqxonada uchta talaba yashaydi va hammasi bir vaqtda onlayn darsda. Qaysi mikrofon eng mos?","o":["Kardioid garnitura yoki kardioid USB mikrofon","Har tomonlama stol mikrofoni","Noutbukning ichki mikrofoni","Spikerfon"],"a":0,"e":"Kardioid mikrofon asosan old tomondagi (sizning) ovozingizni oladi, qo‘shnilarning ovozini susaytiradi."},
+   {"q":"Ustoz «o‘z ovozimni qaytib eshityapman» deyapti. Talabada nima muammo bo‘lishi mumkin?","o":["Talaba kolonkadan tinglayapti va mikrofoni ochiq","Talabaning kamerasi o‘chiq","Talabaning Interneti tez","Talaba galereya rejimida"],"a":0,"e":"Kolonka ovozi mikrofonga qaytib, aks-sado hosil qiladi. Naushnik yoki mikrofonni o‘chirish yordam beradi."},
+   {"q":"Kadrda yuzingiz qorong‘i, fon esa juda yorug‘. Sabab?","o":["Yorug‘lik manbai (deraza) orqangizda","Kamera ruxsati past","Mikrofon sezgirligi past","Kodek noto‘g‘ri"],"a":0,"e":"Kontrjur: kamera yorug‘ fonga ekspozitsiyani moslaydi va yuz qorayadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Masofaviy ta’limda" data-sub="11.3-mavzu">
+  <h2>Masofaviy ta’lim va ish jarayonida videokonferensiya vositalaridan foydalanish xususiyatlari ko‘rib chiqiladi</h2>
+  <p class="lead-p">Karantin yillarida minglab o‘qituvchi va talabalar videokonferensiyani «tezkor kurs»da o‘rgandi. Bugun u ta’limning doimiy vositasiga aylandi: masofaviy ma’ruzalar, xorijlik mehmon professor, onlayn himoya, kafedra yig‘ilishi, ish suhbati. Har bir holatning o‘z texnik talablari bor.</p>
+
+  <h3>Uch asosiy format</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-uy:</div><h4>To‘liq onlayn</h4><p>Hamma o‘z uyidan. Asosiy talab: har bir ishtirokchining shaxsiy ish joyi (kamera, garnitura, barqaror Internet).</p></div>
+    <div class="feature"><div class="ic">:ik-bino:</div><h4>Zal tizimi (room)</h4><p>Bir xonada bir guruh — boshqa shahardagi guruh bilan. Talab: keng burchakli yoki PTZ kamera, mikrofon massivi, katta ekran.</p></div>
+    <div class="feature"><div class="ic">:ik-odamlar:</div><h4>Gibrid</h4><p>Auditoriyada talabalar + uydan qatnashuvchilar. Eng murakkab: ikkala guruh ham bir-birini ko‘rishi va eshitishi kerak.</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg class="m11-svg" viewBox="0 0 720 250" role="img" aria-label="Gibrid auditoriya sxemasi">
+      <rect x="20" y="20" width="440" height="210" rx="14" fill="rgba(167,139,250,.07)" stroke="#A78BFA" stroke-dasharray="6 4"/>
+      <text class="m" x="30" y="40" font-size="12">Auditoriya</text>
+      <g font-size="12" text-anchor="middle">
+        <rect x="160" y="34" width="160" height="30" rx="6" fill="rgba(96,165,250,.2)" stroke="#60A5FA"/><text class="t" x="240" y="54">Interaktiv panel / ekran</text>
+        <rect x="216" y="70" width="48" height="20" rx="5" fill="rgba(52,211,153,.25)" stroke="#34D399"/><text class="t" x="240" y="84" font-size="10.5">PTZ kamera</text>
+        <circle cx="120" cy="110" r="15" fill="rgba(251,146,60,.25)" stroke="#FB923C"/><text class="t" x="120" y="140">O‘qituvchi</text><text class="m" x="120" y="154" font-size="10.5">petlichka mikrofon</text>
+        <g fill="rgba(255,255,255,.12)" style="stroke:var(--line-2)"><rect x="180" y="150" width="40" height="22" rx="4"/><rect x="230" y="150" width="40" height="22" rx="4"/><rect x="280" y="150" width="40" height="22" rx="4"/><rect x="180" y="185" width="40" height="22" rx="4"/><rect x="230" y="185" width="40" height="22" rx="4"/><rect x="280" y="185" width="40" height="22" rx="4"/></g>
+        <circle cx="250" cy="125" r="9" fill="rgba(52,211,153,.3)" stroke="#34D399"/><text class="m" x="352" y="129" font-size="10.5">shift mikrofoni</text>
+        <rect x="380" y="100" width="60" height="40" rx="6" fill="rgba(255,255,255,.08)" style="stroke:var(--line-2)"/><text class="t" x="410" y="118" font-size="10.5">Kompyuter</text><text class="m" x="410" y="132" font-size="10">(kodek)</text>
+        <rect x="380" y="180" width="60" height="30" rx="6" fill="rgba(255,255,255,.08)" style="stroke:var(--line-2)"/><text class="t" x="410" y="199" font-size="10.5">Kolonkalar</text>
+      </g>
+      <path d="M440 120 H520" stroke="#60A5FA" stroke-width="3"/>
+      <g font-size="12" text-anchor="middle">
+        <ellipse cx="580" cy="120" rx="58" ry="36" fill="rgba(52,211,153,.12)" stroke="#34D399"/><text class="t" x="580" y="117">Bulut</text><text class="m" x="580" y="133" font-size="10.5">(SFU server)</text>
+        <rect x="650" y="40" width="60" height="34" rx="6" fill="rgba(167,139,250,.15)" stroke="#A78BFA"/><text class="t" x="680" y="61" font-size="10.5">Talaba 1</text>
+        <rect x="650" y="104" width="60" height="34" rx="6" fill="rgba(167,139,250,.15)" stroke="#A78BFA"/><text class="t" x="680" y="125" font-size="10.5">Talaba 2</text>
+        <rect x="650" y="168" width="60" height="34" rx="6" fill="rgba(167,139,250,.15)" stroke="#A78BFA"/><text class="t" x="680" y="189" font-size="10.5">Talaba N</text>
+      </g>
+      <path class="ln" d="M636 110 L650 60 M638 120 H650 M636 130 L650 185" stroke-width="2"/>
+    </svg>
+    <figcaption><b>11.3-rasm.</b> Gibrid auditoriya: kamera, mikrofonlar va ekran bitta kompyuter orqali bulutdagi serverga ulangan</figcaption>
+  </figure>
+
+  <h3>Gibrid darsning texnik «tuzoqlari»</h3>
+  <div class="table-wrap"><div class="cap">11.4-jadval. Gibrid formatdagi tipik muammolar va yechimlar</div>
+  <table><thead><tr><th>Muammo</th><th>Sababi</th><th>Texnik yechim</th></tr></thead><tbody>
+    <tr><td>Masofadagi talabalar auditoriyadagi savollarni eshitmaydi</td><td>Mikrofon faqat o‘qituvchida</td><td>Shift yoki stol mikrofonlari, qo‘l mikrofoni yoki o‘qituvchi savolni takrorlaydi</td></tr>
+    <tr><td>Doska yozuvlari ko‘rinmaydi</td><td>Kamera o‘qituvchiga qaratilgan, doska yaltiraydi</td><td>Interaktiv panel yoki hujjat kamerasi, yozuvni ekran namoyishi orqali berish</td></tr>
+    <tr><td>Auditoriyada «chiyillash»</td><td>Zal kolonkasi va mikrofon bir-biriga yaqin</td><td>AEC li spikerfon yoki audio protsessor, kolonkani mikrofondan uzoqlashtirish</td></tr>
+    <tr><td>O‘qituvchi masofadagilarni «unutadi»</td><td>Ularning ekrani o‘qituvchining orqasida</td><td>Masofadagilar oynasini auditoriya oxiridagi ekranga ham chiqarish</td></tr>
+    <tr><td>Ovoz va tasvir mos kelmaydi</td><td>Tashqi audio qurilma kechikishi</td><td>Platformaning audio sozlamasida bitta qurilmani tanlash, kabelli ulanish</td></tr>
+  </tbody></table></div>
+
+  <h3>Tashkiliy va xavfsizlik xususiyatlari</h3>
+  <p>Videokonferensiya — texnika va madaniyat aralashmasi. Platformalardagi rollar (tashkilotchi, hamtashkilotchi, ishtirokchi), kutish zali, parol, yozib olish, kichik guruhlar xonalari (breakout rooms), so‘rovnomalar va «qo‘l ko‘tarish» funksiyalari darsni boshqariladigan qiladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: Xavfsizlik</h4><ul><li>havolani ijtimoiy tarmoqda ommaviy tarqatmang</li><li>parol va kutish zalidan foydalaning</li><li>ekran namoyishi huquqini faqat tashkilotchiga bering</li><li>dars yozib olinayotganini ishtirokchilarga oldindan ayting</li><li>ilovani rasmiy manbadan o‘rnating va yangilab turing</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-odamlar: Odob (netiket)</h4><ul><li>gapirmayotganda mikrofonni o‘chiring</li><li>ismingizni to‘liq va to‘g‘ri yozing</li><li>savolni chatda yoki «qo‘l ko‘tarib» bering</li><li>yo‘l-yo‘lakay yoki ovqatlanib qatnashmang</li><li>kamera talab qilinsa — yoqing, sababli bo‘lsa — ogohlantiring</li></ul></div>
+  </div>
+
+  <div class="w-order" data-title="Onlayn darsga texnik tayyorgarlik tartibi" data-desc="Bosqichlarni to‘g‘ri ketma-ketlikka keltiring."><script type="application/json">
+  ["Qurilmani quvvatga ulash va keraksiz dasturlarni yopish","Internet tezligi va pingni tekshirish","Platforma ilovasini yangilash va hisobga kirish","Kamera, mikrofon va naushnikni sozlamalarda tanlab sinash","Yoritish, kamera balandligi va fonni to‘g‘rilash","Taqdimot va ekran namoyishini oldindan sinash","Darsga 5–10 daqiqa oldin kirish va mikrofonni o‘chirib kutish"]
+  </script></div>
+
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Onlayn himoya</b>Kurs ishini himoya qilishda ekran namoyishi va taqdimot oldindan sinalmagan bo‘lsa, qimmatli daqiqalar texnikaga ketadi.</div>
+    <div><span class="e">:ik-globus:</span><b>Xorijlik professor</b>Hamkor universitet ma’ruzasi gibrid formatda: auditoriya kamerasi va mikrofoni hal qiluvchi.</div>
+    <div><span class="e">:ik-sumka:</span><b>Ish suhbati</b>Ko‘plab kompaniyalar birinchi suhbatni onlayn o‘tkazadi — yaxshi ovoz va yorug‘lik birinchi taassurotning bir qismi.</div>
+  </div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 11.3-mavzu"><script type="application/json">
+  [{"s":"Gibrid darsda faqat o‘qituvchiga mikrofon taqish yetarli.","a":false,"e":"Masofadagilar auditoriyadagi talabalarning savollarini ham eshitishi kerak — zal mikrofonlari yoki savolni takrorlash zarur."},
+   {"s":"Kutish zali (waiting room) begona odamlarning darsga kirishini oldini olishga yordam beradi.","a":true,"e":"Tashkilotchi har bir ishtirokchini tekshirib kiritadi."},
+   {"s":"Darsni yozib olishdan oldin ishtirokchilarni ogohlantirish shart emas.","a":false,"e":"Yozib olish ishtirokchilarning tasviri va ovoziga tegishli — ular oldindan xabardor bo‘lishi kerak; platformalar ham buni ekranda ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur yoki harakat</th><th>Aslida</th></tr></thead><tbody>
+    <tr><td>«Internet tez, demak qo‘ng‘iroq yaxshi bo‘ladi»</td><td>Yuklash tezligi, ping va jitter ham muhim. Wi-Fi’da qo‘shnilar tarmog‘i bilan to‘qnashuv ham sifatni tushiradi.</td></tr>
+    <tr><td>«4K kamera olsam, hammasi zo‘r ko‘rinadi»</td><td>Platforma oqimni baribir 720p yoki 1080p gacha siqadi. Yorug‘lik va kamera joylashuvi ruxsatdan muhimroq.</td></tr>
+    <tr><td>«Virtual fon har doim yaxshi»</td><td>Protsessorni yuklaydi, chetlarda «artefakt» beradi; kuchsiz noutbukda tasvir qotadi.</td></tr>
+    <tr><td>Kolonka orqali tinglab, mikrofonni ochiq qoldirish</td><td>Aks-sadoning asosiy sababi. Naushnik yoki «gapirmaganda mikrofon o‘chiq» qoidasi.</td></tr>
+    <tr><td>Tizim sozlamasida bir qurilma, ilovada boshqa qurilma tanlangan</td><td>Ilova ichidagi audio/video sozlamasida kerakli kamera va mikrofon aniq tanlanishi kerak.</td></tr>
+    <tr><td>Darsga roppa-rosa vaqtida kirish</td><td>Yangilanish, ruxsat so‘rovi, noto‘g‘ri mikrofon — 5–10 daqiqa zaxira qoldiring.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Zanjir: yig‘ish → kodlash → tarmoq → server → dekodlash → namoyish.</li>
+    <li>Ko‘p ishtirokchida SFU: yuklash sizning kamerangizga, qabul esa ko‘rinish rejimiga bog‘liq.</li>
+    <li>Kechikish ≈ 150 ms gacha — tabiiy suhbat; jitter — «uzilib-uzilib» ovoz.</li>
+    <li>Ovoz &gt; tasvir: kardioid mikrofon va naushnik eng foydali sarmoya.</li>
+    <li>Yorug‘lik oldindan, kamera ko‘z darajasida, fon toza.</li>
+    <li>Gibrid darsda auditoriya mikrofonlari va masofadagilar uchun ekran shart.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Telegram videoqo‘ng‘iroq</b>Ikki kishilik qo‘ng‘iroqlar ko‘pincha to‘g‘ridan-to‘g‘ri (P2P) ulanadi — server faqat ulanishga yordam beradi.</div>
+    <div><span class="e">:ik-talaba:</span><b>Onlayn kurslar</b>Yozib olingan dars bilan jonli dars farqi: jonlida kechikish va ovoz sifati hal qiluvchi.</div>
+    <div><span class="e">:ik-bino:</span><b>Davlat idoralari</b>Viloyat va tumanlar bilan videoselektor yig‘ilishlari — zal tizimlari va katta ekranlar.</div>
+  </div>
+  <div class="w-match" data-title="Muammo va uning sababi"><script type="application/json">
+  [["Ovoz uzilib-uzilib eshitiladi","Katta jitter va paket yo‘qolishi"],["Yuz qorong‘i, fon yorug‘","Kontrjur — yorug‘lik orqadan"],["Suhbatdosh o‘z ovozini eshitadi","Kolonka va ochiq mikrofon — aks-sado"],["Sizni ko‘rishmaydi, siz hammani ko‘rasiz","Yuklash (upload) kanali yetmaydi"],["Gaplar ustma-ust tushadi","Katta kechikish (ping)"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"MCU server barcha oqimlarni bitta mozaika tasvirga birlashtiradi.","a":true,"e":"Shuning uchun mijoz bitta oqim qabul qiladi, lekin server kuchli bo‘lishi kerak."},
+   {"s":"Simulcast — kamera tasvirini bir vaqtda bir necha sifatda kodlab yuborish.","a":true,"e":"Server har bir qabul qiluvchiga mos qatlamni tanlaydi."},
+   {"s":"Opus — video kodek.","a":false,"e":"Opus — audio kodek; WebRTC’da majburiy audio kodeklardan biri."},
+   {"s":"Hujjat kamerasi daftar yoki chizmani masofadagi talabalarga ko‘rsatish uchun ishlatiladi.","a":true,"e":"U tepadan pastga qaratilgan kamera bo‘lib, qog‘ozdagi yozuvni aniq ko‘rsatadi."},
+   {"s":"Bir xonada ikki qurilmadan ovozi yoqilgan holda bir qo‘ng‘iroqqa kirish xavfsiz.","a":false,"e":"Akustik teskari aloqa — kuchli chiyillash paydo bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="11-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Videokonferensiya tizimining tarkibiy qismlari to‘g‘ri ko‘rsatilgan javobni toping.","o":["Oxirgi qurilmalar, dasturiy ta’minot va kodeklar, tarmoq, server infratuzilmasi","Faqat kamera va mikrofon","Faqat platforma ilovasi","Monitor, printer, skaner"],"a":0,"e":"Tizim apparat, dasturiy, tarmoq va server qismlarining birligidir."},
+   {"q":"Kodekning asosiy vazifasi nima?","o":["Tasvir va ovozni uzatish uchun siqish va qabul qilganda tiklash","Ishtirokchilarni ro‘yxatdan o‘tkazish","Internet tezligini oshirish","Kamerani zaryadlash"],"a":0,"e":"Koder-dekoder: siqish va tiklash."},
+   {"q":"Server oqimlarni dekodlamasdan, kerakli sifatda boshqa ishtirokchilarga tarqatadi. Bu qaysi arxitektura?","o":["SFU","MCU","P2P","LAN"],"a":0,"e":"Selective Forwarding Unit — tanlab uzatish."},
+   {"q":"Ko‘p ishtirokchili SFU-qo‘ng‘iroqda ishtirokchilar soni oshganda sizning yuklash (upload) sarfingiz qanday o‘zgaradi?","o":["Deyarli o‘zgarmaydi — siz serverga bitta oqim yuborasiz","Ishtirokchilar soniga proporsional oshadi","Ikki baravar kamayadi","Nolga tushadi"],"a":0,"e":"Tarqatishni server bajaradi."},
+   {"q":"ITU-T G.114 tavsiyasiga ko‘ra qulay suhbat uchun bir tomonlama kechikish taxminan qancha bo‘lishi kerak?","o":["150 ms gacha","1 soniyadan ko‘p","5 ms dan kam bo‘lishi shart","Kechikish ahamiyatsiz"],"a":0,"e":"Taxminan 150 ms gacha kechikish suhbatni tabiiy saqlaydi."},
+   {"q":"Shovqinli yotoqxonada ishlash uchun qaysi mikrofon diagrammasi afzal?","o":["Kardioid","Har tomonlama","Ikki tomonlama (sakkizsimon)","Farqi yo‘q"],"a":0,"e":"Kardioid asosan old tomondagi ovozni oladi."},
+   {"q":"Aks-sadoning (echo) eng keng tarqalgan sababi?","o":["Suhbatdosh ovozi kolonkadan chiqib, ochiq mikrofonga qaytadi","Kamera ruxsati past","Ekran yorqinligi yuqori","Kodek eskirgan"],"a":0,"e":"Naushnik bu muammoni deyarli butunlay hal qiladi."},
+   {"q":"Kadrda yuzni tekis yoritish uchun asosiy yorug‘lik qayerda bo‘lishi kerak?","o":["Yuzga oldindan (kamera tomonidan)","Orqada (deraza ortda)","Faqat shiftda","Pastdan, stol ostidan"],"a":0,"e":"Orqadagi yorug‘lik kontrjur beradi, faqat shift — ko‘z ostida soya."},
+   {"q":"Gibrid darsda masofadagi talabalar auditoriyadagi savollarni eshitmayapti. To‘g‘ri yechim?","o":["Auditoriyaga shift yoki stol mikrofonlarini o‘rnatish (yoki savolni takrorlash)","Kamerani 4K ga almashtirish","Proyektor yorqinligini oshirish","Galereya rejimini yoqish"],"a":0,"e":"Muammo ovozni yig‘ishda — qo‘shimcha mikrofonlar kerak."},
+   {"q":"Brauzerda qo‘shimcha dastur o‘rnatmasdan videoqo‘ng‘iroq qilish imkonini beruvchi texnologiya?","o":["WebRTC","FTP","Bluetooth","VGA"],"a":0,"e":"WebRTC — real vaqtli aloqa uchun brauzer API’lari va protokollari to‘plami."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Videokonferensiya tizimi qanday komponentlardan tashkil topadi?</summary><p>Oxirgi qurilmalar (kamera, mikrofon, ekran, akustika, hisoblash qurilmasi), dasturiy ta’minot (mijoz ilovasi yoki brauzer, kodeklar, audio ishlov), tarmoq va server infratuzilmasi (SFU/MCU, signalizatsiya).</p></details>
+    <details class="qa"><summary>Signal zanjiridagi bosqichlarni sanang.</summary><p>Yig‘ish (kamera, mikrofon) → kodlash (siqish) → tarmoq orqali uzatish → serverda tarqatish → dekodlash → ekran va naushnikda namoyish.</p></details>
+    <details class="qa"><summary>P2P, MCU va SFU arxitekturalarini solishtiring.</summary><p>P2P — to‘g‘ridan-to‘g‘ri, kichik guruh uchun; MCU — server oqimlarni bitta tasvirga birlashtiradi, mijozga yengil, serverga og‘ir; SFU — server oqimlarni dekodlamay tarqatadi, masshtablanuvchan va zamonaviy.</p></details>
+    <details class="qa"><summary>Kodek nima? Video va audio kodeklarga misol keltiring.</summary><p>Siqish va tiklash algoritmi. Video: H.264, VP8, VP9, AV1; audio: Opus, G.711, G.722.</p></details>
+    <details class="qa"><summary>Kechikish va jitter nima, ular suhbatga qanday ta’sir qiladi?</summary><p>Kechikish — signal yetib borish vaqti; kattalashsa, gaplar ustma-ust tushadi. Jitter — paketlar kelish vaqtining notekisligi; ovoz uzilib, tasvir sakraydi.</p></details>
+    <details class="qa"><summary>Kardioid va har tomonlama mikrofonning farqi nimada?</summary><p>Kardioid asosan old tomondagi ovozni oladi va orqadagi shovqinni susaytiradi; har tomonlama mikrofon barcha yo‘nalishdan teng qabul qiladi.</p></details>
+    <details class="qa"><summary>Aks-sado qanday paydo bo‘ladi va uni qanday yo‘qotish mumkin?</summary><p>Kolonkadan chiqqan suhbatdosh ovozi mikrofonga qaytadi. Yechim: naushnik, AEC li spikerfon, kolonka balandligini pasaytirish, gapirmaganda mikrofonni o‘chirish.</p></details>
+    <details class="qa"><summary>Onlayn ish joyini yoritish va kamerani joylashtirish qoidalari qanday?</summary><p>Asosiy yorug‘lik yuzga oldindan, orqada deraza bo‘lmasin; kamera ko‘z darajasida, 50–80 sm masofada; fon toza va sokin.</p></details>
+    <details class="qa"><summary>Gibrid formatning asosiy texnik muammolari va yechimlarini ayting.</summary><p>Auditoriya ovozini masofadagilar eshitmasligi (zal mikrofonlari), doska ko‘rinmasligi (interaktiv panel, hujjat kamerasi), aks-sado (AEC, akustik joylashuv), masofadagilarning «ko‘rinmasligi» (qo‘shimcha ekran).</p></details>
+    <details class="qa"><summary>Videokonferensiyada xavfsizlikni ta’minlashning qanday choralari bor?</summary><p>Parol va kutish zali, havolani ommaviy tarqatmaslik, ekran namoyishi huquqini cheklash, shifrlash, ilovani rasmiy manbadan o‘rnatish va yangilash, yozib olish haqida ogohlantirish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Videokonferensiya tizimlari uchun texnik vositalarni tanlash va tashkil etish»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi holat uchun videokonferensiya formatini (onlayn, zal, gibrid) asoslab tanlang.</li>
+    <li>Zarur texnik vositalar ro‘yxatini tuzing: kamera, mikrofon, akustika, ekran, hisoblash qurilmasi, tarmoq; har biri uchun asosiy parametrlarni (ruxsat, diagramma, ulanish turi) ko‘rsating. Aniq model nomi shart emas — talablar muhim.</li>
+    <li>Darsdagi kalkulyator yordamida zarur o‘tkazish qobiliyatini hisoblang va mavjud Internet ulanishi yetarliligini baholang.</li>
+    <li>Joylashuv sxemasini chizing (11.3-rasm uslubida) va tayyorgarlik nazorat varag‘ini (kamida 8 band) tuzing.</li>
+    <li>O‘z qurilmangizda platformalardan birida test qo‘ng‘iroq qilib, kamera va mikrofon sozlamalari ekran rasmlarini ilova qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Kafedra yig‘ilishi: 12 kishi xonada, 3 kishi boshqa shahardan","120 o‘rinli auditoriyada gibrid ma’ruza (20 talaba masofadan)","Uydan ishlaydigan dasturchi uchun shaxsiy onlayn ish joyi","Onlayn repetitor: matematika darslari, daftardagi yechimni ko‘rsatish kerak","Tuman shifoxonasi va viloyat markazi o‘rtasida telemeditsina konsultatsiyasi","Maktab o‘qituvchilari uchun 30 kishilik onlayn malaka oshirish kursi","Xalqaro hamkor universitet professori bilan gibrid seminar","Bank filialida mijozlarga masofaviy konsultatsiya kabinasi","Kichik IT-startapning kunlik 8 kishilik yig‘ilishlari (4 ofisda, 4 uydan)","Magistrlik dissertatsiyasini onlayn himoya qilish zali","Yotoqxonada 3 talaba uchun umumiy onlayn o‘qish xonasi","Hokimlikning tumanlar bilan haftalik videoselektor yig‘ilishi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Format va texnik vositalar to‘g‘ri tanlangan va asoslangan</td><td>2</td></tr>
+    <tr><td>O‘tkazish qobiliyati hisoblangan va ulanish baholangan</td><td>1</td></tr>
+    <tr><td>Joylashuv sxemasi va tayyorgarlik nazorat varag‘i tuzilgan</td><td>1</td></tr>
+    <tr><td>Test qo‘ng‘iroq ekran rasmlari ilova qilingan va izohlangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tizim</b>Videokonferensiya = oxirgi qurilmalar + dasturiy ta’minot + tarmoq + server.</div>
+    <div><b>Kodek</b>Siqmasdan HD videoni uzatib bo‘lmaydi: H.264, VP8/VP9, AV1; audio — Opus.</div>
+    <div><b>SFU</b>Server oqimlarni tarqatadi — yuklash ishtirokchilar soniga deyarli bog‘liq emas.</div>
+    <div><b>Tarmoq</b>Yuklash, yuklab olish, ping va jitter birgalikda baholanadi.</div>
+    <div><b>Ovoz</b>Kardioid mikrofon va naushnik — sifat va aks-sadosizlik kaliti.</div>
+    <div><b>Kadr</b>Yorug‘lik oldindan, kamera ko‘z darajasida, fon toza.</div>
+    <div><b>Gibrid</b>Auditoriya mikrofonlari, kamera va masofadagilar uchun ekran — uchtasi ham kerak.</div>
+    <div><b>Madaniyat</b>Oldindan sinov, parol va kutish zali, gapirmaganda mikrofon o‘chiq.</div>
+  </div>
+</section>

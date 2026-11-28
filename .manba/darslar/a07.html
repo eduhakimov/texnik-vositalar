@@ -1,0 +1,543 @@
+<!--meta
+{
+  "lead": "Yettinchi laboratoriya — <b>«qog‘ozdan raqamga» kuni</b>. Skanerni (yoki MFP ning skaner qismini) Windows’ga ulab, <b>Windows Scan</b>, <b>Windows Fax and Scan</b> va bepul <b>NAPS2</b> dasturlarida hujjat, fotosurat va chizmani raqamlashtirasiz. Brauzerdagi kalkulyatorda <b>DPI, rang rejimi va format</b> fayl hajmini qanday o‘zgartirishini ko‘rasiz, real vaziyatlar uchun to‘g‘ri sozlamani tanlaysiz va ko‘p sahifali PDF ni «yig‘asiz».",
+  "goals": [
+    "skaner turlari (planshetli, ADF li hujjat skaneri, MFP, portativ) va ularning asosiy parametrlarini tushuntira olasiz",
+    "skanerni Windows 10/11 da tekshirib, Windows Scan, Windows Fax and Scan va NAPS2 da skanerlash jarayonini bajara olasiz",
+    "vazifaga qarab ruxsat (DPI), rang rejimi va fayl formatini asosli tanlay olasiz",
+    "skan fayli hajmini piksel o‘lchami va rang chuqurligi orqali hisoblay olasiz",
+    "ko‘p sahifali hujjatni tartiblab, burib, bo‘sh sahifalardan tozalab, qidiriladigan PDF ga aylantira olasiz",
+    "raqamli fayllarni tushunarli nomlash va arxivlash qoidalarini qo‘llay olasiz"
+  ],
+  "z": "Qog‘oz kirdi — PDF chiqdi",
+  "pyto": "Laboratoriya qoidasi: <b>skanerlashdan oldin maqsadni ayting</b>. «Bu fayl nima uchun kerak — o‘qish, OCR, chop etish yoki arxiv?» Javob DPI ni, rang rejimini va formatni o‘zi tanlab beradi. Hamma narsani «eng yuqori sifatda» skanerlash — eng ko‘p uchraydigan xato."
+}
+-->
+<div class="hook"><b class="q">Nega bir betlik ariza skani 26 MB bo‘lib, Telegram’da ham, portalda ham yuklanmaydi?</b><p>Guruhdoshingiz dekanatdan olgan ma’lumotnomani skanerladi: «sifati zo‘r bo‘lsin» deb 600 dpi, rangli, BMP formatini tanladi. Natija — 100 MB dan katta fayl. Keyin uni qayta 300 dpi da saqladi — baribir 26 MB. Holbuki xuddi shu hujjat <b>to‘g‘ri sozlama</b> bilan 200–400 KB li, o‘qilishi aniq PDF bo‘lishi mumkin edi. Bugun siz bu raqamlar qayerdan kelishini hisoblab, har bir vazifa uchun «oltin o‘rta»ni topishni o‘rganasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Skaner (scanner / сканер)","d":"Qog‘oz hujjat, fotosurat yoki plyonkadagi tasvirni yorug‘lik sensori yordamida o‘qib, raqamli rasmga aylantiruvchi kiritish qurilmasi."},
+   {"t":"Planshetli skaner (flatbed)","d":"Hujjat shisha ustiga yuzi pastga qo‘yiladi, sensor karetkasi uning ostidan o‘tadi. Kitob, foto, qalin hujjatlar uchun qulay."},
+   {"t":"ADF (Automatic Document Feeder)","d":"Avtomatik hujjat uzatgich: varaqlar to‘plamini birin-ketin o‘zi tortib skanerlaydi. Ko‘p sahifali hujjatlar uchun."},
+   {"t":"Dupleks skanerlash","d":"Varaqning ikkala tomonini bitta o‘tishda (yoki avtomatik aylantirib) skanerlash. Natijada har bir varaq — 2 sahifa."},
+   {"t":"Optik ruxsat (DPI / PPI)","d":"Bir dyuym (2,54 sm) uzunlikda sensor o‘qiydigan nuqtalar soni. 300 dpi — A4 varaq kengligi bo‘yicha taxminan 2480 piksel. «Interpolyatsiya qilingan» ruxsat — dastur «chizib qo‘shgan» nuqtalar, haqiqiy aniqlik emas."},
+   {"t":"Rang rejimi va chuqurligi","d":"Qora-oq — 1 bit/piksel, kulrang — 8 bit (256 daraja), rangli — 24 bit (har bir R, G, B kanalga 8 bit)."},
+   {"t":"OCR (Optical Character Recognition)","d":"Optik belgilarni tanish: rasmdagi harflarni tahrirlanadigan va qidiriladigan matnga aylantirish."},
+   {"t":"Qidiriladigan PDF (searchable PDF)","d":"Sahifa rasmi ustiga ko‘rinmas matn qatlami qo‘yilgan PDF: ko‘rinishi skan, lekin Ctrl+F bilan qidirish va matnni nusxalash mumkin."},
+   {"t":"WIA va TWAIN","d":"Dasturlarning skaner bilan «gaplashish» standartlari (drayver interfeyslari). Windows’ning o‘z vositalari WIA dan, ko‘plab professional dasturlar TWAIN dan foydalanadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Skan fayli — bu oddiy raqamli rasm. Uning hajmi uchta narsaga bog‘liq: <b>piksellar soni</b> (qog‘oz o‘lchami × DPI), <b>har bir pikselga ketadigan bitlar</b> (rang rejimi) va <b>siqish usuli</b> (format). Formula:</p>
+  <div class="callout def"><span class="ct">Asosiy formula</span><p>Kenglik (px) = kenglik (mm) ÷ 25,4 × DPI; Balandlik (px) = balandlik (mm) ÷ 25,4 × DPI.<br><b>Siqilmagan hajm (bayt) = kenglik (px) × balandlik (px) × bit ÷ 8.</b><br>Masalan, A4 (210×297 mm), 300 dpi, rangli: 2480 × 3508 × 24 ÷ 8 ≈ 26,1 MB. DPI ikki baravar oshsa, hajm <b>to‘rt</b> baravar oshadi.</p></div>
+  <div class="table-wrap"><div class="cap">7.1-jadval. Vazifa → tavsiya etiladigan sozlamalar (amaliy tajriba bo‘yicha)</div>
+  <table><thead><tr><th>Vazifa</th><th>DPI</th><th>Rang rejimi</th><th>Format</th></tr></thead><tbody>
+    <tr><td>Matnli hujjatni ekranda o‘qish, e-pochta</td><td>150–200</td><td>kulrang yoki qora-oq</td><td>PDF</td></tr>
+    <tr><td>OCR (matnni tanish)</td><td>300</td><td>kulrang yoki qora-oq</td><td>qidiriladigan PDF</td></tr>
+    <tr><td>Muhr, imzo va rangli blankali rasmiy hujjat</td><td>200–300</td><td>rangli</td><td>PDF yoki JPEG</td></tr>
+    <tr><td>Chizma, sxema (qora chiziqlar)</td><td>300–600</td><td>qora-oq</td><td>PDF yoki TIFF</td></tr>
+    <tr><td>Fotosurat arxivi, keyin kattalashtirish</td><td>600 (kichik foto uchun yuqoriroq)</td><td>rangli</td><td>TIFF yoki PNG (siqishda sifat yo‘qolmaydi)</td></tr>
+    <tr><td>Fotoni ijtimoiy tarmoqqa joylash</td><td>300</td><td>rangli</td><td>JPEG</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Formatlar haqida qisqacha</span><p><b>BMP</b> — siqilmagan, juda katta. <b>TIFF</b> — arxiv formati, siqilmagan yoki sifat yo‘qotmasdan siqilgan, ko‘p sahifali bo‘la oladi. <b>PNG</b> — sifat yo‘qotmasdan siqadi. <b>JPEG</b> — sifat hisobiga kuchli siqadi, 1 bitli qora-oq rejimni qo‘llamaydi. <b>PDF</b> — hujjat konteyneri: ichida JPEG yoki qora-oq uchun maxsus siqilgan rasm bo‘ladi, ko‘p sahifali va OCR matn qatlamini saqlay oladi.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"DPI ni 300 dan 600 ga oshirsak, siqilmagan fayl hajmi 2 baravar oshadi.","a":false,"e":"Piksellar kenglik bo‘yicha ham, balandlik bo‘yicha ham 2 baravar ko‘payadi: jami 4 baravar."},
+   {"s":"Qora-oq (1 bit) skan rangli (24 bit) skandan 24 baravar kichik bo‘ladi (siqilmagan holda).","a":true,"e":"Bir xil piksellar sonida bitlar 24 ÷ 1 = 24 baravar kam."},
+   {"s":"Skanerning «19200 dpi interpolyatsiya» yozuvi uning haqiqiy aniqligini bildiradi.","a":false,"e":"Haqiqiy aniqlik — optik ruxsat. Interpolyatsiya — dastur qo‘shgan taxminiy piksellar, yangi tafsilot bermaydi."},
+   {"s":"Qidiriladigan PDF da sahifa rasm sifatida ko‘rinadi, lekin matnni qidirish mumkin.","a":true,"e":"OCR natijasi rasm ustiga ko‘rinmas matn qatlami sifatida qo‘yiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Raqamlashtirish" data-sub="7.1-mavzu">
+  <h2>Skaner qurilmasi bilan ishlash va hujjatlarni raqamlashtirish</h2>
+  <p class="lead-p">Gadjet studiyasida bugun — skaner «test-drayvi». Reja: <b>1)</b> qurilmani ulab, Windows uni taniganini tekshiramiz; <b>2)</b> uchta dasturda bir xil hujjatni skanerlab, natijalarni solishtiramiz; <b>3)</b> kalkulyatorda DPI va hajm bog‘liqligini o‘rganamiz; <b>4)</b> vaziyatga mos sozlama tanlaymiz; <b>5)</b> ko‘p sahifali PDF yig‘ib, OCR qilamiz.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Skaner (yoki MFP) ni kompyuterga ulash va tekshirish, Windows’ning standart vositalari hamda NAPS2 dasturi yordamida hujjat, fotosurat va chizmalarni vazifaga mos ruxsat, rang rejimi va formatda raqamlashtirish, ko‘p sahifali qidiriladigan PDF yaratish va fayl hajmini hisoblash ko‘nikmasini shakllantirish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><ul>
+      <li>Windows 10 yoki 11 o‘rnatilgan kompyuter</li>
+      <li>Planshetli skaner yoki skaner bloki bor MFP (ADF bo‘lsa — yanada yaxshi), USB kabel yoki tarmoq ulanishi</li>
+      <li>Namuna materiallar: 2–3 betlik matnli hujjat, rangli muhrli blanka, 10×15 sm fotosurat, chizma yoki sxema</li>
+      <li><b>Windows Scan</b> (Microsoft Store’dan bepul), <b>Windows Fax and Scan</b> (<code>wfs</code>), <b>NAPS2</b> (bepul, ochiq kodli)</li>
+      <li>Smartfon (ixtiyoriy): Microsoft Lens yoki Google Drive’dagi «Skanerlash» funksiyasi</li>
+    </ul></div>
+  </div>
+
+  <div class="callout warn"><span class="ct">Xavfsizlik va ehtiyotkorlik</span><p>Skaner shishasini faqat quruq, yumshoq mato bilan arting — suyuqlikni to‘g‘ridan-to‘g‘ri shishaga sepmang. Qopqoqni sekin yoping, qalin kitobni bosib «yassilamang». ADF ga skrepka, shtapel, yirtilgan yoki yopishqoq lentali varaq qo‘ymang — tiqilib qoladi. Shaxsiy hujjatlar (pasport, ID karta) skanlarini laboratoriya kompyuterida qoldirmang: ishdan keyin o‘chiring va «Savat»ni ham tozalang.</p></div>
+
+  <h3>Bajarish tartibi</h3>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Hujjatni raqamlashtirish qaysi tartibda bajariladi? Bosqichlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Skaner shishasini tozalash va hujjatni tayyorlash (skrepkalarni olish)","Skanerni ulab, Sozlamalar → Printerlar va skanerlarda tekshirish","Vazifani aniqlash: o‘qish, OCR, chop etish yoki arxiv","DPI, rang rejimi va formatni tanlash","Oldindan ko‘rish (Preview) va skanerlash sohasini belgilash","Skanerlash va natijani tekshirish (burilish, bo‘sh sahifa, o‘qilishi)","Ko‘p sahifali PDF yig‘ish va kerak bo‘lsa OCR qilish","Faylni qoida bo‘yicha nomlab, kerakli papkaga saqlash"]
+  </script></div>
+
+  <h3>1-bosqich. Skanerni ulang va tekshiring</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ulash</div><p>Skanerni elektr tarmog‘iga va USB kabel bilan kompyuterga ulang (tarmoq MFP bo‘lsa — u kompyuter bilan bir tarmoqda bo‘lsin). Ba’zi planshetli skanerlarda <b>transport qulfi</b> (karetkani mahkamlovchi tugma) bo‘ladi — yangi qurilmada uni ochishni unutmang.</p></li>
+    <li><div class="st-title">Windows tanidimi?</div><p>Windows 11: <span class="menu">Sozlamalar (Win+I) → Bluetooth va qurilmalar → Printerlar va skanerlar (Printers &amp; scanners)</span>. Windows 10: <span class="menu">Sozlamalar → Qurilmalar → Printerlar va skanerlar</span>. Qurilma ro‘yxatda bo‘lishi kerak; MFP odatda bitta nom bilan ko‘rinadi. Ro‘yxatda bo‘lmasa — <b>Qurilma qo‘shish</b> (Add device) tugmasini bosing yoki ishlab chiqaruvchi saytidan drayver o‘rnating.</p></li>
+    <li><div class="st-title">Qurilmalar dispetcheri</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <span class="menu">Qurilmalar dispetcheri (Device Manager)</span> → <b>Tasvirga olish qurilmalari</b> (Imaging devices). Skaner shu yerda sariq undov belgisisiz ko‘rinsa — drayver joyida. Drayverlar bilan chuqur ishlash 17-laboratoriyada.</p></li>
+    <li><div class="st-title">Skanerni ochish</div><p>Printerlar va skanerlar ro‘yxatida qurilmani bosing → <b>Skanerni ochish</b> (Open scanner). Windows 10 da avval <b>Boshqarish</b> (Manage) tugmasini bosing. Bu Windows Scan ilovasini ochadi (ilova o‘rnatilmagan bo‘lsa, Microsoft Store uni taklif qiladi).</p></li>
+  </ol>
+
+  <h3>2-bosqich. Uchta dasturda skanerlash</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Windows Scan"><ol class="steps">
+      <li><div class="st-title">Skaner va manba</div><p>Ilovani oching (<kbd>Win</kbd> → «Scan» deb yozing). Chapdagi panelda: <b>Scanner</b> — qurilmangiz; <b>Source</b> — <b>Flatbed</b> (shisha) yoki <b>Feeder</b> (ADF). Qurilma qo‘llasa, «Auto-configured» ham bo‘ladi.</p></li>
+      <li><div class="st-title">Format va qo‘shimcha sozlamalar</div><p><b>File type</b>: JPEG, PNG, TIFF, Bitmap, PDF va boshqalar. <b>Show more</b> ni bosing: <b>Color mode</b> (Color / Grayscale / Black and white), <b>Resolution (DPI)</b>, <b>Save file to</b> (odatiy papka: <code>Rasmlar\Scans</code>). Feeder tanlansa, qog‘oz o‘lchami va ikki tomonlama skanerlash bandlari chiqishi mumkin.</p></li>
+      <li><div class="st-title">Preview → Scan</div><p><b>Preview</b> — tez past sifatli ko‘rinish; ramkaning burchaklarini surib skanerlash sohasini belgilang (masalan, faqat fotosurat). Keyin <b>Scan</b>. Tayyor bo‘lgach, «View» tugmasi faylni ochadi.</p></li>
+    </ol></div>
+    <div class="tab" data-label="Windows Fax and Scan"><ol class="steps">
+      <li><div class="st-title">Ishga tushirish</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>wfs</code> → Enter. Pastki chap burchakda <b>Scan</b> rejimini tanlang (Fax emas). Bu vosita Windows’ning ko‘p nashrlarida bor, lekin ba’zi tizimlarda «Qo‘shimcha komponentlar»dan yoqish kerak bo‘lishi mumkin.</p></li>
+      <li><div class="st-title">New Scan</div><p>Asboblar panelida <b>New Scan</b>. Oynada: <b>Profile</b> (Photo / Documents), <b>Source</b> (Flatbed / Feeder), <b>Paper size</b>, <b>Color format</b> (Color / Grayscale / Black and white), <b>File type</b> (BMP, JPG, PNG, TIF), <b>Resolution (DPI)</b>, <b>Brightness</b> va <b>Contrast</b>.</p></li>
+      <li><div class="st-title">Preview → Scan → saqlash</div><p>Natija ro‘yxatda paydo bo‘ladi va odatiy ravishda <code>Hujjatlar\Scanned Documents</code> papkasiga tushadi. Ustida o‘ng tugma → <b>Save as</b> yoki <b>Forward as e-mail</b>. Kamchiligi: ko‘p sahifali PDF yarata olmaydi.</p></li>
+    </ol></div>
+    <div class="tab" data-label="NAPS2"><ol class="steps">
+      <li><div class="st-title">Profil yaratish</div><p>NAPS2 ni (rasmiy saytidan) o‘rnating va oching → <b>Profiles</b> → <b>New</b>. Drayverni tanlang (<b>WIA</b> yoki <b>TWAIN</b>; birinchisi ishlamasa ikkinchisini sinang), qurilmani, <b>Paper source</b> (Glass / Feeder / Duplex), <b>Page size</b> (A4), <b>Resolution</b>, <b>Bit depth</b> (Color / Grayscale / Black &amp; White). Profilni «OCR_matn_300» kabi tushunarli nomlang.</p></li>
+      <li><div class="st-title">Skanerlash va tahrirlash</div><p><b>Scan</b> tugmasi — har bosishda yangi sahifalar ro‘yxatga qo‘shiladi. Sahifalarni sichqoncha bilan sudrab tartiblang, <b>Rotate</b> bilan buring, keraksizini <b>Delete</b> bilan o‘chiring. <b>Image</b> menyusida kesish (Crop), yorqinlik/kontrast va <b>Deskew</b> (qiyshiqlikni tuzatish) bor.</p></li>
+      <li><div class="st-title">PDF va OCR</div><p><b>Save PDF</b> — barcha sahifalar bitta faylga. OCR uchun sozlamalarda OCR ni yoqib, hujjat tilini tanlang (NAPS2 Tesseract tanish mexanizmidan foydalanadi; birinchi marta til paketini yuklab olishi mumkin). Natija — qidiriladigan PDF: uni ochib <kbd>Ctrl</kbd>+<kbd>F</kbd> bilan biror so‘zni qidirib tekshiring.</p></li>
+    </ol></div>
+    <div class="tab" data-label="Smartfon"><p>Skaner bo‘lmasa, smartfon ham «skaner» bo‘la oladi: <b>Microsoft Lens</b>, <b>Google Drive</b> ilovasidagi «Skanerlash» tugmasi yoki ko‘plab telefonlarning kamera ilovasidagi hujjat rejimi. Ular varaq chegarasini o‘zi topadi, perspektivani to‘g‘rilaydi va PDF yaratadi. Kamchiligi: yoritish notekis bo‘lishi, soya va aks tushishi mumkin, DPI esa qat’iy belgilanmagan — rasmiy hujjat uchun haqiqiy skaner afzal.</p></div>
+  </div>
+
+  <h3>3-bosqich. DPI va fayl hajmi kalkulyatori</h3>
+  <p>Qog‘oz o‘lchami, DPI, rang rejimi va formatni o‘zgartiring. Kalkulyator piksel o‘lchamini, siqilmagan hajmni (aniq hisob) va tanlangan formatdagi <b>taxminiy</b> hajmni ko‘rsatadi. Siqilgan hajm hujjat mazmuniga qattiq bog‘liq: bo‘sh oq varaq juda kichik, rang-barang fotosurat esa ancha katta siqiladi — shuning uchun u faqat chamalash uchun.</p>
+  <div class="card" id="a07-calc">
+    <style>
+      #a07-calc .a07-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+      @media (max-width:760px){#a07-calc .a07-g{grid-template-columns:1fr}}
+      #a07-calc .a07-f{display:grid;grid-template-columns:1fr 1.3fr;gap:7px 10px;align-items:center;font-size:.9rem}
+      #a07-calc select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #a07-calc .a07-out{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface-2);font-size:.92rem}
+      #a07-calc .a07-out div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+      #a07-calc .a07-out div:last-child{border-bottom:0}
+      #a07-calc .a07-out b{font-family:var(--f-mono)}
+      #a07-calc .a07-bar{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+      #a07-calc .a07-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad));transition:width .25s}
+      #a07-calc .a07-w{margin-top:8px;font-size:.86rem;color:var(--warn);min-height:1.2em}
+      #a07-calc .a07-pv{display:flex;justify-content:center;align-items:center;min-height:150px;padding:8px;background:var(--surface-2);border-radius:12px;margin-top:10px}
+      #a07-calc .a07-pg{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);position:relative;transition:all .25s;overflow:hidden}
+      #a07-calc .a07-pg span{position:absolute;left:10%;right:10%;height:3px;border-radius:2px}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: Skan hajmi kalkulyatori</h4>
+    <div class="a07-g">
+      <div>
+        <div class="a07-f">
+          <label>Qog‘oz / original</label><select data-k="p">
+            <option value="210x297">A4 (210×297 mm)</option><option value="148x210">A5 (148×210 mm)</option><option value="100x150">Foto 10×15 sm</option><option value="80x200">Do‘kon cheki (80×200 mm)</option><option value="85.6x54">ID karta (85,6×54 mm)</option></select>
+          <label>Ruxsat (DPI)</label><select data-k="d"><option>75</option><option>150</option><option>200</option><option selected>300</option><option>600</option><option>1200</option></select>
+          <label>Rang rejimi</label><select data-k="b"><option value="1">Qora-oq (1 bit)</option><option value="8">Kulrang (8 bit)</option><option value="24" selected>Rangli (24 bit)</option></select>
+          <label>Format</label><select data-k="f"><option value="bmp">BMP / TIFF (siqilmagan)</option><option value="png">PNG (sifat yo‘qotmasdan)</option><option value="jpg">JPEG (o‘rtacha sifat)</option><option value="pdf">PDF (hujjat)</option></select>
+        </div>
+        <div class="a07-pv"><div class="a07-pg"></div></div>
+      </div>
+      <div>
+        <div class="a07-out">
+          <div><span>Piksel o‘lchami</span><b data-o="px"></b></div>
+          <div><span>Megapiksel</span><b data-o="mp"></b></div>
+          <div><span>Siqilmagan hajm</span><b data-o="raw"></b></div>
+          <div><span>Tanlangan formatda (taxminiy)</span><b data-o="est"></b></div>
+          <div><span>100 sahifa arxivi (taxminiy)</span><b data-o="arc"></b></div>
+        </div>
+        <div class="a07-bar"><i></i></div>
+        <div class="a07-w"></div>
+        <p style="font-size:.82rem;color:var(--text-2);margin:6px 0 0">Bu yerda 1 MB = 1 000 000 bayt. Taxminiy koeffitsiyentlar: PNG ≈ ½ (qora-oq ≈ 0,15), JPEG va PDF ≈ 1/10 siqilmagan hajmdan.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-calc'); if(!w) return;
+    function g(k){ return w.querySelector('[data-k="'+k+'"]').value; }
+    function mb(x){ return x>=1e6?(x/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(x/1e3))+' KB'; }
+    function upd(){
+      var p=g('p').split('x'), mmW=parseFloat(p[0]), mmH=parseFloat(p[1]), d=+g('d'), b=+g('b'), f=g('f');
+      var W=Math.round(mmW/25.4*d), H=Math.round(mmH/25.4*d), raw=W*H*b/8, warn='', k=1, bb=b;
+      if(f==='png') k=(b===1?0.15:0.5);
+      if(f==='jpg'){ if(b===1){ bb=8; warn='JPEG 1 bitli qora-oq rejimni qo‘llamaydi — rasm kulrang (8 bit) sifatida saqlanadi, fayl kattalashadi.'; } k=0.1; }
+      if(f==='pdf') k=0.1;
+      var est=W*H*bb/8*k;
+      w.querySelector('[data-o="px"]').textContent=W+' × '+H;
+      w.querySelector('[data-o="mp"]').textContent=(W*H/1e6).toFixed(1).replace('.',',')+' MP';
+      w.querySelector('[data-o="raw"]').textContent=mb(raw);
+      w.querySelector('[data-o="est"]').textContent='≈ '+mb(est);
+      w.querySelector('[data-o="arc"]').textContent='≈ '+mb(est*100);
+      if(!warn && d>=1200) warn='1200 dpi — faqat kichik original (slayd, marka, kichik foto) uchun. Hujjat uchun bu ortiqcha.';
+      if(!warn && d<=75) warn='75 dpi — faqat tez ko‘rib chiqish uchun: mayda matn o‘qilmasligi mumkin.';
+      w.querySelector('.a07-w').innerHTML=warn?':ik-ogoh: '+warn:'';
+      w.querySelector('.a07-bar i').style.width=Math.min(100,Math.log10(Math.max(est,1e3)/1e3)/Math.log10(1e5)*100)+'%';
+      var pg=w.querySelector('.a07-pg'), sc=130/Math.max(mmW,mmH); pg.style.width=mmW*sc+'px'; pg.style.height=mmH*sc+'px';
+      var col=b===24?['#7C3AED','#EA580C','#059669']:(b===8?['#555','#888','#aaa']:['#000','#000','#000']);
+      pg.innerHTML=''; for(var i=0;i<6;i++){ var s=document.createElement('span'); s.style.top=(14+i*13)+'%'; s.style.background=col[i%3]; if(i===5) s.style.right='40%'; pg.appendChild(s); }
+    }
+    w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('change',upd); e.addEventListener('input',upd); });
+    upd();
+  })();
+  </script>
+
+  <h3>4-bosqich. Vaziyatga mos sozlamani tanlang</h3>
+  <p>Beshta real vaziyat. Har biri uchun DPI, rang rejimi va formatni tanlang — o‘ngda taxminiy hajm darhol ko‘rinadi. Barchasini tanlab bo‘lgach <b>Tekshirish</b>ni bosing: har bir tanlov izoh bilan baholanadi.</p>
+  <div class="card" id="a07-sc">
+    <style>
+      #a07-sc .a07-row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface-2)}
+      #a07-sc .a07-row.y{border-color:var(--ok)}
+      #a07-sc .a07-row.n{border-color:var(--bad)}
+      #a07-sc .a07-t{font-size:.92rem;margin-bottom:6px}
+      #a07-sc .a07-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 110px;gap:8px;align-items:center}
+      @media (max-width:640px){#a07-sc .a07-s{grid-template-columns:1fr 1fr}}
+      #a07-sc select{width:100%;padding:5px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.86rem}
+      #a07-sc .a07-e{font:700 .85rem var(--f-mono);text-align:right}
+      #a07-sc .a07-x{font-size:.85rem;margin-top:6px;color:var(--text-2)}
+      #a07-sc .a07-tot{margin-top:10px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">:ik-sozlama: Sozlama tanlash trenajori</h4>
+    <div class="a07-list"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a07-chk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="a07-tot"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-sc'); if(!w) return;
+    var S=[
+      {t:'<b>1. OCR.</b> Kutubxona kitobidan bir bet matnni (A4) Word’ga o‘tkazish uchun qidiriladigan fayl kerak.',mm:[210,297],
+       ok:function(d,b,f){ return d===300&&b!==24&&f==='pdf'; },
+       x:'OCR uchun 300 dpi — eng yaxshi muvozanat: kamroq bo‘lsa harflar «buziladi», ko‘proq bo‘lsa vaqt va hajm oshadi, aniqlik deyarli oshmaydi. Rang kerak emas (kulrang yoki qora-oq), natija — qidiriladigan PDF.'},
+      {t:'<b>2. Oila arxivi.</b> Buvining eski 10×15 sm fotosuratini saqlash; keyinchalik uni 20×30 sm qilib chop etish rejalashtirilgan.',mm:[100,150],
+       ok:function(d,b,f){ return d>=600&&b===24&&(f==='bmp'||f==='png'); },
+       x:'2 baravar kattalashtirib 300 dpi da chop etish uchun skan kamida 600 dpi bo‘lishi kerak. Rangli (eski foto sarg‘aygan bo‘lsa ham — rang ma’lumoti keyin tahrirlashda kerak), sifat yo‘qotmaydigan format: TIFF yoki PNG.'},
+      {t:'<b>3. Portal.</b> Pasportning ikki betli yoyilmasini (≈ A5) yuklash kerak. Talab: rangli JPEG, fayl hajmi 1 MB dan oshmasin, ma’lumotlar aniq o‘qilsin.',mm:[148,210],
+       ok:function(d,b,f,e){ return d>=150&&d<=200&&b===24&&f==='jpg'&&e<=1e6; },
+       x:'150–200 dpi rangli JPEG ≈ 0,3–0,6 MB — talabga sig‘adi va matn o‘qiladi. 300 dpi da ≈ 1,3 MB — chegaradan oshadi; 75 dpi da mayda yozuv o‘qilmaydi.'},
+      {t:'<b>4. Chizma.</b> «Muhandislik grafikasi» fanidan A4 chizmani (faqat qora chiziqlar) o‘qituvchiga e-pochta orqali yuborish.',mm:[210,297],
+       ok:function(d,b,f){ return d>=300&&d<=600&&b===1&&(f==='pdf'||f==='bmp'); },
+       x:'Ingichka chiziqlar uchun 300–600 dpi qora-oq (1 bit) — fayl kichik, chiziqlar tiniq. Format: PDF (yoki TIFF). JPEG qora-oqni qo‘llamaydi va chiziq atrofida «shovqin» qoldiradi.'},
+      {t:'<b>5. Chek.</b> Xizmat safari hisobotiga do‘kon chekini (80×200 mm) ilova qilish: hujjat buxgalteriyada ekranda o‘qiladi.',mm:[80,200],
+       ok:function(d,b,f){ return d>=200&&d<=300&&b===8&&(f==='pdf'||f==='jpg'); },
+       x:'Termik chek xira bo‘ladi: kulrang rejim (8 bit) xira yozuvni qora-oqdan yaxshiroq saqlaydi. 200–300 dpi, PDF yoki JPEG — hajm bir necha yuz KB.'}
+    ];
+    var list=w.querySelector('.a07-list');
+    function est(s,d,b,f){ var W=Math.round(s.mm[0]/25.4*d), H=Math.round(s.mm[1]/25.4*d), bb=b, k=1; if(f==='png') k=(b===1?0.15:0.5); if(f==='jpg'){ if(b===1) bb=8; k=0.1; } if(f==='pdf') k=0.1; return W*H*bb/8*k; }
+    function mb(x){ return x>=1e6?(x/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(x/1e3))+' KB'; }
+    S.forEach(function(s,i){
+      var r=document.createElement('div'); r.className='a07-row';
+      r.innerHTML='<div class="a07-t">'+s.t+'</div><div class="a07-s">'+
+        '<select data-q="d" aria-label="DPI"><option value="">DPI…</option><option>75</option><option>150</option><option>200</option><option>300</option><option>600</option><option>1200</option></select>'+
+        '<select data-q="b" aria-label="Rang"><option value="">Rang…</option><option value="1">Qora-oq</option><option value="8">Kulrang</option><option value="24">Rangli</option></select>'+
+        '<select data-q="f" aria-label="Format"><option value="">Format…</option><option value="bmp">TIFF / BMP</option><option value="png">PNG</option><option value="jpg">JPEG</option><option value="pdf">PDF</option></select>'+
+        '<span class="a07-e">—</span></div><div class="a07-x"></div>';
+      list.appendChild(r);
+      r.querySelectorAll('select').forEach(function(sel){ sel.addEventListener('change',function(){ var v=vals(r); r.querySelector('.a07-e').textContent=(v.d&&v.b&&v.f)?'≈ '+mb(est(s,v.d,v.b,v.f)):'—'; }); });
+    });
+    function vals(r){ return {d:+r.querySelector('[data-q="d"]').value||0,b:+r.querySelector('[data-q="b"]').value||0,f:r.querySelector('[data-q="f"]').value}; }
+    w.querySelector('.a07-chk').addEventListener('click',function(){
+      var rows=list.querySelectorAll('.a07-row'), ok=0;
+      S.forEach(function(s,i){ var v=vals(rows[i]), good=!!(v.d&&v.b&&v.f)&&s.ok(v.d,v.b,v.f,est(s,v.d,v.b,v.f));
+        rows[i].className='a07-row '+(good?'y':'n'); if(good) ok++;
+        rows[i].querySelector('.a07-x').innerHTML=(good?':ik-ok: ':':ik-xato: ')+s.x; });
+      w.querySelector('.a07-tot').innerHTML=ok===S.length?':ik-kubok: 5 / 5 — siz skanerlash bo‘yicha maslahatchi bo‘la olasiz!':':ik-ogoh: '+ok+' / '+S.length+' to‘g‘ri. Qizil vaziyatlarni izoh bo‘yicha qayta sozlang.';
+    });
+  })();
+  </script>
+
+  <h3>5-bosqich. Ko‘p sahifali PDF yig‘ish (NAPS2 simulyatori)</h3>
+  <p>Shartnoma 5 betdan iborat. U ADF orqali dupleks rejimda skanerlandi va natija chalkash chiqdi: varaqlar teskari tartibda tushgan, bitta bet teskari (180°) qo‘yilgan, bitta varaqning orqa tomoni — bo‘sh sahifa. Sahifalarni <b>1 → 5</b> tartibiga keltiring, teskarisini to‘g‘rilang va bo‘sh sahifani o‘chiring, so‘ng <b>Save PDF</b>.</p>
+  <div class="card" id="a07-pdf">
+    <style>
+      #a07-pdf .a07-pages{display:flex;flex-wrap:wrap;gap:12px;padding:10px;background:var(--surface-2);border-radius:12px;min-height:150px}
+      #a07-pdf .a07-pc{width:96px;display:flex;flex-direction:column;align-items:center;gap:6px}
+      #a07-pdf .a07-sh{width:80px;height:110px;background:#fff;color:#222;border:1px solid #bbb;box-shadow:0 2px 6px rgba(0,0,0,.18);position:relative;transition:transform .25s;font:700 .8rem var(--f-body)}
+      #a07-pdf .a07-sh b{position:absolute;top:8px;left:8px}
+      #a07-pdf .a07-sh i{position:absolute;left:8px;right:8px;height:3px;background:#9aa3b5;border-radius:2px}
+      #a07-pdf .a07-sh small{position:absolute;bottom:6px;right:8px;font-weight:600;color:#666}
+      #a07-pdf .a07-btns{display:flex;gap:3px}
+      #a07-pdf .a07-btns button{width:28px;height:26px;border-radius:7px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);cursor:pointer;font:700 .85rem var(--f-mono);padding:0}
+      #a07-pdf .a07-pm{margin-top:10px;min-height:1.3em;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: Sahifalar ro‘yxati — «shartnoma_skan»</h4>
+    <div class="a07-pages"></div>
+    <p style="font-size:.82rem;color:var(--text-2);margin:6px 0 0">Tugmalar: ◀ chapga, ▶ o‘ngga, 90° — burish, ✕ o‘chirish.</p>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a07-save" type="button">:ik-saqlash: Save PDF</button><button class="btn sm a07-reset" type="button">:ik-takror: Qayta skanerlash</button></div>
+    <div class="a07-pm"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-pdf'); if(!w) return;
+    var box=w.querySelector('.a07-pages'), msg=w.querySelector('.a07-pm'), P;
+    function init(){ P=[{n:5,r:0},{n:4,r:0},{n:0,r:0},{n:3,r:180},{n:2,r:0},{n:1,r:0}]; msg.textContent=''; draw(); }
+    function draw(){
+      box.innerHTML='';
+      P.forEach(function(p,i){
+        var c=document.createElement('div'); c.className='a07-pc';
+        var sh=document.createElement('div'); sh.className='a07-sh'; sh.style.transform='rotate('+p.r+'deg)';
+        if(p.n){ sh.innerHTML='<b>'+p.n+'-bet</b><i style="top:32px"></i><i style="top:44px"></i><i style="top:56px"></i><i style="top:68px;right:30px"></i><small>'+p.n+'/5</small>'; }
+        var bt=document.createElement('div'); bt.className='a07-btns';
+        [['◀',function(){ if(i>0){ var t=P[i-1]; P[i-1]=P[i]; P[i]=t; } },'Chapga'],['▶',function(){ if(i<P.length-1){ var t=P[i+1]; P[i+1]=P[i]; P[i]=t; } },'O‘ngga'],['90°',function(){ p.r=(p.r+90)%360; },'Burish'],['✕',function(){ P.splice(i,1); },'O‘chirish']].forEach(function(a){
+          var b=document.createElement('button'); b.type='button'; b.textContent=a[0]; b.setAttribute('aria-label',a[2]+' '+(i+1)); b.addEventListener('click',function(){ if(!c.isConnected||P[i]!==p) return; a[1](); draw(); }); bt.appendChild(b); });
+        c.appendChild(sh); c.appendChild(bt); box.appendChild(c);
+      });
+    }
+    w.querySelector('.a07-save').addEventListener('click',function(){
+      var e=[];
+      if(P.some(function(p){ return !p.n; })) e.push('bo‘sh sahifa hali bor');
+      if(P.filter(function(p){ return p.n; }).length<5) e.push('kerakli bet o‘chirib yuborilgan — «Qayta skanerlash»ni bosing');
+      if(P.some(function(p){ return p.r!==0; })) e.push('burilgan sahifa bor');
+      var ord=P.filter(function(p){ return p.n; }).map(function(p){ return p.n; }).join(',');
+      if(ord!=='1,2,3,4,5') e.push('tartib: '+ord.replace(/,/g,' → '));
+      msg.innerHTML=e.length?':ik-xato: PDF hali tayyor emas: '+e.join('; ')+'.':':ik-ok: shartnoma.pdf saqlandi: 5 sahifa, to‘g‘ri tartibda. Endi OCR ni yoqib, qidiriladigan PDF qiling!';
+    });
+    w.querySelector('.a07-reset').addEventListener('click',init);
+    init();
+  })();
+  </script>
+
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Dekanat va arxiv</b>Buyruqlar, ma’lumotnomalar, baholash qaydnomalari — raqamlashtirilgan arxivda qidiruv OCR qilingan PDF tufayli soniyalarda bajariladi.</div>
+    <div><span class="e">:ik-globus:</span><b>Davlat portallari</b>Ariza bilan hujjat nusxasini yuklashda odatda format va hajm cheklovi bo‘ladi — to‘g‘ri DPI va JPEG/PDF tanlash vaqtni tejaydi.</div>
+    <div><span class="e">:ik-rasm:</span><b>Oila albomi</b>Eski fotolarni 600 dpi da TIFF/PNG ga o‘tkazish — ularni yo‘qolishdan saqlashning eng arzon yo‘li.</div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"DPI ikki baravar","task":"<p>A4 hujjat 300 dpi rangli BMP da <b>26,1 MB</b>. Xuddi shu hujjat 600 dpi da skanerlansa-chi?</p>","predict":{"q":"Hajm taxminan qancha bo‘ladi?","o":["≈ 52 MB","≈ 104 MB","≈ 26 MB","≈ 39 MB"],"a":1},"result":"≈ 104,4 MB","why":"Kenglik ham, balandlik ham 2 baravar piksel oladi: 2 × 2 = 4 baravar.","more":"Shuning uchun «har ehtimolga qarshi 600 dpi» — 4 baravar ko‘p joy va vaqt."},
+   {"t":"Qora-oq JPEG","task":"<p>Talaba Windows Scan’da <b>Black and white</b> rejimi va <b>JPEG</b> formatini tanladi.</p>","predict":{"q":"Nima bo‘ladi?","o":["Eng kichik fayl chiqadi","Rasm kulrang JPEG sifatida saqlanadi yoki dastur boshqa format taklif qiladi","Skaner ishlamaydi","Fayl rangli bo‘ladi"],"a":1},"result":"1 bitli rejim JPEG’da yo‘q","why":"JPEG faqat kulrang va rangli tasvirni saqlay oladi. Qora-oq hujjat uchun PDF, TIFF yoki PNG to‘g‘riroq.","more":"Natijada fayl kutilgandan kattaroq bo‘ladi va chiziqlar atrofida siqish «shovqini» paydo bo‘ladi."},
+   {"t":"OCR va past ruxsat","task":"<p>Kitob beti 75 dpi da skanerlanib, OCR qilindi.</p>","predict":{"q":"Natija qanday bo‘ladi?","o":["Mukammal matn","Ko‘p xato: harflar noto‘g‘ri tanilgan","OCR rasmni rangli qiladi","Fayl bo‘sh chiqadi"],"a":1},"result":"Ko‘p xatolar","why":"Bir harfga juda kam piksel to‘g‘ri keladi; tanish dasturi «e» ni «c» bilan, «rn» ni «m» bilan adashtiradi.","more":"OCR uchun odatiy tavsiya — 300 dpi."},
+   {"t":"Qiyshiq varaq","task":"<p>Hujjat shishaga 5° qiyshiq qo‘yilib skanerlandi. NAPS2 da <b>Deskew</b> bosildi.</p>","predict":{"q":"Deskew nima qiladi?","o":["Sahifani to‘g‘rilab buradi","Rangni o‘chiradi","DPI ni oshiradi","Bo‘sh sahifani o‘chiradi"],"a":0},"result":"Qiyshiqlik avtomatik to‘g‘rilanadi","why":"Dastur matn qatorlari yo‘nalishini topib, sahifani shu burchakka teskari buradi.","more":"To‘g‘ri qo‘yilgan varaq baribir yaxshiroq: burish tasvirni ozgina xiralashtiradi."}]
+  </script></div>
+
+  <h3>Hisobot shakli</h3>
+  <p>Hisobot — PDF hujjat; unga ekran rasmlari (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) va natija fayllari ro‘yxati (nomi, formati, hajmi) kiritiladi. Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul qatori: F.I.Sh., guruh, sana, ish nomi, skaner modeli va turi (planshetli / ADF / MFP)</li>
+    <li data-pts="1">Skaner Printerlar va skanerlar ro‘yxatida va Qurilmalar dispetcherida (Tasvirga olish qurilmalari) ko‘rinishining ekran rasmi</li>
+    <li data-pts="1">Windows Scan’da bir xil hujjat 150, 300 va 600 dpi da skanerlangan; fayl hajmlari jadvalda, formula bo‘yicha hisob bilan solishtirilgan</li>
+    <li data-pts="1">Windows Fax and Scan’da fotosurat «Photo» profili bilan skanerlangan, skanerlash sohasi Preview’da belgilangan</li>
+    <li data-pts="1">NAPS2 da kamida 3 betlik hujjat bitta PDF ga yig‘ilgan (tartiblangan, burilgan, bo‘sh sahifa o‘chirilgan)</li>
+    <li data-pts="1">OCR qilingan PDF da Ctrl+F bilan so‘z qidirilgani ko‘rsatilgan; OCR xatolari soni taxminan baholangan</li>
+    <li data-pts="1">Barcha fayllar qoida bo‘yicha nomlangan (sana_hujjat-turi_familiya)</li>
+    <li data-pts="1">Xulosa: har bir vazifa uchun tanlangan sozlama va uning sababi; shaxsiy hujjatlar kompyuterdan o‘chirilgani qayd etilgan</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq, hammasi avtomatik tekshiriladi. Yuqoridagi «Sozlama tanlash trenajori» va «NAPS2 simulyatori» ham topshiriq sifatida hisobga olinadi.</p>
+
+  <div class="w-match" data-title="1. Skaner turi va uning vazifasi" data-desc="Har bir qurilmaga eng mos vazifani moslang."><script type="application/json">
+  [["Planshetli skaner","Kitob beti, qalin hujjat, fotosurat"],["ADF li hujjat skaneri","Yuzlab varaqli arxivni tez raqamlashtirish"],["Dupleks rejim","Varaqning ikkala tomonini bir o‘tishda skanerlash"],["MFP (ko‘p funksiyali qurilma)","Ofisda chop etish, nusxalash va skanerlash bitta qurilmada"],["Plyonka (slayd) skaneri","Eski negativ va slaydlarni yuqori DPI da raqamlashtirish"],["Smartfon skaner ilovasi","Skaner yo‘q joyda tezkor hujjat nusxasi"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Windows vositalari" data-desc="Skanerlash vositalarining menyu va sozlamalari bo‘yicha savollar."><script type="application/json">
+  [{"q":"Windows Scan ilovasida skanerni ADF orqali ishlatish uchun qaysi band o‘zgartiriladi?","o":["Source → Feeder","File type → PDF","Color mode → Color","Save file to"],"a":0,"e":"Source: Flatbed — shisha, Feeder — avtomatik uzatgich."},
+   {"q":"Windows Fax and Scan’ni qanday tez ishga tushirasiz?","o":["Win+R → wfs","Win+R → msinfo32","Win+R → dxdiag","Win+R → ncpa.cpl"],"a":0,"e":"wfs — Windows Fax and Scan. Skanerlash uchun pastdagi Scan rejimini tanlang."},
+   {"q":"Windows Scan skanlarni odatiy ravishda qayerga saqlaydi?","o":["Rasmlar\\Scans papkasiga","Ish stoliga","C:\\Windows ga","Yuklanmalar\\Temp ga"],"a":0,"e":"«Save file to» bandida papkani o‘zgartirish mumkin."},
+   {"q":"Skaner Qurilmalar dispetcherining qaysi bo‘limida bo‘ladi?","o":["Tasvirga olish qurilmalari (Imaging devices)","Displey adapterlari","Tarmoq adapterlari","Disk qurilmalari"],"a":0,"e":"Ba’zi MFP lar «Printerlar» yoki «Dasturiy qurilmalar» bo‘limida ham alohida yozuv beradi."},
+   {"q":"Ko‘p sahifali qidiriladigan PDF yaratish uchun qaysi vosita mos?","o":["NAPS2 (OCR yoqilgan holda)","Windows Fax and Scan","Paint","Bloknot"],"a":0,"e":"Windows Fax and Scan har bir sahifani alohida rasm qilib saqlaydi; NAPS2 bitta PDF ga yig‘adi va OCR qiladi."}]
+  </script></div>
+
+  <div class="w-py" data-title="3. Skan fayli hajmi" data-desc="To‘rt qator: original kengligi (mm), balandligi (mm), DPI, rang chuqurligi (bit: 1, 8 yoki 24). Piksel o‘lchamini round() bilan butun qilib «Piksel: WxH» va siqilmagan hajmni (1 MB = 10⁶ bayt) bir xona aniqlikda «Hajm: X MB» deb chiqaring." data-stdin="210\n297\n300\n24">
+  <script type="text/plain" class="kod">
+w_mm = float(input())
+h_mm = float(input())
+dpi = int(input())
+bit = int(input())
+# 1 dyuym = 25.4 mm
+  </script>
+  <script type="application/json" class="testlar">[{"in":"210\n297\n300\n24","out":"Piksel: 2480x3508\nHajm: 26.1 MB","nom":"A4 rangli"},{"in":"210\n297\n300\n1","out":"Piksel: 2480x3508\nHajm: 1.1 MB","nom":"A4 qora-oq"},{"in":"100\n150\n600\n24","out":"Piksel: 2362x3543\nHajm: 25.1 MB","nom":"foto 600 dpi"},{"in":"85.6\n54\n300\n24","out":"Piksel: 1011x638\nHajm: 1.9 MB","nom":"ID karta"},{"in":"148\n210\n200\n8","out":"Piksel: 1165x1654\nHajm: 1.9 MB","nom":"A5 kulrang"}]</script>
+  <script type="text/plain" class="yechim">
+w_mm = float(input())
+h_mm = float(input())
+dpi = int(input())
+bit = int(input())
+W = round(w_mm / 25.4 * dpi)
+H = round(h_mm / 25.4 * dpi)
+print(f"Piksel: {W}x{H}")
+print(f"Hajm: {W * H * bit / 8 / 10**6:.1f} MB")
+  </script></div>
+
+  <div class="w-py" data-title="4. Kattalashtirish uchun qancha DPI?" data-desc="Uch qator: original kengligi (sm), chop etiladigan nusxa kengligi (sm), chop etish DPI si (odatda 300). Kerakli skan DPI = chop etish DPI × nusxa ÷ original, yuqoriga yaxlitlang (math.ceil). «Kerak: N dpi» deb chiqaring. Ikkinchi qatorda standart qiymatlardan (75, 150, 200, 300, 600, 1200) N dan kichik bo‘lmagan eng kichigini «Tanlang: S dpi» deb chiqaring; 1200 ham yetmasa — «Optik ruxsat yetmaydi»." data-stdin="10\n20\n300">
+  <script type="text/plain" class="kod">
+import math
+orig = float(input())
+nusxa = float(input())
+pdpi = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10\n20\n300","out":"Kerak: 600 dpi\nTanlang: 600 dpi","nom":"2 baravar"},{"in":"10\n10\n300","out":"Kerak: 300 dpi\nTanlang: 300 dpi","nom":"1:1"},{"in":"15\n15\n150","out":"Kerak: 150 dpi\nTanlang: 150 dpi"},{"in":"9\n45\n300","out":"Kerak: 1500 dpi\nOptik ruxsat yetmaydi","nom":"5 baravar"},{"in":"3.6\n36\n300","out":"Kerak: 3000 dpi\nOptik ruxsat yetmaydi","nom":"slayd → plakat"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+orig = float(input())
+nusxa = float(input())
+pdpi = int(input())
+need = math.ceil(pdpi * nusxa / orig)
+print(f"Kerak: {need} dpi")
+for s in [75, 150, 200, 300, 600, 1200]:
+    if s >= need:
+        print(f"Tanlang: {s} dpi")
+        break
+else:
+    print("Optik ruxsat yetmaydi")
+  </script></div>
+
+  <div class="w-order" data-title="5. OCR bilan qidiriladigan PDF" data-desc="NAPS2 da qog‘oz hujjatdan qidiriladigan PDF olish qadamlarini tartiblang."><script type="application/json">
+  ["Profil yaratish: drayver (WIA/TWAIN), Feeder, A4, 300 dpi, kulrang","Varaqlarni ADF ga qo‘yib, Scan tugmasini bosish","Sahifalarni tartiblash va teskari sahifani burish","Bo‘sh sahifalarni o‘chirish va Deskew qilish","OCR ni yoqib, hujjat tilini tanlash","Save PDF va faylni qoida bo‘yicha nomlash","PDF ni ochib, Ctrl+F bilan so‘z qidirib tekshirish"]
+  </script></div>
+
+  <div class="w-quiz" data-title="6. Formatni tanlang" data-desc="Har bir holat uchun eng to‘g‘ri fayl formati."><script type="application/json">
+  [{"q":"12 betlik shartnoma, bitta faylda yuborilishi kerak.","o":["PDF","JPEG","BMP","PNG"],"a":0,"e":"PDF — ko‘p sahifali hujjat konteyneri."},
+   {"q":"Muzey uchun noyob fotoning arxiv nusxasi — sifat umuman yo‘qolmasligi kerak.","o":["TIFF","JPEG (past sifat)","GIF","Faqat PDF"],"a":0,"e":"TIFF siqilmagan yoki sifat yo‘qotmasdan siqilgan holda saqlaydi — arxiv standarti."},
+   {"q":"Skanerlangan fotoni messenjerda do‘stga yuborish.","o":["JPEG","TIFF","BMP","Siqilmagan PDF"],"a":0,"e":"JPEG — kichik hajm, ko‘zga ko‘rinadigan yo‘qotishsiz."},
+   {"q":"Qora-oq elektr sxema, chiziqlari aniq qolishi kerak, hajm kichik bo‘lsin.","o":["PDF yoki TIFF (1 bit)","JPEG","BMP 24 bit","GIF animatsiya"],"a":0,"e":"1 bitli tasvir maxsus siqiladi va juda kichik bo‘ladi; JPEG chiziq atrofida shovqin beradi."}]
+  </script></div>
+
+  <div class="w-trials" data-title="7. Nosozlik tashxisi" data-desc="Belgiga qarab sababni toping."><script type="application/json">
+  [{"t":"Har bir skanda vertikal chiziq","task":"<p>Planshetli skanerda barcha skanlarda bir xil joyda ingichka vertikal chiziq bor.</p>","predict":{"q":"Eng ehtimolli sabab?","o":["Shishada yoki sensor oynasida dog‘/chang","DPI juda yuqori","Format noto‘g‘ri","USB kabel uzun"],"a":0},"result":"Shishadagi dog‘ yoki chang","why":"Karetka harakatlanganda sensor bir nuqtadagi dog‘ni butun uzunlik bo‘ylab «chizib» chiqadi. ADF li skanerlarda bu ayniqsa ko‘p uchraydi — u yerda tor shisha tasmasi bor.","more":"Shishani quruq yumshoq mato bilan arting."},
+   {"t":"Skaner ro‘yxatda yo‘q","task":"<p>MFP chop etadi, lekin Windows Scan «No scanners were detected» deydi.</p>","predict":{"q":"Birinchi navbatda nima tekshiriladi?","o":["Skaner qismi uchun drayver/to‘liq dasturiy paket o‘rnatilganmi","Monitor kabeli","Klaviatura tili","Ekran ruxsati"],"a":0,"e":""},"result":"Skaner drayveri","why":"Ko‘p MFP larda Windows avtomatik faqat printer drayverini o‘rnatadi; skaner qismi uchun ishlab chiqaruvchining to‘liq paketi kerak bo‘ladi.","more":"Drayverlar bilan ishlash — 17-laboratoriyada."},
+   {"t":"ADF tiqildi","task":"<p>ADF ikkinchi varaqda to‘xtab, «Paper jam» xabarini berdi.</p>","predict":{"q":"Eng ehtimolli sabab?","o":["Varaqlar shtapel bilan biriktirilgan yoki g‘ijimlangan","DPI past","PDF format","Kulrang rejim"],"a":0},"result":"Varaqlar tayyorlanmagan","why":"Shtapel, skrepka, yopishib qolgan yoki burilgan varaqlar uzatish roliklarini tiqadi.","more":"Varaqlarni to‘plamdan oldin «yelpig‘ich» qilib ajrating va chetlarini tekislang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Har ehtimolga qarshi» 600–1200 dpi va rangli rejim</td><td>yuzlab MB fayllar, sekin skanerlash, yuklanmaydi</td><td>avval maqsad, keyin sozlama (7.1-jadval)</td></tr>
+    <tr><td>Matnli hujjatni BMP yoki siqilmagan TIFF da saqlash</td><td>bir bet — o‘nlab MB</td><td>PDF (kulrang yoki qora-oq)</td></tr>
+    <tr><td>Qora-oq chizmani JPEG da saqlash</td><td>chiziqlar atrofida «shovqin», hajm kattaroq</td><td>1 bitli PDF/TIFF/PNG</td></tr>
+    <tr><td>Interpolyatsiya qilingan DPI ni tanlash</td><td>fayl kattalashadi, tafsilot qo‘shilmaydi</td><td>optik ruxsat chegarasida ishlang</td></tr>
+    <tr><td>Preview’siz skanerlash</td><td>butun shisha yuzasi — keraksiz oq maydon, qiyshiq foto</td><td>Preview → sohani belgilang → Scan</td></tr>
+    <tr><td>Har bir sahifani alohida JPEG qilib yuborish</td><td>qabul qiluvchi tartibni chalkashtiradi</td><td>bitta ko‘p sahifali PDF</td></tr>
+    <tr><td>Fayl nomi «Scan_0012.jpg»</td><td>bir oydan keyin hech kim topolmaydi</td><td><code>2026-11-28_ariza_karimova.pdf</code> kabi tushunarli nom</td></tr>
+    <tr><td>Shaxsiy hujjat skanini umumiy kompyuterda qoldirish</td><td>shaxsiy ma’lumot sizib chiqishi</td><td>ishdan keyin o‘chirish, Savatni tozalash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kafedra arxivini raqamlashtirish rejasi</h3>
+    <p>Kafedra mudiri sizga 6 xil hujjatni raqamlashtirishni topshirdi. Sizda NAPS2 da tayyorlangan 4 ta profil bor. Har bir hujjatga eng mos profilni tanlang, so‘ng namunaviy hujjat uchun fayl nomini kafedra qoidasi bo‘yicha yozing. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a07-boss">
+      <style>
+        #a07-boss .a07-prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px;font-size:.86rem}
+        @media (max-width:640px){#a07-boss .a07-prof{grid-template-columns:1fr}}
+        #a07-boss .a07-prof div{padding:7px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+        #a07-boss .a07-d{display:grid;grid-template-columns:1fr 210px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+        @media (max-width:640px){#a07-boss .a07-d{grid-template-columns:1fr}}
+        #a07-boss select,#a07-boss input{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+        #a07-boss .a07-d.y select{border-color:var(--ok)}
+        #a07-boss .a07-d.n select{border-color:var(--bad)}
+        #a07-boss .a07-r{margin-top:10px;font-size:.92rem}
+      </style>
+      <div class="a07-prof">
+        <div><b>A — «Matn_OCR»</b>: ADF, 300 dpi, kulrang, qidiriladigan PDF</div>
+        <div><b>B — «Foto_arxiv»</b>: shisha, 600 dpi, rangli, TIFF</div>
+        <div><b>C — «Chizma»</b>: shisha, 600 dpi, qora-oq, PDF</div>
+        <div><b>D — «Rangli_hujjat»</b>: shisha, 200 dpi, rangli, PDF</div>
+      </div>
+      <div class="a07-docs"></div>
+      <p style="margin:12px 0 4px;font-size:.92rem"><b>Fayl nomi qoidasi:</b> <code>YYYY-MM-DD_hujjat-turi_familiya.pdf</code> — faqat kichik lotin harflari, raqam, chiziqcha va pastki chiziq; apostrof va bo‘sh joy yo‘q. Hujjat: <i>2026-yil 14-noyabrdagi Abdullayev familiyali o‘qituvchining malaka oshirish sertifikati</i> (hujjat turi: <b>sertifikat</b>).</p>
+      <input type="text" class="a07-name" placeholder="fayl nomini yozing" aria-label="Fayl nomi">
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a07-bc" type="button">:ik-tekshir: Tekshirish</button></div>
+      <div class="a07-r"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a07-boss'); if(!w) return;
+      var D=[['1990-yillardagi kafedra jamoasining qora-oq fotosuratlari (10×15)','B','Foto arxiv — yuqori DPI va sifat yo‘qotmaydigan TIFF. Qora-oq foto ham kulrang tuslarga ega, shuning uchun 1 bitli «Chizma» mos emas.'],
+        ['140 betlik o‘quv-uslubiy qo‘llanma qo‘lyozmasi (bog‘lanmagan varaqlar)','A','Ko‘p varaq — ADF; keyin qidirish kerak — OCR, 300 dpi kulrang.'],
+        ['Laboratoriya stendining qo‘lda chizilgan elektr sxemasi','C','Ingichka qora chiziqlar — 1 bitli yuqori DPI, PDF.'],
+        ['Rangli muhr va imzoli rektor buyrug‘i (2 bet)','D','Muhr va imzo rangi muhim — rangli; ekranda o‘qish uchun 200 dpi yetarli.'],
+        ['Kafedra majlislari bayonnomalari (60 ta bog‘lanmagan varaq, matn)','A','Matn, ko‘p sahifa, qidiruv — OCR profili.'],
+        ['Talabalar olgan diplom va faxriy yorliqlar (rangli blankalar)','D','Rangli rasmiy blanka — rangli PDF, 200 dpi.']];
+      var box=w.querySelector('.a07-docs');
+      D.forEach(function(d,i){ var r=document.createElement('div'); r.className='a07-d';
+        r.innerHTML='<span>'+(i+1)+'. '+d[0]+'</span><select aria-label="Profil '+(i+1)+'"><option value="">Profil…</option><option>A</option><option>B</option><option>C</option><option>D</option></select>'; box.appendChild(r); });
+      w.querySelector('.a07-bc').addEventListener('click',function(){
+        var rows=box.querySelectorAll('.a07-d'), ok=0, ex=[];
+        D.forEach(function(d,i){ var v=rows[i].querySelector('select').value, g=v===d[1]; rows[i].className='a07-d '+(g?'y':'n'); if(g) ok++; else ex.push((i+1)+'-hujjat: '+d[2]); });
+        var nm=w.querySelector('.a07-name').value.trim(), nok=nm==='2026-11-14_sertifikat_abdullayev.pdf';
+        var html=(ok===6?':ik-ok: Profillar: 6 / 6.':':ik-xato: Profillar: '+ok+' / 6.')+(ex.length?'<br>'+ex.join('<br>'):'');
+        if(nok) html+='<br>:ik-ok: Fayl nomi to‘g‘ri.';
+        else { var why=[]; if(/[A-Z]/.test(nm)) why.push('katta harf bor'); if(/\s/.test(nm)) why.push('bo‘sh joy bor'); if(!/\.pdf$/.test(nm)) why.push('.pdf kengaytmasi yo‘q'); if(!/^2026-11-14_/.test(nm)) why.push('sana YYYY-MM-DD shaklida boshda bo‘lsin'); html+='<br>:ik-xato: Fayl nomi qoidaga mos emas'+(why.length?': '+why.join(', '):'')+'.'; }
+        if(ok===6&&nok) html+='<br>:ik-kubok: Arxiv rejasi tasdiqlandi! +50 XP';
+        w.querySelector('.a07-r').innerHTML=html;
+      });
+    })();
+    </script>
+    <p style="margin-top:12px"><b>Real topshiriq:</b> o‘zingizning 3 ta hujjatingizni (masalan, attestat, sertifikat, oilaviy foto) shu qoidalar bo‘yicha raqamlashtiring: har biri uchun sozlama va uning sababini, fayl hajmini va nomini jadvalga yozing. Shaxsiy hujjatlar laboratoriya kompyuterida qolmasin.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Avval maqsad (o‘qish, OCR, chop etish, arxiv), keyin DPI, rang rejimi va format.</li>
+    <li>Piksel = mm ÷ 25,4 × DPI; siqilmagan hajm = W × H × bit ÷ 8.</li>
+    <li>DPI 2 baravar → hajm 4 baravar; rangli (24 bit) qora-oqdan (1 bit) 24 baravar katta.</li>
+    <li>OCR — 300 dpi; foto arxivi — 600 dpi va undan yuqori, TIFF/PNG; hujjat — PDF.</li>
+    <li>Windows Scan va wfs — tez skan; NAPS2 — ko‘p sahifali PDF va OCR.</li>
+    <li>Fayl nomi: sana_turi_familiya; shaxsiy skanlarni umumiy kompyuterda qoldirmang.</li>
+  </ol></div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"A4 varaq 200 dpi da skanerlanganda piksel o‘lchami taxminan qancha?","o":["1654 × 2339","2480 × 3508","827 × 1169","3307 × 4677"],"a":0,"e":"210 ÷ 25,4 × 200 ≈ 1654; 297 ÷ 25,4 × 200 ≈ 2339."},
+   {"q":"Matnni OCR qilish uchun eng to‘g‘ri sozlama qaysi?","o":["300 dpi, kulrang, PDF","75 dpi, rangli, JPEG","1200 dpi, rangli, BMP","150 dpi, qora-oq, GIF"],"a":0,"e":"300 dpi — tanish aniqligi va hajm o‘rtasidagi muvozanat."},
+   {"q":"Bir xil hujjat kulrang (8 bit) rejimda 8,7 MB (siqilmagan). Rangli rejimda qancha bo‘ladi?","o":["≈ 26,1 MB","≈ 17,4 MB","≈ 8,7 MB","≈ 69,6 MB"],"a":0,"e":"24 ÷ 8 = 3 baravar."},
+   {"q":"Skanerdagi «optik ruxsat 1200 dpi, interpolyatsiya 9600 dpi» yozuvidan qaysi biri haqiqiy aniqlik?","o":["1200 dpi","9600 dpi","10 800 dpi","Ikkalasi ham"],"a":0,"e":"Interpolyatsiya yangi tafsilot qo‘shmaydi."},
+   {"q":"Dupleks rejimda 10 varaq skanerlandi, ulardan 3 tasining orqa tomoni bo‘sh. PDF da nechta foydali sahifa qoladi?","o":["17","20","10","13"],"a":0,"e":"10 × 2 = 20 sahifa, 3 bo‘sh sahifa o‘chiriladi — 17."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Planshetli skaner va ADF li hujjat skanerining farqi nimada?</summary><p>Planshetlida hujjat shisha ustida qimirlamaydi, sensor ostidan o‘tadi — kitob, foto, qalin hujjat uchun. ADF varaqlarni o‘zi tortib o‘tkazadi — ko‘p sahifali yupqa hujjatlarni tez skanerlash uchun; ko‘pincha dupleks rejimga ega.</p></details>
+    <details class="qa"><summary>Optik va interpolyatsiya qilingan ruxsat farqini tushuntiring.</summary><p>Optik ruxsat — sensor haqiqatda o‘qiydigan nuqtalar soni. Interpolyatsiya — dastur qo‘shni piksellardan taxminiy qiymat hisoblab qo‘shgan piksellar; fayl kattalashadi, ammo yangi tafsilot paydo bo‘lmaydi.</p></details>
+    <details class="qa"><summary>Skan fayli hajmi qanday hisoblanadi?</summary><p>Piksel kengligi = kenglik (mm) ÷ 25,4 × DPI, balandligi ham shunday. Siqilmagan hajm = kenglik × balandlik × bit ÷ 8 bayt. Format siqishi uni yana kamaytiradi.</p></details>
+    <details class="qa"><summary>Qaysi vazifa uchun qaysi rang rejimini tanlaysiz?</summary><p>Qora-oq (1 bit) — chizma, oddiy matn; kulrang (8 bit) — matn, xira chek, OCR; rangli (24 bit) — foto, muhr va imzoli hujjat, rangli blankalar.</p></details>
+    <details class="qa"><summary>Windows’da skanerlashning qaysi standart vositalarini bilasiz va ularning farqi nimada?</summary><p>Windows Scan (Store ilovasi) — sodda, PDF ham saqlaydi; Windows Fax and Scan (<code>wfs</code>) — profil, yorqinlik/kontrast sozlamalari bor, ammo har bir sahifa alohida fayl. Ko‘p sahifali PDF va OCR uchun NAPS2 kabi dastur qulay.</p></details>
+    <details class="qa"><summary>OCR nima va uning sifatiga nimalar ta’sir qiladi?</summary><p>Rasmdagi harflarni matnga aylantirish. Sifatga ruxsat (odatda 300 dpi), kontrast, varaqning qiyshiqligi, shrift, til tanlanganligi va qog‘oz holati ta’sir qiladi.</p></details>
+    <details class="qa"><summary>Nima uchun foto arxivi uchun JPEG emas, TIFF yoki PNG tavsiya etiladi?</summary><p>JPEG har saqlashda sifatni yo‘qotib siqadi; arxiv nusxasini keyin tahrirlash va qayta saqlashda artefaktlar to‘planadi. TIFF/PNG sifatni yo‘qotmaydi.</p></details>
+    <details class="qa"><summary>Skanerlangan shaxsiy hujjatlar bilan ishlashda qaysi xavfsizlik qoidalariga rioya qilinadi?</summary><p>Umumiy kompyuterda qoldirmaslik, ishdan keyin o‘chirish va Savatni tozalash, faqat ishonchli kanal orqali yuborish, kerak bo‘lsa PDF ga parol qo‘yish yoki «faqat ushbu maqsad uchun» yozuvini qo‘shish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Printer, skaner va MFP qurilmalarini qiyosiy tahlil qilish»</b> (4 soat). 6-laboratoriyada printer va MFP tomonini ko‘rib chiqdingiz; bu safar <b>skanerlash imkoniyatlariga</b> e’tibor qarating. Variantingiz bo‘yicha kamida 3 ta qurilmani tanlang, rasmiy manbalardan parametrlarini (optik ruxsat, rang chuqurligi, tezlik, ADF sig‘imi, dupleks, interfeys, qo‘llab-quvvatlanadigan formatlar va dasturlar) oling, qiyosiy jadval tuzing va vazifa uchun tavsiya bering.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uy uchun planshetli skanerlar: ikki xil ishlab chiqaruvchining arzon modeli va bitta o‘rta toifali model — optik ruxsat, interfeys, dasturiy ta’minot.",
+   "Ofis uchun ADF li dupleks hujjat skanerlari: tezlik (sahifa/daqiqa), ADF sig‘imi, kunlik tavsiya etilgan yuklama, OCR dasturi.",
+   "Kichik ofis uchun MFP lar: skaner qismi (planshet + ADF, dupleks), tarmoq orqali skanerlash (e-pochta, papkaga), printer qismi bilan solishtirish.",
+   "Fotoarxiv uchun skanerlar: planshetli foto skaner va plyonka (slayd) skaneri — optik ruxsat, rang chuqurligi, plyonka adapteri.",
+   "Portativ skanerlar: qo‘l (pen) skaneri, mobil varaqli skaner va smartfon ilovasi — sifat, tezlik, qulaylik.",
+   "Kutubxona uchun kitob skanerlari (yuqoridan suratga oluvchi) va oddiy planshetli skaner — kitob umurtqasini saqlash, tezlik, sifat.",
+   "Kafedra arxivi loyihasi: 5000 betlik arxiv uchun skaner tanlang — vaqt hisob-kitobi, fayl hajmi (DPI va format bo‘yicha), saqlash joyi.",
+   "Smartfon skaner ilovalari (kamida 3 ta): perspektivani to‘g‘rilash, OCR, PDF eksport, bulutga saqlash va maxfiylik shartlari.",
+   "Rasmiy hujjatlar bilan ishlaydigan xizmat markazi uchun skaner va MFP: ID karta skanerlash, xavfsizlik, tezlik.",
+   "Muhandislik chizmalari uchun keng formatli (A3 va undan katta) skanerlar va A4 skaner bilan qismlab skanerlash usuli.",
+   "Skanerlash dasturlari qiyosi: Windows Scan, Windows Fax and Scan, NAPS2 va ishlab chiqaruvchi dasturi — imkoniyatlar jadvali.",
+   "Maktab uchun «ko‘p funksiyali» yechim: arzon MFP va alohida skaner + printer kombinatsiyasi — narx toifasi, sarf materiallari, skanerlash sifati."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kamida 3 ta qurilma (yoki dastur), har birida kamida 6 ta parametr; manbalar ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Parametrlar to‘g‘ri tushuntirilgan (optik/interpolyatsiya, dupleks, ADF, rang chuqurligi)</td><td>1</td></tr>
+    <tr><td>Vazifaga asoslangan tavsiya: qaysi qurilma va qaysi sozlama, fayl hajmi hisobi bilan</td><td>1</td></tr>
+    <tr><td>Hujjat rasmiylashtirilishi: jadval nomlari, PDF, fayl nomi qoidaga mos</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Maqsad birinchi</b>O‘qish, OCR, chop etish yoki arxiv — sozlamani vazifa tanlaydi.</div>
+    <div><b>Hajm formulasi</b>W × H × bit ÷ 8; DPI ikki baravar — hajm to‘rt baravar.</div>
+    <div><b>Optik ruxsat</b>Interpolyatsiya yangi tafsilot bermaydi — faqat optik DPI ga ishoning.</div>
+    <div><b>Rang rejimi</b>Chizma — qora-oq, matn — kulrang, foto va muhr — rangli.</div>
+    <div><b>Format</b>Hujjat — PDF, arxiv foto — TIFF/PNG, ulashish — JPEG.</div>
+    <div><b>Uch vosita</b>Windows Scan, Windows Fax and Scan va NAPS2: tezkor skan, profil, ko‘p sahifali PDF va OCR.</div>
+    <div><b>Tartib va xavfsizlik</b>Tushunarli fayl nomi, to‘g‘ri sahifa tartibi va shaxsiy skanlarni o‘chirish — professional odat.</div>
+  </div>
+</section>

@@ -1,0 +1,513 @@
+<!--meta
+{
+  "lead": "Diplom himoyasi, «Ochiq eshiklar kuni», futbol finali kafeda katta ekranda — bularning hammasida proyektor yoki interaktiv panel ishlaydi. Lekin aynan shu daqiqada «tasvir yo‘q», «ekran qiyshiq», «xira, hech narsa ko‘rinmayapti» degan muammolar chiqadi. Bu darsda proyektorni qutidan chiqarib, uning ichidagi texnologiyalarni (LCD, DLP, LCoS), asosiy parametrlarini va interaktiv doskalarning qanday «sezishini» o‘rganasiz, kalkulyatorlarda ekran o‘lchami va yorqinlikni hisoblaysiz, virtual doskani kalibrlaysiz.",
+  "goals": [
+    "LCD (3LCD), DLP va LCoS proyektorlarining ishlash prinsipini va yorug‘lik manbalari (lampa, LED, lazer) farqini tushuntira olasiz",
+    "yorqinlik (ANSI lyumen), kontrast, ruxsat, proyeksiya koeffitsiyenti (throw ratio) kabi parametrlarni o‘qib, xonaga mos proyektor tanlay olasiz",
+    "proyektor masofasi va ekran o‘lchamini, ekrandagi yoritilganlikni formula yordamida hisoblay olasiz",
+    "rezistiv, elektromagnit, infraqizil, optik interaktiv doskalar va interaktiv panellarning ishlash texnologiyasini taqqoslay olasiz",
+    "proyektor va doskani kompyuterga ulash, displey rejimini (Win+P) tanlash, trapetsiyani tuzatish va kalibrlashni bajara olasiz",
+    "taqdimotni proyektorda samarali namoyish qilish qoidalarini qo‘llay olasiz"
+  ],
+  "z": "Katta ekran — katta mas’uliyat",
+  "pyto": "Bugun qutidan eng «yorqin» gadjet chiqadi — proyektor! Bir maslahat: haqiqiy proyektor linzasiga hech qachon tik qaramang, u juda yorqin. Bizning simulyatorlarga esa xohlagancha qarang :ik-koz:"
+}
+-->
+<div class="hook"><b class="q">Nega bir xil proyektor kechqurun ajoyib, kunduzi esa «xira» ko‘rinadi?</b><p>Proyektor ekranga ma’lum miqdordagi yorug‘lik oqimini tashlaydi. Qorong‘i xonada bu yorug‘likka hech kim «raqobat» qilmaydi. Kunduzi esa derazadan kirgan quyosh va lampalar ekranning qora joylarini ham oqartirib yuboradi — tasvirning kontrasti keskin tushadi. Demak, proyektorni tanlash — faqat «qancha lyumen?» degan savol emas, balki <b>xona, ekran o‘lchami va yorug‘lik</b> o‘rtasidagi hisob-kitob. Bugun shu hisobni qilishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Proyektor (projector)","d":"Kompyuter yoki boshqa manbadan kelgan tasvirni optik tizim orqali katta ekran yoki devorga tushiruvchi qurilma."},
+   {"t":"ANSI lyumen","d":"Proyektor yorqinligining standart o‘lchovi: ekranning 9 nuqtasida o‘lchangan yorug‘lik oqimining o‘rtachasi. Qancha katta bo‘lsa, shuncha yorqin."},
+   {"t":"Kontrast (contrast ratio)","d":"Eng oq va eng qora tasvir yorqinliklari nisbati, masalan 10 000:1. Real xonada atrof yorug‘ligi uni ancha kamaytiradi."},
+   {"t":"Proyeksiya koeffitsiyenti (throw ratio)","d":"Proyektordan ekrangacha masofaning tasvir eniga nisbati. 1,5 bo‘lsa, 2 m enli tasvir uchun 3 m masofa kerak."},
+   {"t":"Qisqa fokusli (short throw / UST)","d":"Ekranga juda yaqindan katta tasvir beruvchi proyektor. Ultra qisqa fokuslilar (UST) devordan bir necha o‘n santimetrda turadi."},
+   {"t":"Trapetsiya tuzatish (keystone)","d":"Proyektor ekranga qiya turganda hosil bo‘ladigan trapetsiya shaklidagi buzilishni raqamli yoki optik tuzatish."},
+   {"t":"DLP","d":"Digital Light Processing: millionlab mikroskopik oynachalar (DMD chip) yorug‘likni qaytarib tasvir hosil qiladigan texnologiya."},
+   {"t":"3LCD","d":"Qizil, yashil va ko‘k ranglar uchun alohida uchta shaffof LCD panel va ularni birlashtiruvchi prizmadan foydalanuvchi texnologiya."},
+   {"t":"Interaktiv doska (IWB)","d":"Proyektor tasviri tushadigan va unga barmoq yoki pero bilan tegilganda kompyuterni boshqarishga imkon beradigan sirt."},
+   {"t":"Kalibrlash (calibration)","d":"Doskadagi tegish nuqtalarini ekrandagi kursor koordinatalariga moslashtirish: tizim ko‘rsatgan nishonlarga ketma-ket tegish orqali bajariladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Proyektor turlari" data-sub="7.1-mavzu">
+  <h2>Proyektorlarning asosiy turlari, texnik parametrlari va ishlash prinsiplari o‘rganiladi</h2>
+  <p class="lead-p">6-ma’ruzada proyektor multimedia tizimining <b>chiqarish</b> qurilmasi ekanini aytdik. Endi uni «ochib» ko‘ramiz. Har qanday zamonaviy proyektor to‘rt qismdan iborat: <b>yorug‘lik manbai</b>, <b>tasvir hosil qiluvchi element</b> (panel yoki chip), <b>optika</b> (linza, fokus, zum) va <b>elektronika</b> (kirishlar, protsessor, sovutish).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 220" role="img" aria-label="Proyektorning umumiy tuzilishi">
+      <g font-family="Plus Jakarta Sans, sans-serif" font-size="13">
+        <rect x="10" y="40" width="420" height="140" rx="18" fill="#A78BFA" fill-opacity=".10" stroke="#A78BFA" stroke-width="2"/>
+        <circle cx="70" cy="110" r="30" fill="#FDE68A" stroke="#F59E0B" stroke-width="3"/><text x="70" y="160" text-anchor="middle" class="svg-text">yorug‘lik</text><text x="70" y="176" text-anchor="middle" class="svg-muted">manbai</text>
+        <path d="M100 110 h50" stroke="#F59E0B" stroke-width="4"/>
+        <rect x="150" y="80" width="70" height="60" rx="8" fill="#60A5FA" fill-opacity=".3" stroke="#2563EB" stroke-width="2"/><text x="185" y="160" text-anchor="middle" class="svg-text">panel / chip</text><text x="185" y="176" text-anchor="middle" class="svg-muted">LCD · DLP · LCoS</text>
+        <path d="M220 110 h60" stroke="#F59E0B" stroke-width="4"/>
+        <ellipse cx="300" cy="110" rx="18" ry="40" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/><text x="300" y="168" text-anchor="middle" class="svg-text">linza</text><text x="300" y="184" text-anchor="middle" class="svg-muted">fokus, zum</text>
+        <rect x="350" y="60" width="60" height="24" rx="6" fill="#34D399" fill-opacity=".25" stroke="#059669"/><text x="380" y="77" text-anchor="middle" font-size="11" class="svg-text">HDMI/VGA</text>
+        <rect x="350" y="96" width="60" height="24" rx="6" fill="#FB923C" fill-opacity=".25" stroke="#EA580C"/><text x="380" y="113" text-anchor="middle" font-size="11" class="svg-text">protsessor</text>
+        <rect x="350" y="132" width="60" height="24" rx="6" fill="#94A3B8" fill-opacity=".25" stroke="#64748B"/><text x="380" y="149" text-anchor="middle" font-size="11" class="svg-text">ventilyator</text>
+        <path d="M318 110 L640 30 L640 190 Z" fill="#FDE68A" fill-opacity=".25"/>
+        <rect x="640" y="30" width="12" height="160" rx="3" fill="#E5E7EB" stroke="#9CA3AF"/>
+        <text x="560" y="214" text-anchor="middle" class="svg-muted">ekran</text>
+        <text x="220" y="30" text-anchor="middle" class="svg-text" font-weight="700">PROYEKTOR</text>
+      </g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> Proyektor tuzilishi: manba → tasvir hosil qiluvchi element → optika → ekran</figcaption>
+  </figure>
+
+  <h3>Tasvir qanday hosil bo‘ladi: uchta texnologiya</h3>
+  <div class="tabs">
+    <div class="tab" data-label="3LCD">
+      <p>Oq yorug‘lik maxsus oynalar (dixroik filtrlar) yordamida <b>qizil, yashil va ko‘k</b> nurlarga ajratiladi. Har bir nur o‘zining kichik <b>shaffof LCD panelidan</b> o‘tadi: panel piksellari «darcha» kabi kerakli miqdorda yorug‘lik o‘tkazadi. So‘ng uchta rangli tasvir <b>prizma</b>da birlashib, linzaga yo‘naladi.</p>
+      <p><b>Afzalliklari:</b> uchala rang bir vaqtda ko‘rsatiladi — rangli yorqinlik yuqori, «kamalak effekti» yo‘q. <b>Kamchiligi:</b> piksellar orasidagi to‘r yaqindan sezilishi mumkin, panellar vaqt o‘tib changdan va qizishdan ta’sirlanadi. Ta’lim va ofis proyektorlarida juda keng tarqalgan.</p>
+    </div>
+    <div class="tab" data-label="DLP">
+      <p>Tasvirni <b>DMD chip</b> (Digital Micromirror Device) hosil qiladi: unda har bir piksel uchun bittadan mikroskopik oyna bor. Oyna sekundiga minglab marta egilib, yorug‘likni yo linzaga («yorug‘»), yo yutuvchi tomonga («qorong‘i») qaytaradi. Bir chipli DLP da ranglar aylanuvchi <b>rang g‘ildiragi</b> yordamida navbatma-navbat beriladi va ko‘z ularni aralashtirib qabul qiladi.</p>
+      <p><b>Afzalliklari:</b> ixcham, kontrastli, piksel to‘ri deyarli ko‘rinmaydi, chip changga chidamli. <b>Kamchiligi:</b> ba’zi odamlar bir chipli DLP da ko‘zni tez harakatlantirganda «kamalak effekti»ni (rangli chaqnashlarni) sezadi. Kinoteatrlarda esa uch chipli DLP ishlatiladi.</p>
+    </div>
+    <div class="tab" data-label="LCoS">
+      <p><b>LCoS</b> (Liquid Crystal on Silicon) — LCD va DLP ning «gibridi»: suyuq kristall qatlam ko‘zgusimon kremniy plastina ustida joylashgan, ya’ni panel yorug‘likni <b>o‘tkazmaydi, qaytaradi</b>. Odatda uchta LCoS panel (har rangga bittadan) ishlatiladi.</p>
+      <p><b>Afzalliklari:</b> juda yuqori kontrast va silliq, «to‘rsiz» tasvir — uy kinoteatri va professional simulyatorlar uchun. <b>Kamchiligi:</b> narxi yuqori, qurilmalar kattaroq. Turli ishlab chiqaruvchilar bu texnologiyani o‘z savdo nomlari bilan atashadi.</p>
+    </div>
+  </div>
+
+  <h3>Yorug‘lik manbalari</h3>
+  <div class="table-wrap"><div class="cap">7.1-jadval. Proyektor yorug‘lik manbalarini taqqoslash (umumiy tendensiyalar)</div>
+  <table><thead><tr><th>Manba</th><th>Xizmat muddati</th><th>Afzallik</th><th>Kamchilik</th></tr></thead><tbody>
+    <tr><td>Lampa (simob bug‘li, UHP)</td><td>bir necha ming soat; keyin lampa almashtiriladi</td><td>arzon, yuqori yorqinlik</td><td>qiziydi, yoqilishi va o‘chishi uchun vaqt kerak, yorqinlik asta pasayadi, simob tarkibli</td></tr>
+    <tr><td>LED</td><td>o‘n minglab soat</td><td>darhol yonadi, ixcham, tejamkor</td><td>bir xil o‘lchamda yorqinligi odatda pastroq (mini va portativ proyektorlar)</td></tr>
+    <tr><td>Lazer (lazer-fosfor)</td><td>o‘n minglab soat</td><td>barqaror yorqinlik, darhol yonadi, xizmat talab qilmaydi</td><td>boshlang‘ich narxi yuqori</td></tr>
+  </tbody></table></div>
+
+  <h3>Asosiy texnik parametrlar</h3>
+  <div class="table-wrap"><div class="cap">7.2-jadval. Proyektor pasportini «o‘qish»</div>
+  <table><thead><tr><th>Parametr</th><th>Nimani bildiradi</th><th>Amaliy maslahat</th></tr></thead><tbody>
+    <tr><td>Yorqinlik, ANSI lm</td><td>ekranga tushadigan yorug‘lik oqimi</td><td>Yoritilgan auditoriya uchun odatda bir necha ming lyumen kerak; aniq qiymatni pastdagi simulyatorda hisoblang</td></tr>
+    <tr><td>Haqiqiy (native) ruxsat</td><td>panel yoki chipdagi jismoniy piksellar soni</td><td>XGA (1024×768, 4:3), WXGA (1280×800, 16:10), Full HD (1920×1080), WUXGA (1920×1200). «4K qo‘llab-quvvatlash» — bu ko‘pincha faqat <i>kirish</i> signali, haqiqiy ruxsat emas!</td></tr>
+    <tr><td>Kontrast</td><td>oq va qora nisbati</td><td>Pasportdagi raqam qorong‘i laboratoriyada o‘lchanadi; real xonada atrof yorug‘ligi hal qiladi</td></tr>
+    <tr><td>Throw ratio</td><td>masofa / tasvir eni</td><td>Kichik xona yoki doska oldidagi o‘qituvchi soyasi muammo bo‘lsa — qisqa fokusli</td></tr>
+    <tr><td>Zum, lens shift, keystone</td><td>tasvir o‘lchamini, holatini va shaklini o‘zgartirish</td><td>Optik zum va lens shift sifatni saqlaydi; raqamli keystone esa samarali ruxsatni kamaytiradi</td></tr>
+    <tr><td>Interfeyslar</td><td>HDMI, VGA, USB, LAN, Wi-Fi, audio chiqish</td><td>Eski noutbuklar uchun VGA, zamonaviylari uchun HDMI yoki USB-C adapteri</td></tr>
+    <tr><td>Shovqin, dB</td><td>ventilyator ovozi</td><td>Kichik xonada past shovqinli (eco rejim) muhim</td></tr>
+  </tbody></table></div>
+
+  <div class="callout warn"><span class="ct">Diqqat: «nativ» va «qo‘llab-quvvatlanadi»</span><p>Pasportda «4K / 1080p supported» deb yozilgan arzon proyektor ko‘pincha 4K signalni <b>qabul qiladi</b>, lekin ekranga o‘zining kichikroq <b>nativ</b> ruxsatida chiqaradi. Har doim «Native resolution» qatoriga qarang. Kompyuterda ham aynan shu nativ ruxsatni tanlash eng tiniq tasvirni beradi.</p></div>
+
+  <h3>Test-drayv: masofa va ekran o‘lchami kalkulyatori</h3>
+  <p>Asosiy formula juda sodda: <b>masofa = throw ratio × tasvir eni</b>. Tasvir balandligi tomonlar nisbatidan, diagonali esa Pifagor teoremasidan topiladi. Simulyatorda proyektor turini tanlang, masofani suring yoki kerakli diagonalni kiriting — sxema va natijalar darhol yangilanadi.</p>
+
+  <div class="card" id="m07-thr">
+    <style>
+      #m07-thr .m07-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+      #m07-thr label{display:block;font-size:.85rem;color:var(--text-2)}
+      #m07-thr select,#m07-thr input[type=number]{width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m07-thr .m07-rg{display:flex;gap:8px;align-items:center;margin-top:4px}
+      #m07-thr svg{width:100%;height:auto;margin-top:10px;border-radius:12px;background:var(--surface-2)}
+      #m07-thr .m07-out{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+      #m07-thr .m07-o{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.8rem;color:var(--muted)}
+      #m07-thr .m07-o b{display:block;font:700 1.05rem var(--f-mono);color:var(--text)}
+      #m07-thr .m07-tip{margin-top:10px;font-size:.88rem}
+    </style>
+    <h4 style="margin-top:0">:ik-olcham: Proyeksiya kalkulyatori</h4>
+    <div class="m07-f">
+      <label>Proyektor turi<select class="m07-t">
+        <option value="0.25">Ultra qisqa fokusli (≈0,25)</option>
+        <option value="0.5">Qisqa fokusli (≈0,5)</option>
+        <option value="1.5" selected>Standart (≈1,5)</option>
+        <option value="2.0">Uzoq fokusli (≈2,0)</option>
+        <option value="c">O‘zim kiritaman…</option>
+      </select></label>
+      <label>Throw ratio<input type="number" class="m07-tr" min="0.15" max="5" step="0.05" value="1.5"></label>
+      <label>Tomonlar nisbati<select class="m07-a"><option value="16:9" selected>16:9</option><option value="16:10">16:10</option><option value="4:3">4:3</option></select></label>
+      <label>Hisob rejimi<select class="m07-m"><option value="d">Masofa → o‘lcham</option><option value="s">Diagonal → masofa</option></select></label>
+    </div>
+    <label class="m07-dl" style="margin-top:10px">Masofa (linzadan ekrangacha): <b class="m07-dv">3.0</b> m<span class="m07-rg"><input type="range" class="m07-d" min="0.2" max="12" step="0.1" value="3"></span></label>
+    <label class="m07-sl" style="margin-top:10px;display:none">Kerakli diagonal, dyuym<input type="number" class="m07-s" min="30" max="400" value="100"></label>
+    <svg viewBox="0 0 640 200" aria-label="Proyeksiya sxemasi (yuqoridan ko‘rinish)"></svg>
+    <div class="m07-out"></div>
+    <div class="m07-tip"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-thr'); if(!w) return;
+    var T=w.querySelector('.m07-t'), TR=w.querySelector('.m07-tr'), A=w.querySelector('.m07-a'), M=w.querySelector('.m07-m'), D=w.querySelector('.m07-d'), S=w.querySelector('.m07-s'), svg=w.querySelector('svg'), out=w.querySelector('.m07-out'), tip=w.querySelector('.m07-tip');
+    function calc(){
+      if(T.value!=='c') TR.value=T.value;
+      var tr=Math.max(0.15,+TR.value||1.5), ar=A.value.split(':'), rw=+ar[0], rh=+ar[1], k=Math.sqrt(rw*rw+rh*rh), d, W, H, Dg;
+      w.querySelector('.m07-dl').style.display=M.value==='d'?'block':'none';
+      w.querySelector('.m07-sl').style.display=M.value==='s'?'block':'none';
+      if(M.value==='d'){d=+D.value; W=d/tr;} else {Dg=(+S.value||100)*0.0254; W=Dg*rw/k; d=W*tr;}
+      H=W*rh/rw; Dg=Math.sqrt(W*W+H*H);
+      w.querySelector('.m07-dv').textContent=(+D.value).toFixed(1);
+      var inch=Dg/0.0254;
+      out.innerHTML='<div class="m07-o">Masofa<b>'+d.toFixed(2)+' m</b></div><div class="m07-o">Tasvir eni<b>'+W.toFixed(2)+' m</b></div><div class="m07-o">Balandligi<b>'+H.toFixed(2)+' m</b></div><div class="m07-o">Diagonal<b>'+Dg.toFixed(2)+' m ≈ '+Math.round(inch)+'″</b></div><div class="m07-o">Ekran yuzasi<b>'+(W*H).toFixed(2)+' m²</b></div>';
+      // SVG: yuqoridan ko‘rinish, masshtab
+      var sc=Math.min(520/Math.max(d,0.5), 160/Math.max(W,0.3)), px=60, ex=px+d*sc, half=W*sc/2, cy=100;
+      if(ex>620){sc=560/d; ex=px+d*sc; half=W*sc/2;}
+      svg.innerHTML='<path d="M'+(px+10)+' '+cy+' L'+ex+' '+(cy-half)+' L'+ex+' '+(cy+half)+' Z" fill="#FDE68A" fill-opacity=".35"/>'+
+        '<rect x="'+(px-30)+'" y="'+(cy-14)+'" width="40" height="28" rx="6" fill="#A78BFA" stroke="#6D28D9"/>'+
+        '<rect x="'+ex+'" y="'+(cy-half)+'" width="6" height="'+(2*half)+'" fill="#9CA3AF"/>'+
+        '<line x1="'+(px+10)+'" y1="'+(cy+half+18>190?190:cy+Math.max(half,20)+18)+'" x2="'+ex+'" y2="'+(cy+half+18>190?190:cy+Math.max(half,20)+18)+'" stroke="#FB923C" stroke-width="2"/>'+
+        '<text x="'+((px+ex)/2)+'" y="'+Math.min(186,cy+Math.max(half,20)+14)+'" text-anchor="middle" font-size="13" class="svg-text">'+d.toFixed(2)+' m</text>'+
+        '<text x="'+Math.min(ex-8,600)+'" y="'+Math.max(14,cy-half-6)+'" text-anchor="end" font-size="13" class="svg-text">eni '+W.toFixed(2)+' m</text>';
+      var t='';
+      if(tr<0.4) t=':ik-info: UST proyektor devor yonida turadi: o‘qituvchi soyasi va ko‘zni qamashtirish deyarli yo‘q — interaktiv doskalar uchun ideal.';
+      else if(tr<1) t=':ik-info: Qisqa fokusli: kichik auditoriyada ham katta tasvir, soya muammosi kam.';
+      else t=':ik-info: Standart/uzoq fokusli: proyektor odatda shiftga, auditoriya o‘rtasiga yoki orqasiga o‘rnatiladi.';
+      if(H>0) t+=' Amaliy qoida: oxirgi qatordagi tomoshabin uchun ekran balandligi taxminan xona chuqurligining 1/6 qismidan kam bo‘lmasin (matn o‘qilishi uchun). Bu tasvirda xona chuqurligi ≈ '+(H*6).toFixed(1)+' m gacha qulay.';
+      tip.innerHTML=t;
+    }
+    [T,TR,A,M,D,S].forEach(function(e){e.addEventListener('input',function(){if(e===TR)T.value='c';calc();});e.addEventListener('change',calc);});
+    calc();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Maslahat</span><p>«Ekran balandligi ≥ xona chuqurligining 1/6» — bu <b>taxminiy amaliy qoida</b> (turli tavsiyalarda 1/4 dan 1/8 gacha qiymatlar uchraydi, mayda matn va jadval uchun kattaroq ekran kerak). Asosiysi — orqa qatordan slayddagi eng mayda shriftni o‘qib ko‘rish.</p></div>
+
+  <h3>Test-drayv: lyumenlar va xona yorug‘ligi</h3>
+  <p>Ekrandagi yoritilganlikni (lyuks) taxminan shunday topamiz: <b>E = lyumen / ekran yuzasi (m²)</b>. Masalan, 3000 lm proyektor 2 × 1,1 m (≈ 2,2 m²) ekranga taxminan 1360 lk beradi. Agar xona yorug‘ligi ekranga 150 lk tushirsa, qora joylar ham 150 lk bo‘lib qoladi va ko‘rinadigan kontrast ≈ (1360 + 150) / 150 ≈ <b>10 : 1</b> ga tushadi. Simulyatorda buni o‘zingiz sinang: pastdagi «slayd» xuddi shu kontrastda ko‘rsatiladi.</p>
+
+  <div class="card" id="m07-lum">
+    <style>
+      #m07-lum .m07-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:640px){#m07-lum .m07-g{grid-template-columns:1fr}}
+      #m07-lum label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:8px}
+      #m07-lum select{width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m07-lum .m07-scr{aspect-ratio:16/9;border-radius:6px;padding:6%;display:flex;flex-direction:column;justify-content:center;gap:6px;border:4px solid #4B5563;transition:background .3s,color .3s}
+      #m07-lum .m07-scr h5{margin:0;font:800 clamp(.9rem,2.4vw,1.3rem) var(--f-display)}
+      #m07-lum .m07-scr p{margin:0;font-size:clamp(.62rem,1.5vw,.82rem)}
+      #m07-lum .m07-bars{display:flex;gap:4px;height:34px;align-items:flex-end}
+      #m07-lum .m07-bars i{flex:1;border-radius:3px 3px 0 0}
+      #m07-lum .m07-res{margin-top:10px;font:500 .86rem var(--f-mono);white-space:pre-wrap;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-quyosh: Lyumen va xona yorug‘ligi simulyatori</h4>
+    <div class="m07-g">
+      <div>
+        <label>Proyektor yorqinligi: <b class="m07-lv">3000</b> ANSI lm<input type="range" class="m07-l" min="500" max="8000" step="100" value="3000"></label>
+        <label>Ekran diagonali: <b class="m07-dv">100</b>″ (16:9)<input type="range" class="m07-dd" min="50" max="200" step="5" value="100"></label>
+        <label>Xona yorug‘ligi (ekranga tushadigan)<select class="m07-amb">
+          <option value="3">Qorong‘i zal, chiroqlar o‘chiq (≈3 lk)</option>
+          <option value="40">Pardalar yopiq, chiroq xiralashtirilgan (≈40 lk)</option>
+          <option value="150" selected>Oddiy auditoriya, chiroqlar yoniq (≈150 lk)</option>
+          <option value="500">Quyoshli kun, pardalar ochiq (≈500 lk)</option>
+        </select></label>
+        <label>Ekran sirti<select class="m07-gain">
+          <option value="1" selected>Oq matli ekran (gain ≈ 1)</option>
+          <option value="0.8">Oq devor (≈ 0,8)</option>
+        </select></label>
+      </div>
+      <div>
+        <div class="m07-scr"><h5>Andijon davlat universiteti</h5><p>Kompyuter injiniringi kafedrasi · 7-ma’ruza</p><div class="m07-bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i></div><p style="opacity:.8">Kichik izoh matni: 2026-yil natijalari</p></div>
+        <div class="m07-res"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-lum'); if(!w) return;
+    var L=w.querySelector('.m07-l'), Dd=w.querySelector('.m07-dd'), Am=w.querySelector('.m07-amb'), G=w.querySelector('.m07-gain'), scr=w.querySelector('.m07-scr'), res=w.querySelector('.m07-res');
+    function mix(c1,c2,t){return 'rgb('+c1.map(function(v,i){return Math.round(v+(c2[i]-v)*t);}).join(',')+')';}
+    function calc(){
+      var lm=+L.value, inch=+Dd.value, amb=+Am.value, g=+G.value;
+      w.querySelector('.m07-lv').textContent=lm; w.querySelector('.m07-dv').textContent=inch;
+      var Dg=inch*0.0254, W=Dg*16/Math.sqrt(337), H=W*9/16, A=W*H;
+      var E=lm/A*g, ambE=amb*g, C=(E+ambE)/ambE;
+      // kontrastni ekranga «xaritalash»: qora fon o‘rniga kulrang
+      var k=Math.max(0,Math.min(1,Math.log10(C)/2.3)); // C=200 → deyarli ideal
+      var dark=[28,28,40], light=[245,243,250], washed=mix(dark,light,1-k), white=light;
+      var bright=Math.max(0.35,Math.min(1,E/1500));
+      scr.style.background=washed; scr.style.color='rgba(245,243,250,'+bright+')';
+      scr.style.filter='brightness('+(0.55+0.45*bright)+')';
+      var bars=['#A78BFA','#FB923C','#34D399','#60A5FA']; scr.querySelectorAll('.m07-bars i').forEach(function(b,i){b.style.background=bars[i];b.style.opacity=0.35+0.65*k;});
+      var v;
+      if(C<3) v=':ik-xato: Tasvir «yuvilib» ketgan: matn deyarli o‘qilmaydi. Chiroqlarni o‘chiring yoki yorqinroq proyektor/kichikroq ekran tanlang.';
+      else if(C<8) v=':ik-ogoh: Yirik matnli slaydlar o‘qiladi, lekin foto va video xira. Pardalarni yoping.';
+      else if(C<25) v=':ik-ok: Taqdimot uchun yaxshi: matn va diagrammalar tiniq. Video uchun yorug‘likni biroz kamaytirish ma’qul.';
+      else v=':ik-ok: A’lo: video va foto ham boy ranglarda ko‘rinadi.';
+      res.textContent='Ekran: '+W.toFixed(2)+' × '+H.toFixed(2)+' m = '+A.toFixed(2)+' m²\nProyektordan ekranga: ≈ '+Math.round(E)+' lk\nXona yorug‘ligidan: ≈ '+Math.round(ambE)+' lk\nKo‘rinadigan kontrast ≈ '+C.toFixed(1)+' : 1\n';
+      res.innerHTML=res.innerHTML+v;
+    }
+    [L,Dd,Am,G].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+    calc();
+  })();
+  </script>
+  <p>Tajribalar: (1) «Quyoshli kun» rejimida yorqinlikni 8000 lm gacha oshiring — kontrast baribir kam o‘sadi, pardani yopish esa darhol bir necha barobar foyda beradi. (2) Ekranni 150″ dan 80″ ga kichraytiring: yuz kvadratik kamaygani uchun yoritilganlik ancha oshadi. Xulosa: <b>xona yorug‘ligini boshqarish ko‘pincha qimmatroq proyektordan arzonroq yechim</b>.</p>
+
+  <div class="callout note"><span class="ct">Eslatma</span><p>Simulyator soddalashtirilgan modeldan foydalanadi: linzadagi yo‘qotishlar, ekranning ko‘rish burchagi va ko‘zning sezgirligi hisobga olinmagan. Kontrast chegaralari (3:1, 8:1, 25:1) — <b>taxminiy amaliy mo‘ljallar</b>, standart qiymatlar emas.</p></div>
+</section>
+
+<section class="sec" data-toc="Interaktiv doskalar" data-sub="7.2-mavzu">
+  <h2>Interaktiv doskalarning tuzilishi, imkoniyatlari va ishlash texnologiyalari yoritiladi</h2>
+  <p class="lead-p">Interaktiv doska — bu «sensorli ekran» va «proyektor ekrani»ning birlashmasi. Proyektor kompyuter tasvirini doskaga tushiradi, doska esa tegishni sezib, uni USB orqali kompyuterga <b>sichqoncha bosishi</b> sifatida yuboradi. Natijada siz doskaning o‘zida dasturlarni boshqarasiz, chizasiz, yozuvlarni saqlaysiz.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 210" role="img" aria-label="Interaktiv doska tizimi: kompyuter, proyektor va doska">
+      <g font-family="Plus Jakarta Sans, sans-serif" font-size="13">
+        <rect x="20" y="70" width="120" height="80" rx="10" fill="#60A5FA" fill-opacity=".18" stroke="#2563EB" stroke-width="2"/><text x="80" y="115" text-anchor="middle" class="svg-text" font-weight="700">Kompyuter</text>
+        <rect x="270" y="20" width="90" height="40" rx="8" fill="#A78BFA" fill-opacity=".25" stroke="#6D28D9" stroke-width="2"/><text x="315" y="45" text-anchor="middle" class="svg-text">Proyektor</text>
+        <rect x="470" y="40" width="190" height="140" rx="6" fill="#F8FAFC" fill-opacity=".9" stroke="#64748B" stroke-width="3"/><text x="565" y="115" text-anchor="middle" fill="#334155" font-weight="700">Interaktiv doska</text>
+        <path d="M140 90 C200 60 230 45 268 40" fill="none" stroke="#FB923C" stroke-width="3"/><text x="190" y="52" class="svg-text">HDMI / VGA (tasvir)</text>
+        <path d="M360 40 L470 50 L470 175 Z" fill="#FDE68A" fill-opacity=".35"/>
+        <path d="M470 150 C350 190 220 180 140 135" fill="none" stroke="#34D399" stroke-width="3" stroke-dasharray="6 5"/><text x="300" y="200" text-anchor="middle" class="svg-text">USB (tegish koordinatalari)</text>
+      </g>
+    </svg>
+    <figcaption><b>7.2-rasm.</b> Interaktiv doska tizimi: tasvir proyektor orqali, tegish signali USB orqali qaytadi</figcaption>
+  </figure>
+
+  <div class="callout warn"><span class="ct">Eng ko‘p uchraydigan muammo</span><p>«Tasvir bor, lekin doska tegishga javob bermayapti» — 10 holatdan ko‘pida sabab bitta: <b>USB kabel ulanmagan</b> yoki doska drayveri o‘rnatilmagan. Tasvir va tegish — ikki xil kanal!</p></div>
+
+  <h3>Tegishni sezish texnologiyalari</h3>
+  <div class="table-wrap"><div class="cap">7.3-jadval. Interaktiv doska texnologiyalari</div>
+  <table><thead><tr><th>Texnologiya</th><th>Qanday sezadi</th><th>Nima bilan yoziladi</th><th>Xususiyati</th></tr></thead><tbody>
+    <tr><td>Rezistiv (membranali)</td><td>Ikki o‘tkazuvchi qatlam bosilganda tutashadi, kuchlanishdan koordinata topiladi</td><td>barmoq, istalgan tayoqcha</td><td>arzon, lekin sirt yumshoq — o‘tkir narsadan shikastlanadi</td></tr>
+    <tr><td>Elektromagnit</td><td>Doska ichidagi sim to‘ri maxsus pero (g‘altakli) maydonini sezadi</td><td>faqat maxsus pero</td><td>juda aniq, sirt qattiq; pero yo‘qolsa — muammo</td></tr>
+    <tr><td>Infraqizil (IR ramka)</td><td>Ramka bo‘ylab IR nurlar to‘ri; barmoq nurlarni to‘sadi</td><td>barmoq, istalgan buyum</td><td>ko‘p nuqtali tegish (multi-touch), sirt istalgan; quyosh nuri xalaqit berishi mumkin</td></tr>
+    <tr><td>Optik (kamerali)</td><td>Burchaklardagi kameralar barmoq yoki pero holatini «ko‘radi»</td><td>barmoq, pero</td><td>katta sirtlar, ko‘p nuqtali; kalibrlash muhim</td></tr>
+    <tr><td>Ultratovush + IR</td><td>Pero ultratovush va IR impulslar chiqaradi, qabul qiluvchilar vaqt farqidan masofani hisoblaydi</td><td>maxsus pero</td><td>portativ: qurilma oddiy doska yoki devorga mahkamlanadi</td></tr>
+  </tbody></table></div>
+
+  <h3>Interaktiv proyektor va interaktiv panel</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-kamera: Interaktiv proyektor</h4><p>Ultra qisqa fokusli proyektorga IR kamera o‘rnatilgan: u oddiy oq doska yoki devorni interaktiv sirtga aylantiradi. Barmoq bilan ishlash uchun doska ustida IR «parda» hosil qiluvchi qo‘shimcha modul o‘rnatiladi. Alohida «aqlli» doska sotib olish shart emas.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-kompyuter: Interaktiv panel (IFP)</h4><p>Proyektorsiz yechim: katta LCD/LED displey va sensor qatlam (ko‘pincha IR yoki sig‘imli) bir korpusda. Yorqin, soya yo‘q, xona yorug‘ligidan kam ta’sirlanadi, ko‘pchiligida o‘rnatilgan operatsion tizim (masalan, Android) va o‘z doska dasturi bor. Kamchiligi — katta o‘lchamlarda narxi yuqori.</p></div>
+  </div>
+
+  <h3>Imkoniyatlar: doska nimalarni qila oladi?</h3>
+  <ul>
+    <li><b>Raqamli siyoh:</b> slayd, sayt yoki videoning ustiga yozish, belgilash va natijani PDF/rasm sifatida saqlash.</li>
+    <li><b>Cheksiz sahifalar:</b> o‘chirish shart emas — yangi sahifa ochiladi, oldingisiga qaytish mumkin.</li>
+    <li><b>Ko‘p nuqtali tegish:</b> ikki-uch talaba bir vaqtda ishlaydi; masshtablash va aylantirish «chimchilash» bilan.</li>
+    <li><b>Tanib olish:</b> qo‘lyozmani matnga, qiyshiq chizilgan shaklni to‘g‘ri geometrik shaklga aylantirish.</li>
+    <li><b>Doska dasturlari:</b> ishlab chiqaruvchining o‘z dasturi yoki OpenBoard kabi ochiq dasturlar: chizg‘ich, transportir, taymer, tasodifiy tanlash, test.</li>
+  </ul>
+
+  <h3>Test-drayv: doskani kalibrlang</h3>
+  <p>Proyektor va doska bir-biriga nisbatan sal siljisa, pero bir joyga tegadi-yu, chiziq boshqa joyda paydo bo‘ladi. Buni <b>kalibrlash</b> tuzatadi: tizim ekranning bir necha nuqtasida nishon ko‘rsatadi, siz ularga tegasiz va dastur «doska koordinatasi → ekran koordinatasi» moslik formulasini hisoblaydi. Avval «doska»ga chizib ko‘ring (chiziq qalamdan qochadi), keyin <b>Kalibrlash</b>ni bosib, 4 ta nishonga ketma-ket teging va yana chizing.</p>
+
+  <div class="card" id="m07-cal">
+    <style>
+      #m07-cal canvas{width:100%;height:auto;touch-action:none;border-radius:8px;background:#F8FAFC;border:6px solid #64748B;display:block;margin-top:8px;cursor:crosshair}
+      #m07-cal .m07-st{margin-top:8px;font:500 .86rem var(--f-mono);color:var(--text-2);min-height:1.3em}
+    </style>
+    <h4 style="margin-top:0">:ik-qalam: Virtual interaktiv doska</h4>
+    <div class="row">
+      <button class="btn sm primary m07-cb" type="button">:ik-sozlama: Kalibrlash</button>
+      <button class="btn sm m07-cl" type="button">✕ Doskani tozalash</button>
+      <button class="btn sm m07-sh" type="button">↻ Doskani «siljitish»</button>
+    </div>
+    <canvas width="640" height="320" aria-label="Interaktiv doska: chizish va kalibrlash maydoni"></canvas>
+    <div class="m07-st">Doskaga sichqoncha yoki barmoq bilan chizing…</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-cal'); if(!w) return;
+    var cv=w.querySelector('canvas'), cx=cv.getContext('2d'), st=w.querySelector('.m07-st');
+    var E, Mp=null, mode='draw', tg=[], raw=[], down=false, prev=null, strokes=[];
+    function newErr(){E={sx:0.88+Math.random()*0.2,sy:0.86+Math.random()*0.2,ox:25+Math.random()*40,oy:-30+Math.random()*20};}
+    function distort(p){return [p[0]*E.sx+E.ox, p[1]*E.sy+E.oy];}
+    function map(r){return Mp?[r[0]*Mp.ax+Mp.bx, r[1]*Mp.ay+Mp.by]:r;}
+    function pt(ev){var b=cv.getBoundingClientRect();var t=ev.touches?ev.touches[0]:ev;return [(t.clientX-b.left)*640/b.width,(t.clientY-b.top)*320/b.height];}
+    function redraw(){
+      cx.clearRect(0,0,640,320);
+      cx.strokeStyle='#2563EB';cx.lineWidth=3;cx.lineCap='round';
+      strokes.forEach(function(s){cx.beginPath();s.forEach(function(p,i){if(i)cx.lineTo(p[0],p[1]);else cx.moveTo(p[0],p[1]);});cx.stroke();});
+      if(mode==='cal'&&tg.length>raw.length){var t=tg[raw.length];cx.strokeStyle='#DC2626';cx.lineWidth=2;cx.beginPath();cx.arc(t[0],t[1],14,0,7);cx.moveTo(t[0]-22,t[1]);cx.lineTo(t[0]+22,t[1]);cx.moveTo(t[0],t[1]-22);cx.lineTo(t[0],t[1]+22);cx.stroke();}
+    }
+    function fit(a,b){var n=a.length,ma=0,mb=0,i;for(i=0;i<n;i++){ma+=a[i];mb+=b[i];}ma/=n;mb/=n;var sab=0,saa=0;for(i=0;i<n;i++){sab+=(a[i]-ma)*(b[i]-mb);saa+=(a[i]-ma)*(a[i]-ma);}var k=saa?sab/saa:1;return [k,mb-k*ma];}
+    function start(ev){ev.preventDefault();var p=pt(ev);
+      if(mode==='cal'){raw.push(distort(p));redraw();st.textContent='Nishon '+raw.length+' / 4 qabul qilindi.';
+        if(raw.length===4){var fx=fit(raw.map(function(r){return r[0];}),tg.map(function(t){return t[0];})),fy=fit(raw.map(function(r){return r[1];}),tg.map(function(t){return t[1];}));Mp={ax:fx[0],bx:fx[1],ay:fy[0],by:fy[1]};mode='draw';
+          var err=0;raw.forEach(function(r,i){var m=map(r);err+=Math.hypot(m[0]-tg[i][0],m[1]-tg[i][1]);});
+          st.innerHTML=':ik-ok: Kalibrlash tugadi. Nishonlarda o‘rtacha xato ≈ '+(err/4).toFixed(1)+' px. Endi chizib ko‘ring — chiziq qalam ostida chiqadi.';redraw();}
+        else redraw();return;}
+      down=true;var m=map(distort(p));strokes.push([m]);prev=p;
+      var off=Math.hypot(m[0]-p[0],m[1]-p[1]);st.textContent=(Mp?'Kalibrlangan. ':'Kalibrlanmagan! ')+'Qalam va chiziq orasidagi farq ≈ '+Math.round(off)+' px';
+    }
+    function move(ev){if(!down)return;ev.preventDefault();var p=pt(ev);strokes[strokes.length-1].push(map(distort(p)));redraw();}
+    function end(){down=false;}
+    cv.addEventListener('mousedown',start);cv.addEventListener('mousemove',move);window.addEventListener('mouseup',end);
+    cv.addEventListener('touchstart',start,{passive:false});cv.addEventListener('touchmove',move,{passive:false});cv.addEventListener('touchend',end);
+    w.querySelector('.m07-cb').addEventListener('click',function(){mode='cal';raw=[];Mp=null;tg=[[50,40],[590,40],[590,280],[50,280]];st.textContent='Qizil nishonning markaziga teging (1 / 4)…';redraw();});
+    w.querySelector('.m07-cl').addEventListener('click',function(){strokes=[];redraw();});
+    w.querySelector('.m07-sh').addEventListener('click',function(){newErr();Mp=null;strokes=[];mode='draw';redraw();st.textContent='Proyektor «turtib yuborildi»: kalibrlash buzildi. Chizib ko‘ring, keyin qayta kalibrlang.';});
+    newErr();redraw();
+  })();
+  </script>
+  <p>Haqiqiy tizimlarda 4, 9 yoki 16 nuqtali kalibrlash ishlatiladi: nuqtalar ko‘p bo‘lsa, linzaning burchaklardagi buzilishlari ham hisobga olinadi. Proyektor shiftga qattiq mahkamlangan bo‘lsa, kalibrlash uzoq vaqt saqlanadi; ko‘chma proyektor esa har dars oldidan kalibrlashni talab qiladi. Interaktiv panellarda (IFP) tasvir va sensor zavodda birlashtirilgani uchun kalibrlash deyarli kerak bo‘lmaydi.</p>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 7.2-mavzu"><script type="application/json">
+  [{"s":"Interaktiv doskada tasvir va tegish signallari bitta HDMI kabel orqali uzatiladi.","a":false,"e":"Odatda tasvir HDMI/VGA orqali, tegish koordinatalari esa alohida USB orqali uzatiladi (ayrim panellarda USB-C ikkalasini birlashtirishi mumkin)."},
+   {"s":"IR ramkali doskaga istalgan buyum bilan yozish mumkin.","a":true,"e":"Ramka IR nurlarni to‘sgan har qanday narsani sezadi."},
+   {"s":"Elektromagnit doska barmoq bilan tegishga ham javob beradi.","a":false,"e":"U faqat maxsus g‘altakli pero maydonini sezadi."},
+   {"s":"Proyektor siljisa, interaktiv doskani qayta kalibrlash kerak bo‘ladi.","a":true,"e":"Tasvir va sensor koordinatalari orasidagi moslik buziladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ulash va sozlash" data-sub="7.3-mavzu">
+  <h2>Ushbu vositalarni kompyuterga ulash, tasvirni sozlash va taqdimotlarda foydalanish usullari ko‘rib chiqiladi</h2>
+  <p class="lead-p">Eng yaxshi proyektor ham noto‘g‘ri ulansa, «Signal yo‘q» yozuvidan boshqa narsa ko‘rsatmaydi. Ulash va sozlashni har safar bir xil tartibda bajarsangiz, himoya yoki dars oldidan vaqt yo‘qotmaysiz.</p>
+
+  <h3>Ulash interfeyslari</h3>
+  <div class="table-wrap"><div class="cap">7.4-jadval. Proyektor va panellardagi asosiy interfeyslar</div>
+  <table><thead><tr><th>Interfeys</th><th>Signal</th><th>Nimani uzatadi</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>HDMI</td><td>raqamli</td><td>video + audio</td><td>eng keng tarqalgan; noutbukda bo‘lmasa — USB-C → HDMI adapter</td></tr>
+    <tr><td>VGA (D-Sub)</td><td>analog</td><td>faqat video</td><td>eski proyektor va kompyuterlarda; ovoz alohida 3,5 mm kabel bilan; uzun kabelda tasvir xiralashishi mumkin</td></tr>
+    <tr><td>DisplayPort / USB-C (DP Alt Mode)</td><td>raqamli</td><td>video + audio (+ USB, quvvat)</td><td>zamonaviy noutbuklar va panellar</td></tr>
+    <tr><td>USB-B / USB-A</td><td>raqamli</td><td>tegish signali, ba’zan media fleshkadan</td><td>interaktiv doska uchun majburiy</td></tr>
+    <tr><td>LAN / Wi-Fi</td><td>tarmoq</td><td>simsiz tasvir, masofadan boshqarish</td><td>simsiz namoyish (Miracast va ishlab chiqaruvchi ilovalari) — 10-ma’ruzada</td></tr>
+  </tbody></table></div>
+
+  <h3>Displey rejimlari: Win+P</h3>
+  <p>Windows’da <b>Win+P</b> tugmalari ikkinchi ekran (proyektor) bilan ishlash rejimini tanlaydi. To‘g‘ri rejim tanlash — taqdimotning yarmi.</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Faqat kompyuter ekrani (PC screen only)</h4><p>Proyektorga hech narsa chiqmaydi. Shaxsiy ish uchun.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Takrorlash (Duplicate)</h4><p>Ikkala ekranda bir xil tasvir. Oddiy ko‘rsatish, doskada ishlash uchun qulay. Ruxsat ikkala qurilma qo‘llaydigan eng mos qiymatga tushadi.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Kengaytirish (Extend)</h4><p>Proyektor — ish stolining davomi. PowerPoint’ning <b>ma’ruzachi rejimi</b> (Presenter View) uchun aynan shu kerak: tomoshabin slaydni, siz esa izoh va keyingi slaydni ko‘rasiz.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Faqat ikkinchi ekran (Second screen only)</h4><p>Noutbuk ekrani o‘chadi, tasvir faqat proyektorda. Kino ko‘rsatish yoki noutbuk ekrani buzilganda.</p></div>
+  </div>
+
+  <div class="w-match" data-title="Vaziyat va Win+P rejimi"><script type="application/json">
+  [["Himoyada slaydlar ekranda, izohlaringiz esa faqat noutbukda ko‘rinsin","Kengaytirish (Extend)"],["Interaktiv doskada noutbuk ekranidagi narsa aynan takrorlansin","Takrorlash (Duplicate)"],["Noutbuk ekrani sindi, lekin proyektor orqali ishlash kerak","Faqat ikkinchi ekran"],["Tanaffusda shaxsiy xabarlaringizni zal ko‘rmasin","Faqat kompyuter ekrani"]]
+  </script></div>
+
+  <h3>Ulash va sozlash tartibi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Joylashtirish</div><p>Proyektorni kalkulyatorda topilgan masofaga, ekran markaziga perpendikulyar qo‘ying. Kabellarni yo‘lak bo‘ylab emas, chetdan torting (qoqilib ketmaslik uchun).</p></li>
+    <li><div class="st-title">Kabellarni ulash</div><p>Avval qurilmalar o‘chiq yoki uyqu holatida ulanishi tavsiya etiladi (ayniqsa VGA uchun). Interaktiv doska bo‘lsa — USB ni ham ulang.</p></li>
+    <li><div class="st-title">Yoqish va manbani tanlash</div><p>Proyektorni yoqing, pultdagi <b>Source / Input</b> tugmasi bilan to‘g‘ri kirishni (HDMI 1, HDMI 2, Computer/VGA) tanlang.</p></li>
+    <li><div class="st-title">Rejim va ruxsat</div><p>Win+P bilan rejimni tanlang. «Displey parametrlari»da proyektor ekrani uchun uning <b>nativ</b> ruxsatini o‘rnating (masalan, 1280×800).</p></li>
+    <li><div class="st-title">Geometriya</div><p>Avval proyektor holati va <b>zum</b> bilan tasvirni ekranga moslang; trapetsiya qolsa, iloji bo‘lsa <b>lens shift</b>, oxirgi chora sifatida <b>keystone</b> ishlating.</p></li>
+    <li><div class="st-title">Fokus va rasm rejimi</div><p>Mayda matnli slaydni ochib, fokusni tiniqlashtiring. Rasm rejimini xonaga moslang (Presentation/Bright — yorug‘ xona, Cinema — qorong‘i).</p></li>
+    <li><div class="st-title">Ovoz va sinov</div><p>Video bo‘lsa, ovoz qayerdan chiqishini tekshiring (proyektor dinamigi kuchsiz — tashqi kolonka yaxshiroq). Orqa qatorga borib, o‘qilishini tekshiring.</p></li>
+  </ol>
+
+  <div class="w-trials" data-title="Bashorat qiling: auditoriyadagi vaziyatlar"><script type="application/json">
+  [{"t":"Signal yo‘q","task":"<p>Noutbuk HDMI bilan ulandi, proyektor yoniq, lekin ekranda «No signal» yozuvi.</p>","predict":{"q":"Birinchi navbatda nimani tekshirasiz?","o":["Lampani almashtirish","Proyektorda to‘g‘ri kirish (Source) tanlanganini va Win+P rejimini","Noutbukni qayta o‘rnatish","Ekranni almashtirish"],"a":1},"result":"Proyektor VGA kirishida turgan ekan; HDMI 1 tanlangach, tasvir chiqdi.","why":"Proyektorda bir nechta kirish bor va u ko‘pincha oxirgi ishlatilganida qoladi. Noutbuk esa «Faqat kompyuter ekrani» rejimida bo‘lishi mumkin."},
+   {"t":"Mayda matn xira","task":"<p>Proyektorning nativ ruxsati 1280×800, noutbukda esa proyektor ekrani uchun 1920×1080 tanlangan.</p>","predict":{"q":"Natija qanday bo‘ladi?","o":["Tasvir tiniqroq bo‘ladi","Proyektor tasvirni kichraytiradi — mayda matn xiralashadi, nisbat buzilishi mumkin","Hech narsa o‘zgarmaydi","Proyektor o‘chib qoladi"],"a":1},"result":"Matn «loyqa», chetlari ezilgan.","why":"Proyektor signalni o‘z piksellariga qayta masshtablaydi. Nativ ruxsatda har bir piksel aynan bitta panel pikseliga tushadi."},
+   {"t":"Qiyshiq trapetsiya","task":"<p>Proyektor stol ustida, ekran baland — tasvir tepasi keng, pasti tor trapetsiya.</p>","predict":{"q":"Eng to‘g‘ri yechim qaysi?","o":["Raqamli keystone ni maksimal qilish","Proyektor holatini/balandligini o‘zgartirish yoki lens shift; keystone — oxirgi chora","Ekranni qiyshaytirish","Zumni kamaytirish"],"a":1},"result":"Proyektor ekran markaziga perpendikulyar qo‘yilgach, tasvir to‘g‘ri to‘rtburchak bo‘ldi.","why":"Raqamli keystone tasvirni «siqib», samarali piksellar sonini kamaytiradi va matnni yomonlashtiradi."},
+   {"t":"Doska «javob bermaydi»","task":"<p>Interaktiv doskada tasvir bor, lekin peroga tegish hech narsa qilmaydi.</p>","predict":{"q":"Eng ehtimolli sabab?","o":["Proyektor lampasi eskirgan","USB kabel ulanmagan yoki doska drayveri o‘rnatilmagan","HDMI kabel noto‘g‘ri","Kontrast past"],"a":1},"result":"USB kabel ulangach va drayver o‘rnatilgach, doska ishladi; so‘ng kalibrlash qilindi.","why":"Tasvir va tegish — alohida kanallar."}]
+  </script></div>
+
+  <h3>Taqdimotni proyektorda samarali ko‘rsatish</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-klaviatura: Foydali tugmalar (PowerPoint)</h4><ul>
+      <li><b>F5</b> — boshidan namoyish, <b>Shift+F5</b> — joriy slayddan.</li>
+      <li><b>B</b> — ekranni qoraytirish (diqqatni o‘zingizga qaratish), <b>W</b> — oq ekran; yana bosilsa qaytadi.</li>
+      <li>Slayd raqami + <b>Enter</b> — shu slaydga o‘tish.</li>
+      <li><b>Ctrl+P</b> — namoyish paytida «qalam» bilan belgilash.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-koz: Dizayn qoidalari katta ekran uchun</h4><ul>
+      <li>Kontrast: to‘q fon + och matn yoki aksincha; och kulrang ustiga oq — yo‘q.</li>
+      <li>Shrift: asosiy matn kamida 24 pt atrofida, sarlavha undan katta.</li>
+      <li>Slayd tomonlar nisbatini proyektorga moslang (16:9 yoki 16:10).</li>
+      <li>Yorug‘ xonada qizil-yashil kabi yaqin yorqinlikdagi ranglar farqlanmaydi.</li>
+    </ul></div>
+  </div>
+
+  <div class="callout info"><span class="ct">Xavfsizlik va xizmat muddati</span><p>Lampali proyektorni o‘chirgandan keyin ventilyator bir muddat ishlab, lampani sovutadi — shu paytda vilkani sug‘urib olmang. Havo kirish-chiqish teshiklarini to‘smang va filtrlarni changdan tozalab turing (14-ma’ruzada batafsil). Lazerli va ko‘pchilik proyektorlarda linzaga yaqindan qarash ko‘z uchun xavfli.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Proyektorni faqat lyumen bo‘yicha tanlash</td><td>Katta ekran va yorug‘ xonada baribir xira</td><td>Lyumen, ekran yuzasi va xona yorug‘ligini birga hisoblang</td></tr>
+    <tr><td>«4K supported» ni haqiqiy 4K deb o‘ylash</td><td>Kutilgan tiniqlik yo‘q</td><td>Pasportdagi Native resolution qatoriga qarang</td></tr>
+    <tr><td>Trapetsiyani faqat raqamli keystone bilan tuzatish</td><td>Matn xiralashadi, piksellar yo‘qoladi</td><td>Avval joylashuv, zum, lens shift</td></tr>
+    <tr><td>Interaktiv doskada USB ni ulamaslik</td><td>Tasvir bor, tegish yo‘q</td><td>Tasvir — HDMI/VGA, tegish — USB</td></tr>
+    <tr><td>Ishlab turgan lampali proyektorni vilkadan uzish</td><td>Lampa qizib, muddatidan oldin ishdan chiqishi mumkin</td><td>Pultdan o‘chirib, sovutish tugashini kuting</td></tr>
+    <tr><td>Himoyada «Takrorlash» rejimida izohlarni o‘qishga urinish</td><td>Izohlar zal ekranida ham ko‘rinadi</td><td>«Kengaytirish» + Presenter View</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Texnologiyalar: 3LCD (3 shaffof panel + prizma), DLP (mikrooynalar, rang g‘ildiragi), LCoS (qaytaruvchi suyuq kristall).</li>
+    <li>Manbalar: lampa (arzon, almashtiriladi), LED va lazer (o‘n minglab soat, darhol yonadi).</li>
+    <li>Masofa = throw ratio × tasvir eni; E (lk) ≈ lyumen / yuza (m²); kontrast ≈ (E + E<sub>xona</sub>) / E<sub>xona</sub>.</li>
+    <li>Doska: rezistiv, elektromagnit, IR, optik, ultratovush; tasvir — HDMI, tegish — USB; siljisa — kalibrlash.</li>
+    <li>Win+P: Takrorlash — doska uchun, Kengaytirish — Presenter View uchun; nativ ruxsatni tanlang.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Diplom himoyasi</b>Kengaytirish rejimi, Presenter View, B tugmasi bilan savol-javobda ekranni qoraytirish.</div>
+    <div><span class="e">:ik-oyin:</span><b>Futbol kafeda</b>Kunduzgi o‘yin uchun yorqin proyektor yoki katta panel; kechki o‘yinga oddiy proyektor ham yetadi.</div>
+    <div><span class="e">:ik-bino:</span><b>Maktab sinfi</b>UST proyektor + interaktiv doska: o‘qituvchi soyasi yo‘q, ko‘ziga nur tushmaydi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Throw ratio 0,5 bo‘lgan proyektor 2 m enli tasvirni 1 m masofadan beradi.","a":true,"e":"Masofa = 0,5 × 2 m = 1 m."},
+   {"s":"Ekran diagonali ikki barobar oshsa, yoritilganlik ham ikki barobar kamayadi.","a":false,"e":"Yuz diagonal kvadratiga proporsional: diagonal ×2 → yuz ×4 → yoritilganlik ≈ 4 barobar kamayadi."},
+   {"s":"Bir chipli DLP proyektorda ranglar rang g‘ildiragi yordamida navbatma-navbat beriladi.","a":true,"e":"Shu sabab ayrim odamlar «kamalak effekti»ni sezadi."},
+   {"s":"Pardalarni yopish ko‘rinadigan kontrastni oshiradi.","a":true,"e":"Xona yorug‘ligi kamayadi — qora joylar qoraroq bo‘ladi."},
+   {"s":"Interaktiv panel (IFP) ishlashi uchun alohida proyektor kerak.","a":false,"e":"IFP — o‘zi displey; proyektor kerak emas."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="7-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Proyektor yorqinligi qaysi birlikda ko‘rsatiladi?","o":["ANSI lyumen","dpi","Hz","dB"],"a":0,"e":"ANSI lyumen — yorug‘lik oqimining standart o‘lchovi."},
+   {"q":"DLP texnologiyasida tasvirni nima hosil qiladi?","o":["Mikroskopik oynachalar matritsasi (DMD chip)","Uchta shaffof LCD panel","Elektron-nur trubkasi","Lazer printer barabani"],"a":0,"e":"Har bir piksel — egiluvchan mikrooyna."},
+   {"q":"3LCD proyektorning o‘ziga xosligi nimada?","o":["Qizil, yashil, ko‘k uchun alohida panellar va birlashtiruvchi prizma","Aylanuvchi rang g‘ildiragi","Faqat oq-qora tasvir","Panelsiz ishlashi"],"a":0,"e":"Uchala rang bir vaqtda ko‘rsatiladi."},
+   {"q":"Throw ratio 1,5. Tasvir eni 2,4 m bo‘lishi uchun proyektor ekrandan qancha uzoqda bo‘lishi kerak?","o":["3,6 m","1,6 m","2,4 m","4,8 m"],"a":0,"e":"1,5 × 2,4 = 3,6 m."},
+   {"q":"3000 lm proyektor 3 m² ekranga taxminan qancha yoritilganlik beradi (yo‘qotishlarsiz)?","o":["≈ 1000 lk","≈ 9000 lk","≈ 300 lk","≈ 3 lk"],"a":0,"e":"E = 3000 / 3 = 1000 lk."},
+   {"q":"Ko‘rinadigan kontrastni oshirishning eng arzon usuli qaysi?","o":["Xona yorug‘ligini kamaytirish (pardalar, chiroqlar)","Keystone ni oshirish","Ruxsatni kamaytirish","Kabelni uzaytirish"],"a":0,"e":"Atrof yorug‘ligi qora darajani ko‘taradi."},
+   {"q":"Interaktiv doskada tegish signali kompyuterga odatda qaysi kabel orqali boradi?","o":["USB","VGA","Quvvat kabeli","Audio 3,5 mm"],"a":0,"e":"Tasvir — HDMI/VGA, tegish — USB."},
+   {"q":"Qaysi doska texnologiyasi faqat maxsus pero bilan ishlaydi?","o":["Elektromagnit","Infraqizil ramka","Rezistiv","Optik kamerali"],"a":0,"e":"Doska ichidagi sim to‘ri g‘altakli pero maydonini sezadi."},
+   {"q":"PowerPoint’da Presenter View ishlatish uchun qaysi Win+P rejimi kerak?","o":["Kengaytirish (Extend)","Takrorlash (Duplicate)","Faqat kompyuter ekrani","Faqat ikkinchi ekran"],"a":0,"e":"Ikki ekran turli tasvir ko‘rsatishi kerak."},
+   {"q":"Trapetsiya buzilishini tuzatishda raqamli keystone nega «oxirgi chora»?","o":["Samarali ruxsat kamayadi, matn xiralashadi","Proyektor qiziydi","Ovoz o‘chadi","Lampa tez ishdan chiqadi"],"a":0,"e":"Tasvir raqamli siqiladi — piksellarning bir qismi ishlatilmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Proyektor qanday asosiy qismlardan iborat?</summary><p>Yorug‘lik manbai (lampa, LED, lazer), tasvir hosil qiluvchi element (LCD panellar, DLP chip, LCoS), optika (linza, fokus, zum, lens shift) va elektronika (kirishlar, protsessor, sovutish).</p></details>
+    <details class="qa"><summary>3LCD va DLP texnologiyalarining farqi nimada?</summary><p>3LCD — uchta shaffof panel orqali yorug‘lik o‘tadi va prizmada birlashadi; DLP — mikrooynalar yorug‘likni qaytaradi, bir chiplisida ranglar rang g‘ildiragi bilan navbatma-navbat beriladi.</p></details>
+    <details class="qa"><summary>Lampa, LED va lazer yorug‘lik manbalarini taqqoslang.</summary><p>Lampa arzon va yorqin, lekin bir necha ming soatdan keyin almashtiriladi va sovutish talab qiladi; LED va lazer o‘n minglab soat ishlaydi, darhol yonadi; lazer yorqinroq, ammo qimmatroq.</p></details>
+    <details class="qa"><summary>Throw ratio nima? Uni qanday hisoblaysiz?</summary><p>Proyektordan ekrangacha masofaning tasvir eniga nisbati. Masofa = throw ratio × en; en = masofa / throw ratio.</p></details>
+    <details class="qa"><summary>Nima uchun pasportdagi kontrast real auditoriyada erishilmaydi?</summary><p>U qorong‘i sharoitda o‘lchanadi. Xonadagi yorug‘lik ekranning qora joylarini ham yoritadi, ko‘rinadigan kontrast ≈ (E<sub>proyektor</sub> + E<sub>xona</sub>) / E<sub>xona</sub> ga tushadi.</p></details>
+    <details class="qa"><summary>Nativ ruxsat va «qo‘llab-quvvatlanadigan» ruxsatning farqi nima?</summary><p>Nativ — panel/chipdagi jismoniy piksellar; qo‘llab-quvvatlanadigan — qurilma qabul qila oladigan, lekin o‘z nativ ruxsatiga masshtablab ko‘rsatadigan signal.</p></details>
+    <details class="qa"><summary>Interaktiv doskalarning qanday texnologiyalari bor?</summary><p>Rezistiv (bosim), elektromagnit (maxsus pero), infraqizil ramka (nurni to‘sish), optik (kameralar), ultratovush + IR (pero impulslari).</p></details>
+    <details class="qa"><summary>Interaktiv doskani kalibrlash nima uchun kerak va qanday bajariladi?</summary><p>Tegish koordinatalarini ekran koordinatalariga moslash uchun. Dastur ko‘rsatgan 4–16 ta nishonga ketma-ket tegiladi, dastur moslik formulasini hisoblaydi.</p></details>
+    <details class="qa"><summary>Win+P rejimlarini va ularning qo‘llanishini ayting.</summary><p>Faqat kompyuter ekrani; Takrorlash (doska, oddiy ko‘rsatish); Kengaytirish (Presenter View); Faqat ikkinchi ekran (noutbuk ekrani o‘chadi).</p></details>
+    <details class="qa"><summary>Proyektor ulash va sozlash tartibini ayting.</summary><p>Joylashtirish → kabellar (HDMI/VGA + USB) → yoqish va Source → Win+P va nativ ruxsat → joylashuv, zum, lens shift, keystone → fokus va rasm rejimi → ovoz va orqa qatordan sinov.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Proyektorlarning zamonaviy turlari va ularning texnik parametrlarini qiyosiy tahlil qilish»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Individual variantdagi xona uchun o‘lchamlarni (uzunlik, eni, shift balandligi, derazalar) yozing va darsdagi kalkulyatorlar yordamida ekran diagonali, proyektor masofasi va kerakli yorqinlikni hisoblang.</li>
+    <li>Do‘kon yoki ishlab chiqaruvchi saytlaridan turli texnologiyadagi (3LCD, DLP, lazer/LED) <b>kamida 3 ta</b> proyektorning pasport ma’lumotlarini toping va 7.2-jadval ustunlari bo‘yicha qiyosiy jadval tuzing (manbalarni ko‘rsating).</li>
+    <li>Qaysi model xonaga eng mos ekanini hisob-kitob bilan asoslang (1 sahifa) va Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Kafedra seminar xonasi: 7 × 5 m, 25 o‘rin, derazalar janubga qaragan.","Katta ma’ruza zali: 18 × 12 m, 150 o‘rin, shift 5 m, pardalar bor.","Maktab sinfi: 8 × 6 m, interaktiv doska bilan, o‘qituvchi soyasi muammosi bor.","Uy kinoteatri: 4 × 3,5 m, qorong‘i xona, kechki tomosha.","Kafe: futbol translyatsiyasi, kunduzi derazalar ochiq, 10 × 8 m.","Ofis majlislar xonasi: 6 × 4 m, kun bo‘yi chiroqlar yoniq.","Kompyuter laboratoriyasi: 10 × 7 m, 30 o‘rin, ekranda dastur kodi ko‘rsatiladi (mayda matn).","Ochiq havodagi kino kechasi: 30 o‘rin, ekran 4 m enli, tunda.","Kibersport klubi: o‘yin translyatsiyasi, 12 × 6 m, yuqori fps talab qilinadi.","Muzey zali: devorga proyeksion xaritalash, 8 × 8 m, yarim qorong‘i.","Ko‘chma mobil proyektor: turli maktablarga olib boriladigan taqdimotlar.","Sport zalidagi tadbir: 24 × 12 m, yuqoridagi derazalardan kunduzgi yorug‘lik."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Masofa, ekran o‘lchami va yoritilganlik to‘g‘ri hisoblangan</td><td>2</td></tr>
+    <tr><td>Qiyosiy jadvalda kamida 3 ta model va barcha asosiy parametrlar bor, manbalar ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Tanlov xona sharoiti bilan asoslangan (texnologiya, manba, throw ratio)</td><td>1</td></tr>
+    <tr><td>Ulash va sozlash bo‘yicha qisqa yo‘riqnoma qo‘shilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tuzilish</b>Manba → panel/chip → optika → ekran; kirishlar va sovutish — elektronika qismi.</div>
+    <div><b>Texnologiyalar</b>3LCD — uch panel va prizma, DLP — mikrooynalar, LCoS — qaytaruvchi suyuq kristall.</div>
+    <div><b>Manbalar</b>Lampa — arzon, almashtiriladi; LED va lazer — uzoq muddatli, darhol yonadi.</div>
+    <div><b>Hisob</b>Masofa = throw ratio × en; E ≈ lm / m²; kontrast xona yorug‘ligiga bog‘liq.</div>
+    <div><b>Nativ ruxsat</b>Pasportdagi «supported» emas, «native» qatoriga qarang va kompyuterda shuni tanlang.</div>
+    <div><b>Interaktiv doska</b>Tasvir — HDMI/VGA, tegish — USB; texnologiyalar: rezistiv, EM, IR, optik, ultratovush.</div>
+    <div><b>Kalibrlash</b>Proyektor siljisa — nishonlarga tegib qayta moslang.</div>
+    <div><b>Taqdimot</b>Win+P «Kengaytirish» + Presenter View, B/W tugmalari, katta shrift va yuqori kontrast.</div>
+  </div>
+</section>

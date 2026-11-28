@@ -1,0 +1,527 @@
+<!--meta
+{
+  "lead": "Himoyaga 5 daqiqa qoldi, proyektor esa «No Signal» deb turibdi… Bugun proyektorni «qutidan ochib», kompyuterga ulaymiz, <b>Win+P</b> rejimlarini, ruxsat va tomonlar nisbatini, <b>keystone</b>, zoom va fokusni sozlaymiz — avval simulyatorda, keyin auditoriyadagi haqiqiy proyektorda.",
+  "goals": [
+    "proyektor va noutbuk portlarini aniqlab, mos kabel yoki adapter tanlay olasiz",
+    "proyektorda manbani tanlab, Windows’da Win+P va «Displey» sozlamalari orqali ikkinchi ekranni yoqa olasiz",
+    "Takrorlash (Duplicate) va Kengaytirish (Extend) rejimlarini vaziyatga qarab to‘g‘ri tanlay olasiz",
+    "ruxsat va tomonlar nisbatini proyektorning tabiiy ruxsatiga moslay olasiz",
+    "keystone, zoom va fokus yordamida tasvirni to‘g‘ri to‘rtburchak va tiniq holga keltira olasiz",
+    "proyeksiya koeffitsiyenti (throw ratio) bo‘yicha masofa va ekran o‘lchamini hisoblay olasiz",
+    "«No Signal», cho‘zilgan yoki xira tasvir kabi nosozliklarning sababini topa olasiz"
+  ],
+  "z": "Ulash. Moslash. Tiniqlash.",
+  "pyto": "Proyektor bilan ishlashning oltin tartibi: <b>manba → rejim → ruxsat → geometriya → fokus</b>. Fokusni eng oxirida sozlang: keystone va zoom o‘zgarsa, fokus ham «ko‘chadi»."
+}
+-->
+<div class="hook"><b class="q">Nega proyektor «Signal yo‘q» deydi, kabel esa ulangan?</b><p>Diplom himoyasi. Kabel ulandi, noutbukda slaydlar bor, devorda esa ko‘k fonda <b>No Signal</b>. Kimdir kabelni qayta tortadi, kimdir proyektorni o‘chirib-yoqadi… Aslida ko‘pincha ikki tugma yetarli edi: proyektor pultidagi <b>Source</b> va noutbukdagi <kbd>Win</kbd>+<kbd>P</kbd>. Bugun shu «sehrli» tugmalar ortida nima borligini o‘rganamiz, tasvirni esa trapetsiyadan to‘g‘ri to‘rtburchakka, xiralikdan tiniqlikka olib chiqamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Manba (Source / Input)","d":"Proyektor qaysi kirishdan signal olishini bildiradi: HDMI 1, HDMI 2, Computer (VGA), USB, LAN. Noto‘g‘ri manba — «No Signal» ning eng ko‘p sababi."},
+   {"t":"Win+P","d":"Windows’da proyeksiya rejimlari paneli: Faqat kompyuter ekrani, Takrorlash, Kengaytirish, Faqat ikkinchi ekran."},
+   {"t":"Takrorlash (Duplicate)","d":"Ikkala ekranda bir xil tasvir. Qulay, lekin ruxsat ikkala qurilma uchun umumiy bo‘lishi kerak."},
+   {"t":"Kengaytirish (Extend)","d":"Proyektor ish stolining davomi bo‘ladi. Taqdimotchi rejimi (Presenter View) uchun aynan shu rejim kerak."},
+   {"t":"Tabiiy ruxsat (native resolution)","d":"Proyektor matritsasining haqiqiy piksellar soni (masalan, WXGA 1280×800). Signal shu ruxsatda berilsa, tasvir eng tiniq bo‘ladi."},
+   {"t":"Tomonlar nisbati (aspect ratio)","d":"Tasvir eni va bo‘yi nisbati: 4:3, 16:10, 16:9. Noto‘g‘ri tanlansa, doira tuxumsimon bo‘lib qoladi."},
+   {"t":"Keystone (trapetsiya korreksiyasi)","d":"Proyektor ekranga qiya turganda hosil bo‘ladigan trapetsiyani to‘g‘rilash. Raqamli keystone piksellarning bir qismini «yo‘qotadi»."},
+   {"t":"Proyeksiya koeffitsiyenti (throw ratio)","d":"Masofaning tasvir eniga nisbati: TR = D / W. TR = 1,5 bo‘lsa, 3 m masofada tasvir eni 2 m bo‘ladi."},
+   {"t":"ANSI lumen","d":"Proyektor yorug‘ligining standart o‘lchov birligi. Yorug‘ xonada va katta ekranda ko‘proq lumen kerak bo‘ladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Proyektorni kompyuterga ulash, Windows’da proyeksiya rejimlarini boshqarish, ruxsat va tomonlar nisbatini moslash, tasvir geometriyasi (keystone, zoom) va fokusni sozlash hamda proyeksiya masofasini hisoblash ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Proyektor (HDMI va/yoki VGA kirishli) va pulti, proyeksiya ekrani, Windows 10/11 o‘rnatilgan noutbuk, HDMI yoki VGA kabel, kerak bo‘lsa USB-C → HDMI adapter, ruletka (masofani o‘lchash uchun), PowerPoint yoki istalgan PDF taqdimot, shu sahifadagi simulyatorlar.</p></div>
+  </div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Nazariy eslatmani o‘qing; auditoriyadagi proyektorning modeli, kirishlari va tabiiy ruxsatini (pasport yoki menyudagi «Information» bandidan) yozib oling.</li>
+    <li>Namunaviy topshiriq 1 bo‘yicha proyektorni ulang, manbani tanlang va Win+P ning to‘rt rejimini sinab ko‘ring; Win+P simulyatoridagi vaziyatlarni yeching.</li>
+    <li>Namunaviy topshiriq 2 bo‘yicha ruxsat va tomonlar nisbatini moslang; geometriya simulyatorida tasvirni ideal holga keltiring, so‘ng haqiqiy proyektorda takrorlang.</li>
+    <li>Ekran enini va proyektordan ekrangacha masofani o‘lchab, proyeksiya koeffitsiyentini hisoblang.</li>
+    <li>Mustaqil topshiriqlar va Boss level’ni bajaring.</li>
+    <li>Hisobotni tayyorlab, Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul, ish maqsadi, proyektor modeli, kirishlari va tabiiy ruxsati</li>
+    <li data-pts="1">Ulanish sxemasi (qaysi port → qaysi kabel/adapter → qaysi kirish) va manba tanlash natijasi (rasm)</li>
+    <li data-pts="1">Win+P ning 4 rejimi bo‘yicha jadval: ikkala ekranda nima ko‘rindi (rasm yoki tavsif)</li>
+    <li data-pts="1">Ruxsat va tomonlar nisbati sozlamasi: «oldin» va «keyin» rasmlari (test doirasi bilan)</li>
+    <li data-pts="1">Keystone, zoom, fokus sozlamalari va o‘lchangan masofa, tasvir eni, hisoblangan TR</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>7-ma’ruzada proyektor turlari (LCD, DLP, LCoS; lampali, LED va lazerli) bilan tanishgansiz. Laboratoriyada bizga asosan <b>ulash va sozlashga</b> ta’sir qiladigan parametrlar kerak.</p>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Proyektorni sozlashda muhim parametrlar</div>
+  <table><thead><tr><th>Parametr</th><th>Nimani bildiradi</th><th>Sozlashdagi ahamiyati</th></tr></thead><tbody>
+    <tr><td>Kirishlar (inputs)</td><td>HDMI, VGA (Computer In), ba’zan USB, LAN, simsiz modul</td><td>Kabel va adapter tanlash, Source menyusida to‘g‘ri kirishni belgilash</td></tr>
+    <tr><td>Tabiiy ruxsat</td><td>Matritsa piksellari: XGA, WXGA, Full HD, WUXGA…</td><td>Kompyuter chiqishini shunga moslash — eng tiniq matn</td></tr>
+    <tr><td>Tomonlar nisbati</td><td>4:3, 16:10, 16:9</td><td>Ekran va manba nisbatiga mos «Aspect» rejimi</td></tr>
+    <tr><td>Throw ratio</td><td>D / W (masofa / tasvir eni), zoomli obyektivda diapazon (masalan, 1,5–1,8)</td><td>Proyektorni qayerga qo‘yish yoki shiftga osishni hisoblash</td></tr>
+    <tr><td>Keystone, lens shift</td><td>Trapetsiyani raqamli yoki optik (obyektiv siljishi) yo‘l bilan to‘g‘rilash</td><td>Raqamli keystone tiniqlikni biroz pasaytiradi — avval proyektorni to‘g‘ri joylashtiring</td></tr>
+    <tr><td>Yorug‘lik (ANSI lumen), kontrast</td><td>Tasvirning yorqinligi va qora-oq farqi</td><td>Yorug‘ xonada pardalarni yoping yoki «Bright» rejimini tanlang</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">8.2-jadval. Proyektorlarda uchraydigan ruxsat standartlari</div>
+  <table><thead><tr><th>Nomi</th><th>Ruxsat</th><th>Nisbat</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>SVGA</td><td>800×600</td><td>4:3</td><td>eski va arzon modellar</td></tr>
+    <tr><td>XGA</td><td>1024×768</td><td>4:3</td><td>ko‘p maktab va auditoriyalarda hali ham bor</td></tr>
+    <tr><td>WXGA</td><td>1280×800</td><td>16:10</td><td>ta’lim proyektorlarida keng tarqalgan</td></tr>
+    <tr><td>Full HD (1080p)</td><td>1920×1080</td><td>16:9</td><td>video va zamonaviy noutbuklar bilan mos</td></tr>
+    <tr><td>WUXGA</td><td>1920×1200</td><td>16:10</td><td>katta zallar, ofis proyektorlari</td></tr>
+    <tr><td>4K UHD</td><td>3840×2160</td><td>16:9</td><td>uy kinoteatri va premium modellar</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 680 230" role="img" aria-label="Noutbuk kabel orqali proyektorga ulangan, proyektor D masofadan W enli ekranga tasvir tushiradi">
+      <g font-family="JetBrains Mono, monospace" font-size="12">
+        <rect x="20" y="120" width="110" height="70" rx="8" fill="none" stroke="#A78BFA" stroke-width="2"/>
+        <rect x="30" y="128" width="90" height="50" rx="3" fill="rgba(167,139,250,.15)"/>
+        <text x="75" y="210" text-anchor="middle" fill="#A78BFA">Noutbuk</text>
+        <path d="M130 165 C175 165 175 165 210 165" stroke="#FB923C" stroke-width="3" fill="none"/>
+        <text x="170" y="155" text-anchor="middle" fill="#FB923C">HDMI/VGA</text>
+        <rect x="210" y="145" width="90" height="40" rx="8" fill="none" stroke="#FB923C" stroke-width="2"/>
+        <circle cx="290" cy="165" r="10" fill="none" stroke="#FB923C" stroke-width="2"/>
+        <text x="255" y="205" text-anchor="middle" fill="#FB923C">Proyektor</text>
+        <path d="M300 160 L600 30 M300 170 L600 200" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+        <rect x="600" y="30" width="12" height="170" fill="rgba(167,139,250,.25)" stroke="#A78BFA"/>
+        <text x="630" y="118" fill="#A78BFA">W</text>
+        <path d="M300 220 L600 220" stroke="#34D399" stroke-width="1.5"/>
+        <path d="M300 214 L300 226 M600 214 L600 226" stroke="#34D399" stroke-width="1.5"/>
+        <text x="450" y="214" text-anchor="middle" fill="#34D399">D = TR × W</text>
+      </g>
+    </svg>
+    <figcaption><b>8.1-rasm.</b> Laboratoriya sxemasi: noutbuk → kabel → proyektor → ekran. Proyeksiya masofasi D obyektivdan ekrangacha o‘lchanadi; W — tasvir eni.</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Proyektor «No Signal» desa, birinchi navbatda kabelni almashtirish kerak.","a":false,"e":"Avval eng oddiy va tez sabablar tekshiriladi: proyektorda to‘g‘ri manba tanlanganmi, noutbukda Win+P bilan ikkinchi ekran yoqilganmi."},
+   {"s":"Taqdimotchi rejimi (Presenter View) uchun Win+P da «Kengaytirish» kerak.","a":true,"e":"Takrorlash rejimida ikkala ekran bir xil bo‘ladi, shuning uchun eslatmalarni faqat o‘zingiz ko‘ra olmaysiz."},
+   {"s":"Raqamli keystone tasvir tiniqligiga hech qanday ta’sir qilmaydi.","a":false,"e":"Raqamli keystone tasvirni matritsaning kichikroq qismiga «siqadi» — piksellar qayta hisoblanadi, mayda matn biroz xiralashadi."},
+   {"s":"Throw ratio 1,5 bo‘lgan proyektor 3 m masofadan 2 m enli tasvir beradi.","a":true,"e":"W = D / TR = 3 / 1,5 = 2 m."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ulash va sozlash" data-sub="8.1-mavzu">
+  <h2>Proyektorni kompyuterga ulash va tasvir parametrlarini sozlash</h2>
+  <p class="lead-p">Ishni ikki namunaviy topshiriqqa bo‘lamiz: avval <b>signalni olib kelamiz</b> (ulash, manba, rejim), keyin <b>tasvirni sayqallaymiz</b> (ruxsat, nisbat, geometriya, fokus). Har bir qadamni haqiqiy proyektorda bajarib, «Bajardim» tugmasini bosing.</p>
+
+  <h3>Namunaviy topshiriq 1. Ulash, manba tanlash va Win+P</h3>
+  <p><b>Vaziyat:</b> 214-auditoriya. Proyektorda HDMI 1, HDMI 2 va Computer (VGA) kirishlari bor. Noutbukingizda HDMI port (yoki faqat USB-C) mavjud.</p>
+  <ol class="steps">
+    <li><div class="st-title">Portlarni aniqlang</div><p>Noutbuk yon tomonini ko‘zdan kechiring: HDMI (trapetsiyasimon), USB-C (oval), eski modellarda VGA (ko‘k, 15 teshikli). Faqat USB-C bo‘lsa, port yonida displey belgisi (DP) yoki chaqmoq (Thunderbolt) belgisi bormi — tekshiring: tasvir chiqarish uchun port <b>DisplayPort Alt Mode</b>ni qo‘llashi kerak, shunda USB-C → HDMI adapter ishlaydi.</p></li>
+    <li><div class="st-title">Proyektorni yoqing</div><p>Pult yoki korpusdagi <b>Power</b> tugmasini bir marta bosing. Lampali proyektor to‘liq yorqinlikka yetishi uchun biroz vaqt kerak — shu paytda kabelni ulang.</p></li>
+    <li><div class="st-title">Kabelni ulang</div><p>HDMI kabelni noutbukka va proyektorning <b>HDMI 1</b> kirishiga ulang. VGA bo‘lsa, ulagich vintlarini qo‘lda burab mahkamlang: bo‘sh turgan VGA ulagich ranglarni buzadi (tasvir pushti yoki yashil tusga kiradi).</p></li>
+    <li><div class="st-title">Manbani tanlang</div><p>Pultdagi <b>Source</b> (yoki <b>Input</b>) tugmasini bosing va kabel ulangan kirishni tanlang (HDMI 1). Ko‘p proyektorlarda «avtomatik manba qidirish» ham bor, lekin u har doim ham tez ishlamaydi.</p></li>
+    <li><div class="st-title">Win+P bilan rejimni tanlang</div><p>Noutbukda <kbd>Win</kbd>+<kbd>P</kbd> ni bosing va <b>Takrorlash</b> (Duplicate) ni tanlang. Proyektor ko‘rinmasa: <b>Sozlamalar</b> (<kbd>Win</kbd>+<kbd>I</kbd>) → <b>Tizim</b> (System) → <b>Displey</b> (Display) → <b>Bir nechta displey</b> (Multiple displays) → <b>Aniqlash</b> (Detect). Windows 10’da ham yo‘l xuddi shunday: Settings → System → Display → Multiple displays → Detect.</p></li>
+    <li><div class="st-title">Ekranlarni identifikatsiya qiling</div><p>Shu sahifadagi <b>Identify</b> (Aniqlash/Identifikatsiya) tugmasini bosing: har bir ekranda katta raqam (1, 2) chiqadi. Qaysi raqam proyektor ekanini yodda tuting — keyingi sozlamalar shu raqamli displey uchun qilinadi.</p></li>
+    <li><div class="st-title">To‘rt rejimni sinab ko‘ring</div><p>Win+P ni qayta-qayta bosib, har bir rejimda ikkala ekranda nima ko‘rinishini hisobot jadvaliga yozing. Kengaytirish rejimida sichqonchani ekranning o‘ng chetidan «chiqarib», proyektor ekraniga o‘tkazib ko‘ring.</p></li>
+  </ol>
+
+  <h3>:ik-oyin: Simulyator: Win+P proyeksiya rejimlari</h3>
+  <p>Chapdagi panel — Windows’ning Win+P oynasi. Rejimni tanlang va ikkala ekranda nima ko‘rinishini kuzating. Keyin pastdagi 6 ta vaziyat uchun eng to‘g‘ri rejimni tanlab, <b>Tekshirish</b> tugmasini bosing.</p>
+  <div class="widget" id="a08-winp">
+    <style>
+      #a08-winp .a08-wrap{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:16px;align-items:start}
+      @media (max-width:700px){#a08-winp .a08-wrap{grid-template-columns:1fr}}
+      #a08-winp .a08-fly{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:6px}
+      #a08-winp .a08-fly button{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--text);font:600 .88rem var(--f-body);cursor:pointer}
+      #a08-winp .a08-fly button:hover{background:var(--surface-2)}
+      #a08-winp .a08-fly button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
+      #a08-winp .a08-ic{display:inline-flex;gap:2px}
+      #a08-winp .a08-ic i{display:inline-block;width:14px;height:11px;border:2px solid var(--text-2);border-radius:2px}
+      #a08-winp .a08-ic i.f{background:var(--accent);border-color:var(--accent)}
+      #a08-winp .a08-ic i.x{opacity:.3}
+      #a08-winp .a08-scr{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;align-items:end}
+      #a08-winp .a08-dev small{display:block;text-align:center;color:var(--text-2);font-size:.8rem;margin-top:6px}
+      #a08-winp .a08-mon{aspect-ratio:16/10;border-radius:8px;border:3px solid #3F3A56;background:#05040A;position:relative;overflow:hidden;display:grid;place-items:center;font:600 .78rem var(--f-mono);color:#E5E7EB;text-align:center;padding:6px}
+      #a08-winp .a08-mon.desk{background:linear-gradient(135deg,#1E3A8A,#6D28D9)}
+      #a08-winp .a08-mon.slide{background:#F8FAFC;color:#1E1B4B}
+      #a08-winp .a08-mon.pres{background:#1F2937;color:#E5E7EB;grid-template-columns:1.4fr 1fr;gap:4px;place-items:stretch}
+      #a08-winp .a08-mon.pres b{background:#F8FAFC;color:#1E1B4B;border-radius:3px;display:grid;place-items:center;font-size:.7rem}
+      #a08-winp .a08-mon.pres span{display:grid;align-content:center;font-size:.62rem;text-align:left;line-height:1.3}
+      #a08-winp .a08-mon.nosig{background:#1D4ED8;color:#fff}
+      #a08-winp .a08-mon.off{background:#000;color:#555}
+      #a08-winp .a08-note{margin-top:10px;font-size:.9rem;color:var(--text-2);min-height:2.6em}
+      #a08-winp .a08-sc{display:grid;gap:8px;margin-top:16px}
+      #a08-winp .a08-sc label{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.9rem}
+      @media (max-width:640px){#a08-winp .a08-sc label{grid-template-columns:1fr}}
+      #a08-winp .a08-sc label.ok{border-color:var(--ok)} #a08-winp .a08-sc label.no{border-color:var(--bad)}
+    </style>
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Win+P: qaysi ekranda nima ko‘rinadi?</span><span class="w-score"></span></div>
+    <div class="a08-wrap">
+      <div class="a08-fly" role="group" aria-label="Proyeksiya rejimlari">
+        <button type="button" data-m="pc"><span class="a08-ic"><i class="f"></i><i class="x"></i></span>Faqat kompyuter ekrani</button>
+        <button type="button" data-m="dup"><span class="a08-ic"><i class="f"></i><i class="f"></i></span>Takrorlash</button>
+        <button type="button" data-m="ext"><span class="a08-ic"><i class="f"></i><i></i></span>Kengaytirish</button>
+        <button type="button" data-m="sec"><span class="a08-ic"><i class="x"></i><i class="f"></i></span>Faqat ikkinchi ekran</button>
+      </div>
+      <div>
+        <div class="a08-scr">
+          <div class="a08-dev"><div class="a08-mon a08-m1"></div><small>1 — noutbuk</small></div>
+          <div class="a08-dev"><div class="a08-mon a08-m2"></div><small>2 — proyektor</small></div>
+        </div>
+        <div class="a08-note">Rejimni tanlang.</div>
+      </div>
+    </div>
+    <div class="a08-sc"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm primary a08-chk" type="button">:ik-tekshir: Tekshirish</button><span class="a08-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-winp'); if(!w) return;
+    var NOM={pc:'Faqat kompyuter ekrani',dup:'Takrorlash',ext:'Kengaytirish',sec:'Faqat ikkinchi ekran'};
+    var m1=w.querySelector('.a08-m1'), m2=w.querySelector('.a08-m2'), note=w.querySelector('.a08-note');
+    var PRES='<b>3-slayd</b><span>Keyingi: 4<br>Eslatma: grafikni izohlang<br>00:04:12</span>';
+    function show(m){
+      w.querySelectorAll('.a08-fly button').forEach(function(b){ b.classList.toggle('on',b.dataset.m===m); });
+      if(m==='pc'){ m1.className='a08-mon desk a08-m1'; m1.innerHTML='Ish stoli'; m2.className='a08-mon nosig a08-m2'; m2.innerHTML='No Signal'; note.textContent='Proyektorga signal yuborilmaydi. Shaxsiy ishlar uchun qulay: auditoriya hech narsani ko‘rmaydi.'; }
+      if(m==='dup'){ m1.className='a08-mon slide a08-m1'; m1.innerHTML='3-slayd'; m2.className='a08-mon slide a08-m2'; m2.innerHTML='3-slayd'; note.textContent='Ikkala ekranda aynan bir xil tasvir. Ruxsat ikkalasiga umumiy qilib tanlanadi — ko‘pincha past ruxsatli qurilmaga moslashadi.'; }
+      if(m==='ext'){ m1.className='a08-mon pres a08-m1'; m1.innerHTML=PRES; m2.className='a08-mon slide a08-m2'; m2.innerHTML='3-slayd'; note.textContent='Proyektor — ish stolining davomi. Noutbukda taqdimotchi rejimi: eslatmalar, keyingi slayd va taymer; auditoriya faqat slaydni ko‘radi.'; }
+      if(m==='sec'){ m1.className='a08-mon off a08-m1'; m1.innerHTML='(o‘chiq)'; m2.className='a08-mon desk a08-m2'; m2.innerHTML='Ish stoli'; note.textContent='Noutbuk ekrani o‘chadi, butun tasvir faqat proyektorda. Noutbuk ekrani singan yoki zal qorong‘i bo‘lishi kerak bo‘lganda qo‘l keladi.'; }
+    }
+    w.querySelectorAll('.a08-fly button').forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.m); }); });
+    var SC=[
+      ['Ma’ruzachi slaydlarni auditoriyaga ko‘rsatadi, o‘zi esa eslatmalar va keyingi slaydni ko‘rishi kerak.','ext'],
+      ['O‘qituvchi Excel’da formulani qanday yozishni ko‘rsatyapti: o‘zi ham, talabalar ham aynan bir xil ekranni ko‘rishi kerak.','dup'],
+      ['Noutbuk ekrani yorilgan, tasvir umuman ko‘rinmaydi; ishni faqat proyektor orqali davom ettirish kerak.','sec'],
+      ['Taqdimot tugadi. Siz Telegram’dagi shaxsiy xabarlaringizni ko‘rmoqchisiz — auditoriya ko‘rmasligi kerak.','pc'],
+      ['Kino kechasi: film proyektorda, noutbuk ekranining yorug‘i qorong‘i zalni chalg‘itmasin.','sec'],
+      ['Videodars: Zoom oynasini noutbukda boshqarasiz, proyektorda esa faqat umumiy hujjat turishi kerak.','ext']
+    ];
+    var box=w.querySelector('.a08-sc');
+    SC.forEach(function(s,i){
+      var l=document.createElement('label');
+      l.innerHTML='<span>'+(i+1)+'. '+s[0]+'</span><select class="inp"><option value="">— rejimni tanlang —</option><option value="pc">'+NOM.pc+'</option><option value="dup">'+NOM.dup+'</option><option value="ext">'+NOM.ext+'</option><option value="sec">'+NOM.sec+'</option></select>';
+      box.appendChild(l);
+    });
+    w.querySelector('.a08-chk').addEventListener('click',function(){
+      var got=0;
+      box.querySelectorAll('label').forEach(function(l,i){ var v=l.querySelector('select').value; var ok=v===SC[i][1]; if(ok) got++; l.className=v?(ok?'ok':'no'):'no'; });
+      w.querySelector('.a08-res').textContent=got+' / '+SC.length+(got===SC.length?' — a’lo! Endi haqiqiy noutbukda takrorlang.':' — qizil bilan belgilanganlarni simulyatorda qayta ko‘ring.');
+      w.querySelector('.w-score').textContent=got+' / '+SC.length;
+      if(window.KG&&KG.setScore) KG.setScore('a08-winp',got,SC.length,'Win+P vaziyatlari');
+    });
+    show('dup');
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Tezkor yo‘llar</span><p><kbd>Win</kbd>+<kbd>P</kbd> — rejimlar paneli (har bosishda keyingi rejim belgilanadi, <kbd>Enter</kbd> — tasdiqlash). <kbd>Win</kbd>+<kbd>I</kbd> → Tizim → Displey — ruxsat, masshtab, aniqlash. Windows 11’da ish stolida sichqonchaning o‘ng tugmasi → <b>Displey sozlamalari</b> (Display settings) ham shu oynani ochadi.</p></div>
+
+  <h3>Namunaviy topshiriq 2. Ruxsat, nisbat, geometriya va fokus</h3>
+  <p><b>Vaziyat:</b> proyektor WXGA (1280×800, 16:10), noutbuk ekrani 1920×1080 (16:9). Takrorlash rejimida slayddagi matn biroz «loyqa», doira esa tuxumsimon ko‘rinmoqda, tasvir yuqori qismi pastidan kengroq.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ruxsatni moslang</div><p><b>Sozlamalar → Tizim → Displey</b>: yuqoridagi sxemadan 2-displeyni (proyektorni) tanlang → <b>Displey ruxsati</b> (Display resolution) → proyektorning tabiiy ruxsati (1280×800). Takrorlash rejimida Windows ikkala ekran uchun umumiy ruxsat tanlaydi; matn eng tiniq bo‘lishi uchun Kengaytirish rejimida har bir ekranga o‘z tabiiy ruxsatini berish qulayroq.</p></li>
+    <li><div class="st-title">Masshtabni tekshiring</div><p>Shu oynadagi <b>Masshtab</b> (Scale) — matn va ikonkalar kattaligi. Proyektor uchun 100% yoki 125% odatda yetarli; noutbukdagi 150% proyektorda juda yirik ko‘rinishi mumkin.</p></li>
+    <li><div class="st-title">Tomonlar nisbatini tanlang</div><p>Proyektor menyusida (<b>Menu</b> → <b>Display</b>/<b>Image</b> → <b>Aspect</b>) <b>Auto</b> yoki manbaga mos nisbatni tanlang. Test uchun ekranga doira chizilgan slayd chiqaring: doira doiradek ko‘rinsa — nisbat to‘g‘ri.</p></li>
+    <li><div class="st-title">Avval joylashuv, keyin keystone</div><p>Proyektorni iloji boricha ekranga <b>perpendikulyar</b> va markazda qo‘ying, oyoqchalari bilan balandligini to‘g‘rilang. Qolgan trapetsiyani menyudagi <b>Keystone</b> (V — vertikal, H — gorizontal) bilan tuzating. Ko‘p modellarda avtomatik vertikal keystone bor.</p></li>
+    <li><div class="st-title">Zoom va fokus</div><p><b>Zoom</b> halqasi (yoki tugmasi) bilan tasvirni ekran ramkasiga moslang. Eng oxirida <b>Focus</b> halqasini mayda matn eng tiniq bo‘lguncha aylantiring: bir oz o‘tib ketib, keyin orqaga qaytish — tiniqlik cho‘qqisini topishning ishonchli usuli.</p></li>
+    <li><div class="st-title">Rasm rejimi</div><p>Yorug‘ auditoriyada <b>Bright</b>/<b>Presentation</b> rejimi, qorong‘ida — <b>sRGB</b>/<b>Cinema</b>. Kerak bo‘lmaganda <b>Eco</b> rejimi lampaning xizmat muddatini uzaytiradi.</p></li>
+  </ol>
+
+  <h3>:ik-oyin: Simulyator: geometriya, nisbat va fokus</h3>
+  <p>Proyektor ekranga qiya o‘rnatilgan (qiyalik har safar tasodifiy). Slayderlar bilan tasvirni <b>ramkaga to‘liq mos</b>, <b>to‘g‘ri to‘rtburchak</b> va <b>tiniq</b> qiling, doira doiradek bo‘lsin. Raqamli keystone qancha ko‘p ishlatilsa, «ishlatilayotgan piksellar» shuncha kamayishiga e’tibor bering.</p>
+  <div class="widget" id="a08-ks">
+    <style>
+      #a08-ks .a08-st{background:#0B0A12;border-radius:14px;overflow:hidden}
+      #a08-ks svg{display:block;width:100%;height:auto}
+      #a08-ks .a08-crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px;font-size:.84rem}
+      #a08-ks .a08-crit span{padding:6px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+      #a08-ks .a08-crit span.ok{border-color:var(--ok);color:var(--ok)}
+      #a08-ks .a08-px{font:600 .85rem var(--f-mono);color:var(--text-2)}
+    </style>
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Proyektor menyusi: Keystone · Zoom · Focus · Aspect</span><span class="w-score"></span></div>
+    <div class="demo">
+      <div class="stage a08-st"><svg viewBox="0 0 400 250" aria-label="Proyeksiya ekrani va tasvir">
+        <defs><filter id="a08-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur class="a08-fb" stdDeviation="0"/></filter></defs>
+        <rect x="56" y="35" width="288" height="162" fill="#E5E7EB" opacity=".12" stroke="#94A3B8" stroke-width="2"/>
+        <text x="200" y="228" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="JetBrains Mono, monospace">ekran ramkasi 16:9</text>
+        <g filter="url(#a08-blur)"><polygon class="a08-poly" fill="rgba(248,250,252,.88)" stroke="#A78BFA" stroke-width="1.5"/><g class="a08-grid" stroke="#6D28D9" stroke-width=".7" fill="none"></g><polygon class="a08-circ" fill="none" stroke="#EA580C" stroke-width="2"/><text class="a08-txt" fill="#1E1B4B" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">ADU · Kompyuter injiniringi</text></g>
+      </svg></div>
+      <div class="controls">
+        <div class="ctrl"><label>Keystone V (vertikal) <output class="a08-o-kv">0</output></label><input type="range" class="a08-kv" min="-30" max="30" value="0" aria-label="Vertikal keystone"></div>
+        <div class="ctrl"><label>Keystone H (gorizontal) <output class="a08-o-kh">0</output></label><input type="range" class="a08-kh" min="-30" max="30" value="0" aria-label="Gorizontal keystone"></div>
+        <div class="ctrl"><label>Zoom <output class="a08-o-z">85%</output></label><input type="range" class="a08-z" min="70" max="130" value="85" aria-label="Zoom"></div>
+        <div class="ctrl"><label>Focus <output class="a08-o-f">0</output></label><input type="range" class="a08-f" min="0" max="20" value="0" aria-label="Fokus"></div>
+        <div class="ctrl"><label>Aspect (manba 1920×1080)</label><select class="inp a08-ar"><option value="1.3333">4:3</option><option value="1.6" selected>16:10</option><option value="1.7778">16:9</option><option value="auto">Auto</option></select></div>
+        <div class="a08-px">Ishlatilayotgan piksellar: <b class="a08-pxv">100%</b></div>
+      </div>
+    </div>
+    <div class="a08-crit"><span class="a08-c1">Geometriya</span><span class="a08-c2">Ramkaga moslik</span><span class="a08-c3">Fokus</span><span class="a08-c4">Doira (nisbat)</span></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm primary a08-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a08-new" type="button">:ik-takror: Yangi o‘rnatish</button><span class="a08-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-ks'); if(!w) return;
+    function q(s){ return w.querySelector(s); }
+    var T={v:0,h:0,f:0}, CX=200, CY=116, FW=288;
+    function rnd(a,b){ return Math.round(a+Math.random()*(b-a)); }
+    function fresh(){ T.v=rnd(8,18)*(Math.random()<.85?1:-1); T.h=rnd(-12,12); T.f=rnd(5,15); if(T.f===0) T.f=7;
+      q('.a08-kv').value=0; q('.a08-kh').value=0; q('.a08-z').value=rnd(76,90); q('.a08-f').value=T.f>10?T.f-rnd(4,6):T.f+rnd(4,6); q('.a08-ar').value='1.6'; q('.a08-res').textContent=''; draw(); }
+    function arVal(){ var a=q('.a08-ar').value; return a==='auto'?16/9:parseFloat(a); }
+    function quad(){ var kv=+q('.a08-kv').value, kh=+q('.a08-kh').value, z=+q('.a08-z').value/100;
+      var rv=T.v-kv, rh=T.h-kh, W=FW*z, H=W/arVal();
+      var wt=W*(1+0.018*rv), wb=W*(1-0.018*rv), hl=H*(1+0.018*rh), hr=H*(1-0.018*rh);
+      return {rv:rv,rh:rh,z:z,p:[[CX-wt/2,CY-hl/2],[CX+wt/2,CY-hr/2],[CX+wb/2,CY+hr/2],[CX-wb/2,CY+hl/2]]}; }
+    function bil(P,u,v){ var x=(1-u)*(1-v)*P[0][0]+u*(1-v)*P[1][0]+u*v*P[2][0]+(1-u)*v*P[3][0];
+      var y=(1-u)*(1-v)*P[0][1]+u*(1-v)*P[1][1]+u*v*P[2][1]+(1-u)*v*P[3][1]; return x.toFixed(1)+','+y.toFixed(1); }
+    function draw(){
+      var Q=quad(), P=Q.p, kv=+q('.a08-kv').value, kh=+q('.a08-kh').value, f=+q('.a08-f').value;
+      q('.a08-o-kv').textContent=kv; q('.a08-o-kh').textContent=kh; q('.a08-o-z').textContent=q('.a08-z').value+'%'; q('.a08-o-f').textContent=f;
+      q('.a08-poly').setAttribute('points',P.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' '));
+      var g='', i; for(i=1;i<8;i++){ g+='<polyline points="'+bil(P,i/8,0)+' '+bil(P,i/8,1)+'"/>'; } for(i=1;i<5;i++){ g+='<polyline points="'+bil(P,0,i/5)+' '+bil(P,1,i/5)+'"/>'; }
+      q('.a08-grid').innerHTML=g;
+      var c=[]; for(i=0;i<36;i++){ var a=i/36*2*Math.PI; c.push(bil(P,(8+3*Math.cos(a))/16,(4.5+3*Math.sin(a))/9)); }
+      q('.a08-circ').setAttribute('points',c.join(' '));
+      var tp=bil(P,0.5,0.88).split(','); q('.a08-txt').setAttribute('x',tp[0]); q('.a08-txt').setAttribute('y',tp[1]);
+      var df=Math.abs(f-T.f); q('.a08-fb').setAttribute('stdDeviation',(df*0.45).toFixed(2));
+      var px=Math.max(0,(1-0.011*Math.abs(kv))*(1-0.011*Math.abs(kh))); q('.a08-pxv').textContent=Math.round(px*100)+'%';
+      var ok1=Math.abs(Q.rv)<=1&&Math.abs(Q.rh)<=1, ok2=Math.abs(Q.z-1)<=0.03, ok3=df<=1, ar=q('.a08-ar').value, ok4=(ar==='auto'||ar==='1.7778');
+      [[ '.a08-c1',ok1],['.a08-c2',ok2],['.a08-c3',ok3],['.a08-c4',ok4]].forEach(function(x){ q(x[0]).classList.toggle('ok',x[1]); });
+      return [ok1,ok2,ok3,ok4];
+    }
+    ['.a08-kv','.a08-kh','.a08-z','.a08-f'].forEach(function(s){ q(s).addEventListener('input',draw); });
+    q('.a08-ar').addEventListener('change',draw);
+    q('.a08-chk').addEventListener('click',function(){
+      var r=draw(), got=r.filter(Boolean).length, msg=[];
+      if(!r[0]) msg.push('trapetsiya qoldi — tepa va past qirralar uzunligini solishtiring');
+      if(!r[1]) msg.push('tasvir ramkaga mos emas — zoom');
+      if(!r[2]) msg.push('tasvir xira — fokusni ikki tomonga aylantirib cho‘qqini toping');
+      if(!r[3]) msg.push('doira tuxumsimon — manba 16:9, aspect ham shunday bo‘lsin');
+      q('.a08-res').textContent=got===4?'4 / 4 — tasvir ideal! Endi haqiqiy proyektorda takrorlang.':got+' / 4: '+msg.join('; ')+'.';
+      w.querySelector('.w-score').textContent=got+' / 4';
+      if(window.KG&&KG.setScore) KG.setScore('a08-ks',got,4,'Proyektor geometriyasi');
+    });
+    q('.a08-new').addEventListener('click',fresh);
+    fresh();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Diqqat: raqamli keystone «bepul» emas</span><p>Raqamli keystone tasvirni matritsaning kichikroq trapetsiya shaklidagi qismiga chizadi — chetdagi piksellar ishlatilmay qoladi, mayda shrift va ingichka chiziqlar qayta hisoblanib, xiralashadi. Shuning uchun avval proyektorni <b>jismonan</b> to‘g‘ri joylashtiring (markazda, ekranga perpendikulyar), qimmatroq modellarda esa <b>optik lens shift</b>dan foydalaning — u piksellarni yo‘qotmaydi.</p></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>«No Signal» → avval <b>Source</b> (proyektor) va <b>Win+P</b> (noutbuk), keyin kabel.</li>
+    <li>Presenter View → faqat <b>Kengaytirish</b>; hamma bir xil ko‘rsin → <b>Takrorlash</b>.</li>
+    <li>Eng tiniq tasvir → proyektorning <b>tabiiy ruxsati</b>; doira tuxumsimon → <b>Aspect</b>.</li>
+    <li>Tartib: joylashuv → keystone → zoom → <b>fokus oxirida</b>.</li>
+    <li>D = TR × W; W = D / TR.</li>
+  </ol></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Haqiqiy proyektorda sinab ko‘ring"><script type="application/json">
+  [{"t":"Takrorlash rejimi va ruxsat","task":"<p>Noutbuk 1920×1080, proyektor XGA (1024×768). Win+P → Takrorlash ni tanlang va Sozlamalar → Displey’da ruxsatni kuzating.</p>","predict":{"q":"Windows qanday ruxsatni taklif qiladi?","o":["Ikkala ekranga umumiy, odatda pastroq ruxsat (masalan 1024×768)","Noutbukka 1920×1080, proyektorga 1024×768 alohida","Har doim 3840×2160","Ruxsat o‘zgarmaydi, proyektor o‘zi kichraytiradi"],"a":0},"result":"Takrorlash rejimida ikkala displey bir xil tasvirni ko‘rsatadi, shuning uchun Windows ikkalasi qo‘llaydigan umumiy ruxsatni tanlaydi; noutbuk ekranida tasvir cho‘zilgan yoki chetlari qora bo‘lishi mumkin.","why":"Bitta tasvir ikkala qurilmaga bir xil uzatiladi. Har bir ekranga o‘z tabiiy ruxsatini berish faqat Kengaytirish rejimida mumkin.","more":"Kengaytirish rejimiga o‘tib, har bir displeyga alohida ruxsat bering va matn tiniqligini solishtiring."},
+   {"t":"Kengaytirishda sichqoncha qayerga ketadi?","task":"<p>Win+P → Kengaytirish. Sozlamalar → Displey’da 2-displeyni sxemada 1-displeyning <b>chap</b> tomoniga suring va «Qo‘llash» ni bosing. Endi sichqonchani o‘ng chetga olib boring.</p>","predict":{"q":"Sichqoncha proyektor ekraniga o‘tadimi?","o":["Yo‘q — endi proyektorga chap chetdan o‘tiladi","Ha, har doim o‘ng chetdan o‘tadi","Sichqoncha umuman o‘tmaydi","Ekranlar almashib qoladi"],"a":0},"result":"Sichqoncha endi faqat noutbuk ekranining chap chetidan proyektorga o‘tadi.","why":"Displey sxemasidagi joylashuv kursor qaysi chetdan o‘tishini belgilaydi. Sxemani haqiqiy joylashuvga moslash qulay.","more":"Ekranlarni yuqori-past joylashtirib ham sinab ko‘ring."},
+   {"t":"Fokus va keystone tartibi","task":"<p>Avval fokusni mukammal qiling, keyin vertikal keystone’ni 15 birlikka o‘zgartiring. Ekran chetlaridagi mayda matnga qarang.</p>","predict":{"q":"Nima bo‘ladi?","o":["Chetlarda tiniqlik biroz yomonlashadi — fokusni qayta sozlash kerak bo‘ladi","Hech narsa o‘zgarmaydi","Tasvir o‘chib qoladi","Ranglar o‘zgaradi"],"a":0},"result":"Keystone va zoom tasvir o‘lchami va joyini o‘zgartiradi, piksellar qayta hisoblanadi — mayda matn xiralashishi mumkin.","why":"Fokus obyektivdan ekrangacha bo‘lgan masofaga va tasvir o‘lchamiga bog‘liq. Shuning uchun fokus doim eng oxirida sozlanadi.","more":"Fokusni markaz va chetlarda alohida tekshiring: arzon obyektivlarda chetlar biroz xiraroq bo‘lishi tabiiy."},
+   {"t":"VGA ulagich bo‘sh turibdi","task":"<p>VGA kabelli proyektorda ulagich vintlarini bo‘shatib, ulagichni biroz qiyshaytiring (ehtiyot bo‘ling!).</p>","predict":{"q":"Ekranda nima kuzatiladi?","o":["Ranglar buziladi (pushti/yashil tus) yoki tasvir miltillaydi","Ovoz yo‘qoladi","Ruxsat 4K ga oshadi","Hech narsa"],"a":0},"result":"Ko‘pincha bitta rang kanali kontaktini yo‘qotadi: tasvir pushti, yashil yoki ko‘kimtir bo‘lib qoladi, yoki signal uzilib-ulanadi.","why":"VGA analog signal: qizil, yashil, ko‘k ranglar va sinxronlash alohida kontaktlardan o‘tadi. Bitta kontakt uzilsa, shu rang yo‘qoladi.","more":"Ulagich vintlarini doim burab qo‘ying; kabelni tortib emas, ulagichidan ushlab chiqaring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. Hisob-kitob topshiriqlarida javobni o‘nli kasr bilan (nuqta yoki vergul) kiriting — ±2% xatolikka ruxsat beriladi.</p>
+
+  <div class="w-match" data-title="1. Belgi → sabab" data-desc="Auditoriyada uchraydigan holatni uning eng ehtimolli sababi bilan moslang."><script type="application/json">
+  [["Ekranda «No Signal», kabel ulangan","Proyektorda boshqa manba tanlangan yoki Win+P’da «Faqat kompyuter ekrani»"],
+   ["Tasvirning tepasi pastidan kengroq","Vertikal qiyalik — keystone yoki joylashuvni tuzatish kerak"],
+   ["Doira tuxumsimon, odamlar «cho‘zilgan»","Tomonlar nisbati (Aspect) manbaga mos emas"],
+   ["Butun tasvir bir tekis loyqa","Fokus sozlanmagan"],
+   ["Tasvir pushti yoki yashil tusda","VGA ulagich bo‘sh yoki kontakti shikastlangan"],
+   ["Tasvir ekrandan katta, chetlari devorga tushyapti","Zoom yoki proyektor masofasi noto‘g‘ri"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. Ulash tartibi" data-desc="Proyektorni noutbukka ulash va sozlash qadamlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Noutbuk va proyektor portlarini aniqlab, kabel yoki adapter tanlash","Proyektorni yoqish","Kabelni ulash (VGA bo‘lsa — vintlarni burash)","Proyektorda Source orqali to‘g‘ri kirishni tanlash","Noutbukda Win+P bilan rejimni tanlash","Displey sozlamalarida ruxsat va masshtabni moslash","Keystone va zoom bilan geometriyani to‘g‘rilash","Fokusni sozlash"]
+  </script></div>
+
+  <h3>3. Proyeksiya kalkulyatori</h3>
+  <p>Throw ratio formulasi: <b>D = TR × W</b>. 16:9 ekranda balandlik H = W × 9/16, diagonal ≈ W × 1,147; 16:10 da H = W × 10/16. 1 dyuym = 2,54 sm.</p>
+  <div class="widget" id="a08-calc">
+    <style>
+      #a08-calc .a08-q{display:grid;grid-template-columns:minmax(0,1fr) 130px 28px;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;font-size:.92rem}
+      @media (max-width:560px){#a08-calc .a08-q{grid-template-columns:1fr 110px 24px}}
+      #a08-calc .a08-q input{width:100%}
+      #a08-calc .a08-m{font-weight:700;text-align:center}
+    </style>
+    <div class="w-head"><span class="w-badge">Hisob-kitob</span><span class="w-title">Masofa, en va diagonal</span><span class="w-score"></span></div>
+    <div class="a08-qs"></div>
+    <div class="row"><button class="btn sm primary a08-chk" type="button">:ik-tekshir: Tekshirish</button><span class="a08-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-calc'); if(!w) return;
+    var Q=[
+      ['a) TR = 1,5. Ekran eni 2,4 m bo‘lishi uchun proyektor ekrandan necha metrda turishi kerak?',3.6,'m'],
+      ['b) TR = 1,2, masofa 3,6 m. Tasvir eni necha metr bo‘ladi?',3.0,'m'],
+      ['c) (b) dagi tasvir 16:9 bo‘lsa, uning balandligi necha metr?',1.6875,'m'],
+      ['d) Ekran eni 2 m (16:9). Diagonali necha dyuym? (butun songacha)',90.3,'dyuym'],
+      ['e) Proyektor 4,2 m dan 2,8 m enli tasvir beryapti. Uning TR qiymati qancha?',1.5,''],
+      ['f) Qisqa fokusli (short throw) proyektor, TR = 0,5. 2 m enli tasvir uchun masofa necha metr?',1.0,'m']
+    ];
+    var box=w.querySelector('.a08-qs');
+    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a08-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+(x[2]||'son')+'" aria-label="javob"><span class="a08-m"></span>'; box.appendChild(d); });
+    w.querySelector('.a08-chk').addEventListener('click',function(){
+      var got=0;
+      box.querySelectorAll('.a08-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=Math.max(0.02*Q[i][1],0.01)+(i===3?0.7:0); d.querySelector('.a08-m').textContent=ok?'✓':'✗'; d.querySelector('.a08-m').style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
+      w.querySelector('.a08-res').textContent=got+' / '+Q.length+(got===Q.length?' — barakalla!':' — formulani qayta ko‘ring: D = TR × W.');
+      w.querySelector('.w-score').textContent=got+' / '+Q.length;
+      if(window.KG&&KG.setScore) KG.setScore('a08-calc',got,Q.length,'Proyeksiya kalkulyatori');
+    });
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="4. Ruxsat va nisbat" data-desc="4 ta savol: proyektor ruxsatini tanlash."><script type="application/json">
+  [{"q":"Proyektor WXGA. Kompyuter chiqishiga qaysi ruxsatni bergan ma’qul?","o":["1280×800","1920×1080","1024×768","3840×2160"],"a":0,"e":"WXGA — 1280×800. Tabiiy ruxsatda har bir kompyuter pikseli matritsaning bitta pikseliga to‘g‘ri keladi."},
+   {"q":"1024×768 qaysi tomonlar nisbatiga ega?","o":["4:3","16:9","16:10","21:9"],"a":0,"e":"1024/768 = 1,333 = 4/3."},
+   {"q":"Full HD video 4:3 proyektorda nisbat saqlangan holda ko‘rsatilsa, nima bo‘ladi?","o":["Tepa va pastda qora polosalar paydo bo‘ladi","Chap va o‘ngda qora polosalar","Tasvir cho‘ziladi","Video ko‘rinmaydi"],"a":0,"e":"16:9 tasvir 4:3 ekranga eni bo‘yicha sig‘diriladi — bo‘yi kamroq bo‘lgani uchun tepa-past bo‘sh qoladi (letterbox)."},
+   {"q":"Takrorlash rejimida slayddagi matn xira. Eng to‘g‘ri yechim?","o":["Kengaytirish rejimiga o‘tib, proyektorga tabiiy ruxsatini berish","Fokusni maksimumga burash","Keystone’ni 30 ga qo‘yish","Proyektorni o‘chirib-yoqish"],"a":0,"e":"Takrorlashda umumiy ruxsat proyektorning tabiiy ruxsatiga mos kelmasligi mumkin; Kengaytirishda har ekran o‘z ruxsatida ishlaydi."}]
+  </script></div>
+
+  <div class="w-tf" data-title="5. Xavfsizlik va parvarish" data-desc="Proyektorga to‘g‘ri munosabat bo‘yicha 5 ta fikr."><script type="application/json">
+  [{"s":"Lampali proyektorni o‘chirgandan so‘ng darhol tok manbaidan uzish tavsiya etiladi.","a":false,"e":"O‘chirgandan keyin ventilyator lampani sovitadi. Darhol uzish lampa va ichki qismlarning qizib ketishiga olib kelishi mumkin."},
+   {"s":"Obyektivga to‘g‘ridan-to‘g‘ri qarash ko‘zga zararli.","a":true,"e":"Proyektor nuri juda yorqin. Taqdimot paytida nur yo‘lida turib auditoriyaga qaramang."},
+   {"s":"Ventilyatsiya teshiklarini qog‘oz yoki sumka bilan to‘sish mumkin, agar proyektor qisqa vaqt ishlasa.","a":false,"e":"Ventilyatsiya doim ochiq bo‘lishi kerak, aks holda proyektor qizib, o‘zini himoya qilib o‘chib qoladi."},
+   {"s":"Havo filtri vaqti-vaqti bilan tozalanishi kerak.","a":true,"e":"Changlangan filtr sovitishni yomonlashtiradi; ko‘p proyektorlar menyuda filtr tozalash eslatmasini ko‘rsatadi."},
+   {"s":"Eco rejimi lampaning xizmat muddatini uzaytiradi, ammo tasvir biroz xiraroq bo‘ladi.","a":true,"e":"Eco rejimida lampa kamroq quvvat bilan ishlaydi — yorqinlik pasayadi, xizmat muddati va shovqin yaxshilanadi."}]
+  </script></div>
+
+  <h3>6. Haqiqiy kompyuterda: Windows displey sozlamalari</h3>
+  <p>Proyektor (yoki ikkinchi monitor) ulangan kompyuterda quyidagilarni bajaring va har birini belgilang. Natijalarni skrinshot qilib, hisobotga qo‘shing.</p>
+  <ul class="checklist">
+    <li>Win+P orqali 4 rejimni ketma-ket yoqdim va ikkala ekranni kuzatdim</li>
+    <li>Sozlamalar → Tizim → Displey → Identify (Aniqlash) bilan ekran raqamlarini aniqladim</li>
+    <li>Proyektor displeyiga tabiiy ruxsatni o‘rnatdim va matn tiniqligini solishtirdim</li>
+    <li>Displeylar sxemasida 2-ekranni boshqa tomonga surib, kursor o‘tishini tekshirdim</li>
+    <li>«Ushbu displeyni asosiy qilish» (Make this my main display) ni sinab ko‘rdim va qaytardim</li>
+    <li>Proyektor menyusidan Aspect, Keystone, Picture Mode bandlarini topdim</li>
+    <li>Ekran eni va masofani ruletka bilan o‘lchab, TR ni hisobladim</li>
+  </ul>
+
+  <div class="w-quiz" data-title="7. Murakkab vaziyatlar" data-desc="3 ta muammoli vaziyat: sababini toping."><script type="application/json">
+  [{"q":"USB-C → HDMI adapter ulandi, lekin Windows ikkinchi ekranni umuman ko‘rmayapti. Eng ehtimolli sabab?","o":["Noutbukning USB-C porti tasvir chiqarishni (DP Alt Mode) qo‘llamaydi","Proyektorda fokus noto‘g‘ri","Win+P da Kengaytirish tanlangan","Aspect 4:3 qo‘yilgan"],"a":0,"e":"Barcha USB-C portlar video chiqara olmaydi. Port yonidagi DP yoki Thunderbolt belgisi, noutbuk qo‘llanmasini tekshiring."},
+   {"q":"Slaydlar proyektorda chiqmoqda, ammo videoning ovozi proyektor karnayidan emas, noutbukdan eshitilmoqda. Nima qilasiz?","o":["Ovoz sozlamalarida chiqish qurilmasi sifatida HDMI (proyektor) ni tanlash","VGA kabelni ulash","Keystone’ni tuzatish","Ruxsatni pasaytirish"],"a":0,"e":"HDMI ovozni ham uzatadi. Sozlamalar → Tizim → Tovush → Chiqish (Output) da proyektor qurilmasini tanlang. VGA esa ovoz uzatmaydi."},
+   {"q":"Kengaytirish rejimida PowerPoint slaydlarni noutbuk ekranida, taqdimotchi rejimini esa proyektorda ko‘rsatmoqda. Tuzatish yo‘li?","o":["PowerPoint’da «Taqdimotchi rejimi va slayd-shouni almashtirish» (Swap) yoki Slide Show → Monitor’da proyektorni tanlash","Win+P’da Takrorlashni tanlash","Proyektorni o‘chirish","Fokusni sozlash"],"a":0,"e":"PowerPoint slayd-shou qaysi monitorda bo‘lishini Slide Show → Monitor bandi yoki taqdimotchi rejimidagi Display Settings → Swap orqali almashtirish mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«No Signal» da darhol kabelni almashtirish</td><td>Vaqt yo‘qotiladi, muammo qolaveradi</td><td>Avval Source va Win+P, keyin kabel</td></tr>
+    <tr><td>Presenter View kerak, lekin Takrorlash tanlangan</td><td>Eslatmalar auditoriyaga ko‘rinadi yoki umuman chiqmaydi</td><td>Win+P → Kengaytirish</td></tr>
+    <tr><td>Kuchli raqamli keystone bilan «hamma narsani» tuzatish</td><td>Matn xiralashadi, piksellar yo‘qoladi</td><td>Avval proyektorni to‘g‘ri joylashtirish</td></tr>
+    <tr><td>Fokusni birinchi sozlash</td><td>Keystone/zoom’dan keyin yana xiralik</td><td>Fokus — eng oxirida</td></tr>
+    <tr><td>Aspect «16:10» yoki «4:3» da 16:9 manba</td><td>Doira tuxumsimon, yuzlar cho‘ziq</td><td>Auto yoki manbaga mos nisbat</td></tr>
+    <tr><td>Lampali proyektorni darhol tokdan uzish</td><td>Qizib ketish, lampa muddati qisqaradi</td><td>Sovitish ventilyatori to‘xtaguncha kutish</td></tr>
+    <tr><td>VGA kabelni vintsiz qoldirish</td><td>Rang buzilishi, miltillash</td><td>Vintlarni qo‘lda burab mahkamlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: 301-zalga proyektor o‘rnatish loyihasi</h3>
+    <p>Fakultet 301-zaliga shiftga osiladigan proyektor sotib olmoqchi. Ekran eni <b>2,4 m</b>, ekran nisbati <b>16:10</b>. Tanlangan proyektor — WUXGA, zoomli obyektiv: <b>TR = 1,5–1,8</b>. Shiftdagi kronshteyn o‘rnatish nuqtasi ekrandan <b>4,0 m</b> uzoqlikda. Ma’ruzachilarning noutbuklari 1920×1080. Quyidagilarni hisoblang va tanlang <span class="xp">+50 XP</span>:</p>
+    <div id="a08-boss">
+      <style>
+        #a08-boss .a08-q{display:grid;grid-template-columns:minmax(0,1fr) 170px 28px;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;font-size:.92rem}
+        @media (max-width:560px){#a08-boss .a08-q{grid-template-columns:1fr}}
+        #a08-boss .a08-q input,#a08-boss .a08-q select{width:100%}
+      </style>
+      <div class="a08-q"><span>1) Zoom diapazonida eng yaqin o‘rnatish masofasi (m)?</span><input class="inp" inputmode="decimal" aria-label="minimal masofa"><b class="a08-m"></b></div>
+      <div class="a08-q"><span>2) Eng uzoq o‘rnatish masofasi (m)?</span><input class="inp" inputmode="decimal" aria-label="maksimal masofa"><b class="a08-m"></b></div>
+      <div class="a08-q"><span>3) 4,0 m dagi kronshteyn mos keladimi?</span><select class="inp" aria-label="mos keladimi"><option value="">—</option><option value="ha">Ha, TR ≈ 1,67 diapazonda</option><option value="yoq1">Yo‘q, juda yaqin</option><option value="yoq2">Yo‘q, juda uzoq</option></select><b class="a08-m"></b></div>
+      <div class="a08-q"><span>4) Ekran (tasvir) balandligi (m)?</span><input class="inp" inputmode="decimal" aria-label="balandlik"><b class="a08-m"></b></div>
+      <div class="a08-q"><span>5) Noutbukni Kengaytirish rejimida ulasa, proyektor displeyiga qaysi ruxsat beriladi?</span><select class="inp" aria-label="ruxsat"><option value="">—</option><option value="a">1920×1080</option><option value="b">1920×1200</option><option value="c">1280×800</option><option value="d">1024×768</option></select><b class="a08-m"></b></div>
+      <div class="a08-q"><span>6) 16:9 slaydlar shu ekranda qanday ko‘rinadi?</span><select class="inp" aria-label="ko‘rinish"><option value="">—</option><option value="a">Tepa va pastda ingichka qora polosa</option><option value="b">Chap va o‘ngda qora polosa</option><option value="c">Cho‘zilib, butun ekranni egallaydi</option></select><b class="a08-m"></b></div>
+      <div class="row"><button class="btn sm primary a08-chk" type="button">:ik-tekshir: Loyihani tekshirish</button><span class="a08-res" style="font-weight:600"></span></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a08-boss'); if(!w) return;
+      var A=[3.6,4.32,'ha',1.5,'b','a'];
+      w.querySelector('.a08-chk').addEventListener('click',function(){
+        var got=0;
+        w.querySelectorAll('.a08-q').forEach(function(d,i){ var f=d.querySelector('input,select'), ok;
+          if(typeof A[i]==='number'){ var v=parseFloat(f.value.replace(',','.')); ok=!isNaN(v)&&Math.abs(v-A[i])<=0.02*A[i]; } else ok=f.value===A[i];
+          var m=d.querySelector('.a08-m'); m.textContent=ok?'✓':'✗'; m.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
+        w.querySelector('.a08-res').textContent=got===6?'6 / 6 — loyiha tayyor! Siz haqiqiy muhandisdek hisobladingiz.':got+' / 6. Maslahat: D = TR × W; 16:10 da H = W × 10 / 16; WUXGA = 1920×1200.';
+        if(window.KG&&KG.setScore) KG.setScore('a08-boss',got,6,'Boss: 301-zal loyihasi');
+      });
+    })();
+    </script>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Diplom himoyasi</b>Himoyadan oldin taqdimotni auditoriya proyektorida bir marta «yugurtirib» chiqish — eng arzon sug‘urta.</div>
+    <div><span class="e">:ik-bino:</span><b>Konferensiya zali</b>Shiftga osiladigan proyektor uchun TR va masofa sotib olishdan oldin hisoblanadi — aks holda tasvir ekranga sig‘maydi.</div>
+    <div><span class="e">:ik-video:</span><b>Kino kechasi</b>«Faqat ikkinchi ekran» va qorong‘i zal — noutbuk ekranining yorug‘i hech kimni chalg‘itmaydi.</div>
+  </div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Win+P ning qaysi rejimida noutbuk ekrani o‘chadi?","o":["Faqat ikkinchi ekran","Takrorlash","Kengaytirish","Faqat kompyuter ekrani"],"a":0,"e":"«Faqat ikkinchi ekran» (Second screen only) rejimida tasvir faqat proyektorga beriladi."},
+   {"q":"TR = 2,0, ekran eni 1,5 m. Masofa?","o":["3,0 m","0,75 m","1,5 m","3,5 m"],"a":0,"e":"D = TR × W = 2,0 × 1,5 = 3,0 m."},
+   {"q":"Proyektor sozlashda fokus qachon sozlanadi?","o":["Keystone va zoom’dan keyin, eng oxirida","Birinchi bo‘lib","Proyektorni yoqishdan oldin","Hech qachon — avtomatik"],"a":0,"e":"Geometriya va o‘lcham o‘zgarsa, fokus ham o‘zgaradi."},
+   {"q":"«No Signal» chiqdi. Birinchi tekshiriladigan narsa?","o":["Proyektordagi tanlangan manba (Source)","Lampa soati","Havo filtri","Proyektor dasturiy ta’minoti versiyasi"],"a":0,"e":"Eng tez va ko‘p uchraydigan sabab — boshqa kirish tanlangani."},
+   {"q":"Qaysi kabel ovozni ham uzatadi?","o":["HDMI","VGA","Ikkalasi ham","Hech biri"],"a":0,"e":"HDMI raqamli tasvir va ovozni birga uzatadi; VGA faqat analog tasvir."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Proyektorni noutbukka ulash tartibini ayting.</summary><p>Portlarni aniqlash va kabel/adapter tanlash → proyektorni yoqish → kabelni ulash → Source’da kirishni tanlash → Win+P bilan rejim → ruxsat va masshtab → keystone, zoom → fokus.</p></details>
+    <details class="qa"><summary>Win+P ning to‘rt rejimini va ularning qo‘llanishini tushuntiring.</summary><p>Faqat kompyuter ekrani — proyektorsiz ishlash; Takrorlash — ikkala ekranda bir xil tasvir; Kengaytirish — proyektor ish stolining davomi (taqdimotchi rejimi); Faqat ikkinchi ekran — tasvir faqat proyektorda.</p></details>
+    <details class="qa"><summary>Proyektor ikkinchi ekran sifatida aniqlanmasa, Windows’da qayerdan qidirasiz?</summary><p>Sozlamalar → Tizim → Displey → Bir nechta displey → Aniqlash (Detect). Shuningdek kabel, adapter va proyektordagi manbani tekshirish kerak.</p></details>
+    <details class="qa"><summary>Tabiiy ruxsat nima va nima uchun muhim?</summary><p>Proyektor matritsasining haqiqiy piksellar soni. Signal shu ruxsatda berilsa, qayta masshtablash bo‘lmaydi va matn eng tiniq ko‘rinadi.</p></details>
+    <details class="qa"><summary>Keystone nima? Raqamli keystone’ning kamchiligi qanday?</summary><p>Proyektor qiya turganda paydo bo‘ladigan trapetsiyani to‘g‘rilash. Raqamli keystone tasvirni matritsaning kichikroq qismiga joylaydi — piksellar yo‘qoladi, tiniqlik pasayadi.</p></details>
+    <details class="qa"><summary>Throw ratio nima va u qanday hisoblanadi?</summary><p>Proyeksiya masofasining tasvir eniga nisbati: TR = D / W. Masofa D = TR × W, en W = D / TR.</p></details>
+    <details class="qa"><summary>Doira tuxumsimon ko‘rinsa, qaysi parametr noto‘g‘ri?</summary><p>Tomonlar nisbati (Aspect): proyektor yoki kompyuterdagi nisbat manba nisbatiga mos emas.</p></details>
+    <details class="qa"><summary>Lampali proyektorni to‘g‘ri o‘chirish qanday bo‘ladi?</summary><p>Power tugmasi orqali o‘chirib (ko‘pincha ikki marta bosish so‘raladi), sovitish ventilyatori to‘xtaguncha kutib, keyin tokdan uzish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Proyektorlarning zamonaviy turlari va ularning texnik parametrlarini qiyosiy tahlil qilish»</b> (4 soat). Variantingizdagi xona uchun kamida <b>3 ta proyektor</b>ni (turli texnologiya yoki narx toifasidan) ishlab chiqaruvchilarning rasmiy texnik pasportlari asosida taqqoslang: texnologiya (LCD/DLP/LCoS), yorug‘lik manbai, ruxsat, yorug‘lik (ANSI lumen), kontrast, TR, kirishlar, shovqin. Hisoblang: kerakli masofa va tasvir o‘lchami. Xulosada eng mos modelni asoslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Kichik seminar xonasi (12 kishi), ekran eni 1,8 m, derazalar ko‘p, proyektor stolda turadi.",
+   "200 o‘rinli ma’ruza zali, ekran eni 4 m, shiftga o‘rnatish, masofa 7–8 m.",
+   "Maktab sinfi: interaktiv doska bilan, proyektor doskaning tepasida (qisqa fokusli yoki ultra qisqa fokusli).",
+   "Kompyuter laboratoriyasi: mayda kod va jadvallar ko‘rsatiladi, ekran eni 2,5 m.",
+   "Uy kinoteatri: qorong‘i xona, 3 m masofa, video sifati muhim.",
+   "Ko‘chma (portativ) proyektor: tadbirkor mijozlarga taqdimot qiladi, og‘irlik va yoqilish vaqti muhim.",
+   "Muzey ekspozitsiyasi: kun bo‘yi uzluksiz ishlash, texnik xizmat kam bo‘lishi kerak (lazer yorug‘lik manbai).",
+   "Sport zali: katta masofa, kunduzgi yorug‘lik, ekran eni 5 m.",
+   "Kafedra majlislar xonasi: 16:10 ekran, simsiz ulanish (Wi-Fi/Miracast) talab qilinadi.",
+   "Ochiq havodagi kino kechasi (mahalla tadbiri): katta tasvir, ko‘chma quvvat manbai.",
+   "Tibbiyot kolleji: anatomik rasmlar, rang aniqligi muhim, xona o‘rtacha yorug‘.",
+   "Startap-hub: tez-tez turli noutbuklar ulanadi (HDMI, USB-C), avtomatik manba qidirish va avtomatik keystone muhim."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kamida 3 ta model bo‘yicha to‘liq qiyosiy jadval (rasmiy manbalardan)</td><td>2</td></tr>
+    <tr><td>Masofa, tasvir o‘lchami va TR hisob-kitobi to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Xona sharoitiga mos tanlov asoslangan (yorug‘lik, ruxsat, kirishlar)</td><td>1</td></tr>
+    <tr><td>Manbalar ko‘rsatilgan, rasmiylashtirish toza</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Signal yo‘li</b>Port → kabel/adapter → proyektor kirishi → Source. Har bir bo‘g‘in tekshiriladi.</div>
+    <div><b>Win+P</b>Takrorlash — hamma bir xil ko‘radi; Kengaytirish — taqdimotchi rejimi uchun.</div>
+    <div><b>Tabiiy ruxsat</b>Proyektorga uning haqiqiy ruxsatini bering — matn eng tiniq bo‘ladi.</div>
+    <div><b>Nisbat</b>Doira doira bo‘lib qolsin: Aspect manbaga mos yoki Auto.</div>
+    <div><b>Geometriya</b>Avval to‘g‘ri joylashuv, keyin keystone; raqamli keystone piksellarni «yeydi».</div>
+    <div><b>Fokus oxirida</b>Zoom va keystone’dan so‘ng mayda matn bo‘yicha sozlanadi.</div>
+    <div><b>Hisob</b>D = TR × W — proyektorni sotib olish va o‘rnatishdan oldin hisoblang.</div>
+  </div>
+</section>

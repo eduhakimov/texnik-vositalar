@@ -1,0 +1,435 @@
+<!--meta
+{
+  "lead": "Kolonka ulandi — ovoz esa noutbukdan chiqyapti. Zoom’da sizni eshitishmayapti yoki ovozingiz «xirillab», qirqilib boradi. Bugun audio qurilmalarni to‘g‘ri ulaymiz, Windows’da <b>chiqish va kirish</b> qurilmalarini tanlaymiz, chap-o‘ng kanallarni haqiqiy test-signal bilan tekshiramiz va <b>miksher simulyatori</b>da sathlarni klippingsiz, shovqinsiz sozlaymiz.",
+  "goals": [
+    "audio ulagichlarni (3,5 mm TRS/TRRS, USB, XLR, HDMI, optik, Bluetooth) farqlab, to‘g‘ri ulay olasiz",
+    "Windows’da standart chiqish va kirish qurilmasini tanlab, ovoz balandligi va balansni sozlay olasiz",
+    "naushnik yoki kolonkaning chap va o‘ng kanallarini test-signal bilan tekshira olasiz",
+    "mikrofon sathini nutq uchun tavsiya etilgan diapazonga (taxminan −12…−6 dBFS) keltira olasiz",
+    "klipping, shovqin va fon musiqasi balansini miksherda boshqara olasiz",
+    "diskretlash chastotasi, razryadlilik va dB bo‘yicha oddiy hisob-kitoblarni bajara olasiz"
+  ],
+  "z": "Eshit. O‘lcha. Muvozanatla.",
+  "pyto": "Ovoz sozlashning ikki qoidasi: <b>mikrofonni yaqinroq qo‘ying</b> (kuchaytirgichni emas, masofani o‘zgartiring) va <b>0 dBFS ga tegmang</b> — u yerdan keyin raqamli ovoz qirqiladi va uni hech qanday dastur tiklay olmaydi."
+}
+-->
+<div class="hook"><b class="q">Nega ovoz yangi kolonkadan emas, noutbukdan chiqyapti?</b><p>Siz kafedraga yangi USB kolonka olib keldingiz, ulandi, chiroqchasi yondi… musiqa esa baribir noutbukning ingichka karnayidan chiqyapti. Keyin videodars yozasiz — mikrofon ovozi juda past, kuchaytirsangiz «xirillash» paydo bo‘ladi. Ikkala muammoning ildizi bitta: Windows’da <b>qaysi qurilma standart</b> ekani va <b>sathlar</b> qanday sozlangani. Bugun ularni tartibga keltiramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Chiqish qurilmasi (Output / Playback)","d":"Ovozni eshittiruvchi qurilma: karnay, naushnik, HDMI orqali monitor yoki proyektor, Bluetooth kolonka."},
+   {"t":"Kirish qurilmasi (Input / Recording)","d":"Ovozni yozuvchi qurilma: ichki mikrofon, USB mikrofon, garnitura mikrofoni, chiziqli kirish."},
+   {"t":"3,5 mm TRS / TRRS","d":"Mini-jek. TRS — 3 kontakt (stereo chiqish), TRRS — 4 kontakt (stereo + mikrofon, garniturali telefon va noutbuklarda)."},
+   {"t":"XLR va fantom quvvat","d":"Professional mikrofonlarning 3 kontaktli simmetrik ulagichi. Kondensator mikrofon uchun miksher yoki audiointerfeys +48 V fantom quvvat beradi."},
+   {"t":"dBFS","d":"Raqamli sath o‘lchovi: 0 dBFS — maksimal mumkin bo‘lgan qiymat. Barcha real sathlar manfiy: −6, −12, −40 dBFS…"},
+   {"t":"Klipping (clipping)","d":"Signal 0 dBFS dan oshib, cho‘qqilari «qirqilishi». Eshitilishi — xirillash, buzilish. Yozib bo‘lingach tuzatib bo‘lmaydi."},
+   {"t":"Diskretlash chastotasi (sample rate)","d":"Sekundiga olinadigan namunalar soni: 44,1 kHz (musiqa, CD), 48 kHz (video). Yozib olinadigan eng yuqori chastota — uning yarmi."},
+   {"t":"Razryadlilik (bit depth)","d":"Har bir namunaning aniqligi: 16 yoki 24 bit. Har bir bit nazariy dinamik diapazonga taxminan 6 dB qo‘shadi."},
+   {"t":"Signal/shovqin nisbati (SNR)","d":"Foydali signal va fon shovqini sathlari farqi (dB). Mikrofonni yaqinlashtirish SNR ni oshiradi, kuchaytirgich esa — yo‘q."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Audio qurilmalarni kompyuterga ulash, Windows’da chiqish va kirish qurilmalarini tanlash va sozlash, stereo kanallarni tekshirish, mikrofon va fon ovozlari sathlarini klippingsiz va past shovqin bilan muvozanatlash ko‘nikmalarini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 kompyuter, naushnik (3,5 mm yoki USB), kolonka, mikrofon yoki garnitura, iloji bo‘lsa USB yoki XLR mikrofon va audiointerfeys; Windows «Ovoz yozgich» (Sound Recorder) ilovasi, bepul <b>Audacity</b>; shu sahifadagi test-signal generatori va miksher simulyatori.</p></div>
+  </div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Kompyuter va qurilmalardagi audio ulagichlarni aniqlang, ulanish sxemasini chizing.</li>
+    <li>Namunaviy topshiriq 1: chiqish qurilmasini ulang, standart qilib belgilang, chap-o‘ng testini o‘tkazing.</li>
+    <li>Namunaviy topshiriq 2: mikrofonni ulang, ruxsatlarni tekshiring, kirish sathini sozlang va 30 soniyalik nutq yozib oling.</li>
+    <li>Miksher simulyatorida «Onlayn dars» stsenariysini bajaring; keyin haqiqiy yozuvda takrorlang.</li>
+    <li>Mustaqil topshiriqlar va Boss level’ni (podkast) bajaring.</li>
+    <li>Hisobotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul, ish maqsadi, ishlatilgan audio qurilmalar va ulagichlar sxemasi</li>
+    <li data-pts="1">Chiqish qurilmasi sozlamalari (standart qurilma, balans, format) — skrinshotlar</li>
+    <li data-pts="1">Chap-o‘ng test natijasi va mikrofon sozlamalari (kirish sathi, ruxsatlar)</li>
+    <li data-pts="1">30 soniyalik nutq yozuvi: Audacity’dagi to‘lqin shakli rasmi, maksimal sath (dBFS)</li>
+    <li data-pts="1">Miksher stsenariysi natijalari va xulosa: qaysi sozlama nimaga ta’sir qildi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">10.1-jadval. Audio ulagichlar va ulanishlar</div>
+  <table><thead><tr><th>Ulagich</th><th>Signal</th><th>Qayerda uchraydi</th><th>Eslatma</th></tr></thead><tbody>
+    <tr><td>3,5 mm, yashil</td><td>Analog stereo chiqish (line out)</td><td>Kompyuter orqa paneli</td><td>Naushnik, kolonka</td></tr>
+    <tr><td>3,5 mm, pushti</td><td>Analog mikrofon kirishi</td><td>Kompyuter orqa/old paneli</td><td>Mono, past sathli signal</td></tr>
+    <tr><td>3,5 mm, ko‘k</td><td>Chiziqli kirish (line in)</td><td>Kompyuter orqa paneli</td><td>Pleer, mikser chiqishi</td></tr>
+    <tr><td>3,5 mm TRRS (kombinirlangan)</td><td>Stereo chiqish + mikrofon</td><td>Noutbuk, smartfon</td><td>Garnitura ulanadi; ikki alohida jekli garnituraga adapter kerak</td></tr>
+    <tr><td>USB</td><td>Raqamli (qurilmaning o‘z ovoz kartasi bilan)</td><td>USB mikrofon, garnitura, kolonka</td><td>Windows’da alohida qurilma bo‘lib chiqadi</td></tr>
+    <tr><td>HDMI / DisplayPort</td><td>Raqamli ovoz tasvir bilan birga</td><td>Monitor, televizor, proyektor</td><td>Chiqish ro‘yxatida monitor nomi bilan ko‘rinadi</td></tr>
+    <tr><td>Optik S/PDIF (TOSLINK)</td><td>Raqamli ovoz yorug‘lik orqali</td><td>Uy kinoteatri, ba’zi ona platalar</td><td>Elektr shovqiniga sezgir emas</td></tr>
+    <tr><td>XLR</td><td>Simmetrik analog (mikrofon)</td><td>Professional mikrofon, miksher, audiointerfeys</td><td>Uzun kabelda ham shovqinga chidamli; fantom quvvat +48 V</td></tr>
+    <tr><td>Bluetooth</td><td>Simsiz raqamli (siqilgan)</td><td>Naushnik, kolonka</td><td>Kechikish bo‘lishi mumkin; 14-laboratoriyada batafsil</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">dB — qisqa formula</h4><p style="margin:0">Amplitudalar nisbati: <b>dB = 20 · log<sub>10</sub>(A₂ / A₁)</b>. Amplituda ×2 → taxminan +6 dB; ×10 → +20 dB; ×0,5 → −6 dB. Nutq yozuvida cho‘qqilar uchun amaliy mo‘ljal: taxminan <b>−12…−6 dBFS</b>, 0 dBFS ga yaqinlashmaslik.</p></div>
+    <div class="card"><h4 style="margin-top:0">Raqamli ovoz</h4><p style="margin:0">Yozib olinadigan eng yuqori chastota — diskretlash chastotasining yarmi (Nayquist chastotasi): 48 kHz → 24 kHz. Siqilmagan PCM oqimi: <b>chastota × razryad × kanallar</b>. 48 kHz, 16 bit, stereo → 1536 kbit/s.</p></div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Pushti 3,5 mm uyasi — mikrofon kirishi.","a":true,"e":"Kompyuter ulagichlarining an’anaviy rang kodi: yashil — chiqish, pushti — mikrofon, ko‘k — chiziqli kirish."},
+   {"s":"−3 dBFS sath −12 dBFS dan pastroq (jimroq).","a":false,"e":"0 ga qancha yaqin bo‘lsa, shuncha baland: −3 dBFS −12 dBFS dan 9 dB balandroq."},
+   {"s":"Klipping bo‘lgan yozuvni keyin dasturda ovozni pasaytirib to‘liq tuzatish mumkin.","a":false,"e":"Qirqilgan cho‘qqilar ma’lumoti yo‘qolgan. Pasaytirish buzilishni yo‘qotmaydi, faqat jimroq qiladi."},
+   {"s":"HDMI kabel orqali ovoz ham uzatiladi.","a":true,"e":"Shuning uchun HDMI ulangan monitor yoki proyektor chiqish qurilmalari ro‘yxatida paydo bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ulash va sozlash" data-sub="10.1-mavzu">
+  <h2>Audio qurilmalarni ulash va ovoz parametrlarini sozlash</h2>
+  <p class="lead-p">Avval <b>chiqish</b> (eshitish), keyin <b>kirish</b> (yozish), oxirida esa ikkalasining <b>muvozanati</b>. Har bir qadamni o‘z kompyuteringizda bajarib, «Bajardim» ni bosing.</p>
+
+  <h3>Namunaviy topshiriq 1. Chiqish qurilmasi va stereo test</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ulang va kuting</div><p>Naushnik yoki kolonkani ulang (3,5 mm — yashil uyaga; USB — istalgan USB portga). USB qurilma birinchi marta ulanganda Windows drayverni avtomatik o‘rnatadi — bir necha soniya kuting.</p></li>
+    <li><div class="st-title">Standart chiqishni tanlang</div><p>Windows 11: <b>Sozlamalar</b> (<kbd>Win</kbd>+<kbd>I</kbd>) → <b>Tizim</b> (System) → <b>Tovush</b> (Sound) → <b>Chiqish</b> (Output) bo‘limida qurilmani tanlang. Tezroq yo‘l: vazifalar panelidagi karnay belgisi → tovush slayderi yonidagi <b>›</b> → qurilma. Windows 10’da ham Settings → System → Sound → «Choose your output device».</p></li>
+    <li><div class="st-title">Klassik oyna: mmsys.cpl</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mmsys.cpl</code> → <b>Ijro</b> (Playback) yorlig‘i. Qurilmani belgilab <b>Standart qilib belgilash</b> (Set Default). <b>Xususiyatlar</b> (Properties) → <b>Sathlar</b> (Levels) → <b>Balans</b> (Balance) da chap va o‘ng kanallar bir xil ekanini tekshiring. <b>Qo‘shimcha</b> (Advanced) yorlig‘ida standart format (masalan, 24 bit, 48000 Hz) va <b>Sinash</b> (Test) tugmasi.</p></li>
+    <li><div class="st-title">Ovoz balandligi zanjiri</div><p>Eshitiladigan balandlik bir nechta bo‘g‘inga bog‘liq: ilova ichidagi balandlik → <b>Ovoz miksheri</b> (Volume mixer, Sozlamalar → Tizim → Tovush → Ovoz miksheri) dagi ilova slayderi → umumiy balandlik → kolonkaning o‘z regulyatori. «Ovoz yo‘q» bo‘lsa, zanjirni boshidan oxirigacha tekshiring.</p></li>
+    <li><div class="st-title">Chap va o‘ng</div><p>Pastdagi generator bilan chap va o‘ng kanallarni alohida eshitib ko‘ring. Naushnikda «L» va «R» belgilariga qarang. Kolonka juftligida chap kolonka tinglovchiga nisbatan chapda turishi kerak.</p></li>
+  </ol>
+
+  <h3>:ik-musiqa: Test-signal generatori: chap, o‘ng va eshitish testi</h3>
+  <p><b>Avval</b> naushnik ovozini pasaytiring, keyin ulang. Generator brauzerda haqiqiy ton yaratadi (Web Audio). «Test» rejimida signal tasodifan chap yoki o‘ng kanalda yangraydi — qaysi tomonda eshitganingizni belgilang.</p>
+  <div class="widget" id="a10-lr">
+    <style>
+      #a10-lr .a10-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+      #a10-lr .a10-big{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      #a10-lr .a10-big .btn{min-width:110px;justify-content:center}
+      #a10-lr .a10-st{margin-top:10px;font-size:.92rem;color:var(--text-2);min-height:1.5em}
+      #a10-lr .a10-hd{display:flex;gap:18px;justify-content:center;margin:12px 0 4px}
+      #a10-lr .a10-hd span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:800 1.2rem var(--f-display);border:3px solid var(--line-2);color:var(--text-2);transition:.15s}
+      #a10-lr .a10-hd span.on{border-color:var(--accent-2);color:var(--accent-2);box-shadow:0 0 18px rgba(251,146,60,.5)}
+    </style>
+    <div class="w-head"><span class="w-badge">Generator</span><span class="w-title">Stereo kanallar testi</span><span class="w-score"></span></div>
+    <div class="a10-g">
+      <div class="ctrl"><label>Balandlik <output class="a10-vo">15%</output></label><input type="range" class="a10-v" min="1" max="60" value="15" aria-label="balandlik"></div>
+      <div class="ctrl"><label>Chastota</label><select class="inp a10-f"><option value="250">250 Hz (past)</option><option value="440" selected>440 Hz («Lya»)</option><option value="1000">1000 Hz (o‘lchov toni)</option><option value="8000">8000 Hz (baland)</option></select></div>
+    </div>
+    <div class="a10-hd"><span class="a10-L">L</span><span class="a10-R">R</span></div>
+    <div class="a10-big">
+      <button class="btn sm a10-pl" type="button" data-p="-1">◀ Faqat chap</button>
+      <button class="btn sm a10-pl" type="button" data-p="0">Ikkala kanal</button>
+      <button class="btn sm a10-pl" type="button" data-p="1">Faqat o‘ng ▶</button>
+      <button class="btn sm a10-stop" type="button">To‘xtatish</button>
+    </div>
+    <div class="a10-big">
+      <button class="btn sm primary a10-test" type="button">:ik-musiqa: Test: 6 ta tasodifiy signal</button>
+      <button class="btn sm a10-ans" type="button" data-a="-1" disabled>Chapda eshitdim</button>
+      <button class="btn sm a10-ans" type="button" data-a="1" disabled>O‘ngda eshitdim</button>
+    </div>
+    <div class="a10-st">Tugmani bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-lr'); if(!w) return;
+    var AC=window.AudioContext||window.webkitAudioContext, ac=null, osc=null, gn=null, pn=null, st=w.querySelector('.a10-st');
+    var tst=null;
+    if(!AC){ st.textContent='Bu brauzer Web Audio’ni qo‘llamaydi — testni boshqa brauzerda bajaring.'; }
+    function vol(){ return +w.querySelector('.a10-v').value/100; }
+    function lamp(p){ w.querySelector('.a10-L').classList.toggle('on',p!==null&&p<=0); w.querySelector('.a10-R').classList.toggle('on',p!==null&&p>=0); }
+    function stop(){ if(osc){ try{ gn.gain.setTargetAtTime(0,ac.currentTime,0.02); osc.stop(ac.currentTime+0.1); }catch(e){} osc=null; } lamp(null); }
+    function play(p,dur){ if(!AC) return; if(!ac) ac=new AC(); if(ac.state==='suspended') ac.resume(); stop();
+      osc=ac.createOscillator(); gn=ac.createGain(); osc.type='sine'; osc.frequency.value=+w.querySelector('.a10-f').value; gn.gain.value=0;
+      if(ac.createStereoPanner){ pn=ac.createStereoPanner(); pn.pan.value=p; osc.connect(gn); gn.connect(pn); pn.connect(ac.destination); }
+      else { var m=ac.createChannelMerger(2); osc.connect(gn); if(p<=0) gn.connect(m,0,0); if(p>=0) gn.connect(m,0,1); m.connect(ac.destination); }
+      gn.gain.setTargetAtTime(vol(),ac.currentTime,0.02); osc.start(); lamp(p);
+      if(dur){ var o=osc; setTimeout(function(){ if(osc===o) stop(); },dur); } }
+    w.querySelector('.a10-v').addEventListener('input',function(){ w.querySelector('.a10-vo').textContent=this.value+'%'; if(gn&&osc) gn.gain.setTargetAtTime(vol(),ac.currentTime,0.02); });
+    w.querySelectorAll('.a10-pl').forEach(function(b){ b.addEventListener('click',function(){ play(+b.dataset.p); st.textContent=b.dataset.p==='0'?'Ikkala kanal: ovoz «bosh markazida» eshitilishi kerak.':(b.dataset.p==='-1'?'Faqat chap kanal: ovoz faqat chap quloqda.':'Faqat o‘ng kanal: ovoz faqat o‘ng quloqda.'); }); });
+    w.querySelector('.a10-stop').addEventListener('click',function(){ stop(); st.textContent='To‘xtatildi.'; });
+    function ans(on){ w.querySelectorAll('.a10-ans').forEach(function(b){ b.disabled=!on; }); }
+    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Natija: '+g+' / 6. '+(g===6?'Kanallar to‘g‘ri ulangan.':(g<=1?'Ehtimol naushnik teskari kiyilgan (L/R) yoki kanallar almashgan!':'Qayta sinab ko‘ring, ovozni biroz oshiring.'));
+        w.querySelector('.w-score').textContent=g+' / 6'; if(window.KG&&KG.setScore) KG.setScore('a10-lr',g,6,'Chap-o‘ng testi'); tst=null; return; }
+      tst.cur=Math.random()<.5?-1:1; tst.i++; st.textContent='Signal '+tst.i+' / 6 — qaysi tomonda eshitdingiz?'; play(tst.cur,700); lamp(null); ans(true); }
+    w.querySelector('.a10-test').addEventListener('click',function(){ if(!AC) return; tst={i:0,ok:0,cur:0}; next(); });
+    w.querySelectorAll('.a10-ans').forEach(function(b){ b.addEventListener('click',function(){ if(!tst) return; ans(false); if(+b.dataset.a===tst.cur) tst.ok++; setTimeout(next,350); }); });
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Mikrofonni ulash va sathini sozlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ulang va joylashtiring</div><p>Garniturani TRRS uyaga yoki USB mikrofonni USB portga ulang. Mikrofonni og‘izdan taxminan <b>10–30 sm</b> masofada, biroz yon tomonda qo‘ying — «p», «b» tovushlarida havo zarbasi to‘g‘ridan-to‘g‘ri tushmasin.</p></li>
+    <li><div class="st-title">Ruxsatlarni tekshiring</div><p><b>Sozlamalar → Maxfiylik va xavfsizlik</b> (Privacy &amp; security) → <b>Mikrofon</b> (Microphone): «Mikrofonga kirish» va «Ilovalarga mikrofonga kirishga ruxsat berish» yoqilgan bo‘lsin, kerakli ilova (masalan, Zoom, brauzer) ro‘yxatda ruxsatga ega bo‘lsin. Windows 10: Settings → Privacy → Microphone.</p></li>
+    <li><div class="st-title">Kirish qurilmasini tanlang</div><p><b>Sozlamalar → Tizim → Tovush → Kirish</b> (Input): mikrofonni tanlang. Uning sahifasida <b>Kirish ovozi balandligi</b> (Input volume) va <b>Mikrofonni sinash</b> (Test your microphone → Start test) bor. Gapirganda indikator taxminan o‘rtadan biroz yuqori ko‘tarilsin, lekin oxirigacha yetmasin.</p></li>
+    <li><div class="st-title">Kuchaytirish (Boost) — ehtiyotkorlik bilan</div><p><code>mmsys.cpl</code> → <b>Yozish</b> (Recording) → mikrofon → Xususiyatlar → <b>Sathlar</b>: «Microphone» slayderi va (drayver qo‘llasa) «Microphone Boost». Boost shovqinni ham kuchaytiradi: avval mikrofonni yaqinlashtiring, keyingina boost qo‘shing.</p></li>
+    <li><div class="st-title">Yozib eshiting</div><p>«Ovoz yozgich» (Sound Recorder) ilovasida yoki Audacity’da 30 soniya gapiring. Audacity’da to‘lqin shakli tepaga «yopishib» qolmasligi (klipping) va juda ingichka bo‘lmasligi kerak. Qirqilgan joylarni <b>Analyze → Find Clipping</b> topadi; <b>Amplify</b> effekti oynasidagi kuchaytirish qiymati esa cho‘qqi 0 dBFS dan necha dB pastligini bildiradi.</p></li>
+    <li><div class="st-title">Muloqot rejimi</div><p><code>mmsys.cpl</code> → <b>Aloqa</b> (Communications) yorlig‘i: qo‘ng‘iroq paytida Windows boshqa ovozlarni avtomatik pasaytiradi (masalan, 80% ga). Videodars yozishda bu kutilmagan «jimlik» berishi mumkin — kerak bo‘lsa «Hech narsa qilmaslik» (Do nothing) ni tanlang.</p></li>
+  </ol>
+
+  <h3>:ik-oyin: Simulyator: miksher va sath indikatorlari</h3>
+  <p>Stsenariy: <b>onlayn dars yozuvi</b>. Mikrofon (nutq), fon musiqasi va tizim bildirishnomalari bitta yozuvga tushadi. Masofa, kuchaytirish (Boost), fader va «Mute» bilan quyidagi talablarga erishing. Indikatorlar «jonli» tebranadi, tekshiruv esa nominal cho‘qqi sathlari bo‘yicha hisoblanadi.</p>
+  <div class="widget" id="a10-mix">
+    <style>
+      #a10-mix .a10-sc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+      #a10-mix .a10-ch{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+      @media (max-width:640px){#a10-mix .a10-ch{grid-template-columns:1fr}}
+      #a10-mix .a10-nm{font-weight:700;font-size:.92rem}
+      #a10-mix .a10-nm small{display:block;font-weight:500;color:var(--text-2);font-size:.78rem}
+      #a10-mix .a10-ct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.84rem}
+      #a10-mix .a10-ct select{padding:5px 8px;font-size:.84rem}
+      #a10-mix .a10-ct input[type=range]{flex:1;min-width:120px}
+      #a10-mix .a10-m{height:14px;border-radius:7px;background:linear-gradient(90deg,#059669 0 70%,#D97706 70% 85%,#DC2626 85% 100%);position:relative;overflow:hidden;margin-top:6px;opacity:.95}
+      #a10-mix .a10-m i{position:absolute;top:0;right:0;bottom:0;background:#0B0A12;transition:left .08s linear}
+      #a10-mix .a10-m b{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff}
+      #a10-mix .a10-rd{font:600 .78rem var(--f-mono);color:var(--text-2);margin-top:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+      #a10-mix .a10-crit{display:grid;gap:5px;margin-top:10px;font-size:.88rem}
+      #a10-mix .a10-crit div{padding:6px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+      #a10-mix .a10-crit div.ok{border-color:var(--ok)} #a10-mix .a10-crit div.no{border-color:var(--bad)}
+      #a10-mix .a10-scale{display:flex;justify-content:space-between;font:600 .7rem var(--f-mono);color:var(--muted);margin:2px 0 0 160px}
+      @media (max-width:640px){#a10-mix .a10-scale{margin-left:0}}
+    </style>
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">Ovoz miksheri</span><span class="w-score"></span></div>
+    <div class="a10-sc seg"><button type="button" class="on" data-s="dars">Onlayn dars</button><button type="button" data-s="boss">Boss: podkast (2 mikrofon)</button></div>
+    <div class="a10-chs"></div>
+    <div class="a10-scale"><span>−60</span><span>−40</span><span>−20</span><span>−12</span><span>−6</span><span>0 dBFS</span></div>
+    <div class="a10-crit"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a10-chk" type="button">:ik-tekshir: Tekshirish</button><span class="a10-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-mix'); if(!w) return;
+    var DIST={10:-26,30:-32,100:-42}, NOISE=-70, sc='dars', CH=[];
+    function mk(){ CH = sc==='dars' ? [
+        {id:'mic',nm:'Mikrofon',sub:'nutq',mic:true,dist:100,boost:0,f:0,mute:false},
+        {id:'mus',nm:'Fon musiqasi',sub:'pleyer',src:-8,f:0,mute:false},
+        {id:'sys',nm:'Tizim ovozlari',sub:'bildirishnomalar',src:-4,f:0,mute:false},
+        {id:'mst',nm:'Master',sub:'umumiy chiqish',master:true,f:0}]
+      : [
+        {id:'m1',nm:'Mikrofon 1',sub:'boshlovchi',mic:true,dist:30,boost:0,f:0,mute:false},
+        {id:'m2',nm:'Mikrofon 2',sub:'mehmon',mic:true,dist:100,boost:0,f:0,mute:false},
+        {id:'mus',nm:'Fon musiqasi',sub:'intro/fon',src:-6,f:0,mute:false},
+        {id:'sys',nm:'Tizim ovozlari',sub:'bildirishnomalar',src:-4,f:0,mute:false},
+        {id:'mst',nm:'Master',sub:'umumiy chiqish',master:true,f:0}];
+      var box=w.querySelector('.a10-chs'); box.innerHTML='';
+      CH.forEach(function(c,i){ var d=document.createElement('div'); d.className='a10-ch';
+        var h='<div class="a10-nm">'+c.nm+'<small>'+c.sub+'</small></div><div><div class="a10-ct">';
+        if(c.mic) h+='<label>Masofa <select class="inp" data-k="dist"><option value="10">10 sm</option><option value="30">30 sm</option><option value="100">1 m</option></select></label><label>Boost <select class="inp" data-k="boost"><option value="0">0 dB</option><option value="10">+10 dB</option><option value="20">+20 dB</option><option value="30">+30 dB</option></select></label>';
+        h+='<input type="range" data-k="f" min="-40" max="'+(c.master?6:12)+'" value="0" aria-label="'+c.nm+' fader"><span class="a10-fv">0 dB</span>';
+        if(!c.master) h+='<label><input type="checkbox" data-k="mute"> Mute</label>';
+        h+='</div><div class="a10-m"><i></i><b></b></div><div class="a10-rd"><span class="a10-pk"></span><span class="a10-sn"></span></div></div>';
+        d.innerHTML=h; box.appendChild(d); c.el=d;
+        d.querySelectorAll('[data-k]').forEach(function(x){ if(x.dataset.k==='dist') x.value=c.dist; if(x.dataset.k==='boost') x.value=c.boost;
+          x.addEventListener(x.type==='range'?'input':'change',function(){ c[x.dataset.k]=x.type==='checkbox'?x.checked:+x.value; upd(); }); });
+      }); upd(); }
+    function src(c){ return c.mic?DIST[c.dist]:c.src; }
+    function peak(c){ if(c.mute) return -Infinity; return src(c)+(c.boost||0)+c.f; }
+    function master(){ var s=0; CH.forEach(function(c){ if(!c.master){ var p=peak(c); if(p>-Infinity) s+=Math.pow(10,p/10); } }); var m=CH[CH.length-1]; return s>0?10*Math.log10(s)+m.f:-Infinity; }
+    function fmt(v){ return v===-Infinity?'−∞':(v>0?'+':'')+v.toFixed(1); }
+    function pos(db){ return Math.max(0,Math.min(100,(db+60)/60*100)); }
+    function upd(){ CH.forEach(function(c){ var p=c.master?master():peak(c); c.el.querySelector('.a10-fv').textContent=(c.f>0?'+':'')+c.f+' dB'; c.el.querySelector('b').style.left=pos(p)+'%';
+        c.el.querySelector('.a10-pk').textContent='Nominal cho‘qqi: '+fmt(p)+' dBFS'+(p>0?'  KLIPPING!':'');
+        c.el.querySelector('.a10-sn').textContent=c.mic?('SNR: '+(DIST[c.dist]-NOISE)+' dB · shovqin: '+fmt(NOISE+c.boost+c.f)+' dBFS'):''; c.nom=p; });
+      crit(false); }
+    function get(id){ for(var i=0;i<CH.length;i++) if(CH[i].id===id) return CH[i]; }
+    function rules(){ var m=master(), sys=get('sys'), mus=get('mus'), R=[];
+      if(sc==='dars'){ var mic=get('mic'), mp=peak(mic), mu=peak(mus);
+        R.push([mp>=-12&&mp<=-6,'Nutq cho‘qqisi −12…−6 dBFS oralig‘ida']);
+        R.push([!mic.mute&&DIST[mic.dist]-NOISE>=35,'Signal/shovqin nisbati ≥ 35 dB (mikrofon yetarlicha yaqin)']);
+        R.push([!mus.mute&&mu<=mp-15&&mu>=mp-30,'Fon musiqasi eshitiladi, lekin nutqdan 15–30 dB past']);
+        R.push([sys.mute,'Tizim bildirishnomalari yozuvga tushmaydi (Mute)']);
+        R.push([m<=-1,'Master chiqishda klipping yo‘q (≤ −1 dBFS)']);
+      } else { var a=get('m1'), b=get('m2'), pa=peak(a), pb=peak(b), mu2=peak(mus), avg=(pa+pb)/2;
+        R.push([pa>=-12&&pa<=-6&&pb>=-12&&pb<=-6,'Ikkala nutq cho‘qqisi −12…−6 dBFS oralig‘ida']);
+        R.push([Math.abs(pa-pb)<=2,'Ikki mikrofon sathlari farqi ≤ 2 dB']);
+        R.push([!a.mute&&!b.mute&&DIST[a.dist]-NOISE>=35&&DIST[b.dist]-NOISE>=35,'Har ikkala mikrofonda SNR ≥ 35 dB']);
+        R.push([!mus.mute&&mu2<=avg-15&&mu2>=avg-24,'Fon musiqasi nutqdan 15–24 dB past']);
+        R.push([sys.mute&&m<=-1,'Tizim ovozlari o‘chirilgan va master ≤ −1 dBFS']); }
+      return R; }
+    function crit(mark){ var R=rules(); w.querySelector('.a10-crit').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':(mark?'no':''))+'">'+(r[0]?'✓ ':'○ ')+r[1]+'</div>'; }).join(''); return R; }
+    w.querySelectorAll('.a10-sc button').forEach(function(b){ b.addEventListener('click',function(){ sc=b.dataset.s; w.querySelectorAll('.a10-sc button').forEach(function(x){ x.classList.toggle('on',x===b); }); w.querySelector('.a10-res').textContent=''; mk(); }); });
+    w.querySelector('.a10-chk').addEventListener('click',function(){ var R=crit(true), got=R.filter(function(r){return r[0];}).length;
+      w.querySelector('.a10-res').textContent=got+' / '+R.length+(got===R.length?(sc==='boss'?' — podkast efirga tayyor! Boss yengildi.':' — a’lo yozuv! Endi Boss stsenariysini sinang.'):'');
+      w.querySelector('.w-score').textContent=got+' / '+R.length;
+      if(window.KG&&KG.setScore) KG.setScore(sc==='boss'?'a10-boss':'a10-mix',got,R.length,sc==='boss'?'Boss: podkast miksheri':'Miksher: onlayn dars'); });
+    var t=0; setInterval(function(){ if(!CH.length) return; t++; var live={};
+      CH.forEach(function(c){ if(c.master) return; var p=c.nom, v;
+        if(p===-Infinity) v=-Infinity; else if(c.mic) v=(Math.random()<.18?NOISE+(c.boost||0)+c.f:p-Math.random()*9);
+        else if(c.id==='sys') v=(t%30<2)?p:-Infinity; else v=p-Math.random()*4;
+        live[c.id]=v; c.el.querySelector('i').style.left=pos(v)+'%'; });
+      var s=0; for(var k in live){ if(live[k]>-Infinity) s+=Math.pow(10,live[k]/10); } var mc=CH[CH.length-1], mv=s>0?10*Math.log10(s)+mc.f:-Infinity; mc.el.querySelector('i').style.left=pos(mv)+'%';
+    },120);
+    mk();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Nega masofa boost’dan muhimroq?</span><p>Mikrofonni ikki marta yaqinlashtirsangiz, nutq sathi sezilarli ortadi, xona shovqini esa o‘sha-o‘sha qoladi — <b>SNR yaxshilanadi</b>. Boost esa nutqni ham, shovqinni ham bir xil kuchaytiradi — SNR o‘zgarmaydi, faqat «hamma narsa balandroq» bo‘ladi. Simulyatorda buni SNR raqamida ko‘rasiz.</p></div>
+
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Chiqish/kirish qurilmasi: Sozlamalar → Tizim → Tovush; klassik oyna — <code>mmsys.cpl</code>.</li>
+    <li>Mikrofon ishlamasa — avval <b>Maxfiylik → Mikrofon</b> ruxsatlari.</li>
+    <li>Nutq cho‘qqisi taxminan −12…−6 dBFS; 0 dBFS — klipping.</li>
+    <li>Avval masofa, keyin boost: SNR faqat masofa bilan yaxshilanadi.</li>
+    <li>×2 amplituda ≈ +6 dB; PCM oqimi = chastota × bit × kanal.</li>
+  </ol></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="O‘z kompyuteringizda sinab ko‘ring"><script type="application/json">
+  [{"t":"HDMI ulangan monitor","task":"<p>Kompyuterni HDMI orqali karnaysiz monitorga ulang. Sozlamalar → Tizim → Tovush → Chiqish ro‘yxatini oching.</p>","predict":{"q":"Ro‘yxatda nima paydo bo‘ladi?","o":["Monitor nomi bilan yangi chiqish qurilmasi","Hech narsa o‘zgarmaydi","Mikrofon ro‘yxati o‘chadi","Faqat Bluetooth qurilmalar"],"a":0},"result":"Ko‘pincha monitor nomi (yoki «Digital Audio (HDMI)») bilan yangi qurilma chiqadi va ba’zan Windows uni avtomatik standart qilib qo‘yadi.","why":"HDMI ovozni ham uzatadi. Monitorda karnay bo‘lmasa, ovoz «yo‘qolgandek» tuyuladi — chiqishni qayta tanlash kerak.","more":"Monitorning 3,5 mm chiqishiga naushnik ulab, HDMI orqali kelgan ovozni eshitib ko‘ring."},
+   {"t":"Boost +30 dB","task":"<p>Mikrofon xususiyatlarida Microphone Boost’ni eng yuqori qiymatga qo‘ying va jim xonada 10 soniya yozib oling.</p>","predict":{"q":"Yozuvda nima eshitiladi?","o":["Sezilarli fon shovqini (shivillash)","Mutlaq jimlik","Ovoz tezlashadi","Aks-sado yo‘qoladi"],"a":0},"result":"Jimlikda ham shivillash, kompyuter ventilyatori va xona shovqinlari eshitiladi.","why":"Boost signal bilan birga mikrofon va kuchaytirgichning o‘z shovqinini ham kuchaytiradi.","more":"Boost’ni 0 yoki +10 dB ga qaytarib, mikrofonni yaqinlashtiring va farqni solishtiring."},
+   {"t":"Klipping","task":"<p>Audacity’da kirish sathini maksimumga qo‘yib, mikrofonga baland ovozda gapiring.</p>","predict":{"q":"To‘lqin shakli qanday ko‘rinadi?","o":["Cho‘qqilari tekis «qirqilgan», Audacity ularni qizil bilan belgilashi mumkin","Juda ingichka chiziq","Hech narsa yozilmaydi","To‘lqin ikki baravar uzayadi"],"a":0},"result":"To‘lqin yuqori va pastki chegaraga «yopishadi»; View → Show Clipping yoqilsa, qirqilgan joylar qizil chiziq bilan ko‘rinadi.","why":"0 dBFS dan yuqori qiymatni raqamli formatda yozib bo‘lmaydi — cho‘qqilar kesiladi.","more":"Sathni pasaytirib qayta yozing va cho‘qqi taxminan −12…−6 dBFS da bo‘lishiga erishing."},
+   {"t":"Garnitura va TRRS","task":"<p>Ikki alohida jekli (yashil va pushti) kompyuter garniturasini noutbukning yagona kombinirlangan 3,5 mm uyasiga faqat yashil jek bilan ulang.</p>","predict":{"q":"Nima ishlaydi?","o":["Naushnik ishlaydi, garnitura mikrofoni — yo‘q","Ikkalasi ham ishlaydi","Hech biri ishlamaydi","Faqat mikrofon ishlaydi"],"a":0},"result":"Ovoz eshitiladi, lekin mikrofon ulanmagan.","why":"TRRS uyada mikrofon to‘rtinchi kontakt orqali keladi. Ikki jekni bitta TRRS ga birlashtirish uchun «splitter» adapter kerak.","more":"Teskari vaziyat: TRRS garniturani kompyuterning faqat yashil (TRS) uyasiga ulasangiz, mikrofon ishlamaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Stereo test va miksher — dastlabki ikki topshiriq. Quyidagilar davomi, oson → qiyin.</p>
+
+  <div class="w-match" data-title="3. Ulagich → vazifa" data-desc="Har bir ulagich yoki uyani uning vazifasi bilan moslang."><script type="application/json">
+  [["3,5 mm yashil uya","Naushnik yoki kolonka (stereo chiqish)"],
+   ["3,5 mm pushti uya","Analog mikrofon kirishi"],
+   ["3,5 mm TRRS uya","Garnitura: naushnik + mikrofon bitta jekda"],
+   ["XLR","Professional mikrofon, simmetrik signal, fantom quvvat"],
+   ["Optik S/PDIF","Uy kinoteatriga raqamli ovoz yorug‘lik orqali"],
+   ["USB","O‘z ovoz kartasiga ega mikrofon yoki garnitura"]]
+  </script></div>
+
+  <h3>4. Audio kalkulyator</h3>
+  <p>Formulalar: dB = 20·log<sub>10</sub>(A₂/A₁); Nayquist chastotasi = f<sub>s</sub> / 2; PCM oqimi = f<sub>s</sub> × bit × kanal; nazariy dinamik diapazon ≈ 6,02 × bit dB. 1 MB = 10<sup>6</sup> bayt deb oling. ±2% xatolikka ruxsat.</p>
+  <div class="widget" id="a10-calc">
+    <style>
+      #a10-calc .a10-q{display:grid;grid-template-columns:minmax(0,1fr) 130px 28px;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;font-size:.92rem}
+      @media (max-width:560px){#a10-calc .a10-q{grid-template-columns:1fr 110px 24px}}
+      #a10-calc .a10-q input{width:100%} #a10-calc .a10-k{font-weight:700;text-align:center}
+    </style>
+    <div class="w-head"><span class="w-badge">Hisob-kitob</span><span class="w-title">dB, chastota va hajm</span><span class="w-score"></span></div>
+    <div class="a10-qs"></div>
+    <div class="row"><button class="btn sm primary a10-chk" type="button">:ik-tekshir: Tekshirish</button><span class="a10-res" style="font-weight:600"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-calc'); if(!w) return;
+    var Q=[['a) Amplituda 2 marta oshdi. Sath necha dB ga ortdi?',6.02,'dB'],
+      ['b) Sath +20 dB ga oshdi. Amplituda necha marta oshdi?',10,'marta'],
+      ['c) Diskretlash chastotasi 48 kHz. Yozib olinadigan eng yuqori chastota necha kHz?',24,'kHz'],
+      ['d) 48 kHz, 16 bit, stereo PCM oqimi necha kbit/s?',1536,'kbit/s'],
+      ['e) 44,1 kHz, 16 bit, stereo WAV fayl 1 daqiqada necha MB?',10.584,'MB'],
+      ['f) 24 bitli yozuvning nazariy dinamik diapazoni taxminan necha dB?',144.5,'dB']];
+    var box=w.querySelector('.a10-qs');
+    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a10-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="javob"><span class="a10-k"></span>'; box.appendChild(d); });
+    w.querySelector('.a10-chk').addEventListener('click',function(){ var got=0;
+      box.querySelectorAll('.a10-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')), ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=0.02*Q[i][1]+0.05; var k=d.querySelector('.a10-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
+      w.querySelector('.a10-res').textContent=got+' / '+Q.length+(got===Q.length?' — zo‘r!':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
+      if(window.KG&&KG.setScore) KG.setScore('a10-calc',got,Q.length,'Audio kalkulyator'); });
+  })();
+  </script>
+
+  <div class="w-order" data-title="5. Zoom darsidan oldin" data-desc="Videodarsdan oldin audioni tayyorlash qadamlarini tartiblang."><script type="application/json">
+  ["Garniturani ulash va mikrofonni og‘izdan 10–30 sm ga joylashtirish","Maxfiylik → Mikrofon ruxsatlarini tekshirish","Sozlamalar → Tovush’da kirish va chiqish qurilmasini tanlash","«Mikrofonni sinash» bilan sathni sozlash","Bildirishnomalarni o‘chirish (Bezovta qilmaslik rejimi)","Zoom’ning audio sozlamalarida o‘sha qurilmalarni tanlab, test qilish"]
+  </script></div>
+
+  <div class="w-quiz" data-title="6. Windows yo‘llari" data-desc="4 ta savol: qayerdan topiladi?"><script type="application/json">
+  [{"q":"Klassik «Tovush» oynasini ochadigan buyruq?","o":["mmsys.cpl","devmgmt.msc","ncpa.cpl","dxdiag"],"a":0,"e":"Win+R → mmsys.cpl: Ijro, Yozish, Tovushlar, Aloqa yorliqlari."},
+   {"q":"Ilovalarning alohida ovoz balandligi qayerda sozlanadi?","o":["Ovoz miksheri (Volume mixer)","Qurilmalar dispetcheri","Displey sozlamalari","Vazifalar rejalashtiruvchisi"],"a":0,"e":"Sozlamalar → Tizim → Tovush → Ovoz miksheri; har bir ilova uchun alohida slayder va qurilma tanlovi."},
+   {"q":"Brauzer mikrofonni ko‘rmayapti, qurilma esa Sozlamalarda ishlayapti. Birinchi tekshiruv?","o":["Maxfiylik va xavfsizlik → Mikrofon ruxsatlari va brauzerning sayt ruxsati","Drayverni o‘chirish","Kolonkani almashtirish","Ruxsatni 4K qilish"],"a":0,"e":"Ilova darajasidagi ruxsat yopiq bo‘lsa, qurilma ishlasa ham ilova unga kira olmaydi."},
+   {"q":"Chap kolonka o‘ngdan balandroq. Qayerda tuzatiladi?","o":["mmsys.cpl → Ijro → Xususiyatlar → Sathlar → Balans","Aloqa yorlig‘ida","Maxfiylik sozlamalarida","Proyektor menyusida"],"a":0,"e":"Balans tugmasi chap va o‘ng kanallarni alohida sozlash imkonini beradi."}]
+  </script></div>
+
+  <h3>7. Haqiqiy kompyuterda</h3>
+  <ul class="checklist">
+    <li>Chiqish qurilmasini almashtirib (karnay ↔ naushnik), har birida test o‘tkazdim</li>
+    <li>mmsys.cpl → Ijro → Xususiyatlar’da balans va standart formatni ko‘rdim</li>
+    <li>Ovoz miksherida bitta ilovaning ovozini alohida pasaytirdim</li>
+    <li>Mikrofon ruxsatlarini tekshirdim va «Mikrofonni sinash» ni bajardim</li>
+    <li>30 soniyalik nutqni yozib oldim, cho‘qqi sathini Audacity’da o‘lchadim</li>
+    <li>Boost va masofani o‘zgartirib, shovqin farqini eshitdim</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Kolonka ulandi, lekin standart chiqish o‘zgartirilmadi</td><td>Ovoz eski qurilmadan chiqadi</td><td>Sozlamalar → Tovush → Chiqish</td></tr>
+    <tr><td>Mikrofon ruxsatlari yopiq</td><td>Ilovada mikrofon «yo‘q»</td><td>Maxfiylik → Mikrofon</td></tr>
+    <tr><td>Past ovozni faqat Boost bilan ko‘tarish</td><td>Shovqin ham ko‘tariladi</td><td>Avval mikrofonni yaqinlashtirish</td></tr>
+    <tr><td>Sath 0 dBFS gacha yetadi</td><td>Klipping, xirillash</td><td>Cho‘qqi taxminan −12…−6 dBFS</td></tr>
+    <tr><td>Bildirishnoma ovozlari yoqiq holda yozish</td><td>Yozuvda «dzin» ovozlari</td><td>Bezovta qilmaslik rejimi / Mute</td></tr>
+    <tr><td>TRS va TRRS ni adashtirish</td><td>Mikrofon ishlamaydi</td><td>Uyaga mos jek yoki adapter</td></tr>
+    <tr><td>Naushnikni balandlikni tekshirmay kiyish</td><td>Eshitish uchun xavfli</td><td>Avval pasaytirish, keyin oshirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kafedra podkasti</h3>
+    <p>Miksher simulyatorida <b>«Boss: podkast (2 mikrofon)»</b> stsenariysini tanlang. Boshlovchi va mehmon turli masofada o‘tiribdi, fon musiqasi baland, bildirishnomalar yoqiq. Beshta talabning barchasini bajaring: ikkala ovoz bir xil balandlikda (farq ≤ 2 dB), shovqinsiz, musiqa nutqdan 15–24 dB past, master klippingsiz. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> avval ikkala mikrofon masofasini to‘g‘rilang (SNR), keyin boost va fader bilan cho‘qqilarni −9 dBFS atrofiga keltiring, shundan so‘ng musiqani pasaytiring va oxirida master’ni tekshiring. Har bir qadam nimani o‘zgartirganini hisobotga yozing.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="hayot">
+    <div><span class="e">:ik-mikrofon:</span><b>Videodars va bloglar</b>YouTube yoki Telegram uchun ovoz yozuvi: yaqin mikrofon, −12…−6 dBFS, bildirishnomalar o‘chiq.</div>
+    <div><span class="e">:ik-odamlar:</span><b>Tadbirlar</b>Universitet zalida miksherchi har bir mikrofon kanalini alohida sozlaydi — xuddi simulyatordagidek.</div>
+    <div><span class="e">:ik-chat:</span><b>Onlayn muloqot</b>Zoom/Teams’da «sizni eshitmayapmiz» muammosining ko‘pchiligi — noto‘g‘ri tanlangan kirish qurilmasi.</div>
+  </div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Nutq yozuvida cho‘qqi sathi uchun amaliy mo‘ljal?","o":["Taxminan −12…−6 dBFS","0 dBFS","+6 dBFS","−50 dBFS"],"a":0,"e":"Bu klippingdan zaxira qoldiradi va shovqindan ancha yuqori."},
+   {"q":"Mikrofon past eshitilmoqda, fon shovqini ham bor. Birinchi qadam?","o":["Mikrofonni og‘izga yaqinlashtirish","Boost’ni +30 dB qilish","Master’ni +6 dB qilish","Diskretlash chastotasini oshirish"],"a":0,"e":"Masofa SNR ni yaxshilaydi, boost esa shovqinni ham kuchaytiradi."},
+   {"q":"44,1 kHz diskretlashda yoziladigan eng yuqori chastota?","o":["22,05 kHz","44,1 kHz","88,2 kHz","11 kHz"],"a":0,"e":"Nayquist chastotasi — diskretlash chastotasining yarmi."},
+   {"q":"Qaysi ulagich simmetrik signal va fantom quvvat bilan ishlaydi?","o":["XLR","3,5 mm TRS","Optik S/PDIF","USB-A"],"a":0,"e":"XLR — professional mikrofonlar ulagichi."},
+   {"q":"Amplituda 2 marta kamaysa, sath qanday o‘zgaradi?","o":["Taxminan −6 dB","−2 dB","−20 dB","+6 dB"],"a":0,"e":"20·log10(0,5) ≈ −6,02 dB."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Windows’da standart chiqish qurilmasini qanday tanlaysiz?</summary><p>Sozlamalar → Tizim → Tovush → Chiqish yoki <code>mmsys.cpl</code> → Ijro → qurilma → Standart qilib belgilash. Tezkor usul — vazifalar panelidagi karnay belgisi.</p></details>
+    <details class="qa"><summary>Mikrofon ilovada ishlamasa, qanday tartibda tekshirasiz?</summary><p>Ulanish va qurilma ko‘rinishi → Maxfiylik → Mikrofon ruxsatlari → Tovush → Kirish qurilmasi va sathi → ilovaning o‘z audio sozlamalari.</p></details>
+    <details class="qa"><summary>TRS va TRRS jeklar farqi nimada?</summary><p>TRS — 3 kontakt (chap, o‘ng, umumiy) — stereo chiqish; TRRS — 4 kontakt, qo‘shimcha mikrofon kontakti bilan (garnitura).</p></details>
+    <details class="qa"><summary>dBFS nima va nega u doim manfiy?</summary><p>Raqamli sath o‘lchovi, 0 dBFS — mumkin bo‘lgan maksimal qiymat. Har qanday real sath undan past, shuning uchun manfiy son bilan ifodalanadi.</p></details>
+    <details class="qa"><summary>Klipping nima va undan qanday saqlanish mumkin?</summary><p>Signal maksimal qiymatdan oshib, cho‘qqilari qirqilishi. Kirish sathini pasaytirish, cho‘qqilarni taxminan −12…−6 dBFS da ushlash.</p></details>
+    <details class="qa"><summary>Nega mikrofonni yaqinlashtirish boost’dan yaxshiroq?</summary><p>Yaqinlashtirish nutq sathini oshiradi, xona shovqini esa o‘zgarmaydi — SNR yaxshilanadi. Boost signal va shovqinni teng kuchaytiradi.</p></details>
+    <details class="qa"><summary>Diskretlash chastotasi va razryadlilik nimaga ta’sir qiladi?</summary><p>Chastota — yoziladigan eng yuqori chastotaga (yarmiga teng); razryadlilik — aniqlik va dinamik diapazonga (har bit ≈ 6 dB).</p></details>
+    <details class="qa"><summary>«Aloqa» (Communications) yorlig‘i nima uchun kerak?</summary><p>Qo‘ng‘iroq paytida Windows boshqa ovozlarni qancha pasaytirishini belgilaydi; videodars yozishda kutilmagan pasayishning oldini olish uchun «Hech narsa qilmaslik» tanlanadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Audio texnik vositalari: mikrofon, akustik tizim, naushnik va ovoz kartalarini o‘rganish»</b> (6 soat). Variantingizdagi vazifa uchun mos audio to‘plamni (mikrofon, naushnik yoki akustik tizim, kerak bo‘lsa audiointerfeys) tanlang; har bir qurilma uchun rasmiy texnik parametrlarni (turi, yo‘naltirilganlik diagrammasi, chastota diapazoni, sezgirlik, ulanish, diskretlash va razryad) jadvalga to‘plang. Bitta namunaviy yozuv qilib, uning cho‘qqi sathini o‘lchang va natijani tahlil qiling.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talaba uchun onlayn darslar to‘plami (garnitura, arzon variant).",
+   "O‘qituvchining videodars studiyasi (USB mikrofon, monitor naushnik).",
+   "Ikki kishilik podkast studiyasi (2 ta XLR mikrofon, audiointerfeys).",
+   "Universitet majlislar zali (stol mikrofonlari va karnaylar).",
+   "Ochiq havodagi tadbir (simsiz mikrofon, portativ akustika).",
+   "Til o‘rganish laboratoriyasi (talabalar uchun 15 ta garnitura).",
+   "Musiqiy ijrochi uchun uy yozuv studiyasi (kondensator mikrofon, fantom quvvat).",
+   "Call-markaz operatori (shovqinni bostiruvchi garnitura).",
+   "Telegram/YouTube blogeri: mobil yozuv (smartfon uchun mikrofon).",
+   "Kino zal yoki uy kinoteatri (ko‘p kanalli akustik tizim, optik/HDMI ulanish).",
+   "Masofaviy imtihon nazoratchisi (yaxshi eshitiladigan, ishonchli garnitura).",
+   "Radio-studiya talabalar klubi (miksher, 3 ta mikrofon, monitor karnaylar)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qurilmalar va ularning rasmiy texnik parametrlari jadvali</td><td>2</td></tr>
+    <tr><td>Tanlov vazifaga mos va asoslangan (ulanish, yo‘nalganlik, sifat)</td><td>1</td></tr>
+    <tr><td>Namunaviy yozuv: cho‘qqi sathi o‘lchangan, klipping yo‘q, tahlil</td><td>1</td></tr>
+    <tr><td>Manbalar va rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Standart qurilma</b>Yangi kolonka yoki garnitura ulangach — chiqish va kirishni Sozlamalar → Tovush’da tanlang.</div>
+    <div><b>Ruxsatlar</b>Mikrofon «ko‘rinmasa» — Maxfiylik → Mikrofon.</div>
+    <div><b>Ulagichlar</b>Yashil — chiqish, pushti — mikrofon, TRRS — garnitura, XLR — professional mikrofon.</div>
+    <div><b>Sath</b>Nutq cho‘qqisi ≈ −12…−6 dBFS; 0 dBFS — klipping, qaytarib bo‘lmaydi.</div>
+    <div><b>SNR</b>Masofa signal/shovqinni yaxshilaydi, boost — yo‘q.</div>
+    <div><b>Balans</b>Chap-o‘ng testi va balans — stereo tizimning birinchi tekshiruvi.</div>
+    <div><b>Raqamlar</b>×2 amplituda ≈ +6 dB; f<sub>max</sub> = f<sub>s</sub>/2; PCM = f<sub>s</sub> × bit × kanal.</div>
+  </div>
+</section>

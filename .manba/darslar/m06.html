@@ -1,0 +1,464 @@
+<!--meta
+{
+  "lead": "Instagram’dagi Reels, YouTube’dagi video-dars, Spotify’dagi podkast, o‘yindagi kat-sahna — bularning barchasi <b>multimedia</b>: matn, tasvir, ovoz, video va animatsiyaning bitta mahsulotda uyg‘unlashuvi. Bu darsda multimedia tizimini «qutidan chiqarib», uning qismlarini birma-bir ko‘rib chiqasiz, audio, video, tasvir va animatsiya bilan ishlash vositalarini taqqoslaysiz va ta’lim hamda kasbda ulardan qanday foydalanishni o‘rganasiz.",
+  "goals": [
+    "multimedia tushunchasini va uning beshta asosiy komponentini (matn, tasvir, audio, video, animatsiya) misollar bilan tushuntira olasiz",
+    "multimedia tizimining apparat, dasturiy va kontent qismlarini ajratib, ularning vazifasini ayta olasiz",
+    "audio, video, tasvir va animatsiya bilan ishlash uchun zarur qurilma va dasturlarni tanlay olasiz",
+    "turli media turlarining hajmini taqqoslab, siqish (kompressiya) nima uchun kerakligini izohlay olasiz",
+    "kadrlar chastotasi (fps) animatsiya ravonligiga qanday ta’sir qilishini sinab ko‘rasiz",
+    "ta’lim va kasbiy faoliyat uchun vazifaga mos multimedia vositalari to‘plamini yig‘a olasiz"
+  ],
+  "z": "Beshta media — bitta tajriba",
+  "pyto": "Salom! Men — Gadjet ▣. Bugun studiyamizga yana bir «quti» keldi: unda mikrofon, kamera, grafik planshet va bir dasta dasturlar bor. Har bir qurilmani qutidan chiqarib, test-drayvdan o‘tkazamiz. Simulyatorlardagi slayderlarni bemalol suring — buzilmaydi!"
+}
+-->
+<div class="hook"><b class="q">Nega 15 soniyalik Reels 300 sahifalik kitobdan «og‘irroq»?</b><p>Telefoningizda bitta romanning matni bir necha yuz kilobayt joy egallaydi, 15 soniyalik video esa bir necha o‘n megabayt. Sabab — videoda har soniyada o‘nlab rasm (kadr), ularning ustiga ovoz, ba’zan esa matn va animatsiya qatlamlari bor. Multimedia — kuchli, lekin «semiz» axborot. Uni yaratish, saqlash va ko‘rsatish uchun maxsus texnik vositalar kerak. Bugun aynan shu vositalar bilan tanishamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Multimedia","d":"Matn, tasvir, audio, video va animatsiyaning bitta axborot mahsulotida birgalikda, ko‘pincha interaktiv tarzda taqdim etilishi."},
+   {"t":"Interaktivlik (interactivity)","d":"Foydalanuvchi kontent bilan «muloqot» qila olishi: tugma bosish, tanlash, o‘tkazib yuborish, javob berish."},
+   {"t":"Media komponent","d":"Multimedia mahsulotining bir qismi: matn, grafika (tasvir), audio, video yoki animatsiya."},
+   {"t":"Kodek (codec)","d":"Audio yoki videoni siqib kodlovchi va qayta ochuvchi algoritm (coder–decoder): H.264, AAC, MP3, Opus va boshqalar."},
+   {"t":"Konteyner (container)","d":"Video, audio, subtitr oqimlarini bitta faylga joylovchi format: MP4, MKV, MOV, WebM."},
+   {"t":"Kadr (frame)","d":"Video yoki animatsiyani tashkil etuvchi alohida harakatsiz rasm."},
+   {"t":"fps (frames per second)","d":"Bir soniyada ko‘rsatiladigan kadrlar soni. Kino — odatda 24 fps, video va o‘yinlarda 30, 60 va undan ko‘p."},
+   {"t":"Rendering","d":"Tahrirlangan loyiha (qatlamlar, effektlar, 3D sahna) dan tayyor tasvir yoki video faylni hisoblab chiqarish jarayoni."},
+   {"t":"Raqamlashtirish (digitization)","d":"Analog signal (ovoz, yorug‘lik) ni sonlar ketma-ketligiga aylantirish: diskretlash va kvantlash orqali."},
+   {"t":"Siqish (compression)","d":"Fayl hajmini kamaytirish. Yo‘qotishsiz (lossless — ZIP, FLAC, PNG) va yo‘qotishli (lossy — JPEG, MP3, H.264) turlari bor."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Multimedia va komponentlari" data-sub="6.1-mavzu">
+  <h2>Multimedia tushunchasi va multimedia tizimlarining asosiy komponentlari o‘rganiladi</h2>
+  <p class="lead-p">5-ma’ruzada printer va skanerlar — qog‘oz bilan raqam o‘rtasidagi «ko‘prik»larni ko‘rdik. Endi raqamli dunyoning eng «jonli» qismiga o‘tamiz: ko‘rinadigan, eshitiladigan va harakatlanadigan axborotga.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Multimedia</strong> (lotincha <i>multum</i> — ko‘p, <i>medium</i> — vosita) — axborotni bir vaqtning o‘zida bir nechta shaklda: <b>matn, tasvir, audio, video va animatsiya</b> ko‘rinishida taqdim etish texnologiyasi. Agar foydalanuvchi kontentning borishiga ta’sir qila olsa (tugma bosadi, tanlaydi, javob beradi), u <b>interaktiv multimedia</b> deyiladi.</p></div>
+
+  <p>Oddiy misol: televizordagi yangiliklar — multimedia (video + ovoz + yugurib o‘tuvchi matn), lekin interaktiv emas: siz uning borishini o‘zgartira olmaysiz. Duolingo darsi yoki onlayn test esa <b>interaktiv</b> multimedia: siz javob berasiz, dastur esa shunga qarab keyingi qadamni tanlaydi.</p>
+
+  <h3>Beshta media komponent</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-hujjat:</div><h4>Matn</h4><p>Sarlavha, subtitr, izoh, menyu. Eng «yengil» komponent, lekin ma’noni aniq yetkazadi. Shrift, o‘lcham va kontrast muhim.</p></div>
+    <div class="feature"><div class="ic">:ik-rasm:</div><h4>Tasvir (grafika)</h4><p>Rastr (piksellardan: foto) va vektor (formulalardan: logotip, ikonka). Diagramma, infografika, sxema.</p></div>
+    <div class="feature"><div class="ic">:ik-musiqa:</div><h4>Audio</h4><p>Nutq, musiqa, effektlar. Podkast, ovozli xabar, video ovozi. Diskretlash chastotasi va razryadlilik bilan tavsiflanadi.</p></div>
+    <div class="feature"><div class="ic">:ik-video:</div><h4>Video</h4><p>Ketma-ket kadrlar + ovoz. Ruxsat, fps, bitreyt va kodek bilan tavsiflanadi. Eng «og‘ir» komponent.</p></div>
+    <div class="feature"><div class="ic">:ik-raketa:</div><h4>Animatsiya</h4><p>Sun’iy yaratilgan harakatli tasvir: 2D multfilm, 3D model, harakatlanuvchi grafika (motion graphics), GIF.</p></div>
+    <div class="feature"><div class="ic">:ik-qol:</div><h4>Interaktivlik</h4><p>Alohida «media» emas, balki ularni bog‘lovchi qatlam: tugmalar, havolalar, testlar, o‘yin mexanikasi.</p></div>
+  </div>
+
+  <h3>Multimedia tizimi nimalardan iborat?</h3>
+  <p>Multimedia mahsulotini yaratish va ko‘rsatish uchun to‘rt qism birgalikda ishlaydi: <b>apparat ta’minot</b> (qurilmalar), <b>dasturiy ta’minot</b>, <b>kontent</b> (mazmun) va <b>foydalanuvchi</b>. Apparat qismni esa yana uch guruhga bo‘lish qulay: <b>kiritish</b> (media yaratuvchi), <b>qayta ishlash va saqlash</b>, <b>chiqarish</b> (ko‘rsatuvchi) qurilmalari.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 250" role="img" aria-label="Multimedia tizimining tarkibi">
+      <g font-family="Plus Jakarta Sans, sans-serif" font-size="13">
+        <rect x="10" y="20" width="200" height="200" rx="16" fill="#A78BFA" fill-opacity=".12" stroke="#A78BFA" stroke-width="2"/>
+        <text x="110" y="46" text-anchor="middle" class="svg-text" font-weight="700">KIRITISH</text>
+        <text x="30" y="76" class="svg-text">• mikrofon</text><text x="30" y="100" class="svg-text">• veb-kamera, videokamera</text>
+        <text x="30" y="124" class="svg-text">• fotoapparat, skaner</text><text x="30" y="148" class="svg-text">• grafik planshet</text>
+        <text x="30" y="172" class="svg-text">• MIDI-klaviatura</text><text x="30" y="196" class="svg-text">• video tutish kartasi</text>
+        <rect x="240" y="20" width="200" height="200" rx="16" fill="#FB923C" fill-opacity=".12" stroke="#FB923C" stroke-width="2"/>
+        <text x="340" y="46" text-anchor="middle" class="svg-text" font-weight="700">QAYTA ISHLASH</text>
+        <text x="260" y="76" class="svg-text">• protsessor (CPU)</text><text x="260" y="100" class="svg-text">• videokarta (GPU)</text>
+        <text x="260" y="124" class="svg-text">• operativ xotira (RAM)</text><text x="260" y="148" class="svg-text">• SSD / HDD, bulut</text>
+        <text x="260" y="172" class="svg-text">• ovoz kartasi (ADC/DAC)</text><text x="260" y="196" class="svg-text">• tahrirlash dasturlari</text>
+        <rect x="470" y="20" width="200" height="200" rx="16" fill="#34D399" fill-opacity=".12" stroke="#34D399" stroke-width="2"/>
+        <text x="570" y="46" text-anchor="middle" class="svg-text" font-weight="700">CHIQARISH</text>
+        <text x="490" y="76" class="svg-text">• monitor, televizor</text><text x="490" y="100" class="svg-text">• proyektor</text>
+        <text x="490" y="124" class="svg-text">• interaktiv panel</text><text x="490" y="148" class="svg-text">• kolonka, naushnik</text>
+        <text x="490" y="172" class="svg-text">• VR-ko‘zoynak</text><text x="490" y="196" class="svg-text">• printer (bosma)</text>
+        <path d="M212 120 h24" stroke="#827C9E" stroke-width="3" marker-end="url(#m06-ar)"/>
+        <path d="M442 120 h24" stroke="#827C9E" stroke-width="3" marker-end="url(#m06-ar)"/>
+        <defs><marker id="m06-ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#827C9E"/></marker></defs>
+        <text x="340" y="244" text-anchor="middle" class="svg-muted">Kontent shu zanjir bo‘ylab oqadi: yaratiladi → tahrirlanadi va saqlanadi → tomoshabinga yetkaziladi</text>
+      </g>
+    </svg>
+    <figcaption><b>6.1-rasm.</b> Multimedia tizimining apparat tarkibi: kiritish → qayta ishlash → chiqarish</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">6.1-jadval. Multimedia tizimining dasturiy ta’minoti</div>
+  <table><thead><tr><th>Guruh</th><th>Vazifasi</th><th>Misollar (ochiq va tijoriy)</th></tr></thead><tbody>
+    <tr><td>Operatsion tizim va drayverlar</td><td>Qurilmalarni boshqaradi, ovoz va video oqimlarini uzatadi</td><td>Windows, macOS, Linux, Android; ovoz va video drayverlari</td></tr>
+    <tr><td>Kodeklar va pleyerlar</td><td>Fayllarni ochadi va ijro etadi</td><td>VLC, brauzer pleyeri, tizimning o‘rnatilgan pleyeri</td></tr>
+    <tr><td>Muharrirlar (editors)</td><td>Media yaratadi va tahrirlaydi</td><td>GIMP, Krita, Photoshop; Audacity; Shotcut, DaVinci Resolve, Premiere Pro, CapCut</td></tr>
+    <tr><td>Avtorlik vositalari (authoring)</td><td>Media qismlarini bitta interaktiv mahsulotga yig‘adi</td><td>PowerPoint, Canva, H5P, veb-muharrirlar, o‘yin dvigatellari</td></tr>
+    <tr><td>Tarqatish platformalari</td><td>Kontentni tomoshabinga yetkazadi</td><td>YouTube, Telegram kanal, Moodle kabi LMS, striming servislari</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>1990-yillar boshida kompyuter ishlab chiqaruvchilari «Multimedia PC» (MPC) degan talablar to‘plamini e’lon qilishgan: unga ko‘ra «multimedia kompyuter»da albatta <b>CD-ROM diskovod</b> va <b>ovoz kartasi</b> bo‘lishi kerak edi. Bugun bu narsalar shunchalik oddiy bo‘lib ketdiki, har qanday smartfon o‘sha davr «multimedia kompyuteri»dan ko‘p barobar kuchli.</p></div>
+
+  <h3>Media hajmi: nega siqish kerak?</h3>
+  <p>Media turlari hajm jihatidan keskin farq qiladi. Matnning bir belgisi taxminan 1–2 bayt, rasmning har bir pikseli esa 3 bayt (24 bit rang), siqilmagan Full HD videoning <b>bir soniyasi</b> esa yuz megabaytdan ortiq bo‘ladi. Shu bois deyarli barcha media fayllar <b>siqiladi</b>: yo‘qotishli siqish ko‘z va quloq sezmaydigan tafsilotlarni olib tashlab, hajmni o‘nlab marta kamaytiradi.</p>
+
+  <p>Quyidagi «tarozi»da media turini va uning parametrlarini tanlang. Simulyator siqilmagan (xom) hajmni formula bo‘yicha hisoblaydi va uni odatiy siqilgan holat bilan solishtiradi.</p>
+
+  <div class="card" id="m06-tar">
+    <style>
+      #m06-tar .m06-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+      #m06-tar .m06-tabs button.on{background:var(--accent);color:var(--bg);border-color:transparent}
+      #m06-tar .m06-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+      #m06-tar label{display:block;font-size:.85rem;color:var(--text-2)}
+      #m06-tar select,#m06-tar input[type=number]{width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m06-tar .m06-bars{margin-top:14px;display:grid;gap:8px}
+      #m06-tar .m06-bar{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;font-size:.85rem}
+      #m06-tar .m06-tr{height:22px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+      #m06-tar .m06-fill{height:100%;border-radius:8px;transition:width .4s;min-width:3px}
+      #m06-tar .m06-out{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-family:var(--f-mono);font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Test-drayv: media «tarozisi»</h4>
+    <div class="m06-tabs" role="tablist">
+      <button class="btn sm on" type="button" data-t="matn">Matn</button>
+      <button class="btn sm" type="button" data-t="rasm">Rasm</button>
+      <button class="btn sm" type="button" data-t="audio">Audio</button>
+      <button class="btn sm" type="button" data-t="video">Video</button>
+    </div>
+    <div class="m06-f"></div>
+    <div class="m06-bars"></div>
+    <div class="m06-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-tar'); if(!w) return;
+    var cur='matn', f=w.querySelector('.m06-f'), bars=w.querySelector('.m06-bars'), out=w.querySelector('.m06-out');
+    var F={
+      matn:'<label>Sahifalar soni<input type="number" min="1" max="5000" value="300" data-k="p"></label><label>Bir sahifadagi belgilar<input type="number" min="100" max="6000" value="1800" data-k="c"></label><label>Kodlash<select data-k="b"><option value="1">ASCII / lotin (≈1 bayt)</option><option value="2" selected>UTF-8 aralash (≈1–2 bayt)</option></select></label>',
+      rasm:'<label>Ruxsat<select data-k="r"><option value="1280x720">1280×720 (HD)</option><option value="1920x1080" selected>1920×1080 (Full HD)</option><option value="4000x3000">4000×3000 (12 Mp foto)</option><option value="3840x2160">3840×2160 (4K)</option></select></label><label>Rang chuqurligi<select data-k="d"><option value="8">8 bit (256 rang)</option><option value="24" selected>24 bit (16,7 mln rang)</option><option value="48">48 bit (professional)</option></select></label><label>Rasmlar soni<input type="number" min="1" max="10000" value="1" data-k="n"></label>',
+      audio:'<label>Diskretlash chastotasi<select data-k="fs"><option value="22050">22,05 kHz</option><option value="44100" selected>44,1 kHz (CD)</option><option value="48000">48 kHz (video)</option><option value="96000">96 kHz (studiya)</option></select></label><label>Razryad<select data-k="bit"><option value="16" selected>16 bit</option><option value="24">24 bit</option></select></label><label>Kanallar<select data-k="ch"><option value="1">1 (mono)</option><option value="2" selected>2 (stereo)</option></select></label><label>Davomiylik, daqiqa<input type="number" min="1" max="600" value="3" data-k="t"></label>',
+      video:'<label>Ruxsat<select data-k="r"><option value="1280x720">1280×720 (HD)</option><option value="1920x1080" selected>1920×1080 (Full HD)</option><option value="3840x2160">3840×2160 (4K UHD)</option></select></label><label>Kadrlar chastotasi<select data-k="fps"><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label><label>Davomiylik, soniya<input type="number" min="1" max="7200" value="15" data-k="t"></label>'
+    };
+    function v(k){var e=f.querySelector('[data-k="'+k+'"]');return e?e.value:null;}
+    function fmt(b){var u=['bayt','KB','MB','GB','TB'],i=0;while(b>=1024&&i<4){b/=1024;i++;}return (i?b.toFixed(b<10?2:1):Math.round(b))+' '+u[i];}
+    function calc(){
+      var raw=0, comp=0, info='', cl='', k;
+      if(cur==='matn'){var p=+v('p')||1,c=+v('c')||1,b=+v('b');raw=p*c*b;comp=raw/3;info='Hajm = sahifa × belgi × bayt = '+p+' × '+c+' × '+b;cl='ZIP / DOCX ichida (≈3 marta)';}
+      if(cur==='rasm'){var r=v('r').split('x'),d=+v('d'),n=+v('n')||1;raw=r[0]*r[1]*d/8*n;comp=raw/(d===8?4:10);info='Hajm = eni × bo‘yi × bit / 8 × soni = '+r[0]+' × '+r[1]+' × '+d+' / 8 × '+n;cl=d===8?'PNG/GIF (≈4 marta)':'JPEG, yaxshi sifat (≈10 marta)';}
+      if(cur==='audio'){var fs=+v('fs'),bit=+v('bit'),ch=+v('ch'),t=(+v('t')||1)*60;raw=fs*bit*ch*t/8;comp=(ch===1?96000:192000)/8*t;info='Hajm = fs × razryad × kanal × vaqt / 8 = '+fs+' × '+bit+' × '+ch+' × '+t+' s / 8';cl='MP3/AAC, '+(ch===1?96:192)+' kbit/s';}
+      if(cur==='video'){var r2=v('r').split('x'),fps=+v('fps'),t2=+v('t')||1;raw=r2[0]*r2[1]*3*fps*t2;var br={'1280':5e6,'1920':8e6,'3840':35e6}[r2[0]]*(fps===60?1.5:1);comp=br/8*t2;info='Hajm = eni × bo‘yi × 3 bayt × fps × vaqt = '+r2[0]+' × '+r2[1]+' × 3 × '+fps+' × '+t2+' s';cl='H.264, taxminan '+Math.round(br/1e6)+' Mbit/s';}
+      var mx=Math.max(raw,comp);
+      bars.innerHTML='<div class="m06-bar"><span>Xom (siqilmagan)</span><div class="m06-tr"><div class="m06-fill" style="width:'+(raw/mx*100)+'%;background:var(--accent-2)"></div></div></div>'+
+        '<div class="m06-bar"><span>Siqilgan</span><div class="m06-tr"><div class="m06-fill" style="width:'+Math.max(1,comp/mx*100)+'%;background:var(--accent)"></div></div></div>';
+      out.textContent=info+'\nXom hajm:      '+fmt(raw)+'\nSiqilgan:      '+fmt(comp)+'  ('+cl+')\nSiqish darajasi ≈ '+(raw/comp).toFixed(0)+' marta';
+    }
+    function tab(t){cur=t;w.querySelectorAll('.m06-tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t);});f.innerHTML=F[t];f.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});calc();}
+    w.querySelectorAll('.m06-tabs button').forEach(function(b){b.addEventListener('click',function(){tab(b.getAttribute('data-t'));});});
+    tab('matn');
+  })();
+  </script>
+  <p>Video bo‘limida 15 soniyalik Full HD klipni sinab ko‘ring: xom holatda u bir necha gigabaytni egallaydi, H.264 bilan siqilganda esa o‘n besh megabayt atrofida bo‘ladi. Hook’dagi savolning javobi shu: video — bu soniyasiga o‘nlab rasm, siqish bo‘lmaganda esa bunday fayllarni Telegram’da yuborib ham bo‘lmasdi.</p>
+
+  <div class="callout note"><span class="ct">Eslatma</span><p>Simulyatordagi siqish koeffitsiyentlari — <b>o‘rtacha, taxminiy</b> qiymatlar. Haqiqiy natija kontentga bog‘liq: harakatsiz slayd-video juda yaxshi siqiladi, yomg‘ir yoki konfetti ko‘p sahna esa yomon siqiladi. Audio va video parametrlarini 8- va 9-ma’ruzalarda batafsil o‘rganamiz.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 6.1-mavzu"><script type="application/json">
+  [{"s":"Televizordagi yangiliklar dasturi interaktiv multimediaga misol bo‘ladi.","a":false,"e":"Unda bir nechta media bor (video, ovoz, matn), lekin tomoshabin borishiga ta’sir qila olmaydi — demak, interaktiv emas."},
+   {"s":"Proyektor va kolonka — multimedia tizimining chiqarish qurilmalari.","a":true,"e":"Ular tayyor kontentni tomoshabinga ko‘rsatadi va eshittiradi."},
+   {"s":"Kodek va konteyner — bir xil narsa.","a":false,"e":"Kodek — siqish algoritmi (H.264, AAC), konteyner — oqimlarni birlashtiruvchi fayl formati (MP4, MKV)."},
+   {"s":"Siqilmagan video hajmi ruxsat, fps va davomiylikka to‘g‘ri proporsional.","a":true,"e":"Hajm = eni × bo‘yi × bayt/piksel × fps × vaqt. Istalgan ko‘paytuvchi ikki marta oshsa, hajm ham ikki marta oshadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Media bilan ishlash vositalari" data-sub="6.2-mavzu">
+  <h2>Audio, video, tasvir va animatsiya bilan ishlash vositalari tahlil qilinadi</h2>
+  <p class="lead-p">Har bir media turi uchun o‘z «asboblar qutisi» bor: uni yaratuvchi qurilma, tahrirlovchi dastur va natijani ko‘rsatuvchi qurilma. Endi to‘rtta qutini navbat bilan ochamiz.</p>
+
+  <div class="tabs">
+    <div class="tab" data-label="Audio">
+      <p><b>Yaratish:</b> mikrofon (USB — to‘g‘ridan-to‘g‘ri kompyuterga; XLR — audio interfeys orqali), audio interfeys yoki ovoz kartasi (analog signalni raqamga aylantiradi — ADC), MIDI-klaviatura, diktofon, smartfon.</p>
+      <p><b>Tahrirlash:</b> audio muharrirlar (Audacity — bepul va ochiq), raqamli audio ish stansiyalari — DAW (Digital Audio Workstation): ko‘p yo‘lakli yozuv, effektlar, miksaj. Asosiy amallar: kesish, shovqinni kamaytirish, ovoz balandligini tekislash (normalizatsiya), ekvalayzer, kompressor.</p>
+      <p><b>Chiqarish:</b> kolonkalar, naushniklar, studiya monitorlari (aniq, «bo‘yalmagan» ovoz beruvchi kolonkalar).</p>
+    </div>
+    <div class="tab" data-label="Video">
+      <p><b>Yaratish:</b> videokamera, fotoapparat (ko‘zgusiz yoki ko‘zguli), smartfon, veb-kamera, ekran yozuvchi dasturlar (OBS Studio kabi), video tutish kartasi (capture card) — o‘yin konsoli yoki kameradan HDMI signalni kompyuterga kiritadi.</p>
+      <p><b>Tahrirlash:</b> video muharrirlar — Shotcut, DaVinci Resolve, Premiere Pro, CapCut. Asosiy amallar: montaj (kesish, ulash), o‘tishlar, titrlar, rang korreksiyasi, ovozni sinxronlash, eksport (rendering).</p>
+      <p><b>Chiqarish:</b> monitor, televizor, proyektor, interaktiv panel, striming platformalari.</p>
+    </div>
+    <div class="tab" data-label="Tasvir">
+      <p><b>Yaratish:</b> fotoapparat, smartfon, skaner (5-ma’ruza), grafik planshet va pero (stilus) — rassom va dizaynerlar uchun bosimni sezuvchi «qalam».</p>
+      <p><b>Tahrirlash:</b> rastr muharrirlar (GIMP, Krita, Photoshop) — fotoga ishlov berish, retush; vektor muharrirlar (Inkscape, Illustrator, Figma) — logotip, ikonka, infografika.</p>
+      <p><b>Chiqarish:</b> monitor (ranglar aniqligi uchun kalibrlangan bo‘lishi ma’qul), printer, proyektor.</p>
+    </div>
+    <div class="tab" data-label="Animatsiya">
+      <p><b>Yaratish va tahrirlash:</b> 2D animatsiya (Krita, Toon Boom, Adobe Animate), harakatlanuvchi grafika — motion graphics (After Effects), 3D modellash va animatsiya (Blender — bepul va ochiq). Kuchli videokarta (GPU) 3D renderingni tezlashtiradi.</p>
+      <p><b>Asosiy g‘oya:</b> animator har bir kadrni chizmaydi — <b>kalit kadrlar</b> (keyframes) beriladi, oraliq kadrlarni dastur o‘zi hisoblaydi (interpolatsiya, «tweening»).</p>
+      <p><b>Chiqarish:</b> video fayl, GIF, veb-animatsiya, o‘yin.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">6.2-jadval. Media turlari: asosiy parametr va keng tarqalgan formatlar</div>
+  <table><thead><tr><th>Media</th><th>Asosiy parametrlar</th><th>Formatlar</th><th>Qayerda uchraydi</th></tr></thead><tbody>
+    <tr><td>Tasvir</td><td>ruxsat (piksel), rang chuqurligi (bit), PPI/DPI</td><td>JPEG, PNG, GIF, WebP, HEIC, SVG</td><td>foto, slayd, sayt dizayni</td></tr>
+    <tr><td>Audio</td><td>diskretlash chastotasi (kHz), razryad (bit), kanallar, bitreyt</td><td>WAV, MP3, AAC (M4A), FLAC, OGG/Opus</td><td>podkast, musiqa, ovozli xabar</td></tr>
+    <tr><td>Video</td><td>ruxsat, fps, bitreyt (Mbit/s), kodek</td><td>MP4 (H.264/H.265), MKV, MOV, WebM</td><td>Reels, video-dars, kino</td></tr>
+    <tr><td>Animatsiya</td><td>fps, kalit kadrlar, davomiylik</td><td>GIF, MP4, Lottie (JSON), SVG-animatsiya</td><td>stikerlar, ilova interfeysi, multfilm</td></tr>
+  </tbody></table></div>
+
+  <h3>Animatsiya qanday «jonlanadi»: fps tajribasi</h3>
+  <p>Ko‘zimiz tez almashayotgan rasmlarni yaxlit harakat sifatida qabul qiladi. Sekundiga kadrlar qancha ko‘p bo‘lsa, harakat shuncha ravon ko‘rinadi, lekin fayl ham shuncha og‘irlashadi. Qo‘lda chizilgan multfilmlar ko‘pincha 12 fps («har ikkinchi kadr»), kino an’anaviy ravishda 24 fps, sport translyatsiyasi va o‘yinlar 50–60 fps va undan yuqori chastotadan foydalanadi.</p>
+  <p>Quyidagi «flipbuk»da to‘p sakrashi animatsiyasi bor. Kadrlar chastotasini tanlab, <b>Ijro</b> tugmasini bosing va harakat ravonligini solishtiring. «Kalit kadrlar» rejimida faqat to‘pning eng yuqori va eng past holatlari ko‘rsatiladi — oraliq kadrlarni dastur qanday to‘ldirishini ko‘rasiz.</p>
+
+  <div class="card" id="m06-fps">
+    <style>
+      #m06-fps canvas{width:100%;height:auto;max-height:260px;border-radius:12px;background:var(--surface-2);display:block;margin-top:8px}
+      #m06-fps .m06-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      #m06-fps .m06-ctl button.on{background:var(--accent);color:var(--bg);border-color:transparent}
+      #m06-fps .m06-st{margin-top:8px;font:500 .85rem var(--f-mono);color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-ijro: Flipbuk: fps va kalit kadrlar</h4>
+    <div class="m06-ctl">
+      <span style="font-size:.85rem;color:var(--muted)">fps:</span>
+      <button class="btn sm" type="button" data-f="4">4</button>
+      <button class="btn sm on" type="button" data-f="12">12</button>
+      <button class="btn sm" type="button" data-f="24">24</button>
+      <button class="btn sm" type="button" data-f="60">60</button>
+      <label style="font-size:.85rem;display:flex;gap:6px;align-items:center"><input type="checkbox" class="m06-kk"> faqat kalit kadrlar</label>
+      <label style="font-size:.85rem;display:flex;gap:6px;align-items:center"><input type="checkbox" class="m06-iz" checked> iz (onion skin)</label>
+      <button class="btn sm primary m06-go" type="button">:ik-ijro: Ijro</button>
+    </div>
+    <canvas width="640" height="240" aria-label="Sakrayotgan to‘p animatsiyasi"></canvas>
+    <div class="m06-st">Ijro tugmasini bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-fps'); if(!w) return;
+    var cv=w.querySelector('canvas'), cx=cv.getContext('2d'), st=w.querySelector('.m06-st');
+    var fps=12, run=false, t0=0, last=-1, raf=0, trail=[];
+    function col(n){return getComputedStyle(w).getPropertyValue(n).trim()||'#888';}
+    function pos(t){ // t: 0..2 s sikl
+      var p=(t%1.2)/1.2, x=40+((t%4.8)/4.8)*560;
+      var y=200-Math.abs(Math.sin(p*Math.PI))*150; return [x,y];
+    }
+    function draw(t){
+      var kk=w.querySelector('.m06-kk').checked, iz=w.querySelector('.m06-iz').checked;
+      var tt=t;
+      if(kk){var half=0.6; tt=Math.round(t/half)*half;} else {tt=Math.floor(t*fps)/fps;}
+      var f=Math.floor(tt*1000);
+      if(f===last) return; last=f;
+      cx.clearRect(0,0,640,240);
+      cx.fillStyle=col('--line-2'); cx.fillRect(0,214,640,3);
+      var p=pos(tt);
+      if(iz){trail.push(p); if(trail.length>6) trail.shift();
+        trail.forEach(function(q,i){cx.globalAlpha=(i+1)/14;cx.beginPath();cx.arc(q[0],q[1],14,0,7);cx.fillStyle=col('--accent');cx.fill();});
+        cx.globalAlpha=1;} else trail=[];
+      cx.beginPath(); cx.arc(p[0],p[1],16,0,7); cx.fillStyle=col('--accent-2'); cx.fill();
+      st.textContent=(kk?'Kalit kadrlar rejimi: faqat 2 holat (tepa/past) — oraliq kadrlar yo‘q':'fps = '+fps+' → kadrlar orasidagi vaqt ≈ '+Math.round(1000/fps)+' ms')+'   |   kadr № '+Math.floor(t*(kk?1/0.6:fps));
+    }
+    function loop(ts){ if(!run) return; if(!t0) t0=ts; var t=(ts-t0)/1000; draw(t); if(t>9.6){stop();st.textContent+='   (to‘xtadi — yana bosing)';return;} raf=requestAnimationFrame(loop); }
+    function stop(){run=false;cancelAnimationFrame(raf);w.querySelector('.m06-go').innerHTML=':ik-ijro: Ijro';}
+    w.querySelector('.m06-go').addEventListener('click',function(){
+      if(run){stop();return;}
+      run=true;t0=0;last=-1;trail=[];this.innerHTML=':ik-pauza: To‘xtatish';raf=requestAnimationFrame(loop);
+    });
+    w.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){fps=+b.getAttribute('data-f');w.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b);});last=-1;});});
+    draw(0.3);
+  })();
+  </script>
+  <p>4 fps da to‘p «sakrab» o‘tadi, 12 fps da harakat tushunarli, lekin biroz «tishli», 24 va 60 fps da esa ravon. Shu bilan birga 60 fps video 24 fps dagiga qaraganda qariyb 2,5 barobar ko‘p kadr saqlaydi. Muhandislik doimo shunday: <b>sifat ↔ hajm ↔ narx</b> o‘rtasida muvozanat qidiriladi.</p>
+
+  <div class="w-match" data-title="Vazifa va vosita"><script type="application/json">
+  [["Podkast ovozini shovqindan tozalash","audio muharrir (masalan, Audacity)"],["Logotipni har qanday o‘lchamda tiniq saqlash","vektor muharrir (Inkscape, Figma)"],["O‘yin konsoli tasvirini kompyuterda yozib olish","video tutish kartasi (capture card)"],["Qo‘lda chizilgan illyustratsiyani darhol raqamli yaratish","grafik planshet va pero"],["3D model va uning animatsiyasini yaratish","Blender kabi 3D dastur + kuchli GPU"],["Ekrandagi dars jarayonini yozib olish","ekran yozuvchi dastur (OBS Studio)"]]
+  </script></div>
+
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Talaba sifatida boshlash uchun qimmat litsenziya shart emas: <b>Audacity, GIMP, Krita, Inkscape, Shotcut, OBS Studio, Blender</b> — bepul va ochiq dasturlar, ularning imkoniyati o‘quv va ko‘plab real loyihalar uchun yetarli. Ko‘nikma dasturdan dasturga o‘tadi: montaj mantiqi hamma joyda bir xil.</p></div>
+</section>
+
+<section class="sec" data-toc="Ta’lim va kasbda" data-sub="6.3-mavzu">
+  <h2>Multimedia texnik vositalaridan ta’lim va kasbiy faoliyatda foydalanish imkoniyatlari ko‘rib chiqiladi</h2>
+  <p class="lead-p">Multimedia — faqat ko‘ngilochar emas. Ta’limda u tushunishni tezlashtiradi, kasbda esa yangi mutaxassisliklar yaratadi: video-montajchi, motion-dizayner, ovoz rejissyori, SMM-mutaxassis, o‘yin dizayneri, ta’lim kontenti dizayneri.</p>
+
+  <h3>Ta’limda</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-talaba: Auditoriyada</h4><ul>
+      <li>Proyektor yoki interaktiv panel bilan taqdimot, video, simulyatsiya (7-ma’ruza).</li>
+      <li>Hujjat-kamera: kitob sahifasi yoki tajribani katta ekranga chiqarish.</li>
+      <li>Ovoz kuchaytirish tizimi: katta zalda har bir talaba ma’ruzachini eshitishi uchun.</li>
+      <li>Dars jarayonini yozib olib, keyinchalik takrorlash uchun platformaga joylash.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Masofaviy va aralash ta’limda</h4><ul>
+      <li>Video-darslar, ekran yozuvlari, podkastlar — istalgan vaqtda qayta ko‘rish.</li>
+      <li>LMS (Moodle kabi) dagi interaktiv testlar, H5P mashqlari, virtual laboratoriyalar.</li>
+      <li>Videokonferensiya (11-ma’ruza): onlayn dars, himoya, konsultatsiya.</li>
+      <li>AR/VR: anatomiya, muhandislik, tarixiy obidalarni «ichidan» ko‘rish.</li>
+    </ul></div>
+  </div>
+
+  <div class="callout info"><span class="ct">Nima uchun ishlaydi?</span><p>Ta’lim psixologiyasida <b>multimedia tamoyili</b> deb ataladigan kuzatuv bor: odamlar faqat so‘zdan ko‘ra <b>so‘z va mos tasvir</b> birgalikda berilganda yaxshiroq o‘rganadi. Lekin «ko‘p — har doim yaxshi» emas: ortiqcha animatsiya, fon musiqasi va ekranni to‘ldirgan matn diqqatni chalg‘itadi. Yaxshi multimedia dars — <b>kerakli</b> media, <b>kerakli</b> joyda.</p></div>
+
+  <h3>Kasbiy faoliyatda</h3>
+  <div class="table-wrap"><div class="cap">6.3-jadval. Kasblar va ularning asosiy texnik vositalari</div>
+  <table><thead><tr><th>Soha / kasb</th><th>Multimedia vazifasi</th><th>Asosiy texnik vositalar</th></tr></thead><tbody>
+    <tr><td>SMM va marketing</td><td>Reels, stories, reklama roliklari</td><td>smartfon yoki kamera, stabilizator (gimbal), petlichka mikrofon, yoritgich, CapCut / Premiere</td></tr>
+    <tr><td>Ta’lim kontenti dizayneri</td><td>video-darslar, interaktiv kurslar</td><td>ekran yozuvchi, USB mikrofon, grafik planshet, LMS, H5P</td></tr>
+    <tr><td>Video-montajchi</td><td>montaj, rang korreksiyasi</td><td>kuchli CPU/GPU li kompyuter, kalibrlangan monitor, tezkor SSD</td></tr>
+    <tr><td>Ovoz rejissyori, podkaster</td><td>yozuv, miksaj, mastering</td><td>XLR mikrofon, audio interfeys, studiya naushnigi va monitorlari, DAW</td></tr>
+    <tr><td>Arxitektor, muhandis</td><td>3D vizualizatsiya, prezentatsiya</td><td>ish stansiyasi, 3D dasturlar, proyektor yoki katta ekran, VR</td></tr>
+    <tr><td>Tibbiyot, sport</td><td>tasvir diagnostikasi, harakat tahlili</td><td>yuqori ruxsatli monitorlar, yuqori fps kameralar, maxsus dasturlar</td></tr>
+  </tbody></table></div>
+
+  <h3>Test-drayv: studiyani o‘zingiz yig‘ing</h3>
+  <p>Endi kichik kasbiy vazifa. Quyida to‘rtta buyurtma bor. Buyurtmani tanlang, «ombor»dan kerakli qurilma va dasturlarni belgilang va <b>Tekshirish</b>ni bosing. Simulyator nimalar yetishmayotganini va nimalar ortiqcha ekanini aytadi — xuddi tajribali texnik maslahatchi kabi.</p>
+
+  <div class="card" id="m06-kit">
+    <style>
+      #m06-kit .m06-sc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+      #m06-kit .m06-sc button.on{background:var(--accent);color:var(--bg);border-color:transparent}
+      #m06-kit .m06-task{padding:10px 14px;border-radius:12px;background:rgba(var(--accent-rgb),.08);border:1px dashed var(--accent);font-size:.92rem}
+      #m06-kit .m06-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:12px}
+      #m06-kit .m06-it{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:.86rem;cursor:pointer}
+      #m06-kit .m06-it.ok{border-color:var(--ok)} #m06-kit .m06-it.miss{border-color:var(--warn)} #m06-kit .m06-it.no{border-color:var(--bad)}
+      #m06-kit .m06-res{margin-top:12px;font-size:.9rem;line-height:1.5}
+    </style>
+    <h4 style="margin-top:0">:ik-quti: Studiya yig‘uvchi</h4>
+    <div class="m06-sc"></div>
+    <div class="m06-task"></div>
+    <div class="m06-items"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm primary m06-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m06-clr" type="button">✕ Tozalash</button></div>
+    <div class="m06-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-kit'); if(!w) return;
+    var I={mic:'USB mikrofon',xlr:'XLR mikrofon + audio interfeys',nau:'Yopiq naushnik',cam:'Veb-kamera (1080p)',kam:'Videokamera yoki ko‘zgusiz kamera',led:'Yoritgich (LED panel / halqa)',gim:'Stabilizator (gimbal)',pet:'Petlichka (lavalier) mikrofon',tab:'Grafik planshet',cap:'Video tutish kartasi',obs:'Ekran yozuvchi / striming dasturi (OBS)',aud:'Audio muharrir (Audacity)',vid:'Video muharrir (Shotcut, CapCut)',gpu:'Kuchli videokarta (GPU)',ble:'3D dastur (Blender)',pro:'Proyektor',kol:'Katta kolonkalar (konsert)',prn:'Lazer printer'};
+    var S={
+      pod:{n:'Podkast',t:'<b>Buyurtma:</b> talabalar kengashi haftalik audio-podkast yozmoqchi: ikki kishi suhbatlashadi, yozuv tozalanib, Telegram kanalga joylanadi.',need:['nau','aud'],any:[['mic','xlr']],bad:['pro','kol','prn','ble','gim','tab']},
+      dars:{n:'Video-dars',t:'<b>Buyurtma:</b> o‘qituvchi kompyuter ekranidagi dasturni ko‘rsatib, o‘zi ham burchakda ko‘rinib turadigan video-dars yozmoqchi.',need:['obs','vid'],any:[['cam','kam'],['mic','pet','xlr']],bad:['kol','prn','gim','pro']},
+      stream:{n:'O‘yin strimi',t:'<b>Buyurtma:</b> kibersport klubi o‘yin konsolidagi o‘yinni sharhlovchi yuzi va ovozi bilan jonli efirga uzatmoqchi.',need:['cap','obs','nau'],any:[['cam','kam'],['mic','xlr']],bad:['prn','kol','tab','pro']},
+      anim:{n:'Animatsion rolik',t:'<b>Buyurtma:</b> startap ilovasi uchun 30 soniyalik 3D animatsion reklama roligi kerak, ovoz bilan.',need:['ble','gpu','vid'],any:[['mic','xlr']],bad:['cap','prn','gim','kol']}
+    };
+    var cur='pod', sc=w.querySelector('.m06-sc'), box=w.querySelector('.m06-items'), res=w.querySelector('.m06-res');
+    Object.keys(S).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=S[k].n;b.setAttribute('data-s',k);b.addEventListener('click',function(){set(k);});sc.appendChild(b);});
+    box.innerHTML=Object.keys(I).map(function(k){return '<label class="m06-it" data-k="'+k+'"><input type="checkbox" value="'+k+'"><span>'+I[k]+'</span></label>';}).join('');
+    function set(k){cur=k;sc.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===k);});w.querySelector('.m06-task').innerHTML=S[k].t;clr();}
+    function clr(){box.querySelectorAll('input').forEach(function(c){c.checked=false;});box.querySelectorAll('.m06-it').forEach(function(d){d.className='m06-it';});res.innerHTML='';}
+    w.querySelector('.m06-clr').addEventListener('click',clr);
+    w.querySelector('.m06-chk').addEventListener('click',function(){
+      var s=S[cur], ch={}; box.querySelectorAll('input').forEach(function(c){ch[c.value]=c.checked;});
+      var miss=[], bad=[], ok=0, tot=s.need.length+s.any.length;
+      box.querySelectorAll('.m06-it').forEach(function(d){d.className='m06-it';});
+      s.need.forEach(function(k){var d=box.querySelector('[data-k="'+k+'"]');if(ch[k]){ok++;d.classList.add('ok');}else{miss.push(I[k]);d.classList.add('miss');}});
+      s.any.forEach(function(g){var hit=g.filter(function(k){return ch[k];});if(hit.length){ok++;hit.forEach(function(k){box.querySelector('[data-k="'+k+'"]').classList.add('ok');});}else{miss.push(g.map(function(k){return I[k];}).join(' yoki '));g.forEach(function(k){box.querySelector('[data-k="'+k+'"]').classList.add('miss');});}});
+      s.bad.forEach(function(k){if(ch[k]){bad.push(I[k]);box.querySelector('[data-k="'+k+'"]').classList.add('no');}});
+      var h='<b>Natija: '+ok+' / '+tot+' zarur pozitsiya</b>';
+      if(miss.length) h+='<br>:ik-ogoh: Yetishmaydi: '+miss.join('; ')+'.';
+      if(bad.length) h+='<br>:ik-xato: Bu buyurtma uchun ortiqcha (pul behuda ketadi): '+bad.join('; ')+'.';
+      if(!miss.length&&!bad.length) h+='<br>:ik-ok: A’lo! To‘plam to‘liq va ortiqcha xarajatsiz. Qolgan belgilanmagan «neytral» narsalar (yoritgich, stabilizator va h.k.) sifatni oshiradi, lekin majburiy emas.';
+      res.innerHTML=h;
+    });
+    set('pod');
+  })();
+  </script>
+
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Smartfon — cho‘ntakdagi studiya</b>Kamera, mikrofon, muharrir va tarqatish platformasi bitta qurilmada. Ko‘plab blogerlar faqat smartfon, petlichka va halqali yoritgich bilan ishlaydi.</div>
+    <div><span class="e">:ik-bino:</span><b>Muzey va ko‘rgazmalar</b>Sensorli kiosklar, audiogid, proyeksion xaritalash (projection mapping) — tarixni «jonlantirish» usullari.</div>
+    <div><span class="e">:ik-oyin:</span><b>O‘yin industriyasi</b>Grafika, ovoz, musiqa, animatsiya va interaktivlik — multimedianing eng to‘liq ko‘rinishi.</div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato fikr yoki amal</th><th>Nima uchun noto‘g‘ri</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Multimedia — bu shunchaki video»</td><td>Video — beshta komponentdan bittasi</td><td>Matn, tasvir, audio, video, animatsiya + interaktivlik</td></tr>
+    <tr><td>«.mp4 — bu kodek»</td><td>MP4 — konteyner, ichida H.264, H.265, AAC kabi oqimlar bo‘ladi</td><td>Fayl kengaytmasi konteynerni bildiradi, kodekni pleyer yoki MediaInfo kabi dastur ko‘rsatadi</td></tr>
+    <tr><td>Video-dars uchun eng qimmat kamerani olib, mikrofonni unutish</td><td>Tomoshabin xira tasvirni kechiradi, yomon ovozni esa yo‘q</td><td>Avval yaxshi mikrofon va yorug‘lik, keyin kamera</td></tr>
+    <tr><td>Slaydga ko‘p matn, avtomatik musiqa va har elementga animatsiya qo‘shish</td><td>Diqqat chalg‘iydi, asosiy g‘oya yo‘qoladi</td><td>Bir slayd — bir g‘oya; animatsiya faqat ma’no uchun</td></tr>
+    <tr><td>Bir faylni qayta-qayta JPEG/MP4 ga saqlash</td><td>Har bir yo‘qotishli siqishda sifat yana pasayadi</td><td>Ish jarayonida asl (master) faylni saqlang, siqishni oxirida bir marta qiling</td></tr>
+    <tr><td>«fps qancha ko‘p bo‘lsa, shuncha yaxshi»</td><td>Hajm va hisoblash yuki ortadi; kino uslubi 24 fps da tabiiyroq ko‘rinadi</td><td>fps ni maqsadga qarab tanlang: kino 24, video-dars 25–30, sport va o‘yin 50–60+</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Multimedia = matn + tasvir + audio + video + animatsiya; foydalanuvchi ta’sir qila olsa — interaktiv.</li>
+    <li>Tizim: apparat (kiritish → qayta ishlash → chiqarish) + dasturiy ta’minot + kontent + foydalanuvchi.</li>
+    <li>Kodek — siqish algoritmi (H.264, AAC); konteyner — fayl formati (MP4, MKV).</li>
+    <li>Siqilmagan media juda katta: siqish yo‘qotishli (JPEG, MP3, H.264) yoki yo‘qotishsiz (PNG, FLAC).</li>
+    <li>fps — ravonlik va hajm o‘rtasidagi murosa; kalit kadrlar oralig‘ini dastur to‘ldiradi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-chat:</span><b>Telegram</b>Ovozli xabar — Opus kodekli audio, «dumaloq» video — siqilgan video, stiker — animatsiya.</div>
+    <div><span class="e">:ik-kitob:</span><b>Universitet</b>Ma’ruza slaydlari, video-dars, LMS dagi interaktiv test — bitta kursda uchta multimedia vositasi.</div>
+    <div><span class="e">:ik-sumka:</span><b>Onlayn do‘kon</b>Mahsulot fotosi, 360° aylanuvchi ko‘rinish, qisqa video sharh — xaridorni ishontiruvchi multimedia.</div>
+  </div>
+  <div class="w-order" data-title="Video-dars tayyorlash tartibi" data-desc="Bosqichlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Ssenariy va slaydlarni tayyorlash","Mikrofon, kamera va yorug‘likni sozlash, sinov yozuvi","Ekran va ovozni yozib olish","Montaj: ortiqcha joylarni kesish, titrlar qo‘shish","Eksport (rendering) — MP4 / H.264","Platformaga joylash va havolani tarqatish"]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Grafik planshet — multimedia tizimining kiritish qurilmasi.","a":true,"e":"U chizilgan tasvirni kompyuterga kiritadi."},
+   {"s":"PNG — yo‘qotishli siqish formati.","a":false,"e":"PNG yo‘qotishsiz siqadi; JPEG esa yo‘qotishli."},
+   {"s":"Animatsiyada har bir kadrni qo‘lda chizish shart.","a":false,"e":"Kalit kadrlar beriladi, oraliq kadrlar interpolatsiya bilan hisoblanadi."},
+   {"s":"Video tutish kartasi tashqi manbadan (konsol, kamera) HDMI signalni kompyuterga kiritadi.","a":true,"e":"Aynan shu — capture card vazifasi."},
+   {"s":"Ta’lim videosida ovoz sifati tasvir sifatidan kamroq ahamiyatli.","a":false,"e":"Tajriba shuni ko‘rsatadiki, tomoshabin yomon ovozga tasvirga nisbatan kamroq chidaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="6-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Multimedia deganda nima tushuniladi?","o":["Axborotni matn, tasvir, audio, video va animatsiya ko‘rinishida birgalikda taqdim etish","Faqat video fayllar bilan ishlash","Bir nechta monitorni ulash","Kompyuterdagi barcha dasturlar"],"a":0,"e":"Multimedia — bir nechta media shaklining uyg‘unligi."},
+   {"q":"Interaktiv multimediaga eng to‘g‘ri misol qaysi?","o":["Javobga qarab keyingi savolni tanlaydigan onlayn test","Radio eshittirish","Kinoteatrdagi film","Bosma gazeta"],"a":0,"e":"Foydalanuvchi kontent borishiga ta’sir qiladi."},
+   {"q":"Quyidagilardan qaysi biri multimedia tizimining CHIQARISH qurilmasi?","o":["Proyektor","Mikrofon","Grafik planshet","Video tutish kartasi"],"a":0,"e":"Proyektor tasvirni tomoshabinga ko‘rsatadi; qolganlari kiritish qurilmalari."},
+   {"q":"MP4 nima?","o":["Video, audio va subtitr oqimlarini saqlovchi konteyner","Video siqish kodeki","Audio kartaning turi","Rasm formati"],"a":0,"e":"MP4 — konteyner; ichida masalan H.264 video va AAC audio bo‘ladi."},
+   {"q":"Yo‘qotishsiz (lossless) siqish formati qaysi?","o":["FLAC","MP3","JPEG","H.264"],"a":0,"e":"FLAC audio, PNG tasvir uchun yo‘qotishsiz; qolganlari yo‘qotishli."},
+   {"q":"1920×1080 ruxsatli, 24 bitli bitta siqilmagan kadr taxminan qancha joy egallaydi?","o":["≈ 6 MB","≈ 6 KB","≈ 600 MB","≈ 60 GB"],"a":0,"e":"1920 × 1080 × 3 bayt ≈ 6,2 mln bayt ≈ 5,9 MB."},
+   {"q":"Animatsiyadagi «kalit kadrlar» (keyframes) nima?","o":["Harakatning asosiy holatlari; oraliq kadrlarni dastur hisoblaydi","Videoning eng yorqin kadrlari","Faylning birinchi va oxirgi kadri","Subtitrli kadrlar"],"a":0,"e":"Oraliq kadrlarni hisoblash — interpolatsiya (tweening)."},
+   {"q":"Kino an’anaviy ravishda qanday kadrlar chastotasida suratga olinadi?","o":["24 fps","5 fps","120 fps","1000 fps"],"a":0,"e":"24 fps — kino standarti; video va o‘yinlarda ko‘pincha 30–60 fps."},
+   {"q":"Podkast yozish uchun eng zarur to‘plam qaysi?","o":["Mikrofon, naushnik va audio muharrir","Proyektor va kolonkalar","Grafik planshet va printer","Videokarta va 3D dastur"],"a":0,"e":"Podkast — audio mahsulot."},
+   {"q":"Nega ish jarayonida asl (master) faylni saqlash tavsiya etiladi?","o":["Har bir qayta yo‘qotishli siqish sifatni yana pasaytiradi","Asl fayl har doim kichikroq","Platformalar faqat asl faylni qabul qiladi","Asl faylda virus bo‘lmaydi"],"a":0,"e":"Yo‘qotishli siqish qaytarilmaydi va qayta takrorlanganda artefaktlar to‘planadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Multimedia nima va u qaysi komponentlardan iborat?</summary><p>Axborotni bir vaqtda bir necha shaklda taqdim etish texnologiyasi. Komponentlari: matn, tasvir (grafika), audio, video va animatsiya; ularni interaktivlik qatlami bog‘laydi.</p></details>
+    <details class="qa"><summary>Oddiy va interaktiv multimedianing farqi nimada?</summary><p>Interaktiv multimediada foydalanuvchi kontent borishiga ta’sir qiladi (tanlaydi, javob beradi, o‘tkazadi); oddiysida faqat tomosha qiladi.</p></details>
+    <details class="qa"><summary>Multimedia tizimining apparat qismini qanday guruhlarga ajratish mumkin?</summary><p>Kiritish (mikrofon, kamera, skaner, planshet, capture card), qayta ishlash va saqlash (CPU, GPU, RAM, SSD, ovoz kartasi), chiqarish (monitor, proyektor, kolonka, naushnik, VR).</p></details>
+    <details class="qa"><summary>Kodek va konteynerning farqini misol bilan tushuntiring.</summary><p>Kodek — siqish algoritmi (H.264 video, AAC audio), konteyner — ularni bitta faylga joylovchi format (MP4). Bitta MP4 ichida turli kodeklar bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>Nima uchun media fayllar siqiladi? Siqishning qanday turlari bor?</summary><p>Siqilmagan media juda katta (Full HD videoning bir soniyasi yuz megabaytdan ortiq). Yo‘qotishsiz siqish (PNG, FLAC, ZIP) asl ma’lumotni to‘liq tiklaydi, yo‘qotishli (JPEG, MP3, H.264) sezilmaydigan tafsilotlarni olib tashlab, ancha kuchli siqadi.</p></details>
+    <details class="qa"><summary>Audio bilan ishlash uchun qanday texnik va dasturiy vositalar kerak?</summary><p>Mikrofon (USB yoki XLR + audio interfeys), naushnik yoki studiya monitorlari, audio muharrir yoki DAW (Audacity va boshqalar).</p></details>
+    <details class="qa"><summary>fps nima va u animatsiyaga qanday ta’sir qiladi?</summary><p>Soniyadagi kadrlar soni. fps oshgani sari harakat ravonlashadi, lekin hajm va hisoblash yuki ham oshadi.</p></details>
+    <details class="qa"><summary>Rastr va vektor grafikaning farqi nimada?</summary><p>Rastr — piksellar to‘ri (foto), kattalashtirilsa «donador» bo‘ladi; vektor — geometrik formulalar (logotip), istalgan o‘lchamda tiniq qoladi.</p></details>
+    <details class="qa"><summary>Ta’limda multimedia vositalaridan foydalanishga 4 ta misol keltiring.</summary><p>Proyektor/interaktiv panelda taqdimot, video-darslar va ekran yozuvlari, LMS dagi interaktiv testlar, AR/VR simulyatsiyalar, videokonferensiya orqali onlayn dars.</p></details>
+    <details class="qa"><summary>Multimedia sohasidagi qaysi kasblarni bilasiz va ular qanday vositalardan foydalanadi?</summary><p>Video-montajchi (kuchli kompyuter, kalibrlangan monitor), SMM-mutaxassis (smartfon, gimbal, yoritgich), ovoz rejissyori (XLR mikrofon, audio interfeys, DAW), motion-dizayner, ta’lim kontenti dizayneri.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Multimedia texnik vositalari va zamonaviy ta’lim muhitida ulardan foydalanish»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>Universitetingizdagi bitta auditoriya yoki o‘quv xonasini kuzating: undagi multimedia vositalarini (kiritish, qayta ishlash, chiqarish) jadvalga yozing va ularning holatini baholang.</li>
+    <li>Quyidagi individual variant bo‘yicha multimedia vositalari to‘plamini loyihalang: har bir qurilma va dastur uchun <b>vazifasi, asosiy texnik parametri</b> va nima uchun tanlanganini yozing (narxlarni do‘kon saytlaridan o‘zingiz aniqlang, manbasini ko‘rsating).</li>
+    <li>Shu to‘plam yordamida 1–2 daqiqalik qisqa multimedia mahsulot (video, podkast yoki interaktiv slayd) tayyorlang va natijani Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Maktab o‘qituvchisi uchun video-dars yozish to‘plami (ekran + yuz + ovoz).","Talabalar kengashining haftalik podkasti uchun audio-studiya to‘plami.","Kichik onlayn do‘kon uchun mahsulot fotosuratlari va qisqa video sharhlar studiyasi.","Kibersport klubi uchun o‘yin striming to‘plami (konsol + sharhlovchi).","Kafedra uchun «Ochiq eshiklar kuni» taqdimotini namoyish qilish to‘plami.","Tibbiyot kolleji anatomiya darsi uchun 3D va VR asosidagi multimedia to‘plami.","Mahalla tadbirlarini yoritadigan Telegram kanal uchun mobil reportaj to‘plami.","Til o‘rgatish markazi uchun interaktiv dars (audio + video + test) to‘plami.","Animatsion stikerlar va qisqa 2D multfilmlar yaratish to‘plami.","Muzey zali uchun sensorli kiosk va audiogid tizimi.","Masofaviy ta’limdagi talaba uchun uydagi minimal o‘quv-multimedia to‘plami.","Universitet ichki televideniyesi uchun yangiliklar yozish studiyasi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>To‘plam vazifaga to‘liq mos, ortiqcha va yetishmovchi pozitsiyalar yo‘q</td><td>2</td></tr>
+    <tr><td>Har bir qurilma/dastur uchun vazifasi va asosiy texnik parametri to‘g‘ri ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Auditoriya kuzatuvi jadvali to‘ldirilgan</td><td>1</td></tr>
+    <tr><td>Namuna multimedia mahsulot tayyorlangan va yuborilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Multimedia</b>Matn, tasvir, audio, video va animatsiyaning uyg‘unligi; interaktivlik ularni bog‘laydi.</div>
+    <div><b>Tizim tarkibi</b>Apparat (kiritish → qayta ishlash → chiqarish), dasturiy ta’minot, kontent va foydalanuvchi.</div>
+    <div><b>Kodek va konteyner</b>H.264/AAC — kodek, MP4/MKV — konteyner. Ularni adashtirmang.</div>
+    <div><b>Siqish</b>Siqilmagan media juda katta; yo‘qotishli va yo‘qotishsiz siqish hajmni bir necha o‘n marta kamaytiradi.</div>
+    <div><b>Asboblar qutisi</b>Har bir media turining o‘z yaratish, tahrirlash va chiqarish vositalari bor.</div>
+    <div><b>fps va kalit kadr</b>Ravonlik fps ga bog‘liq; oraliq kadrlarni dastur interpolatsiya bilan hisoblaydi.</div>
+    <div><b>Ta’lim va kasb</b>Kerakli media, kerakli joyda; yangi kasblar — montajchi, SMM, ovoz rejissyori, ta’lim kontenti dizayneri.</div>
+    <div><b>Keyingi qadam</b>7-ma’ruzada kontentni katta ekranga chiqaruvchi proyektor va interaktiv doskalarni o‘rganamiz.</div>
+  </div>
+</section>

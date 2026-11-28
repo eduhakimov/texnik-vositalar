@@ -1,0 +1,526 @@
+<!--meta
+{
+  "lead": "Yangi smartfon qutisini ochganingizni eslang: plyonkani yulasiz, qurilmani qo‘lga olasiz va birinchi navbatda «ichida nima bor?» deb sozlamalarga kirasiz. Bu kurs — xuddi shunday <b>unboxing va test-drayv</b>: har darsda bitta guruh texnik vositalarni «qutidan chiqaramiz», texnik ko‘rsatkichlarini o‘qiymiz va simulyatorda sinab ko‘ramiz. Birinchi darsda <b>zamonaviy texnik vosita</b> nima ekanini, ular qanday turlarga bo‘linishini, qanday yo‘lni bosib o‘tganini va eng muhimi — ularni raqamlarga qarab qanday to‘g‘ri tanlashni o‘rganasiz.",
+  "goals": [
+    "«zamonaviy texnik vosita» tushunchasiga aniq ta’rif bera olasiz va uni oddiy asbob-uskunadan farqlay olasiz",
+    "texnik vositalarni vazifasiga ko‘ra (kompyuter, multimedia, ofis, mobil, raqamli va aloqa) tasniflay olasiz",
+    "kompyuter, ofis, multimedia va mobil vositalarning asosiy rivojlanish bosqichlarini ketma-ket aytib bera olasiz",
+    "miniatyurizatsiya, konvergensiya, simsizlik, «aqlli» qurilmalar kabi zamonaviy tendensiyalarni misollar bilan tushuntira olasiz",
+    "qurilmaning texnik ko‘rsatkichlari (spetsifikatsiya) jadvalini o‘qiy olasiz va funksional imkoniyatlardan farqlay olasiz",
+    "vaznli mezonlar usuli bilan bir nechta qurilmani solishtirib, vazifaga eng mosini asoslab tanlay olasiz"
+  ],
+  "z": "Qutidan chiqaramiz!",
+  "pyto": "Salom! Men ▣ — Gadjet studiyasining test-drayveriman. Har darsda yangi «quti» ochamiz: ichidan nima chiqsa — o‘lchaymiz, ulab ko‘ramiz, sinaymiz. Simulyatorlardagi tugmalarni bemalol bosing — hech narsa buzilmaydi, aksincha, hamma narsani shu yo‘l bilan o‘rganasiz."
+}
+-->
+<style>
+  .m01-svg text{font-family:var(--f-body)}
+  .m01-svg .t{fill:var(--text)} .m01-svg .m{fill:var(--muted)}
+  .m01-svg .ln{stroke:var(--line-2)}
+</style>
+<div class="hook"><b class="q">Nega bir xil narxdagi ikki noutbukdan biri «uchadi», ikkinchisi «qotadi»?</b><p>Do‘konda yonma-yon ikki noutbuk turibdi: korpusi bir xil chiroyli, narxi deyarli teng. Sotuvchi «ikkalasi ham zo‘r» deydi. Lekin biri video montajni bemalol tortadi, ikkinchisi esa Premiere’ni ochishda «o‘ylanib» qoladi. Farq qutida emas — <b>texnik ko‘rsatkichlar</b> jadvalida. Bu darsdan so‘ng siz o‘sha jadvalni o‘qiy oladigan, qurilmani reklamaga emas, <b>raqamlar va vazifaga</b> qarab tanlaydigan mutaxassisga aylanishni boshlaysiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Texnik vosita (technical device)","d":"Axborotni yig‘ish, qayta ishlash, saqlash, uzatish yoki taqdim etish uchun mo‘ljallangan apparat qurilma (kompyuter, printer, proyektor, smartfon, kamera va h.k.)."},
+   {"t":"Apparat ta’minot (hardware)","d":"Qurilmaning «qo‘l bilan ushlasa bo‘ladigan» fizik qismi: korpus, platalar, mikrosxemalar, ekran, kabellar."},
+   {"t":"Dasturiy ta’minot (software)","d":"Apparatni boshqaradigan dasturlar: mikrodastur (firmware), drayver, operatsion tizim, ilovalar."},
+   {"t":"Periferik qurilma (peripheral)","d":"Kompyuterning asosiy blokiga tashqaridan ulanadigan qurilma: klaviatura, sichqoncha, printer, skaner, veb-kamera."},
+   {"t":"Texnik ko‘rsatkich (specification)","d":"Qurilmaning o‘lchanadigan parametri: chastota (GGs), hajm (GB), ruxsat (piksel), tezlik (Mbit/s), quvvat (Vt), massa (kg)."},
+   {"t":"Funksional imkoniyat (feature)","d":"Qurilma nima qila olishi: «ikki tomonlama chop etadi», «4K video yozadi», «Wi-Fi orqali ulanadi»."},
+   {"t":"Miniatyurizatsiya","d":"Qurilma va uning elementlari kichrayib, bir xil hajmda ko‘proq imkoniyat joylashishi tendensiyasi."},
+   {"t":"Konvergensiya (convergence)","d":"Bir nechta qurilma vazifasining bitta qurilmada birlashishi: smartfon = telefon + kamera + pleer + navigator + kompyuter."},
+   {"t":"Narsalar Interneti (IoT)","d":"Datchik va kontrollerli kundalik buyumlarning (lampochka, hisoblagich, kamera, konditsioner) tarmoqqa ulanib, ma’lumot almashishi."},
+   {"t":"Egalik qilishning umumiy qiymati (TCO)","d":"Qurilmaning xarid narxi + butun xizmat muddatidagi sarf-xarajatlar (elektr, kartrij, ta’mir, dasturlar) yig‘indisi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tushuncha va turlari" data-sub="1.1-mavzu">
+  <h2>Zamonaviy texnik vositalar tushunchasi, ularning asosiy turlari va vazifalari o‘rganiladi</h2>
+  <p class="lead-p">Bir kunlik hayotingizni «qurilmalar ro‘yxati» sifatida yozib chiqing: ertalab smartfon budilnigi, metroda kontaktsiz karta va turniket, auditoriyada proyektor va interaktiv panel, dekanatda printer, kechqurun noutbukda Zoom va quloqchin. O‘nlab qurilma — va ularning har biri axborot bilan ishlaydi. Aynan shu umumiy belgi ularni bitta guruhga — <b>texnik vositalar</b>ga birlashtiradi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Zamonaviy texnik vositalar</strong> — axborotni <b>kiritish, qayta ishlash, saqlash, uzatish va taqdim etish</b> uchun mo‘ljallangan, raqamli texnologiyalarga asoslangan, odatda dasturiy boshqariladigan va boshqa qurilmalar yoki tarmoq bilan o‘zaro ishlay oladigan apparat qurilmalar va ularning majmualari.</p></div>
+
+  <p>Ta’rifdagi uchta kalit so‘zga e’tibor bering. <b>«Axborot»</b> — bolg‘a yoki dazmol texnik buyum, lekin axborot vositasi emas. <b>«Raqamli va dasturiy boshqariladigan»</b> — zamonaviy printerning ham ichida mikroprotsessor va mikrodastur (firmware) bor; uni yangilash mumkin. <b>«O‘zaro ishlay oladigan»</b> — bugungi qurilma yolg‘iz ishlamaydi: printer Wi-Fi’ga, proyektor noutbukka, soat telefonga ulanadi.</p>
+
+  <h3>Har qanday texnik vositaning beshta vazifasi</h3>
+  <p>Qurilma qanchalik murakkab bo‘lmasin, u axborot bilan quyidagi besh ishdan bir yoki bir nechtasini bajaradi. Bu — kursning «kaliti»: har yangi qurilmani o‘rganishda avval «u qaysi vazifani bajaradi?» deb so‘raymiz.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-klaviatura:</div><h4>Kiritish</h4><p>Axborotni tashqi dunyodan raqamli ko‘rinishga o‘tkazish: klaviatura, sichqoncha, skaner, mikrofon, kamera, sensorli ekran, datchiklar.</p></div>
+    <div class="feature"><div class="ic">:ik-miya:</div><h4>Qayta ishlash</h4><p>Hisoblash va boshqarish: protsessor (CPU), grafik protsessor (GPU), mikrokontroller, sun’iy intellekt tezlatkichi (NPU).</p></div>
+    <div class="feature"><div class="ic">:ik-saqlash:</div><h4>Saqlash</h4><p>Ma’lumotni vaqtincha yoki doimiy saqlash: operativ xotira, SSD, HDD, fleshka, xotira kartasi, bulut serverlari.</p></div>
+    <div class="feature"><div class="ic">:ik-wifi:</div><h4>Uzatish</h4><p>Ma’lumotni bir qurilmadan boshqasiga yetkazish: USB, HDMI, Ethernet, Wi-Fi, Bluetooth, NFC, mobil aloqa.</p></div>
+    <div class="feature"><div class="ic">:ik-koz:</div><h4>Taqdim etish (chiqarish)</h4><p>Natijani inson uchun qulay shaklga keltirish: monitor, proyektor, printer, karnay, quloqchin, vibratsiya.</p></div>
+    <div class="feature"><div class="ic">:ik-sozlama:</div><h4>Boshqarish</h4><p>Boshqa jarayon va qurilmalarni boshqarish: aqlli uy kontrolleri, sanoat kontrollerlari, pult, robot.</p></div>
+  </div>
+
+  <h3>Texnik vositalarning asosiy turlari</h3>
+  <p>Fan dasturi texnik vositalarni beshta katta guruhga bo‘lib o‘rganadi. Chegaralar qat’iy emas: bitta qurilma bir nechta guruhga kirishi mumkin (smartfon ham mobil, ham multimedia, ham aloqa vositasi). Shuning uchun tasnif qurilmaning <b>asosiy vazifasiga</b> qarab qilinadi.</p>
+
+  <figure class="fig">
+    <svg class="m01-svg" viewBox="0 0 720 270" role="img" aria-label="Texnik vositalar tasnifi">
+      <g stroke-width="2" fill="none">
+        <path class="ln" d="M360 62 L360 92 M90 92 L630 92 M90 92 L90 112 M225 92 L225 112 M360 92 L360 112 M495 92 L495 112 M630 92 L630 112"/>
+      </g>
+      <g font-size="13" text-anchor="middle">
+        <rect x="230" y="18" width="260" height="44" rx="12" fill="rgba(109,40,217,.12)" stroke="#7C3AED" stroke-width="2"/>
+        <text class="t" x="360" y="45" font-weight="700">Zamonaviy texnik vositalar</text>
+        <rect x="30" y="112" width="120" height="40" rx="10" fill="rgba(2,132,199,.12)" stroke="#0284C7"/><text class="t" x="90" y="137">Kompyuter</text>
+        <rect x="165" y="112" width="120" height="40" rx="10" fill="rgba(234,88,12,.12)" stroke="#EA580C"/><text class="t" x="225" y="137">Multimedia</text>
+        <rect x="300" y="112" width="120" height="40" rx="10" fill="rgba(5,150,105,.12)" stroke="#059669"/><text class="t" x="360" y="137">Ofis</text>
+        <rect x="435" y="112" width="120" height="40" rx="10" fill="rgba(219,39,119,.12)" stroke="#DB2777"/><text class="t" x="495" y="137">Mobil</text>
+        <rect x="570" y="112" width="120" height="40" rx="10" fill="rgba(202,138,4,.14)" stroke="#CA8A04"/><text class="t" x="630" y="137">Raqamli / aloqa</text>
+        <g class="m" font-size="11">
+          <text x="90" y="175">PK, noutbuk</text><text x="90" y="191">monoblok, server</text><text x="90" y="207">ish stansiyasi</text><text x="90" y="223">komponentlar</text>
+          <text x="225" y="175">proyektor, panel</text><text x="225" y="191">kamera, mikrofon</text><text x="225" y="207">akustika</text><text x="225" y="223">VR/AR</text>
+          <text x="360" y="175">printer, skaner</text><text x="360" y="191">MFP, kserokopiya</text><text x="360" y="207">laminator</text><text x="360" y="223">shredder</text>
+          <text x="495" y="175">smartfon</text><text x="495" y="191">planshet</text><text x="495" y="207">aqlli soat</text><text x="495" y="223">powerbank</text>
+          <text x="630" y="175">router, Wi-Fi</text><text x="630" y="191">IP-kamera</text><text x="630" y="207">IoT datchiklar</text><text x="630" y="223">POS-terminal</text>
+        </g>
+        <text class="m" x="360" y="258" font-size="11.5">Tasnif asosiy vazifa bo‘yicha: bitta qurilma bir nechta guruhga kirishi mumkin</text>
+      </g>
+    </svg>
+    <figcaption><b>1.1-rasm.</b> Zamonaviy texnik vositalarning vazifasiga ko‘ra tasnifi (fan dasturidagi guruhlar)</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">1.1-jadval. Texnik vosita guruhlari, vazifalari va kursdagi o‘rni</div>
+  <table><thead><tr><th>Guruh</th><th>Asosiy vazifasi</th><th>Misollar</th><th>Kursda batafsil</th></tr></thead><tbody>
+    <tr><td><b>Kompyuter vositalari</b></td><td>axborotni qayta ishlash va saqlash</td><td>stol kompyuteri, noutbuk, monoblok, server, komponentlar</td><td>2–4-ma’ruzalar</td></tr>
+    <tr><td><b>Ofis vositalari</b></td><td>hujjatlarni chop etish, nusxalash, raqamlashtirish</td><td>printer, skaner, MFP, laminator, hujjat kamerasi</td><td>5-ma’ruza</td></tr>
+    <tr><td><b>Multimedia vositalari</b></td><td>tasvir, ovoz va videoni yaratish va namoyish qilish</td><td>proyektor, interaktiv doska, kamera, mikrofon, akustika</td><td>6–9-ma’ruzalar</td></tr>
+    <tr><td><b>Aloqa va tarmoq vositalari</b></td><td>ma’lumotni masofaga uzatish</td><td>Wi-Fi router, Bluetooth adapter, videokonferensiya tizimi</td><td>10–11-ma’ruzalar</td></tr>
+    <tr><td><b>Mobil va portativ vositalar</b></td><td>istalgan joyda ishlash, doimiy aloqa</td><td>smartfon, planshet, noutbuk, aqlli soat</td><td>12-ma’ruza</td></tr>
+    <tr><td><b>Raqamli «aqlli» qurilmalar</b></td><td>avtomatik o‘lchash va boshqarish</td><td>IoT datchiklar, aqlli hisoblagich, IP-kamera, aqlli lampa</td><td>10, 15-ma’ruzalar</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Yana bir tasnif</span><p>Texnik vositalarni boshqa belgilar bo‘yicha ham guruhlash mumkin: <b>foydalanish joyi</b> (statsionar / portativ / taqiladigan), <b>foydalanuvchilar soni</b> (shaxsiy / jamoaviy, masalan, auditoriya proyektori), <b>signal turi</b> (raqamli / analog — masalan, VGA analog, HDMI raqamli) va <b>ulanish usuli</b> (simli / simsiz). Mutaxassis qurilmaga bir vaqtda bir necha «ko‘z» bilan qaraydi.</p></div>
+
+  <h3>Simulyator: «Unboxing stoli» — qurilmalarni javonlarga joylang</h3>
+  <p>Gadjet studiyasiga 12 ta quti keldi. Har bir qurilmani uning <b>asosiy vazifasi</b>ga mos javonga qo‘ying (ro‘yxatdan tanlang), so‘ng «Tekshirish»ni bosing. Noto‘g‘ri javob ostida qisqa izoh chiqadi.</p>
+
+  <div class="card" id="m01-sort">
+    <style>
+      #m01-sort .m01-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+      #m01-sort .m01-it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);transition:border-color .2s,background .2s}
+      #m01-sort .m01-it b{display:block;margin-bottom:6px}
+      #m01-sort select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit;font-size:.9rem}
+      #m01-sort .m01-it.ok{border-color:var(--ok);background:rgba(5,150,105,.08)}
+      #m01-sort .m01-it.no{border-color:var(--bad);background:rgba(220,38,38,.07)}
+      #m01-sort .m01-why{font-size:.82rem;color:var(--muted);margin-top:6px;display:none}
+      #m01-sort .m01-it.no .m01-why{display:block}
+      #m01-sort .row{display:flex;flex-wrap:wrap;gap:6px}
+      #m01-sort .m01-res{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--surface-2);min-height:22px}
+    </style>
+    <h4 style="margin-top:0">:ik-quti: 12 ta quti — 5 ta javon</h4>
+    <div class="m01-grid"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn sm primary m01-chk" type="button">:ik-tekshir: Tekshirish</button>
+      <button class="btn sm m01-rst" type="button">:ik-takror: Qaytadan</button>
+    </div>
+    <div class="m01-res">Har bir qurilma uchun javonni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-sort'); if(!w) return;
+    var K=['Kompyuter','Ofis','Multimedia','Mobil','Aloqa / IoT'];
+    var D=[
+      ['Monoblok (hamma qismi monitor ichida)',0,'Monoblok — kompyuter tizimi: protsessor, xotira, disk ekran korpusiga joylangan.'],
+      ['Lazerli MFP (printer + skaner + nusxa)',1,'Hujjatlar bilan ishlaydigan ofis qurilmasi.'],
+      ['Auditoriya proyektori',2,'Tasvirni katta ekranga chiqaradi — multimedia (namoyish) vositasi.'],
+      ['Aqlli soat',3,'Taqiladigan portativ qurilma — mobil vositalar guruhi.'],
+      ['Wi-Fi router',4,'Qurilmalarni tarmoqqa ulaydi — aloqa vositasi.'],
+      ['Hujjat skaneri (avtomatik uzatgichli)',1,'Qog‘oz hujjatni raqamlashtiradi — ofis vositasi.'],
+      ['USB-kondensator mikrofon',2,'Ovozni yozish uchun — multimedia (audio) vositasi.'],
+      ['Ish stansiyasi (3D va montaj uchun)',0,'Kuchli kompyuter tizimi — kompyuter vositalari.'],
+      ['Planshet',3,'Batareyali, ixcham, sensorli — mobil vosita.'],
+      ['Aqlli elektr hisoblagich',4,'O‘lchaydi va ma’lumotni tarmoq orqali yuboradi — IoT qurilma.'],
+      ['Laminator',1,'Hujjatni plyonka bilan qoplaydi — ofis jihozi.'],
+      ['Interaktiv panel',2,'Teginishni sezuvchi katta displey — multimedia/ta’lim vositasi.']
+    ];
+    var g=w.querySelector('.m01-grid');
+    D.forEach(function(d,i){
+      var c=document.createElement('div'); c.className='m01-it';
+      var o='<option value="-1">— javonni tanlang —</option>'+K.map(function(k,j){return '<option value="'+j+'">'+k+'</option>';}).join('');
+      c.innerHTML='<b>'+(i+1)+'. '+d[0]+'</b><select aria-label="'+d[0]+' guruhi">'+o+'</select><div class="m01-why"></div>';
+      g.appendChild(c);
+    });
+    var res=w.querySelector('.m01-res');
+    w.querySelector('.m01-chk').addEventListener('click',function(){
+      var ok=0, bo=0;
+      [].forEach.call(g.children,function(c,i){
+        var v=+c.querySelector('select').value; c.classList.remove('ok','no');
+        if(v<0){ bo++; return; }
+        if(v===D[i][1]){ ok++; c.classList.add('ok'); }
+        else { c.classList.add('no'); c.querySelector('.m01-why').textContent='To‘g‘ri javon: '+K[D[i][1]]+'. '+D[i][2]; }
+      });
+      if(bo) res.innerHTML=':ik-ogoh: Hali '+bo+' ta quti joylanmagan. To‘g‘ri: '+ok+' / '+D.length;
+      else if(ok===D.length) res.innerHTML=':ik-kubok: Ajoyib! 12 / 12 — barcha qurilmalar o‘z javonida. <span class="xp">+20 XP</span>';
+      else res.innerHTML=':ik-info: Natija: <b>'+ok+' / '+D.length+'</b>. Qizil kartalardagi izohlarni o‘qing va qayta urinib ko‘ring.';
+    });
+    w.querySelector('.m01-rst').addEventListener('click',function(){
+      [].forEach.call(g.children,function(c){ c.classList.remove('ok','no'); c.querySelector('select').value='-1'; });
+      res.textContent='Har bir qurilma uchun javonni tanlang.';
+    });
+  })();
+  </script>
+
+  <h3>Texnik vosita «qatlamlari»: apparat, mikrodastur, drayver, ilova</h3>
+  <p>Zamonaviy qurilmani faqat «temir» deb bo‘lmaydi. Masalan, Wi-Fi printer to‘rt qatlamdan iborat: <b>apparat</b> (mexanizm, plata, lazer bloki), <b>mikrodastur</b> (printerning o‘z ichki dasturi — firmware), kompyuterdagi <b>drayver</b> (OT bilan printer orasidagi «tarjimon») va <b>ilova</b> (Word, brauzer yoki telefondagi chop etish ilovasi). Qurilma ishlamasa, nosozlik shu to‘rt qatlamning qaysi birida ekanini aniqlash — diagnostikaning birinchi qadami (13-ma’ruzada batafsil).</p>
+  <div class="w-match" data-title="Qatlam va misol"><script type="application/json">
+  [["Apparat (hardware)","printerning baraban bloki va qog‘oz uzatish roliklari"],["Mikrodastur (firmware)","printer ichidagi, ishlab chiqaruvchi yangilaydigan boshqaruv dasturi"],["Drayver (driver)","Windows’ga printer bilan «gaplashishni» o‘rgatuvchi dastur"],["Ilova (application)","«Chop etish» tugmasi bosilgan matn muharriri"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.1-mavzu"><script type="application/json">
+  [{"s":"Elektr choynak — axborot texnik vositasi.","a":false,"e":"Choynak texnik buyum, lekin axborotni kiritmaydi, qayta ishlamaydi, saqlamaydi va uzatmaydi (agar u «aqlli» IoT choynak bo‘lmasa)."},
+   {"s":"Bitta qurilma bir vaqtda bir necha guruhga kirishi mumkin.","a":true,"e":"Smartfon — mobil, multimedia va aloqa vositasi. Tasnif asosiy vazifa bo‘yicha qilinadi."},
+   {"s":"Zamonaviy printerda ham o‘z ichki dasturi (firmware) bo‘ladi.","a":true,"e":"Printer, router, monitor, hatto sichqonchada ham mikrokontroller va mikrodastur bor."},
+   {"s":"Monitor kiritish qurilmasi hisoblanadi.","a":false,"e":"Oddiy monitor — chiqarish (taqdim etish) qurilmasi. Sensorli monitor esa kiritish-chiqarish qurilmasi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Rivojlanish va tendensiyalar" data-sub="1.2-mavzu">
+  <h2>Kompyuter, multimedia, ofis, mobil va raqamli texnik vositalarning rivojlanish bosqichlari hamda zamonaviy tendensiyalari yoritiladi</h2>
+  <p class="lead-p">Bobongiz ishlagan idoradagi yozuv mashinkasi, otangiz yoshligidagi «diaproyektor» va siz cho‘ntagingizda olib yurgan smartfon — bitta uzun evolyutsiya zanjirining halqalari. Bu zanjirni bilish faqat tarix uchun emas: qaysi texnologiya qaysi muammoni yechgani ma’lum bo‘lsa, keyingisini taxmin qilish oson bo‘ladi.</p>
+
+  <h3>Kompyuter texnikasining avlodlari</h3>
+  <p>Kompyuterlar rivojlanishi odatda <b>element bazasi</b> (qurilma nimadan yasalgani) bo‘yicha avlodlarga bo‘linadi. Har bir yangi element bazasi qurilmani <b>kichikroq, tezroq, arzonroq va ishonchliroq</b> qildi.</p>
+  <div class="table-wrap"><div class="cap">1.2-jadval. Kompyuter avlodlari (yillar taxminiy, manbalarda biroz farq qiladi)</div>
+  <table><thead><tr><th>Avlod</th><th>Davr</th><th>Element bazasi</th><th>Xususiyati</th></tr></thead><tbody>
+    <tr><td>0</td><td>XIX asr – 1940-yillar</td><td>mexanik va elektromexanik (rele)</td><td>arifmometrlar, hisoblash mashinalari; sekin, katta</td></tr>
+    <tr><td>I</td><td>1940–1950-yillar</td><td>elektron lampalar</td><td>xona kattaligidagi EHM (masalan, ENIAC), ko‘p elektr iste’moli, tez-tez ishdan chiqish</td></tr>
+    <tr><td>II</td><td>1950–1960-yillar</td><td>tranzistorlar (1947-yilda ixtiro qilingan)</td><td>kichikroq, ishonchliroq; dasturlash tillari paydo bo‘ldi</td></tr>
+    <tr><td>III</td><td>1960–1970-yillar</td><td>integral mikrosxemalar (IMS)</td><td>bir kristallda ko‘plab tranzistor; operatsion tizimlar, ko‘p foydalanuvchili rejim</td></tr>
+    <tr><td>IV</td><td>1970-yillardan</td><td>katta va o‘ta katta IMS, mikroprotsessor</td><td>shaxsiy kompyuter (PK), keyin noutbuk, smartfon</td></tr>
+    <tr><td>Bugun</td><td>2010-yillardan</td><td>ko‘p yadroli «tizim-kristallda» (SoC), GPU, NPU</td><td>parallel hisoblash, sun’iy intellekt, bulut, IoT</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Intel asoschilaridan biri Gordon Mur 1965-yilda mikrosxemadagi tranzistorlar soni muntazam ravishda (keyinroq u «taxminan har ikki yilda») ikki baravar ortadi, deb taxmin qilgan. Bu kuzatuv <b>Mur qonuni</b> deb ataladi. U fizika qonuni emas, sanoat tendensiyasi; so‘nggi yillarda o‘sish sekinlashgani haqida ko‘p yoziladi, shuning uchun ishlab chiqaruvchilar endi ko‘proq <b>yadrolar soni, maxsus bloklar (GPU, NPU) va energiya tejamkorligi</b> hisobiga oldinga yurmoqda.</p></div>
+
+  <h3>Interaktiv vaqt chizig‘i: to‘rt yo‘nalish — bitta tarix</h3>
+  <p>Davrni tanlang, so‘ng yuqoridagi tugmalar bilan yo‘nalishni almashtiring: o‘sha davrda kompyuter, ofis, multimedia va mobil vositalar qanday bo‘lganini ko‘rasiz. Pastdagi «trend o‘lchagich» qurilmalar qanday o‘zgarganini sifat jihatdan ko‘rsatadi.</p>
+
+  <div class="card" id="m01-tl">
+    <style>
+      #m01-tl .m01-cats,#m01-tl .m01-eras{display:flex;flex-wrap:wrap;gap:6px}
+      #m01-tl .m01-eras{margin-top:10px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+      #m01-tl .m01-b{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;font:600 .85rem var(--f-body);cursor:pointer;white-space:nowrap}
+      #m01-tl .m01-b.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #m01-tl .m01-rail{position:relative;height:6px;border-radius:4px;background:var(--line);margin:12px 0 4px}
+      #m01-tl .m01-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+      #m01-tl .m01-card{margin-top:10px;padding:14px;border-radius:14px;background:var(--surface-2);border-left:4px solid var(--accent-2)}
+      #m01-tl .m01-card h4{margin:0 0 4px}
+      #m01-tl .m01-yr{font:700 .85rem var(--f-mono);color:var(--accent-2)}
+      #m01-tl .m01-meter{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;align-items:center;margin-top:12px;font-size:.88rem}
+      #m01-tl .m01-mb{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+      #m01-tl .m01-mb i{display:block;height:100%;background:var(--accent);transition:width .4s}
+      @media (max-width:560px){#m01-tl .m01-meter{grid-template-columns:1fr}}
+    </style>
+    <h4 style="margin-top:0">:ik-soat: Texnik vositalar evolyutsiyasi</h4>
+    <div class="m01-cats"></div>
+    <div class="m01-eras"></div>
+    <div class="m01-rail"><div class="m01-fill"></div></div>
+    <div class="m01-card"><span class="m01-yr"></span><h4 class="m01-h"></h4><p class="m01-d" style="margin:.3rem 0 0"></p><p class="m01-tr" style="margin:.5rem 0 0;font-size:.9rem;color:var(--muted)"></p></div>
+    <div class="m01-meter"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-tl'); if(!w) return;
+    var C=['Kompyuter','Ofis','Multimedia','Mobil va aloqa'];
+    var E=[
+      {y:'1940–1950-yillar',n:'Lampalar davri',m:[1,1,1,1],d:['Elektron lampali EHM butun xonani egallaydi, minglab lampa va katta elektr iste’moli. Dastur perfokarta va kommutatsiya paneli orqali kiritiladi.','Idorada mexanik yozuv mashinkasi, arifmometr va qog‘ozli kartoteka. Nusxa — kopirka qog‘ozi orqali.','Kino proyektori, plastinka, radiopriyomnik — hammasi analog. Ta’limda doska va bo‘r.','Statsionar telefon (disk teruvli), radiostansiya, telegraf.'],t:'Hisoblash — faqat davlat va ilmiy markazlar uchun.'},
+      {y:'1950–1960-yillar',n:'Tranzistor inqilobi',m:[2,2,2,2],d:['Lampa o‘rniga tranzistor: EHM kichrayib, ishonchliroq bo‘ldi. Magnit lenta va magnit barabanlar xotira sifatida.','Elektr yozuv mashinkalari, birinchi ofis nusxa ko‘chirish (kserografiya) apparatlari paydo bo‘ldi.','Tranzistorli radiopriyomnik cho‘ntakka tushdi; televizor uylarga kirib keldi.','Ko‘chma radiostansiyalar, avtomobil radiotelefonlarining ilk tajribalari.'],t:'Miniatyurizatsiya boshlandi: bir xil vazifa — kichikroq qurilmada.'},
+      {y:'1960–1970-yillar',n:'Integral mikrosxemalar',m:[3,3,3,2],d:['Bitta kristallda ko‘plab tranzistor — mini-EHM va terminallar. Operatsion tizimlar, vaqtni taqsimlash rejimi.','Faks apparatlari keng tarqaldi; elektron kalkulyatorlar idoraga kirdi.','Rangli televizor, magnitofon, slayd va diaproyektorlar auditoriyada.','Kosmik aloqa sun’iy yo‘ldoshlari; ARPANET (1969) — tarmoqlarning boshlanishi.'],t:'Standartlashtirish: turli qurilmalar bir xil interfeys bilan ulanadi.'},
+      {y:'1970–1980-yillar',n:'Mikroprotsessor va PK',m:[4,4,3,3],d:['Mikroprotsessor (1971) butun protsessorni bitta mikrosxemaga sig‘dirdi. Shaxsiy kompyuterlar (PK) uyga va idoraga kirdi; disketa, keyin qattiq disk.','Matritsali printerlar, keyin lazerli printerlar idoralarda; matn protsessorlari yozuv mashinkasini siqib chiqardi.','Videomagnitofon va videokasseta, kompakt-disk (CD) — raqamli ovozning boshlanishi.','Birinchi ko‘chma mobil telefonlar — katta, og‘ir va qimmat; pager.'],t:'«Har stolga kompyuter» — texnik vosita shaxsiy bo‘ldi.'},
+      {y:'1990-yillar',n:'Multimedia va Internet',m:[5,5,5,4],d:['PK multimedia kompyuterga aylandi: ovoz kartasi, CD-ROM, grafik tezlatkich. Noutbuklar ommalasha boshladi; USB interfeysi paydo bo‘ldi.','Purkagichli rangli printerlar uyga kirdi; planshetli skanerlar arzonlashdi; MFP g‘oyasi.','LCD va DLP proyektorlar, raqamli fotoapparatlar, DVD; World Wide Web (1991).','Raqamli mobil aloqa (GSM), SMS; Wi-Fi standarti (1997) va Bluetooth.'],t:'Konvergensiya: kompyuter, telefon va televizor bir-biriga yaqinlashdi.'},
+      {y:'2000–2010-yillar',n:'Mobil va sensorli davr',m:[6,6,6,7],d:['Ko‘p yadroli protsessorlar, SSD disklar, yupqa noutbuklar va monobloklar.','Tarmoq va Wi-Fi’li MFP, «skanerlab e-pochtaga yuborish», ikki tomonlama chop etish odatiy holga aylandi.','Interaktiv doskalar sinfga kirdi; LCD/LED monitor va HD video; vebinar va YouTube.','Sensorli smartfonlar (2007-yildan ommaviy) — telefon, kamera, pleer, navigator bitta qurilmada; 3G/4G.'],t:'Hamma narsa cho‘ntakda va tarmoqda.'},
+      {y:'2020-yillar',n:'Aqlli va bulutli davr',m:[8,7,8,9],d:['Tizim-kristall (SoC), GPU va NPU bilan sun’iy intellekt qurilmaning o‘zida; bulutli hisoblash; USB-C va Thunderbolt bilan bitta kabel.','Bulutdan chop etish, telefondan skanerlash, kartrij o‘rniga siyoh tanklari, xavfsiz (PIN bilan) chop etish.','4K interaktiv panellar, lazer manbali proyektorlar, OLED va Mini-LED displeylar, VR/AR ko‘zoynaklari.','5G, aqlli soatlar, simsiz quloqchinlar, IoT: datchiklar, aqlli uy, NFC to‘lov.'],t:'Qurilma — ekotizimning bir qismi: bulut, ilova va boshqa gadjetlar bilan birga ishlaydi.'}
+    ];
+    var M=['Ixchamlik','Hisoblash quvvati','Ulanish imkoniyati','Narxi (arzonlik)'];
+    var cat=0, era=0;
+    var cb=w.querySelector('.m01-cats'), eb=w.querySelector('.m01-eras'), mt=w.querySelector('.m01-meter');
+    C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.className='m01-b'; b.textContent=c; b.addEventListener('click',function(){cat=i;draw();}); cb.appendChild(b); });
+    E.forEach(function(e,i){ var b=document.createElement('button'); b.type='button'; b.className='m01-b'; b.textContent=e.y; b.addEventListener('click',function(){era=i;draw();}); eb.appendChild(b); });
+    function draw(){
+      [].forEach.call(cb.children,function(b,i){b.classList.toggle('on',i===cat);});
+      [].forEach.call(eb.children,function(b,i){b.classList.toggle('on',i===era);});
+      var e=E[era];
+      w.querySelector('.m01-fill').style.width=((era+1)/E.length*100)+'%';
+      w.querySelector('.m01-yr').textContent=e.y+' · '+C[cat];
+      w.querySelector('.m01-h').textContent=e.n;
+      w.querySelector('.m01-d').textContent=e.d[cat];
+      w.querySelector('.m01-tr').textContent='Davr g‘oyasi: '+e.t;
+      var lv=(era+1)/E.length;
+      var v=[lv, Math.min(1,Math.pow(lv,1.6)), Math.min(1,e.m[3]/9), Math.min(1,.15+lv*.8)];
+      mt.innerHTML=M.map(function(n,i){return '<span>'+n+'</span><div class="m01-mb"><i style="width:'+Math.round(v[i]*100)+'%"></i></div>';}).join('');
+    }
+    draw();
+  })();
+  </script>
+  <p style="font-size:.9rem;color:var(--muted)">O‘lchagichdagi chiziqlar faqat sifat ko‘rsatkichi (yo‘nalishni ko‘rsatadi), aniq o‘lchov emas.</p>
+
+  <h3>Yo‘nalishlar bo‘yicha qisqa tarix</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Ofis">
+      <p><b>Yozuv mashinkasi → matritsali printer → lazerli va purkagichli printer → MFP → bulutli chop etish.</b> Idora texnikasining asosiy yo‘li — qog‘ozdagi ishni avval mexanizatsiyalash, keyin raqamlashtirish. Bugungi tendensiya — <b>«qog‘ozsiz ofis»</b>: hujjat skanerlanadi, elektron imzo bilan tasdiqlanadi (my.gov.uz, elektron hujjat aylanishi tizimlari), printer esa zarur hollardagina ishlatiladi.</p>
+    </div>
+    <div class="tab" data-label="Multimedia">
+      <p><b>Bo‘r va doska → diaproyektor va kodoskop → televizor va videomagnitofon → kompyuter + LCD/DLP proyektor → interaktiv doska → interaktiv panel va gibrid auditoriya.</b> Ta’limda multimedia vositalarining vazifasi o‘zgarmagan — ko‘rgazmalilik; o‘zgargani — interaktivlik: endi talaba ekranga tegib, ovoz berib, onlayn qatnashib darsga ta’sir qila oladi.</p>
+    </div>
+    <div class="tab" data-label="Mobil">
+      <p><b>Statsionar telefon → ko‘chma radiotelefon → GSM telefon va SMS → sensorli smartfon → aqlli soat va simsiz quloqchin.</b> Mobil vositalarning asosiy «yoqilg‘isi» — batareya va energiya tejamkor protsessorlar. Bugun smartfon to‘lov vositasi (NFC), hujjat (ID-karta ilovalari), kamera va ish quroli.</p>
+    </div>
+    <div class="tab" data-label="Raqamli / IoT">
+      <p><b>Analog hisoblagich → elektron hisoblagich → masofadan o‘qiladigan «aqlli» hisoblagich → aqlli uy va aqlli shahar.</b> Bunda qurilma o‘zi o‘lchaydi, o‘zi yuboradi, ba’zan o‘zi qaror ham qiladi (masalan, harorat datchigi konditsionerni yoqadi). Bunday tizimlar ko‘paygan sari axborot xavfsizligi masalasi ham kuchayadi (14-ma’ruza).</p>
+    </div>
+  </div>
+
+  <h3>Zamonaviy tendensiyalar: 8 ta asosiy yo‘nalish</h3>
+  <div class="table-wrap"><div class="cap">1.3-jadval. Texnik vositalar rivojlanishining zamonaviy tendensiyalari</div>
+  <table><thead><tr><th>Tendensiya</th><th>Mazmuni</th><th>Hayotiy misol</th></tr></thead><tbody>
+    <tr><td><b>Miniatyurizatsiya</b></td><td>kichikroq hajmda ko‘proq imkoniyat</td><td>aqlli soat bir paytlardagi stol kompyuteridan ko‘p hisoblay oladi</td></tr>
+    <tr><td><b>Konvergensiya</b></td><td>vazifalar bitta qurilmada birlashadi</td><td>smartfon; MFP (printer + skaner + nusxa + faks)</td></tr>
+    <tr><td><b>Simsizlik</b></td><td>kabeldan voz kechish</td><td>Wi-Fi printer, Bluetooth quloqchin, simsiz ekran uzatish</td></tr>
+    <tr><td><b>Interfeyslarni birlashtirish</b></td><td>bitta universal ulagich</td><td>USB-C: quvvat, ma’lumot va tasvir bitta kabelda</td></tr>
+    <tr><td><b>Intellektuallashuv</b></td><td>qurilma ichida sun’iy intellekt</td><td>kamera fonni xiralashtiradi, mikrofon shovqinni o‘chiradi</td></tr>
+    <tr><td><b>Bulut va ekotizim</b></td><td>ma’lumot va boshqaruv tarmoqda</td><td>telefondan printerga chop etish, fotolar avtomatik bulutga</td></tr>
+    <tr><td><b>Sensorlashuv va IoT</b></td><td>hamma narsa o‘lchaydi va ulanadi</td><td>aqlli hisoblagich, fitnes-bilaguzuk, aqlli uy</td></tr>
+    <tr><td><b>Energiya tejamkorlik va ekologiya</b></td><td>kam iste’mol, ta’mirlanuvchanlik, qayta ishlash</td><td>uyqu rejimlari, siyoh tankli printerlar, eski texnikani utilizatsiya qilish</td></tr>
+  </tbody></table></div>
+
+  <div class="w-order" data-title="Bosqichlarni tartiblang" data-desc="Ta’limdagi ko‘rgazmali vositalarni eng qadimgisidan eng yangisigacha joylashtiring."><script type="application/json">
+  ["Bo‘r va oddiy doska","Diaproyektor va kodoskop","Televizor va videomagnitofon","Kompyuter + LCD/DLP proyektor","Interaktiv doska (proyektor bilan)","Interaktiv panel va gibrid (onlayn) auditoriya"]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.2-mavzu"><script type="application/json">
+  [{"s":"Tranzistor elektron lampadan kichik va ishonchli bo‘lgani uchun kompyuterlarni kichraytirishga imkon berdi.","a":true,"e":"II avlod EHMlar aynan tranzistorlar hisobiga kichraydi va ishonchliroq bo‘ldi."},
+   {"s":"Mur qonuni — energiya saqlanishi kabi fizika qonuni.","a":false,"e":"Bu sanoat rivojlanishi haqidagi kuzatuv va prognoz, tabiat qonuni emas."},
+   {"s":"Smartfon konvergensiya tendensiyasining yorqin misoli.","a":true,"e":"Unda telefon, kamera, pleer, navigator, hamyon va kompyuter vazifalari birlashgan."},
+   {"s":"USB-C ulagichi orqali faqat zaryad olish mumkin, ma’lumot uzatib bo‘lmaydi.","a":false,"e":"USB-C — ulagich shakli; u orqali quvvat, ma’lumot va (qo‘llab-quvvatlansa) tasvir uzatiladi. Imkoniyat kabel va portning standartiga bog‘liq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tanlash masalasi" data-sub="1.3-mavzu">
+  <h2>Texnik vositalarni funksional imkoniyatlari va texnik ko‘rsatkichlari asosida tanlash masalalari ko‘rib chiqiladi</h2>
+  <p class="lead-p">Uzum Market’da «noutbuk» deb qidirsangiz, minglab natija chiqadi. Hammasida chiroyli rasm va «kuchli», «zamonaviy», «eng yaxshi» degan so‘zlar. Mutaxassis esa reklamani emas, <b>spetsifikatsiya jadvalini</b> o‘qiydi va uni <b>vazifa talablari</b> bilan solishtiradi.</p>
+
+  <h3>Funksional imkoniyat va texnik ko‘rsatkich — farqi nimada?</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Funksional imkoniyat — «NIMA qila oladi?»</h4><p style="margin:0">Sifat jihatdan: «ikki tomonlama chop etadi», «Wi-Fi bor», «sensorli ekran», «4K video yozadi», «suvdan himoyalangan». Odatda «bor / yo‘q» ko‘rinishida.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Texnik ko‘rsatkich — «QANCHALIK yaxshi?»</h4><p style="margin:0">Miqdoriy: «20 sahifa/daqiqa», «1920×1080 piksel», «16 GB», «3,5 GGs», «65 Vt», «1,4 kg». O‘lchov birligi bilan beriladi va solishtirish mumkin.</p></div>
+  </div>
+  <p>Masalan, ikki printerda ham «rangli chop etish» funksiyasi bor (bir xil), lekin birida tezlik 10, ikkinchisida 30 sahifa/daqiqa (farqli ko‘rsatkich). Tanlov avval <b>funksiyalar bo‘yicha saralash</b> (kerakli funksiyasi yo‘q qurilma darhol chetlatiladi), keyin <b>ko‘rsatkichlar bo‘yicha solishtirish</b> tartibida qilinadi.</p>
+
+  <h3>Spetsifikatsiya kartasini o‘qish</h3>
+  <p>Quyida noutbukning soddalashtirilgan spetsifikatsiya kartasi (model nomlari ataylab umumiy). Har bir qatorni «bu nima beradi?» savoli bilan o‘qing:</p>
+  <div class="table-wrap"><div class="cap">1.4-jadval. Spetsifikatsiya kartasi: «Noutbuk X» (namuna)</div>
+  <table><thead><tr><th>Parametr</th><th>Qiymat</th><th>Nimani anglatadi?</th></tr></thead><tbody>
+    <tr><td>Protsessor</td><td>8 yadro / 16 oqim, 4,5 GGs gacha</td><td>ko‘p vazifalilik va montaj tezligi; yadro va oqim ko‘p — parallel ish yaxshi</td></tr>
+    <tr><td>Operativ xotira</td><td>16 GB DDR5</td><td>bir vaqtda ochiq dasturlar va katta loyihalar uchun «ish stoli»</td></tr>
+    <tr><td>Saqlash qurilmasi</td><td>512 GB NVMe SSD</td><td>tez yuklanish; hajmi — fayllar uchun joy</td></tr>
+    <tr><td>Videoadapter</td><td>diskret GPU, 6 GB video xotira</td><td>3D, o‘yin, video effektlar va SI hisoblari tezligi</td></tr>
+    <tr><td>Displey</td><td>15,6″, 1920×1080, IPS, 144 Gs</td><td>diagonal, aniqlik, ko‘rish burchagi, harakat silliqligi</td></tr>
+    <tr><td>Portlar</td><td>2×USB-A, 1×USB-C, HDMI, 3,5 mm</td><td>proyektor, fleshka, quloqchin ulash imkoniyati</td></tr>
+    <tr><td>Batareya / massa</td><td>70 Vt·soat / 2,1 kg</td><td>avtonomlik va ko‘tarib yurish qulayligi</td></tr>
+    <tr><td>Simsiz aloqa</td><td>Wi-Fi 6, Bluetooth 5.x</td><td>tarmoq tezligi, simsiz qurilmalar</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat: marketing tuzoqlari</span><p>«4,5 GGs gacha» — bu <b>eng yuqori</b> (turbo) chastota, doimiy emas. «1 TB xotira» — ko‘pincha <b>disk</b> hajmi, operativ xotira emas. «Dinamik kontrast 1 000 000:1» — haqiqiy (statik) kontrast emas. Ko‘rsatkichni har doim <b>o‘lchov birligi va sharti</b> bilan o‘qing.</p></div>
+
+  <h3>Tanlash algoritmi: 5 qadam</h3>
+  <ol class="steps">
+    <li><span class="st-title">Vazifani aniqlash</span> Kim, qayerda, nima uchun ishlatadi? (talaba montaj qiladi; buxgalter hujjat chop etadi; o‘qituvchi auditoriyada namoyish qiladi).</li>
+    <li><span class="st-title">Majburiy talablar (filtr)</span> Bo‘lmasa qurilma umuman yaramaydigan funksiyalar: «HDMI chiqishi bo‘lsin», «A3 format», «ikki tomonlama skanerlash».</li>
+    <li><span class="st-title">Mezonlar va ularning vazni</span> Qolgan muhim jihatlar va har birining ahamiyati: unumdorlik, displey, massa, narx, kafolat.</li>
+    <li><span class="st-title">Baholash va solishtirish</span> Har bir nomzodni har bir mezon bo‘yicha baholash, vaznga ko‘paytirib qo‘shish (vaznli yig‘indi usuli).</li>
+    <li><span class="st-title">TCO va xavflarni hisobga olish</span> Xarid narxidan tashqari: sarf materiallari, elektr, servis, kafolat, ehtiyot qismlar mavjudligi.</li>
+  </ol>
+
+  <h3>Simulyator: vaznli mezonlar bo‘yicha tanlov matritsasi</h3>
+  <p>Uch nomzod noutbuk A, B va C ning har bir mezon bo‘yicha bahosi (1–5) jadvalda berilgan va o‘zgarmaydi. Siz faqat <b>ssenariyni</b> tanlaysiz yoki <b>vaznlarni</b> (0–5) o‘zingiz surasiz. Kuzating: bir xil qurilmalar to‘plamida vazifa o‘zgarsa, g‘olib ham o‘zgaradi.</p>
+
+  <div class="card" id="m01-wsm">
+    <style>
+      #m01-wsm .m01-sc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m01-wsm .m01-sb{border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;font:600 .85rem var(--f-body);cursor:pointer}
+      #m01-wsm .m01-sb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+      #m01-wsm table{width:100%;border-collapse:collapse;font-size:.9rem}
+      #m01-wsm th,#m01-wsm td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+      #m01-wsm td:first-child,#m01-wsm th:first-child{text-align:left}
+      #m01-wsm input[type=range]{width:100%;min-width:80px;accent-color:var(--accent)}
+      #m01-wsm .m01-wv{font:700 .9rem var(--f-mono);color:var(--accent)}
+      #m01-wsm .m01-bars{margin-top:12px;display:grid;gap:8px}
+      #m01-wsm .m01-row{display:grid;grid-template-columns:90px 1fr 60px;gap:8px;align-items:center}
+      #m01-wsm .m01-bar{height:22px;border-radius:7px;transition:width .35s;min-width:4px}
+      #m01-wsm .m01-out{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #m01-wsm .m01-tw{overflow-x:auto}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Qaysi noutbuk g‘olib?</h4>
+    <div class="m01-sc"></div>
+    <div class="m01-tw"><table>
+      <thead><tr><th>Mezon</th><th>Vazn</th><th style="width:34%">Surgich</th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody class="m01-tb"></tbody>
+    </table></div>
+    <div class="m01-bars"></div>
+    <div class="m01-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-wsm'); if(!w) return;
+    var K=['Unumdorlik (CPU, GPU)','Displey sifati','Portativlik (massa, batareya)','Arzonlik','Portlar va kengaytirish','Ishonchlilik va kafolat'];
+    var A={A:[5,4,2,2,4,4],B:[3,3,5,4,3,4],C:[2,2,3,5,2,3]};
+    var col={A:'#7C3AED',B:'#EA580C',C:'#059669'};
+    var nom={A:'A — kuchli «montajchi»',B:'B — yengil «ultrabuk»',C:'C — arzon «o‘quv»'};
+    var S=[
+      {n:'Multimedia talabasi (montaj)',w:[5,4,2,3,3,3]},
+      {n:'Ko‘p safar qiladigan menejer',w:[2,3,5,2,2,4]},
+      {n:'Maktab o‘quvchisi (cheklangan byudjet)',w:[2,2,3,5,1,3]},
+      {n:'O‘zim sozlayman',w:null}
+    ];
+    var W=S[0].w.slice(), cur=0;
+    var sc=w.querySelector('.m01-sc'), tb=w.querySelector('.m01-tb');
+    S.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.className='m01-sb'; b.textContent=s.n; b.addEventListener('click',function(){ cur=i; if(s.w) W=s.w.slice(); fill(); }); sc.appendChild(b); });
+    K.forEach(function(k,i){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+k+'</td><td class="m01-wv"></td><td><input type="range" min="0" max="5" step="1" aria-label="'+k+' vazni"></td><td>'+A.A[i]+'</td><td>'+A.B[i]+'</td><td>'+A.C[i]+'</td>';
+      tr.querySelector('input').addEventListener('input',function(){ W[i]=+this.value; cur=3; calc(); });
+      tb.appendChild(tr);
+    });
+    function fill(){ [].forEach.call(tb.children,function(tr,i){ tr.querySelector('input').value=W[i]; }); calc(); }
+    function calc(){
+      [].forEach.call(sc.children,function(b,i){ b.classList.toggle('on',i===cur); });
+      [].forEach.call(tb.children,function(tr,i){ tr.querySelector('.m01-wv').textContent=W[i]; });
+      var sw=W.reduce(function(a,b){return a+b;},0), R={};
+      ['A','B','C'].forEach(function(k){ var s=0; for(var i=0;i<K.length;i++) s+=W[i]*A[k][i]; R[k]=sw?s/sw:0; });
+      var best=['A','B','C'].sort(function(x,y){return R[y]-R[x];});
+      w.querySelector('.m01-bars').innerHTML=['A','B','C'].map(function(k){
+        return '<div class="m01-row"><b>'+k+'</b><div class="m01-bar" style="width:'+(R[k]/5*100)+'%;background:'+col[k]+'"></div><span class="m01-wv">'+R[k].toFixed(2)+'</span></div>';
+      }).join('');
+      var o=w.querySelector('.m01-out');
+      if(!sw){ o.innerHTML=':ik-ogoh: Barcha vaznlar 0 — hech narsa muhim emas ekan, demak, tanlov ham yo‘q. Kamida bitta mezonga vazn bering.'; return; }
+      var gap=R[best[0]]-R[best[1]];
+      o.innerHTML=':ik-kubok: G‘olib: <b>'+nom[best[0]]+'</b> (o‘rtacha vaznli baho '+R[best[0]].toFixed(2)+' / 5). '+
+        (gap<0.15?'Farq juda kichik ('+gap.toFixed(2)+') — bunday holda narx, kafolat yoki do‘kon xizmati kabi qo‘shimcha omillarga qarang.':'Ikkinchi o‘rindagi '+best[1]+' dan farq: '+gap.toFixed(2)+' ball.');
+    }
+    fill();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Formula</span><p>Vaznli yig‘indi: <code>Baho = (w₁·b₁ + w₂·b₂ + … + wₙ·bₙ) / (w₁ + w₂ + … + wₙ)</code>, bu yerda <code>w</code> — mezon vazni, <code>b</code> — qurilmaning shu mezon bo‘yicha bahosi. Natija 1–5 oralig‘ida bo‘ladi va turli ssenariylarni solishtirishga qulay. Bu usul 2-laboratoriya ishida (kompyuter konfiguratsiyasini baholash) ham kerak bo‘ladi.</p></div>
+
+  <h3>TCO: «arzon» har doim arzonmi?</h3>
+  <p>Printer do‘konda arzon, lekin uning kartriji qimmat va kam sahifaga yetsa, bir yildan keyin «qimmat» printerdan ko‘proq pul sarflagan bo‘lasiz. Shuning uchun texnik vositaning <b>egalik qilishning umumiy qiymati</b> (TCO, Total Cost of Ownership) hisoblanadi:</p>
+  <pre class="code"><span class="code-cap">TCO</span>TCO = xarid narxi + o‘rnatish + (sarf materiallari + elektr + servis) × xizmat yillari − qoldiq qiymat</pre>
+  <p>Printer, proyektor (lampa yoki lazer manbai resursi), MFP kabi qurilmalarda sarf materiallari ulushi katta. Buni 5-ma’ruzada «bir sahifa narxi» kalkulyatorida amalda hisoblaymiz.</p>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin tekshiring"><script type="application/json">
+  [{"t":"Ssenariy va g‘olib","task":"<p>Simulyatorda «Multimedia talabasi» ssenariysini tanlang.</p>","predict":{"q":"Qaysi noutbuk g‘olib bo‘ladi?","o":["A","B","C","Hammasi teng"],"a":0},"result":"A noutbuk yutadi.","why":"Bu ssenariyda unumdorlik (vazni 5) va displey (4) eng muhim; A aynan shu mezonlarda kuchli."},
+   {"t":"Safar qiladigan menejer","task":"<p>«Ko‘p safar qiladigan menejer» ssenariysini tanlang.</p>","predict":{"q":"G‘olib kim?","o":["A","B","C","Hammasi teng"],"a":1},"result":"B yutadi.","why":"Portativlik vazni 5 ga ko‘tarildi — B (yengil, uzoq ishlaydigan) shu mezonda 5 ball oladi."},
+   {"t":"Faqat narx muhim","task":"<p>«O‘zim sozlayman» rejimida «Arzonlik» vaznini 5 ga, qolganlarini 0 ga qo‘ying.</p>","predict":{"q":"Nima bo‘ladi?","o":["C g‘olib, bahosi 5,00","A g‘olib","B g‘olib","Xato chiqadi"],"a":0},"result":"C — 5,00.","why":"Faqat bitta mezon qolganda vaznli baho shu mezon bahosiga teng bo‘ladi. Lekin faqat narxga qarab tanlash — ko‘p uchraydigan xato!"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>Aslida</th></tr></thead><tbody>
+    <tr><td>«Qimmatroq — demak, yaxshiroq»</td><td>Narx brend, dizayn va kerak bo‘lmagan funksiyalarni ham o‘z ichiga oladi. «Yaxshi» — <b>vazifaga mos</b> degani.</td></tr>
+    <tr><td>«GGs ko‘p bo‘lsa, protsessor tezroq»</td><td>Yadrolar soni, arxitektura avlodi, kesh hajmi va quvvat chegarasi ham muhim. Turli avlod protsessorlarini faqat chastota bilan solishtirib bo‘lmaydi.</td></tr>
+    <tr><td>«Disk 1 TB — demak, xotira katta»</td><td>Disk (saqlash) va operativ xotira (RAM) — turli narsalar. Tezlikka RAM hajmi va disk turi (SSD/HDD) ta’sir qiladi.</td></tr>
+    <tr><td>«Funksiya bor — demak, yaxshi ishlaydi»</td><td>«Wi-Fi bor» — funksiya; uning standarti va tezligi — ko‘rsatkich. Ikkalasini birga tekshiring.</td></tr>
+    <tr><td>«Faqat xarid narxi muhim»</td><td>Sarf materiallari, elektr, ta’mir va servis bilan birga TCO hisoblanadi.</td></tr>
+    <tr><td>«Eng yangi texnologiya har doim kerak»</td><td>Ba’zan tekshirilgan, arzon va ehtiyot qismlari bor yechim auditoriya yoki ofis uchun ishonchliroq.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Texnik vosita — axborotni kiritadi, qayta ishlaydi, saqlaydi, uzatadi va taqdim etadi.</li>
+    <li>Guruhlar: kompyuter, ofis, multimedia, mobil, aloqa va raqamli (IoT) vositalar.</li>
+    <li>Qurilma qatlamlari: apparat → mikrodastur → drayver → ilova.</li>
+    <li>Avlodlar: rele → lampa → tranzistor → IMS → mikroprotsessor → SoC/GPU/NPU.</li>
+    <li>Tendensiyalar: miniatyurizatsiya, konvergensiya, simsizlik, USB-C, SI, bulut, IoT, ekologiya.</li>
+    <li>Tanlash: vazifa → filtr → mezon va vazn → vaznli baho → TCO.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Talaba noutbuki</b>Montaj uchun — unumdorlik va displey; konspekt uchun — massa va batareya.</div>
+    <div><span class="e">:ik-bino:</span><b>Dekanat printeri</b>Oyiga minglab varaq — lazerli MFP va past «sahifa narxi».</div>
+    <div><span class="e">:ik-telefon:</span><b>Smartfon tanlash</b>Kamera, batareya, xotira — qaysi biri sizga muhim? Vazn bering va solishtiring.</div>
+  </div>
+  <div class="w-match" data-title="Tendensiya va misol"><script type="application/json">
+  [["Konvergensiya","MFP: printer, skaner va nusxa ko‘chirish bitta qurilmada"],["Miniatyurizatsiya","aqlli soatda to‘liq kompyuter"],["Simsizlik","Bluetooth quloqchin va Wi-Fi printer"],["Intellektuallashuv","veb-kamera fonni o‘zi xiralashtiradi"],["Interfeyslarni birlashtirish","bitta USB-C kabel: zaryad, ma’lumot va monitor"],["Energiya tejamkorlik","monitor 1 daqiqa harakatsizlikdan so‘ng uyqu rejimiga o‘tadi"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"«20 sahifa/daqiqa» — funksional imkoniyat.","a":false,"e":"Bu miqdoriy texnik ko‘rsatkich (tezlik)."},
+   {"s":"Tanlashda avval majburiy funksiyalar bo‘yicha filtr qilinadi.","a":true,"e":"Kerakli funksiyasi yo‘q qurilmani ballar bilan baholashning ma’nosi yo‘q."},
+   {"s":"TCO faqat xarid narxidan iborat.","a":false,"e":"TCO butun xizmat muddatidagi barcha xarajatlarni o‘z ichiga oladi."},
+   {"s":"IMS (integral mikrosxema) tranzistordan keyin paydo bo‘lgan element bazasi.","a":true,"e":"IMS — bitta kristallda ko‘p tranzistor; III avlod EHM asosi."},
+   {"s":"Drayver — qurilma ichidagi «temir» qism.","a":false,"e":"Drayver — OT va qurilma o‘rtasidagi dastur (kompyuterda o‘rnatiladi)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="1-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Zamonaviy texnik vositaning asosiy belgisi qaysi?","o":["Axborotni kiritish, qayta ishlash, saqlash, uzatish yoki taqdim etish uchun xizmat qiladi","Elektr tarmog‘iga ulanadi","Metall korpusga ega","Do‘konda sotiladi"],"a":0,"e":"Asosiy belgi — axborot bilan ishlash."},
+   {"q":"Qaysi qurilma ofis texnik vositalari guruhiga kiradi?","o":["MFP","Aqlli soat","Wi-Fi router","Veb-kamera"],"a":0,"e":"MFP hujjatlarni chop etadi, skanerlaydi va nusxalaydi."},
+   {"q":"Bir nechta qurilma vazifalarining bitta qurilmada birlashishi nima deyiladi?","o":["Konvergensiya","Miniatyurizatsiya","Standartlashtirish","Utilizatsiya"],"a":0,"e":"Smartfon va MFP — konvergensiyaning yorqin misollari."},
+   {"q":"II avlod EHMlarning element bazasi qaysi?","o":["Tranzistorlar","Elektron lampalar","Integral mikrosxemalar","Rele"],"a":0,"e":"I — lampa, II — tranzistor, III — IMS, IV — mikroprotsessor."},
+   {"q":"Qaysi biri texnik ko‘rsatkich (miqdoriy parametr)?","o":["Ekran aniqligi 1920×1080","Sensorli ekranga ega","Wi-Fi orqali ulanadi","Ikki tomonlama chop etadi"],"a":0,"e":"Qolganlari funksional imkoniyatlar («bor/yo‘q»)."},
+   {"q":"Printerning ichidagi va ishlab chiqaruvchi tomonidan yangilanadigan boshqaruv dasturi qanday ataladi?","o":["Mikrodastur (firmware)","Drayver","Ilova","BIOS sozlamasi"],"a":0,"e":"Drayver kompyuterda o‘rnatiladi, firmware esa qurilmaning o‘zida."},
+   {"q":"Vaznli mezonlar usulida vaznlar: unumdorlik 2, narx 1. A: 5 va 2; B: 3 va 5 ball. Kim g‘olib?","o":["A (4,0)","B (3,67)","Teng","Aniqlab bo‘lmaydi"],"a":0,"e":"A: (2·5+1·2)/3 = 4,0; B: (2·3+1·5)/3 ≈ 3,67."},
+   {"q":"TCO tarkibiga nima kirmaydi?","o":["Qurilmaning rangi","Sarf materiallari","Elektr energiyasi","Servis va ta’mir"],"a":0,"e":"Rang — dizayn tanlovi, xarajat emas."},
+   {"q":"«USB-C» deganda birinchi navbatda nima tushuniladi?","o":["Ulagich (konnektor) shakli","Ma’lumot uzatish tezligi","Faqat zaryadlash standarti","Bluetooth versiyasi"],"a":0,"e":"USB-C — ulagich shakli; tezlik va imkoniyatlar port va kabel standartiga bog‘liq."},
+   {"q":"Do‘konda «4,5 GGs gacha» yozuvi nimani bildiradi?","o":["Protsessorning eng yuqori (turbo) chastotasi","Doimiy ishchi chastotasi","Operativ xotira chastotasi","Wi-Fi chastotasi"],"a":0,"e":"«Gacha» — eng yuqori qiymat; yuklama va sovutishga qarab past bo‘lishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>«Zamonaviy texnik vositalar» tushunchasiga ta’rif bering.</summary><p>Axborotni kiritish, qayta ishlash, saqlash, uzatish va taqdim etish uchun mo‘ljallangan, raqamli texnologiyalarga asoslangan, odatda dasturiy boshqariladigan va boshqa qurilmalar yoki tarmoq bilan o‘zaro ishlay oladigan apparat qurilmalar va ularning majmualari.</p></details>
+    <details class="qa"><summary>Texnik vositalar qanday vazifalarni bajaradi?</summary><p>Kiritish, qayta ishlash, saqlash, uzatish, taqdim etish (chiqarish) va boshqarish.</p></details>
+    <details class="qa"><summary>Texnik vositalarning asosiy guruhlarini misollar bilan sanang.</summary><p>Kompyuter (PK, noutbuk, server), ofis (printer, skaner, MFP), multimedia (proyektor, interaktiv doska, kamera), mobil (smartfon, planshet, aqlli soat), aloqa va raqamli/IoT (router, IP-kamera, aqlli hisoblagich).</p></details>
+    <details class="qa"><summary>Apparat, mikrodastur, drayver va ilova qatlamlarini printer misolida tushuntiring.</summary><p>Apparat — mexanizm va platalar; mikrodastur — printer ichidagi dastur; drayver — kompyuterdagi printer bilan aloqa dasturi; ilova — chop etish buyrug‘i beriladigan dastur.</p></details>
+    <details class="qa"><summary>Kompyuter avlodlari qaysi belgi bo‘yicha ajratiladi va ular qaysilar?</summary><p>Element bazasi bo‘yicha: elektron lampalar, tranzistorlar, integral mikrosxemalar, katta/o‘ta katta IMS va mikroprotsessorlar; bugun — ko‘p yadroli SoC, GPU, NPU.</p></details>
+    <details class="qa"><summary>Mur qonuni nima va u bugun qanday baholanadi?</summary><p>Mikrosxemadagi tranzistorlar soni muntazam (taxminan har ikki yilda) ikki baravar ortishi haqidagi kuzatuv. Fizika qonuni emas; o‘sish sekinlashgani sababli unumdorlik endi ko‘proq yadrolar, maxsus bloklar va energiya tejamkorligi hisobiga oshirilmoqda.</p></details>
+    <details class="qa"><summary>Zamonaviy tendensiyalardan beshtasini misol bilan ayting.</summary><p>Miniatyurizatsiya (aqlli soat), konvergensiya (smartfon, MFP), simsizlik (Wi-Fi printer), interfeyslarni birlashtirish (USB-C), intellektuallashuv (kamerada SI), bulut va IoT, energiya tejamkorlik.</p></details>
+    <details class="qa"><summary>Funksional imkoniyat va texnik ko‘rsatkichning farqi nimada?</summary><p>Funksiya — qurilma nima qila olishi (bor/yo‘q), ko‘rsatkich — buni qanchalik yaxshi qilishi (o‘lchov birligi bilan miqdor).</p></details>
+    <details class="qa"><summary>Texnik vositani tanlash algoritmining qadamlarini ayting.</summary><p>Vazifani aniqlash → majburiy talablar bo‘yicha filtr → mezonlar va vaznlar → baholash va vaznli yig‘indi → TCO va xavflarni hisobga olish.</p></details>
+    <details class="qa"><summary>TCO nima va nega u printer tanlashda ayniqsa muhim?</summary><p>Egalik qilishning umumiy qiymati — xarid narxi va butun xizmat muddatidagi xarajatlar yig‘indisi. Printerda kartrij/siyoh narxi xarid narxidan ko‘p bo‘lishi mumkin.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy texnik vositalarning rivojlanish tarixi va zamonaviy tendensiyalari»</b> (2 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi qurilma turining rivojlanish vaqt chizig‘ini tuzing: kamida 6 bosqich, har birida «nima o‘zgardi?» degan qisqa izoh (qog‘ozda, draw.io yoki taqdimotda).</li>
+    <li>Shu qurilma turiga tegishli kamida 3 ta zamonaviy tendensiyani aniqlang va har biriga bugungi bozordan umumiy misol keltiring (model nomi shart emas, xususiyati yetarli).</li>
+    <li>Ikki zamonaviy nomzodni 5 ta mezon bo‘yicha vaznli usulda solishtiring (darsdagi formula bo‘yicha) va qaysi vazifa uchun qaysi biri mos ekanini yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Shaxsiy kompyuter (stol kompyuteri)","Noutbuk","Printer (matritsalidan bugungacha)","Skaner va hujjat kameralari","Proyektor (diaproyektordan lazerli proyektorgacha)","Interaktiv doska va interaktiv panel","Mobil telefon va smartfon","Monitor (kineskopdan OLED gacha)","Raqamli fotoapparat va videokamera","Audio vositalar (magnitofondan simsiz quloqchingacha)","Ma’lumot saqlash qurilmalari (disketadan SSD va bulutgacha)","Aqlli soat va taqiladigan qurilmalar"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Vaqt chizig‘i to‘liq (6+ bosqich), ketma-ketlik va izohlar to‘g‘ri</td><td>2</td></tr>
+    <tr><td>Tendensiyalar to‘g‘ri aniqlangan va misollar bilan asoslangan</td><td>1</td></tr>
+    <tr><td>Vaznli solishtirish to‘g‘ri hisoblangan va xulosa vazifaga bog‘langan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish: manbalar ko‘rsatilgan, faktlar uydirilmagan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ta’rif</b>Texnik vosita — axborot bilan ishlovchi, odatda dasturiy boshqariladigan apparat qurilma.</div>
+    <div><b>Vazifalar</b>Kiritish, qayta ishlash, saqlash, uzatish, taqdim etish, boshqarish.</div>
+    <div><b>Guruhlar</b>Kompyuter, ofis, multimedia, mobil, aloqa va IoT vositalari.</div>
+    <div><b>Qatlamlar</b>Apparat, mikrodastur, drayver, ilova — nosozlik qaysi qatlamda?</div>
+    <div><b>Evolyutsiya</b>Lampa → tranzistor → IMS → mikroprotsessor → SoC, GPU, NPU.</div>
+    <div><b>Tendensiyalar</b>Kichrayish, birlashish, simsizlik, USB-C, SI, bulut, IoT, ekologiya.</div>
+    <div><b>Funksiya va ko‘rsatkich</b>«Nima qila oladi» va «qanchalik yaxshi» — ikkalasi ham kerak.</div>
+    <div><b>Tanlov</b>Vazifa → filtr → vaznli baho → TCO. Reklamaga emas, raqamlarga ishoning.</div>
+  </div>
+</section>

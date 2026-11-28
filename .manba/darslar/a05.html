@@ -1,0 +1,628 @@
+<!--meta
+{
+  "lead": "Bugun studiyada — <b>«kirish qurilmalari test-drayvi»</b>. Klaviaturaning har bir tugmasi signal yuborishini tekshirasiz, sichqoncha sezgirligini DPI va Windows sozlamasi orqali hisoblab moslaysiz, veb-kamera va mikrofonni Windows 10/11 ning <b>Maxfiylik</b> (Privacy) sozlamalaridan boshlab brauzer ruxsatigacha zanjir bo‘ylab ishga tushirasiz. Hammasini avval brauzer simulyatorlarida, keyin laboratoriya kompyuterida bajarasiz.",
+  "goals": [
+    "klaviatura tartibini (layout) qo‘shish, almashtirish va klaviaturani tugmalar bo‘yicha sinash ko‘nikmasiga ega bo‘lasiz",
+    "sichqonchaning DPI qiymati va Windows ko‘rsatkich tezligi kursor harakatiga qanday ta’sir qilishini hisoblay olasiz",
+    "Windows 10/11 da sichqoncha tugmalari, ko‘rsatkich tezligi, aylantirish va «ko‘rsatkich aniqligini oshirish» parametrlarini sozlay olasiz",
+    "veb-kamera va mikrofon ishlashi uchun zarur bo‘lgan ruxsatlar zanjirini (qurilma → Windows → brauzer/ilova) tushuntira olasiz",
+    "«kamera ko‘rinmayapti», «meni eshitishmayapti» kabi nosozliklarni bosqichma-bosqich topib bartaraf eta olasiz",
+    "mikrofon sezgirligini Windows’da sinab, ovoz darajasini to‘g‘ri sozlay olasiz"
+  ],
+  "z": "Bos, sur, ko‘r, eshit",
+  "pyto": "Laboratoriya qoidasi: nosozlikni <b>zanjir bo‘ylab</b> qidiring — avval qurilmaning o‘zi (kabel, parda, mute tugmasi), keyin Windows, keyin ilova. Ko‘pchilik darhol drayverni qayta o‘rnatishga yuguradi, aslida esa muammo bitta o‘chirilgan almashtirgichda bo‘ladi."
+}
+-->
+<div class="hook"><b class="q">Nega darsda Meet’ga kirganingizda hamma sizni ko‘radi-yu, hech kim eshitmaydi?</b><p>Onlayn imtihon boshlanmoqda. Kamera yoniq, yuzingiz ekranda, lekin domla «Ovozingiz yo‘q!» deb yozyapti. Siz noutbukni qayta yoqasiz, brauzerni almashtirasiz — foydasi yo‘q. Aslida sabab oddiy bo‘lishi mumkin: Windows Maxfiylik sozlamalarida <b>ish stoli ilovalariga mikrofon ruxsati</b> o‘chiq, yoki ilovada «Stereo Mix» degan mikrofon tanlangan, yoki klaviaturadagi mikrofon tugmasi tasodifan bosilgan. Bugun shu zanjirni bo‘g‘inma-bo‘g‘in o‘rganib, har qanday «meni eshitmayapsizmi?» vaziyatini bir daqiqada hal qiladigan bo‘lasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Klaviatura tartibi (keyboard layout / раскладка)","d":"Fizik tugmalarga qaysi belgilar biriktirilganini belgilovchi jadval: US, Rus, O‘zbek (lotin/kirill). Bitta fizik klaviaturada bir nechta tartib bo‘lishi mumkin."},
+   {"t":"Skan-kod va belgi (event.code / event.key)","d":"Skan-kod — tugmaning fizik joyi (masalan, KeyQ), belgi — tartibga ko‘ra chiqadigan harf (q yoki й). Tartib almashsa, belgi o‘zgaradi, skan-kod o‘zgarmaydi."},
+   {"t":"Rollover va ghosting","d":"Rollover — bir vaqtda to‘g‘ri qayd etiladigan tugmalar soni (6KRO, NKRO). Ghosting — bir nechta tugma bosilganda ba’zilarining «yo‘qolishi» yoki ortiqcha signal paydo bo‘lishi."},
+   {"t":"DPI / CPI","d":"Sichqoncha sensori 1 dyuym harakatda yuboradigan hisoblar (nuqtalar) soni. 800 DPI — 1 dyuymda 800 ta hisob."},
+   {"t":"Ko‘rsatkich tezligi (pointer speed)","d":"Windows sozlamasi: sensordan kelgan hisoblar ekrandagi piksellarga qanday ko‘paytiriladi. O‘rtadagi qiymatda ko‘paytiruvchi 1 ga teng."},
+   {"t":"Ko‘rsatkich aniqligini oshirish (Enhance pointer precision)","d":"Windows’dagi sichqoncha tezlanishi: tez sursangiz kursor uzoqroq boradi. Ofisda qulay, dizayn va o‘yinda harakatni oldindan aytib bo‘lmaydi."},
+   {"t":"Veb-kamera (webcam)","d":"Kompyuterga USB orqali ulanadigan yoki noutbukka o‘rnatilgan videokamera. Asosiy parametrlari: ruxsat (720p, 1080p), kadr chastotasi (fps), ko‘rish burchagi, avtofokus."},
+   {"t":"Mikrofon sezgirligi va daraja (input level)","d":"Mikrofon ovozni qanchalik kuchli signalga aylantirishi. Windows’da 0–100 oralig‘ida sozlanadi; juda past bo‘lsa — eshitilmaysiz, juda yuqori bo‘lsa — ovoz «yoriladi» va shovqin ko‘payadi."},
+   {"t":"Ruxsat (permission)","d":"Operatsion tizim yoki brauzer ilovaga kamera/mikrofondan foydalanishga beradigan huquq. Windows’da: Sozlamalar → Maxfiylik va xavfsizlik; brauzerda — manzil qatoridagi qulf belgisi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>To‘rt qurilma — ikkitasi <b>boshqaruv</b> uchun (klaviatura, sichqoncha), ikkitasi <b>media kiritish</b> uchun (kamera, mikrofon). Ularning hammasi bir xil yo‘ldan o‘tadi: qurilma → interfeys (USB, Bluetooth yoki ichki ulanish) → drayver → operatsion tizim → ilova. Laboratoriyada har bir bo‘g‘inni tekshiramiz.</p>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Kiritish qurilmalari: asosiy parametrlar va sozlash joyi</div>
+  <table><thead><tr><th>Qurilma</th><th>Asosiy parametrlar</th><th>Windows 10/11 da sozlash joyi</th></tr></thead><tbody>
+    <tr><td>Klaviatura</td><td>tartib, ulanish (USB/Bluetooth/2,4 GHz), rollover, mexanizm (membrana, mexanik), qo‘shimcha tugmalar</td><td><span class="menu">Sozlamalar → Vaqt va til → Til va mintaqa</span>; <span class="menu">Vaqt va til → Matn kiritish (Typing)</span></td></tr>
+    <tr><td>Sichqoncha</td><td>DPI, so‘rov chastotasi (Hz), tugmalar soni, ulanish, sensor turi</td><td><span class="menu">Sozlamalar → Bluetooth va qurilmalar → Sichqoncha</span></td></tr>
+    <tr><td>Sensorli panel</td><td>imo-ishoralar, sezgirlik</td><td><span class="menu">Bluetooth va qurilmalar → Sensorli panel (Touchpad)</span></td></tr>
+    <tr><td>Veb-kamera</td><td>ruxsat, fps, ko‘rish burchagi, fokus, mikrofon borligi</td><td><span class="menu">Bluetooth va qurilmalar → Kameralar</span> (Windows 11); «Kamera» ilovasi</td></tr>
+    <tr><td>Mikrofon</td><td>yo‘nalganlik, sezgirlik, ulanish (3,5 mm, USB, Bluetooth)</td><td><span class="menu">Sozlamalar → Tizim → Ovoz → Kiritish (Input)</span></td></tr>
+    <tr><td>Kamera va mikrofon ruxsatlari</td><td>qurilma, Microsoft Store ilovalari, ish stoli ilovalari</td><td><span class="menu">Sozlamalar → Maxfiylik va xavfsizlik → Kamera / Mikrofon</span></td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Klaviatura tartibi rusga almashganda, Q tugmasining skan-kodi ham o‘zgaradi.","a":false,"e":"Skan-kod (KeyQ) — fizik joy, u o‘zgarmaydi. Faqat chiqadigan belgi (q → й) o‘zgaradi."},
+   {"s":"DPI qancha katta bo‘lsa, sichqonchani shuncha kam surib, kursorni ekran bo‘ylab olib o‘tish mumkin.","a":true,"e":"Har bir dyuymda ko‘proq hisob — ko‘proq piksel (ko‘rsatkich tezligi o‘zgarmasa)."},
+   {"s":"Brauzer orqali ochilgan Google Meet uchun Windows’da «Ish stoli ilovalariga kamera ruxsati» kerak emas.","a":false,"e":"Chrome, Edge, Firefox — ish stoli (desktop) ilovalari. Bu almashtirgich o‘chiq bo‘lsa, brauzer kamerani ola olmaydi."},
+   {"s":"Mikrofon darajasini 100 ga qo‘yish har doim eng yaxshi natija beradi.","a":false,"e":"Juda yuqori daraja shovqin va «yorilish»ga olib keladi. Odatda gapirganda indikator o‘rtadan sal yuqori bo‘lsa yetarli."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kiritish qurilmalari" data-sub="5.1-mavzu">
+  <h2>Klaviatura, sichqoncha, veb-kamera va mikrofon bilan ishlash</h2>
+  <p class="lead-p">Studiya stolida to‘rt qurilma: klaviatura, sichqoncha, veb-kamera va mikrofonli garnitura. Bugungi test-drayv to‘rt bosqichdan iborat: <b>1)</b> klaviaturani sozlash va sinash; <b>2)</b> sichqoncha sezgirligini hisoblash va moslash; <b>3)</b> kamera va mikrofonni Windows’da ishga tushirish; <b>4)</b> ruxsatlar zanjiridagi nosozliklarni topish.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Klaviatura, sichqoncha, veb-kamera va mikrofonni kompyuterga ulash, Windows 10/11 vositalarida ularning parametrlarini sozlash, ishlashini sinash, kamera va mikrofon ruxsatlarini boshqarish hamda ular bilan bog‘liq tipik nosozliklarni aniqlash va bartaraf etish ko‘nikmasini shakllantirish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><ul>
+      <li>Windows 10 yoki 11 o‘rnatilgan kompyuter (noutbuk bo‘lsa — ichki kamera va mikrofon)</li>
+      <li>USB klaviatura va sichqoncha (imkon bo‘lsa — Bluetooth yoki 2,4 GHz simsiz)</li>
+      <li>USB veb-kamera, mikrofonli garnitura (3,5 mm yoki USB)</li>
+      <li>Standart vositalar: Sozlamalar, «Kamera» ilovasi, «Ovoz yozish» (Sound Recorder) ilovasi, Qurilmalar dispetcheri</li>
+      <li>Brauzer (Chrome yoki Edge) va ushbu sahifadagi simulyatorlar</li>
+    </ul></div>
+  </div>
+
+  <div class="callout warn"><span class="ct">Xavfsizlik va odob</span><p>Qurilmalarni kompyuter yoniq holatda ulash mumkin (USB «issiq ulanish»ni qo‘llaydi), lekin ulagichni qiyshiq kiritmang va kabeldan tortmang. Kamerani sinaganda yoningizdagi sinfdoshlarni ularning roziligisiz suratga olmang; sinov yozuvlarini ish oxirida o‘chiring. Maxfiylik sozlamalarini ish yakunida <b>dastlabki holatga</b> qaytaring.</p></div>
+
+  <h3>Bajarish tartibi</h3>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Ish qaysi tartibda bajariladi? Bosqichlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Qurilmalarni ulash va Qurilmalar dispetcherida aniqlanganini tekshirish","Klaviatura tartibini qo‘shish va Win+Space bilan almashtirishni sinash","Klaviaturani tester bilan barcha tugmalar bo‘yicha tekshirish","Sichqoncha tugmalari, ko‘rsatkich tezligi va aylantirishni sozlash","Kamera va mikrofon ruxsatlarini Maxfiylik va xavfsizlik bo‘limida tekshirish","Kamera ilovasida tasvirni, Ovoz → Kiritish bo‘limida mikrofonni sinash","Nosozlik ssenariylarini bajarish va hisobotni rasmiylashtirish"]
+  </script></div>
+
+  <h3>1-bosqich. Klaviatura: tartib va sinov</h3>
+  <ol class="steps">
+    <li><div class="st-title">Qurilma aniqlandimi?</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <b>Qurilmalar dispetcheri</b> (Device Manager) → <b>Klaviaturalar</b> (Keyboards) va <b>Sichqonchalar va boshqa ko‘rsatkich qurilmalari</b> (Mice and other pointing devices). USB qurilma ulanganda ro‘yxat bir lahza yangilanadi. Sariq undov belgisi bo‘lsa — drayver muammosi (bu 17-laboratoriya mavzusi).</p></li>
+    <li><div class="st-title">Tartib qo‘shish</div><p><kbd>Win</kbd>+<kbd>I</kbd> → <span class="menu">Vaqt va til (Time &amp; language) → Til va mintaqa (Language &amp; region)</span>. Kerakli til yonidagi «…» → <b>Til parametrlari</b> (Language options) → «Klaviaturalar» bo‘limida <b>Klaviatura qo‘shish</b> (Add a keyboard). Windows 10 da: <span class="menu">Vaqt va til → Til → tilni tanlang → Parametrlar</span>.</p></li>
+    <li><div class="st-title">Tartibni almashtirish</div><p><kbd>Win</kbd>+<kbd>Space</kbd> — tartiblar ro‘yxati chiqadi; <kbd>Alt</kbd>+<kbd>Shift</kbd> — klassik almashtirish (sozlamaga bog‘liq). Vazifalar panelining o‘ng tomonidagi ENG/РУС yozuvi joriy tartibni ko‘rsatadi.</p></li>
+    <li><div class="st-title">Yozish yordamchilari</div><p><span class="menu">Vaqt va til → Matn kiritish (Typing)</span>: imlo xatolarini avtotuzatish, matn takliflari. <span class="menu">Kengaytirilgan klaviatura sozlamalari</span> (Advanced keyboard settings) — standart kiritish usulini tanlash.</p></li>
+    <li><div class="st-title">Maxsus imkoniyatlar</div><p><span class="menu">Sozlamalar → Maxsus imkoniyatlar (Accessibility) → Klaviatura</span>: <b>Yopishqoq tugmalar</b> (Sticky keys — Shift’ni 5 marta bosish ularni yoqadi!), <b>Filtrlash tugmalari</b>, <b>Ekran klaviaturasi</b> (On-Screen Keyboard, <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>O</kbd>) — fizik klaviatura ishlamay qolganda qutqaradi.</p></li>
+  </ol>
+
+  <p>Endi klaviaturani tugmalar bo‘yicha tekshiramiz. Quyidagi testerni bosing (ramka yonadi) va topshiriqlarni bajaring. Har bir bosilgan tugma sxemada yonadi, pastda esa uning <code>key</code> (belgi) va <code>code</code> (fizik joy) qiymati ko‘rinadi. Tartibni <kbd>Win</kbd>+<kbd>Space</kbd> bilan almashtirib, Q tugmasini qayta bosing — farqni ko‘ring.</p>
+  <div class="card" id="a05-kb">
+    <style>
+      #a05-kb .a05-area{outline:none;border:2px dashed var(--line-2);border-radius:14px;padding:12px;background:var(--surface-2);cursor:pointer}
+      #a05-kb .a05-area:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.2)}
+      #a05-kb .a05-wrap{overflow-x:auto;padding-bottom:4px}
+      #a05-kb .a05-keys{min-width:560px}
+      #a05-kb .a05-row{display:flex;gap:4px;margin:4px 0}
+      #a05-kb .a05-k{flex:1 1 0;min-width:30px;height:34px;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface);display:grid;place-items:center;font:600 .72rem var(--f-mono);color:var(--text-2);transition:background .1s}
+      #a05-kb .a05-k.w15{flex-grow:1.5}#a05-kb .a05-k.w2{flex-grow:2}#a05-kb .a05-k.w25{flex-grow:2.5}#a05-kb .a05-k.w6{flex-grow:6}
+      #a05-kb .a05-k.seen{background:rgba(var(--accent-rgb),.18);color:var(--text)}
+      #a05-kb .a05-k.down{background:var(--accent);color:#fff}
+      #a05-kb .a05-info{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:8px;font:600 .88rem var(--f-mono)}
+      #a05-kb ul.a05-t{list-style:none;padding:0;margin:10px 0 0;font-size:.9rem}
+      #a05-kb ul.a05-t li{padding:4px 0}
+      #a05-kb ul.a05-t li::before{content:"○ ";color:var(--muted)}
+      #a05-kb ul.a05-t li.ok::before{content:"✓ ";color:var(--ok);font-weight:800}
+      #a05-kb .a05-done{display:none;margin-top:8px;padding:9px 12px;border-radius:10px;border:1px solid var(--ok);font-weight:700}
+    </style>
+    <h4 style="margin-top:0">:ik-klaviatura: Klaviatura testeri</h4>
+    <div class="a05-area" tabindex="0" aria-label="Klaviatura testeri: bu yerni bosing va tugmalarni bosing">
+      <div class="a05-wrap"><div class="a05-keys"></div></div>
+      <div class="a05-info"><span>key: <b class="a05-key">—</b></span><span>code: <b class="a05-code">—</b></span><span>bir vaqtda: <b class="a05-now">0</b></span><span>maksimum: <b class="a05-max">0</b></span><span>sinalgan: <b class="a05-cnt">0</b></span></div>
+    </div>
+    <ul class="a05-t"></ul>
+    <div class="row" style="margin-top:8px"><button class="btn sm a05-rs" type="button">:ik-takror: Qaytadan</button></div>
+    <div class="a05-done">:ik-kubok: Klaviatura test-drayvdan o‘tdi! Endi laboratoriya klaviaturasini xuddi shunday tekshiring va natijani hisobotga yozing.</div>
+    <p style="font-size:.84rem;color:var(--text-2);margin:8px 0 0">Telefonda bu mashq faqat ulangan tashqi klaviatura bilan ishlaydi. <kbd>Win</kbd> tugmasini brauzer to‘liq ushlay olmaydi, shuning uchun u topshiriqlarda yo‘q.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-kb'); if(!w) return;
+    var R=[
+      [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','⌫','w2']],
+      [['Tab','Tab','w15'],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\','w15']],
+      [['CapsLock','Caps','w2'],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote','\''],['Enter','Enter','w2']],
+      [['ShiftLeft','Shift','w25'],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift','w25']],
+      [['ControlLeft','Ctrl','w15'],['MetaLeft','Win','w15'],['AltLeft','Alt','w15'],['Space','Space','w6'],['AltRight','Alt','w15'],['ControlRight','Ctrl','w15'],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→']]
+    ];
+    var box=w.querySelector('.a05-keys'), map={};
+    R.forEach(function(row){ var d=document.createElement('div'); d.className='a05-row'; row.forEach(function(k){ var s=document.createElement('span'); s.className='a05-k'+(k[2]?' '+k[2]:''); s.textContent=k[1]; d.appendChild(s); map[k[0]]=s; }); box.appendChild(d); });
+    var T=[
+      ['Probel (Space) ni bosing',function(e){return e.code==='Space';}],
+      ['Bosh harf «A»: Shift + A',function(e){return e.code==='KeyA'&&e.shiftKey;}],
+      ['Nusxa olish kombinatsiyasi: Ctrl + C',function(e){return e.code==='KeyC'&&e.ctrlKey;}],
+      ['Bekor qilish kombinatsiyasi: Ctrl + Z',function(e){return e.code==='KeyZ'&&e.ctrlKey;}],
+      ['O‘ng Shift ni alohida bosing (ShiftRight)',function(e){return e.code==='ShiftRight';}],
+      ['To‘rtala strelkani bosing',function(){return ['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].every(function(c){return seen[c];});}],
+      ['Rollover: kamida 4 ta harf tugmasini bir vaqtda bosib turing',function(){return max>=4;}],
+      ['Kamida 30 xil tugmani sinang',function(){return Object.keys(seen).length>=30;}]
+    ];
+    var ul=w.querySelector('.a05-t'), done=[], seen={}, held={}, max=0;
+    T.forEach(function(t){ var li=document.createElement('li'); li.textContent=t[0]; ul.appendChild(li); });
+    function q(s){ return w.querySelector(s); }
+    function cnt(){ var n=0; for(var k in held) if(held[k]) n++; return n; }
+    function mark(){ var lis=ul.querySelectorAll('li'); lis.forEach(function(li,i){ li.className=done[i]?'ok':''; }); q('.a05-done').style.display=done.filter(Boolean).length===T.length?'block':'none'; q('.a05-cnt').textContent=Object.keys(seen).length; }
+    var area=q('.a05-area');
+    area.addEventListener('keydown',function(e){
+      if(e.code!=='Tab') e.preventDefault();
+      seen[e.code]=true; if(/^Key|^Digit/.test(e.code)) held[e.code]=true;
+      var n=cnt(); if(n>max) max=n;
+      if(map[e.code]) map[e.code].className=map[e.code].className.replace(/ seen| down/g,'')+' seen down';
+      q('.a05-key').textContent=e.key===' '?'(probel)':e.key; q('.a05-code').textContent=e.code||'—'; q('.a05-now').textContent=n; q('.a05-max').textContent=max;
+      T.forEach(function(t,i){ if(!done[i]&&t[1](e)) done[i]=true; }); mark();
+    });
+    area.addEventListener('keyup',function(e){ held[e.code]=false; if(map[e.code]) map[e.code].className=map[e.code].className.replace(' down',''); q('.a05-now').textContent=cnt(); });
+    area.addEventListener('blur',function(){ held={}; Object.keys(map).forEach(function(c){ map[c].className=map[c].className.replace(' down',''); }); });
+    q('.a05-rs').addEventListener('click',function(){ done=[]; seen={}; held={}; max=0; Object.keys(map).forEach(function(c){ map[c].className=map[c].className.replace(/ seen| down/g,''); }); ['.a05-key','.a05-code'].forEach(function(s){ q(s).textContent='—'; }); q('.a05-now').textContent='0'; q('.a05-max').textContent='0'; mark(); area.focus(); });
+    mark();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Rollover haqida</span><p>Arzon membranali klaviaturalarda ba’zi tugma juftliklari bir vaqtda bosilganda «yo‘qoladi» — bu matritsa tuzilishiga bog‘liq. O‘yin va mexanik klaviaturalarda NKRO (cheksiz rollover) bo‘ladi. Testerdagi «maksimum» ko‘rsatkichi qaysi kombinatsiyalarda kamayishini sinab ko‘ring: masalan, bir qatordagi 4 harf va turli qatorlardagi 4 harf.</p></div>
+
+  <h3>2-bosqich. Sichqoncha: tugmalar, tezlik, aniqlik</h3>
+  <ol class="steps">
+    <li><div class="st-title">Asosiy sozlamalar</div><p><span class="menu">Sozlamalar → Bluetooth va qurilmalar (Bluetooth &amp; devices) → Sichqoncha (Mouse)</span>: <b>Asosiy sichqoncha tugmasi</b> (Primary mouse button — chapaqaylar uchun «O‘ng»), <b>Sichqoncha ko‘rsatkichi tezligi</b> (Mouse pointer speed, 1–20 slayder), <b>Aylantirish</b>: bir vaqtda nechta qator aylanishi va faol bo‘lmagan oynalarni aylantirish. Windows 10 da: <span class="menu">Sozlamalar → Qurilmalar → Sichqoncha</span>.</p></li>
+    <li><div class="st-title">Kengaytirilgan sozlamalar</div><p>Shu sahifadagi <b>Qo‘shimcha sichqoncha sozlamalari</b> (Additional mouse settings) klassik oynani ochadi (yoki <kbd>Win</kbd>+<kbd>R</kbd> → <code>main.cpl</code>). <b>Tugmalar</b> yorlig‘ida — ikki marta bosish tezligi, <b>Ko‘rsatkich parametrlari</b> (Pointer Options) yorlig‘ida — <b>Ko‘rsatkich aniqligini oshirish</b> (Enhance pointer precision) belgisi.</p></li>
+    <li><div class="st-title">Sensorli panel (noutbukda)</div><p><span class="menu">Bluetooth va qurilmalar → Sensorli panel (Touchpad)</span>: bosish uchun tegish, ikki barmoq bilan aylantirish yo‘nalishi, uch va to‘rt barmoqli imo-ishoralar. Tashqi sichqoncha ulanganda panelni o‘chirib qo‘yish varianti ham shu yerda.</p></li>
+    <li><div class="st-title">Sichqonchaning o‘z DPI tugmasi</div><p>Ko‘p sichqonchalarda g‘ildirak ostida DPI tugmasi bor (800 → 1600 → 3200 kabi). DPI va Windows ko‘rsatkich tezligi <b>ko‘paytiriladi</b> — ikkalasini birga hisobga olish kerak.</p></li>
+  </ol>
+
+  <p>Quyidagi kalkulyator kursor qancha piksel yurishini hisoblaydi. Formula sodda: <b>piksel = DPI × siljish (dyuym) × ko‘paytiruvchi</b>. Windows slayderining o‘rta holati (10) — ko‘paytiruvchi 1; undan pastda hisoblarning bir qismi «tashlab yuboriladi», yuqorida esa piksellar «sakraydi». Uchta topshiriqni bajaring: har birida ekran kengligini kesib o‘tish uchun sichqonchani kerakli masofaga surish kerak.</p>
+  <div class="card" id="a05-dpi">
+    <style>
+      #a05-dpi .a05-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+      @media (max-width:760px){#a05-dpi .a05-g{grid-template-columns:1fr}}
+      #a05-dpi .a05-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+      #a05-dpi .a05-tabs button{padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .86rem var(--f-body);cursor:pointer}
+      #a05-dpi .a05-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      #a05-dpi .a05-tabs button.ok::after{content:" ✓";font-weight:800}
+      #a05-dpi label{display:block;font-size:.85rem;margin-top:8px;color:var(--text-2)}
+      #a05-dpi select,#a05-dpi input[type=range]{width:100%}
+      #a05-dpi select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #a05-dpi .a05-task{padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem}
+      #a05-dpi .a05-scr{position:relative;height:70px;border-radius:10px;border:2px solid var(--line-2);background:linear-gradient(90deg,rgba(var(--accent-rgb),.08),rgba(var(--accent-rgb),.02));margin-top:10px;overflow:hidden}
+      #a05-dpi .a05-pad{position:relative;height:26px;margin-top:10px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+      #a05-dpi .a05-bar{position:absolute;left:0;top:0;bottom:0;background:var(--accent-2);opacity:.75;border-radius:8px}
+      #a05-dpi .a05-out{margin-top:8px;font:700 .95rem var(--f-mono)}
+      #a05-dpi .a05-msg{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-olcham: Sichqoncha sezgirligi laboratoriyasi</h4>
+    <div class="a05-tabs"></div>
+    <div class="a05-task"></div>
+    <div class="a05-g">
+      <div>
+        <label>Sichqoncha DPI</label><select data-k="dpi"><option>400</option><option>800</option><option>1200</option><option>1600</option><option>3200</option></select>
+        <label>Windows ko‘rsatkich tezligi: <b class="a05-sv">10</b> / 20 (ko‘paytiruvchi <b class="a05-mv">1</b>)</label><input type="range" min="1" max="20" value="10" data-k="sp" aria-label="Ko‘rsatkich tezligi">
+        <label>Ko‘rsatkich aniqligini oshirish</label><select data-k="acc"><option value="0">O‘chiq</option><option value="1">Yoqilgan</option></select>
+      </div>
+      <div>
+        <div style="font-size:.85rem;color:var(--text-2)">Ekran (kengligi <b class="a05-px"></b> piksel)</div>
+        <div class="a05-scr" aria-hidden="true"></div>
+        <div style="font-size:.85rem;color:var(--text-2);margin-top:8px">Stoldagi siljish (0–15 sm shkala)</div>
+        <div class="a05-pad"><div class="a05-bar"></div></div>
+        <div class="a05-out"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a05-dc" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="a05-msg">Topshiriqni tanlang va sozlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-dpi'); if(!w) return;
+    var M=[0,1/32,1/16,1/8,2/8,3/8,4/8,5/8,6/8,7/8,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5];
+    var T=[
+      {nom:'1. Ofis PK',txt:'Monitor 2560 piksel kenglikda. Foydalanuvchi sichqonchani 7–9 sm surib ekranni kesib o‘tishni xohlaydi. Piksellar «sakramasligi» uchun ko‘rsatkich tezligi 10 da qolsin, aniqlikni oshirish o‘chiq bo‘lsin.',px:2560,lo:7,hi:9,dpi:null,needSp:10},
+      {nom:'2. 4K dizayner',txt:'Monitor 3840 piksel kenglikda (4K). Dizayner 7,5–9,5 sm siljish bilan ekranni kesib o‘tmoqchi, tezlik 10, tezlanish o‘chiq (piksel aniqligi muhim).',px:3840,lo:7.5,hi:9.5,dpi:null,needSp:10},
+      {nom:'3. Eski sichqoncha',txt:'Sichqoncha faqat 400 DPI (o‘zgarmaydi). Monitor 1920 piksel. Ekranni 7–9 sm da kesib o‘tish kerak. Endi Windows tezligini o‘zgartirishga to‘g‘ri keladi; aniqlikni oshirish o‘chiq.',px:1920,lo:7,hi:9,dpi:400,needSp:null}
+    ];
+    var cur=0, ok=[false,false,false];
+    function g(k){ return w.querySelector('[data-k="'+k+'"]'); }
+    function f(x){ return x.toFixed(1).replace('.',','); }
+    function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; T.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
+    function load(){ var t=T[cur]; tabs(); w.querySelector('.a05-task').innerHTML='<b>Topshiriq:</b> '+t.txt; var d=g('dpi'); if(t.dpi){ d.value=String(t.dpi); d.disabled=true; } else d.disabled=false; w.querySelector('.a05-msg').textContent=ok[cur]?'Bu topshiriq bajarilgan ✓':'Sozlang va tekshiring.'; upd(); }
+    function cm(){ var t=T[cur], m=M[+g('sp').value]; return t.px/(+g('dpi').value*m)*2.54; }
+    function upd(){ var sp=+g('sp').value, m=M[sp]; w.querySelector('.a05-sv').textContent=sp; w.querySelector('.a05-mv').textContent=String(+m.toFixed(4)).replace('.',','); w.querySelector('.a05-px').textContent=T[cur].px;
+      var c=cm(); w.querySelector('.a05-bar').style.width=Math.min(100,c/15*100)+'%';
+      w.querySelector('.a05-out').textContent='1 sm siljish → '+Math.round(+g('dpi').value/2.54*m)+' px · butun ekran → '+f(c)+' sm'+(g('acc').value==='1'?' (tezlanish tufayli o‘zgaruvchan!)':''); }
+    w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
+    w.querySelector('.a05-dc').addEventListener('click',function(){
+      var t=T[cur], c=cm(), sp=+g('sp').value, e=[];
+      if(g('acc').value!=='0') e.push('aniqlikni oshirish (tezlanish) o‘chiq bo‘lishi kerak');
+      if(t.needSp&&sp!==t.needSp) e.push('ko‘rsatkich tezligi '+t.needSp+' bo‘lishi kerak — DPI ni o‘zgartiring');
+      if(c<t.lo-1e-9||c>t.hi+1e-9) e.push('siljish '+f(c)+' sm — talab '+String(t.lo).replace('.',',')+'–'+String(t.hi).replace('.',',')+' sm');
+      var msg=w.querySelector('.a05-msg');
+      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: To‘g‘ri! '+f(c)+' sm. '+(ok.every(Boolean)?'Uchala topshiriq bajarildi — siz sichqoncha «sozlovchisi»siz.':'Keyingi topshiriqqa o‘ting.'); }
+      else msg.innerHTML=':ik-xato: '+e.join('; ')+'.';
+    });
+    load();
+  })();
+  </script>
+
+  <h3>3-bosqich. Veb-kamera va mikrofonni ishga tushirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Kamera aniqlandimi?</div><p>Windows 11: <span class="menu">Sozlamalar → Bluetooth va qurilmalar → Kameralar (Cameras)</span> — ulangan kameralar ro‘yxati. Kamerani tanlasangiz, oldindan ko‘rish va <b>yorqinlik</b>, <b>kontrast</b>, ba’zi modellarda <b>burish</b> (rotation) sozlamalari chiqadi. Windows 10 da: Qurilmalar dispetcheri → <b>Kameralar</b> yoki <b>Tasvir qurilmalari</b> (Imaging devices).</p></li>
+    <li><div class="st-title">Tasvirni sinash</div><p>Pusk → <b>Kamera</b> (Camera) ilovasi. Bir nechta kamera bo‘lsa, yuqoridagi «Kamerani almashtirish» tugmasi. Ilova sozlamalarida (tishli g‘ildirak) foto va video sifati (masalan, 1080p 30 fps) tanlanadi — bu kameraning qo‘llaydigan rejimlarini ko‘rishning eng oson yo‘li.</p></li>
+    <li><div class="st-title">Mikrofonni tanlash va sinash</div><p><span class="menu">Sozlamalar → Tizim → Ovoz (Sound) → Kiritish (Input)</span>: «Gapirish yoki yozish uchun qurilmani tanlang». Qurilma nomini bosing → <b>Kiritish ovozi</b> (Input volume) slayderi va <b>Mikrofonni sinash</b> (Test your microphone) → «Sinovni boshlash». Gapirganda ko‘k indikator harakatlanishi kerak.</p></li>
+    <li><div class="st-title">Ruxsatlarni tekshirish</div><p><span class="menu">Sozlamalar → Maxfiylik va xavfsizlik (Privacy &amp; security) → Kamera (Camera)</span>: <b>Kameraga kirish</b> (Camera access), <b>Ilovalarga kameradan foydalanishga ruxsat berish</b> (Let apps access your camera) va ro‘yxat oxirida <b>Ish stoli ilovalariga kameradan foydalanishga ruxsat berish</b> (Let desktop apps access your camera). <span class="menu">Mikrofon (Microphone)</span> sahifasida xuddi shunday uchta almashtirgich.</p></li>
+    <li><div class="st-title">Brauzer ruxsati</div><p>Saytda manzil qatoridagi <b>qulf</b> (yoki sozlamalar) belgisi → <b>Kamera</b> va <b>Mikrofon</b>: «Ruxsat berish» (Allow). Chrome: <code>chrome://settings/content/camera</code>. Bir marta «Bloklash» bosilgan sayt boshqa so‘ramaydi — ruxsatni qo‘lda qaytarish kerak.</p></li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 720 150" role="img" aria-label="Kamera va mikrofon ruxsatlari zanjiri">
+      <g font-size="13" text-anchor="middle" fill="currentColor">
+        <g fill="none" stroke="#A855F7" stroke-width="2.5">
+          <rect x="10" y="40" width="120" height="60" rx="12"/><rect x="155" y="40" width="130" height="60" rx="12"/><rect x="310" y="40" width="130" height="60" rx="12"/><rect x="465" y="40" width="115" height="60" rx="12"/><rect x="605" y="40" width="105" height="60" rx="12"/>
+        </g>
+        <g stroke="#F97316" stroke-width="2.5"><line x1="130" y1="70" x2="155" y2="70"/><line x1="285" y1="70" x2="310" y2="70"/><line x1="440" y1="70" x2="465" y2="70"/><line x1="580" y1="70" x2="605" y2="70"/></g>
+        <text x="70" y="66" font-weight="700">Qurilma</text><text x="70" y="84" font-size="11" opacity=".8">parda, mute tugma</text>
+        <text x="220" y="66" font-weight="700">Windows</text><text x="220" y="84" font-size="11" opacity=".8">kirish ruxsati</text>
+        <text x="375" y="66" font-weight="700">Ilova turi</text><text x="375" y="84" font-size="11" opacity=".8">Store / ish stoli</text>
+        <text x="522" y="66" font-weight="700">Brauzer</text><text x="522" y="84" font-size="11" opacity=".8">sayt ruxsati</text>
+        <text x="657" y="66" font-weight="700">Ilova</text><text x="657" y="84" font-size="11" opacity=".8">qurilma tanlovi</text>
+        <text x="360" y="130" font-size="12" opacity=".85">Zanjirning bitta bo‘g‘ini uzilsa — tasvir yoki ovoz bo‘lmaydi</text>
+      </g>
+    </svg>
+    <figcaption><b>5.1-rasm.</b> Kamera va mikrofon ishlashi uchun ruxsatlar zanjiri</figcaption>
+  </figure>
+
+  <h3>4-bosqich. Ruxsatlar simulyatori: «Meni ko‘rishmayapti, eshitishmayapti»</h3>
+  <p>Har bir ssenariyda foydalanuvchining shikoyati va noto‘g‘ri sozlangan kompyuter bor. Almashtirgichlarni o‘zgartiring — o‘ngdagi oldindan ko‘rish jonli yangilanadi. Kamera ham, mikrofon ham ishlaganda <b>Tekshirish</b> tugmasini bosing. Ortiqcha narsani yoqmang: maxfiylik uchun ssenariyga kerak bo‘lmagan ruxsat ham xato hisoblanadi.</p>
+  <div class="card" id="a05-perm">
+    <style>
+      #a05-perm .a05-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+      #a05-perm .a05-tabs button{padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .86rem var(--f-body);cursor:pointer}
+      #a05-perm .a05-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      #a05-perm .a05-tabs button.ok::after{content:" ✓";font-weight:800}
+      #a05-perm .a05-sc{padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem;margin-bottom:10px}
+      #a05-perm .a05-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+      @media (max-width:760px){#a05-perm .a05-g{grid-template-columns:1fr}}
+      #a05-perm fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 10px;margin:0 0 10px}
+      #a05-perm legend{font:700 .85rem var(--f-body);color:var(--accent);padding:0 6px}
+      #a05-perm .a05-sw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;font-size:.86rem;border-bottom:1px dashed var(--line)}
+      #a05-perm .a05-sw:last-child{border-bottom:0}
+      #a05-perm .a05-sw input[type=checkbox]{width:38px;height:20px;accent-color:var(--accent);flex:0 0 auto}
+      #a05-perm .a05-sw select{padding:3px 6px;border-radius:7px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.82rem;max-width:55%}
+      #a05-perm .a05-cam{height:150px;border-radius:12px;background:#111;position:relative;overflow:hidden;display:grid;place-items:center;color:#ddd;font-size:.85rem;text-align:center;padding:8px}
+      #a05-perm .a05-cam.on{background:linear-gradient(180deg,#5b6b8c,#2b3550)}
+      #a05-perm .a05-face{width:64px;height:64px;border-radius:50%;background:#e9c9a8;box-shadow:0 70px 0 18px #3d6fb6;display:none}
+      #a05-perm .a05-cam.on .a05-face{display:block}
+      #a05-perm .a05-cam.on .a05-ct{display:none}
+      #a05-perm .a05-mic{height:14px;border-radius:7px;background:var(--surface-2);margin-top:10px;overflow:hidden}
+      #a05-perm .a05-lv{height:100%;width:0;background:var(--ok);transition:width .12s}
+      #a05-perm .a05-st{font-size:.86rem;margin-top:8px}
+      #a05-perm .a05-msg{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">:ik-kamera: Ruxsatlar zanjiri simulyatori</h4>
+    <div class="a05-tabs"></div>
+    <div class="a05-sc"></div>
+    <div class="a05-g">
+      <div>
+        <fieldset><legend>Qurilma</legend>
+          <div class="a05-sw"><span>Kamera pardasi (privacy shutter) ochiq</span><input type="checkbox" data-k="shut"></div>
+          <div class="a05-sw"><span>Mikrofon mute tugmasi (F-tugma) — ovoz yoqilgan</span><input type="checkbox" data-k="hwmic"></div>
+        </fieldset>
+        <fieldset><legend>Windows → Maxfiylik va xavfsizlik → Kamera</legend>
+          <div class="a05-sw"><span>Kameraga kirish (Camera access)</span><input type="checkbox" data-k="cA"></div>
+          <div class="a05-sw"><span>Ilovalarga ruxsat (Let apps access…)</span><input type="checkbox" data-k="cS"></div>
+          <div class="a05-sw"><span>Ish stoli ilovalariga ruxsat (desktop apps)</span><input type="checkbox" data-k="cD"></div>
+        </fieldset>
+        <fieldset><legend>Windows → Maxfiylik va xavfsizlik → Mikrofon</legend>
+          <div class="a05-sw"><span>Mikrofonga kirish (Microphone access)</span><input type="checkbox" data-k="mA"></div>
+          <div class="a05-sw"><span>Ilovalarga ruxsat (Let apps access…)</span><input type="checkbox" data-k="mS"></div>
+          <div class="a05-sw"><span>Ish stoli ilovalariga ruxsat (desktop apps)</span><input type="checkbox" data-k="mD"></div>
+        </fieldset>
+        <fieldset><legend>Brauzer → sayt ruxsatlari</legend>
+          <div class="a05-sw"><span>Kamera</span><select data-k="bC"><option value="ask">So‘rash</option><option value="allow">Ruxsat</option><option value="block">Bloklash</option></select></div>
+          <div class="a05-sw"><span>Mikrofon</span><select data-k="bM"><option value="ask">So‘rash</option><option value="allow">Ruxsat</option><option value="block">Bloklash</option></select></div>
+        </fieldset>
+        <fieldset><legend>Ilova → qurilma tanlovi</legend>
+          <div class="a05-sw"><span>Kamera</span><select data-k="sC"><option value="int">Ichki kamera (noutbuk)</option><option value="usb">USB veb-kamera</option><option value="virt">Virtual kamera</option></select></div>
+          <div class="a05-sw"><span>Mikrofon</span><select data-k="sM"><option value="arr">Mikrofon massivi (noutbuk)</option><option value="usb">USB garnitura</option><option value="mix">Stereo Mix</option></select></div>
+        </fieldset>
+      </div>
+      <div>
+        <div class="a05-cam"><span class="a05-face"></span><span class="a05-ct">Tasvir yo‘q</span></div>
+        <div class="a05-mic"><div class="a05-lv"></div></div>
+        <div class="a05-st"></div>
+        <div class="row" style="margin-top:10px"><button class="btn sm primary a05-pc" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a05-pr" type="button">:ik-takror: Ssenariyni qayta boshlash</button></div>
+      </div>
+    </div>
+    <div class="a05-msg">Ssenariyni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-perm'); if(!w) return;
+    var S=[
+      {nom:'1. Meet brauzerda',app:'browser',cam:'usb',mic:'usb',txt:'Talaba Chrome’da Google Meet’ga kirdi. Stolda USB veb-kamera va USB garnitura ulangan (noutbuk qopqog‘i yopiq — ichki kamera va mikrofon ishlatilmaydi). Shikoyat: «Kamera qora, meni ham eshitishmayapti».',
+       st:{shut:false,hwmic:true,cA:true,cS:true,cD:false,mA:true,mS:true,mD:true,bC:'block',bM:'ask',sC:'int',sM:'arr'}},
+      {nom:'2. Zoom ish stoli ilovasi',app:'desktop',cam:'int',mic:'arr',txt:'Noutbukda o‘rnatilgan Zoom dasturi (ish stoli ilovasi), tashqi qurilmalar yo‘q — faqat ichki kamera va mikrofon massivi. Shikoyat: «Tasvir bor, lekin ovozim yo‘q». Brauzer bu ssenariyda ishtirok etmaydi.',
+       st:{shut:true,hwmic:false,cA:true,cS:true,cD:true,mA:true,mS:true,mD:false,bC:'ask',bM:'ask',sC:'int',sM:'mix'}},
+      {nom:'3. Store’dagi Kamera ilovasi',app:'store',cam:'int',mic:'arr',txt:'Yangi o‘rnatilgan Windows’da Microsoft Store’dan olingan «Kamera» ilovasi video yozmoqchi (tasvir + ovoz). Ichki kamera va mikrofon ishlatiladi. Shikoyat: «Ilova kamerani topa olmadi». Ish stoli ilovalari uchun ruxsat bu ssenariyga kerak emas.',
+       st:{shut:true,hwmic:true,cA:false,cS:false,cD:false,mA:true,mS:false,mD:false,bC:'ask',bM:'ask',sC:'virt',sM:'arr'}}
+    ];
+    var cur=0, ok=[false,false,false], keys=['shut','hwmic','cA','cS','cD','mA','mS','mD','bC','bM','sC','sM'];
+    function el(k){ return w.querySelector('[data-k="'+k+'"]'); }
+    function v(k){ var e=el(k); return e.type==='checkbox'?e.checked:e.value; }
+    function set(st){ keys.forEach(function(k){ var e=el(k); if(e.type==='checkbox') e.checked=st[k]; else e.value=st[k]; }); }
+    function camOK(s){ return v('shut')&&v('cA')&&(s.app==='store'?v('cS'):v('cD'))&&(s.app==='browser'?v('bC')==='allow':true)&&v('sC')===s.cam; }
+    function micOK(s){ return v('hwmic')&&v('mA')&&(s.app==='store'?v('mS'):v('mD'))&&(s.app==='browser'?v('bM')==='allow':true)&&v('sM')===s.mic; }
+    function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; S.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
+    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Ssenariy:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'Bu ssenariy hal qilingan ✓':'Nosozlikni toping.'; upd(); }
+    function upd(){ var s=S[cur], c=camOK(s), m=micOK(s); var cam=w.querySelector('.a05-cam'); cam.className='a05-cam'+(c?' on':'');
+      w.querySelector('.a05-ct').textContent=!v('shut')?'Parda yopiq — qora tasvir':'Tasvir yo‘q';
+      w.querySelector('.a05-st').innerHTML=(c?':ik-ok: Kamera ishlayapti':':ik-xato: Kamera ishlamayapti')+'<br>'+(m?':ik-ok: Mikrofon ishlayapti':':ik-xato: Mikrofon ishlamayapti'); }
+    keys.forEach(function(k){ el(k).addEventListener('change',upd); });
+    setInterval(function(){ var lv=w.querySelector('.a05-lv'); if(!lv) return; lv.style.width=micOK(S[cur])?(25+Math.random()*55)+'%':'0'; },180);
+    w.querySelector('.a05-pc').addEventListener('click',function(){
+      var s=S[cur], e=[], msg=w.querySelector('.a05-msg');
+      if(!camOK(s)) e.push('kamera hali ishlamayapti');
+      if(!micOK(s)) e.push('mikrofon hali ishlamayapti');
+      if(s.app!=='browser'&&(v('bC')==='allow'||v('bM')==='allow')) e.push('bu ssenariyda brauzerga ruxsat berish shart emas — «So‘rash» holatida qoldiring');
+      if(s.app==='store'&&(v('cD')||v('mD'))) e.push('ish stoli ilovalariga ruxsat bu ssenariyga kerak emas — maxfiylik uchun o‘chiq qoldiring');
+      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: Ssenariy hal qilindi! '+(ok.every(Boolean)?'Uchala ssenariy bajarildi — siz «texnik yordam» darajasidasiz.':'Keyingi ssenariyga o‘ting.'); }
+      else msg.innerHTML=':ik-xato: '+e.join('; ')+'.';
+    });
+    w.querySelector('.a05-pr').addEventListener('click',load);
+    load();
+  })();
+  </script>
+
+  <h3>Haqiqiy mikrofon darajasi (ixtiyoriy)</h3>
+  <p>Agar kompyuteringizda mikrofon bo‘lsa, quyidagi tugma brauzer orqali undan ruxsat so‘raydi va ovoz darajasini ko‘rsatadi. Ovoz hech qayerga yozilmaydi va yuborilmaydi. Ruxsat so‘rovi chiqmasa yoki rad etilsa — yuqoridagi zanjirni haqiqiy kompyuterda tekshirish uchun ajoyib imkoniyat!</p>
+  <div class="card" id="a05-real">
+    <style>
+      #a05-real .a05-rb{height:18px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:10px}
+      #a05-real .a05-rl{height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--warn) 75%,var(--bad));transition:width .08s}
+      #a05-real .a05-rm{margin-top:8px;font-size:.9rem}
+    </style>
+    <div class="row"><button class="btn sm primary a05-go" type="button">:ik-mikrofon: Mikrofonni sinash</button><button class="btn sm a05-stop" type="button">:ik-toxta: To‘xtatish</button></div>
+    <div class="a05-rb"><div class="a05-rl"></div></div>
+    <div class="a05-rm">Tugmani bosing va «bir, ikki, uch» deb gapiring.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-real'); if(!w) return;
+    var stream=null, ctx=null, raf=0, msg=w.querySelector('.a05-rm'), bar=w.querySelector('.a05-rl');
+    function stop(){ try{ if(raf) cancelAnimationFrame(raf); raf=0; if(stream) stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; if(ctx&&ctx.close) ctx.close().catch(function(){}); ctx=null; }catch(e){} bar.style.width='0'; }
+    w.querySelector('.a05-stop').addEventListener('click',function(){ stop(); msg.textContent='To‘xtatildi. Mikrofon bo‘shatildi.'; });
+    w.querySelector('.a05-go').addEventListener('click',function(){
+      stop();
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='Bu brauzer yoki sahifa mikrofonga kira olmaydi (xavfsiz ulanish — https yoki localhost kerak).'; return; }
+      msg.textContent='Ruxsat so‘ralmoqda…';
+      try{
+        navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+          stream=s; var AC=window.AudioContext||window.webkitAudioContext; if(!AC){ msg.textContent='Audio tahlil qo‘llanmaydi.'; return; }
+          ctx=new AC(); var src=ctx.createMediaStreamSource(s), an=ctx.createAnalyser(); an.fftSize=512; src.connect(an);
+          var buf=new Uint8Array(an.fftSize), peak=0;
+          var tr=s.getAudioTracks()[0]; msg.innerHTML=':ik-ok: Ulandi: '+(tr&&tr.label?tr.label:'mikrofon')+'. Gapiring!';
+          (function loop(){ an.getByteTimeDomainData(buf); var m=0; for(var i=0;i<buf.length;i++){ var d=Math.abs(buf[i]-128); if(d>m) m=d; } var p=Math.min(100,m/128*140); peak=Math.max(p,peak*0.97); bar.style.width=peak+'%'; raf=requestAnimationFrame(loop); })();
+        }).catch(function(e){ msg.innerHTML=':ik-ogoh: Mikrofon olinmadi ('+(e&&e.name?e.name:'xato')+'). Tekshiring: qurilma ulanganmi, Windows mikrofon ruxsati va brauzerdagi sayt ruxsati yoqilganmi.'; });
+      }catch(e){ msg.textContent='Mikrofonga murojaat qilib bo‘lmadi.'; }
+    });
+  })();
+  </script>
+
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Onlayn imtihon</b>Imtihondan 10 daqiqa oldin kamerani «Kamera» ilovasida, mikrofonni Ovoz → Kiritish → «Mikrofonni sinash»da tekshiring — kutilmagan muammolardan saqlaydi.</div>
+    <div><span class="e">:ik-qulf:</span><b>Maxfiylik</b>Noutbuk kamerasi pardasi yoki qopqoq ustidagi yopishqoq qog‘oz — eng ishonchli «o‘chirgich». Windows ruxsatlaridan qaysi ilovalar kameradan oxirgi marta foydalanganini ham ko‘rish mumkin.</div>
+    <div><span class="e">:ik-oyin:</span><b>Kibersport</b>O‘yinchilar ko‘pincha tezlanishni o‘chirib, DPI ni sichqonchada, Windows tezligini esa 10 da qoldiradi: shunda harakat har doim bir xil va «mushak xotirasi» ishlaydi.</div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Tartib almashdi","task":"<p>Talaba parol maydoniga «qwerty» yozmoqchi edi, lekin tasodifan <kbd>Alt</kbd>+<kbd>Shift</kbd> bosib, tartib rus tiliga o‘tib qolgan.</p>","predict":{"q":"Maydonga nima yoziladi?","o":["qwerty","йцукен","QWERTY","Hech narsa"],"a":1},"result":"йцукен","why":"Fizik tugmalar o‘sha (KeyQ, KeyW…), lekin rus tartibida ularga й, ц, у, к, е, н biriktirilgan.","more":"Parol maydonida belgilar ko‘rinmaydi — kirishdan oldin vazifalar panelidagi ENG/РУС yozuviga qarang."},
+   {"t":"Shift besh marta","task":"<p>O‘yin paytida talaba <kbd>Shift</kbd> ni ketma-ket 5 marta bosdi.</p>","predict":{"q":"Nima bo‘lishi mumkin?","o":["Hech narsa","«Yopishqoq tugmalar»ni yoqish taklifi chiqadi","Kompyuter o‘chadi","Tartib almashadi"],"a":1},"result":"Yopishqoq tugmalar (Sticky keys) oynasi","why":"Bu — maxsus imkoniyatlar yorlig‘i: bir qo‘l bilan Ctrl, Shift, Alt kombinatsiyalarini bosish uchun.","more":"Kerak bo‘lmasa: Sozlamalar → Maxsus imkoniyatlar → Klaviatura → Yopishqoq tugmalar yorlig‘ini o‘chiring."},
+   {"t":"Kursor juda sekin","task":"<p>Yangi 4K monitor ulandi. Sichqoncha 800 DPI, Windows tezligi 10. Avval 1920 pikselli monitor bor edi.</p>","predict":{"q":"Ekranni kesib o‘tish uchun kerakli siljish qanday o‘zgaradi?","o":["O‘zgarmaydi","2 barobar oshadi","2 barobar kamayadi","4 barobar oshadi"],"a":1},"result":"2 barobar oshadi (≈ 6,1 sm dan ≈ 12,2 sm ga)","why":"Kenglik 1920 dan 3840 piksel bo‘ldi, 1 dyuym hamon 800 piksel beradi. 3840 ÷ 800 × 2,54 ≈ 12,2 sm.","more":"Yechim: DPI ni 1600 ga oshirish (tezlik 10 da qoladi)."},
+   {"t":"Kamera bor, ilova ko‘rmaydi","task":"<p>Kamera ilovasida tasvir bor. Lekin brauzerdagi saytda «Kamera topilmadi» xabari.</p>","predict":{"q":"Eng birinchi qayerni tekshirasiz?","o":["Drayverni qayta o‘rnatish","Brauzerdagi sayt ruxsati va Windows’dagi ish stoli ilovalari ruxsati","Kamerani boshqa USB portga ulash","Windows’ni qayta o‘rnatish"],"a":1},"result":"Ruxsatlar: sayt + desktop apps","why":"Kamera ilovasi ishlayotgan bo‘lsa, qurilma va drayver joyida. Muammo — keyingi bo‘g‘inlarda: ish stoli ilovalari ruxsati yoki saytning «Bloklash» holati.","more":"Yana bir sabab: kamerani boshqa dastur (masalan, Kamera ilovasi o‘zi) band qilgan bo‘lishi mumkin — uni yoping."}]
+  </script></div>
+
+  <h3>Hisobot shakli</h3>
+  <p>Hisobot 1–2 sahifa, har bir band uchun ekran rasmi (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul qatori: F.I.Sh., guruh, sana, ish nomi, kompyuter raqami</li>
+    <li data-pts="1">Qurilmalar dispetcherida klaviatura, sichqoncha, kamera va audio kiritish qurilmalari ro‘yxati (ekran rasmi)</li>
+    <li data-pts="1">Qo‘shilgan klaviatura tartibi va almashtirish usuli; ekran klaviaturasi ochilgan holat</li>
+    <li data-pts="1">Klaviatura testi natijasi: ishlamaydigan yoki «ghosting» bergan tugmalar (bo‘lmasa — «nuqson yo‘q»)</li>
+    <li data-pts="1">Sichqoncha sozlamalari: ko‘rsatkich tezligi, aniqlikni oshirish holati, DPI va hisoblangan siljish (sm)</li>
+    <li data-pts="1">Kamera: qo‘llanadigan ruxsat va fps (Kamera ilovasi sozlamalaridan), yorqinlik/kontrast sozlamasi</li>
+    <li data-pts="1">Mikrofon: tanlangan qurilma, kiritish ovozi, «Mikrofonni sinash» natijasi</li>
+    <li data-pts="1">Maxfiylik sozlamalari (Kamera va Mikrofon sahifalari) va ish yakunida dastlabki holatga qaytarilgani</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq, hammasi avtomatik tekshiriladi. Yuqoridagi uchta simulyator (klaviatura testeri, sezgirlik laboratoriyasi, ruxsatlar zanjiri) ham bahoga kiradi.</p>
+
+  <div class="w-match" data-title="1. Vazifa va Windows’dagi joyi" data-desc="Har bir vazifani Windows 10/11 dagi to‘g‘ri sozlash joyiga moslang."><script type="application/json">
+  [["Klaviatura tartibini qo‘shish","Vaqt va til → Til va mintaqa"],["Chapaqay uchun tugmalarni almashtirish","Bluetooth va qurilmalar → Sichqoncha"],["Tezlanishni (Enhance pointer precision) o‘chirish","Qo‘shimcha sichqoncha sozlamalari → Ko‘rsatkich parametrlari"],["Kamera yorqinligini sozlash (Windows 11)","Bluetooth va qurilmalar → Kameralar"],["Mikrofonni sinash","Tizim → Ovoz → Kiritish"],["Ilovaning mikrofonga kirishini o‘chirish","Maxfiylik va xavfsizlik → Mikrofon"],["Yopishqoq tugmalarni o‘chirish","Maxsus imkoniyatlar → Klaviatura"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Klaviatura va sichqoncha" data-desc="Amaliy vaziyatlar bo‘yicha 5 ta savol."><script type="application/json">
+  [{"q":"Klaviatura butunlay ishlamay qoldi, lekin sichqoncha ishlaydi. Parolni qanday kiritasiz?","o":["Ekran klaviaturasi (On-Screen Keyboard) orqali","Hech qanday yo‘l yo‘q","Sichqonchaning o‘ng tugmasi bilan","BIOS orqali"],"a":0,"e":"Kirish ekranida ham Maxsus imkoniyatlar belgisi orqali ekran klaviaturasini ochish mumkin."},
+   {"q":"Tartiblar ro‘yxatini chiqaruvchi Windows kombinatsiyasi qaysi?","o":["Win + Space","Win + L","Ctrl + Alt + Del","Win + D"],"a":0,"e":"Win + L — qulflash, Win + D — ish stoli."},
+   {"q":"Sichqoncha 1600 DPI, Windows tezligi 10. Uni 4 sm suring. Kursor necha piksel yuradi?","o":["≈ 2520","1600","6400","≈ 630"],"a":0,"e":"4 sm ≈ 1,575 dyuym; 1600 × 1,575 ≈ 2520 piksel."},
+   {"q":"Grafik dizayner uchun «Ko‘rsatkich aniqligini oshirish»ni qanday qoldirish tavsiya etiladi?","o":["O‘chiq — harakat doimo bir xil bo‘lishi uchun","Yoqilgan — tezroq ishlash uchun","Farqi yo‘q","Faqat sensorli panelda yoqilgan"],"a":0,"e":"Tezlanish kursor yo‘lini tezlikka bog‘laydi; aniq ishda bu xalaqit beradi."},
+   {"q":"Klaviaturada 4 ta tugmani bir vaqtda bosganda faqat 3 tasi qayd etildi. Bu hodisa qanday ataladi?","o":["Ghosting / rollover cheklovi","Debounce","Input lag","Tartib almashuvi"],"a":0,"e":"Membranali klaviaturalarning matritsa tuzilishi tufayli ba’zi kombinatsiyalar «yo‘qoladi»."}]
+  </script></div>
+
+  <div class="w-py" data-title="3. Ekranni kesib o‘tish masofasi" data-desc="Uch qator: ekran kengligi (piksel), sichqoncha DPI, Windows ko‘rsatkich ko‘paytiruvchisi (kasr, masalan 1.0). Ekranni to‘liq kesib o‘tish uchun sichqonchani necha sm surish kerakligini bir xona aniqlikda «Siljish: X sm» ko‘rinishida chiqaring (1 dyuym = 2.54 sm)." data-stdin="1920\n800\n1.0">
+  <script type="text/plain" class="kod">
+px = int(input())
+dpi = int(input())
+k = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1920\n800\n1.0","out":"Siljish: 6.1 sm"},{"in":"3840\n800\n1.0","out":"Siljish: 12.2 sm","nom":"4K monitor"},{"in":"2560\n400\n2.0","out":"Siljish: 8.1 sm"},{"in":"1920\n1600\n0.5","out":"Siljish: 6.1 sm","nom":"DPI 2x, tezlik 0.5x"},{"in":"1366\n1200\n1.25","out":"Siljish: 2.3 sm"}]</script>
+  <script type="text/plain" class="yechim">
+px = int(input())
+dpi = int(input())
+k = float(input())
+dyuym = px / (dpi * k)
+print(f"Siljish: {dyuym * 2.54:.1f} sm")
+  </script></div>
+
+  <div class="w-py" data-title="4. Veb-kamera oqimi USB 2.0 ga sig‘adimi?" data-desc="To‘rt qator: kenglik, balandlik (piksel), kadr chastotasi (fps) va bir piksel uchun bitlar soni (siqilmagan YUY2 formatida 16). Siqilmagan oqimni Mbit/s da (1 Mbit = 10⁶ bit) bir xona aniqlikda «Oqim: X Mbit/s» deb chiqaring. Ikkinchi qator: oqim 480 dan kam bo‘lsa — «USB 2.0: siqilmagan holda sig‘adi», aks holda — «USB 2.0: siqish (MJPEG/H.264) kerak». (Eslatma: amalda USB 2.0 ning foydali tezligi 480 dan ancha past.)" data-stdin="1920\n1080\n30\n16">
+  <script type="text/plain" class="kod">
+w = int(input())
+h = int(input())
+fps = int(input())
+bit = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1920\n1080\n30\n16","out":"Oqim: 995.3 Mbit/s\nUSB 2.0: siqish (MJPEG/H.264) kerak"},{"in":"1280\n720\n30\n16","out":"Oqim: 442.4 Mbit/s\nUSB 2.0: siqilmagan holda sig‘adi"},{"in":"640\n480\n30\n16","out":"Oqim: 147.5 Mbit/s\nUSB 2.0: siqilmagan holda sig‘adi"},{"in":"3840\n2160\n30\n16","out":"Oqim: 3981.3 Mbit/s\nUSB 2.0: siqish (MJPEG/H.264) kerak","nom":"4K"},{"in":"1280\n720\n60\n16","out":"Oqim: 884.7 Mbit/s\nUSB 2.0: siqish (MJPEG/H.264) kerak","nom":"720p60"}]</script>
+  <script type="text/plain" class="yechim">
+w = int(input())
+h = int(input())
+fps = int(input())
+bit = int(input())
+mbit = w * h * fps * bit / 10**6
+print(f"Oqim: {mbit:.1f} Mbit/s")
+if mbit < 480:
+    print("USB 2.0: siqilmagan holda sig‘adi")
+else:
+    print("USB 2.0: siqish (MJPEG/H.264) kerak")
+  </script></div>
+
+  <div class="w-order" data-title="5. «Meni eshitishmayapti» — tekshiruv tartibi" data-desc="Mikrofon muammosini qurilmadan ilovagacha bo‘lgan zanjir bo‘yicha to‘g‘ri tartibda tekshiring."><script type="application/json">
+  ["Garnitura ulagichi to‘liq kirganini va kabel/mute tugmasini tekshirish","Klaviaturadagi mikrofon mute tugmasi (indikator chirog‘i) holatini tekshirish","Ovoz → Kiritish bo‘limida to‘g‘ri qurilma tanlanganini va indikator harakatlanishini ko‘rish","Maxfiylik va xavfsizlik → Mikrofon bo‘limida kirish va ilova ruxsatlarini tekshirish","Brauzer yoki ilovadagi sayt ruxsati va tanlangan mikrofonni tekshirish","Ilova ichidagi mute belgisi o‘chirilganini tekshirish"]
+  </script></div>
+
+  <div class="w-trials" data-title="6. Diagnostika ssenariylari" data-desc="Har bir belgiga qarab nosozlik sababini bashorat qiling."><script type="application/json">
+  [{"t":"Indikator jim","task":"<p>Ovoz → Kiritish → «Mikrofonni sinash»: gapirganda indikator umuman harakatlanmaydi. Tanlangan qurilma — «Stereo Mix».</p>","predict":{"q":"Sabab?","o":["Mikrofon emas, kompyuter chiqish ovozini yozuvchi virtual qurilma tanlangan","Mikrofon kuyib ketgan","Internet yo‘q","Kamera o‘chiq"],"a":0},"result":"Noto‘g‘ri qurilma tanlangan","why":"Stereo Mix kolonkalarga ketayotgan ovozni «yozadi», sizning ovozingizni emas.","more":"Ro‘yxatdan garnitura yoki mikrofon massivini tanlang."},
+   {"t":"Qora kvadrat","task":"<p>Kamera ilovasi ochiladi, kamera chirog‘i yonmaydi, tasvir o‘rnida qora fon va kamera belgisi ustidan chiziq.</p>","predict":{"q":"Eng tezkor tekshiruv?","o":["Fizik parda yoki klaviaturadagi kamera o‘chirgichi (F-tugma)","Windows’ni yangilash","Monitorni almashtirish","Sichqonchani qayta ulash"],"a":0},"result":"Parda yoki apparat o‘chirgich","why":"Ko‘p noutbuklarda kamerani elektr jihatdan o‘chiradigan tugma yoki surgich bor — bunda tizim kamerani umuman ko‘rmasligi mumkin.","more":"Shundan keyin Windows Maxfiylik → Kamera ruxsatini tekshiring."},
+   {"t":"Ovoz «yoriladi»","task":"<p>Sinfdoshlar sizni eshitadi, lekin ovozingiz xirillab, «yorilib» eshitiladi. Kiritish ovozi 100, garnitura og‘izga juda yaqin.</p>","predict":{"q":"Nima qilish kerak?","o":["Kiritish ovozini pasaytirish va mikrofonni sal uzoqlashtirish","Kiritish ovozini yanada oshirish","Kamerani o‘chirish","Tartibni almashtirish"],"a":0},"result":"Darajani pasaytirish","why":"Signal haddan oshib «kesiladi» (clipping). 60–80 atrofidagi daraja va 2–3 barmoq masofa odatda yetarli.","more":"Bu mavzu 10-laboratoriyada (audio qurilmalar) chuqurroq o‘rganiladi."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Kamera va mikrofon ruxsatlari" data-desc="Ruxsatlar zanjiri bo‘yicha 4 ta savol."><script type="application/json">
+  [{"q":"Chrome orqali ochilgan videodars uchun Windows’da qaysi almashtirgich muhim?","o":["Ish stoli ilovalariga kameradan foydalanishga ruxsat berish","Faqat Microsoft Store ilovalari ro‘yxati","Joylashuv (Location) ruxsati","Bildirishnomalar"],"a":0,"e":"Brauzerlar Win32 ish stoli ilovalari hisoblanadi."},
+   {"q":"Saytga bir marta «Bloklash» bosilgan. Keyingi safar nima bo‘ladi?","o":["Sayt qayta so‘ramaydi — ruxsatni qulf belgisi orqali qo‘lda o‘zgartirish kerak","Har safar qayta so‘raydi","Windows o‘zi ruxsat beradi","Brauzer qayta o‘rnatilishi kerak"],"a":0,"e":"Brauzer qaroringizni eslab qoladi."},
+   {"q":"«Kameraga kirish» (Camera access) o‘chiq bo‘lsa nima bo‘ladi?","o":["Hech qanday ilova va brauzer kamerani ishlata olmaydi","Faqat brauzer ishlata olmaydi","Faqat Store ilovalari ishlata olmaydi","Kamera faqat qora-oq bo‘ladi"],"a":0,"e":"Bu — butun qurilma uchun umumiy almashtirgich."},
+   {"q":"Maxfiylik nuqtai nazaridan eng to‘g‘ri yondashuv qaysi?","o":["Faqat kerakli ilovalarga ruxsat berish, qolganlarini o‘chiq qoldirish","Hammaga ruxsat berish","Hammasini doim o‘chiq qoldirish","Faqat drayverni o‘chirish"],"a":0,"e":"Minimal imtiyozlar tamoyili: ilova faqat ishiga kerak bo‘lgan huquqni oladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Muammoda darhol drayverni o‘chirib, qayta o‘rnatish</td><td>vaqt yo‘qotiladi, ba’zan qurilma umuman yo‘qoladi</td><td>avval zanjir: kabel, parda, mute, ruxsat, ilovadagi tanlov</td></tr>
+    <tr><td>Faqat Windows ruxsatini tekshirib, brauzerni unutish</td><td>«Windows’da hammasi yoqilgan, lekin sayt ko‘rmaydi»</td><td>manzil qatoridagi qulf → Kamera/Mikrofon → Ruxsat</td></tr>
+    <tr><td>DPI ni ham, Windows tezligini ham maksimumga qo‘yish</td><td>kursor «sakraydi», aniq bosish qiyin</td><td>tezlikni 10 da qoldirib, DPI bilan moslash</td></tr>
+    <tr><td>Mikrofon darajasini 100 ga qo‘yish</td><td>xirillash, fon shovqini</td><td>gapirganda indikator o‘rtadan sal yuqorida bo‘lsin</td></tr>
+    <tr><td>Kamerani ikki dasturda bir vaqtda ochish</td><td>ikkinchi dasturda «Kamera band» xatosi</td><td>ortiqcha ilovalarni (Kamera, messenjerlar) yoping</td></tr>
+    <tr><td>Hamma ilovalarga kamera/mikrofon ruxsatini berib qo‘yish</td><td>maxfiylik xavfi</td><td>faqat kerakli ilovalarga ruxsat bering</td></tr>
+    <tr><td>Tartibni bilmasdan parol yozish</td><td>«noto‘g‘ri parol», hisob bloklanishi</td><td>ENG/РУС ko‘rsatkichiga qarab, keyin yozish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: texnik yordam navbatchisi</h3>
+    <p>Siz fakultetning texnik yordam navbatchisisiz. 6 ta talabadan murojaat keldi. Har biriga <b>eng to‘g‘ri birinchi qadam</b>ni tanlang va tekshiring. 6 tadan 6 — haqiqiy «studiya ustasi». <span class="xp">+50 XP</span></p>
+    <div class="card" id="a05-boss">
+      <style>
+        #a05-boss .a05-q{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+        #a05-boss .a05-q p{margin:0 0 6px;font-size:.92rem}
+        #a05-boss select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.88rem}
+        #a05-boss .a05-q.good{border-color:var(--ok)}
+        #a05-boss .a05-q.bad{border-color:var(--bad)}
+        #a05-boss .a05-e{display:none;font-size:.84rem;color:var(--text-2);margin-top:6px}
+        #a05-boss.shown .a05-e{display:block}
+        #a05-boss .a05-r{margin-top:10px;font-weight:700}
+      </style>
+      <div class="a05-list"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a05-bc" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a05-br" type="button">:ik-takror: Qaytadan</button></div>
+      <div class="a05-r"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a05-boss'); if(!w) return;
+      var Q=[
+        ['«Klaviaturada @ belgisini topa olmayapman — Shift+2 bosganda qo‘shtirnoq chiqadi.»',['Tartibni tekshirish: rus tartibida Shift+2 qo‘shtirnoq beradi','Klaviaturani almashtirish','Drayverni qayta o‘rnatish'],0,'Rus tartibida Shift+2 — qo‘shtirnoq; ingliz (US) tartibida — @.'],
+        ['«Sichqoncha chap tugmasi menyuni ochyapti, o‘ng tugma esa tanlayapti.»',['Sichqonchani qayta ulash','Asosiy sichqoncha tugmasini «Chap»ga qaytarish','Tezlikni 10 ga qo‘yish'],1,'Kimdir chapaqaylar uchun tugmalarni almashtirgan: Bluetooth va qurilmalar → Sichqoncha → Asosiy tugma.'],
+        ['«Kursor sekin yursa — juda aniq, tez yursa — uchib ketadi, o‘yinda nishonga tushira olmayapman.»',['DPI ni 3200 ga oshirish','Ko‘rsatkich aniqligini oshirishni (tezlanish) o‘chirish','Sichqoncha gilamchasini almashtirish'],1,'Bu tezlanish belgisi: kursor yo‘li tezlikka bog‘liq bo‘lib qolgan.'],
+        ['«Edge’da onlayn testda kamera ishlamayapti, Kamera ilovasida esa ishlaydi.»',['Kamera drayverini yangilash','Saytning kamera ruxsati va ish stoli ilovalari ruxsatini tekshirish','USB portni almashtirish'],1,'Kamera ilovasi ishlayapti — demak qurilma va drayver joyida, muammo brauzer/desktop ruxsatlarida.'],
+        ['«Telegram qo‘ng‘irog‘ida meni eshitishadi, lekin juda uzoqdan va shovqin bilan.»',['Ovoz → Kiritish’da garnitura mikrofonini tanlash','Kamerani o‘chirish','Brauzer keshini tozalash'],0,'Ehtimol noutbukning ichki mikrofon massivi tanlangan; garnitura mikrofoni og‘izga yaqin va shovqinni kamroq oladi.'],
+        ['«Klaviaturada hech narsa yozilmayapti, lekin sichqoncha ishlaydi. Ertaga topshirish!»',['Yangi kompyuter sotib olish','Kabelni boshqa USB portga ulab, Qurilmalar dispetcherini tekshirish; vaqtincha ekran klaviaturasi','BIOS ni qayta sozlash'],1,'Avval eng oddiy: port/kabel va qurilma aniqlanishi. Ishni to‘xtatmaslik uchun — Win+Ctrl+O ekran klaviaturasi.']
+      ];
+      var list=w.querySelector('.a05-list');
+      Q.forEach(function(q,i){ var d=document.createElement('div'); d.className='a05-q'; var p=document.createElement('p'); p.innerHTML='<b>'+(i+1)+'.</b> '+q[0]; var s=document.createElement('select'); s.setAttribute('aria-label','Murojaat '+(i+1));
+        var o0=document.createElement('option'); o0.value='-1'; o0.textContent='— birinchi qadamni tanlang —'; s.appendChild(o0);
+        q[1].forEach(function(t,k){ var o=document.createElement('option'); o.value=k; o.textContent=t; s.appendChild(o); });
+        var e=document.createElement('div'); e.className='a05-e'; e.textContent=q[3]; d.appendChild(p); d.appendChild(s); d.appendChild(e); list.appendChild(d); });
+      w.querySelector('.a05-bc').addEventListener('click',function(){ var qs=list.querySelectorAll('.a05-q'), ok=0; w.classList.add('shown');
+        Q.forEach(function(q,i){ var v=+qs[i].querySelector('select').value; qs[i].className='a05-q '+(v===q[2]?'good':'bad'); if(v===q[2]) ok++; });
+        w.querySelector('.a05-r').innerHTML=ok===Q.length?':ik-kubok: 6 / 6 — siz fakultetning eng yaxshi navbatchisisiz! +50 XP':':ik-ogoh: '+ok+' / '+Q.length+'. Izohlarni o‘qing va qaytadan urinib ko‘ring.'; });
+      w.querySelector('.a05-br').addEventListener('click',function(){ w.classList.remove('shown'); list.querySelectorAll('.a05-q').forEach(function(d){ d.className='a05-q'; d.querySelector('select').value='-1'; }); w.querySelector('.a05-r').textContent=''; });
+    })();
+    </script>
+    <p style="margin-top:12px"><b>Real topshiriq:</b> laboratoriya kompyuterida juftingiz bilan «buzish-tuzatish» o‘yinini o‘ynang: biringiz yashirincha bitta sozlamani o‘zgartiradi (masalan, ish stoli ilovalari uchun mikrofon ruxsati yoki asosiy sichqoncha tugmasi), ikkinchingiz uni zanjir bo‘yicha qidirib topadi. Rollarni almashtiring; topish vaqtini hisobotga yozing.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Tartib — Til va mintaqada; almashtirish — <kbd>Win</kbd>+<kbd>Space</kbd>; favqulodda — ekran klaviaturasi.</li>
+    <li>Skan-kod — tugmaning joyi, belgi — tartibga bog‘liq.</li>
+    <li>Piksel = DPI × dyuym × ko‘paytiruvchi; Windows tezligi 10 da ko‘paytiruvchi 1.</li>
+    <li>Tezlanish (Enhance pointer precision) — Ko‘rsatkich parametrlari yorlig‘ida.</li>
+    <li>Kamera/mikrofon zanjiri: qurilma → Windows ruxsati → ilova turi → brauzer → ilovadagi tanlov.</li>
+    <li>Mikrofon sinovi: Tizim → Ovoz → Kiritish → qurilma → «Mikrofonni sinash».</li>
+  </ol></div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Windows 11 da kamera yorqinligi va kontrastini qayerda sozlash mumkin?","o":["Sozlamalar → Bluetooth va qurilmalar → Kameralar","Sozlamalar → Shaxsiylashtirish → Fon","Boshqaruv paneli → Shriftlar","Vazifalar dispetcheri"],"a":0,"e":"Kamerani tanlasangiz, oldindan ko‘rish va tasvir sozlamalari chiqadi."},
+   {"q":"Ko‘rsatkich tezligi slayderi 10 da, sichqoncha 800 DPI. Bir dyuym siljishda kursor necha piksel yuradi?","o":["800","400","1600","2032"],"a":0,"e":"Ko‘paytiruvchi 1 — har bir hisob bir piksel."},
+   {"q":"Store’dan o‘rnatilgan ilovaga kamera ruxsatini qaysi almashtirgich boshqaradi?","o":["Ilovalarga kameradan foydalanishga ruxsat berish (ro‘yxatdagi ilova)","Ish stoli ilovalariga ruxsat","Brauzerdagi sayt ruxsati","Bluetooth"],"a":0,"e":"Store ilovalari ro‘yxatda alohida-alohida ko‘rsatiladi."},
+   {"q":"Mikrofon ishlayotganini eng tez qanday ko‘rasiz?","o":["Ovoz → Kiritish’da gapirganda indikator harakatlanadimi","Ekran yorqinligini oshirib","Klaviatura testeri bilan","Qurilma nomini o‘zgartirib"],"a":0,"e":"Indikator jim bo‘lsa — signal OT gacha yetib kelmayapti."},
+   {"q":"Bir xil kenglikdagi ikki monitor: 1920 va 3840 piksel. Bir xil siljish hissini saqlash uchun DPI ni qanday o‘zgartirasiz?","o":["2 barobar oshirasiz","2 barobar kamaytirasiz","O‘zgartirmaysiz","4 barobar oshirasiz"],"a":0,"e":"Piksellar 2 barobar ko‘p — DPI ham 2 barobar ko‘p bo‘lishi kerak (yoki ko‘paytiruvchi)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Klaviatura tartibi nima va Windows 10/11 da uni qanday qo‘shasiz?</summary><p>Fizik tugmalarga biriktirilgan belgilar jadvali. <span class="menu">Sozlamalar → Vaqt va til → Til va mintaqa</span> → til yonidagi «…» → Til parametrlari → Klaviatura qo‘shish. Almashtirish: <kbd>Win</kbd>+<kbd>Space</kbd>.</p></details>
+    <details class="qa"><summary>Skan-kod (event.code) va belgi (event.key) farqi nimada?</summary><p>Skan-kod tugmaning fizik joyini bildiradi va tartibga bog‘liq emas; belgi esa joriy tartibga ko‘ra chiqadigan harf yoki simvol.</p></details>
+    <details class="qa"><summary>Rollover va ghosting nima?</summary><p>Rollover — bir vaqtda to‘g‘ri qayd etiladigan tugmalar soni; ghosting — bir nechta tugma bosilganda ba’zilarining yo‘qolishi yoki soxta signal paydo bo‘lishi. NKRO klaviaturalarda bu muammo yo‘q.</p></details>
+    <details class="qa"><summary>DPI va Windows ko‘rsatkich tezligi qanday bog‘langan?</summary><p>Kursor siljishi = DPI × sichqoncha siljishi (dyuym) × Windows ko‘paytiruvchisi. Slayderning o‘rta holatida ko‘paytiruvchi 1; uni o‘zgartirish piksellar «sakrashi» yoki hisoblarning tashlanishiga olib keladi.</p></details>
+    <details class="qa"><summary>«Ko‘rsatkich aniqligini oshirish» nima va u qayerda o‘chiriladi?</summary><p>Sichqoncha tezlanishi: tez harakatda kursor uzoqroq boradi. <span class="menu">Sozlamalar → Bluetooth va qurilmalar → Sichqoncha → Qo‘shimcha sichqoncha sozlamalari → Ko‘rsatkich parametrlari</span>.</p></details>
+    <details class="qa"><summary>Kamera ishlashi uchun Windows’dagi qaysi uchta almashtirgich muhim?</summary><p><span class="menu">Maxfiylik va xavfsizlik → Kamera</span>: Kameraga kirish (umumiy), Ilovalarga ruxsat (Store ilovalari), Ish stoli ilovalariga ruxsat (brauzerlar, Zoom, Telegram Desktop kabi).</p></details>
+    <details class="qa"><summary>Mikrofonni Windows’da qanday sinaysiz va darajani qanday sozlaysiz?</summary><p><span class="menu">Tizim → Ovoz → Kiritish</span> → qurilmani tanlang → «Kiritish ovozi» slayderi va «Mikrofonni sinash». Gapirganda indikator o‘rtadan sal yuqori bo‘lishi kerak.</p></details>
+    <details class="qa"><summary>«Kamera ilovasida tasvir bor, saytda yo‘q» holatida qaysi tartibda tekshirasiz?</summary><p>Qurilma va drayver joyida. Keyin: Windows’dagi ish stoli ilovalari ruxsati → brauzerdagi sayt ruxsati (qulf belgisi) → saytda tanlangan kamera → kamerani band qilgan boshqa dastur.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy videokamera va veb-kameralarning texnik imkoniyatlarini tahlil qilish»</b> (4 soat). Variantingizdagi vaziyat uchun kamida <b>uchta</b> veb-kamera (yoki kamera + mikrofon + kiritish qurilmalari to‘plami) modelini rasmiy manbalardan tanlang, ularning parametrlarini (ruxsat, fps, ko‘rish burchagi, fokus, mikrofon, ulanish, maxfiylik pardasi) qiyosiy jadvalga keltiring va tavsiyangizni asoslang. Iloji bo‘lsa, o‘z kamerangizning Kamera ilovasidagi rejimlarini ham tekshirib, jadvalga qo‘shing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Masofaviy o‘qiydigan talaba: kichik xonadagi stol, noutbukka qo‘shimcha veb-kamera va garnitura tanlash.",
+   "Kafedra majlislar xonasi (10–12 kishi): keng ko‘rish burchakli kamera va uzoqdan eshitadigan mikrofon.",
+   "Onlayn imtihon proktoringi: yuzni aniq ko‘rsatadigan kamera, yorug‘lik sharoiti va mikrofon talablari.",
+   "Video-bloger (YouTube darslari): 1080p 60 fps yoki 4K kamera, alohida USB mikrofon, kiritish qurilmalari.",
+   "Stream qiluvchi o‘yinchi: veb-kamera, mikrofon, NKRO klaviatura va yuqori DPI li sichqoncha to‘plami.",
+   "Shifokor teletibbiyot kabineti: rang aniqligi va avtofokus muhim bo‘lgan kamera.",
+   "Ochiq-ofis (open space) xodimi: shovqinni bostiruvchi mikrofonli garnitura va 1080p kamera.",
+   "Chet tili o‘qituvchisi (onlayn dars): ovoz sifati ustuvor, kamera — o‘rtacha.",
+   "Hujjat va doska ko‘rsatuvchi o‘qituvchi: hujjat-kamera (document camera) va oddiy veb-kamera qiyosi.",
+   "Kichik do‘kon xavfsizligi uchun kompyuterga ulangan USB kamera va IP-kamera qiyosi (faqat texnik parametrlar).",
+   "Qishloq maktabidagi kam yorug‘ xona: past yorug‘likda yaxshi ishlaydigan kamera va mikrofon.",
+   "Chapaqay grafik dizayner: kamera bilan birga ergonomik sichqoncha va klaviatura tanlash."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kamida 3 ta model, har birida kamida 6 ta parametr (ruxsat, fps, ko‘rish burchagi, fokus, mikrofon, ulanish); manbalar ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Vaziyat talablari (yorug‘lik, masofa, shovqin, maxfiylik) tahlil qilingan va tanlov asoslangan</td><td>1</td></tr>
+    <tr><td>O‘z kamerasi/mikrofoni sinovi natijasi (Kamera ilovasi rejimlari, mikrofon darajasi) ilova qilingan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish: jadval nomi, birliklar, xulosa, PDF</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tartib ≠ tugma</b>Fizik tugma bitta, belgilar tartibga bog‘liq; parol yozishdan oldin tilga qarang.</div>
+    <div><b>Klaviaturani sinang</b>Tester barcha tugmalarni va rollover’ni ko‘rsatadi; favqulodda holat uchun ekran klaviaturasi bor.</div>
+    <div><b>DPI × tezlik</b>Kursor siljishi ikkalasining ko‘paytmasi; aniq ish uchun tezlik 10 va tezlanish o‘chiq.</div>
+    <div><b>Kamera va mikrofon — zanjir</b>Qurilma → Windows ruxsati → ilova turi → brauzer → ilovadagi tanlov.</div>
+    <div><b>Avval oddiy narsa</b>Parda, mute tugmasi va kabel — drayverdan oldin tekshiriladi.</div>
+    <div><b>To‘g‘ri daraja</b>Mikrofon darajasi o‘rtadan sal yuqori: na jim, na «yorilgan».</div>
+    <div><b>Minimal ruxsat</b>Kamera va mikrofonni faqat kerakli ilovalarga bering — bu maxfiylik qoidasi.</div>
+  </div>
+</section>

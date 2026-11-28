@@ -1,0 +1,375 @@
+<!--meta
+{
+  "lead": "Yangi printer ulandi — chop etmaydi. Windows yangilandi — Wi‑Fi yo‘qoldi. Bunday holatlarning ko‘pchiligida «aybdor» — <b>drayver</b>. Bugun Qurilmalar dispetcheri (Device Manager), Windows Update’ning ixtiyoriy drayverlari va <code>pnputil</code> bilan ishlaysiz: noma’lum qurilmani Hardware ID bo‘yicha aniqlash, drayverni o‘rnatish, yangilash, orqaga qaytarish va o‘chirishni o‘rganasiz, simulyatorda esa sariq belgili 6 ta qurilmani «davolaysiz».",
+  "goals": [
+    "Qurilmalar dispetcherini ochib, sariq uchburchak, pastga strelka va «Boshqa qurilmalar» belgilarini o‘qiy olasiz",
+    "xato kodlari (Code 10, 22, 28, 43, 52) bo‘yicha nosozlik sababini aniqlay olasiz",
+    "Hardware ID (VEN/DEV, VID/PID) bo‘yicha noma’lum qurilmaning ishlab chiqaruvchisini topa olasiz",
+    "drayverni avtomatik, Windows Update ixtiyoriy yangilanishlari va ishlab chiqaruvchi paketi orqali o‘rnata olasiz",
+    "muammoli yangilanishdan so‘ng drayverni orqaga qaytara (Roll Back) va to‘liq o‘chirib qayta o‘rnata olasiz",
+    "o‘zgarishdan oldin tiklash nuqtasi yaratib, natijani pnputil va PowerShell bilan tekshira olasiz"
+  ],
+  "z": "Sariq belgi — savol, kod — javob",
+  "pyto": "Drayver bilan ishlashning oltin qoidasi: <b>avval tiklash nuqtasi, keyin o‘zgarish</b>. Drayverni faqat rasmiy manbadan oling: Windows Update, kompyuter yoki qurilma ishlab chiqaruvchisining sayti. «Driver Booster» uslubidagi noma’lum dasturlar — xavf manbai :ik-qalqon:"
+}
+-->
+<div class="hook"><b class="q">Kecha ishlagan Wi‑Fi bugun nega «yo‘q»?</b><p>Kechqurun noutbuk yangilanishlarni o‘rnatdi va qayta yondi. Ertalab vazifalar panelida Wi‑Fi belgisi yo‘q, Qurilmalar dispetcherida esa adapter yonida sariq uchburchak: <i>«Ushbu qurilmani ishga tushirib bo‘lmaydi. (Code 10)»</i>. Panikaga tushib Windows’ni qayta o‘rnatish shart emas: drayver yorlig‘ida <b>«Oldingi drayverga qaytarish»</b> tugmasi bor — 30 soniyalik ish. Bugun qaysi belgi va kodda qaysi «dori» ishlatilishini o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Drayver (driver)","d":"Operatsion tizim va qurilma o‘rtasidagi «tarjimon» dastur. Odatda .inf, .sys va .cat fayllaridan iborat paket."},
+   {"t":"Qurilmalar dispetcheri (Device Manager)","d":"Windows’ning barcha qurilmalar, ularning holati va drayverlarini ko‘rsatuvchi vositasi: Win+X → Qurilmalar dispetcheri yoki devmgmt.msc."},
+   {"t":"Hardware ID","d":"Qurilmaning identifikatori: PCI\\VEN_8086&DEV_… yoki USB\\VID_046D&PID_…. VEN/VID — ishlab chiqaruvchi, DEV/PID — model."},
+   {"t":"Xato kodi (Code NN)","d":"Qurilma holati maydonidagi raqam: 10 — ishga tushmadi, 22 — o‘chirilgan, 28 — drayver o‘rnatilmagan, 43 — qurilma xato haqida xabar bergan, 52 — raqamli imzo tekshirilmadi."},
+   {"t":"Roll Back Driver","d":"Drayverni oldingi versiyaga qaytarish. Faqat oldingi drayver tizimda saqlangan bo‘lsa faol bo‘ladi."},
+   {"t":"Ixtiyoriy yangilanishlar","d":"Windows Update bo‘limi: avtomatik o‘rnatilmaydigan drayver yangilanishlari shu yerdan qo‘lda tanlanadi."},
+   {"t":"Driver Store va pnputil","d":"Driver Store — Windows o‘rnatilgan drayver paketlarini saqlaydigan joy. pnputil — ular bilan buyruq satrida ishlash vositasi."},
+   {"t":"Raqamli imzo","d":"Drayver paketining ishlab chiqaruvchi tomonidan imzolangani va o‘zgartirilmaganining kafolati. Imzosiz drayverni zamonaviy Windows odatda yuklamaydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Ma’ruzada (13-mavzu) drayverlar va konfiguratsiya haqida gapirdik. Bugun ularni «ko‘z bilan» o‘qishni o‘rganamiz. Qurilmalar dispetcheridagi belgilar:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">!</div><h4>Sariq uchburchak</h4><p>Qurilma muammoli: drayver yo‘q, ishga tushmadi yoki xato. Xususiyatlar → «Umumiy» yorlig‘ida xato kodi yoziladi.</p></div>
+    <div class="feature"><div class="ic">↓</div><h4>Pastga strelka</h4><p>Qurilma qo‘lda o‘chirilgan (Code 22). Bu nosozlik emas — kimdir uni o‘chirgan.</p></div>
+    <div class="feature"><div class="ic">?</div><h4>Boshqa qurilmalar</h4><p>Windows qurilmani taniydi, lekin mos drayver topmadi: «Noma’lum qurilma», «PCI … Controller» (ko‘pincha Code 28).</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">17.1-jadval. Eng ko‘p uchraydigan xato kodlari</div>
+  <table><thead><tr><th>Kod</th><th>Windows xabari (qisqacha)</th><th>Ehtimoliy sabab</th><th>Birinchi chora</th></tr></thead><tbody>
+    <tr><td>1</td><td>Qurilma to‘g‘ri sozlanmagan</td><td>Drayver yo‘q yoki noto‘g‘ri</td><td>Drayverni yangilash</td></tr>
+    <tr><td>10</td><td>Qurilmani ishga tushirib bo‘lmaydi</td><td>Mos kelmaydigan yoki buzilgan drayver, ko‘pincha yangilanishdan keyin</td><td>Roll Back yoki ishlab chiqaruvchi drayveri</td></tr>
+    <tr><td>22</td><td>Qurilma o‘chirilgan</td><td>Qo‘lda o‘chirilgan</td><td>«Qurilmani yoqish»</td></tr>
+    <tr><td>28</td><td>Drayverlar o‘rnatilmagan</td><td>Windows mos drayver topmagan</td><td>Hardware ID → ishlab chiqaruvchi drayveri yoki ixtiyoriy yangilanishlar</td></tr>
+    <tr><td>43</td><td>Qurilma muammo haqida xabar bergani uchun to‘xtatildi</td><td>Ko‘pincha apparat: kabel, port, quvvat; ba’zan drayver</td><td>Boshqa port/kabel, keyin qayta o‘rnatish</td></tr>
+    <tr><td>45</td><td>Qurilma hozir ulanmagan</td><td>Avval ulangan, hozir yo‘q («arvoh» qurilma)</td><td>Ko‘rinish → Yashirin qurilmalarni ko‘rsatish; keraksizini o‘chirish</td></tr>
+    <tr><td>52</td><td>Raqamli imzoni tekshirib bo‘lmaydi</td><td>Imzosiz yoki o‘zgartirilgan drayver</td><td>Drayverni o‘chirib, rasmiy imzolangan versiyani o‘rnatish</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Pastga strelkali qurilma — albatta nosoz qurilma.","a":false,"e":"Strelka qurilma qo‘lda o‘chirilganini bildiradi (Code 22). «Yoqish» kifoya."},
+   {"s":"Hardware ID’dagi VEN_8086 qurilma Intel kompaniyasiniki ekanini bildiradi.","a":true,"e":"8086 — Intel’ning PCI ishlab chiqaruvchi kodi. 10DE — NVIDIA, 1002 — AMD, 10EC — Realtek."},
+   {"s":"«Drayverni orqaga qaytarish» tugmasi har doim faol.","a":false,"e":"Faqat oldingi drayver Driver Store’da saqlangan bo‘lsa faol. Yangi o‘rnatilgan qurilmada u kulrang bo‘ladi."},
+   {"s":"Code 43 bilan USB qurilma ko‘pincha kabel, port yoki quvvat muammosini bildiradi.","a":true,"e":"Qurilma o‘zi «xato» haqida xabar bergan. Avval fizik qismni tekshiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Laboratoriya ishi" data-sub="17.1-mavzu">
+  <h2>Qurilma drayverlarini o‘rnatish va yangilash</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Windows’da qurilmalar holatini tahlil qilish; noma’lum va muammoli qurilmalar uchun mos drayverni aniqlash, rasmiy manbadan o‘rnatish, yangilash, orqaga qaytarish va o‘chirish ko‘nikmalarini shakllantirish; o‘zgarishlarni xavfsiz (tiklash nuqtasi bilan) bajarish va hujjatlashtirish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><p>Windows 10/11 li kompyuter (administrator huquqi bilan; laboratoriya kompyuterida — o‘qituvchi ruxsati bilan); USB qurilmalar (fleshka, sichqoncha, veb-kamera yoki printer); Internet. Vositalar: Qurilmalar dispetcheri (<code>devmgmt.msc</code>), Windows Update, Tizim himoyasi, PowerShell / Buyruqlar satri (administrator).</p></div>
+  </div>
+  <div class="callout warn"><b>Ehtiyot bo‘ling.</b> Haqiqiy kompyuterda tarmoq adapteri yoki disk kontrolleri drayverini o‘chirib tashlamang — Internet va tizim yuklanishi uzilishi mumkin. Tajribalarni USB qurilmalar (fleshka, sichqoncha, kamera) ustida qiling. Murakkab holatlarni pastdagi simulyatorda mashq qiling.</div>
+
+  <h3>Namunaviy topshiriq 1. Xavfsizlik zaxirasi: tiklash nuqtasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tizim himoyasini oching</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>SystemPropertiesProtection</code> (yoki Start → «Tiklash nuqtasini yaratish»). «Himoya sozlamalari» ro‘yxatida tizim diski (C:) uchun himoya <b>Yoqilgan</b> bo‘lsin; o‘chiq bo‘lsa — <b>Sozlash → Tizim himoyasini yoqish</b>.</p></li>
+    <li><div class="st-title">Nuqta yarating</div><p><b>Yaratish (Create)</b> → nom: <code>Lab17 - drayverlardan oldin</code> → bir necha soniyada tayyor. Agar drayver muammo tug‘dirsa, shu oynadagi <b>Tizimni tiklash</b> orqali ortga qaytasiz.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Qurilmalar dispetcherini o‘qish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Oching</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <b>Qurilmalar dispetcheri (Device Manager)</b> yoki <code>devmgmt.msc</code>. Muammoli qurilma bo‘lsa, uning toifasi avtomatik ochilgan bo‘ladi.</p></li>
+    <li><div class="st-title">Yashirin qurilmalar</div><p><b>Ko‘rinish (View) → Yashirin qurilmalarni ko‘rsatish (Show hidden devices)</b>: xira belgili qurilmalar — avval ulangan, hozir yo‘q (Code 45). Eski fleshka, telefon, printerlarning «arvohlari» shu yerda.</p></li>
+    <li><div class="st-title">Xususiyatlar oynasi</div><p>Qurilmani ikki marta bosing. <b>Umumiy</b> — holat va xato kodi; <b>Drayver</b> — ta’minotchi, sana, versiya, raqamli imzo egasi va tugmalar (Yangilash, Orqaga qaytarish, O‘chirish, Olib tashlash); <b>Tafsilotlar (Details)</b> → «Xususiyat» ro‘yxatidan <b>Apparat identifikatorlari (Hardware Ids)</b>.</p></li>
+    <li><div class="st-title">Hardware ID ni «o‘qing»</div><p><code>PCI\VEN_10EC&amp;DEV_8168</code> — VEN_10EC (Realtek), DEV_8168 (Realtek’ning gigabit Ethernet kontrollerlari oilasi). <code>USB\VID_046D&amp;PID_…</code> — VID_046D (Logitech). Ishlab chiqaruvchini bilgach, drayverni <b>o‘sha kompaniya yoki noutbuk ishlab chiqaruvchisi saytidan</b> qidirasiz.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">17.2-jadval. Ko‘p uchraydigan ishlab chiqaruvchi kodlari (VEN — PCI, VID — USB)</div>
+  <table><thead><tr><th>Kod</th><th>Ishlab chiqaruvchi</th><th>Qayerda uchraydi</th></tr></thead><tbody>
+    <tr><td>VEN_8086</td><td>Intel</td><td>Chipset, Wi‑Fi, Bluetooth, integratsiyalangan grafika</td></tr>
+    <tr><td>VEN_10DE</td><td>NVIDIA</td><td>Diskret videokarta</td></tr>
+    <tr><td>VEN_1002</td><td>AMD (ATI)</td><td>Videokarta, integratsiyalangan grafika</td></tr>
+    <tr><td>VEN_10EC</td><td>Realtek</td><td>Tarmoq kartasi, karta o‘quvchi, audio</td></tr>
+    <tr><td>VID_046D</td><td>Logitech</td><td>Sichqoncha, klaviatura, veb-kamera</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 3. Drayverni o‘rnatish va yangilashning uch yo‘li</h3>
+  <div class="tabs">
+    <div class="tab" data-label="1. Windows Update">
+      <ol class="steps">
+        <li><div class="st-title">Ixtiyoriy drayverlar</div><p>Windows 11: <b>Sozlamalar → Windows Update → Qo‘shimcha parametrlar (Advanced options) → Ixtiyoriy yangilanishlar (Optional updates) → Drayver yangilanishlari</b>. Windows 10: <b>Settings → Update &amp; Security → Windows Update → View optional updates → Driver updates</b>.</p></li>
+        <li><div class="st-title">Tanlab o‘rnating</div><p>Faqat <b>muammoli qurilmangizga tegishli</b> drayverni belgilang. «Hammasini o‘rnatish» shart emas: ishlab turgan qurilma drayverini sababsiz almashtirish yangi muammo keltirishi mumkin.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="2. Ishlab chiqaruvchi paketi">
+      <ol class="steps">
+        <li><div class="st-title">Rasmiy manba</div><p>Noutbuk bo‘lsa — uning ishlab chiqaruvchisining «Support/Drivers» sahifasi (model yoki seriya raqami bo‘yicha). Videokarta uchun — NVIDIA, AMD yoki Intel’ning rasmiy dasturi/sahifasi. Printerlar uchun — printer ishlab chiqaruvchisi sayti.</p></li>
+        <li><div class="st-title">O‘rnatish</div><p>Paket <code>.exe</code> bo‘lsa — uni ishga tushiring. Faqat <code>.inf</code> fayllar bo‘lsa: Qurilmalar dispetcheri → qurilma → <b>Drayverni yangilash → Ushbu kompyuterda drayverlarni qidirish (Browse my computer)</b> → papkani ko‘rsating, «Qism papkalarni qo‘shish» belgisi bilan.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="3. Qurilmalar dispetcheri">
+      <ol class="steps">
+        <li><div class="st-title">Avtomatik qidirish</div><p>Qurilma → o‘ng tugma → <b>Drayverni yangilash → Drayverlarni avtomatik qidirish</b>. Windows lokal Driver Store’ni tekshiradi; «Eng yaxshi drayverlar o‘rnatilgan» desa, bu faqat <i>kompyuterdagilar</i> orasida eng yaxshisi degani.</p></li>
+        <li><div class="st-title">Ro‘yxatdan tanlash</div><p><b>Browse my computer → Kompyuterdagi mavjud drayverlar ro‘yxatidan tanlash</b>: bir nechta versiya bo‘lsa, kerakligini qo‘lda tanlash mumkin (masalan, eskiroq, barqaror versiya).</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Namunaviy topshiriq 4. Orqaga qaytarish va qayta o‘rnatish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Roll Back</div><p>Muammo yangilanishdan keyin boshlangan bo‘lsa: Xususiyatlar → <b>Drayver → Oldingi drayverga qaytarish</b> → sababni tanlang → Ha. Qurilma oldingi versiya bilan qayta ishga tushadi.</p></li>
+    <li><div class="st-title">Toza qayta o‘rnatish</div><p>Drayver buzilgan bo‘lsa: o‘ng tugma → <b>Qurilmani olib tashlash (Uninstall device)</b> → kerak bo‘lsa <b>«Ushbu qurilma drayverini olib tashlashga urinish»</b> belgisi → menyudan <b>Amal → Apparat o‘zgarishlarini skanerlash (Scan for hardware changes)</b>. Windows qurilmani qayta topib, drayver o‘rnatadi.</p></li>
+    <li><div class="st-title">Avtomatik almashtirishni to‘xtatish (kerak bo‘lsa)</div><p>Windows Update yana «yomon» versiyani o‘rnataversa: <b>Tizim xususiyatlari → Uskunalar (Hardware) → Qurilmalarni o‘rnatish parametrlari</b> orqali avtomatik drayver yuklashni cheklash mumkin. Bu — vaqtinchalik chora, ishlab chiqaruvchi tuzatgan versiyani kuting.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell (Administrator) — drayverlar auditi</span></div><pre>PS&gt; Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK' |
+      Select-Object Status, Class, FriendlyName, InstanceId
+# muammoli qurilmalar ro‘yxati
+
+PS&gt; pnputil /enum-devices /problem          # xato kodli qurilmalar (Windows 10 2004+)
+PS&gt; pnputil /enum-drivers                   # Driver Store’dagi oemNN.inf paketlar
+PS&gt; pnputil /add-driver C:\Drivers\*.inf /subdirs /install
+PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div>
+
+  <h3>Laboratoriya simulyatori: «Qurilmalar dispetcheri — klinika»</h3>
+  <p>Bu kompyuterda <b>6 ta muammo</b> bor (ulardan biri sariq belgisiz «yashiringan»). Qurilmani tanlang, xususiyatlarini o‘qing (holat, drayver, Hardware ID, izoh) va mos amalni bajaring. Ishlab turgan qurilmalarga keraksiz amal qilsangiz — xato hisoblanadi. Maqsad: <b>6/6 tuzatilgan, xatolar ≤ 2</b>.</p>
+  <div class="card" id="a17-dm">
+    <style>
+      #a17-dm .a17-g{display:grid;grid-template-columns:minmax(230px,.9fr) 1.3fr;gap:14px}
+      @media (max-width:760px){#a17-dm .a17-g{grid-template-columns:1fr}}
+      #a17-dm .a17-tree{border:1px solid var(--line-2);border-radius:10px;padding:8px;font:.84rem var(--f-mono);background:var(--surface);max-height:430px;overflow:auto}
+      #a17-dm .a17-cat{margin:4px 0 2px;color:var(--text-2);font-weight:600}
+      #a17-dm .a17-dev{display:flex;gap:6px;align-items:center;padding:3px 6px 3px 18px;border-radius:6px;cursor:pointer;border:0;background:none;color:var(--text);font:inherit;text-align:left;width:100%}
+      #a17-dm .a17-dev:hover{background:var(--surface-2)} #a17-dm .a17-dev.sel{background:rgba(var(--accent-rgb),.18)}
+      #a17-dm .a17-b{display:inline-flex;width:16px;height:16px;border-radius:4px;align-items:center;justify-content:center;font:800 .7rem var(--f-mono);flex:none}
+      #a17-dm .a17-b.w{background:#FBBF24;color:#1b1300} #a17-dm .a17-b.d{background:#64748B;color:#fff} #a17-dm .a17-b.ok{background:transparent;border:1px solid var(--line-2)} #a17-dm .a17-b.u{background:#FB7185;color:#fff}
+      #a17-dm .a17-p{border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;background:var(--surface);font-size:.87rem}
+      #a17-dm .a17-p table{width:100%;font-size:.82rem;border-collapse:collapse}
+      #a17-dm .a17-p td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+      #a17-dm .a17-p td:first-child{color:var(--text-2);width:38%}
+      #a17-dm .a17-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      #a17-dm .a17-acts button{font-size:.78rem}
+      #a17-dm .a17-log{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface-2);font:.8rem/1.5 var(--f-mono);max-height:160px;overflow:auto}
+      #a17-dm .a17-st{font:800 1.05rem var(--f-display);margin:8px 0 0}
+    </style>
+    <h4 style="margin-top:0">:ik-sozlama: Device Manager — DESKTOP-LAB17</h4>
+    <div class="a17-g">
+      <div class="a17-tree" id="a17-tree"></div>
+      <div>
+        <div class="a17-p" id="a17-p">Chapdan qurilmani tanlang.</div>
+        <div class="a17-st" id="a17-st"></div>
+        <div class="a17-log" id="a17-log">Jurnal:</div>
+        <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="a17-rs">:ik-takror: Qaytadan</button></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var W=document.getElementById('a17-dm'); if(!W) return;
+    var A={
+      upd:'Drayverni yangilash → avtomatik qidirish',
+      wu:'Windows Update → Ixtiyoriy yangilanishlar → shu qurilma drayveri',
+      oem:'Ishlab chiqaruvchi saytidan drayver → «Browse my computer»',
+      rb:'Oldingi drayverga qaytarish (Roll Back)',
+      en:'Qurilmani yoqish (Enable)',
+      dis:'Qurilmani o‘chirish (Disable)',
+      un:'Olib tashlash + drayverni o‘chirish → rasmiy imzolangan drayver o‘rnatish',
+      phy:'Fizik: boshqa port/kabel → apparat o‘zgarishlarini skanerlash'
+    };
+    function D(){ return [
+      {c:'Audio kirish va chiqishlari',n:'Speakers (Realtek(R) Audio)',s:'ok'},
+      {c:'Displey adapterlari',n:'Microsoft Basic Display Adapter',s:'ok',bad:1,code:'—',st:'Qurilma normal ishlamoqda.',prov:'Microsoft',date:'21.06.2006',ver:'10.0.x',sig:'Microsoft Windows',hw:'PCI\\VEN_8086&DEV_…&SUBSYS_…',note:'Ekran aniqligi faqat 1024×768, yorqinlikni sozlab bo‘lmaydi. Bu — Windows’ning «zaxira» universal drayveri: haqiqiy grafika drayveri o‘rnatilmagan.',fix:['wu','oem'],why:'Intel (VEN_8086) grafika drayveri o‘rnatildi: aniqlik 1920×1080, yorqinlik sozlanadi.'},
+      {c:'Kameralar',n:'Integrated Camera',s:'d',bad:1,code:'22',st:'Ushbu qurilma o‘chirilgan. (Code 22)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\VID_…&PID_…&MI_00',note:'Talaba «kamera ishlamayapti» deydi. Yaqinda kimdir maxfiylik uchun kamerani o‘chirgan.',fix:['en'],why:'Qurilma yoqildi — kamera ishlamoqda.'},
+      {c:'Klaviaturalar',n:'Standard PS/2 Keyboard',s:'ok'},
+      {c:'Sichqonchalar',n:'HID-compliant mouse',s:'ok'},
+      {c:'Tarmoq adapterlari',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'Ushbu qurilmani ishga tushirib bo‘lmaydi. (Code 10)',prov:'Intel',date:'kecha o‘rnatilgan',ver:'yangi versiya (Windows Update)',sig:'Microsoft Windows Hardware Compatibility Publisher',hw:'PCI\\VEN_8086&DEV_…',note:'Kecha kechqurun Windows Update orqali yangi drayver o‘rnatilgan. Shungacha Wi‑Fi muammosiz ishlagan. «Oldingi drayverga qaytarish» tugmasi faol.',fix:['rb'],why:'Oldingi drayverga qaytarildi — Wi‑Fi tiklandi. Jurnalga yozing va ishlab chiqaruvchi tuzatgan versiyani kuting.'},
+      {c:'Tarmoq adapterlari',n:'Realtek PCIe GbE Family Controller',s:'ok'},
+      {c:'Bluetooth',n:'Generic Bluetooth Adapter',s:'w',bad:1,code:'52',st:'Windows ushbu qurilma uchun zarur drayverlarning raqamli imzosini tekshira olmaydi. (Code 52)',prov:'noma’lum',date:'—',ver:'1.0.0.1',sig:'Raqamli imzo yo‘q',hw:'USB\\VID_8087&PID_…',note:'Foydalanuvchi drayverni forumdagi havoladan «tezroq» deb yuklab o‘rnatgan. VID_8087 — Intel USB qurilmalari kodi.',fix:['un'],why:'Imzosiz drayver o‘chirildi, rasmiy imzolangan drayver o‘rnatildi — Bluetooth ishlayapti.'},
+      {c:'Boshqa qurilmalar',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'Ushbu qurilma uchun drayverlar o‘rnatilmagan. (Code 28)',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'Windows qayta o‘rnatilgandan keyin paydo bo‘lgan. VEN_8086 — Intel; bu ko‘pincha chipset tarkibidagi boshqaruv interfeysi. Avtomatik qidirish «drayver topilmadi» degan.',fix:['oem','wu'],why:'Noutbuk ishlab chiqaruvchisining chipset/boshqaruv interfeysi drayveri o‘rnatildi — qurilma tegishli toifaga o‘tdi.'},
+      {c:'USB kontrollerlari',n:'Unknown USB Device (Device Descriptor Request Failed)',s:'w',bad:1,code:'43',st:'Windows ushbu qurilmani muammo haqida xabar bergani uchun to‘xtatdi. (Code 43)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',note:'Old paneldagi portga ulangan tashqi disk. Kabeli egilib qolgan. Qurilma o‘zini tanishtirishga (deskriptor) ham ulgurmagan.',fix:['phy'],why:'Disk orqa paneldagi portga yangi kabel bilan ulandi — tashqi disk aniqlandi.'},
+      {c:'USB kontrollerlari',n:'USB Root Hub (USB 3.0)',s:'ok'}
+    ]; }
+    var devs, sel=-1, mist=0, fixed=0, total=0, log;
+    function reset(){ devs=D(); sel=-1; mist=0; fixed=0; total=devs.filter(function(d){return d.bad;}).length; log=document.getElementById('a17-log'); log.innerHTML='Jurnal:'; tree(); panel(); stat(); }
+    function badge(d){ if(d.s==='w') return '<span class="a17-b w">!</span>'; if(d.s==='d') return '<span class="a17-b d">↓</span>'; return '<span class="a17-b ok"></span>'; }
+    function tree(){
+      var t=document.getElementById('a17-tree'), h='<div><b>:ik-kompyuter: DESKTOP-LAB17</b></div>', last='';
+      devs.forEach(function(d,i){ if(d.c!==last){ h+='<div class="a17-cat">▾ '+d.c+'</div>'; last=d.c; }
+        h+='<button type="button" class="a17-dev'+(i===sel?' sel':'')+'" data-i="'+i+'">'+badge(d)+'<span>'+d.n+'</span></button>'; });
+      t.innerHTML=h;
+    }
+    function panel(){
+      var p=document.getElementById('a17-p'); if(sel<0){ p.innerHTML='Chapdan qurilmani tanlang. Sariq «!» — muammo, kulrang «↓» — o‘chirilgan. Lekin belgisiz qurilmalarni ham tekshiring!'; return; }
+      var d=devs[sel];
+      var rows=[['Holat',d.st||'Qurilma normal ishlamoqda.'],['Drayver ta’minotchisi',d.prov||'ishlab chiqaruvchi'],['Drayver sanasi',d.date||'—'],['Versiya',d.ver||'—'],['Raqamli imzo',d.sig||'Microsoft Windows Hardware Compatibility Publisher'],['Hardware Ids',d.hw||'—']];
+      var h='<b>'+d.n+'</b><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</table>';
+      if(d.note) h+='<p style="margin:8px 0 0"><b>Izoh:</b> '+d.note+'</p>';
+      if(d.done) h+='<p style="margin:8px 0 0;color:var(--ok)"><b>:ik-ok: Tuzatilgan.</b> '+d.why+'</p>';
+      h+='<div class="a17-acts">'+Object.keys(A).map(function(k){return '<button type="button" class="btn sm" data-a="'+k+'">'+A[k]+'</button>';}).join('')+'</div>';
+      p.innerHTML=h;
+    }
+    function stat(){ var s=document.getElementById('a17-st'); var win=fixed===total&&mist<=2;
+      s.innerHTML='Tuzatildi: '+fixed+' / '+total+' · xatolar: '+mist+(fixed===total?(win?' — :ik-kubok: a’lo, klinika yopildi!':' — hammasi tuzatildi, lekin xatolar ko‘p. Qaytadan urinib ko‘ring.'):'');
+      s.style.color=fixed===total?(win?'var(--ok)':'var(--warn)'):'var(--text)'; }
+    function L(m){ log.innerHTML+='<br>'+m; log.scrollTop=log.scrollHeight; }
+    W.addEventListener('click',function(e){
+      var b=e.target.closest('.a17-dev'); if(b){ sel=+b.dataset.i; tree(); panel(); return; }
+      var a=e.target.closest('[data-a]'); if(!a||sel<0) return; var k=a.dataset.a, d=devs[sel];
+      if(d.done){ L(':ik-info: '+d.n+' allaqachon tuzatilgan.'); return; }
+      if(d.bad && d.fix.indexOf(k)>=0){ d.done=1; d.s='ok'; d.st='Qurilma normal ishlamoqda.'; fixed++; L(':ik-ok: '+d.n+': «'+A[k]+'» — '+d.why); }
+      else if(d.bad){ mist++;
+        var m={upd:'Avtomatik qidiruv: «Eng yaxshi drayverlar allaqachon o‘rnatilgan». Muammo qoldi.',dis:'Qurilma o‘chirildi — bu muammoni yashiradi, hal qilmaydi.',un:'Qurilma olib tashlandi va skanerdan keyin xuddi shu holatda qayta paydo bo‘ldi.',rb:'«Oldingi drayverga qaytarish» tugmasi faol emas — oldingi drayver yo‘q.',en:'Qurilma allaqachon yoqilgan.',phy:'Port va kabel almashtirildi — hech narsa o‘zgarmadi. Muammo dasturiy.',wu:'Ixtiyoriy yangilanishlarda bu qurilma uchun yangi narsa yo‘q.',oem:'Sayt bu qurilma uchun boshqa drayver taklif qilmadi yoki natija bermadi.'}[k];
+        if(d.code==='10'&&k==='upd') m='Avtomatik qidiruv yana o‘sha yangi (muammoli) drayverni tanladi. Code 10 qoldi.';
+        if(d.code==='43'&&k==='un') m='Olib tashlab skanerlandi — yana Code 43. Qurilma o‘zi xato bermoqda: fizik qismni tekshiring.';
+        if(d.code==='52'&&k==='upd') m='Avtomatik qidiruv o‘sha imzosiz paketni tanladi. Avval uni o‘chirish kerak.';
+        L(':ik-yoq: '+d.n+': «'+A[k]+'» — '+m); }
+      else { if(k==='dis'||k==='un'){ mist++; L(':ik-ogoh: '+d.n+' ishlab turgan edi! «'+A[k]+'» — keraksiz va xavfli amal (xato +1). Qurilma qayta tiklandi.'); }
+        else L(':ik-info: '+d.n+' normal ishlayapti, amal hech narsani o‘zgartirmadi.'); }
+      tree(); panel(); stat();
+    });
+    document.getElementById('a17-rs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Olib tashlash va qayta ulash","task":"<p>Ishlab turgan USB sichqonchani Qurilmalar dispetcheridan «Olib tashlash» qildingiz (drayverni o‘chirish belgisisiz). Keyin sichqonchani chiqarib, qayta uladingiz.</p>","predict":{"q":"Nima bo‘ladi?","o":["Sichqoncha boshqa hech qachon ishlamaydi","Windows uni qayta aniqlab, drayverni avtomatik o‘rnatadi","Kompyuter o‘chadi","Faqat qayta o‘rnatilgan Windows’da ishlaydi"],"a":1},"result":"Bir necha soniyada sichqoncha qayta ishlaydi.","why":"Standart HID drayverlar Windows tarkibida. Qayta ulash yoki «Apparat o‘zgarishlarini skanerlash» qurilmani qayta o‘rnatadi.","more":"Shuning uchun «Olib tashlash + qayta skanerlash» — drayver «chalkashib» qolganda oddiy va xavfsiz chora (USB qurilmalar uchun)."},
+   {"t":"Avtomatik qidiruvning «yolg‘oni»","task":"<p>Videokarta uchun «Drayverlarni avtomatik qidirish» bosildi. Javob: «Qurilmangiz uchun eng yaxshi drayverlar allaqachon o‘rnatilgan».</p>","predict":{"q":"Bu nimani anglatadi?","o":["Dunyodagi eng yangi drayver o‘rnatilgan","Kompyuterda (Driver Store’da) bundan yaxshisi yo‘q, xolos","Videokarta buzuq","Drayver kerak emas"],"a":1},"result":"Faqat lokal tanlov eng yaxshisi ekanini bildiradi.","why":"Bu tugma asosan kompyuterdagi drayverlar orasidan tanlaydi. Yangi versiya ishlab chiqaruvchi saytida yoki ixtiyoriy yangilanishlarda bo‘lishi mumkin.","more":"Grafika drayverlarini ko‘pincha NVIDIA/AMD/Intel’ning rasmiy vositalari yangilaydi."},
+   {"t":"Roll Back kulrang","task":"<p>Yangi sotib olingan veb-kamera birinchi marta ulandi va xato bilan ishladi. Drayver yorlig‘ida «Oldingi drayverga qaytarish» tugmasi kulrang.</p>","predict":{"q":"Nega?","o":["Administrator huquqi yo‘q","Bu qurilma uchun oldingi drayver hech qachon bo‘lmagan","Kamera buzuq","Windows litsenziyasi yo‘q"],"a":1},"result":"Qaytarishga «oldingi versiya» yo‘q.","why":"Roll Back faqat drayver yangilangandan so‘ng, eski paket saqlangan bo‘lsa ishlaydi.","more":"Bu holda: ishlab chiqaruvchi drayveri, olib tashlab qayta o‘rnatish yoki boshqa USB port."},
+   {"t":"«Tezkor» drayver dasturi","task":"<p>Talaba internetdan «barcha drayverlarni 1 bosishda yangilaydigan» bepul dasturni o‘rnatdi. U 23 ta drayverni almashtirdi.</p>","predict":{"q":"Eng katta xavf nima?","o":["Kompyuter tezlashib ketadi","Mos kelmaydigan yoki imzosiz drayverlar, reklama/zararli dastur, beqarorlik","Hech qanday xavf yo‘q","Faqat ekran rangi o‘zgaradi"],"a":1},"result":"Ko‘k ekran, ishlamay qolgan qurilmalar, qo‘shimcha keraksiz dasturlar ehtimoli katta.","why":"Rasmiy bo‘lmagan manbalar drayverni qurilmangizga moslab tekshirmaydi; ba’zilari qo‘shimcha dasturlar o‘rnatadi.","more":"Qoida: Windows Update + kompyuter/qurilma ishlab chiqaruvchisi + tiklash nuqtasi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: 1–4 sahifada avtomatik tekshiriladi, 5–7 — o‘z kompyuteringizda.</p>
+
+  <h3>1-topshiriq. Klinikani yopish</h3>
+  <p>Simulyatorda 6/6 qurilmani ≤ 2 xato bilan tuzating. Har bir qurilma uchun «belgi → kod → sabab → amal» qatorini hisobotga yozing. <span class="xp">+15 XP</span></p>
+
+  <h3>2-topshiriq. Kod → chora</h3>
+  <div class="w-match" data-title="Xato kodi va birinchi chorani juftlang"><script type="application/json">
+  [["Code 22","Qurilmani yoqish"],
+   ["Code 28","Hardware ID bo‘yicha drayver topib o‘rnatish"],
+   ["Code 10 (yangilanishdan keyin)","Oldingi drayverga qaytarish"],
+   ["Code 43 (USB)","Boshqa port yoki kabel, keyin qayta skanerlash"],
+   ["Code 52","Imzosiz drayverni o‘chirib, rasmiy imzolangan versiyani o‘rnatish"],
+   ["Code 45","Yashirin qurilmalarni ko‘rsatib, keraksiz «arvoh»ni o‘chirish"]]
+  </script></div>
+
+  <h3>3-topshiriq. Noma’lum qurilmaga drayver topish tartibi</h3>
+  <div class="w-order" data-title="Qadamlarni tartiblang" data-desc="«Boshqa qurilmalar»da Code 28 li qurilma bor."><script type="application/json">
+  ["Tiklash nuqtasini yaratish","Qurilma xususiyatlari → Tafsilotlar → Apparat identifikatorlari","VEN/VID kodidan ishlab chiqaruvchini aniqlash","Windows Update ixtiyoriy drayverlarini tekshirish","Topilmasa — kompyuter yoki qurilma ishlab chiqaruvchisi saytidan drayver yuklash","Drayverni o‘rnatib, qurilma holatini tekshirish","Natijani jurnalga yozish"]
+  </script></div>
+
+  <h3>4-topshiriq. Hardware ID detektivi</h3>
+  <div class="w-quiz" data-title="Identifikatorni o‘qing"><script type="application/json">
+  [{"q":"<code>PCI\\VEN_10DE&amp;DEV_…</code> — bu qurilma qaysi ishlab chiqaruvchiniki?","o":["NVIDIA","Intel","Realtek","Logitech"],"a":0,"e":"10DE — NVIDIA’ning PCI ishlab chiqaruvchi kodi."},
+   {"q":"<code>USB\\VID_046D&amp;PID_…</code> qurilma qaysi kompaniyaniki?","o":["Logitech","AMD","Intel","Microsoft"],"a":0,"e":"VID_046D — Logitech."},
+   {"q":"Hardware ID’dagi <code>DEV_</code> yoki <code>PID_</code> qismi nimani bildiradi?","o":["Qurilma modeli (mahsulot kodi)","Drayver versiyasi","Seriya raqami","Ishlab chiqarilgan sana"],"a":0,"e":"VEN/VID — kompaniya, DEV/PID — uning konkret mahsuloti."},
+   {"q":"Qurilma <code>PCI\\VEN_10EC</code> bilan boshlanadi va «Boshqa qurilmalar»da. Drayverni qayerdan qidirish to‘g‘riroq?","o":["Noutbuk yoki Realtek’ning rasmiy sahifasidan","Ixtiyoriy forum havolasidan","Torrent saytidan","Drayver kerak emas"],"a":0,"e":"10EC — Realtek. Noutbukda avval noutbuk ishlab chiqaruvchisining sahifasi afzal — u aynan shu model uchun sinalgan."}]
+  </script></div>
+
+  <h3>5-topshiriq. O‘z kompyuteringiz auditi</h3>
+  <ul class="checklist">
+    <li data-pts="2">Tiklash nuqtasi yaratildi (nomi va sanasi bilan skrinshot)</li>
+    <li data-pts="2">Qurilmalar dispetcheri: barcha toifalar, yashirin qurilmalar ko‘rsatilgan holda skrinshot</li>
+    <li data-pts="2">PowerShell: <code>Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK'</code> natijasi (bo‘sh bo‘lsa ham)</li>
+    <li data-pts="2">3 ta qurilma uchun jadval: nomi, Hardware ID, ishlab chiqaruvchi (VEN/VID bo‘yicha), drayver versiyasi va sanasi</li>
+    <li data-pts="2">Windows Update → Ixtiyoriy yangilanishlar sahifasi skrinshoti va ulardan qaysilari kerakligi haqida xulosa</li>
+  </ul>
+
+  <h3>6-topshiriq. USB qurilma bilan to‘liq tsikl</h3>
+  <p>USB qurilma (fleshka, sichqoncha yoki veb-kamera) uchun: Xususiyatlar → Drayver yorlig‘ini skrinshot qiling → <b>Qurilmani o‘chirish</b> (pastga strelka paydo bo‘lishini kuzating) → <b>Yoqish</b> → <b>Olib tashlash</b> → <b>Apparat o‘zgarishlarini skanerlash</b>. Har qadamdan keyin qurilma holatini yozing. <span class="xp">+15 XP</span></p>
+
+  <h3>7-topshiriq. Printer yoki veb-kamera drayveri (jihoz bo‘lsa)</h3>
+  <p>Laboratoriyadagi printer yoki veb-kamera uchun ishlab chiqaruvchi saytidan modelga mos drayverni toping (sahifa havolasini yozing), uni o‘rnating va o‘rnatishdan oldingi va keyingi drayver versiyasini solishtiring. Universal (Microsoft) drayver bilan ishlab chiqaruvchi drayveri o‘rtasidagi funksional farqni (masalan, ikki tomonlama chop etish, skaner tugmalari, kamera sozlamalari) qayd eting.</p>
+</section>
+
+<section class="sec" data-toc="Bajarish tartibi va hisobot" data-sub="Hisobot">
+  <h2>Bajarish tartibi va hisobot shakli</h2>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Ish bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Tiklash nuqtasini yaratish","Qurilmalar dispetcherida qurilmalar holatini tahlil qilish","Muammoli qurilmalarning xato kodi va Hardware ID sini yozib olish","Rasmiy manbadan mos drayverni tanlash","Drayverni o‘rnatish, yangilash yoki orqaga qaytarish","Qurilma holatini va funksiyasini qayta tekshirish","Natijalarni jurnal va hisobotga kiritish"]
+  </script></div>
+  <p><b>Hisobot</b> fayli: <code>Lab17_Familiya_Guruh.pdf</code>. Tarkibi:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul, kompyuter va OT ma’lumotlari (Windows nashri va versiyasi: <code>winver</code>)</li>
+    <li data-pts="2">Qurilmalar holati jadvali: nomi, toifa, holat/kod, Hardware ID, drayver versiyasi va sanasi</li>
+    <li data-pts="2">Simulyator jurnali: 6 ta holat uchun «belgi → kod → sabab → amal»</li>
+    <li data-pts="2">Haqiqiy kompyuterda bajarilgan amallar skrinshotlari (tiklash nuqtasi, drayver yorlig‘i, ixtiyoriy yangilanishlar, PowerShell)</li>
+    <li data-pts="2">Drayver manbalari ro‘yxati (rasmiy havolalar) va xavfsizlik qoidalari</li>
+    <li data-pts="1">Xulosa: drayver muammosini hal qilish algoritmi (o‘z so‘zlaringiz bilan, 5–7 qadam)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Tiklash nuqtasisiz drayver almashtirish</td><td>Muammo chiqsa, qaytish qiyin</td><td>Avval tiklash nuqtasi</td></tr>
+    <tr><td>Drayverni noma’lum saytlar yoki «drayver-paket» dasturlaridan olish</td><td>Zararli dastur, imzosiz drayver (Code 52), beqarorlik</td><td>Windows Update, kompyuter/qurilma ishlab chiqaruvchisi</td></tr>
+    <tr><td>«Eng yaxshi drayver o‘rnatilgan» yozuviga ishonib qolish</td><td>Eskirgan drayver bilan ishlash</td><td>Ixtiyoriy yangilanishlar va ishlab chiqaruvchi saytini tekshirish</td></tr>
+    <tr><td>Muammoli qurilmani shunchaki «O‘chirish» (Disable)</td><td>Belgi yo‘qoladi, muammo qoladi</td><td>Kod bo‘yicha sababni hal qilish</td></tr>
+    <tr><td>Code 43 da faqat drayver bilan «kurashish»</td><td>Vaqt yo‘qotiladi</td><td>Avval port, kabel, quvvatni tekshirish</td></tr>
+    <tr><td>Noutbukka boshqa model uchun drayver o‘rnatish</td><td>Funksiyalar ishlamaydi yoki ko‘k ekran</td><td>Aynan model/seriya raqami bo‘yicha qidirish</td></tr>
+    <tr><td>Bir vaqtda ko‘p drayverni almashtirish</td><td>Qaysi o‘zgarish muammo keltirgani noma’lum</td><td>Bittadan o‘zgartirib, har safar tekshirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kompyuter sinfini qayta o‘rnatishdan keyin</h3>
+    <p>Kafedra laboratoriyasidagi 12 ta bir xil kompyuterga Windows 11 qayta o‘rnatildi. Har birida: videokarta «Microsoft Basic Display Adapter», «Boshqa qurilmalar»da 2 ta Code 28 qurilma, printer esa universal drayver bilan ikki tomonlama chop etmaydi. Internet bor, lekin sekin. <span class="xp">+50 XP</span></p>
+    <p><b>Topshiriq:</b> 12 kompyuter uchun drayver o‘rnatish rejasini tuzing. Qadamlarni to‘g‘ri tartibga keltiring — har bir kompyuterga alohida internetdan yuklamasdan, xavfsiz va tez.</p>
+    <div class="w-order" data-title="12 kompyuter — bitta reja"><script type="application/json">
+    ["Bitta kompyuterda Hardware ID’lar bo‘yicha barcha kerakli qurilmalarni aniqlash","Kompyuter modeli uchun rasmiy sahifadan drayverlar paketini bir marta yuklab olish","Paketni tarmoq papkasi yoki fleshkaga joylashtirish va fayllar butunligini tekshirish","Birinchi kompyuterda tiklash nuqtasi yaratib, drayverlarni o‘rnatish va sinash","Sinovdan o‘tgan drayverlarni qolgan kompyuterlarga pnputil /add-driver … /install bilan o‘rnatish","Har bir kompyuterda Get-PnpDevice bilan muammoli qurilmalar yo‘qligini tekshirish","Natijani inventar jurnaliga yozish"]
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qurilmalar dispetcherini ochishning tezkor usuli?","o":["Win+X → Qurilmalar dispetcheri yoki devmgmt.msc","Ctrl+Alt+Del → Qulflash","Win+L","Win+D"],"a":0,"e":"Win+X menyusi yoki Win+R oynasiga devmgmt.msc."},
+   {"q":"Wi‑Fi Windows yangilanishidan so‘ng Code 10 bilan ishlamay qoldi. Birinchi chora?","o":["Oldingi drayverga qaytarish","Windows’ni qayta o‘rnatish","Qurilmani o‘chirib qo‘yish","Routerni almashtirish"],"a":0,"e":"Muammo yangilanishdan keyin boshlangan — Roll Back eng tez va xavfsiz yechim."},
+   {"q":"Windows 11 da ixtiyoriy drayver yangilanishlari qayerda?","o":["Windows Update → Qo‘shimcha parametrlar → Ixtiyoriy yangilanishlar","Boshqaruv paneli → Shriftlar","Vazifalar dispetcheri → Ishga tushirish","Explorer → Ko‘rinish"],"a":0,"e":"Drayver yangilanishlari shu bo‘limda qo‘lda tanlanadi."},
+   {"q":"Code 52 nimani bildiradi?","o":["Drayverning raqamli imzosini tekshirib bo‘lmadi","Qurilma o‘chirilgan","Qurilma ulanmagan","Drayver juda yangi"],"a":0,"e":"Imzosiz yoki o‘zgartirilgan drayver paketi."},
+   {"q":"Driver Store’dagi o‘rnatilgan drayver paketlarini ro‘yxatlovchi buyruq?","o":["pnputil /enum-drivers","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"pnputil /enum-drivers — oemNN.inf paketlarini ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Drayver nima va u qaysi fayllardan iborat bo‘ladi?</summary><p>Operatsion tizim bilan qurilma o‘rtasidagi dastur. Paket odatda .inf (o‘rnatish ma’lumoti), .sys (drayverning o‘zi) va .cat (raqamli imzo katalogi) fayllaridan iborat.</p></details>
+    <details class="qa"><summary>Qurilmalar dispetcheridagi sariq uchburchak va pastga strelka qanday farq qiladi?</summary><p>Sariq uchburchak — muammo (xato kodi bor); pastga strelka — qurilma qo‘lda o‘chirilgan (Code 22).</p></details>
+    <details class="qa"><summary>Hardware ID qayerda ko‘rinadi va qanday o‘qiladi?</summary><p>Xususiyatlar → Tafsilotlar → Apparat identifikatorlari. VEN/VID — ishlab chiqaruvchi kodi, DEV/PID — mahsulot kodi; masalan, VEN_8086 — Intel.</p></details>
+    <details class="qa"><summary>Drayverni o‘rnatishning qanday rasmiy manbalari bor?</summary><p>Windows Update (jumladan, ixtiyoriy yangilanishlar), kompyuter ishlab chiqaruvchisining qo‘llab-quvvatlash sahifasi, komponent ishlab chiqaruvchisining (NVIDIA, AMD, Intel, printer ishlab chiqaruvchisi) rasmiy sayti va dasturlari.</p></details>
+    <details class="qa"><summary>«Oldingi drayverga qaytarish» qachon ishlaydi va qachon ishlamaydi?</summary><p>Drayver yangilangan va eski paket saqlangan bo‘lsa ishlaydi. Qurilma birinchi marta o‘rnatilgan yoki eski paket o‘chirilgan bo‘lsa — tugma faol emas.</p></details>
+    <details class="qa"><summary>Code 43 xatosida nima uchun avval apparatni tekshirish kerak?</summary><p>Bu kod qurilmaning o‘zi muammo haqida xabar berganini bildiradi; USB’da ko‘pincha kabel, port yoki quvvat yetishmasligi sabab bo‘ladi.</p></details>
+    <details class="qa"><summary>Drayverni toza qayta o‘rnatish qanday bajariladi?</summary><p>Qurilmani olib tashlash (kerak bo‘lsa «drayverni olib tashlashga urinish» belgisi bilan) → Amal → Apparat o‘zgarishlarini skanerlash yoki ishlab chiqaruvchi drayverini qayta o‘rnatish.</p></details>
+    <details class="qa"><summary>pnputil va Get-PnpDevice nima uchun ishlatiladi?</summary><p>pnputil — drayver paketlarini ro‘yxatlash, qo‘shish, o‘rnatish va o‘chirish; Get-PnpDevice — qurilmalar va ularning holatini PowerShell’da filtrlab ko‘rish (masalan, muammoli qurilmalar ro‘yxati).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy texnik vositalarni diagnostika qilish va nosozliklarni aniqlash usullari»</b> (8 soat; 17- va 18-laboratoriya ishlari bilan birgalikda bajariladi). Bu qismda — <b>drayver bilan bog‘liq nosozliklar</b>. Variantingizdagi qurilma uchun: drayver manbalari, o‘rnatish usullari, xarakterli xato kodlari va belgilari, diagnostika va tuzatish algoritmini (blok-sxema) tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Lazerli printer (USB va tarmoq orqali ulanish) — drayver va chop etish navbati muammolari.","Diskret videokarta — drayverni toza qayta o‘rnatish va orqaga qaytarish.","Noutbuk Wi‑Fi adapteri — yangilanishdan keyingi muammolar.","USB veb-kamera — universal (UVC) drayver va ishlab chiqaruvchi dasturi farqi.","Audio (Realtek yoki boshqa) — ovoz yo‘qolishi va drayver bilan bog‘liq sabablar.","Bluetooth adapter — juftlash va drayver muammolari.","MFP (printer + skaner) — skaner qismining drayveri va TWAIN/WIA.","Grafik planshet — bosim sezgirligi va drayver sozlamalari.","USB‑Ethernet yoki USB‑C dok-stansiya — drayver va quvvat masalalari.","Tashqi USB disk — Code 43 va Code 10 holatlari diagnostikasi.","Interaktiv panel yoki sensorli ekran — sensor drayveri va kalibrlash.","Laboratoriya kompyuterlari (10+ dona) — drayverlarni ommaviy o‘rnatish rejasi (pnputil)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Drayver manbalari va o‘rnatish usullari to‘g‘ri, rasmiy havolalar bilan</td><td>1</td></tr>
+    <tr><td>Xarakterli nosozliklar va xato kodlari jadvali</td><td>1</td></tr>
+    <tr><td>Diagnostika va tuzatish algoritmi (blok-sxema)</td><td>2</td></tr>
+    <tr><td>Xavfsizlik choralari (tiklash nuqtasi, imzo), rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval tiklash nuqtasi</b>Har qanday drayver o‘zgarishidan oldin — SystemPropertiesProtection → Yaratish.</div>
+    <div><b>Belgini o‘qing</b>Sariq «!» — muammo, «↓» — o‘chirilgan, «Boshqa qurilmalar» — drayver yo‘q.</div>
+    <div><b>Kod — yo‘l ko‘rsatkich</b>10 → orqaga qaytarish/yangi drayver, 22 → yoqish, 28 → drayver topish, 43 → apparat, 52 → imzoli drayver.</div>
+    <div><b>Hardware ID</b>VEN/VID — kim ishlab chiqargan, DEV/PID — qaysi model.</div>
+    <div><b>Rasmiy manbalar</b>Windows Update (ixtiyoriy yangilanishlar) va ishlab chiqaruvchi sayti; «tezkor drayver» dasturlari — yo‘q.</div>
+    <div><b>Roll Back va qayta o‘rnatish</b>Yangilanish buzgan bo‘lsa — qaytarish; drayver chalkashgan bo‘lsa — olib tashlash va skanerlash.</div>
+    <div><b>Buyruq satri</b>pnputil va Get-PnpDevice — audit va ommaviy o‘rnatish uchun.</div>
+  </div>
+</section>

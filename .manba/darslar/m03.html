@@ -1,0 +1,486 @@
+<!--meta
+{
+  "lead": "Kompyuter o‘zi bilan o‘zi gaplashmaydi: sizning qo‘lingiz klaviatura va sichqonchada, ko‘zingiz monitorda, ovozingiz mikrofonda. Bu qurilmalar — kompyuter va inson orasidagi «ko‘prik». Bugun tizim blokining tashqarisiga chiqamiz: qaysi qurilmalar <b>asosiy</b>, qaysilari <b>periferik</b>, ular qanday ishlaydi, nimaga qarab tanlanadi va eng muhimi — qaysi <b>port</b>ga, qaysi <b>kabel</b> bilan ulanadi. Darsda sichqoncha DPI kalkulyatori, port moslashtiruvchi va fayl uzatish vaqti kalkulyatori sizni kutmoqda.",
+  "goals": [
+    "kompyuterning asosiy va periferik qurilmalarini farqlab, periferiyani vazifasiga ko‘ra tasniflay olasiz",
+    "periferik qurilmaning ishlash zanjirini (sensor → kontroller → interfeys → drayver → OT) tushuntira olasiz",
+    "klaviatura, sichqoncha, monitor, veb-kamera, mikrofon va tashqi xotiraning asosiy ko‘rsatkichlarini o‘qiy olasiz",
+    "sichqoncha DPI va ekran aniqligi bog‘liqligini hisoblay olasiz",
+    "USB, HDMI, DisplayPort, VGA, audio, RJ-45 va simsiz interfeyslarni farqlab, qurilmaga mos portni tanlay olasiz",
+    "fayl uzatish vaqtini interfeys tezligi orqali baholay olasiz"
+  ],
+  "z": "Kompyuter va inson ko‘prigi",
+  "pyto": "Bugungi qutidan klaviatura, sichqoncha, kamera, mikrofon va bir dasta kabel chiqdi! Simlarga qarab qo‘rqmang: har bir ulagich shakli bejiz emas — u noto‘g‘ri ulashdan himoya qiladi. Port moslashtiruvchida buni o‘zingiz sezasiz."
+}
+-->
+<style>
+  .m03-svg text{font-family:var(--f-body)}
+  .m03-svg .t{fill:var(--text)} .m03-svg .m{fill:var(--muted)}
+</style>
+<div class="hook"><b class="q">Nima uchun bir xil sichqoncha bir monitorda «uchadi», boshqasida «sudraladi»?</b><p>Kiberklubda yangi 4K monitor o‘rnatildi — va o‘yinchilar shikoyat qila boshladi: «sichqoncha sekinlashib qoldi». Sichqoncha o‘sha-o‘sha, drayver ham o‘sha. Sir oddiy: ekrandagi piksellar soni ikki baravar ko‘paydi, sichqonchaning <b>DPI</b>si esa o‘zgarmadi. Periferiya qurilmalari bir-biri bilan bog‘liq tizim; birining ko‘rsatkichi o‘zgarsa, boshqasini qayta sozlash kerak. Bugun ana shu bog‘liqliklarni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Asosiy (ichki) qurilmalar","d":"Kompyuter ishlashi uchun zarur, tizim bloki ichida joylashgan qurilmalar: protsessor, operativ xotira, ona plata, tizim diski, quvvat bloki."},
+   {"t":"Periferik qurilma (peripheral)","d":"Kompyuterga tashqaridan ulanib, uning imkoniyatlarini kengaytiradigan qurilma: klaviatura, sichqoncha, monitor, printer, kamera, tashqi disk."},
+   {"t":"Interfeys (interface)","d":"Qurilmalarni ulash qoidalari va vositalari majmui: ulagich shakli, signal turi, protokol va tezlik (USB, HDMI, Bluetooth)."},
+   {"t":"Port va ulagich (port, connector)","d":"Port — kompyuterdagi uya; ulagich (konnektor) — kabel uchidagi vilka. Masalan, USB-C port va USB-C ulagich."},
+   {"t":"Drayver (driver)","d":"Operatsion tizimga muayyan qurilma bilan ishlashni o‘rgatuvchi dastur."},
+   {"t":"Plug and Play (PnP)","d":"«Ula va ishlat»: OT yangi qurilmani o‘zi taniydi va kerakli drayverni o‘rnatadi."},
+   {"t":"Issiq ulash (hot-plug)","d":"Kompyuterni o‘chirmasdan qurilmani ulash va uzish imkoniyati (USB, Thunderbolt)."},
+   {"t":"DPI / CPI","d":"Sichqoncha sezgirligi: 1 dyuym (2,54 sm) siljishda kursorga yuboriladigan nuqtalar (hisoblar) soni."},
+   {"t":"So‘rov chastotasi (polling rate)","d":"Kompyuter qurilma holatini soniyada necha marta so‘rashi: 125, 500, 1000 Gs. Yuqori — kechikish kamroq."},
+   {"t":"Kardioid mikrofon","d":"Asosan oldidan kelgan ovozni yozadigan, yon va orqadagi shovqinni kamroq oladigan mikrofon yo‘nalganlik diagrammasi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Asosiy va periferik" data-sub="3.1-mavzu">
+  <h2>Kompyuterning asosiy va periferik qurilmalari, ularning vazifalari hamda ishlash prinsiplari o‘rganiladi</h2>
+  <p class="lead-p">Kompyuterni inson organizmiga o‘xshatsak: protsessor — miya, operativ xotira — qisqa muddatli xotira, disk — uzoq muddatli xotira. Periferiya esa <b>sezgi a’zolari va qo‘l-oyoq</b>: ko‘z (kamera, skaner), quloq (mikrofon), qo‘l (klaviatura, sichqoncha), ovoz (karnay) va «yuz» (monitor). Miyasiz organizm yashamaydi, sezgi a’zolarisiz esa tashqi dunyo bilan aloqa qila olmaydi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Asosiy qurilmalar</strong> — kompyuterning hisoblash yadrosini tashkil etuvchi va usiz kompyuter ishlay olmaydigan qurilmalar (protsessor, operativ xotira, ona plata, quvvat bloki, tizim diski). <strong>Periferik qurilmalar</strong> — axborotni kiritish, chiqarish, saqlash yoki uzatish uchun kompyuterga interfeys orqali ulanadigan va uning imkoniyatlarini kengaytiradigan qurilmalar.</p></div>
+
+  <p>E’tibor bering: «periferik» so‘zi joylashuvni emas, <b>vazifani</b> bildiradi. Noutbukning ichki klaviaturasi va veb-kamerasi korpus ichida bo‘lsa ham, vazifasi bo‘yicha periferik (kiritish) qurilmalar. Aksincha, protsessor tashqi korpusda (masalan, serverda) bo‘lsa ham periferik bo‘lib qolmaydi — u har doim asosiy qurilma.</p>
+
+  <h3>Periferik qurilmalar tasnifi</h3>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Periferik qurilmalarning vazifasiga ko‘ra tasnifi</div>
+  <table><thead><tr><th>Guruh</th><th>Ma’lumot yo‘nalishi</th><th>Misollar</th></tr></thead><tbody>
+    <tr><td><b>Kiritish</b></td><td>tashqi dunyo → kompyuter</td><td>klaviatura, sichqoncha, sensorli panel, skaner, mikrofon, veb-kamera, shtrix-kod o‘quvchi, grafik planshet</td></tr>
+    <tr><td><b>Chiqarish</b></td><td>kompyuter → inson</td><td>monitor, printer, proyektor, karnay, quloqchin</td></tr>
+    <tr><td><b>Kiritish-chiqarish</b></td><td>ikki tomonlama</td><td>sensorli monitor, garnitura (quloqchin + mikrofon), MFP, interaktiv panel, geympad (tebranish bilan)</td></tr>
+    <tr><td><b>Tashqi saqlash</b></td><td>yozish va o‘qish</td><td>fleshka, tashqi SSD/HDD, xotira kartasi, tarmoq ombori (NAS)</td></tr>
+    <tr><td><b>Aloqa</b></td><td>boshqa qurilma/tarmoq bilan</td><td>USB Wi-Fi adapter, Bluetooth adapter, modem, dok-stansiya (docking station)</td></tr>
+  </tbody></table></div>
+
+  <h3>Periferik qurilma qanday ishlaydi: 5 bo‘g‘inli zanjir</h3>
+  <p>Klaviaturadagi «A» tugmasini bosdingiz va ekranda «a» paydo bo‘ldi. Shu bir lahzada quyidagi zanjir ishladi:</p>
+  <figure class="fig">
+    <svg class="m03-svg" viewBox="0 0 720 150" role="img" aria-label="Periferiya ishlash zanjiri">
+      <defs><marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker></defs>
+      <g stroke="#7C3AED" stroke-width="2.5" marker-end="url(#m03-ar)"><path d="M130 60 L155 60"/><path d="M275 60 L300 60"/><path d="M420 60 L445 60"/><path d="M565 60 L590 60"/></g>
+      <g font-size="12.5" text-anchor="middle">
+        <rect x="10" y="30" width="120" height="60" rx="12" fill="rgba(2,132,199,.12)" stroke="#0284C7"/><text class="t" x="70" y="56" font-weight="700">Sensor</text><text class="m" x="70" y="74" font-size="11">tugma kontakti</text>
+        <rect x="155" y="30" width="120" height="60" rx="12" fill="rgba(234,88,12,.12)" stroke="#EA580C"/><text class="t" x="215" y="56" font-weight="700">Kontroller</text><text class="m" x="215" y="74" font-size="11">skan-kod hosil qiladi</text>
+        <rect x="300" y="30" width="120" height="60" rx="12" fill="rgba(5,150,105,.12)" stroke="#059669"/><text class="t" x="360" y="56" font-weight="700">Interfeys</text><text class="m" x="360" y="74" font-size="11">USB / Bluetooth</text>
+        <rect x="445" y="30" width="120" height="60" rx="12" fill="rgba(202,138,4,.14)" stroke="#CA8A04"/><text class="t" x="505" y="56" font-weight="700">Drayver</text><text class="m" x="505" y="74" font-size="11">kodni belgiga</text>
+        <rect x="590" y="30" width="120" height="60" rx="12" fill="rgba(109,40,217,.14)" stroke="#7C3AED"/><text class="t" x="650" y="56" font-weight="700">OT va ilova</text><text class="m" x="650" y="74" font-size="11">«a» ekranda</text>
+        <text class="m" x="360" y="125" font-size="11.5">Chiqarish qurilmalarida zanjir teskari yo‘nalishda ishlaydi: ilova → OT → drayver → interfeys → kontroller → bajaruvchi qism (ekran, karnay)</text>
+      </g>
+    </svg>
+    <figcaption><b>3.1-rasm.</b> Kiritish qurilmasining ishlash zanjiri: har bir bo‘g‘in nosozlik manbai bo‘lishi mumkin</figcaption>
+  </figure>
+  <p>Bu zanjirni bilish diagnostikada juda foydali. Klaviatura ishlamasa: tugma ishlamayaptimi (sensor)? Boshqa kompyuterda ishlaydimi (kontroller va kabel)? Boshqa portda-chi (interfeys)? «Qurilmalar dispetcheri»da undov belgisi bormi (drayver)? Faqat bitta dasturda ishlamayaptimi (ilova sozlamasi)?</p>
+
+  <div class="callout info"><span class="ct">Plug and Play va issiq ulash</span><p>Zamonaviy OT USB qurilmani ulashingiz bilan uning <b>identifikatorlarini</b> (ishlab chiqaruvchi va mahsulot kodi) o‘qiydi va mos drayverni topadi — bu <b>Plug and Play</b>. Klaviatura, sichqoncha, fleshka, veb-kamera kabi qurilmalar uchun OT ichida umumiy (standart sinf) drayverlar bor, shuning uchun ular darhol ishlaydi. Printer, grafik planshet yoki maxsus kameralar uchun esa ko‘pincha ishlab chiqaruvchi drayveri kerak bo‘ladi (17-laboratoriya ishi).</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 3.1-mavzu"><script type="application/json">
+  [{"s":"Noutbukning ichki veb-kamerasi vazifasi bo‘yicha periferik (kiritish) qurilma.","a":true,"e":"«Periferik» — vazifa bo‘yicha tasnif; joylashuv muhim emas."},
+   {"s":"Operativ xotira periferik qurilma hisoblanadi.","a":false,"e":"RAM — asosiy qurilma: usiz kompyuter ishlamaydi."},
+   {"s":"Garnitura (quloqchin + mikrofon) — kiritish-chiqarish qurilmasi.","a":true,"e":"Quloqchin ovozni chiqaradi, mikrofon ovozni kiritadi."},
+   {"s":"Plug and Play — qurilmani ulaganda OT uni o‘zi tanib, drayverini o‘rnatishi.","a":true,"e":"Ko‘p USB qurilmalar standart sinf drayverlari bilan darhol ishlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qurilmalar imkoniyatlari" data-sub="3.2-mavzu">
+  <h2>Klaviatura, sichqoncha, monitor, veb-kamera, mikrofon, tashqi xotira va boshqa qurilmalarning imkoniyatlari tahlil qilinadi</h2>
+  <p class="lead-p">Endi «unboxing» qilamiz: har bir qurilmani qutidan olib, uning ishlash prinsipi va <b>spetsifikatsiyadagi asosiy raqamlarini</b> ko‘rib chiqamiz.</p>
+
+  <div class="tabs">
+    <div class="tab" data-label="Klaviatura">
+      <p><b>Ishlash prinsipi:</b> tugmalar ostida kontaktlar matritsasi (qator × ustun). Kontroller matritsani doimiy skanerlaydi va bosilgan tugmaning <b>skan-kodini</b> kompyuterga yuboradi; qaysi harf chiqishini OT dagi <b>til tartibi</b> (layout) belgilaydi — shuning uchun bitta klaviaturada lotin, kirill va o‘zbek tartiblari ishlaydi.</p>
+      <ul>
+        <li><b>Membranali</b> — arzon, jim, rezina gumbazchalar; ofis uchun.</li>
+        <li><b>«Qaychi» (scissor)</b> — past profilli, noutbuklarda; qisqa yurish.</li>
+        <li><b>Mexanik</b> — har tugmada alohida mexanik kalit (switch); uzoq xizmat, aniq his, ko‘pincha tugmalarni almashtirish mumkin. Dasturchilar va o‘yinchilar sevadi.</li>
+        <li><b>Ko‘rsatkichlar:</b> kalit turi, bir vaqtda bosilgan tugmalarni tanish (<b>N-key rollover</b>, «ghosting» yo‘qligi), ulanish (USB, Bluetooth, 2,4 GGs priyomnik), yoritish, o‘lcham (to‘liq, TKL, 60 %).</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Sichqoncha">
+      <p><b>Ishlash prinsipi:</b> zamonaviy optik sichqonchada kichik kamera (optik sensor) stol yuzasini soniyasiga minglab marta suratga oladi; protsessor ketma-ket kadrlarni solishtirib, siljish yo‘nalishi va masofasini hisoblaydi. Svetodiod yoki lazer yuzani yoritadi.</p>
+      <ul>
+        <li><b>DPI (CPI)</b> — 1 dyuym siljishda nechta «qadam» yuboriladi; yuqori DPI — kursor tezroq.</li>
+        <li><b>So‘rov chastotasi</b> — 125/500/1000 Gs va undan yuqori; o‘yin sichqonchalarida yuqori.</li>
+        <li><b>Ergonomika</b> — o‘ng/chap qo‘l, vertikal sichqoncha (bilak og‘rig‘ini kamaytiradi), massa.</li>
+        <li><b>Ulanish</b> — simli USB, 2,4 GGs USB priyomnik (kam kechikish), Bluetooth (priyomniksiz, lekin kechikish biroz ko‘proq bo‘lishi mumkin).</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Monitor">
+      <p><b>Ishlash prinsipi:</b> bugungi monitorlarning aksariyati suyuq kristalli (LCD) panel va orqa LED yoritgichdan iborat; har bir piksel uchta subpikseldan (qizil, yashil, ko‘k) tashkil topgan. OLED da esa har bir subpiksel o‘zi yorug‘lik chiqaradi (4-ma’ruzada batafsil).</p>
+      <ul>
+        <li><b>Diagonal</b> (dyuym) va <b>aniqlik</b> (1920×1080, 2560×1440, 3840×2160).</li>
+        <li><b>Matritsa turi:</b> IPS (yaxshi rang va ko‘rish burchagi), VA (yuqori kontrast), TN (arzon, tez, lekin burchakda rang buziladi), OLED.</li>
+        <li><b>Yangilanish chastotasi</b> (60, 75, 144, 165, 240 Gs) — harakat silliqligi.</li>
+        <li><b>Javob vaqti</b> (ms), <b>yorqinlik</b> (kd/m²), <b>rang qamrovi</b> (sRGB %), ergonomik stend, kirishlar (HDMI, DisplayPort, USB-C).</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Veb-kamera">
+      <p><b>Ishlash prinsipi:</b> obyektiv yorug‘likni tasvir sensoriga (CMOS) yig‘adi; sensor har bir piksel uchun yorug‘lik miqdorini raqamga aylantiradi; kamera ichidagi protsessor rangni tiklaydi, siqadi va USB orqali yuboradi.</p>
+      <ul>
+        <li><b>Aniqlik va kadr chastotasi:</b> 720p/30, 1080p/30 yoki 60, 4K/30 kadr/s.</li>
+        <li><b>Ko‘rish burchagi (FOV):</b> ~65–90° — bitta odam yoki butun stol.</li>
+        <li><b>Fokus:</b> qat’iy yoki avtofokus; <b>past yorug‘likda ishlash</b> — auditoriya va kechki darslar uchun muhim.</li>
+        <li><b>Qo‘shimcha:</b> o‘rnatilgan mikrofon, yopqich (shtorka — maxfiylik), USB-C, «yuzni kuzatish» funksiyasi.</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Mikrofon">
+      <p><b>Ishlash prinsipi:</b> ovoz to‘lqini membranani tebratadi; <b>dinamik</b> mikrofonda membrana bilan bog‘langan g‘altak magnit maydonida harakatlanib tok hosil qiladi; <b>kondensator</b> mikrofonda membrana kondensator qoplamasi bo‘lib, sig‘im o‘zgarishi signalga aylanadi (tashqi quvvat kerak).</p>
+      <ul>
+        <li><b>Dinamik</b> — chidamli, shovqinli xonada yaxshi, sahna va podkast uchun.</li>
+        <li><b>Kondensator</b> — sezgir, tiniq ovoz, studiya va ovoz yozish uchun; shovqinni ham ko‘proq «eshitadi».</li>
+        <li><b>Yo‘nalganlik:</b> har tomonlama (omni), kardioid (oldidan), «sakkizsimon» (oldi va orqasi).</li>
+        <li><b>Ulanish:</b> USB (ichida ovoz kartasi bor — ula va ishlat), XLR (professional, audio interfeys orqali), 3,5 mm (oddiy garnituralar).</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Tashqi xotira">
+      <ul>
+        <li><b>Fleshka (USB flash)</b> — ixcham, arzon; tezligi interfeys va xotira sifatiga bog‘liq (ko‘p arzon fleshkalarda yozish tezligi past).</li>
+        <li><b>Tashqi SSD</b> — tez, zarbaga chidamli; USB 3.2 yoki USB4/Thunderbolt orqali.</li>
+        <li><b>Tashqi HDD</b> — katta hajm arzon; zaxira nusxa (backup) uchun qulay, lekin tushirib yuborishdan qo‘rqadi.</li>
+        <li><b>Xotira kartalari (SD, microSD)</b> — kamera, dron, telefon uchun; tezlik sinflari kartada belgi bilan yoziladi (video yozish uchun muhim).</li>
+        <li><b>NAS</b> — tarmoqqa ulangan disk ombori: ofis yoki oila uchun umumiy fayllar.</li>
+      </ul>
+      <div class="callout warn"><span class="ct">Xavfsiz uzish</span><p>Yozish jarayonida fleshkani sug‘urib olish fayl tizimini buzishi mumkin. Avval «Xavfsiz chiqarish» (Safely Remove) ni bosing yoki nusxalash tugaganini kuting.</p></div>
+    </div>
+    <div class="tab" data-label="Boshqa qurilmalar">
+      <ul>
+        <li><b>Karnay va quloqchin</b> — chastota diapazoni, sezgirlik, quvvat; simli (3,5 mm, USB) yoki Bluetooth (8-ma’ruza).</li>
+        <li><b>Dok-stansiya / USB-hab</b> — bitta USB-C portdan bir nechta port: HDMI, USB-A, Ethernet, kartaxon, quvvat.</li>
+        <li><b>Geympad, rul, joystik</b> — o‘yin va simulyatorlar uchun kiritish qurilmalari.</li>
+        <li><b>Uzluksiz quvvat manbai (UPS)</b> — elektr uzilganda kompyuterni bir necha daqiqa ishlatib, ma’lumotni saqlashga imkon beradi (14-ma’ruza).</li>
+        <li><b>KVM-almashtirgich</b> — bitta klaviatura, monitor va sichqoncha bilan bir nechta kompyuterni boshqarish.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Kalkulyator: sichqoncha DPI va ekran aniqligi</h3>
+  <p>Kursor ekranni chapdan o‘ngga kesib o‘tishi uchun sichqonchani necha santimetr surish kerak? Formula: <code>masofa (sm) = ekran kengligi (piksel) ÷ (DPI × sezgirlik koeffitsienti) × 2,54</code>. Bu soddalashtirilgan model: OT dagi «kursor tezlashuvi» o‘chirilgan deb olinadi.</p>
+
+  <div class="card" id="m03-dpi">
+    <style>
+      #m03-dpi .m03-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+      #m03-dpi label{display:block;font:600 .85rem var(--f-body);color:var(--muted)}
+      #m03-dpi input[type=range]{width:100%;accent-color:var(--accent)}
+      #m03-dpi select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit}
+      #m03-dpi .m03-v{font:700 1.05rem var(--f-mono);color:var(--accent)}
+      #m03-dpi .m03-pad{position:relative;height:54px;margin-top:14px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--surface-2) 0 37.8px,var(--line) 37.8px 38.8px);border:1px solid var(--line-2);overflow:hidden}
+      #m03-dpi .m03-run{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(109,40,217,.25),rgba(234,88,12,.35));transition:width .35s}
+      #m03-dpi .m03-ms{position:absolute;top:10px;width:24px;height:34px;border-radius:12px 12px 10px 10px;background:var(--accent);transition:left .35s}
+      #m03-dpi .m03-out{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-olcham: DPI kalkulyatori</h4>
+    <div class="m03-g">
+      <div><label>Sichqoncha DPI: <span class="m03-v m03-dv">800</span></label><input class="m03-d" type="range" min="400" max="6400" step="100" value="800" aria-label="DPI"></div>
+      <div><label>Ekran aniqligi (gorizontal)</label><select class="m03-r" aria-label="Ekran aniqligi"><option value="1366">1366×768 (HD)</option><option value="1920" selected>1920×1080 (Full HD)</option><option value="2560">2560×1440 (QHD)</option><option value="3840">3840×2160 (4K UHD)</option></select></div>
+      <div><label>OT sezgirlik koeffitsienti: <span class="m03-v m03-kv">1.00</span></label><input class="m03-k" type="range" min="0.5" max="2" step="0.25" value="1" aria-label="Sezgirlik"></div>
+    </div>
+    <div class="m03-pad" title="Har bir katak ≈ 1 sm (taxminiy)"><div class="m03-run"></div><div class="m03-ms"></div></div>
+    <div class="m03-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-dpi'); if(!w) return;
+    var d=w.querySelector('.m03-d'), r=w.querySelector('.m03-r'), k=w.querySelector('.m03-k');
+    function upd(){
+      var D=+d.value, R=+r.value, K=+k.value;
+      var cm=R/(D*K)*2.54;
+      w.querySelector('.m03-dv').textContent=D; w.querySelector('.m03-kv').textContent=K.toFixed(2);
+      var pad=w.querySelector('.m03-pad'), W=pad.clientWidth||600, px=Math.min(W-26, cm*38.8);
+      w.querySelector('.m03-run').style.width=px+'px'; w.querySelector('.m03-ms').style.left=Math.max(0,px-24)+'px';
+      var v;
+      if(cm>20) v=':ik-ogoh: Juda ko‘p: sichqonchani bir necha marta ko‘tarib surishga to‘g‘ri keladi. DPI ni oshiring.';
+      else if(cm<3) v=':ik-ogoh: Juda sezgir: aniq nishonga olish (masalan, kichik tugmani bosish) qiyin bo‘ladi.';
+      else v=':ik-ok: Qulay oraliq — kundalik ish uchun mos.';
+      w.querySelector('.m03-out').innerHTML='Kursor ekranni kesib o‘tishi uchun: <b>'+cm.toFixed(1)+' sm</b>. '+v+(cm>14.9?' <span style="color:var(--muted)">(chiziq kesilgan — haqiqiy masofa ekranga sig‘madi)</span>':'');
+    }
+    [d,r,k].forEach(function(x){ x.addEventListener('input',upd); x.addEventListener('change',upd); });
+    window.addEventListener('resize',upd); upd();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin kalkulyatorda tekshiring"><script type="application/json">
+  [{"t":"Full HD dan 4K ga","task":"<p>DPI = 800, koeffitsient 1,00. Aniqlikni 1920 dan 3840 ga o‘zgartiring.</p>","predict":{"q":"Masofa qanday o‘zgaradi?","o":["Ikki baravar kamayadi","O‘zgarmaydi","Ikki baravar ortadi","To‘rt baravar ortadi"],"a":2},"result":"≈6,1 sm dan ≈12,2 sm ga.","why":"Gorizontal piksellar soni 2 baravar ko‘paydi, sichqoncha esa har dyuymda shuncha qadam yuboradi — masofa ham 2 baravar."},
+   {"t":"DPI ni oshirish","task":"<p>4K da DPI ni 800 dan 1600 ga ko‘taring.</p>","predict":{"q":"Natija?","o":["Masofa yana ≈6,1 sm","Masofa ≈24 sm","O‘zgarmaydi","Kursor ko‘rinmaydi"],"a":0},"result":"≈6,1 sm — Full HD dagidek his.","why":"Piksellar 2 baravar ko‘paydi, DPI ham 2 baravar — nisbat saqlandi. Kiberklub muammosining yechimi shu!"}]
+  </script></div>
+
+  <div class="table-wrap"><div class="cap">3.2-jadval. Qurilmalarning asosiy ko‘rsatkichlari: «spetsifikatsiyada nimani qidiramiz?»</div>
+  <table><thead><tr><th>Qurilma</th><th>Asosiy ko‘rsatkichlar</th><th>Kimga nima muhim</th></tr></thead><tbody>
+    <tr><td>Klaviatura</td><td>kalit turi, rollover, ulanish, tartib, o‘lcham</td><td>dasturchi — qulay yurish; ofis — jimlik</td></tr>
+    <tr><td>Sichqoncha</td><td>DPI, so‘rov chastotasi, sensor, ergonomika</td><td>dizayner — aniqlik; o‘yinchi — kechikish</td></tr>
+    <tr><td>Monitor</td><td>diagonal, aniqlik, matritsa, Gs, rang qamrovi</td><td>montajchi — rang; o‘yinchi — Gs</td></tr>
+    <tr><td>Veb-kamera</td><td>aniqlik/kadr, FOV, fokus, past yorug‘lik</td><td>o‘qituvchi — tiniq tasvir; konferensiya — keng burchak</td></tr>
+    <tr><td>Mikrofon</td><td>turi, yo‘nalganlik, ulanish, chastota diapazoni</td><td>podkaster — kardioid; yig‘ilish — har tomonlama</td></tr>
+    <tr><td>Tashqi disk</td><td>hajm, interfeys, tezlik, chidamlilik</td><td>videograf — tez SSD; arxiv — katta HDD</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Ko‘rsatkich va qurilma"><script type="application/json">
+  [["N-key rollover","Klaviatura"],["1000 Gs so‘rov chastotasi","Sichqoncha"],["IPS, 144 Gs","Monitor"],["1080p/60, FOV 90°","Veb-kamera"],["Kardioid, XLR","Mikrofon"],["1 TB, USB 3.2 Gen 2","Tashqi SSD"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ulash interfeyslari" data-sub="3.3-mavzu">
+  <h2>Qurilmalarni kompyuterga ulash interfeyslari ko‘rib chiqiladi</h2>
+  <p class="lead-p">Auditoriyada eng ko‘p uchraydigan muammo — «noutbukni proyektorga qanday ulayman?». Javob interfeyslarni bilishda: qaysi port tasvir uzatadi, qaysi biri faqat ma’lumot, qaysi biri hammasini birdan. Bu mavzu 13-laboratoriya ishida amalda davom etadi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Interfeys</strong> — qurilmalar o‘rtasida ma’lumot almashinuvini ta’minlovchi apparat (ulagich, kabel, signal darajalari) va dasturiy (protokol) qoidalar majmui. Interfeys <b>ketma-ket</b> (bitlar navbat bilan, masalan, USB) yoki <b>parallel</b> (bir nechta bit bir vaqtda — eski printer porti), <b>simli</b> yoki <b>simsiz</b>, <b>raqamli</b> yoki <b>analog</b> bo‘ladi.</p></div>
+
+  <h3>USB — universal ketma-ket shina</h3>
+  <p>USB (Universal Serial Bus) 1990-yillar o‘rtasida turli eski portlar (COM, LPT, PS/2) o‘rnini bosish uchun yaratilgan. Bugun u klaviaturadan tashqi SSD gacha deyarli hamma narsani ulaydi va qurilmani zaryadlaydi. Muhim farq: <b>ulagich shakli</b> (USB-A, USB-C, micro-USB) va <b>tezlik standarti</b> (USB 2.0, USB 3.2, USB4) — bular alohida narsalar!</p>
+  <div class="table-wrap"><div class="cap">3.3-jadval. USB standartlari (eng yuqori nazariy tezlik)</div>
+  <table><thead><tr><th>Standart</th><th>Tezlik</th><th>Eslatma</th></tr></thead><tbody>
+    <tr><td>USB 1.1</td><td>12 Mbit/s</td><td>eski klaviatura va sichqonchalar uchun yetarli</td></tr>
+    <tr><td>USB 2.0 (Hi-Speed)</td><td>480 Mbit/s</td><td>ko‘p arzon fleshkalar, printerlar</td></tr>
+    <tr><td>USB 3.2 Gen 1 (avval «USB 3.0»)</td><td>5 Gbit/s</td><td>USB-A portlarda ko‘pincha ko‘k rangli til</td></tr>
+    <tr><td>USB 3.2 Gen 2</td><td>10 Gbit/s</td><td>tashqi SSD lar uchun</td></tr>
+    <tr><td>USB 3.2 Gen 2×2</td><td>20 Gbit/s</td><td>faqat USB-C da</td></tr>
+    <tr><td>USB4</td><td>40 Gbit/s gacha (yangi versiyada undan ham yuqori)</td><td>USB-C; tasvir uzatish va Thunderbolt bilan moslik</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">USB-C tuzog‘i</span><p>USB-C — faqat <b>ulagich shakli</b>. Bir xil ko‘rinadigan ikki USB-C port: biri faqat USB 2.0 tezligida ma’lumot va zaryad, ikkinchisi 40 Gbit/s, monitor ulash va 100 Vt zaryad qo‘llashi mumkin. Port yonidagi belgilar (chaqmoq, DP belgisi) va qo‘llanmani tekshiring. Kabel ham muhim: arzon zaryad kabeli monitor signalini o‘tkazmasligi mumkin.</p></div>
+
+  <h3>Tasvir interfeyslari</h3>
+  <div class="table-wrap"><div class="cap">3.4-jadval. Monitor va proyektor ulash interfeyslari</div>
+  <table><thead><tr><th>Interfeys</th><th>Signal</th><th>Ovoz</th><th>Qayerda uchraydi</th></tr></thead><tbody>
+    <tr><td><b>VGA</b> (D-Sub, 15 pin)</td><td>analog</td><td>yo‘q</td><td>eski proyektor va monitorlar; uzun kabelda tasvir «yuvilishi» mumkin</td></tr>
+    <tr><td><b>DVI</b></td><td>raqamli (ba’zi turlari analog ham)</td><td>odatda yo‘q</td><td>eski monitor va videokartalar</td></tr>
+    <tr><td><b>HDMI</b></td><td>raqamli</td><td>bor</td><td>televizor, proyektor, monitor, noutbuk, konsol</td></tr>
+    <tr><td><b>DisplayPort</b></td><td>raqamli</td><td>bor</td><td>kompyuter monitorlari, videokartalar; yuqori Gs va bir nechta monitor</td></tr>
+    <tr><td><b>USB-C (DP Alt Mode) / Thunderbolt</b></td><td>raqamli (DisplayPort signali)</td><td>bor</td><td>noutbuklar, zamonaviy monitorlar — bitta kabelda tasvir, ma’lumot va zaryad</td></tr>
+  </tbody></table></div>
+
+  <h3>Boshqa interfeyslar</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-musiqa:</div><h4>Audio 3,5 mm</h4><p>Analog ovoz: yashil — quloqchin/karnay, pushti — mikrofon, ko‘k — chiziqli kirish. Garnituralarda bitta 4 kontaktli (TRRS) ulagich.</p></div>
+    <div class="feature"><div class="ic">:ik-tarmoq:</div><h4>Ethernet (RJ-45)</h4><p>Simli tarmoq: 100 Mbit/s, 1 Gbit/s va undan yuqori. Wi-Fi’dan barqarorroq — videokonferensiya va translyatsiya uchun.</p></div>
+    <div class="feature"><div class="ic">:ik-wifi:</div><h4>Simsiz: Bluetooth, Wi-Fi, 2,4 GGs</h4><p>Bluetooth — sichqoncha, quloqchin, klaviatura; Wi-Fi — printer, proyektor; maxsus 2,4 GGs priyomnik — kam kechikishli o‘yin qurilmalari (10-ma’ruza).</p></div>
+  </div>
+
+  <h3>Simulyator: port moslashtiruvchi</h3>
+  <p>Avval chapdagi qurilmani bosing, keyin uning uchun eng mos portni bosing. Har qurilmaga bitta port; xato tanlasangiz, qayta tanlash mumkin. Hammasini moslab, «Tekshirish»ni bosing.</p>
+
+  <div class="card" id="m03-port">
+    <style>
+      #m03-port .m03-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+      @media (max-width:640px){#m03-port .m03-cols{grid-template-columns:1fr}}
+      #m03-port .m03-dev,#m03-port .m03-pt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 10px;margin-bottom:6px;font:inherit;font-size:.9rem;cursor:pointer}
+      #m03-port .m03-dev.sel{outline:3px solid var(--accent);outline-offset:1px}
+      #m03-port .m03-dev .m03-as{margin-left:auto;font:600 .8rem var(--f-mono);padding:2px 8px;border-radius:8px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+      #m03-port .m03-dev.ok{border-color:var(--ok);background:rgba(5,150,105,.08)}
+      #m03-port .m03-dev.no{border-color:var(--bad);background:rgba(220,38,38,.07)}
+      #m03-port .m03-pt b{font-family:var(--f-mono)}
+      #m03-port .m03-pt small{color:var(--muted)}
+      #m03-port .row{display:flex;flex-wrap:wrap;gap:6px}
+      #m03-port .m03-out{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-vilka: Qaysi kabel qayerga?</h4>
+    <div class="m03-cols"><div class="m03-devs"></div><div class="m03-pts"></div></div>
+    <div class="row" style="margin-top:6px"><button class="btn sm primary m03-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m03-rst" type="button">:ik-takror: Qaytadan</button></div>
+    <div class="m03-out">Qurilmani tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-port'); if(!w) return;
+    var P=[['USB-A','to‘rtburchak, eng keng tarqalgan'],['USB-C','ovalsimon, ikki tomonlama'],['HDMI','trapetsiya, tasvir + ovoz'],['DisplayPort','bir burchagi kesilgan'],['VGA','ko‘k, 15 pinli, analog'],['3,5 mm audio','dumaloq uyacha'],['RJ-45','tarmoq, «qulfli» vilka'],['Bluetooth','simsiz juftlash']];
+    var D=[
+      ['USB fleshka (oddiy)',0,'Ko‘pchilik fleshkalar USB-A ulagichli.'],
+      ['Zamonaviy smartfonni zaryadlash va fayl nusxalash',1,'Zamonaviy smartfonlarda asosan USB-C.'],
+      ['Auditoriyadagi yangi proyektor va televizor',2,'HDMI — tasvir va ovoz bitta kabelda, televizor va proyektorlarda standart.'],
+      ['165 Gs o‘yin monitori (videokartaga)',3,'Yuqori Gs da kompyuter monitorlari ko‘pincha DisplayPort orqali ulanadi.'],
+      ['Eski (2008-yilgi) proyektor',4,'Eski proyektorlarda ko‘pincha faqat VGA kirishi bo‘ladi.'],
+      ['Simli quloqchin',5,'Oddiy quloqchinlar 3,5 mm analog ulagichli.'],
+      ['Barqaror simli Internet kabeli',6,'Ethernet kabeli RJ-45 portga ulanadi.'],
+      ['Simsiz quloqchin (priyomniksiz)',7,'Priyomniksiz simsiz quloqchin Bluetooth orqali juftlanadi.']
+    ];
+    var A=D.map(function(){return -1;}), cur=-1;
+    var dv=w.querySelector('.m03-devs'), pv=w.querySelector('.m03-pts'), out=w.querySelector('.m03-out');
+    D.forEach(function(d,i){
+      var b=document.createElement('button'); b.type='button'; b.className='m03-dev';
+      b.innerHTML='<span>'+d[0]+'</span><span class="m03-as">?</span>';
+      b.addEventListener('click',function(){ cur=i; draw(); out.innerHTML='Endi <b>«'+d[0]+'»</b> uchun portni tanlang.'; });
+      dv.appendChild(b);
+    });
+    P.forEach(function(p,j){
+      var b=document.createElement('button'); b.type='button'; b.className='m03-pt';
+      b.innerHTML='<b>'+p[0]+'</b><small>'+p[1]+'</small>';
+      b.addEventListener('click',function(){
+        if(cur<0){ out.innerHTML=':ik-info: Avval chap ustundan qurilmani tanlang.'; return; }
+        A[cur]=j; var nx=A.indexOf(-1); cur=nx; draw();
+        out.innerHTML=nx<0?'Hammasi moslandi — «Tekshirish»ni bosing.':'Keyingi qurilma: <b>«'+D[nx][0]+'»</b>.';
+      });
+      pv.appendChild(b);
+    });
+    function draw(){
+      [].forEach.call(dv.children,function(b,i){ b.classList.toggle('sel',i===cur); b.querySelector('.m03-as').textContent=A[i]<0?'?':P[A[i]][0]; });
+    }
+    w.querySelector('.m03-chk').addEventListener('click',function(){
+      var ok=0, bo=0, x=[];
+      [].forEach.call(dv.children,function(b,i){
+        b.classList.remove('ok','no');
+        if(A[i]<0){ bo++; return; }
+        if(A[i]===D[i][1]){ ok++; b.classList.add('ok'); } else { b.classList.add('no'); x.push('<li><b>'+D[i][0]+'</b>: '+P[D[i][1]][0]+' — '+D[i][2]+'</li>'); }
+      });
+      if(bo) out.innerHTML=':ik-ogoh: Yana '+bo+' ta qurilma portsiz qoldi. Hozircha to‘g‘ri: '+ok+' / '+D.length;
+      else if(ok===D.length) out.innerHTML=':ik-kubok: 8 / 8! Siz auditoriya texnik xodimi bo‘lishga tayyorsiz. <span class="xp">+25 XP</span>';
+      else out.innerHTML=':ik-info: Natija: <b>'+ok+' / '+D.length+'</b>. To‘g‘ri javoblar:<ul style="margin:.4rem 0 0">'+x.join('')+'</ul>';
+    });
+    w.querySelector('.m03-rst').addEventListener('click',function(){ A=D.map(function(){return -1;}); cur=-1; [].forEach.call(dv.children,function(b){b.classList.remove('ok','no');}); draw(); out.textContent='Qurilmani tanlang.'; });
+    draw();
+  })();
+  </script>
+
+  <h3>Kalkulyator: fayl qancha vaqtda ko‘chadi?</h3>
+  <p>Interfeys tezligi <b>bitlarda</b> (Mbit/s, Gbit/s), fayl hajmi esa <b>baytlarda</b> (MB, GB) o‘lchanadi: 1 bayt = 8 bit. Nazariy vaqt: <code>t = hajm × 8 ÷ tezlik</code>. Real vaqt odatda uzoqroq — protokol xarajatlari va <b>eng sekin bo‘g‘in</b> (masalan, arzon fleshkaning xotira mikrosxemasi) tufayli. Quyida real tezlikni taxminan nazariyning 60–70 % i deb olamiz.</p>
+
+  <div class="card" id="m03-usb">
+    <style>
+      #m03-usb .m03-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+      #m03-usb label{display:block;font:600 .85rem var(--f-body);color:var(--muted)}
+      #m03-usb input[type=range]{width:100%;accent-color:var(--accent)}
+      #m03-usb select{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit}
+      #m03-usb .m03-v{font:700 1.05rem var(--f-mono);color:var(--accent)}
+      #m03-usb .m03-rows{margin-top:12px;display:grid;gap:6px}
+      #m03-usb .m03-r{display:grid;grid-template-columns:150px 1fr 92px;gap:8px;align-items:center;font-size:.88rem}
+      #m03-usb .m03-r.on{font-weight:700}
+      #m03-usb .m03-b{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+      #m03-usb .m03-b i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+      @media (max-width:520px){#m03-usb .m03-r{grid-template-columns:100px 1fr 80px}}
+    </style>
+    <h4 style="margin-top:0">:ik-tez: Uzatish vaqti</h4>
+    <div class="m03-g">
+      <div><label>Fayl hajmi: <span class="m03-v m03-sv">10</span> GB</label><input class="m03-s" type="range" min="1" max="200" value="10" aria-label="Fayl hajmi"></div>
+      <div><label>Qurilma (eng sekin bo‘g‘in)</label><select class="m03-dv" aria-label="Qurilma"><option value="0">Interfeys chegarasi (ideal qurilma)</option><option value="30">Arzon fleshka (yozish ~30 MB/s)</option><option value="150">Tashqi HDD (~150 MB/s)</option><option value="1000">Tashqi SSD (~1000 MB/s)</option></select></div>
+    </div>
+    <div class="m03-rows"></div>
+    <p class="m03-n" style="margin:.6rem 0 0;font-size:.9rem;color:var(--muted)"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-usb'); if(!w) return;
+    var I=[['USB 2.0',480],['USB 3.2 Gen 1',5000],['USB 3.2 Gen 2',10000],['USB4 / Thunderbolt',40000],['Gigabit Ethernet',1000]];
+    var s=w.querySelector('.m03-s'), dv=w.querySelector('.m03-dv');
+    function fmt(t){ if(t<60) return t.toFixed(1)+' s'; if(t<3600) return Math.floor(t/60)+' daq '+Math.round(t%60)+' s'; return (t/3600).toFixed(1)+' soat'; }
+    function upd(){
+      var GB=+s.value, dev=+dv.value; w.querySelector('.m03-sv').textContent=GB;
+      var T=I.map(function(x){ var real=x[1]/8*0.65; if(dev) real=Math.min(real,dev); return GB*1000/real; });
+      var mx=Math.max.apply(null,T);
+      w.querySelector('.m03-rows').innerHTML=I.map(function(x,i){ return '<div class="m03-r"><span>'+x[0]+'</span><div class="m03-b"><i style="width:'+Math.max(2,T[i]/mx*100)+'%"></i></div><span>'+fmt(T[i])+'</span></div>'; }).join('');
+      w.querySelector('.m03-n').innerHTML=dev?':ik-info: Qurilma tezligi '+dev+' MB/s bilan cheklangan: tez interfeyslar orasidagi farq yo‘qolishi mumkin — «eng sekin bo‘g‘in» qoidasi.':':ik-info: Ideal qurilma: vaqt faqat interfeys tezligiga bog‘liq (real tezlik ≈ nazariyning 65 %).';
+    }
+    s.addEventListener('input',upd); dv.addEventListener('change',upd); upd();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 3.3-mavzu"><script type="application/json">
+  [{"s":"USB-C — tezlik standarti, uning tezligi har doim 40 Gbit/s.","a":false,"e":"USB-C — ulagich shakli. Tezlik port va kabel qo‘llaydigan standartga bog‘liq (USB 2.0 dan USB4 gacha)."},
+   {"s":"VGA — analog interfeys va u ovoz uzatmaydi.","a":true,"e":"Shuning uchun VGA bilan proyektorga ulanganda ovoz alohida kabel bilan beriladi."},
+   {"s":"HDMI tasvir bilan birga ovozni ham uzatadi.","a":true,"e":"Shu sababli televizor va proyektorlarda eng qulay interfeys."},
+   {"s":"480 Mbit/s tezlik 480 MB/s ga teng.","a":false,"e":"1 bayt = 8 bit: 480 Mbit/s ≈ 60 MB/s (nazariy)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Vaziyat</th><th>Sabab</th><th>Yechim</th></tr></thead><tbody>
+    <tr><td>Tashqi SSD «sekin» ishlayapti</td><td>USB 2.0 portga ulangan yoki eski kabel</td><td>USB 3.x (ko‘k) yoki to‘liq funksional USB-C portga ulang, kabelni tekshiring</td></tr>
+    <tr><td>Noutbuk USB-C orqali monitorga tasvir bermaydi</td><td>port DisplayPort Alt Mode ni qo‘llamaydi yoki kabel faqat zaryad uchun</td><td>port belgilarini va qo‘llanmani tekshiring, sifatli kabel yoki HDMI ishlating</td></tr>
+    <tr><td>VGA orqali proyektorda ovoz yo‘q</td><td>VGA ovoz uzatmaydi</td><td>alohida 3,5 mm audio kabel yoki HDMI</td></tr>
+    <tr><td>Mikrofon pushti o‘rniga yashil uyaga ulandi</td><td>chiqish uyasi — ovoz yozilmaydi</td><td>rang kodlariga qarang yoki USB garnitura ishlating</td></tr>
+    <tr><td>4K monitorda sichqoncha «sekin»</td><td>DPI eski aniqlik uchun sozlangan</td><td>DPI yoki OT sezgirligini oshiring</td></tr>
+    <tr><td>Fleshka sug‘urilgach fayllar buzildi</td><td>yozish tugamasdan uzilgan</td><td>«Xavfsiz chiqarish» dan foydalaning</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Asosiy qurilmalar — CPU, RAM, ona plata, PSU, tizim diski; periferiya — tashqi «sezgi a’zolari».</li>
+    <li>Periferiya: kiritish, chiqarish, kiritish-chiqarish, tashqi saqlash, aloqa.</li>
+    <li>Zanjir: sensor → kontroller → interfeys → drayver → OT/ilova.</li>
+    <li>Sichqoncha: DPI × sezgirlik va ekran aniqligi; 4K ga o‘tganda DPI ni oshiring.</li>
+    <li>USB-C — shakl, USB 2.0/3.2/USB4 — tezlik; 1 bayt = 8 bit.</li>
+    <li>VGA — analog, ovozsiz; HDMI va DisplayPort — raqamli, ovoz bilan.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Auditoriyada</b>Noutbukda faqat USB-C — sumkada USB-C→HDMI adapter bo‘lsin.</div>
+    <div><span class="e">:ik-mikrofon:</span><b>Onlayn darsda</b>Kardioid USB mikrofon xona shovqinini kamroq oladi.</div>
+    <div><span class="e">:ik-video:</span><b>Videografda</b>200 GB lik materialni tashqi SSD va USB 3.2 Gen 2 bilan ko‘chirish ancha tez.</div>
+  </div>
+  <div class="w-order" data-title="Diagnostika tartibi" data-desc="Klaviatura ishlamayapti. Tekshirish qadamlarini oddiydan murakkabga tartiblang."><script type="application/json">
+  ["Kabel va ulanishni tekshirish (to‘liq kirganmi, simsiz bo‘lsa batareya)","Boshqa USB portga ulab ko‘rish","Klaviaturani boshqa kompyuterda sinash","Qurilmalar dispetcherida xato belgisini tekshirish","Drayverni qayta o‘rnatish yoki yangilash"]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Mexanik klaviaturada har bir tugma ostida alohida kalit (switch) bor.","a":true,"e":"Shuning uchun ular uzoq xizmat qiladi va his aniqroq."},
+   {"s":"Kondensator mikrofon tashqi quvvatsiz ishlaydi.","a":false,"e":"Kondensator mikrofonga quvvat kerak (USB orqali yoki fantom quvvat)."},
+   {"s":"DisplayPort orqali ovoz ham uzatiladi.","a":true,"e":"DisplayPort tasvir bilan birga ovozni ham uzatadi."},
+   {"s":"Sichqoncha DPI qancha yuqori bo‘lsa, ish shuncha qulay.","a":false,"e":"Juda yuqori DPI aniq nishonga olishni qiyinlashtiradi; muvozanat kerak."},
+   {"s":"Gigabit Ethernet ≈ 125 MB/s nazariy tezlikka teng.","a":true,"e":"1000 Mbit/s ÷ 8 = 125 MB/s."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="3-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Qaysi biri asosiy (periferik bo‘lmagan) qurilma?","o":["Operativ xotira","Veb-kamera","Printer","Tashqi SSD"],"a":0,"e":"RAM siz kompyuter ishlamaydi."},
+   {"q":"Sensorli monitor qaysi guruhga kiradi?","o":["Kiritish-chiqarish","Faqat kiritish","Faqat chiqarish","Tashqi saqlash"],"a":0,"e":"U tasvirni chiqaradi va teginishni kiritadi."},
+   {"q":"OT yangi USB qurilmani o‘zi tanib, drayverini o‘rnatishi qanday ataladi?","o":["Plug and Play","Hot swap RAID","Overclocking","Dual channel"],"a":0,"e":"«Ula va ishlat»."},
+   {"q":"Ekran 1920 piksel, DPI 800, koeffitsient 1. Kursor ekranni kesib o‘tishi uchun sichqoncha taxminan necha sm suriladi?","o":["≈6,1 sm","≈2,4 sm","≈12,2 sm","≈24 sm"],"a":0,"e":"1920 ÷ 800 = 2,4 dyuym × 2,54 ≈ 6,1 sm."},
+   {"q":"Qaysi mikrofon shovqinli xonada va sahnada ko‘proq qo‘llaniladi?","o":["Dinamik","Kondensator","Har tomonlama studiya","Lazer"],"a":0,"e":"Dinamik mikrofon chidamli va kamroq sezgir."},
+   {"q":"USB 2.0 ning eng yuqori nazariy tezligi qancha?","o":["480 Mbit/s","12 Mbit/s","5 Gbit/s","40 Gbit/s"],"a":0,"e":"USB 2.0 Hi-Speed — 480 Mbit/s."},
+   {"q":"Faqat analog tasvir uzatadigan interfeys qaysi?","o":["VGA","HDMI","DisplayPort","USB4"],"a":0,"e":"VGA — analog, ovozsiz."},
+   {"q":"USB-C haqida qaysi gap to‘g‘ri?","o":["Bu ulagich shakli; imkoniyatlari port va kabel standartiga bog‘liq","Har doim 40 Gbit/s tezlikda ishlaydi","Faqat zaryadlash uchun","Faqat Apple qurilmalarida bor"],"a":0,"e":"USB-C port USB 2.0 dan USB4 gacha bo‘lishi mumkin."},
+   {"q":"10 GB faylni 480 Mbit/s (nazariy) tezlikda uzatish qancha vaqt oladi?","o":["≈167 s","≈21 s","≈2 s","≈480 s"],"a":0,"e":"10 000 MB × 8 = 80 000 Mbit ÷ 480 ≈ 167 s."},
+   {"q":"Klaviaturada bir vaqtda ko‘p tugma bosilganda ularning hammasini to‘g‘ri tanish xususiyati qanday ataladi?","o":["N-key rollover","Polling rate","DPI","FOV"],"a":0,"e":"NKRO — o‘yinchi va tez yozuvchilar uchun muhim."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Asosiy va periferik qurilmalarning farqi nimada?</summary><p>Asosiy qurilmalar kompyuterning hisoblash yadrosini tashkil etadi va usiz kompyuter ishlamaydi; periferik qurilmalar interfeys orqali ulanib, kiritish, chiqarish, saqlash yoki aloqa imkoniyatini kengaytiradi.</p></details>
+    <details class="qa"><summary>Periferik qurilmalar qanday guruhlarga bo‘linadi?</summary><p>Kiritish, chiqarish, kiritish-chiqarish, tashqi saqlash va aloqa qurilmalari.</p></details>
+    <details class="qa"><summary>Kiritish qurilmasining ishlash zanjirini tushuntiring.</summary><p>Sensor fizik ta’sirni sezadi → kontroller uni kodga aylantiradi → interfeys orqali uzatiladi → drayver kodni OT tushunadigan hodisaga aylantiradi → OT va ilova natijani ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Optik sichqoncha qanday ishlaydi va DPI nima?</summary><p>Optik sensor yuzani tez-tez suratga olib, kadrlar farqidan siljishni hisoblaydi. DPI — bir dyuym siljishda yuboriladigan qadamlar soni.</p></details>
+    <details class="qa"><summary>Monitorning asosiy ko‘rsatkichlarini sanang.</summary><p>Diagonal, aniqlik, matritsa turi, yangilanish chastotasi, javob vaqti, yorqinlik, kontrast, rang qamrovi, kirishlar.</p></details>
+    <details class="qa"><summary>Dinamik va kondensator mikrofonlar qanday farqlanadi?</summary><p>Dinamik — g‘altak va magnit, chidamli, quvvat talab qilmaydi; kondensator — sig‘im o‘zgarishi, sezgir, tashqi quvvat kerak, studiyaga mos.</p></details>
+    <details class="qa"><summary>Veb-kamera tanlashda nimalarga e’tibor beriladi?</summary><p>Aniqlik va kadr chastotasi, ko‘rish burchagi, fokus turi, past yorug‘likda ishlashi, mikrofon, ulanish va maxfiylik yopqichi.</p></details>
+    <details class="qa"><summary>USB standartlari va ulagich shakllarini farqlang.</summary><p>Shakl: USB-A, USB-C, micro-USB. Standart (tezlik): USB 2.0 — 480 Mbit/s, USB 3.2 Gen 1/2/2×2 — 5/10/20 Gbit/s, USB4 — 40 Gbit/s gacha.</p></details>
+    <details class="qa"><summary>VGA, HDMI va DisplayPort ni solishtiring.</summary><p>VGA — analog, ovozsiz, eski; HDMI — raqamli, ovozli, TV va proyektorlarda; DisplayPort — raqamli, ovozli, kompyuter monitorlarida, yuqori Gs va bir nechta monitor.</p></details>
+    <details class="qa"><summary>Nima uchun real uzatish tezligi nazariydan past bo‘ladi?</summary><p>Protokol xarajatlari, kabel sifati va eng sekin bo‘g‘in — masalan, fleshka xotirasining yozish tezligi — sababli.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy periferik qurilmalar: turlari, imkoniyatlari va qo‘llanilishi»</b> (2 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi ish joyi uchun zarur periferik qurilmalar ro‘yxatini tuzing (kamida 6 ta) va har birini guruhi bo‘yicha belgilang (kiritish, chiqarish, kiritish-chiqarish, saqlash, aloqa).</li>
+    <li>Har bir qurilma uchun 2–3 ta asosiy ko‘rsatkichni va tavsiya etilgan qiymatini asoslang (masalan, «veb-kamera: 1080p/30, FOV ≥ 78°, avtofokus»).</li>
+    <li>Ulanish sxemasini chizing: qaysi qurilma qaysi port/interfeysga ulanadi; adapter kerak bo‘lsa, ko‘rsating.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Onlayn dars beradigan o‘qituvchining uy ish joyi","Grafik dizayner ish joyi","Podkast yozish studiyasi","Bank kassiri ish joyi","Kiberklub o‘yin joyi","Dekanat kotibi ish joyi","Videomontaj studiyasi","Kutubxonachi ish joyi (kitob berish va skanerlash)","Dasturchi ish joyi (ikki monitor bilan)","Do‘kon kassasi (shtrix-kod, chek)","Poliklinika shifokori ish joyi","Masofaviy ishlaydigan menejer (noutbuk + dok-stansiya)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qurilmalar ro‘yxati to‘liq va to‘g‘ri tasniflangan</td><td>1</td></tr>
+    <tr><td>Ko‘rsatkichlar va tavsiya qiymatlari asoslangan</td><td>2</td></tr>
+    <tr><td>Ulanish sxemasi to‘g‘ri, interfeyslar va adapterlar ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish va manbalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Asosiy va periferik</b>Hisoblash yadrosi ichkarida; periferiya — kompyuterning «sezgi a’zolari».</div>
+    <div><b>Tasnif</b>Kiritish, chiqarish, kiritish-chiqarish, tashqi saqlash, aloqa.</div>
+    <div><b>Zanjir</b>Sensor → kontroller → interfeys → drayver → OT — diagnostika xaritasi.</div>
+    <div><b>Ko‘rsatkichlar</b>Har qurilmaning o‘z «raqamlari»: DPI, Gs, FOV, kardioid, TB…</div>
+    <div><b>DPI va aniqlik</b>Piksel ko‘paysa, DPI yoki sezgirlik ham oshiriladi.</div>
+    <div><b>USB</b>Shakl (A, C) va standart (2.0 … USB4) — alohida tushunchalar.</div>
+    <div><b>Tasvir</b>VGA — analog; HDMI va DisplayPort — raqamli, ovozli.</div>
+    <div><b>Tezlik</b>Bit ≠ bayt; real tezlik eng sekin bo‘g‘inga bog‘liq.</div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+/* «Gadjet studiyasi — unboxing va test-drayv» mavzusi */
+:root{--accent:#A78BFA;--accent-2:#FB923C;--accent-rgb:167,139,250;--bg:#110F1C;--bg-2:#191628;--text:#F1EEFB;--text-2:#BAB3D3;--muted:#827C9E;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Outfit","Segoe UI",system-ui,sans-serif;--f-body:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#6D28D9;--accent-2:#EA580C;--accent-rgb:109,40,217;--bg:#F7F6FB;--bg-2:#EDEAF6;--text:#16122A;--text-2:#463F66;--muted:#77719A;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:radial-gradient(900px 420px at 100% -10%,rgba(167,139,250,.18),transparent 60%),radial-gradient(760px 380px at -10% 25%,rgba(251,146,60,.12),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"▣"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+

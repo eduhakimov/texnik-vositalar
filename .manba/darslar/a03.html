@@ -1,0 +1,499 @@
+<!--meta
+{
+  "lead": "Uchinchi laboratoriya — <b>«ulash-sinash» kuni</b>. Kompyuterning orqa panelidagi har bir uyani tanib olasiz, klaviaturadan tashqi SSD gacha bo‘lgan periferik qurilmalarni to‘g‘ri portga ulaysiz, Windows 10/11 da ular tanilganini <b>Qurilmalar dispetcheri</b> (devmgmt.msc) va Sozlamalar orqali tekshirasiz hamda flesh-diskni «xavfsiz» chiqarishni odat qilasiz. Brauzerdagi «ulash simulyatori» va dispetcher maketi xatolarni qo‘rqmasdan qilib ko‘rish uchun.",
+  "goals": [
+    "kompyuter panelidagi USB-A (2.0 va 3.x), USB-C, HDMI, DisplayPort, 3,5 mm audio va RJ-45 uyalarini tashqi ko‘rinishi va rangidan taniy olasiz",
+    "har bir periferik qurilma uchun eng mos portni tanlab, sababini tushuntira olasiz",
+    "Sozlamalardagi «Bluetooth va qurilmalar» hamda «Ovoz» bo‘limlarida ulangan qurilmalarni tekshira olasiz",
+    "Qurilmalar dispetcherida qurilma holatini (normal, o‘chirilgan, drayversiz) belgisidan aniqlab, oddiy amallarni bajara olasiz",
+    "tashqi saqlash qurilmalarini xavfsiz olib tashlash tartibini bajara olasiz",
+    "portlar yetmaganda hub yoki dok-stansiya yordamida ish o‘rnini rejalashtira olasiz"
+  ],
+  "z": "To‘g‘ri uya — tinch hayot",
+  "pyto": "Laboratoriya qoidasi: <b>kuch ishlatmang</b>. Ulagich uyaga yengil kirishi kerak. Kirmayaptimi — demak, uya boshqa yoki ulagich teskari. USB-A ni «uch marta aylantirish» hazili bejiz emas: avval qarang, keyin ulang."
+}
+-->
+<div class="hook"><b class="q">Nega yangi tashqi SSD «juda sekin» ishlayapti?</b><p>Kursdoshingiz 1 TB li tashqi SSD sotib oldi: qutida «1000 MB/s gacha» deb yozilgan. Lekin 20 GB li video loyiha papkasi bir necha daqiqa davomida ko‘chyapti. Sababi oddiy: u diskni kompyuterning oldidagi <b>qora</b> USB uyasiga ulagan — bu USB 2.0, nazariy chegarasi 480 Mbit/s. Orqa paneldagi <b>ko‘k</b> uya yoki USB-C bir necha barobar tez ishlaydi. Periferiyani ulash — «tiqib qo‘yish» emas, to‘g‘ri uyani tanlash san’ati. Bugun shuni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Periferik qurilma (peripheral / периферийное устройство)","d":"Kompyuterning asosiy blokidan tashqarida turib, unga ulanadigan qurilma: klaviatura, sichqoncha, monitor, printer, tashqi disk, naushnik, veb-kamera."},
+   {"t":"Port (uya, разъём)","d":"Kompyuter korpusidagi ulagich joyi. Har bir port ma’lum interfeys (USB, HDMI, audio…) uchun mo‘ljallangan."},
+   {"t":"USB-A va USB-C","d":"Ulagich shakllari. USB-A — to‘rtburchak, bir tomonlama; USB-C — oval, ikki tomonlama. Shakl tezlikni bildirmaydi: tezlikni USB versiyasi belgilaydi."},
+   {"t":"Plug and Play (PnP)","d":"«Ulang va ishlating»: Windows yangi qurilmani o‘zi aniqlaydi va mos drayverni o‘rnatadi."},
+   {"t":"Qurilmalar dispetcheri (Device Manager)","d":"Windows’dagi barcha apparat qurilmalari ro‘yxati va holati. Ochish: Win+X → Qurilmalar dispetcheri yoki devmgmt.msc."},
+   {"t":"Drayver (driver)","d":"Operatsion tizim qurilma bilan «gaplashishi» uchun kerak bo‘lgan dastur. Drayver bo‘lmasa, qurilma «Noma’lum qurilma» bo‘lib ko‘rinadi."},
+   {"t":"Xavfsiz olib tashlash (Safely Remove / Eject)","d":"Diskka yozish tugaganini kafolatlab, uni tizimdan uzish. Usiz yozilayotgan fayl buzilishi mumkin."},
+   {"t":"USB hub va dok-stansiya","d":"Hub — bitta USB portni bir nechtaga ko‘paytiradi. Dok-stansiya — bitta USB-C/Thunderbolt orqali monitor, tarmoq, USB va zaryadlashni beradi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Periferik qurilmalar ma’lumot yo‘nalishi bo‘yicha <b>kiritish</b> (klaviatura, sichqoncha, mikrofon, skaner), <b>chiqarish</b> (monitor, printer, kolonka) va <b>kiritish-chiqarish / saqlash</b> (tashqi disk, flesh, MFP, sensorli ekran) turlariga bo‘linadi. Ulash uchun esa qaysi <b>port</b> va qaysi <b>kabel</b> ekani muhim.</p>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Stol kompyuteri panelidagi asosiy uyalar</div>
+  <table><thead><tr><th>Uya</th><th>Qanday taniladi</th><th>Odatda nima ulanadi</th></tr></thead><tbody>
+    <tr><td>USB-A 2.0</td><td>to‘rtburchak, ichki plastinkasi <b>qora</b> yoki oq</td><td>klaviatura, sichqoncha, printer — tezlik talab qilmaydigan qurilmalar</td></tr>
+    <tr><td>USB-A 3.x</td><td>ichi odatda <b>ko‘k</b> (ba’zan qizil/sariq), yonida «SS» (SuperSpeed) belgisi</td><td>flesh-disk, tashqi disk, veb-kamera</td></tr>
+    <tr><td>USB-C</td><td>kichik oval, ikki tomonlama</td><td>tezkor tashqi SSD, telefon, dok-stansiya; ba’zi noutbuklarda monitor va zaryad ham</td></tr>
+    <tr><td>HDMI</td><td>trapetsiya shaklidagi keng uya</td><td>monitor, televizor, proyektor (tasvir + ovoz)</td></tr>
+    <tr><td>DisplayPort</td><td>bir burchagi qiyshiq kesilgan uya</td><td>kompyuter monitori, ayniqsa yuqori Hz li</td></tr>
+    <tr><td>3,5 mm audio</td><td><b>yashil</b> — chiqish (naushnik/kolonka), <b>pushti</b> — mikrofon, <b>ko‘k</b> — chiziqli kirish</td><td>naushnik, kolonka, mikrofon</td></tr>
+    <tr><td>RJ-45</td><td>kvadratroq uya, yonida chiroqchalar</td><td>Ethernet (simli tarmoq) kabeli</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Ranglar — maslahat, qonun emas</span><p>Audio va USB ranglari keng tarqalgan an’ana, lekin har bir ishlab chiqaruvchi unga to‘liq rioya qilmaydi. Shubha bo‘lsa — uya yonidagi kichik belgiga (naushnik, mikrofon, «SS», «10») yoki ona plata qo‘llanmasiga qarang.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"USB-C ulagichi bor bo‘lsa, port albatta eng tezkor USB versiyasini qo‘llaydi.","a":false,"e":"USB-C — faqat shakl. U USB 2.0 tezligida ham bo‘lishi mumkin (ko‘plab arzon telefonlarda shunday)."},
+   {"s":"Klaviatura va sichqoncha uchun USB 2.0 porti butunlay yetarli.","a":true,"e":"Ular juda kam ma’lumot uzatadi. Tezkor portlarni disklar uchun bo‘sh qoldirgan ma’qul."},
+   {"s":"Naushnikni pushti uyaga ulasangiz, ovoz eshitiladi.","a":false,"e":"Pushti — mikrofon kirishi. Naushnik yashil (chiqish) uyaga ulanadi."},
+   {"s":"Qurilmalar dispetcheridagi sariq undov belgisi qurilmada muammo borligini bildiradi.","a":true,"e":"Ko‘pincha drayver yo‘q yoki ishlamayapti. Xususiyatlar oynasidagi xato kodi sababni aytadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ulash va sozlash" data-sub="3.1-mavzu">
+  <h2>Periferik qurilmalarni ulash va sozlash</h2>
+  <p class="lead-p">Studiya stolida yangi qutilar: klaviatura, sichqoncha, monitor, tashqi SSD, naushnik, mikrofon, printer va tarmoq kabeli. Vazifa — hammasini to‘g‘ri uyaga ulash, Windows ularni tanib olganini tekshirish va ishlayotganiga ishonch hosil qilish. Avval simulyatorda «quruq mashq», keyin haqiqiy kompyuterda.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Ish maqsadi</h4><p>Asosiy periferik qurilmalarni kompyuterga mos interfeys orqali ulash, Windows 10/11 vositalarida (Sozlamalar, Qurilmalar dispetcheri) ularning aniqlanganini va holatini tekshirish, oddiy sozlamalarni bajarish hamda tashqi saqlash qurilmalarini xavfsiz uzish ko‘nikmasini shakllantirish.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Jihozlar va dasturlar</h4><ul>
+      <li>Windows 10/11 li stol kompyuteri yoki noutbuk</li>
+      <li>USB klaviatura va sichqoncha, USB flesh-disk (yoki tashqi disk)</li>
+      <li>3,5 mm naushnik yoki garnitura; imkon bo‘lsa — USB veb-kamera</li>
+      <li>Qo‘shimcha monitor va HDMI/DisplayPort kabeli (bo‘lsa)</li>
+      <li>Vositalar: Sozlamalar, Qurilmalar dispetcheri (devmgmt.msc), Fayl boshqaruvchisi</li>
+    </ul></div>
+  </div>
+
+  <div class="callout warn"><span class="ct">Xavfsizlik</span><p>Monitor va printer kabellarini (HDMI, DisplayPort, quvvat) ulash va uzishni qurilmalar <b>o‘chirilgan</b> holda bajaring. USB va audio qurilmalarni «issiq» (yoqilgan holda) ulash mumkin. Ulagichni qiyshaytirib tortmang — uyani sindirish oson, ta’mirlash qimmat. Qurilmalar dispetcherida hech narsani <b>o‘chirmang (Uninstall)</b> — bugun faqat ko‘ramiz va yoqamiz.</p></div>
+
+  <h3>Bajarish tartibi</h3>
+  <div class="w-order" data-title="Laboratoriya ishi ketma-ketligi" data-desc="Periferiyani ulash ishini qaysi tartibda bajarasiz?"><script type="application/json">
+  ["Kompyuter panelidagi uyalarni ko‘rib, ularning ro‘yxatini hisobotga yozish","Har bir qurilma uchun mos portni tanlash","Kiritish qurilmalarini (klaviatura, sichqoncha) ulab, ishlashini tekshirish","Audio qurilmalarni ulab, Sozlamalar → Ovoz da tanlash va sinash","Tashqi diskni tezkor USB portga ulab, Fayl boshqaruvchisida ochish","Qurilmalar dispetcherida barcha qurilmalar holatini tekshirish","Tashqi diskni xavfsiz olib tashlash va natijalarni hisobotga kiritish"]
+  </script></div>
+
+  <h3>1-bosqich. Panelni «o‘qing»</h3>
+  <p>Kompyuterning orqa (va old) panelini diqqat bilan ko‘ring, har bir uyani 3.1-jadval bilan solishtiring va hisobotga sonini yozing: «USB-A 2.0 — 4 ta, USB-A 3.x — 2 ta, USB-C — 1 ta…». Stol kompyuterida videochiqishlar <b>ikki joyda</b> bo‘lishi mumkin: ona platadagi (protsessor grafikasi uchun) va pastroqda alohida videokartadagi. Videokarta bo‘lsa, monitor <b>albatta videokartaga</b> ulanadi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 210" role="img" aria-label="Stol kompyuteri orqa paneli sxemasi">
+      <rect x="20" y="15" width="680" height="180" rx="12" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+      <g font-size="11" fill="currentColor" text-anchor="middle">
+        <rect x="45" y="45" width="34" height="14" rx="2" fill="#222" stroke="currentColor"/><rect x="45" y="70" width="34" height="14" rx="2" fill="#222" stroke="currentColor"/>
+        <text x="62" y="105">USB 2.0</text><text x="62" y="119">(qora)</text>
+        <rect x="110" y="45" width="34" height="14" rx="2" fill="#2563EB" stroke="currentColor"/><rect x="110" y="70" width="34" height="14" rx="2" fill="#2563EB" stroke="currentColor"/>
+        <text x="127" y="105">USB 3.x</text><text x="127" y="119">(ko‘k, SS)</text>
+        <rect x="175" y="55" width="30" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="190" y="105">USB-C</text>
+        <path d="M235 50 h48 l-6 16 h-36 z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="259" y="105">HDMI</text>
+        <path d="M310 50 h44 v16 h-38 l-6 -6 z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="332" y="105">DisplayPort</text>
+        <rect x="385" y="44" width="34" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="393" y="52" width="18" height="12" fill="currentColor" opacity=".25"/>
+        <text x="402" y="105">RJ-45</text>
+        <circle cx="460" cy="48" r="8" fill="#22C55E"/><circle cx="490" cy="48" r="8" fill="#EC4899"/><circle cx="520" cy="48" r="8" fill="#3B82F6"/>
+        <text x="460" y="78">chiqish</text><text x="490" y="92">mikrofon</text><text x="520" y="78">kirish</text>
+        <text x="490" y="119">3,5 mm audio</text>
+        <rect x="570" y="40" width="110" height="60" rx="6" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+        <text x="625" y="66">videokarta</text><text x="625" y="82">chiqishlari</text>
+        <text x="360" y="170" font-size="13" opacity=".85">Monitor — videokarta bo‘lsa, unga; disk — ko‘k yoki USB-C ga; klaviatura va sichqoncha — qora uyaga</text>
+      </g>
+    </svg>
+    <figcaption><b>3.1-rasm.</b> Stol kompyuteri orqa panelining soddalashtirilgan sxemasi</figcaption>
+  </figure>
+
+  <h3>2-bosqich. Ulash simulyatori</h3>
+  <p>Chapda — qutidan chiqqan qurilmalar, o‘ngda — kompyuter paneli (uyalar soni haqiqiy panelga o‘xshab cheklangan). Avval qurilmani, keyin uyani bosing. Noto‘g‘ri ulagan bo‘lsangiz, qurilmani yana bosib, boshqa uyani tanlang. Hammasini ulab bo‘lgach — <b>Tekshirish</b>. Eng mos uya 2 ball, ishlaydigan, lekin optimal bo‘lmagan uya 1 ball beradi.</p>
+  <div class="card" id="a03-port">
+    <style>
+      #a03-port .a03-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+      @media (max-width:760px){#a03-port .a03-g{grid-template-columns:1fr}}
+      #a03-port .a03-dev{display:flex;flex-direction:column;gap:6px}
+      #a03-port .a03-dev button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .88rem var(--f-body);cursor:pointer}
+      #a03-port .a03-dev button.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.3)}
+      #a03-port .a03-dev button small{font:500 .76rem var(--f-mono);color:var(--text-2)}
+      #a03-port .a03-dev button.s2{border-color:var(--ok)}
+      #a03-port .a03-dev button.s1{border-color:var(--warn)}
+      #a03-port .a03-dev button.s0{border-color:var(--bad)}
+      #a03-port .a03-pan{background:#1f2430;border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+      #a03-port .a03-pt{border-radius:10px;padding:8px;cursor:pointer;border:2px solid transparent;color:#eef;background:#2b3142;font:600 .8rem var(--f-body);min-height:62px}
+      #a03-port .a03-pt:hover{border-color:#8b9bd8}
+      #a03-port .a03-pt .a03-sw{display:inline-block;width:22px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle;border:1px solid #9aa}
+      #a03-port .a03-pt .a03-u{display:block;margin-top:4px;font:500 .72rem var(--f-mono);color:#b9c3e6}
+      #a03-port .a03-msg{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:.9rem;min-height:1.4em}
+      #a03-port ul.a03-res{list-style:none;padding:0;margin:8px 0 0;font-size:.86rem}
+      #a03-port ul.a03-res li{padding:3px 0;border-bottom:1px dashed var(--line)}
+    </style>
+    <h4 style="margin-top:0">:ik-vilka: Ulash simulyatori: «qaysi qurilma — qaysi uyaga?»</h4>
+    <div class="a03-g">
+      <div class="a03-dev"></div>
+      <div><div class="a03-pan"></div></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a03-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a03-rs" type="button">:ik-takror: Hammasini uzish</button></div>
+    <div class="a03-msg">Qurilmani tanlang.</div>
+    <ul class="a03-res"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-port'); if(!w) return;
+    var P={u2:['USB-A 2.0 (qora)','#222',3],u3:['USB-A 3.x (ko‘k)','#2563EB',2],uc:['USB-C (10 Gbit/s)','#999',1],hd:['HDMI','#555',1],dp:['DisplayPort','#555',1],ag:['3,5 mm yashil','#22C55E',1],ap:['3,5 mm pushti','#EC4899',1],rj:['RJ-45','#777',1]};
+    var D=[
+      ['Klaviatura (USB-A kabel)',{u2:2,u3:1},'Klaviatura sekin qurilma — qora USB 2.0 yetarli, ko‘k uyani disklarga qoldiring.'],
+      ['Sichqoncha (USB-A kabel)',{u2:2,u3:1},'Sichqoncha ham USB 2.0 da bemalol ishlaydi.'],
+      ['Monitor (DP va HDMI kabellari bor)',{dp:2,hd:1},'Kompyuter monitori uchun DisplayPort afzal: yuqori Hz ni ko‘proq qo‘llaydi. HDMI ham ishlaydi.'],
+      ['Tashqi SSD (USB-C — USB-C kabel)',{uc:2,u3:1},'Tezkor SSD uchun USB-C (10 Gbit/s) eng yaxshi. USB 3.x ham yaxshi (adapter/kabel bilan), USB 2.0 — juda sekin.'],
+      ['Flesh-disk USB 3.0',{u3:2,uc:0,u2:1},'Ko‘k uya flesh tezligini to‘liq beradi; qora uyada u USB 2.0 tezligiga tushadi.'],
+      ['Naushnik (3,5 mm)',{ag:2},'Yashil — audio chiqish. Pushti uyada ovoz eshitilmaydi.'],
+      ['Mikrofon (3,5 mm)',{ap:2},'Pushti — mikrofon kirishi.'],
+      ['Printer (USB-B — USB-A kabel)',{u2:2,u3:1},'Printer ko‘p ma’lumot uzatmaydi — USB 2.0 yetarli.'],
+      ['Ethernet kabel',{rj:2},'Simli tarmoq faqat RJ-45 uyasiga ulanadi.']
+    ];
+    var asg=D.map(function(){return null;}), cur=-1, checked=false;
+    var dv=w.querySelector('.a03-dev'), pan=w.querySelector('.a03-pan'), msg=w.querySelector('.a03-msg'), res=w.querySelector('.a03-res');
+    function used(p){ var n=0; asg.forEach(function(a){ if(a===p) n++; }); return n; }
+    function render(){
+      dv.innerHTML='';
+      D.forEach(function(d,i){ var b=document.createElement('button'); b.type='button';
+        var sc=checked&&asg[i]?(D[i][1][asg[i]]||0):null;
+        b.className=(i===cur?'on ':'')+(sc===null?'':'s'+sc);
+        b.innerHTML='<span>'+d[0]+'</span><small>'+(asg[i]?'→ '+P[asg[i]][0]:'ulanmagan')+'</small>';
+        b.addEventListener('click',function(){ if(asg[i]){ asg[i]=null; checked=false; } cur=i; msg.textContent='«'+d[0]+'» tanlandi. Endi uyani bosing.'; render(); });
+        dv.appendChild(b); });
+      pan.innerHTML='';
+      Object.keys(P).forEach(function(k){ var p=P[k], b=document.createElement('div'); b.className='a03-pt'; b.setAttribute('role','button'); b.tabIndex=0;
+        var who=[]; asg.forEach(function(a,i){ if(a===k) who.push(D[i][0].split(' (')[0]); });
+        b.innerHTML='<span class="a03-sw" style="background:'+p[1]+'"></span>'+p[0]+'<span class="a03-u">bo‘sh: '+(p[2]-used(k))+' / '+p[2]+(who.length?' · '+who.join(', '):'')+'</span>';
+        function act(){ if(cur<0){ msg.textContent='Avval chapdan qurilmani tanlang.'; return; }
+          if(used(k)>=p[2]){ msg.textContent='Bu turdagi bo‘sh uya qolmadi: '+p[0]+'.'; return; }
+          asg[cur]=k; checked=false; msg.textContent='«'+D[cur][0]+'» → '+p[0]+' ga ulandi.'; cur=-1; render(); }
+        b.addEventListener('click',act); b.addEventListener('keydown',function(e){ if(e.key==='Enter') act(); });
+        pan.appendChild(b); });
+    }
+    w.querySelector('.a03-chk').addEventListener('click',function(){
+      if(asg.some(function(a){return !a;})){ msg.innerHTML=':ik-ogoh: Hali hamma qurilma ulanmagan.'; return; }
+      checked=true; var tot=0; res.innerHTML='';
+      D.forEach(function(d,i){ var s=d[1][asg[i]]||0; tot+=s; var li=document.createElement('li'); li.textContent=(s===2?'✓ ':s===1?'~ ':'✗ ')+d[0].split(' (')[0]+' → '+P[asg[i]][0]+'. '+d[2]; res.appendChild(li); });
+      msg.innerHTML=tot===18?':ik-kubok: 18 / 18 — studiya stoli ideal yig‘ildi!':(tot>=14&&D.every(function(d,i){return (d[1][asg[i]]||0)>0;}))?':ik-ok: '+tot+' / 18 — hammasi ishlaydi, lekin ba’zi uyalar optimal emas.':':ik-xato: '+tot+' / 18 — ba’zi qurilmalar ishlamaydi yoki juda sekin. Izohlarni o‘qing.';
+      render();
+    });
+    w.querySelector('.a03-rs').addEventListener('click',function(){ asg=D.map(function(){return null;}); cur=-1; checked=false; res.innerHTML=''; msg.textContent='Hammasi uzildi. Qurilmani tanlang.'; render(); });
+    render();
+  })();
+  </script>
+
+  <h3>3-bosqich. Haqiqiy kompyuterda ulash va tekshirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Klaviatura va sichqoncha</div><p>USB-A 2.0 uyaga ulang. Ekranning pastki o‘ng burchagida qisqa xabar chiqishi mumkin («Qurilma sozlanmoqda»). Tekshiring: <span class="menu">Sozlamalar → Bluetooth va qurilmalar (Bluetooth &amp; devices) → Qurilmalar (Devices)</span> — «Kiritish» (Input) guruhida ikkala qurilma ko‘rinadi. Windows 10 da: <span class="menu">Sozlamalar → Qurilmalar (Devices) → Bluetooth va boshqa qurilmalar</span>.</p></li>
+    <li><div class="st-title">Sichqonchani tez sozlash</div><p><span class="menu">Sozlamalar → Bluetooth va qurilmalar → Sichqoncha (Mouse)</span>: asosiy tugma (chap/o‘ng), ko‘rsatkich tezligi, g‘ildirak bilan nechta qator aylanishi. Chapaqay kursdosh uchun asosiy tugmani o‘ngga almashtirib ko‘ring, keyin qaytaring. Batafsil sozlash — 5-laboratoriyada.</p></li>
+    <li><div class="st-title">Audio qurilmalar</div><p>Naushnikni yashil, mikrofonni pushti uyaga (yoki garniturani bitta kombo uyaga) ulang. <span class="menu">Sozlamalar → Tizim → Ovoz (Sound)</span>: «Chiqish» (Output) ro‘yxatidan naushnikni, «Kirish» (Input) ro‘yxatidan mikrofonni tanlang. Mikrofonga gapiring — «Kirish ovozi» (Input volume) chizig‘i harakatlanishi kerak.</p></li>
+    <li><div class="st-title">Tashqi disk yoki flesh</div><p>Ko‘k USB 3.x yoki USB-C uyaga ulang. <span class="menu">Fayl boshqaruvchisi (Win+E) → Bu kompyuter (This PC)</span> da yangi disk harfi (masalan, E:) paydo bo‘ladi. Ulanganda nima bo‘lishini <span class="menu">Sozlamalar → Bluetooth va qurilmalar → Avtoijro (AutoPlay)</span> da sozlash mumkin — xavfsizlik uchun «Har safar so‘rash» (Ask me every time) yoki «Hech narsa qilmaslik» tavsiya etiladi.</p></li>
+    <li><div class="st-title">Qurilmalar dispetcheri</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <span class="menu">Qurilmalar dispetcheri (Device Manager)</span> yoki <kbd>Win</kbd>+<kbd>R</kbd> → <code>devmgmt.msc</code>. «Klaviaturalar», «Sichqoncha va boshqa ko‘rsatkich qurilmalari», «Disk qurilmalari», «Audio kirish va chiqishlari» guruhlarini oching. Belgilarga qarang: sariq <b>!</b> — muammo, pastga qaragan <b>strelka</b> — qurilma o‘chirilgan. Yangi qurilma ko‘rinmasa: <span class="menu">Amal (Action) → Apparat o‘zgarishlarini skanerlash (Scan for hardware changes)</span>.</p></li>
+    <li><div class="st-title">Xavfsiz olib tashlash</div><p>Vazifalar panelidagi yashirin belgilar (<b>^</b>) → «Apparatni xavfsiz olib tashlash va diskni chiqarish» (Safely Remove Hardware and Eject Media) → diskni tanlang. Yoki <span class="menu">Fayl boshqaruvchisi → Bu kompyuter</span> → disk ustida o‘ng tugma → <b>Chiqarish (Eject)</b>. «Uskunani olib tashlash mumkin» xabarini kuting, shundan keyingina kabelni torting.</p></li>
+  </ol>
+  <div class="callout tip"><span class="ct">«Tez olib tashlash» siyosati</span><p>Windows 10 (1809 dan) va 11 da tashqi disklar uchun odatda <b>«Tez olib tashlash» (Quick removal)</b> siyosati yoqilgan: yozish keshi o‘chirilgan, shuning uchun to‘satdan uzish xavfi kamroq. Uni ko‘rish: Qurilmalar dispetcheri → Disk qurilmalari → disk → Xususiyatlar → <b>Siyosatlar (Policies)</b>. Baribir nusxa ko‘chirish tugamaguncha diskni hech qachon uzmang.</p></div>
+
+  <h3>4-bosqich. Qurilmalar dispetcheri simulyatori</h3>
+  <p>Laboratoriyadagi kompyuterlardan birida «hamma narsa ulangan, lekin nimadir ishlamayapti». Maket dispetcherda qurilmani bosing, pastdagi amal tugmalari bilan ishlang. Uchta topshiriqni bajaring — har biri avtomatik belgilanadi.</p>
+  <div class="card" id="a03-dm">
+    <style>
+      #a03-dm .a03-win{border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--surface)}
+      #a03-dm .a03-tb{background:var(--surface-2);padding:6px 10px;font:600 .82rem var(--f-body);border-bottom:1px solid var(--line)}
+      #a03-dm .a03-tree{padding:8px 10px;font:500 .86rem var(--f-mono);max-height:340px;overflow:auto}
+      #a03-dm .a03-cat{margin:2px 0}
+      #a03-dm .a03-cat>span{cursor:pointer;display:inline-block;padding:1px 4px}
+      #a03-dm .a03-it{margin-left:22px;padding:2px 6px;border-radius:6px;cursor:pointer;display:block}
+      #a03-dm .a03-it.on{background:rgba(var(--accent-rgb),.18)}
+      #a03-dm .a03-st{display:inline-block;width:16px;text-align:center;font-weight:800;margin-right:4px}
+      #a03-dm .a03-warn{color:#D97706}
+      #a03-dm .a03-off{color:var(--muted)}
+      #a03-dm .a03-act{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}
+      #a03-dm .a03-prop{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--surface-2);font-size:.88rem;min-height:1.4em}
+      #a03-dm ul.a03-tasks{list-style:none;padding:0;margin:10px 0 0;font-size:.9rem}
+      #a03-dm ul.a03-tasks li{padding:4px 0}
+      #a03-dm ul.a03-tasks li.ok{color:var(--ok);font-weight:700}
+      #a03-dm select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;max-width:100%}
+    </style>
+    <h4 style="margin-top:0">:ik-sozlama: Qurilmalar dispetcheri (maket)</h4>
+    <div class="a03-win">
+      <div class="a03-tb">Device Manager — LAB-PC-12</div>
+      <div class="a03-tree"></div>
+      <div class="a03-act">
+        <button class="btn sm" type="button" data-a="prop">Xususiyatlar</button>
+        <button class="btn sm" type="button" data-a="en">Qurilmani yoqish</button>
+        <button class="btn sm" type="button" data-a="dis">Qurilmani o‘chirish</button>
+        <button class="btn sm" type="button" data-a="scan">Apparat o‘zgarishlarini skanerlash</button>
+        <button class="btn sm" type="button" data-a="plug">Flesh-diskni ulash</button>
+      </div>
+    </div>
+    <div class="a03-prop">Qurilmani tanlang va «Xususiyatlar» ni bosing.</div>
+    <ul class="a03-tasks">
+      <li data-t="1">1) O‘chirib qo‘yilgan veb-kamerani toping va yoqing.</li>
+      <li data-t="2">2) Drayveri o‘rnatilmagan qurilmaning xususiyatlarini oching. Xato kodi qaysi? <select class="a03-sel"><option value="">— tanlang —</option><option value="10">Code 10: qurilmani ishga tushirib bo‘lmaydi</option><option value="22">Code 22: qurilma o‘chirilgan</option><option value="28">Code 28: drayverlar o‘rnatilmagan</option><option value="43">Code 43: qurilma muammo haqida xabar berdi</option></select> <button class="btn sm a03-ans" type="button">Javob</button></li>
+      <li data-t="3">3) Flesh-diskni «ulang»; u ro‘yxatda ko‘rinmasa, apparat o‘zgarishlarini skanerlang va «Disk qurilmalari» da paydo bo‘lishini ta’minlang.</li>
+    </ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-dm'); if(!w) return;
+    var T=[
+      {c:'Audio kirish va chiqishlari',o:true,it:[{n:'Dinamiklar (Realtek Audio)',s:'ok'},{n:'Mikrofon (Realtek Audio)',s:'ok'}]},
+      {c:'Boshqa qurilmalar',o:true,it:[{n:'Noma’lum qurilma',s:'warn',code:28}]},
+      {c:'Disk qurilmalari',o:true,it:[{n:'NVMe SSD 512 GB',s:'ok'}]},
+      {c:'Kameralar',o:true,it:[{n:'USB veb-kamera HD',s:'off',code:22}]},
+      {c:'Klaviaturalar',o:true,it:[{n:'HID klaviatura qurilmasi',s:'ok'}]},
+      {c:'Monitorlar',o:false,it:[{n:'Umumiy PnP monitor',s:'ok'}]},
+      {c:'Sichqoncha va boshqa ko‘rsatkich qurilmalari',o:true,it:[{n:'HID-mos sichqoncha',s:'ok'}]},
+      {c:'Tarmoq adapterlari',o:false,it:[{n:'Gigabit Ethernet adapter',s:'ok'}]},
+      {c:'USB kontrollerlari',o:false,it:[{n:'USB Root Hub (USB 3.0)',s:'ok'},{n:'USB-ommaviy xotira qurilmasi',s:'ok'}]}
+    ];
+    var sel=null, plugged=false, scanned=false, done={};
+    var tree=w.querySelector('.a03-tree'), prop=w.querySelector('.a03-prop');
+    function mark(n){ done[n]=true; var li=w.querySelector('[data-t="'+n+'"]'); li.classList.add('ok'); if(li.textContent.indexOf('✓')<0) li.insertAdjacentText('afterbegin','✓ '); return (done[1]&&done[2]&&done[3])?' :ik-kubok: Uchala topshiriq bajarildi — dispetcher bilan ishlash ko‘nikmasi tayyor!':''; }
+    function render(){
+      tree.innerHTML='';
+      T.forEach(function(c){ var d=document.createElement('div'); d.className='a03-cat'; var s=document.createElement('span'); s.textContent=(c.o?'▾ ':'▸ ')+c.c; s.addEventListener('click',function(){ c.o=!c.o; render(); }); d.appendChild(s);
+        if(c.o) c.it.forEach(function(it){ var e=document.createElement('span'); e.className='a03-it'+(it===sel?' on':'');
+          var ic=it.s==='warn'?'<span class="a03-st a03-warn">!</span>':it.s==='off'?'<span class="a03-st a03-off">↓</span>':'<span class="a03-st">·</span>';
+          e.innerHTML=ic+it.n; e.addEventListener('click',function(){ sel=it; render(); }); d.appendChild(e); });
+        tree.appendChild(d); });
+    }
+    w.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){
+      var a=b.getAttribute('data-a');
+      if(a==='plug'){ if(plugged){ prop.textContent='Flesh allaqachon ulangan.'; return; } plugged=true; prop.textContent='Flesh-disk ulandi… lekin ro‘yxat hali yangilanmadi. Nima qilasiz?'; return; }
+      if(a==='scan'){ if(plugged&&!scanned){ scanned=true; T[2].it.push({n:'USB flesh-disk 32 GB',s:'ok'}); T[2].o=true; render(); var sf=mark(3); prop.innerHTML=':ik-ok: Skanerlash yakunlandi: «Disk qurilmalari» da yangi qurilma paydo bo‘ldi.'+sf; } else prop.textContent='Skanerlash yakunlandi. O‘zgarish yo‘q.'; return; }
+      if(!sel){ prop.textContent='Avval ro‘yxatdan qurilmani tanlang.'; return; }
+      if(a==='prop'){ prop.innerHTML='<b>'+sel.n+'</b> — Qurilma holati: '+(sel.s==='ok'?'Bu qurilma to‘g‘ri ishlayapti.':sel.code===22?'Bu qurilma o‘chirilgan. (Code 22)':'Bu qurilma uchun drayverlar o‘rnatilmagan. (Code 28)'); if(sel.code===28) w.dataset.seen='1'; return; }
+      if(a==='en'){ if(sel.s==='off'){ sel.s='ok'; delete sel.code; render(); var sf=sel.n.indexOf('veb-kamera')>=0?mark(1):''; prop.innerHTML=':ik-ok: '+sel.n+' yoqildi.'+sf; } else if(sel.s==='warn') prop.textContent='Yoqish yordam bermaydi: qurilma o‘chirilmagan, unga drayver kerak (17-laboratoriya).'; else prop.textContent='Qurilma allaqachon yoqilgan.'; return; }
+      if(a==='dis'){ if(sel.s==='ok'){ prop.innerHTML=':ik-ogoh: Ishlab turgan qurilmani o‘chirishga hojat yo‘q — bugun faqat tekshiramiz.'; } else prop.textContent='Bu amal kerak emas.'; }
+    }); });
+    w.querySelector('.a03-ans').addEventListener('click',function(){ var v=w.querySelector('.a03-sel').value;
+      if(v==='28'&&w.dataset.seen==='1'){ var sf=mark(2); prop.innerHTML=':ik-ok: To‘g‘ri: Code 28 — drayverlar o‘rnatilmagan. Yechim — ishlab chiqaruvchi drayveri yoki Windows Update.'+sf; }
+      else if(v==='28') prop.textContent='Javob to‘g‘ri, lekin avval «Noma’lum qurilma» xususiyatlarini ochib, buni o‘z ko‘zingiz bilan ko‘ring.';
+      else prop.innerHTML=':ik-xato: Yo‘q. Xususiyatlar oynasidagi «Qurilma holati» matnini qayta o‘qing.'; });
+    render();
+  })();
+  </script>
+
+  <div class="hayot">
+    <div><span class="e">:ik-video:</span><b>Montaj qiluvchi bloger</b>4K videolar tashqi SSD da saqlanadi va to‘g‘ridan-to‘g‘ri undan tahrirlanadi — faqat tezkor USB-C yoki USB 3.x portda.</div>
+    <div><span class="e">:ik-bino:</span><b>Bank operatsion zali</b>Har bir kassada klaviatura, skaner, chek printeri, PIN-pad — hammasi USB. Portlar yetmasligi — kundalik muammo, yechimi hub.</div>
+    <div><span class="e">:ik-noutbuk:</span><b>Ultrabuk egasi</b>Ikki USB-C port: biri zaryad, biri dok-stansiya. Dok orqali monitor, Ethernet, klaviatura va sichqoncha bitta kabelda.</div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Garnitura ovoz bermayapti","task":"<p>Kompyuter garniturasining ikkala ulagichi bor. Talaba ikkalasini ham <b>pushti</b> va <b>ko‘k</b> uyalarga ulagan.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hammasi ishlaydi","Ovoz eshitilmaydi, chunki naushnik chiqish uyasida emas","Kompyuter o‘chadi","Faqat ovoz balandligi pasayadi"],"a":1},"result":"Ovoz eshitilmaydi","why":"Naushnik yashil (chiqish) uyaga ulanishi kerak. Pushti — mikrofon, ko‘k — chiziqli kirish.","more":"Ba’zi zamonaviy audio kartalar uyani qayta belgilash imkonini beradi, lekin standart holatda shunday."},
+   {"t":"Videokartali kompyuter","task":"<p>Stol kompyuterida alohida videokarta bor. Monitor kabeli ona platadagi HDMI uyasiga ulangan.</p>","predict":{"q":"Eng ehtimolli natija?","o":["Tasvir yo‘q yoki o‘yinlar sekin","Hammasi optimal","Monitor buziladi","Ovoz chiqmaydi, tasvir zo‘r"],"a":0,"e":""},"result":"Ko‘pincha tasvir umuman chiqmaydi","why":"Alohida videokarta o‘rnatilganda ona platadagi chiqish odatda o‘chiriladi. Yoqilgan bo‘lsa ham, videokartaning kuchidan foydalanilmaydi.","more":"Qoida: monitor — videokartaga."},
+   {"t":"Flesh ko‘rinmayapti","task":"<p>Flesh ulandi, chirog‘i yonadi, lekin «Bu kompyuter» da yangi disk yo‘q. Dispetcherda «Disk qurilmalari» da u bor.</p>","predict":{"q":"Ehtimolli sabab?","o":["Fleshga disk harfi berilmagan yoki u formatlanmagan","Klaviatura nosoz","Monitor ruxsati past","Wi-Fi o‘chiq"],"a":0},"result":"Disk harfi yo‘q yoki bo‘lim/format muammosi","why":"Qurilma apparat darajasida tanilgan, lekin unda Windows o‘qiy oladigan bo‘lim yo‘q yoki harf berilmagan.","more":"Tekshirish: Win+X → Disk boshqaruvi (Disk Management). Formatlash ma’lumotni o‘chiradi — ehtiyot bo‘ling!"},
+   {"t":"Ko‘k uyadagi klaviatura","task":"<p>Barcha qora uyalar band, klaviatura ko‘k USB 3.x uyaga ulandi.</p>","predict":{"q":"Klaviatura ishlaydimi?","o":["Ha, USB orqaga mos","Yo‘q, faqat qora uyada ishlaydi","Faqat drayver o‘rnatilsa","Ishlaydi, lekin harflar sekin chiqadi"],"a":0},"result":"Ha, bemalol ishlaydi","why":"USB 3.x portlar USB 2.0 qurilmalar bilan orqaga mos (backward compatible).","more":"Kamchiligi faqat bitta: tezkor port «band» bo‘ladi."}]
+  </script></div>
+
+  <h3>Hisobot shakli</h3>
+  <p>Hisobot — jadval va ekran rasmlari bilan 1–2 sahifa (PDF). Bajarganingizni belgilang:</p>
+  <ul class="checklist">
+    <li data-pts="1">Titul qatori: F.I.Sh., guruh, sana, ish nomi, kompyuter raqami</li>
+    <li data-pts="1">Kompyuter panelidagi uyalar jadvali: turi, soni, joylashuvi (old/orqa), rangi</li>
+    <li data-pts="1">«Qurilma — port — sabab» jadvali (kamida 6 ta qurilma)</li>
+    <li data-pts="1">Sozlamalar → Bluetooth va qurilmalar → Qurilmalar oynasining ekran rasmi</li>
+    <li data-pts="1">Sozlamalar → Tizim → Ovoz: tanlangan chiqish va kirish qurilmalari, mikrofon sinovi</li>
+    <li data-pts="1">Qurilmalar dispetcheri ekran rasmi; muammoli qurilma bo‘lsa — uning holati va xato kodi</li>
+    <li data-pts="1">Tashqi diskni xavfsiz olib tashlash bosqichlari (2 ta ekran rasmi)</li>
+    <li data-pts="1">Simulyator natijalari (ulash: 18/18, dispetcher: 3/3) va qisqa xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq; har biri avtomatik tekshiriladi. Ulash simulyatori va dispetcher maketi ham shu ro‘yxatga kiradi.</p>
+
+  <div class="w-match" data-title="1. Uya va uning belgisi" data-desc="Har bir uyani tashqi belgisi bilan moslang."><script type="application/json">
+  [["USB-A 3.x","Ichi ko‘k, yonida «SS» belgisi"],["USB-C","Kichik oval, ikki tomonlama"],["DisplayPort","Bir burchagi qiyshiq kesilgan"],["HDMI","Keng trapetsiya shaklida"],["RJ-45","Kvadratroq, yonida chiroqchalar"],["3,5 mm yashil","Naushnik va kolonka chiqishi"],["3,5 mm pushti","Mikrofon kirishi"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Dispetcher belgilarini o‘qing" data-desc="Qurilmalar dispetcheridagi holatlar."><script type="application/json">
+  [{"q":"Qurilma belgisi ustida pastga qaragan kichik strelka. Bu nimani bildiradi?","o":["Qurilma o‘chirib qo‘yilgan","Drayver eskirgan","Qurilma yangi ulangan","Qurilma tezkor portda"],"a":0,"e":"O‘ng tugma → Qurilmani yoqish (Enable device). Holat: Code 22."},
+   {"q":"«Boshqa qurilmalar» guruhida «Noma’lum qurilma» va sariq «!». Eng to‘g‘ri birinchi qadam?","o":["Xususiyatlarni ochib, holat va xato kodini o‘qish","Kompyuterni formatlash","Qurilmani darhol o‘chirish (Uninstall)","Monitorni almashtirish"],"a":0,"e":"Avval tashxis: xato kodi sababni ko‘rsatadi. Code 28 — drayver yo‘q."},
+   {"q":"Yangi ulangan qurilma ro‘yxatda ko‘rinmayapti. Dispetcherdagi qaysi buyruq yordam beradi?","o":["Amal → Apparat o‘zgarishlarini skanerlash","Ko‘rinish → Turi bo‘yicha","Fayl → Chiqish","Yordam → Haqida"],"a":0,"e":"Scan for hardware changes — Windows qurilmalarni qayta aniqlaydi."},
+   {"q":"Yashirin (hozir ulanmagan) qurilmalarni ko‘rish uchun nima qilinadi?","o":["Ko‘rinish (View) → Yashirin qurilmalarni ko‘rsatish","Win+P","Ctrl+Z","Sozlamalar → Shaxsiylashtirish"],"a":0,"e":"Show hidden devices — avval ulangan qurilmalar xira rangda ko‘rinadi."},
+   {"q":"Qurilmalar dispetcherini tez ochish usuli?","o":["Win+X → Qurilmalar dispetcheri yoki devmgmt.msc","Win+L","Alt+F4","Win+D"],"a":0,"e":"Ikkala usul ham Windows 10 va 11 da ishlaydi."}]
+  </script></div>
+
+  <div class="w-order" data-title="3. Tashqi diskni xavfsiz uzish" data-desc="To‘g‘ri tartibni tiklang."><script type="application/json">
+  ["Diskdagi barcha fayllarni yopish va nusxa ko‘chirish tugashini kutish","Vazifalar panelidagi «Apparatni xavfsiz olib tashlash» belgisini bosish","Ro‘yxatdan kerakli diskni tanlash","«Uskunani olib tashlash mumkin» xabarini kutish","Kabelni ulagichidan ushlab, to‘g‘ri tortib uzish"]
+  </script></div>
+
+  <div class="w-py" data-title="4. USB quvvat byudjeti" data-desc="Passiv (alohida quvvat blokisiz) USB hub kompyuterning bitta portiga ulangan. Birinchi qatorda port turi: «2.0» (500 mA beradi) yoki «3.0» (900 mA beradi). Ikkinchi qatorda qurilmalar soni n, keyingi n qatorda har bir qurilmaning toki (mA). «Jami: X mA» va keyingi qatorda «Yetadi» yoki «Yetmaydi: Y mA kam» chiqaring." data-stdin="2.0\n3\n100\n100\n500">
+  <script type="text/plain" class="kod">
+port = input()
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2.0\n3\n100\n100\n500","out":"Jami: 700 mA\nYetmaydi: 200 mA kam"},{"in":"3.0\n3\n100\n100\n500","out":"Jami: 700 mA\nYetadi"},{"in":"2.0\n2\n100\n400","out":"Jami: 500 mA\nYetadi","nom":"chegara 500"},{"in":"3.0\n4\n300\n300\n200\n200","out":"Jami: 1000 mA\nYetmaydi: 100 mA kam"}]</script>
+  <script type="text/plain" class="yechim">
+port = input()
+n = int(input())
+jami = 0
+for i in range(n):
+    jami += int(input())
+limit = 500 if port == "2.0" else 900
+print(f"Jami: {jami} mA")
+if jami <= limit:
+    print("Yetadi")
+else:
+    print(f"Yetmaydi: {jami - limit} mA kam")
+  </script></div>
+
+  <div class="w-py" data-title="5. Nusxa ko‘chirishning nazariy vaqti" data-desc="Fayl hajmi (GB, 1 GB = 1000 MB, 1 MB = 8 Mbit) va port turi kiritiladi: «2.0» (480 Mbit/s), «3.2g1» (5000 Mbit/s) yoki «3.2g2» (10000 Mbit/s). Nazariy minimal vaqtni soniyada bir xona aniqlikda «Vaqt: X s» deb chiqaring. (Amalda vaqt ancha uzoqroq bo‘ladi — bu faqat yuqori chegara.)" data-stdin="20\n2.0">
+  <script type="text/plain" class="kod">
+gb = float(input())
+port = input()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"20\n2.0","out":"Vaqt: 333.3 s"},{"in":"20\n3.2g1","out":"Vaqt: 32.0 s"},{"in":"20\n3.2g2","out":"Vaqt: 16.0 s"},{"in":"4.5\n2.0","out":"Vaqt: 75.0 s"}]</script>
+  <script type="text/plain" class="yechim">
+gb = float(input())
+port = input()
+tezlik = {"2.0": 480, "3.2g1": 5000, "3.2g2": 10000}[port]
+mbit = gb * 1000 * 8
+print(f"Vaqt: {mbit / tezlik:.1f} s")
+  </script></div>
+
+  <div class="w-trials" data-title="6. Studiya muammolari" data-desc="Har bir vaziyatda eng to‘g‘ri harakatni tanlang."><script type="application/json">
+  [{"t":"Sichqoncha «qotib» qoladi","task":"<p>Simsiz sichqonchaning USB qabul qilgichi kompyuter orqasida, temir korpus yonida. Kursor vaqti-vaqti bilan qotadi.</p>","predict":{"q":"Birinchi navbatda nima qilasiz?","o":["Qabul qilgichni old panelga yoki uzaytirgich orqali sichqonchaga yaqinroq joylashtirish","Windows’ni qayta o‘rnatish","Monitorni almashtirish","Klaviaturani uzish"],"a":0},"result":"Qabul qilgichni yaqinlashtirish","why":"Metall korpus va boshqa USB 3.x qurilmalar 2,4 GHz signalga xalaqit berishi mumkin. Masofa va to‘siqni kamaytirish — eng oddiy yechim.","more":"Batareyani ham tekshiring."},
+   {"t":"Mikrofon jim","task":"<p>Garnitura to‘g‘ri uyalarga ulangan, lekin Sozlamalar → Ovoz → Kirish chizig‘i qimirlamaydi. Kirish ro‘yxatida «Mikrofon massivi (noutbuk)» tanlangan.</p>","predict":{"q":"Nima qilish kerak?","o":["Kirish ro‘yxatidan garnitura mikrofonini tanlash","Dinamikni o‘chirish","Kabelni yashil uyaga o‘tkazish","Ekran ruxsatini o‘zgartirish"],"a":0},"result":"To‘g‘ri kirish qurilmasini tanlash","why":"Windows bir nechta mikrofonni biladi; ishlatiladigani ro‘yxatda tanlanishi kerak.","more":"Maxfiylik sozlamalarini (mikrofonga ruxsat) 5-laboratoriyada tekshiramiz."},
+   {"t":"Printer ulanmaydi","task":"<p>USB printer ulanganda dispetcherda «Boshqa qurilmalar → Noma’lum qurilma», holat: Code 28.</p>","predict":{"q":"Sabab va yechim?","o":["Drayver yo‘q — ishlab chiqaruvchi drayverini o‘rnatish yoki Windows Update","Kabel noto‘g‘ri uyada — yashil uyaga ulash","Printer o‘chirilgan — Enable","Monitor ruxsatini oshirish"],"a":0},"result":"Drayver o‘rnatish kerak","why":"Code 28 — drayverlar o‘rnatilmagan.","more":"Printerlar bilan to‘liq ishlash — 6-laboratoriyada, drayverlar — 17-laboratoriyada."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Qaysi port tanlanadi?" data-desc="Vaziyatga eng mos ulanishni tanlang."><script type="application/json">
+  [{"q":"Kompyuterda bitta qora USB 2.0 va bitta ko‘k USB 3.x bo‘sh. Ulanishi kerak: sichqoncha va tashqi SSD. Qanday taqsimlaysiz?","o":["Sichqoncha — qoraga, SSD — ko‘kka","Sichqoncha — ko‘kka, SSD — qoraga","Ikkalasini hubga ulab, hubni qoraga","Farqi yo‘q"],"a":0,"e":"Tezkor uyani tezlik talab qiladigan qurilmaga bering."},
+   {"q":"Noutbukda bitta USB-C port, telefon USB-C kabeli bilan. Fotolarni tez ko‘chirish kerak. Telefon ulanganda ko‘chirish sekin. Ehtimolli sabab?","o":["Telefon kabeli yoki portining o‘zi USB 2.0 tezligida","USB-C har doim sekin","Telefon ekrani o‘chiq","Noutbuk batareyasi kam"],"a":0,"e":"Ko‘plab telefonlar va «zaryad kabellari» faqat USB 2.0 tezligini qo‘llaydi."},
+   {"q":"Monitorda HDMI va DisplayPort bor, videokartada ham ikkalasi. 165 Hz kerak. Qaysi kabel?","o":["DisplayPort","HDMI","VGA","USB-A"],"a":0,"e":"Kompyuter monitorlarida yuqori Hz ko‘pincha DisplayPort orqali to‘liq qo‘llanadi. Kabellar va interfeyslar — 13-laboratoriyada."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Tashqi diskni qora USB 2.0 uyaga ulash</td><td>nusxa ko‘chirish bir necha barobar sekin</td><td>ko‘k USB 3.x yoki USB-C uyasi</td></tr>
+    <tr><td>Monitorni ona platadagi chiqishga ulash (videokarta bor)</td><td>tasvir yo‘q yoki grafika kuchsiz</td><td>monitor — videokartaga</td></tr>
+    <tr><td>Flesh-diskni nusxa ko‘chirish paytida sug‘urib olish</td><td>fayl buziladi, ba’zan butun bo‘lim</td><td>«Xavfsiz olib tashlash» / Eject</td></tr>
+    <tr><td>Kabelni sim qismidan tortib uzish</td><td>ulagich va sim ichidan uziladi</td><td>ulagich korpusidan ushlab, to‘g‘ri tortish</td></tr>
+    <tr><td>Dispetcherda muammoli qurilmani darhol «Uninstall» qilish</td><td>sabab aniqlanmaydi, muammo qaytadi</td><td>avval Xususiyatlar → holat va xato kodi</td></tr>
+    <tr><td>Audio uyalarni adashtirish</td><td>ovoz ham, mikrofon ham ishlamaydi</td><td>yashil — chiqish, pushti — mikrofon</td></tr>
+    <tr><td>Passiv hubga ko‘p «och» qurilma ulash</td><td>qurilmalar uziladi, ko‘rinmay qoladi</td><td>quvvat blokili (aktiv) hub</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: ultrabuk uchun ish o‘rni</h3>
+    <p>Kafedra o‘qituvchisining ultrabukida portlar kam: <b>2× USB-A 3.x</b>, <b>1× USB-C</b> (tasvir chiqarish va zaryadlashni qo‘llaydi — bu yagona zaryad uyasi), <b>1× HDMI</b>, 3,5 mm kombo. RJ-45 yo‘q. Ulanishi kerak: <b>ikkita monitor</b>, klaviatura, sichqoncha, veb-kamera, USB printer, tashqi SSD, Ethernet kabel va zaryadlovchi. Do‘kondan <b>minimal</b> xarid ro‘yxatini tanlang va ikkinchi monitor qayerga ulanishini belgilang. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a03-boss">
+      <style>
+        #a03-boss label.a03-o{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+        #a03-boss label.a03-o input{margin-top:4px}
+        #a03-boss select{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;max-width:100%}
+        #a03-boss .a03-r{margin-top:10px;font-weight:600;white-space:pre-line}
+      </style>
+      <label class="a03-o"><input type="checkbox" value="dock"><span><b>USB-C dok-stansiya:</b> HDMI, RJ-45, 3× USB-A, USB-C PD kirishi (zaryad noutbukka o‘tadi)</span></label>
+      <label class="a03-o"><input type="checkbox" value="hub"><span><b>Passiv USB 2.0 hub</b>, 4 port</span></label>
+      <label class="a03-o"><input type="checkbox" value="split"><span><b>HDMI splitter</b> (bitta signalni ikki ekranga takrorlaydi)</span></label>
+      <label class="a03-o"><input type="checkbox" value="eth"><span><b>USB-A → RJ-45 adapter</b></span></label>
+      <label class="a03-o"><input type="checkbox" value="bt"><span><b>Bluetooth klaviatura va sichqoncha</b> to‘plami</span></label>
+      <p style="margin:10px 0 4px">Ikkinchi monitor qayerga ulanadi?</p>
+      <select class="a03-m2"><option value="">— tanlang —</option><option value="dock">Dok-stansiyaning HDMI chiqishiga</option><option value="split">HDMI splitter orqali noutbukning HDMI siga</option><option value="usb">USB-A uyaga oddiy USB kabel bilan</option></select>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a03-bc" type="button">:ik-tekshir: Tekshirish</button></div>
+      <div class="a03-r"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a03-boss'); if(!w) return;
+      w.querySelector('.a03-bc').addEventListener('click',function(){
+        var s={}; w.querySelectorAll('input[type=checkbox]').forEach(function(c){ s[c.value]=c.checked; });
+        var m=w.querySelector('.a03-m2').value, out=[], ok=true;
+        if(!s.dock){ ok=false; out.push('✗ Dok-stansiyasiz bo‘lmaydi: yagona USB-C zaryadga kerak, RJ-45 va ikkinchi videochiqish yo‘q.'); } else out.push('✓ Dok: zaryad (PD o‘tkazadi), HDMI, Ethernet va 3 ta USB-A — bitta kabelda.');
+        if(s.hub){ ok=false; out.push('✗ Hub ortiqcha: USB-A qurilmalar 5 ta (klaviatura, sichqoncha, kamera, printer, SSD), uyalar ham 5 ta (2 noutbukda + 3 dokda).'); }
+        if(s.split){ ok=false; out.push('✗ Splitter ikki ekranga bir xil tasvir beradi — ish stolini kengaytirmaydi.'); }
+        if(s.eth){ ok=false; out.push('✗ Adapter ortiqcha: dokda RJ-45 bor, adapter esa bitta USB uyani band qiladi.'); }
+        if(s.bt){ ok=false; out.push('✗ Majburiy emas: simli to‘plam ham uyalarga sig‘adi. Minimal ro‘yxatga kirmaydi.'); }
+        if(m==='dock') out.push('✓ 1-monitor — noutbuk HDMI siga, 2-monitor — dok HDMI siga. SSD — noutbukning USB-A 3.x iga.'); else { ok=false; out.push('✗ Ikkinchi monitor uchun mustaqil videochiqish kerak — bu dokdagi HDMI.'); }
+        w.querySelector('.a03-r').innerHTML=(ok?':ik-kubok: Minimal va to‘g‘ri reja! +50 XP\n':':ik-ogoh: Rejani qayta ko‘ring:\n')+out.join('\n');
+      });
+    })();
+    </script>
+    <p style="margin-top:12px"><b>Real topshiriq:</b> o‘z kompyuteringiz (yoki uydagi kompyuter) panelini suratga olib, har bir uyani belgilang va «hozir nima ulangan — nima ulanishi kerak edi» jadvalini tuzing. Kamida bitta qurilmani optimalroq uyaga o‘tkazing va farqni tushuntiring.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Qora USB — klaviatura, sichqoncha, printer; ko‘k USB 3.x va USB-C — disklar.</li>
+    <li>USB-C — shakl, tezlik emas.</li>
+    <li>Monitor — videokartaga; yuqori Hz uchun ko‘pincha DisplayPort.</li>
+    <li>Yashil — chiqish, pushti — mikrofon.</li>
+    <li>devmgmt.msc: «!» — muammo, «↓» — o‘chirilgan; avval Xususiyatlar va xato kodi.</li>
+    <li>Diskni uzishdan oldin — Eject va «olib tashlash mumkin» xabari.</li>
+  </ol></div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qaysi uya odatda USB 3.x ekanini bildiradi?","o":["Ichi ko‘k, yonida «SS» belgisi","Ichi qora","Yashil doira","Yonida chiroqchalar"],"a":0,"e":"SS — SuperSpeed. Ko‘k rang keng tarqalgan an’ana."},
+   {"q":"Sozlamalarda mikrofonni qayerda tanlaysiz?","o":["Sozlamalar → Tizim → Ovoz → Kirish","Sozlamalar → Shaxsiylashtirish","Sozlamalar → Hisoblar","Sozlamalar → Vaqt va til"],"a":0,"e":"Input bo‘limida qurilma tanlanadi va «Kirish ovozi» chizig‘i bilan sinaladi."},
+   {"q":"Qurilma holati «This device is disabled. (Code 22)». Yechim?","o":["Qurilmani yoqish (Enable device)","Drayverni o‘chirish","Kompyuterni formatlash","Kabelni yashil uyaga ulash"],"a":0,"e":"Code 22 — qurilma qo‘lda o‘chirilgan."},
+   {"q":"Tashqi diskni xavfsiz uzishning to‘g‘ri yo‘li?","o":["Bu kompyuter → disk ustida o‘ng tugma → Chiqarish (Eject)","Kompyuterni o‘chirmasdan kabelni tortish","Diskni formatlash","Monitorni o‘chirish"],"a":0,"e":"Yoki vazifalar panelidagi «Safely Remove Hardware» belgisi."},
+   {"q":"Noutbukda bitta USB-C va kerak: monitor, Ethernet, zaryad. Eng to‘g‘ri yechim?","o":["USB-C dok-stansiya (PD, HDMI, RJ-45)","Passiv USB 2.0 hub","HDMI splitter","Bluetooth adapter"],"a":0,"e":"Dok bitta kabel orqali tasvir, tarmoq, USB va zaryadni beradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Periferik qurilmalar qanday turlarga bo‘linadi? Misollar keltiring.</summary><p>Kiritish (klaviatura, sichqoncha, mikrofon, skaner), chiqarish (monitor, printer, kolonka), kiritish-chiqarish va saqlash (tashqi disk, flesh, MFP, sensorli ekran).</p></details>
+    <details class="qa"><summary>USB-A 2.0 va USB-A 3.x uyalarini qanday farqlaysiz?</summary><p>3.x uyalar ichi odatda ko‘k (ba’zan boshqa rang) va yonida «SS» belgisi bo‘ladi; 2.0 — qora yoki oq. Aniq ma’lumot — qo‘llanmada.</p></details>
+    <details class="qa"><summary>Nega USB-C ulagichi bor qurilma ham sekin ishlashi mumkin?</summary><p>USB-C faqat ulagich shakli. Port yoki kabel USB 2.0 tezligini qo‘llashi mumkin; tezlikni USB versiyasi va kabel belgilaydi.</p></details>
+    <details class="qa"><summary>Ulangan qurilmalarni Windows 11 da qayerda ko‘rasiz?</summary><p><span class="menu">Sozlamalar → Bluetooth va qurilmalar → Qurilmalar</span>; batafsil — Qurilmalar dispetcherida (devmgmt.msc); audio — <span class="menu">Sozlamalar → Tizim → Ovoz</span>.</p></details>
+    <details class="qa"><summary>Qurilmalar dispetcheridagi sariq «!» va pastga strelka nimani bildiradi?</summary><p>«!» — qurilmada muammo (ko‘pincha drayver yo‘q, masalan Code 28). Strelka — qurilma o‘chirilgan (Code 22), uni «Qurilmani yoqish» bilan yoqish mumkin.</p></details>
+    <details class="qa"><summary>Nima uchun flesh-diskni «xavfsiz olib tashlash» kerak?</summary><p>Yozish jarayoni tugaganini kafolatlash uchun. To‘satdan uzish ochiq yoki yozilayotgan fayllarni, ba’zan butun fayl tizimini buzishi mumkin.</p></details>
+    <details class="qa"><summary>Stol kompyuterida monitorni qaysi chiqishga ulash kerak?</summary><p>Alohida videokarta bo‘lsa — uning chiqishlariga. Ona platadagi chiqish odatda faqat protsessor grafikasi uchun va videokarta o‘rnatilganda ko‘pincha ishlamaydi.</p></details>
+    <details class="qa"><summary>Hub va dok-stansiyaning farqi nimada?</summary><p>Hub USB portlar sonini ko‘paytiradi. Dok-stansiya bitta USB-C/Thunderbolt orqali qo‘shimcha videochiqish, tarmoq, USB, audio va zaryadlashni ham beradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Zamonaviy periferik qurilmalar: turlari, imkoniyatlari va qo‘llanilishi»</b> (2 soat). Variantingizdagi qurilmalar guruhi bo‘yicha 1–2 sahifalik sharh tayyorlang: turlari, asosiy parametrlari, ulanish interfeyslari (simli/simsiz), Windows’da qayerda sozlanishi va kim uchun qaysi turi mosligi. Kamida 3 ta xil modelni (nomi ixtiyoriy, parametrlari rasmiy manbadan) qiyosiy jadvalga kiriting.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Klaviaturalar: membranali, mexanik, past profilli — ulanishi, chidamliligi, kim uchun mos.",
+   "Sichqonchalar: ofis, o‘yin va vertikal (ergonomik) — sensor, DPI, ulanish, tugmalar soni.",
+   "Tashqi saqlash qurilmalari: flesh-disk, tashqi HDD, tashqi SSD — hajm, interfeys, tezlik, chidamlilik.",
+   "Naushnik va garnituralar: simli (3,5 mm, USB) va simsiz — ulanishi, mikrofon, kim uchun.",
+   "Mikrofonlar: garnitura, USB stol mikrofoni, petlichka — ulanish va qo‘llanish (podkast, dars, stream).",
+   "Veb-kameralar: 720p, 1080p, 4K — ruxsat, kadr chastotasi, ulanish, maxfiylik qopqog‘i.",
+   "Printer va MFP lar: purkagichli va lazerli — ulanish turlari (USB, Wi-Fi, Ethernet), kim uchun.",
+   "Grafik planshetlar: ekransiz va ekranli — sezgirlik, ulanish, dizayn va ta’limda qo‘llanishi.",
+   "USB hub va dok-stansiyalar: passiv, aktiv hub, USB-C dok — portlar, quvvat, monitor chiqishlari.",
+   "O‘yin kontrollerlari va rul: ulanish usullari, Windows’da kalibrlash va sozlash.",
+   "Hujjat kameralari va skanerlar: ta’limda va ofisda qo‘llanishi, ulanishi.",
+   "Kirish qurilmalari maxsus imkoniyatlar uchun: katta tugmali klaviatura, trekbol, ko‘z bilan boshqarish — kimga va qanday yordam beradi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Turlari va ishlash tamoyili to‘g‘ri yoritilgan</td><td>1</td></tr>
+    <tr><td>Kamida 3 ta model qiyosiy jadvali, parametrlar birligi bilan, manbalar ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Ulanish interfeyslari va Windows’dagi sozlash joyi ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Xulosa: kim uchun qaysi tur mos; hujjat rasmiylashtirilishi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval qarang, keyin ulang</b>Uyani shakli, rangi va belgisidan taniysiz; kuch ishlatish — xato belgisi.</div>
+    <div><b>Tezkor uya — tezkor qurilmaga</b>Disklar — USB 3.x va USB-C ga, klaviatura va sichqoncha — USB 2.0 ga.</div>
+    <div><b>Shakl ≠ tezlik</b>USB-C ham USB 2.0 tezligida bo‘lishi mumkin.</div>
+    <div><b>Tasvir — videokartadan</b>Monitor videokarta chiqishiga; yuqori Hz uchun DisplayPort.</div>
+    <div><b>Tekshirish joylari</b>Bluetooth va qurilmalar, Ovoz, Qurilmalar dispetcheri — uchta asosiy oyna.</div>
+    <div><b>Belgini o‘qing</b>«!» — muammo, «↓» — o‘chirilgan; avval xato kodi, keyin harakat.</div>
+    <div><b>Eject — odat</b>Tashqi diskni har doim xavfsiz uzing.</div>
+  </div>
+</section>
