@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лекция 9. Средства обработки цифровых изображений и видео — Современные технические средства и их использование</title>
+<meta name="description" content="В камере вашего телефона есть режим «4K 60», а Instagram всё равно сжимает видео; дизайнер просит «отправить в CMYK», а принтер печатает цвета тусклее, чем на экране. На этом уроке вы изучите «ДНК» цифрового изображения и видео — пиксель, цветовую модель, разрешение, fps, битрейт, кодек и контейнер, сами смешаете цвета, попробуете настоящее JPEG-сжатие в браузере и рассчитаете карту памяти для видео.">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/ru/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html">
+<meta name="theme-color" content="#F7F6FB">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tv26:theme')||'light')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
+/* «Gadjet studiyasi — unboxing va test-drayv» mavzusi */
+:root{--accent:#A78BFA;--accent-2:#FB923C;--accent-rgb:167,139,250;--bg:#110F1C;--bg-2:#191628;--text:#F1EEFB;--text-2:#BAB3D3;--muted:#827C9E;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Outfit","Segoe UI",system-ui,sans-serif;--f-body:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#6D28D9;--accent-2:#EA580C;--accent-rgb:109,40,217;--bg:#F7F6FB;--bg-2:#EDEAF6;--text:#16122A;--text-2:#463F66;--muted:#77719A;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:radial-gradient(900px 420px at 100% -10%,rgba(167,139,250,.18),transparent 60%),radial-gradient(760px 380px at -10% 25%,rgba(251,146,60,.12),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"▣"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+
+
+</style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html">
+</head>
+<body data-prog="ztv">
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ztv", "title": "Средства обработки цифровых изображений и видео", "lead": "Telefon kamerangizda «4K 60» rejimi bor, Instagram esa videoni baribir siqib yuboradi; dizayner «CMYK’da yuboring» deydi, printer esa ekrandagidan xiraroq rang chiqaradi. Bu darsda raqamli tasvir va videoning «DNK»sini — piksel, rang modeli, ruxsat, fps, bitreyt, kodek va konteynerni o‘rganasiz, ranglarni o‘zingiz aralashtirasiz, haqiqiy JPEG siqishni brauzerda sinab ko‘rasiz va video uchun xotira kartasini hisoblaysiz.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете объяснить понятия растрового и векторного изображения, пикселя, разрешения, PPI/DPI, глубины цвета", "вы сможете объяснить различие цветовых моделей RGB и CMYK и переводить цвет из одной модели в другую", "tasvir (JPEG, PNG, WebP, HEIC, RAW, SVG) va video (MP4, MKV, MOV, WebM; H.264, H.265, AV1) formatlarini vazifaga qarab tanlay olasiz", "вы сможете рассчитывать размер видео, ёмкость карты памяти и необходимую скорость записи по разрешению, fps и битрейту", "вы сможете выбирать технические средства для создания, редактирования, хранения и демонстрации изображений и видео", "вы сможете определять факторы, влияющие на качество цифрового контента, и предотвращать потерю качества"], "plan": ["Изучаются основные понятия, форматы и технические параметры цифровых изображений и видео", "Рассматриваются технические средства, используемые для создания, редактирования, хранения и демонстрации изображений и видео", "Анализируются факторы, влияющие на качество цифрового контента"], "file": "09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">▣</span><span>Современные технические средства и их использование</span></a>
+  <span class="crumb">/ Лекция / Лекция 9</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цветовую тему" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Усвоение: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Лекция · Современные технические средства</span>
+  <h1>Средства обработки цифровых изображений и видео</h1>
+  <p class="lead">Telefon kamerangizda «4K 60» rejimi bor, Instagram esa videoni baribir siqib yuboradi; dizayner «CMYK’da yuboring» deydi, printer esa ekrandagidan xiraroq rang chiqaradi. Bu darsda raqamli tasvir va videoning «DNK»sini — piksel, rang modeli, ruxsat, fps, bitreyt, kodek va konteynerni o‘rganasiz, ranglarni o‘zingiz aralashtirasiz, haqiqiy JPEG siqishni brauzerda sinab ko‘rasiz va video uchun xotira kartasini hisoblaysiz.</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>Лекция 9</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">:ik-noutbuk: <b>Симуляторы устройств</b> · тест-драйв</span>
+    <span class="chip">⚡ От пикселей до кино</span>
+  </div>
+  <div class="num">09</div>
+</header>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете объяснить понятия растрового и векторного изображения, пикселя, разрешения, PPI/DPI, глубины цвета</li><li>вы сможете объяснить различие цветовых моделей RGB и CMYK и переводить цвет из одной модели в другую</li><li>tasvir (JPEG, PNG, WebP, HEIC, RAW, SVG) va video (MP4, MKV, MOV, WebM; H.264, H.265, AV1) formatlarini vazifaga qarab tanlay olasiz</li><li>вы сможете рассчитывать размер видео, ёмкость карты памяти и необходимую скорость записи по разрешению, fps и битрейту</li><li>вы сможете выбирать технические средства для создания, редактирования, хранения и демонстрации изображений и видео</li><li>вы сможете определять факторы, влияющие на качество цифрового контента, и предотвращать потерю качества</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Изучаются основные понятия, форматы и технические параметры цифровых изображений и видео</li><li>Рассматриваются технические средства, используемые для создания, редактирования, хранения и демонстрации изображений и видео</li><li>Анализируются факторы, влияющие на качество цифрового контента</li></ol></div></div><div class="pyto"><p>В сегодняшней коробке — пиксели! Каждая картинка на самом деле — таблица чисел, а каждое видео — быстрая смена таких таблиц. JPEG-сжатие в симуляторе настоящее: ваш браузер действительно сжимает картинку и измеряет её размер :ik-kalkulyator:</p></div></section>
+<div class="hook"><b class="q">Почему картинка, отправленная в Telegram «как файл», чётче?</b><p>Если отправить картинку обычным способом, мессенджер уменьшает её и сжимает заново — экономя трафик и место на сервере. При отправке «как файл» сохраняются исходные пиксели и исходная степень сжатия. Оба варианта могут быть JPEG, но <b>разрешение и степень сжатия</b> у них разные. Качество цифрового изображения управляется именно такими параметрами — сегодня мы «пощупаем» их руками.</p></div>
+
+<section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
+  <h2>Ключевые понятия</h2>
+  <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, затем щёлкните по карточке и проверьте.</p>
+  <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
+  [
+   {"t":"Piksel (pixel)","d":"Наименьший элемент растрового изображения — одна цветная точка. От слов «picture element»."},
+   {"t":"Ruxsat (resolution)","d":"Число пикселей в изображении (ширина × высота), например 1920×1080. В печати — число точек на дюйм (DPI)."},
+   {"t":"PPI / DPI","d":"PPI — ekran yoki rasm faylidagi bir dyuymdagi piksellar; DPI — printer bir dyuymga qo‘yadigan bo‘yoq nuqtalari."},
+   {"t":"Глубина цвета (bit depth)","d":"Bitta piksel rangiga ajratilgan bitlar soni. 24 bit (har kanalga 8 bit) — 16,7 mln rang; 10 bit/kanal — HDR video."},
+   {"t":"RGB","d":"Аддитивная модель, образующая цвет сложением красного, зелёного и синего света. Экраны, камеры, проекторы."},
+   {"t":"CMYK","d":"Субтрактивная модель, образующая цвета вычитанием с помощью голубой (cyan), пурпурной (magenta), жёлтой (yellow) и чёрной (key) красок. Печать."},
+   {"t":"Bitreyt (bitrate)","d":"Объём данных на одну секунду видео или аудио: Мбит/с, кбит/с. Определяет качество и размер."},
+   {"t":"Kodek (codec)","d":"Videoni siquvchi/ochuvchi algoritm: H.264 (AVC), H.265 (HEVC), VP9, AV1."},
+   {"t":"Konteyner","d":"Формат, хранящий в одном файле потоки видео, аудио, субтитров и метаданные: MP4, MKV, MOV, WebM."},
+   {"t":"Artefakt","d":"Искажение, появляющееся в результате сжатия или обработки: «квадратики» (blocking), цветовые ступени (banding), «шум» по краям."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Основы изображения и видео" data-sub="Тема 9.1">
+  <h2>Изучаются основные понятия, форматы и технические параметры цифровых изображений и видео</h2>
+  <p class="lead-p">В лекции 8 мы увидели, что сенсор камеры превращает свет в числа. Теперь изучим, в каком порядке эти числа хранятся, сколько места занимают и как «упаковываются» в разных форматах.</p>
+
+  <h3>Растр и вектор</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-rasm: Растровое изображение</h4><p>Сетка пикселей: в каждой клетке значение цвета. Фото, результат сканирования, картинка с экрана. При увеличении пиксели становятся видны («лесенка»). Размер зависит от разрешения и глубины цвета. Форматы: JPEG, PNG, WebP, HEIC, TIFF, RAW.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qalam: Векторное изображение</h4><p>Геометрические объекты: точка, линия, кривая, заливка — описываются формулами. Чёткое в любом размере, небольшого объёма. Логотипы, иконки, шрифты, чертежи, инфографика. Форматы: SVG, PDF, AI, EPS. Фото в векторе выразить трудно.</p></div>
+  </div>
+
+  <h3>Разрешение, PPI и размер печати</h3>
+  <p>Размер картинки в файле — в пикселях. А её размер на бумаге зависит от <b>PPI</b>: <b>размер (дюймы) = пиксели / PPI</b>. Например, если фото 3000 × 2000 пикселей напечатать при 300 PPI: 3000 / 300 = 10 дюймов ≈ 25,4 см в ширину. Для качественной печати обычно берут <b>примерно 300 PPI</b>, для большого плаката (который смотрят издалека) хватает и значительно меньше. На экранах же «плотность пикселей» выше у телефонов, ниже у мониторов.</p>
+
+  <h3>Глубина цвета и цветовые модели</h3>
+  <p>8 бит на канал — 256 уровней; три канала (R, G, B) — 256³ ≈ <b>16,7 млн</b> цветов. Этого достаточно для обычных экранов, но на плавном небе или в тёмной сцене могут быть видны <b>ступени (banding)</b>. В HDR-видео и профессиональной фотографии используют 10–16 бит на канал: 10 бит — 1024 уровня/канал, примерно 1,07 млрд цветов.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">RGB — аддитивная (суммирующая)</h4><p>Начинаем с темноты и добавляем свет: R + G = жёлтый, G + B = голубой, R + B = пурпурный, R + G + B = <b>белый</b>. Экран, проектор, камера, сенсорная панель.</p></div>
+    <div class="card"><h4 style="margin-top:0">CMYK — субтрактивная (вычитающая)</h4><p>Начинаем с белой бумаги и, добавляя краску, «поглощаем» часть света: C + M = синий, M + Y = красный, C + Y = зелёный, C + M + Y ≈ тёмный коричнево-чёрный; поэтому используется отдельная <b>чёрная (K)</b> краска. Принтеры (лекция 5), полиграфия.</p></div>
+  </div>
+  <p>Некоторые яркие цвета, видимые на экране (например, очень насыщенный зелёный или синий), нельзя точно воспроизвести красками — у них разный <b>цветовой охват</b> (gamut). Поэтому при подготовке к печати рекомендуется проверять цвет в CMYK. В миксере ниже смешайте RGB и CMYK и выполните упражнение «найдите цвет».</p>
+
+  <div class="card" id="m09-rgb">
+    <style>
+      #m09-rgb .m09-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      @media (max-width:640px){#m09-rgb .m09-g{grid-template-columns:1fr}}
+      #m09-rgb .m09-md{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+      #m09-rgb .m09-md button.on{background:var(--accent);color:var(--bg);border-color:transparent}
+      #m09-rgb label{display:flex;align-items:center;gap:8px;font:600 .85rem var(--f-mono);margin:6px 0}
+      #m09-rgb label span{width:26px}
+      #m09-rgb label b{width:48px;text-align:right}
+      #m09-rgb .m09-sw{display:flex;gap:10px}
+      #m09-rgb .m09-sw div{flex:1;height:110px;border-radius:12px;border:1px solid var(--line-2);display:flex;align-items:flex-end;justify-content:center;padding:6px;font:600 .75rem var(--f-body);color:#fff;text-shadow:0 1px 2px #000}
+      #m09-rgb .m09-o{margin-top:10px;font:500 .85rem var(--f-mono);white-space:pre-wrap;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+      #m09-rgb svg{width:100%;max-width:230px;display:block;margin:10px auto 0}
+    </style>
+    <h4 style="margin-top:0">:ik-rasm: Тест-драйв: миксер RGB / CMYK</h4>
+    <div class="m09-g">
+      <div>
+        <div class="m09-md"><button class="btn sm on" type="button" data-m="rgb">RGB (экран)</button><button class="btn sm" type="button" data-m="cmyk">CMYK (печать)</button></div>
+        <div class="m09-sl"></div>
+        <div class="m09-o"></div>
+      </div>
+      <div>
+        <div class="m09-sw"><div class="m09-me">Ваш цвет</div><div class="m09-tg">Целевой цвет</div></div>
+        <div class="row" style="margin-top:10px"><button class="btn sm m09-new" type="button">↻ Новая цель</button><button class="btn sm primary m09-chk" type="button">:ik-tekshir: Проверить</button></div>
+        <div class="m09-res" style="margin-top:8px;font-size:.9rem"></div>
+        <svg viewBox="0 0 200 180" aria-label="Смесь аддитивных цветов"><g style="mix-blend-mode:normal"><rect width="200" height="180" fill="#000" rx="12"/><g style="isolation:isolate"><circle cx="75" cy="70" r="50" fill="#f00" class="m09-cr" style="mix-blend-mode:screen"/><circle cx="125" cy="70" r="50" fill="#0f0" class="m09-cg" style="mix-blend-mode:screen"/><circle cx="100" cy="112" r="50" fill="#00f" class="m09-cb" style="mix-blend-mode:screen"/></g></g></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-rgb'); if(!w) return;
+    var mode='rgb', v={r:120,g:80,b:200}, tgt=[0,0,0], sl=w.querySelector('.m09-sl');
+    function rgb2cmyk(r,g,b){r/=255;g/=255;b/=255;var k=1-Math.max(r,g,b);if(k>=1)return [0,0,0,100];return [(1-r-k)/(1-k),(1-g-k)/(1-k),(1-b-k)/(1-k),k].map(function(x){return Math.round(x*100);});}
+    function cmyk2rgb(c,m,y,k){c/=100;m/=100;y/=100;k/=100;return [255*(1-c)*(1-k),255*(1-m)*(1-k),255*(1-y)*(1-k)].map(Math.round);}
+    function hex(a){return '#'+a.map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('').toUpperCase();}
+    var cm=rgb2cmyk(v.r,v.g,v.b);
+    function build(){
+      var defs=mode==='rgb'?[['R','r',255,'#ef4444'],['G','g',255,'#22c55e'],['B','b',255,'#3b82f6']]:[['C','c',100,'#06b6d4'],['M','m',100,'#d946ef'],['Y','y',100,'#eab308'],['K','k',100,'#111827']];
+      if(mode==='cmyk'){var t=rgb2cmyk(v.r,v.g,v.b);cm={c:t[0],m:t[1],y:t[2],k:t[3]};}
+      sl.innerHTML=defs.map(function(d){var val=mode==='rgb'?v[d[1]]:cm[d[1]];return '<label><span style="color:'+d[3]+'">'+d[0]+'</span><input type="range" min="0" max="'+d[2]+'" value="'+val+'" data-k="'+d[1]+'" style="accent-color:'+d[3]+'"><b>'+val+(mode==='cmyk'?'%':'')+'</b></label>';}).join('');
+      sl.querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){var k=i.getAttribute('data-k');if(mode==='rgb')v[k]=+i.value;else{cm[k]=+i.value;var t=cmyk2rgb(cm.c,cm.m,cm.y,cm.k);v.r=t[0];v.g=t[1];v.b=t[2];}i.nextElementSibling.textContent=i.value+(mode==='cmyk'?'%':'');show();});});
+      w.querySelectorAll('[data-m]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===mode);});
+      show();
+    }
+    function show(){
+      var c=rgb2cmyk(v.r,v.g,v.b), h=hex([v.r,v.g,v.b]);
+      w.querySelector('.m09-me').style.background=h;
+      w.querySelector('.m09-o').textContent='RGB  = ('+v.r+', '+v.g+', '+v.b+')\nHEX  = '+h+'\nCMYK ≈ ('+c.join('%, ')+'%)\nYorqinlik (Y) ≈ '+Math.round(0.299*v.r+0.587*v.g+0.114*v.b)+' / 255';
+      w.querySelector('.m09-cr').setAttribute('fill','rgb('+v.r+',0,0)');w.querySelector('.m09-cg').setAttribute('fill','rgb(0,'+v.g+',0)');w.querySelector('.m09-cb').setAttribute('fill','rgb(0,0,'+v.b+')');
+    }
+    function newT(){var P=[[255,140,0],[0,128,128],[255,215,0],[128,0,128],[70,130,180],[220,20,60],[46,139,87],[255,105,180],[139,69,19],[0,191,255]];tgt=P[Math.floor(Math.random()*P.length)];w.querySelector('.m09-tg').style.background=hex(tgt);w.querySelector('.m09-res').textContent='';}
+    w.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');build();});});
+    w.querySelector('.m09-new').addEventListener('click',newT);
+    w.querySelector('.m09-chk').addEventListener('click',function(){
+      var d=Math.sqrt(Math.pow(v.r-tgt[0],2)+Math.pow(v.g-tgt[1],2)+Math.pow(v.b-tgt[2],2)), r=w.querySelector('.m09-res');
+      if(d<40) r.innerHTML=':ik-ok: Topdingiz! Farq ≈ '+Math.round(d)+'. Nishon: RGB('+tgt.join(', ')+') = CMYK('+rgb2cmyk(tgt[0],tgt[1],tgt[2]).join('%, ')+'%)';
+      else{var hint=['R','G','B'].map(function(n,i){var x=[v.r,v.g,v.b][i]-tgt[i];return Math.abs(x)<25?n+' ✓':(x>0?n+' ↓':n+' ↑');}).join('  ');r.innerHTML=':ik-ogoh: Hali uzoq (farq ≈ '+Math.round(d)+', kerak &lt; 40). Maslahat: '+hint;}
+    });
+    newT(); build();
+  })();
+  </script>
+
+  <h3>Форматы изображений</h3>
+  <div class="table-wrap"><div class="cap">Таблица 9.1. Основные форматы изображений</div>
+  <table><thead><tr><th>Формат</th><th>Сжатие</th><th>Прозрачность / анимация</th><th>Когда использовать</th></tr></thead><tbody>
+    <tr><td>JPEG</td><td>yo‘qotishli</td><td>нет / нет</td><td>фото, социальные сети; плох для текста и линий</td></tr>
+    <tr><td>PNG</td><td>yo‘qotishsiz</td><td>есть / нет</td><td>скриншоты, логотипы, графика с текстом, прозрачный фон</td></tr>
+    <tr><td>GIF</td><td>без потерь, но 256 цветов</td><td>простая / есть</td><td>простая анимация, стикеры (непригоден для фото)</td></tr>
+    <tr><td>WebP, AVIF</td><td>оба вида</td><td>есть / есть</td><td>сайты: обычно меньше, чем JPEG/PNG</td></tr>
+    <tr><td>HEIC (HEIF)</td><td>с потерями, эффективный</td><td>есть / есть</td><td>формат по умолчанию у многих современных смартфонов; некоторые программы могут его не открыть</td></tr>
+    <tr><td>TIFF</td><td>без потерь (или без сжатия)</td><td>есть / —</td><td>полиграфия, архив, сканирование</td></tr>
+    <tr><td>RAW (CR3, NEF, ARW, DNG…)</td><td>«сырые» данные сенсора</td><td>— / —</td><td>профессиональное фото: потом можно в широких пределах поправить баланс белого и экспозицию</td></tr>
+    <tr><td>SVG</td><td>вектор (текстовый XML)</td><td>есть / есть</td><td>логотипы, иконки, схемы — чёткие в любом размере</td></tr>
+  </tbody></table></div>
+
+  <h3>Параметры видео</h3>
+  <div class="table-wrap"><div class="cap">Таблица 9.2. Основные параметры видео</div>
+  <table><thead><tr><th>Параметр</th><th>Распространённые значения</th><th>Примечание</th></tr></thead><tbody>
+    <tr><td>Разрешение</td><td>HD 1280×720 · Full HD 1920×1080 · QHD 2560×1440 · 4K UHD 3840×2160 · 8K 7680×4320</td><td>для кинотеатров DCI 4K — 4096×2160</td></tr>
+    <tr><td>Соотношение сторон</td><td>16:9 (горизонтальное), 9:16 (Reels, Shorts, TikTok), 1:1, 4:3, 21:9</td><td>снимайте с учётом платформы</td></tr>
+    <tr><td>Частота кадров</td><td>24 (23,976), 25, 30 (29,97), 50, 60, 120+</td><td>в странах с электросетью 50 Гц традиционно 25/50 fps</td></tr>
+    <tr><td>Развёртка (scan)</td><td>прогрессивная (p) или чересстрочная (i): 1080p, 1080i</td><td>«i» — старая телевизионная технология, на компьютере даёт артефакт «гребёнка»</td></tr>
+    <tr><td>Битрейт</td><td>от нескольких Мбит/с (Full HD для веба) до сотен Мбит/с (профессиональное)</td><td>CBR — постоянный, VBR — переменный (больше для сложной сцены)</td></tr>
+    <tr><td>Глубина цвета / диапазон</td><td>8 бит SDR, 10 бит HDR</td><td>HDR — больше деталей в светлых и тёмных местах</td></tr>
+  </tbody></table></div>
+
+  <div class="callout def"><span class="ct">Межкадровое сжатие</span><p>Видеокодек делит кадры на три типа: <b>I-кадр</b> (полный, независимый кадр — похож на JPEG), <b>P-кадр</b> (отличие от предыдущего кадра), <b>B-кадр</b> (отличие от предыдущего и следующего кадров). Видеоурок с неподвижным фоном сжимается очень хорошо, потому что разница между кадрами мала. Если камера трясётся или идёт дождь, каждый кадр «новый» — битрейта не хватает, и появляются квадратики.</p></div>
+
+  <div class="table-wrap"><div class="cap">Таблица 9.3. Контейнеры и кодеки</div>
+  <table><thead><tr><th>Контейнер</th><th>Типичные кодеки внутри</th><th>Где</th></tr></thead><tbody>
+    <tr><td>MP4</td><td>H.264, H.265, AV1 + AAC</td><td>самый универсальный: телефоны, соцсети, браузеры</td></tr>
+    <tr><td>MKV</td><td>почти любой кодек, множество аудио- и субтитровых дорожек</td><td>архив, фильмы, записи OBS (устойчив к обрыву)</td></tr>
+    <tr><td>MOV</td><td>H.264, H.265, ProRes</td><td>экосистема Apple, монтаж</td></tr>
+    <tr><td>WebM</td><td>VP9, AV1 + Opus</td><td>веб, открытые форматы</td></tr>
+  </tbody></table></div>
+  <p>Кодеки нового поколения (H.265, AV1) дают то же качество, что и H.264, при <b>значительно меньшем битрейте</b>, но требуют больше вычислений для кодирования, а на старых устройствах может не быть аппаратного декодирования. Поэтому для задачи «чтобы открывалось везде» H.264 + AAC (MP4) по-прежнему самый безопасный выбор.</p>
+
+  <div class="w-match" data-title="Задача и формат"><script type="application/json">
+  [["Логотип с прозрачным фоном для сайта","PNG или SVG"],["Отправить семейное фото другу","JPEG"],["Фотограф хочет позже свободно поправить баланс белого","RAW"],["Видео, которое откроется на любом телефоне","MP4 (H.264 + AAC)"],["Архив фильмов с многоязычным аудио и субтитрами","MKV"],["Макет плаката для типографии","PDF или TIFF, CMYK"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Технические средства" data-sub="Тема 9.2">
+  <h2>Рассматриваются технические средства, используемые для создания, редактирования, хранения и демонстрации изображений и видео</h2>
+  <p class="lead-p">«Жизненный цикл» цифрового контента состоит из четырёх этапов: <b>создание → редактирование → хранение → демонстрация</b>. У каждого этапа своё «слабое звено»: плохая камера, слабый компьютер, медленная карта памяти или некалиброванный экран снижают качество всей цепочки.</p>
+
+  <div class="tabs">
+    <div class="tab" data-label="Yaratish">
+      <ul>
+        <li><b>Фотоаппарат и видеокамера:</b> крупный сенсор (полный кадр, APS-C, Micro 4/3) — меньше шума при слабом освещении; сменные объективы; RAW и видео с высоким битрейтом.</li>
+        <li><b>Смартфон:</b> маленький сенсор, но мощная вычислительная фотография (объединение нескольких кадров, HDR, ночной режим, электронная стабилизация).</li>
+        <li><b>Дрон, камеры 360° и экшн-камеры:</b> для съёмки с воздуха, панорам и экстремальной съёмки.</li>
+        <li><b>Сканер и графический планшет:</b> оцифровка изображения на бумаге (лекция 5) и цифровое рисование от руки.</li>
+        <li><b>Программа записи экрана:</b> для видеоуроков и инструкций.</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Tahrirlash">
+      <ul>
+        <li><b>Процессор (CPU):</b> многоядерный — экспорт и эффекты быстрее.</li>
+        <li><b>Видеокарта (GPU):</b> ускоряет эффекты; в современных GPU и процессорах есть <b>аппаратный видеокодировщик</b> (производители называют его NVENC, Quick Sync, AMF и т. п.) — экспорт и стриминг ускоряются.</li>
+        <li><b>Оперативная память:</b> для монтажа Full HD достаточно среднего объёма, для 4K и сложных эффектов нужно больше RAM.</li>
+        <li><b>Калиброванный монитор:</b> широкий цветовой охват (покрытие sRGB, DCI-P3), панель IPS или OLED; калибровка колориметром.</li>
+        <li><b>Программы:</b> GIMP, Krita, Photoshop, Lightroom; Shotcut, DaVinci Resolve, Premiere Pro, CapCut; HandBrake (перекодирование).</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Saqlash">
+      <ul>
+        <li><b>Карты памяти:</b> важны ёмкость (ГБ) и <b>класс скорости</b>. Видеоклассы скорости V6, V10, V30, V60, V90 — гарантированная минимальная скорость записи в МБ/с (например, V30 — 30 МБ/с).</li>
+        <li><b>SSD:</b> для проектов монтажа и кэшей (намного быстрее HDD); <b>HDD</b> — дешёвый архив.</li>
+        <li><b>Правило 3-2-1:</b> 3 копии, на 2 разных носителях, 1 из них в другом месте (например, в облаке).</li>
+      </ul>
+    </div>
+    <div class="tab" data-label="Namoyish">
+      <ul>
+        <li><b>Монитор и телевизор:</b> разрешение, поддержка HDR, частота обновления (60/120/144 Гц).</li>
+        <li><b>Проектор и интерактивная панель</b> (лекция 7), <b>LED-экраны</b> (уличная реклама, сцена).</li>
+        <li><b>Стриминговые платформы:</b> YouTube, Telegram, Instagram — <b>перекодируют</b> загруженное видео под свои параметры.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Тест-драйв: размер видео, карта памяти и время загрузки</h3>
+  <p>Битрейт — самый важный «бюджетный» параметр. Размер = <b>битрейт × время / 8</b>. Нужный битрейт можно приблизительно оценить по формуле <b>битрейт ≈ ширина × высота × fps × bpp</b>, где bpp — «бит на пиксель» (уровень качества). Чем современнее кодек, тем меньше bpp для того же качества.</p>
+
+  <div class="card" id="m09-vid">
+    <style>
+      #m09-vid .m09-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+      #m09-vid label{display:block;font-size:.85rem;color:var(--text-2)}
+      #m09-vid select,#m09-vid input{width:100%;margin-top:4px;padding:7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m09-vid .m09-k{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+      #m09-vid .m09-c{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.8rem;color:var(--muted)}
+      #m09-vid .m09-c b{display:block;font:700 1.02rem var(--f-mono);color:var(--text)}
+      #m09-vid .m09-n{margin-top:10px;font-size:.88rem}
+    </style>
+    <h4 style="margin-top:0">:ik-saqlash: Калькулятор битрейта видео и памяти</h4>
+    <div class="m09-f">
+      <label>Разрешение<select class="m09-r"><option value="1280x720">720p (1280×720)</option><option value="1920x1080" selected>1080p (1920×1080)</option><option value="2560x1440">1440p (2560×1440)</option><option value="3840x2160">4K UHD (3840×2160)</option></select></label>
+      <label>Частота кадров<select class="m09-fps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label>
+      <label>Kodek<select class="m09-cd"><option value="1">H.264 (AVC)</option><option value="0.6">H.265 (HEVC) ≈ ×0,6</option><option value="0.5">AV1 ≈ ×0,5</option></select></label>
+      <label>Уровень качества<select class="m09-q"><option value="0.05">Веб / экономный</option><option value="0.1" selected>Хорошо</option><option value="0.2">Высокий (запас для монтажа)</option></select></label>
+      <label>Длительность, минуты<input type="number" class="m09-t" min="1" max="600" value="10"></label>
+      <label>Карта памяти, ГБ<select class="m09-sd"><option>32</option><option selected>64</option><option>128</option><option>256</option></select></label>
+      <label>Интернет (загрузка), Мбит/с<input type="number" class="m09-up" min="1" max="1000" value="20"></label>
+    </div>
+    <div class="m09-k"></div>
+    <div class="m09-n"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-vid'); if(!w) return;
+    function g(c){return w.querySelector(c).value;}
+    function calc(){
+      var r=g('.m09-r').split('x'), fps=+g('.m09-fps'), cd=+g('.m09-cd'), bpp=+g('.m09-q')*cd, t=Math.max(1,+g('.m09-t')||1)*60, sd=+g('.m09-sd'), up=Math.max(1,+g('.m09-up')||1);
+      var br=r[0]*r[1]*fps*bpp, Mbps=br/1e6, MBs=br/8/1e6, size=br*t/8, GB=size/1e9, cardMin=sd*1e9*0.93/(br/8)/60, upMin=br*t/(up*1e6)/60;
+      var cls=MBs<=6?'V6':MBs<=10?'V10':MBs<=30?'V30':MBs<=60?'V60':'V90';
+      w.querySelector('.m09-k').innerHTML='<div class="m09-c">Bitreyt<b>'+Mbps.toFixed(1)+' Мбит/с</b></div><div class="m09-c">Скорость записи<b>'+MBs.toFixed(2)+' МБ/с</b></div><div class="m09-c">Размер файла<b>'+(GB<1?(size/1e6).toFixed(0)+' MB':GB.toFixed(2)+' GB')+'</b></div><div class="m09-c">Kartaga sig‘adi<b>≈ '+(cardMin>=120?(cardMin/60).toFixed(1)+' soat':Math.round(cardMin)+' daq')+'</b></div><div class="m09-c">Класс карты (не ниже)<b>'+cls+'</b></div><div class="m09-c">Yuklash vaqti<b>≈ '+(upMin>=60?(upMin/60).toFixed(1)+' soat':Math.max(1,Math.round(upMin))+' daq')+'</b></div>';
+      w.querySelector('.m09-n').innerHTML=':ik-info: Hisob: '+r[0]+' × '+r[1]+' × '+fps+' × '+bpp.toFixed(3)+' bpp ≈ '+Mbps.toFixed(1)+' Mbit/s. Kartaning ≈ 7% i fayl tizimiga ketadi deb olindi. Karta sinfi — zaxirasiz minimal; amalda bir pog‘ona yuqorisini oling. Natijalar <b>taxminiy</b>: haqiqiy bitreyt sahna murakkabligi va kamera sozlamalariga bog‘liq.';
+    }
+    w.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+    calc();
+  })();
+  </script>
+  <p>Понаблюдайте: если перейти с 30 на 60 fps, битрейт вырастет вдвое; если перейти с 1080p на 4K — вчетверо (пикселей в 4 раза больше). Если выбрать H.265 или AV1, размер для того же качества заметно уменьшится. С помощью этого калькулятора вы заранее спланируете, сколько карт и какого класса брать на мероприятие.</p>
+
+  <div class="w-tf" data-title="Быстрая проверка: тема 9.2"><script type="application/json">
+  [{"s":"Карта памяти класса V30 гарантирует скорость последовательной записи не менее 30 МБ/с.","a":true,"e":"Число в видеоклассе скорости — минимальная скорость в МБ/с."},
+   {"s":"Если битрейт вырастет вдвое, размер файла той же длительности тоже вырастет вдвое.","a":true,"e":"Hajm = bitreyt × vaqt / 8."},
+   {"s":"Аппаратный видеокодировщик бывает только в процессоре, а в видеокарте его нет.","a":false,"e":"Во многих современных GPU и процессорах есть специальные блоки кодирования."},
+   {"s":"Калиброванный монитор помогает правильно оценивать цвета при монтаже.","a":true,"e":"Иначе на других экранах цвета могут выглядеть неожиданно."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Факторы качества" data-sub="Тема 9.3">
+  <h2>Анализируются факторы, влияющие на качество цифрового контента</h2>
+  <p class="lead-p">Качество — это цепь: оно на уровне самого слабого звена. Видео, снятое камерой 4K в тёмной комнате, затем сжатое с низким битрейтом и показанное на некалиброванном экране, выглядит плохо, хотя и «4K».</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 150" role="img" aria-label="Цепь качества">
+      <g font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">
+        <rect x="10" y="40" width="110" height="60" rx="10" fill="#FDE68A" fill-opacity=".35" stroke="#CA8A04" stroke-width="2"/><text x="65" y="66" text-anchor="middle" class="svg-text" font-weight="700">Сцена</text><text x="65" y="84" text-anchor="middle" class="svg-muted">свет, движение</text>
+        <rect x="145" y="40" width="110" height="60" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="200" y="66" text-anchor="middle" class="svg-text" font-weight="700">Оптика+сенсор</text><text x="200" y="84" text-anchor="middle" class="svg-muted">размер, шум</text>
+        <rect x="280" y="40" width="110" height="60" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#2563EB" stroke-width="2"/><text x="335" y="66" text-anchor="middle" class="svg-text" font-weight="700">Настройки</text><text x="335" y="84" text-anchor="middle" class="svg-muted">экспозиция, фокус</text>
+        <rect x="415" y="40" width="110" height="60" rx="10" fill="#FB923C" fill-opacity=".2" stroke="#EA580C" stroke-width="2"/><text x="470" y="66" text-anchor="middle" class="svg-text" font-weight="700">Сжатие</text><text x="470" y="84" text-anchor="middle" class="svg-muted">битрейт, кодек</text>
+        <rect x="550" y="40" width="120" height="60" rx="10" fill="#34D399" fill-opacity=".2" stroke="#059669" stroke-width="2"/><text x="610" y="66" text-anchor="middle" class="svg-text" font-weight="700">Демонстрация</text><text x="610" y="84" text-anchor="middle" class="svg-muted">экран, масштаб</text>
+        <g stroke="#827C9E" stroke-width="2.5"><path d="M120 70h25"/><path d="M255 70h25"/><path d="M390 70h25"/><path d="M525 70h25"/></g>
+        <text x="340" y="130" text-anchor="middle" class="svg-muted">Качество результата ≈ качество самого слабого звена</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 9.1.</b> Цепь качества цифрового контента</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">Таблица 9.4. Факторы качества и их признаки</div>
+  <table><thead><tr><th>Фактор</th><th>Что видно, если он плох</th><th>Как улучшить</th></tr></thead><tbody>
+    <tr><td>Свет</td><td>«зерно» (шум), тусклые цвета, размытость из-за медленной выдержки</td><td>больше и мягче света, крупный сенсор/диафрагма</td></tr>
+    <tr><td>Фокус и стабилизация</td><td>расплывчатое лицо, дрожащий кадр</td><td>штатив, гимбал, автофокус по лицу</td></tr>
+    <tr><td>Экспозиция и динамический диапазон</td><td>белое «выгоревшее» небо или чёрные тени</td><td>правильная экспозиция, HDR, профили RAW/log</td></tr>
+    <tr><td>Разрешение и масштабирование</td><td>размытость и «лесенка» при увеличении маленькой картинки</td><td>снимать в целевом разрешении; не масштабировать много раз</td></tr>
+    <tr><td>Битрейт / сжатие</td><td>квадратики (blocking), шум по краям, «плывущие» детали</td><td>достаточный битрейт, современный кодек, сжимать один раз</td></tr>
+    <tr><td>Глубина цвета</td><td>ступени (banding) на небе и градиентах</td><td>запись в 10 бит, dithering (добавление небольшого шума)</td></tr>
+    <tr><td>fps и выдержка</td><td>движение «зубчатое» или слишком размытое</td><td>fps под задачу, выдержка ≈ 1/(2×fps)</td></tr>
+    <tr><td>Экран</td><td>цвета другие, чёрный серый</td><td>калибровка, правильный цветовой профиль, настройка яркости</td></tr>
+  </tbody></table></div>
+
+  <h3>Тест-драйв: пиксели, цветовые ступени и настоящее JPEG-сжатие</h3>
+  <p>Симулятор рисует в браузере небольшой «пейзаж» и портит его тремя способами: <b>размером пикселя</b> (низкое разрешение), <b>числом бит на канал</b> (глубина цвета) и <b>качеством JPEG</b>. JPEG-сжатие настоящее — ваш браузер сжимает картинку, и показывается размер получившегося файла. Обратите внимание на градиент в небе и края текста.</p>
+
+  <div class="card" id="m09-px">
+    <style>
+      #m09-px .m09-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+      #m09-px label{display:block;font-size:.85rem;color:var(--text-2)}
+      #m09-px .m09-v{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+      @media (max-width:640px){#m09-px .m09-v{grid-template-columns:1fr}}
+      #m09-px figure{margin:0}
+      #m09-px canvas,#m09-px img{width:100%;height:auto;display:block;border-radius:10px;image-rendering:pixelated;background:var(--surface-2)}
+      #m09-px figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+      #m09-px .m09-o{margin-top:10px;font:500 .86rem var(--f-mono);white-space:pre-wrap;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-koz: Лаборатория качества</h4>
+    <div class="m09-f">
+      <label>Блок пикселей: <b class="m09-pv">1</b> px<input type="range" class="m09-p" min="1" max="16" value="1"></label>
+      <label>Бит на канал: <b class="m09-bv">8</b><input type="range" class="m09-b" min="1" max="8" value="8"></label>
+      <label>Качество JPEG: <b class="m09-qv">80</b>%<input type="range" class="m09-q" min="1" max="100" value="80"></label>
+    </div>
+    <div class="m09-v">
+      <figure><canvas class="m09-a" width="320" height="200"></canvas><figcaption>Применены пикселизация и глубина цвета (без сжатия)</figcaption></figure>
+      <figure><img class="m09-j" alt="Результат со сжатием JPEG" width="320" height="200"><figcaption>Та же картинка после настоящего JPEG-сжатия</figcaption></figure>
+    </div>
+    <div class="m09-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-px'); if(!w) return;
+    var src=document.createElement('canvas'); src.width=320; src.height=200; var s=src.getContext('2d');
+    function scene(){
+      var g=s.createLinearGradient(0,0,0,140); g.addColorStop(0,'#1e3a8a'); g.addColorStop(0.6,'#f97316'); g.addColorStop(1,'#fde68a'); s.fillStyle=g; s.fillRect(0,0,320,140);
+      s.fillStyle='#fef3c7'; s.beginPath(); s.arc(230,112,26,0,7); s.fill();
+      s.fillStyle='#3f2a1d'; s.beginPath(); s.moveTo(0,150); s.lineTo(60,95); s.lineTo(110,140); s.lineTo(170,88); s.lineTo(250,150); s.lineTo(320,118); s.lineTo(320,200); s.lineTo(0,200); s.fill();
+      s.fillStyle='#14532d'; s.fillRect(0,160,320,40);
+      for(var i=0;i<40;i++){s.fillStyle=i%2?'#166534':'#22c55e'; s.fillRect(i*8,160+(i*37%11),3,6);}
+      s.fillStyle='#ffffff'; s.font='bold 22px sans-serif'; s.fillText('ANDIJON 2026',14,32);
+      s.font='11px sans-serif'; s.fillText('мелкий текст: проверьте пиксели и сжатие',14,52);
+    }
+    scene();
+    var A=w.querySelector('.m09-a'), a=A.getContext('2d'), img=w.querySelector('.m09-j'), P=w.querySelector('.m09-p'), B=w.querySelector('.m09-b'), Q=w.querySelector('.m09-q'), out=w.querySelector('.m09-o'), tm=0;
+    function kb(d){return (Math.round((d.length-d.indexOf(',')-1)*3/4)/1024).toFixed(1);}
+    function run(){
+      var p=+P.value, bits=+B.value, q=+Q.value/100;
+      w.querySelector('.m09-pv').textContent=p; w.querySelector('.m09-bv').textContent=bits; w.querySelector('.m09-qv').textContent=Math.round(q*100);
+      a.imageSmoothingEnabled=false;
+      if(p>1){var t=document.createElement('canvas');t.width=Math.ceil(320/p);t.height=Math.ceil(200/p);var tc=t.getContext('2d');tc.drawImage(src,0,0,t.width,t.height);a.clearRect(0,0,320,200);a.drawImage(t,0,0,t.width,t.height,0,0,t.width*p,t.height*p);}
+      else a.drawImage(src,0,0);
+      if(bits<8){var d=a.getImageData(0,0,320,200),x=d.data,L=Math.pow(2,bits)-1;for(var i=0;i<x.length;i+=4){x[i]=Math.round(x[i]/255*L)/L*255;x[i+1]=Math.round(x[i+1]/255*L)/L*255;x[i+2]=Math.round(x[i+2]/255*L)/L*255;}a.putImageData(d,0,0);}
+      var raw=320*200*3, png='', jpg='';
+      try{png=A.toDataURL('image/png');jpg=A.toDataURL('image/jpeg',q);}catch(e){}
+      if(jpg){img.src=jpg;}
+      var colors=Math.pow(Math.pow(2,bits),3);
+      out.textContent='Samarali ruxsat: '+Math.ceil(320/p)+' × '+Math.ceil(200/p)+' piksel\nRanglar soni: (2^'+bits+')³ = '+colors.toLocaleString('ru-RU')+'\nXom (24 bit) hajm: '+(raw/1024).toFixed(1)+' KB\n'+(png?'PNG (yo‘qotishsiz): '+kb(png)+' KB\nJPEG '+Math.round(q*100)+'%: '+kb(jpg)+' KB  → '+(raw/((jpg.length-jpg.indexOf(',')-1)*3/4)).toFixed(0)+' marta kichik':'Браузер не применил сжатие.');
+    }
+    [P,B,Q].forEach(function(e){e.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,40);});});
+    run();
+  })();
+  </script>
+  <p>Наблюдения: (1) Если снизить качество JPEG с 90% до 60%, размер заметно уменьшится, а глаз почти не заметит разницы — в этом сила сжатия с потерями. (2) Ниже 10% в небе появляются «квадратики», а вокруг текста — «шум». (3) Если снизить число бит на канал до 3–4, градиент разобьётся на ступени — теперь вы увидели, почему HDR-видео 10-битное. (4) Увеличение блока пикселей имитирует камеру с низким разрешением или увеличение маленькой картинки.</p>
+
+  <div class="w-trials" data-title="Предскажите: головоломки качества"><script type="application/json">
+  [{"t":"Двойное сжатие","task":"<p>Студент экспортировал видео 1080p после монтажа, затем снова экспортировал его в другой программе, чтобы «уменьшить», и наконец загрузил в Instagram.</p>","predict":{"q":"Какое утверждение о качестве верно?","o":["С каждым экспортом качество растёт","При каждом кодировании с потерями артефакты накапливаются — худший результат","Качество не меняется, меняется только размер","Instagram восстанавливает исходное качество"],"a":1},"result":"Видео, сжатое три раза, стало «размытым» и в квадратиках.","why":"Платформа тоже перекодирует. Из монтажной программы нужно экспортировать один раз, с параметрами, близкими к рекомендациям платформы."},
+   {"t":"4K telefonda","task":"<p>Вы смотрите видео 4K рядом с видео 1080p на экране 6-дюймового телефона.</p>","predict":{"q":"Насколько заметна разница?","o":["Очень большая — всегда","Часто почти незаметна: экран маленький, больше влияют битрейт и освещение","4K umuman ko‘rinmaydi","1080p yaxshiroq"],"a":1},"result":"Большинство зрителей не заметили разницы, но файл 4K в несколько раз больше.","why":"Преимущество разрешения заметно на большом экране, при кадрировании (crop) и в монтаже."},
+   {"t":"Логотип в JPEG","task":"<p>Дизайнер сохранил красный логотип на белом фоне в JPEG 70% и разместил его на сайте.</p>","predict":{"q":"Nima ko‘rinadi?","o":["Идеально чёткие края","«Шум» (артефакты) вокруг букв, прозрачного фона нет","Цвет становится чёрно-белым","Файл больше, чем PNG, и чётче"],"a":1},"result":"Пятна по краям, фон убрать нельзя.","why":"JPEG не рассчитан на резкие границы и ровные цвета. Логотип должен быть SVG или PNG."},
+   {"t":"Qorong‘i xona","task":"<p>Вечером при тусклой лампе записали видео на смартфон, камера в автоматическом режиме.</p>","predict":{"q":"Что делает камера и каков результат?","o":["Поднимает ISO — «зерно» и размытые детали","Ничего не меняет","Автоматически повышает разрешение до 8K","Снижает битрейт до нуля"],"a":0},"result":"Видео шумное, а после сжатия детали «поплыли».","why":"Шум трудно сжимать — битрейт тратится на шум. Самое дешёвое решение — добавить свет."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
+  <h2>Частые ошибки</h2>
+  <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
+    <tr><td>Вручную поменять расширение с .jpg на .png</td><td>Формат не меняется, а некоторые программы не могут открыть файл</td><td>Конвертировать через «Экспорт / Сохранить как» в редакторе</td></tr>
+    <tr><td>Ожидать, что цвет, который вы видели на экране, в печати будет таким же</td><td>Печать тусклее, некоторые цвета другие</td><td>Проверить в CMYK, профиль типографии, пробный оттиск</td></tr>
+    <tr><td>Растянуть маленькую картинку на большой плакат</td><td>Размытость, пиксели</td><td>Рассчитать нужный PPI, найти исходник с достаточным разрешением или использовать вектор</td></tr>
+    <tr><td>Записывать с высоким fps и в 4K на медленную карту</td><td>Запись прерывается, кадры теряются</td><td>Рассчитайте битрейт, нужную карту V-класса</td></tr>
+    <tr><td>Многократно пересжимать видео</td><td>Артефакты накапливаются</td><td>Один мастер-файл, один итоговый экспорт</td></tr>
+    <tr><td>Путать контейнер и кодек («MP4 не открывается, значит, MP4 плох»)</td><td>Причина проблемы не находится</td><td>Проверьте кодек внутри (MediaInfo, VLC «Информация о кодеке»)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Закрепление" data-sub="Упражнения">
+  <h2>Закрепление</h2>
+  <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
+    <li>Растр — пиксели (фото), вектор — формулы (логотип); размер печати = пиксели / PPI.</li>
+    <li>8 бит/канал → 16,7 млн цветов; 10 бит → HDR, меньше banding.</li>
+    <li>RGB — свет складывается (экран, белый = всё), CMYK — краска поглощает свет (печать, K — чёрный).</li>
+    <li>Контейнер (MP4, MKV) ≠ кодек (H.264, H.265, AV1); I/P/B-кадры — межкадровое сжатие.</li>
+    <li>Размер = битрейт × t / 8; битрейт ≈ ширина × высота × fps × bpp; карта — V-класс ≥ скорость записи.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Галерея телефона</b>Фото HEIC и видео HEVC экономят место; при переносе на старый компьютер есть настройка автоматического преобразования в JPEG/H.264.</div>
+    <div><span class="e">:ik-sumka:</span><b>Объявления Uzum, OLX</b>Фото, снятое при хорошем свете, с правильным балансом белого — доверие покупателя; платформа всё равно уменьшает его.</div>
+    <div><span class="e">:ik-bino:</span><b>Свадебное видео</b>Несколько часов записи в 4K — сотни гигабайт; операторы возят с собой запасные карты и SSD.</div>
+  </div>
+  <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
+  [{"s":"В модели RGB, когда все три канала максимальны, получается белый цвет.","a":true,"e":"Аддитивная модель: сумма всех лучей — белый."},
+   {"s":"Буква K в CMYK означает «синий» (blue).","a":false,"e":"K — key, то есть чёрная (ключевая пластина) краска."},
+   {"s":"PNG — лучший выбор, чем JPEG, для логотипов и скриншотов.","a":true,"e":"Без потерь, сохраняет резкие края и прозрачность."},
+   {"s":"При переходе с 1080p на 4K число пикселей увеличивается вдвое.","a":false,"e":"И ширина, и высота вдвое больше — пикселей в 4 раза больше."},
+   {"s":"H.265 odatda xuddi shu sifatni H.264 dan kichikroq bitreytda beradi.","a":true,"e":"Но кодирование сложнее, и на старых устройствах он может не поддерживаться."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
+  <h2>Итоговый тест</h2>
+  <div class="w-quiz" data-title="Итоговый тест по лекции 9"><script type="application/json">
+  [{"q":"Как называется наименьший элемент растрового изображения?","o":["Piksel","Vektor","Kadr","Kodek"],"a":0,"e":"Picture element — пиксель."},
+   {"q":"Какой формат подходит, чтобы логотип оставался чётким в любом размере?","o":["SVG","JPEG","GIF","BMP"],"a":0,"e":"SVG — векторный формат."},
+   {"q":"Сколько цветов может быть в изображении RGB с 8 битами на канал?","o":["≈ 16,7 mln","256","65 536","≈ 1,07 mlrd"],"a":0,"e":"256³ = 16 777 216."},
+   {"q":"Какая основная цветовая модель для печати (полиграфии)?","o":["CMYK","RGB","HSV","YUV"],"a":0,"e":"Краски вычитают свет — субтрактивная модель."},
+   {"q":"Если изображение шириной 3000 пикселей напечатать при 300 PPI, какой будет ширина в дюймах?","o":["10 dyuym","3 dyuym","30 dyuym","100 dyuym"],"a":0,"e":"3000 / 300 = 10 dyuym ≈ 25,4 sm."},
+   {"q":"MP4 nima?","o":["Konteyner formati","Video kodek","Rang modeli","Класс карты памяти"],"a":0,"e":"Ichida H.264/H.265/AV1 va AAC oqimlari bo‘ladi."},
+   {"q":"Сколько примерно места занимает 8-минутное видео с битрейтом 10 Мбит/с?","o":["≈ 600 MB","≈ 80 MB","≈ 6 GB","≈ 10 MB"],"a":0,"e":"10 × 480 s / 8 = 600 MB."},
+   {"q":"Что такое I-кадр в видеокодеке?","o":["Полный кадр, не зависящий от других кадров","Кадр, хранящий отличие от предыдущего кадра","Ovoz kadri","Subtitr kadri"],"a":0,"e":"P- и B-кадры хранят различия."},
+   {"q":"Основная причина появления ступеней (banding) на градиенте в небе?","o":["Недостаточная глубина цвета или сильное сжатие","Yuqori fps","Katta sensor","Vektor format"],"a":0,"e":"Мало уровней — плавный переход разбивается на ступени."},
+   {"q":"Что означает обозначение V30 на карте памяти?","o":["Гарантию скорости записи не менее 30 МБ/с","30 GB sig‘im","30 fps cheklovi","Срок службы 30 лет"],"a":0,"e":"Видеокласс скорости."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
+  <h2>Контрольные вопросы</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>В чём разница между растровыми и векторными изображениями, их достоинства и недостатки?</summary><p>Растр — сетка пикселей: естественен для фото, но при увеличении качество теряется, а размер зависит от разрешения. Вектор — геометрические формулы: чёткий в любом размере, небольшой объём, но непригоден для фото.</p></details>
+    <details class="qa"><summary>В чём различие между PPI и DPI? Как рассчитать размер печати?</summary><p>PPI — плотность пикселей в изображении/на экране, DPI — плотность красочных точек принтера. Размер (дюймы) = число пикселей / PPI.</p></details>
+    <details class="qa"><summary>Сравните модели RGB и CMYK.</summary><p>RGB — аддитивная, свет складывается, начинается с чёрного фона, для экранов; CMYK — субтрактивная, краски поглощают свет, начинается с белой бумаги, для печати. Цветовые охваты различаются.</p></details>
+    <details class="qa"><summary>Что такое глубина цвета и как она влияет на качество?</summary><p>Число бит, отведённых на цвет пикселя. Если мало — ступени на градиентах; 8 бит/канал — 16,7 млн цветов, 10 бит — для HDR.</p></details>
+    <details class="qa"><summary>Когда используются форматы JPEG, PNG, WebP, HEIC и RAW?</summary><p>JPEG — фото; PNG — скриншоты, логотипы, прозрачность; WebP/AVIF — веб; HEIC — фото со смартфона (экономный); RAW — для профессиональной последующей обработки.</p></details>
+    <details class="qa"><summary>В чём разница между контейнером и кодеком? Приведите примеры.</summary><p>Контейнер — формат файла, хранящий потоки (MP4, MKV, MOV, WebM); кодек — алгоритм сжатия (H.264, H.265, AV1, VP9; аудио — AAC, Opus).</p></details>
+    <details class="qa"><summary>Как можно рассчитать размер видео? Приведите пример.</summary><p>Размер = битрейт × время / 8. Например, 8 Мбит/с × 600 с / 8 = 600 МБ.</p></details>
+    <details class="qa"><summary>Какие компоненты компьютера важны для видеомонтажа?</summary><p>Многоядерный CPU, GPU с аппаратным кодировщиком, достаточный объём RAM, быстрый SSD, цветоточный (калиброванный) монитор.</p></details>
+    <details class="qa"><summary>Как выбрать карту памяти для видео?</summary><p>Рассчитать по битрейту необходимую скорость записи (МБ/с = Мбит/с / 8), затем выбрать V-класс выше неё (V30, V60…) и ёмкость, достаточную для нужной длительности.</p></details>
+    <details class="qa"><summary>Перечислите факторы, влияющие на качество цифрового контента.</summary><p>Свет, оптика и сенсор, фокус и стабилизация, экспозиция и динамический диапазон, разрешение и масштабирование, битрейт и кодек, глубина цвета, fps и выдержка, устройство демонстрации и калибровка, число повторных сжатий.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
+  <h2>Самостоятельная работа</h2>
+  <p>Тема самостоятельного обучения в программе дисциплины: <b>«Анализ технических возможностей современных видеокамер и веб-камер»</b> (4 часа).</p>
+  <ol class="num-list">
+    <li>Для задачи по индивидуальному варианту выберите <b>не менее 3</b> устройств (видеокамера, беззеркальная камера, веб-камера или смартфон) и запишите их паспортные параметры (размер сенсора, разрешение, fps, кодек/контейнер, битрейт, глубина цвета, подключение, стабилизация) в сравнительную таблицу — укажите источники.</li>
+    <li>С помощью калькулятора из урока рассчитайте для выбранного режима битрейт, размер файла, необходимый класс и ёмкость карты памяти.</li>
+    <li>На своём телефоне запишите одну и ту же сцену в 2 разных режимах (например, 1080p30 и 4K30 или H.264 и HEVC) по 30 секунд, сравните размеры файлов и внешний вид. Отправьте вывод в пост урока в Discord.</li>
+  </ol>
+  <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
+  ["Запись университетских лекций и размещение в LMS (занятия по 90 минут).","Видео свадеб и мероприятий (6 часов записи, 4K).","Веб-камера преподавателя для онлайн-уроков.","Запись футбольного матча (быстрое движение, 50/60 fps).","Instagram Reels uchun mahsulot sharhlari (9:16).","Запись научного эксперимента в замедленной съёмке (slow motion).","Камера для лица в киберспортивном стриме.","Высококачественная оцифровка музейных экспонатов (фото + видео).","Мобильный репортаж для новостей махалли.","Видео панорамы города с дрона.","Видеоинтервью компании (2 камеры, помещение).","Камера переговорной для видеоконференций."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
+  <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
+    <tr><td>Сравнительная таблица полная (≥ 3 устройства, основные параметры, источники)</td><td>2</td></tr>
+    <tr><td>Расчёты битрейта, размера и карты верны</td><td>1</td></tr>
+    <tr><td>Выбор устройств под задачу обоснован</td><td>1</td></tr>
+    <tr><td>Практическое сравнение (2 режима) выполнено и вывод написан</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Итоги" data-sub="Завершение">
+  <h2>Итоги</h2>
+  <div class="takeaways">
+    <div><b>Растр и вектор</b>Фото — пиксели, логотип — формулы; размер = пиксели / PPI.</div>
+    <div><b>Цвет</b>RGB — экран (аддитивная), CMYK — печать (субтрактивная); 8 бит/канал — 16,7 млн цветов, 10 бит — HDR.</div>
+    <div><b>Форматы</b>JPEG — фото, PNG — графика, WebP/AVIF — веб, HEIC — телефон, RAW — профессиональный, SVG — вектор.</div>
+    <div><b>Видео</b>Разрешение, fps, битрейт, кодек; I/P/B-кадры; контейнер ≠ кодек.</div>
+    <div><b>Расчёт</b>Размер = битрейт × t / 8; V-класс карты ≥ скорость записи (МБ/с).</div>
+    <div><b>Средства</b>Камера/сенсор, CPU+GPU (аппаратный кодировщик), SSD, калиброванный монитор, подходящие программы.</div>
+    <div><b>Цепь качества</b>Свет → оптика → настройки → сжатие → экран: результат на уровне самого слабого звена.</div>
+    <div><b>Следующий шаг</b>В лекции 10 — беспроводные технологии: как контент «летит» между устройствами.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваши результаты за урок</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы, выполните упражнения и задания.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="08_Audio_va_video_texnik_vositalari.html"><small>← Предыдущее занятие</small><b>Лекция 8. Аудио- и видеотехнические средства</b></a><a class="next" href="10_Simsiz_texnologiyalar_va_zamonaviy_ulanish_vositalari.html"><small>Следующее занятие →</small><b>Лекция 10. Беспроводные технологии и современные средства подключения</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Современные технические средства и их использование» (ZTVF2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'tv26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'tv26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('tv26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('tv26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' разд.'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Вкладка '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Тест','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b> ':'<b>Неверно.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Результат':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Тест'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо усвоили тему.':p>=71?'Хороший результат. Просмотрите вопросы, в которых вы ошиблись.':p>=56?'Удовлетворительно. Прочитайте тему ещё раз.':'Перечитайте тему и пройдите тест ещё раз.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' правильных ответов (из '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти заново</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Ещё раз'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Сопоставление','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Нажмите элемент в левом столбце, затем подходящий к нему элемент в правом.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите в левом столбце'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Отлично!</b> Всё сопоставлено. Ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Сопоставление'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расставьте в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Перетащите элементы или используйте кнопки ↑ ↓, чтобы расставить их в правильном порядке, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверить'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Правильный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> эл. стоят на своём месте. Переставьте отмеченные красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какая клавиша?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Горячие клавиши'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Нажимайте на точки, чтобы изучить');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на пронумерованные точки на изображении — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите число');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш вариант — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' — при повторении списка этот номер соответствует варианту '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Выполнено'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Выполнено'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' балл.'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б.</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Начать</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Начать';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Начать'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитанные разделы</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполненные упражнения</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат по упражнениям</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполненные практические шаги</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки этого урока?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верных прогнозов: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Прогнозы к опытам'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Свернуть все':'Развернуть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Опыт '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Наблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала сделайте прогноз</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — пояснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробуйте ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Мои наблюдения и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и пояснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Выполнено')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Если сначала сделать прогноз, учиться эффективнее. Всё равно открыть пояснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Выполнено'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+
+</body>
+</html>
