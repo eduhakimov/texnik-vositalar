@@ -771,7 +771,7 @@ code{color:var(--accent)}
     <li><div class="st-title">dxdiag</div><p><kbd>The Win</kbd>+<kbd>R is</kbd> → <code>dxdiag is</code> → <b>Displayed</b> tag: video card, memory, monitor name and current mode. Save the text file to your report with Save All Information</p></li>
     <li><div class="st-title">PowerShell</div><p>The following command launches the video adapter and current mode.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Windows PowerShell</span></div><pre>PS C: \&gt; This is a list of the most commonly used commands, and how to use them. Get-CimInstance Win32_VideoController Select-Object Name, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate Name                                  2560 1440 144 PS C: \ to the left&gt; Get-PnpDevice -PresentOnly -Class USB Select-Object Status, FriendlyName This is the default</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Windows PowerShell</span></div><pre>PS C: \&gt; , and how to use them. Get-CimInstance Win32_VideoController Select-Object Name, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate Name                                  2560 1440 144 PS C: \ to the left&gt; Get-PnpDevice -PresentOnly -Class USB Select-Object Status, FriendlyName</pre></div>
   <div class="callout warn"><span class="ct">Monitor is 144 Hz, Windows is 60 Hz</span><p>Checking procedure: 1) Frequency list on the Advanced display; 2) Cable type (HDMI High Speed may not be enough) or switch to DP cable; 3) Access mode in the monitor menu (e.g., HDMI version or DP 1.2/1.4 setting); 4) Video card driver.</p></div>
 
   <h3>: two-calculator: Permeability calculator</h3>
@@ -914,7 +914,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="5 . Windows tools" data-desc="There are four questions."><script type="application/json">
   [{"q":"Where do I see the actual bandwidth, frequency and bit depth of a monitor?","o":["Settings → System → Display → Additional display settings","Settings → Customization → Themes","Control panel → Fonts","Task Manager → Starting"],"a":0,"e":"Advanced display → Display information: active signal mode, bit depth and color format."},
    {"q":"How do you see which host controller the USB device is connected to?","o":["Device Manager → Appearance → Devices by Connection","dxdiag → Sound","ipconfig","Disk Cleanup"],"a":0,"e":"Devices by connection displays the device in a tree view below the controller and hub."},
-   {"q":"Which tool stores a text report about the graphics card and current mode?","o":["This is the default .","notepad","mspaint","calc"],"a":0,"e":"The DirectX diagnostic tool saves all the data to .txt."},
+   {"q":"Which tool stores a text report about the graphics card and current mode?","o":["dxdiag (Save All Information)","notepad","mspaint","calc"],"a":0,"e":"The DirectX diagnostic tool saves all the data to .txt."},
    {"q":"List of currently connected USB devices in PowerShell:","o":["Get-PnpDevice -PresentOnly -Class USB","Get-Process","Get-Date","Get-ChildItem C:\\"],"a":0,"e":"Get-PnpDevice lists Plug and Play devices by class."}]
   </script></div>
 

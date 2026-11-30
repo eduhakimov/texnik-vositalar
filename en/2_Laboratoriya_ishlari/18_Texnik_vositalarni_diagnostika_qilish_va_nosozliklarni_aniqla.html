@@ -677,8 +677,8 @@ code{color:var(--accent)}
     <tr><td>What exactly is the error, and what exactly is the source?</td><td>The journal of events</td><td><code>eventvwr.msc</code> → Windows logs → System / app</td></tr>
     <tr><td>What's consuming resources right now?</td><td>Dispatcher of tasks and monitor of resources</td><td><kbd>Ctrl and</kbd>+<kbd>Shift</kbd>+<kbd>Esc is</kbd>; <code>painting</code></td></tr>
     <tr><td>Does the working memory work?</td><td>Diagnostic of memory in Windows</td><td><code>mdsched.exe</code> (checks for reload)</td></tr>
-    <tr><td>Is the disk healthy?</td><td>S.M.A.R.T., from</td><td><code>It is not possible to</code>, <code>chkdsk from C: / scan</code>, manufacturer or free SMART software</td></tr>
-    <tr><td>Are the system files complete?</td><td>This is the default.</td><td><code>sfc / scannow</code>; <code>DISM /Online /Cleanup-Image /RestoreHealth is not supported</code></td></tr>
+    <tr><td>Is the disk healthy?</td><td>S.M.A.R.T., from</td><td><code>Get-PhysicalDisk</code>, <code>chkdsk from C: / scan</code>, manufacturer or free SMART software</td></tr>
+    <tr><td>Are the system files complete?</td><td>sfc, DISM</td><td><code>sfc / scannow</code>; <code>DISM /Online /Cleanup-Image /RestoreHealth is not supported</code></td></tr>
     <tr><td>How much did the battery run out?</td><td>Battery report</td><td><code>powercfg / battery report</code></td></tr>
     <tr><td>Which loop of the network is broken?</td><td>ipconfig, ping, nslookup and tracert</td><td>Line of commands</td></tr>
   </tbody></table></div>
@@ -875,7 +875,7 @@ code{color:var(--accent)}
   <ul class="checklist">
     <li data-pts="2">Confidence monitor: analysis of the last 2 weeks and lowest index days</li>
     <li data-pts="2">Log of events: Critical + Error, 7 days special appearance; table with 3 events (source, ID, meaning)</li>
-    <li data-pts="2"><code>It is not possible to</code> and <code>chkdsk from C: / scan</code> the results</li>
+    <li data-pts="2"><code>Get-PhysicalDisk</code> and <code>chkdsk from C: / scan</code> the results</li>
     <li data-pts="2"><code>DISM ... /RestoreHealth is not supported</code> and <code>sfc / scannow</code> the results</li>
     <li data-pts="1">If it ' s a notebook <code>powercfg / battery report</code>: design and full capacity, percentage of health</li>
     <li data-pts="1">Task dispatcher: the 3 processes with the most CPU/memory and unnecessary executable programs</li>
@@ -979,7 +979,7 @@ code{color:var(--accent)}
     <div><b>The sign ≠ cause</b>The cause is found through hypothesis and evidence.</div>
     <div><b>Stage 6</b>Determine → hypothesize → verify → plan → confirm → document.</div>
     <div><b>What has changed?</b>Reliability monitor (perf /rel) trace over time</div>
-    <div><b>Codes of the journal</b>41/6008 unexpected switch, 1001 blue screen, Disk 7/153 disk, 1000 application error. This is the first time I've seen this in a while.</div>
+    <div><b>Codes of the journal</b>41/6008 unexpected switch, 1001 blue screen, Disk 7/153 disk, 1000 application error.  in a while.</div>
     <div><b>Device tests</b>This is a list of all the files that are supported by Microsoft Windows.</div>
     <div><b>Network from bottom to top</b>ipconfig → lock → 8.8.8.8 → nslookup → tracert is the name of a file system.</div>
     <div><b>One change</b>Change one at a time, and write the result.</div>

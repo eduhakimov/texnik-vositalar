@@ -720,7 +720,7 @@ code{color:var(--accent)}
   <ol class="steps">
     <li><div class="st-title">Connect and wait</div><p>Plug in the driver or column (3.5 mm into a green cell; USB into any USB port). The first time that the USB device is plugged in, Windows will install the driver automatically Wait a few seconds.</p></li>
     <li><div class="st-title">Select standard output</div><p>Windows 11: What is it ? <b>The Settings</b> (<kbd>The Win</kbd>+<kbd>I to</kbd>) → <b>The system</b> (System) → <b>The Sound</b> (Sound) → <b>Exit the system</b> Select a device in the (Output) section. Faster way: use the speaker icon → next to the audio slider on the taskbar <b>›</b> → device. in Windows 10 also Settings → System → Sound → Choose your output device.</p></li>
-    <li><div class="st-title">Classic window: mmsys.cpl</div><p><kbd>The Win</kbd>+<kbd>R is</kbd> → <code>The name of the file:</code> → <b>Performed</b> (Playback) label. Select the device <b>Set as Standard</b> (Set by default). <b>Features of</b> (Properties) → <b>Lines and lines</b> (Levels) → <b>Balance sheet</b> Check that the left and right channels are the same in Balance. <b>Additional</b> The standard format (e.g., 24 bit, 48000 Hz) and <b>Testing</b> The test button.</p></li>
+    <li><div class="st-title">Classic window: mmsys.cpl</div><p><kbd>The Win</kbd>+<kbd>R is</kbd> → <code>mmsys.cpl</code> → <b>Performed</b> (Playback) label. Select the device <b>Set as Standard</b> (Set by default). <b>Features of</b> (Properties) → <b>Lines and lines</b> (Levels) → <b>Balance sheet</b> Check that the left and right channels are the same in Balance. <b>Additional</b> The standard format (e.g., 24 bit, 48000 Hz) and <b>Testing</b> The test button.</p></li>
     <li><div class="st-title">Height Chain</div><p>The height you hear depends on several things: the height in the app → <b>Sound mixer</b> The app slider in (Volume mixer, Settings → System → Sound → Voice mixer) → total height → the column itself. If there is no sound, check the chain from beginning to end.</p></li>
     <li><div class="st-title">Left and Right</div><p>Listen to the left and right channels separately with the generator below. Look for L and R symbols on the receiver. In a pair of speakers, the left speaker should be to the left of the listener.</p></li>
   </ol>
@@ -788,9 +788,9 @@ code{color:var(--accent)}
     <li><div class="st-title">Attach and place</div><p>Plug the headset into a TRRS socket or USB microphone into a USB port. <b>10 30 cm</b> In the distance, put a little sideways so that the airflow doesn't go directly into the sound of p and b.</p></li>
     <li><div class="st-title">Check the permissions</div><p><b>Settings → Privacy and Security</b> Privacy policy &amp; security) → <b>The microphone</b> (Microphone): Make sure that Access microphone and Allow apps to access the microphone are enabled, so that the appropriate app (e.g., Zoom, browser) has permission in the list. Windows 10: Settings → Privacy → Microphone</p></li>
     <li><div class="st-title">Select an input device</div><p><b>Settings → System → Sound → Sign in</b> (Input): Select a microphone. This page has <b>Entry volume</b> (Input volume) and <b>Test the microphone</b> Test your microphone → Start test: When you're talking, raise the indicator up a little bit from about the middle, but not all the way to the end.</p></li>
-    <li><div class="st-title">Boost carefully</div><p><code>The name of the file:</code> → <b>Recorded</b> (Recording) → microphone → Features → <b>Lines and lines</b>: Microphone slider and (if driver supported) Microphone Boost. Boost also amplifies noise: first zoom in the microphone, then add a boost.</p></li>
+    <li><div class="st-title">Boost carefully</div><p><code>mmsys.cpl</code> → <b>Recorded</b> (Recording) → microphone → Features → <b>Lines and lines</b>: Microphone slider and (if driver supported) Microphone Boost. Boost also amplifies noise: first zoom in the microphone, then add a boost.</p></li>
     <li><div class="st-title">Record and listen</div><p>Speak for 30 seconds in the Sound Recorder app or on Audacity. In Audacity, your waveform should not be clipping and it shouldn't be too thin. <b>Analyze → Find Clipping</b> topadi; <b>Amplify</b> and the gain value in the effect window represents how many dB below peak 0 dBFS.</p></li>
-    <li><div class="st-title">Chat mode</div><p><code>The name of the file:</code> → <b>Contacts</b> (Communications) Note: Windows automatically lowers other sounds during a call (e.g., 80%). When recording video lessons, this may give you an unexpected silence if necessary select Do nothing.</p></li>
+    <li><div class="st-title">Chat mode</div><p><code>mmsys.cpl</code> → <b>Contacts</b> (Communications) Note: Windows automatically lowers other sounds during a call (e.g., 80%). When recording video lessons, this may give you an unexpected silence if necessary select Do nothing.</p></li>
   </ol>
 
   <h3>: two-thirds: Simulator: mixer and surface indicators</h3>
@@ -891,7 +891,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Why is distance more important than the run?</span><p>If you bring the microphone twice as close, the volume of speech increases dramatically, but the room noise stays the same. <b>SNR is improved</b>Boost amplifies both speech and noise equally -- the SNR stays the same, but everything gets higher.</p></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Output/input device: Settings → System → Sound; classic window <code>The name of the file:</code>.</li>
+    <li>Output/input device: Settings → System → Sound; classic window <code>mmsys.cpl</code>.</li>
     <li>If the microphone doesn ' t work Before <b>Confidentiality → Microphone</b> the permissions.</li>
     <li>The peak speech is approximately −12...−6 dBFS; 0 dBFS clipping.</li>
     <li>First distance, then boost: SNR only improves with distance.</li>
@@ -1013,7 +1013,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>How do you choose the default output device in Windows?</summary><p>Settings → System → Sound → Out or <code>The name of the file:</code> → Execute → Device → Set as standard.</p></details>
+    <details class="qa"><summary>How do you choose the default output device in Windows?</summary><p>Settings → System → Sound → Out or <code>mmsys.cpl</code> → Execute → Device → Set as standard.</p></details>
     <details class="qa"><summary>If the microphone doesn't work in an app, how do you test it?</summary><p>Connection and device view → Privacy → Microphone permissions → Sound → Entry device and layer → App's own audio settings.</p></details>
     <details class="qa"><summary>What's the difference between TRS and TRRS jacks?</summary><p>TRS 3 contacts (left, right, common) stereo output; TRRS 4 contacts with an additional microphone contact (setup).</p></details>
     <details class="qa"><summary>What is dBFS and why is it always negative?</summary><p>A digital surface is a measure of the maximum possible value, 0 dBFS . Any real surface below that is represented by a negative number.</p></details>

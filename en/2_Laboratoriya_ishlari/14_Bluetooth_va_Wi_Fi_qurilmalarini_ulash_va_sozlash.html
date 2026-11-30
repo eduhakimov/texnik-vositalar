@@ -865,7 +865,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Properties</div><p>Connected network on the Wi-Fi page → <b>... features</b> or <b>Equipment specifications</b> (Hardware properties): SSID, protocol (such as Wi-Fi 6 (802.11ax)), type of security, and the name of the network. <b>network range</b>, <b>channel</b>, connection speed, IPv4 address.</p></li>
     <li><div class="st-title">netsh</div><p>Run the following commands from the command line and move the result to a report.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>The Command Prompt</span></div><pre>C:\&gt; netsh wlan show interfaces Name: Wi-Fi Description: Intel(R) Wi-Fi 6 AX201 160MHz State: connected SSID: ADU-Kafedra Network type: Infrastructure Radio type: 802.11ax Authentication: This is a list of the most commonly used wireless routers . WPA2-Personal Cipher: CCMP Band: 5 GHz Channel: 36 Receive rate (Mbps): 573.5 Transmit rate (Mbps) is 573.5 Signal: 86% Profile: ADU-Department C:\&gt; netsh wlan show networks mode=bssid     &lt;- the surrounding networks, channels, signal C:\&gt; netsh wlan show profiles                &lt;- stored networks C: \&gt; netsh wlan show drivers                 &lt;- standards that the adapter supports</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>The Command Prompt</span></div><pre>C:\&gt; netsh wlan show interfaces Name: Wi-Fi Description: Intel(R) Wi-Fi 6 AX201 160MHz State: connected SSID: ADU-Kafedra Network type: Infrastructure Radio type: 802.11ax Authentication:  wireless routers . WPA2-Personal Cipher: CCMP Band: 5 GHz Channel: 36 Receive rate (Mbps): 573.5 Transmit rate (Mbps) is 573.5 Signal: 86% Profile: ADU-Department C:\&gt; netsh wlan show networks mode=bssid     &lt;- the surrounding networks, channels, signal C:\&gt; netsh wlan show profiles                &lt;- stored networks C: \&gt; netsh wlan show drivers                 &lt;- standards that the adapter supports</pre></div>
   <div class="callout info"><span class="ct">Percent and dBm</span><p>Windows displays the signal as a percentage. <b>percent ≈ 2 × (dBm + 100)</b>, which is 86% ≈ −57 dBm, 50% ≈ −75 dBm. A signal of about −67 dBm (≈ 66%) or stronger is recommended for video calls.</p></div>
 
   <h3>:ik-wifi: Simulator: selecting the channel (3 rounds)</h3>
@@ -953,7 +953,7 @@ code{color:var(--accent)}
   [{"q":"What bandwidth and channel does the laptop use?","o":["5 GHz, 36-kanal","2,4 GHz, 6-kanal","6 GHz, 1-kanal","Aniqlab bo‘lmaydi"],"a":0,"e":"The band is 5 GHz, channel 36."},
    {"q":"What generation of Wi-Fi are you using?","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
    {"q":"The signal is 86% -- how many dBm?","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
-   {"q":"How is network security?","o":["WPA2-Personal and CCMP (AES) encryption","Ochiq tarmoq","WEP","Shifrlash yo‘q"],"a":0,"e":"This is a list of the most commonly used commands."}]
+   {"q":"How is network security?","o":["WPA2-Personal and CCMP (AES) encryption","Ochiq tarmoq","WEP","Shifrlash yo‘q"],"a":0,"e":"Authentication: WPA2-Personal, Cipher: CCMP."}]
   </script></div>
 
   <div class="w-order" data-title="5 . The router is not connecting" data-desc="Follow the steps for troubleshooting Bluetooth headset problems from simple to complex."><script type="application/json">
