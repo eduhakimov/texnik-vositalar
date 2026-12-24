@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实验室工作17 . 安装和更新设备驱动器  使用现代技术</title>
-<meta name="description" content="新的打印机连接后无法打印. Windows更新时Wi-Fi丢失了. 在大多数情况下，原因是驱动程序. 今天你将使用设备管理器 （Device Manager）， Windows Update 的任意驱动程序和pnputil：通过硬件ID识别未知设备，驱动">
+<title>实验课 17. 安装和更新设备驱动程序 — 现代技术设备及其使用</title>
+<meta name="description" content="接上新打印机——不打印。Windows一更新——Wi‑Fi没了。这类情况大多“祸首”是驱动程序。今天你将使用设备管理器（Device Manager）、Windows Update中的可选驱动和pnputil：学会按Hardware ID识别未知设备，安装、更新、回退和卸载驱动，并在模拟器中“治好”…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ztv", "title": "安装和更新设备驱动程序", "lead": "新的打印机连接 无法打印. Windows更新  Wi-Fi 不存在. 在大多数情况下，这是错误的 <b>驱动程序</b>. 今天 ， 设备管理器 （Device Manager） 和可选的 Windows Update 驱动程序和 <code>在线电话</code> 通过硬件ID识别未知设备，安装驱动程序，更新，退出和删除，在模拟器上治疗黄色标记的6个设备.", "duration": "2 个学时（80 分钟）", "goals": ["打开设备控制器，你会看到黄色三角形，向下箭头和\"其他设备\"的标记.", "您可以根据错误代码 （Code 10， 22， 28， 43， 52） 来确定故障的原因", "您可以通过硬件ID （VEN/DEV，VID/PID） 来查找未知设备的制造商", "您可以自动安装驱动程序，通过Windows Update的可选更新和制造商包", "在更新问题后 ，您可以将驱动程序滚回并完全删除并重新安装", "在更改之前，您可以创建恢复点并使用pnputil和PowerShell检查结果"], "plan": ["安装和更新设备驱动程序"], "file": "17_Qurilma_drayverlarini_ornatish_va_yangilash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ztv", "title": "安装和更新设备驱动程序", "lead": "接上新打印机——不打印。Windows一更新——Wi‑Fi没了。这类情况大多“祸首”是<b>驱动程序</b>。今天你将使用设备管理器（Device Manager）、Windows Update中的可选驱动和<code>pnputil</code>：学会按Hardware ID识别未知设备，安装、更新、回退和卸载驱动，并在模拟器中“治好”6台带黄色标记的设备。", "duration": "2 个学时（80 分钟）", "goals": ["打开设备控制器，你会看到黄色三角形，向下箭头和\"其他设备\"的标记.", "您可以根据错误代码 （Code 10， 22， 28， 43， 52） 来确定故障的原因", "您可以通过硬件ID （VEN/DEV，VID/PID） 来查找未知设备的制造商", "您可以自动安装驱动程序，通过Windows Update的可选更新和制造商包", "在更新问题后 ，您可以将驱动程序滚回并完全删除并重新安装", "在更改之前，您可以创建恢复点并使用pnputil和PowerShell检查结果"], "plan": ["安装和更新设备驱动程序"], "file": "17_Qurilma_drayverlarini_ornatish_va_yangilash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术和使用</span></a>
-  <span class="crumb">/ 实验室工作 / 17号</span>
+  <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
+  <span class="crumb">/ 实验课 / 实验课 17</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,23 +631,23 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">实验室工作 · 最新技术</span>
+  <span class="kicker">实验课 · 现代技术设备</span>
   <h1>安装和更新设备驱动程序</h1>
-  <p class="lead">新的打印机连接 无法打印. Windows更新  Wi-Fi 不存在. 在大多数情况下，这是错误的 <b>驱动程序</b>. 今天 ， 设备管理器 （Device Manager） 和可选的 Windows Update 驱动程序和 <code>在线电话</code> 通过硬件ID识别未知设备，安装驱动程序，更新，退出和删除，在模拟器上治疗黄色标记的6个设备.</p>
+  <p class="lead">接上新打印机——不打印。Windows一更新——Wi‑Fi没了。这类情况大多“祸首”是<b>驱动程序</b>。今天你将使用设备管理器（Device Manager）、Windows Update中的可选驱动和<code>pnputil</code>：学会按Hardware ID识别未知设备，安装、更新、回退和卸载驱动，并在模拟器中“治好”6台带黄色标记的设备。</p>
   <div class="meta">
-    <span class="chip">：双册： <b>实验室工作</b></span>
-    <span class="chip">⏱ <b>2个学术小时 （80分钟）</b></span>
-    <span class="chip">： 小笔记本： <b>安装模拟器</b> · 测试驱动</span>
-    <span class="chip">黄色标记问题，代码答案</span>
+    <span class="chip">:ik-kitob: <b>实验课 17</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">:ik-noutbuk: <b>设备模拟器</b> · 试驾</span>
+    <span class="chip">⚡ 黄色标记是问题，代码是答案</span>
   </div>
   <div class="num">17</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>打开设备控制器，你会看到黄色三角形，向下箭头和"其他设备"的标记.</li><li>您可以根据错误代码 （Code 10， 22， 28， 43， 52） 来确定故障的原因</li><li>您可以通过硬件ID （VEN/DEV，VID/PID） 来查找未知设备的制造商</li><li>您可以自动安装驱动程序，通过Windows Update的可选更新和制造商包</li><li>在更新问题后 ，您可以将驱动程序滚回并完全删除并重新安装</li><li>在更改之前，您可以创建恢复点并使用pnputil和PowerShell检查结果</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>安装和更新设备驱动程序</li></ol></div></div><div class="pyto"><p>操作驱动器的黄金规则是： <b>首先是恢复点，然后是转换</b>. 仅从官方来源下载驱动程序：Windows Update，计算机或设备制造商的网站. 未知类型的Driver Booster软件 威胁源：二盾：</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>打开设备控制器，你会看到黄色三角形，向下箭头和"其他设备"的标记.</li><li>您可以根据错误代码 （Code 10， 22， 28， 43， 52） 来确定故障的原因</li><li>您可以通过硬件ID （VEN/DEV，VID/PID） 来查找未知设备的制造商</li><li>您可以自动安装驱动程序，通过Windows Update的可选更新和制造商包</li><li>在更新问题后 ，您可以将驱动程序滚回并完全删除并重新安装</li><li>在更改之前，您可以创建恢复点并使用pnputil和PowerShell检查结果</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>安装和更新设备驱动程序</li></ol></div></div><div class="pyto"><p>处理驱动的黄金法则：<b>先建还原点，再做更改</b>。驱动只从官方渠道获取：Windows Update、电脑或设备厂商的网站。“Driver Booster”之类的不明软件是风险源 :ik-qalqon:</p></div></section>
 <div class="hook"><b class="q">昨晚的Wi-Fi为什么今天没有？</b><p>晚上，笔记本电脑安装了更新并重新启动. 早晨任务没有Wi-Fi标志，设备控制器在适配器旁边的黄色三角形显示： <i>无法启动此设备. （代码10）</i>. 不需要惊慌失措地重新安装 Windows： 在驱动程序标签下 <b>恢复到原来的驱动程序</b> 今天，我们将学习哪个符号和在什么代码中使用.</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"Drayver (driver)","d":"操作系统与设备之间的\"翻译器\".通常是一个包含.inf， .sys和.cat文件的包."},
    {"t":"设备管理器（Device Manager）","d":"Windows’ning barcha qurilmalar, ularning holati va drayverlarini ko‘rsatuvchi vositasi: Win+X → Qurilmalar dispetcheri yoki devmgmt.msc."},
@@ -667,19 +667,19 @@ code{color:var(--accent)}
   <div class="grid c3">
     <div class="feature"><div class="ic">!</div><h4>黄色三角形</h4><p>设备有问题：缺少驱动程序，无法启动或错误. 在属性 → 通用标签中显示错误代码.</p></div>
     <div class="feature"><div class="ic">↓</div><h4>往下箭头</h4><p>设备是手动关闭的 （代码 22）. 这不是故障，而是某人关闭了它.</p></div>
-    <div class="feature"><div class="ic">?</div><h4>Boshqa qurilmalar</h4><p>Windows 识别了设备，但没有找到相应的驱动程序： 未知设备， PCI ... 控制器 （通常为 Code 28）.</p></div>
+    <div class="feature"><div class="ic">?</div><h4>其他设备</h4><p>Windows 识别了设备，但没有找到相应的驱动程序： 未知设备， PCI ... 控制器 （通常为 Code 28）.</p></div>
   </div>
   <div class="table-wrap"><div class="cap">表17.1 . 最常见的错误代码</div>
   <table><thead><tr><th>代码</th><th>Windows 消息 （简要）</th><th>可能的原因</th><th>第一个措施</th></tr></thead><tbody>
     <tr><td>1</td><td>设备没有正确配置</td><td>没有或不正确的驱动程序</td><td>更新驱动程序</td></tr>
     <tr><td>10</td><td>无法启动设备</td><td>不兼容或损坏的驱动程序，通常更新后</td><td>滚回或制造商驱动程序</td></tr>
-    <tr><td>22</td><td>Qurilma o‘chirilgan</td><td>手动删除</td><td>启动设备</td></tr>
+    <tr><td>22</td><td>设备已禁用</td><td>手动删除</td><td>启动设备</td></tr>
     <tr><td>28</td><td>没有安装的驱动程序</td><td>Windows 没有找到相容的驱动程序</td><td>硬件ID → 生产商驱动程序或可选更新</td></tr>
     <tr><td>43</td><td>由于报告了问题 ，安装已停止</td><td>通常是硬件：电缆，端口，电源;有时是驱动器.</td><td>另一个端口/电缆，然后重新安装</td></tr>
     <tr><td>45</td><td>设备目前没有连接</td><td>之前连接，现在没有 （arvoh设备）</td><td>显示 → 显示隐藏的设备;删除不需要的</td></tr>
     <tr><td>52</td><td>无法检查数字签名</td><td>未签名或已更改的驱动程序</td><td>删除驱动程序并安装官方签名的版本</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"一个向下射线装置，当然是有故障的.","a":false,"e":"箭头表示该设备是手动关闭的 （代码 22）. 只需写下就可以了."},
    {"s":"硬件ID中的 VEN_8086 表示设备是英特尔公司的.","a":true,"e":"8086是英特尔的PCI开发代码. 10DE是NVIDIA，1002是AMD，10EC是Realtek."},
    {"s":"按\"重置驱动器\"一直在启动.","a":false,"e":"如果前一个驱动程序存储在 Driver Store 中，则该驱动程序只会被激活. 在新安装的设备上它将以灰色显示."},
@@ -691,22 +691,22 @@ code{color:var(--accent)}
   <h2>安装和更新设备驱动程序</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-maqsad: 实验目的</h4><p>在Windows中分析设备状态; 识别不知名和有问题的设备的合适驱动程序，培养官方安装，更新，退化和删除技巧; 安全地执行 （与恢复点） 和记录更改.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-asbob: 设备与软件</h4><p>带有Windows 10/11的计算机 （管理员权限; 在实验室电脑上使用教师许可）; USB设备 （闪存卡，鼠标，网络摄像头或打印机）; 互联网. 工具：设备调度器 （<code>没有任何问题</code>）， Windows Update， 系统保护， PowerShell / 指令行 （管理员）.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: 设备与软件</h4><p>带有Windows 10/11的计算机 （管理员权限; 在实验室电脑上使用教师许可）; USB设备 （闪存卡，鼠标，网络摄像头或打印机）; 互联网. 工具：设备调度器 （<code>devmgmt.msc</code>）， Windows Update， 系统保护， PowerShell / 指令行 （管理员）.</p></div>
   </div>
   <div class="callout warn"><b>你必须小心.</b> 在真实计算机上，请勿切断网络适配器或磁盘控制器驱动程序. 您可能会失去互联网和系统加载. 使用USB设备 （闪存卡，鼠标，摄像头） 进行测试. 在下面的模拟器中练习复杂的情况.</div>
 
   <h3>样本任务 1. 安全储备：恢复点</h3>
   <ol class="steps">
-    <li><div class="st-title">打开系统保护</div><p><kbd>在Win</kbd>+<kbd>时间：</kbd> → <code>系统属性保护</code> （或创建Start → 恢复点）. 在"保护设置"列表中 ，请选择系统磁盘 （C：） 的保护 <b>已删除</b> 是; 如果是开放的 ， <b>设置 → 启用系统保护</b>.</p></li>
-    <li><div class="st-title">创建一个点</div><p><b>创建一个</b> → 名称： <code>实验室17 - 在驱动程序之前</code> → 在几秒钟内完成.如果驱动程序有问题，该窗口中的 <b>系统恢复</b> 您可以通过它回到过去.</p></li>
+    <li><div class="st-title">打开系统保护</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>SystemPropertiesProtection</code> （或创建Start → 恢复点）. 在"保护设置"列表中 ，请选择系统磁盘 （C：） 的保护 <b>已删除</b> 是; 如果是开放的 ， <b>设置 → 启用系统保护</b>.</p></li>
+    <li><div class="st-title">创建一个点</div><p><b>创建一个</b> → 名称： <code>Lab17 - drayverlardan oldin</code> → 在几秒钟内完成.如果驱动程序有问题，该窗口中的 <b>系统恢复</b> 您可以通过它回到过去.</p></li>
   </ol>
 
   <h3>模范任务 2 ，阅读设备指挥员</h3>
   <ol class="steps">
-    <li><div class="st-title">请打开</div><p><kbd>在Win</kbd>+<kbd>没有X</kbd> → <b>设备管理器</b> 或根据 <code>没有任何问题</code>如果有问题设备，会自动打开其类别.</p></li>
+    <li><div class="st-title">请打开</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <b>设备管理器</b> 或根据 <code>devmgmt.msc</code>如果有问题设备，会自动打开其类别.</p></li>
     <li><div class="st-title">隐藏的设备</div><p><b>查看 → 显示隐藏的设备</b>标有号的设备是以前连接过的，现在没有 （代码45）.旧电脑板，手机和打印机的价值表就在这里.</p></li>
     <li><div class="st-title">特性窗口</div><p>在设备上双击 <b>整体的</b> 状态和错误代码; <b>驱动程序</b> 供应商，日期，版本，数字签名所有者和按 （连接，倒退，删除，删除）; <b>详情 （Details）</b> → 从 隐私列表 <b>设备标识符 （硬件ID）</b>.</p></li>
-    <li><div class="st-title">阅读硬件标识</div><p><code>PCI\VEN_10EC&amp;DEV_8168</code> VEN_10EC （Realtek）， DEV_8168 （Realtek 的千兆以太网控制器家族）. <code>USB\VID_046D&amp;没有PID_...</code> VID_046D （Logitech）. 一旦你知道它的制造商 <b>从该公司或笔记本电脑制造商的网站</b> 你可能会发现：</p></li>
+    <li><div class="st-title">阅读硬件标识</div><p><code>PCI\VEN_10EC&amp;DEV_8168</code> VEN_10EC （Realtek）， DEV_8168 （Realtek 的千兆以太网控制器家族）. <code>USB\VID_046D&amp;PID_…</code> VID_046D （Logitech）. 一旦你知道它的制造商 <b>从该公司或笔记本电脑制造商的网站</b> 你可能会发现：</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">表17.2.常见的制造商代码 （VEN  PCI，VID  USB）</div>
   <table><thead><tr><th>代码</th><th>制造商</th><th>常见于何处</th></tr></thead><tbody>
@@ -745,7 +745,14 @@ code{color:var(--accent)}
     <li><div class="st-title">清洁重置</div><p>如果驱动程序受损： 右键 → <b>删除设备 （Uninstall device）</b> → 需要的 <b>尝试删除此设备驱动程序</b> 标记 → 从菜单中 <b>操作 → 扫描硬件更改</b>. Windows 将重新查找设备并安装驱动程序.</p></li>
     <li><div class="st-title">停止自动替换 （如果需要）</div><p>将重新安装 Windows Update 的下一个版本： <b>系统特性 → 硬件 → 安装设备的设置</b> 现在，我们可以通过在Google Chrome上自动下载驱动程序. 这只是一个临时措施，等待制造商修复的版本.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>在 PowerShell （管理员） 中对驱动程序进行审核</span></div><pre>PS&gt; Get-PnpDevice -PresentOnly 哪里对象状态 -ne 'OK' Select-Object Status， Class， FriendlyName， InstanceId # 有问题的设备列表 PS&gt; pnputil /enum-devices /problem # 有错误的设备 （Windows 10 2004+） PS&gt; pnputil /enum-drivers # 在驱动程序存储中的 oemNN.inf 包 PS&gt; pnputil /add-driver C：\Drivers\*.inf /subdirs /install PS 没有任何文件&gt; driverquery /v /fo table. more #已上传的驱动程序</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>在 PowerShell （管理员） 中对驱动程序进行审核</span></div><pre>PS&gt; Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK' |
+      Select-Object Status, Class, FriendlyName, InstanceId
+# muammoli qurilmalar ro‘yxati
+
+PS&gt; pnputil /enum-devices /problem          # xato kodli qurilmalar (Windows 10 2004+)
+PS&gt; pnputil /enum-drivers                   # Driver Store’dagi oemNN.inf paketlar
+PS&gt; pnputil /add-driver C:\Drivers\*.inf /subdirs /install
+PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div>
 
   <h3>实验室模拟器： 设备调度员 诊所</h3>
   <p>在此计算机上 <b>6个问题</b> 有 （其中一个被黄色标记为"隐藏"）. 选择设备，阅读其特性 （状态，驱动程序，硬件ID，注释） 并执行相应的操作. 如果不必要地对正在运行的设备进行操作，则将视为错误. <b>6/6 修正，错误数 ≤ 2</b>.</p>
@@ -768,7 +775,7 @@ code{color:var(--accent)}
       #a17-dm .a17-log{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface-2);font:.8rem/1.5 var(--f-mono);max-height:160px;overflow:auto}
       #a17-dm .a17-st{font:800 1.05rem var(--f-display);margin:8px 0 0}
     </style>
-    <h4 style="margin-top:0">：二次配置： 设备管理器  DESKTOP- LAB17</h4>
+    <h4 style="margin-top:0">:ik-sozlama: 设备管理器 — DESKTOP-LAB17</h4>
     <div class="a17-g">
       <div class="a17-tree" id="a17-tree"></div>
       <div>
@@ -801,7 +808,7 @@ code{color:var(--accent)}
       {c:'Tarmoq adapterlari',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'无法启动此设备. （代码 10）',prov:'Intel',date:'kecha o‘rnatilgan',ver:'最新版本 （Windows 更新）',sig:'微软Windows硬件兼容性编辑器',hw:'PCI\\VEN_8086&DEV_…',note:'昨晚通过Windows Update安装了一个新的驱动程序. Wi-Fi一直正常运行. 启用了"重置至旧驱动程序".',fix:['rb'],why:'恢复到原始驱动程序 Wi-Fi 重建. 请记录并等待制造商修复的版本.'},
       {c:'Tarmoq adapterlari',n:'Realtek PCIe GbE Family Controller',s:'ok'},
       {c:'Bluetooth',n:'一般的蓝牙适配器',s:'w',bad:1,code:'52',st:'Windows 无法验证此设备所需的驱动程序的数字签名. （代码 52）',prov:'noma’lum',date:'—',ver:'1.0.0.1',sig:'没有数字签名',hw:'USB\\VID_8087&PID_…',note:'用户通过论坛链接下载安装驱动程序. VID_8087  英特尔USB设备代码',fix:['un'],why:'删除未签名的驱动程序，安装正式签名的驱动器 Bluetooth 正在运行.'},
-      {c:'Boshqa qurilmalar',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'此设备没有安装的驱动程序. （代码 28）',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'Windows qayta o‘rnatilgandan keyin paydo bo‘lgan. VEN_8086 — Intel; bu ko‘pincha chipset tarkibidagi boshqaruv interfeysi. Avtomatik qidirish «drayver topilmadi» degan.',fix:['oem','wu'],why:'安装了笔记本电脑厂商的芯片组/管理界面驱动器 设备已转到相关类别.'},
+      {c:'其他设备',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'此设备没有安装的驱动程序. （代码 28）',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'Windows qayta o‘rnatilgandan keyin paydo bo‘lgan. VEN_8086 — Intel; bu ko‘pincha chipset tarkibidagi boshqaruv interfeysi. Avtomatik qidirish «drayver topilmadi» degan.',fix:['oem','wu'],why:'安装了笔记本电脑厂商的芯片组/管理界面驱动器 设备已转到相关类别.'},
       {c:'USB kontrollerlari',n:'Unknown USB Device (Device Descriptor Request Failed)',s:'w',bad:1,code:'43',st:'Windows 已停止此设备，因为它报告了一个问题. （代码 43）',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',note:'外部磁盘连接到前面板上的端口. 电缆曲了. 该设备还没有完成自我介绍 （描述器）.',fix:['phy'],why:'磁盘通过新电缆连接到后台端口 外部磁盘被检测出来.'},
       {c:'USB kontrollerlari',n:'USB Root Hub (USB 3.0)',s:'ok'}
     ]; }
@@ -891,7 +898,7 @@ code{color:var(--accent)}
   <ul class="checklist">
     <li data-pts="2">创建了一个恢复点 （屏幕截图名称和日期）</li>
     <li data-pts="2">设备控制器：屏幕截图显示所有类别，隐藏的设备</li>
-    <li data-pts="2">在 PowerShell 中： <code>Get-PnpDevice -PresentOnly 在Where-Object 状态 -ne 中表示OK</code> 结果 （即便是空的）</li>
+    <li data-pts="2">在 PowerShell 中： <code>Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK'</code> 结果 （即便是空的）</li>
     <li data-pts="2">3 个设备的表格：名称，硬件 ID，制造商 （根据 VEN/VID），驱动程序版本和日期</li>
     <li data-pts="2">Windows Update → 选项更新页面的截图和需要哪些版本的结论</li>
   </ul>
@@ -910,7 +917,7 @@ code{color:var(--accent)}
   </script></div>
   <p><b>报告内容</b> 文件： <code>Lab17_Familiya_Guruh.pdf</code>. 组成：</p>
   <ul class="checklist">
-    <li data-pts="1">标题，计算机和操作系统信息 （Windows版本： <code>没有 winver</code>)</li>
+    <li data-pts="1">标题，计算机和操作系统信息 （Windows版本： <code>winver</code>)</li>
     <li data-pts="2">设备状态表：名称，类别，状态/代码，硬件ID，驱动程序版本和日期</li>
     <li data-pts="2">模拟器日志： 6种情况的标记 → 代码 → 原因 → 结果</li>
     <li data-pts="2">在真实计算机上执行操作的截图 （恢复点，驱动程序标签，可选更新，PowerShell）</li>
@@ -946,11 +953,11 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"如何快速打开设备控制器？","o":["Win+X → Qurilmalar dispetcheri yoki devmgmt.msc","Ctrl+Alt+Del → 锁定","Win+L","Win+D"],"a":0,"e":"Win+X menyusi yoki Win+R oynasiga devmgmt.msc."},
    {"q":"在Windows更新后，Wi-Fi无法在Code 10上运行. 如何解决？","o":["恢复到以前的驱动程序","重新安装 Windows","关闭设备","Routerni almashtirish"],"a":0,"e":"更新后出现的问题，回滚是最快和安全的解决方案."},
    {"q":"在Windows 11中，哪里有可选的驱动程序更新？","o":["Windows Update → 附加设置 → 可选更新","控制面板 → 字体","任务管理 → 启动","Explorer → Ko‘rinish"],"a":0,"e":"驱动程序更新在此处手动选择."},
-   {"q":"什么是52号码？","o":["无法检查驱动器数字签名","Qurilma o‘chirilgan","Qurilma ulanmagan","驱动程序非常新"],"a":0,"e":"没有签名或修改过的驱动程序包."},
+   {"q":"什么是52号码？","o":["无法检查驱动器数字签名","设备已禁用","Qurilma ulanmagan","驱动程序非常新"],"a":0,"e":"没有签名或修改过的驱动程序包."},
    {"q":"在 Driver Store 中列出安装的驱动程序包？","o":["pnputil /enum-drivers","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"pnputil /enum-drivers — oemNN.inf paketlarini ko‘rsatadi."}]
   </script></div>
 </section>
@@ -1005,8 +1012,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="16_Mobil_qurilmalarni_kompyuter_va_boshqa_texnik_vositalarga_ula.html"><small>← 上一个课</small><b>实验室工作16 . 将移动设备连接到计算机和其他技术</b></a><a class="next" href="18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><small>下一个课 →</small><b>实验室工作18 ，技术工具诊断和故障检测</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 根据"现代化技术和使用科学计划 （ZTVF2606） " <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">： 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="16_Mobil_qurilmalarni_kompyuter_va_boshqa_texnik_vositalarga_ula.html"><small>← 上一课</small><b>实验课 16. 将移动设备连接到计算机和其他技术设备</b></a><a class="next" href="18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><small>下一课 →</small><b>实验课 18. 诊断技术设备并识别故障</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《现代技术设备及其使用》课程大纲（ZTVF2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

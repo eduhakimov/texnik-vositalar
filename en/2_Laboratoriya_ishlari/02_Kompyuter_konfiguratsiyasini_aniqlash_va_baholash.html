@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab work 2. Determining and Evaluating the Computer Configuration — Modern Technical Devices and Their Use</title>
-<meta name="description" content="In Lab 1 you read individual device parameters. Today — a full diagnostic “test drive”: you determine the computer configuration with Windows’ built-in tools msinfo32, dxdiag, systeminfo and tpm.msc, export the reports to files, then compare the configuration with the requirements of a specific task (office…">
+<meta name="description" content="In lab 1 you read individual parameters of a device. Today is a full diagnostic “test drive”: you will determine the computer's configuration with the built-in Windows tools msinfo32, dxdiag, systeminfo and tpm.msc, export the reports to a file, then compare the configuration with the requirements…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "laboratoriya", "num": 2, "prog": "ztv", "title": "Determining and Evaluating the Computer Configuration", "lead": "1-laboratoriyada qurilmaning alohida parametrlarini o‘qidingiz. Bugun — <b>to‘liq diagnostik «test-drayv»</b>: kompyuter konfiguratsiyasini Windows’ning ichki vositalari <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> va <code>tpm.msc</code> bilan aniqlaysiz, hisobotlarni faylga eksport qilasiz, keyin esa konfiguratsiyani aniq vazifa (ofis, dasturlash, video montaj, 3D) talablari bilan solishtirib, <b>tor joyni</b> (bottleneck) topasiz va eng foydali yangilashni tanlaysiz.", "duration": "2 academic hours (80 minutes)", "goals": ["msinfo32, dxdiag, systeminfo va tpm.msc vositalarini ochib, ulardan kerakli ma’lumotni topa olasiz", "you can export system reports (.txt) and attach them to your report", "you can interpret “hidden” parameters such as BIOS mode, Secure Boot, TPM and system type", "you can tell dedicated and shared video memory apart", "you can identify the configuration’s bottleneck from the load in Task Manager", "you can compare a configuration with the task requirements and give a reasoned upgrade recommendation"], "plan": ["Determining and Evaluating the Computer Configuration"], "file": "02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "laboratoriya", "num": 2, "prog": "ztv", "title": "Determining and Evaluating the Computer Configuration", "lead": "In lab 1 you read individual parameters of a device. Today is a <b>full diagnostic “test drive”</b>: you will determine the computer's configuration with the built-in Windows tools <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> and <code>tpm.msc</code>, export the reports to a file, then compare the configuration with the requirements of a specific task (office, programming, video editing, 3D), find the <b>bottleneck</b> and choose the most useful upgrade.", "duration": "2 academic hours (80 minutes)", "goals": ["can open msinfo32, dxdiag, systeminfo and tpm.msc and find the information you need in them", "you can export system reports (.txt) and attach them to your report", "you can interpret “hidden” parameters such as BIOS mode, Secure Boot, TPM and system type", "you can tell dedicated and shared video memory apart", "you can identify the configuration’s bottleneck from the load in Task Manager", "you can compare a configuration with the task requirements and give a reasoned upgrade recommendation"], "plan": ["Determining and Evaluating the Computer Configuration"], "file": "02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lab work · Modern Technical Devices</span>
+  <span class="kicker">Lab work · Modern technical devices</span>
   <h1>Determining and Evaluating the Computer Configuration</h1>
-  <p class="lead">1-laboratoriyada qurilmaning alohida parametrlarini o‘qidingiz. Bugun — <b>to‘liq diagnostik «test-drayv»</b>: kompyuter konfiguratsiyasini Windows’ning ichki vositalari <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> va <code>tpm.msc</code> bilan aniqlaysiz, hisobotlarni faylga eksport qilasiz, keyin esa konfiguratsiyani aniq vazifa (ofis, dasturlash, video montaj, 3D) talablari bilan solishtirib, <b>tor joyni</b> (bottleneck) topasiz va eng foydali yangilashni tanlaysiz.</p>
+  <p class="lead">In lab 1 you read individual parameters of a device. Today is a <b>full diagnostic “test drive”</b>: you will determine the computer's configuration with the built-in Windows tools <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> and <code>tpm.msc</code>, export the reports to a file, then compare the configuration with the requirements of a specific task (office, programming, video editing, 3D), find the <b>bottleneck</b> and choose the most useful upgrade.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lab work 2</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-noutbuk: <b>Device simulators</b> · test drive</span>
-    <span class="chip">⚡ Find the bottleneck — upgrade the right thing</span>
+    <span class="chip">⚡ Find the bottleneck, upgrade right</span>
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>msinfo32, dxdiag, systeminfo va tpm.msc vositalarini ochib, ulardan kerakli ma’lumotni topa olasiz</li><li>you can export system reports (.txt) and attach them to your report</li><li>you can interpret “hidden” parameters such as BIOS mode, Secure Boot, TPM and system type</li><li>you can tell dedicated and shared video memory apart</li><li>you can identify the configuration’s bottleneck from the load in Task Manager</li><li>you can compare a configuration with the task requirements and give a reasoned upgrade recommendation</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Determining and Evaluating the Computer Configuration</li></ol></div></div><div class="pyto"><p>The golden rule of evaluation: <b>there is no such thing as a “good computer” — there is a computer that is good for a specific task</b>. A machine that is excellent for the office will “choke” on 4K editing. So always write down the <b>task</b> first, then compare the numbers.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>can open msinfo32, dxdiag, systeminfo and tpm.msc and find the information you need in them</li><li>you can export system reports (.txt) and attach them to your report</li><li>you can interpret “hidden” parameters such as BIOS mode, Secure Boot, TPM and system type</li><li>you can tell dedicated and shared video memory apart</li><li>you can identify the configuration’s bottleneck from the load in Task Manager</li><li>you can compare a configuration with the task requirements and give a reasoned upgrade recommendation</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Determining and Evaluating the Computer Configuration</li></ol></div></div><div class="pyto"><p>The golden rule of evaluation: <b>there is no such thing as a “good computer” — there is a computer that is good for a specific task</b>. A machine that is excellent for the office will “choke” on 4K editing. So always write down the <b>task</b> first, then compare the numbers.</p></div></section>
 <div class="hook"><b class="q">The computer is slow: do you need a new processor, or something else?</b><p>An acquaintance at a design studio complains: “Video export in Premiere takes an hour, and Chrome takes a minute to open. Should I buy a new processor?” You open Task Manager: the processor is 18% busy, while the disk is at 100%. A new processor would be money thrown to the wind here — the old HDD is to blame. Today you will become that kind of “diagnostician”: you will record the full configuration and show with evidence which component is holding the system back.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -662,8 +662,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>One tool is not enough to determine a configuration: each one looks from its own “angle”. The table below is today’s lab “toolbox”.</p>
   <div class="table-wrap"><div class="cap">Table 2.1. Windows diagnostic tools</div>
   <table><thead><tr><th>Tool</th><th>How to open</th><th>What it shows</th><th>Export</th></tr></thead><tbody>
@@ -671,7 +671,7 @@ code{color:var(--accent)}
     <tr><td>DirectX Diagnostic Tool</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code></td><td>DirectX version, video adapter, VRAM, current display mode, driver, sound and input devices</td><td>“Save All Information…” (DxDiag.txt)</td></tr>
     <tr><td>systeminfo</td><td>cmd → <code>systeminfo</code></td><td>OS install date, last boot time, RAM, installed updates, network adapters</td><td><code>systeminfo &gt; tizim.txt</code></td></tr>
     <tr><td>TPM Management</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>tpm.msc</code></td><td>Whether a TPM is present, its status and specification version (1.2 / 2.0)</td><td>screenshot</td></tr>
-    <tr><td>Vazifalar dispetcheri</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td><b>real-time load</b> of components (%), processes</td><td>screenshot</td></tr>
+    <tr><td>Task Manager</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td><b>real-time load</b> of components (%), processes</td><td>screenshot</td></tr>
     <tr><td>Device Manager</td><td><kbd>Win</kbd>+<kbd>X</kbd> → Device Manager</td><td>all devices and their status, drivers</td><td>—</td></tr>
   </tbody></table></div>
   <div class="callout def"><span class="ct">Evaluating a configuration</span><p>Evaluation means comparing the configuration parameters with the <b>requirements of a specific task</b> and drawing a conclusion for each component: “insufficient”, “minimum”, “recommended level” or “excess reserve”. The component at the lowest level is the system’s bottleneck; the upgrade starts exactly with it.</p></div>
@@ -709,14 +709,14 @@ code{color:var(--accent)}
     <li><div class="st-title">Open</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>msinfo32</code> → Enter. Or search for “System Information” in the Start menu. It may take 5–10 seconds to open — do not close the window.</p></li>
     <li><div class="st-title">System Summary</div><p>The topmost item in the left pane. Write down: <b>OS Name</b> (edition), <b>Version</b> (build), <b>System Manufacturer / Model</b>, <b>System Type</b> (x64-based PC), <b>Processor</b> (name, frequency, “Core(s)” and “Logical Processor(s)”), <b>BIOS Version/Date</b>, <b>BIOS Mode</b> (UEFI/Legacy), <b>Secure Boot State</b>, <b>Installed Physical Memory (RAM)</b>, <b>Total / Available Physical Memory</b>.</p></li>
     <li><div class="st-title">Components</div><p><span class="menu">Components → Display</span> — the video adapter name and driver; <span class="menu">Components → Storage → Disks</span> — the disk model and size (also in bytes). The <span class="menu">Problem Devices</span> item should be empty — if it is not, write it down in the report.</p></li>
-    <li><div class="st-title">Export it</div><p><span class="menu">File → Export</span> → file name: <code>Surname_LAB-PC-14_msinfo.txt</code> → Save. The whole report is written to a single text file (it may be several MB).</p></li>
+    <li><div class="st-title">Export it</div><p><span class="menu">File → Export</span> → file name: <code>Familiya_LAB-PC-14_msinfo.txt</code> → Save. The whole report is written to a single text file (it may be several MB).</p></li>
   </ol>
 
   <h3>Step 2. dxdiag, systeminfo and TPM</h3>
   <ol class="steps">
     <li><div class="st-title">Run dxdiag</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code>. If it asks for the first time whether to check the digital signature of drivers — “Yes”. Wait until the green indicator at the bottom stops.</p></li>
     <li><div class="st-title">Read the tabs</div><p><b>System</b>: processor, memory, page file, <b>DirectX Version</b>. <b>Display</b> (a laptop may have two — integrated and discrete): <b>Name</b>, <b>Display Memory</b>, <b>Dedicated Memory</b>, <b>Shared Memory</b>, <b>Current Display Mode</b>, <b>Driver Model</b> (WDDM), <b>Feature Levels</b>. <b>Sound</b> and <b>Input</b> — sound and input devices. The “Notes” field at the bottom lists problems (“No problems found” is good).</p></li>
-    <li><div class="st-title">Save it</div><p>“Save All Information…” → <code>Surname_LAB-PC-14_dxdiag.txt</code>.</p></li>
+    <li><div class="st-title">Save it</div><p>“Save All Information…” → <code>Familiya_LAB-PC-14_dxdiag.txt</code>.</p></li>
     <li><div class="st-title">systeminfo</div><p>Open cmd and type <code>systeminfo</code>. Especially useful lines: <b>Original Install Date</b> (when the OS was installed), <b>System Boot Time</b> (last boot), <b>Total Physical Memory</b>, <b>Hotfix(s)</b>. To write it to a file: <code>systeminfo &gt; tizim.txt</code>.</p></li>
     <li><div class="st-title">TPM status</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>tpm.msc</code>. “Status: The TPM is ready for use” and “Specification Version: 2.0” below — the Windows 11 requirement is met. “Compatible TPM cannot be found” — there is no TPM or it is disabled in UEFI.</p></li>
   </ol>
@@ -819,7 +819,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   <div class="table-wrap"><div class="cap">Table 2.2. Diagnosis by load signs</div>
   <table><thead><tr><th>Sign (Task Manager)</th><th>Diagnosis</th><th>Usual remedy</th></tr></thead><tbody>
     <tr><td>Disk “Active time” 100%, CPU low; disk type HDD</td><td>disk bottleneck</td><td>Switch to an SSD — the most noticeable upgrade</td></tr>
-    <tr><td>Memory 90%+, disk busy too (paging)</td><td>RAM yetmaydi</td><td>Add RAM (check whether there is a free slot)</td></tr>
+    <tr><td>Memory 90%+, disk busy too (paging)</td><td>Not enough RAM</td><td>Add RAM (check whether there is a free slot)</td></tr>
     <tr><td>CPU at 100% for a long time, the rest low</td><td>processor bottleneck</td><td>a processor with more cores, or optimize the task</td></tr>
     <tr><td>GPU 100% (gaming, rendering), CPU moderate</td><td>video adapter bottleneck</td><td>a more powerful GPU, or lower the graphics settings</td></tr>
     <tr><td>Everything low, but it is slow</td><td>a network, driver or overheating problem</td><td>Diagnostics in Labs 13–18</td></tr>
@@ -939,12 +939,12 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   </ul>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">7 tasks, easy → hard. The 8 questions on the mock-up and the 3 orders in the evaluator also count toward this list.</p>
 
   <div class="w-match" data-title="1. Which tool has the information?" data-desc="Match each piece of information with the tool that shows it fastest."><script type="application/json">
-  [["BIOS mode and Secure Boot state","msinfo32 → System Summary"],["DirectX version and the video adapter’s dedicated memory","dxdiag"],["Windows install date and last boot time","systeminfo"],["TPM specification version","tpm.msc"],["Current load of components (%)","Vazifalar dispetcheri"],["Which process is writing to the disk","resmon (Resource Monitor)"]]
+  [["BIOS mode and Secure Boot state","msinfo32 → System Summary"],["DirectX version and the video adapter’s dedicated memory","dxdiag"],["Windows install date and last boot time","systeminfo"],["TPM specification version","tpm.msc"],["Current load of components (%)","Task Manager"],["Which process is writing to the disk","resmon (Resource Monitor)"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Make the diagnosis" data-desc="Identify the bottleneck from the load signs."><script type="application/json">
@@ -952,7 +952,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
    {"q":"30 tabs in Chrome: RAM 96%, disk active, CPU 40%. The bottleneck?","o":["RAM","Protsessor","Videokarta","Wi-Fi"],"a":0,"e":"Memory has run out — Windows writes to the paging file, so the disk is busy too."},
    {"q":"In a 3D game GPU 99%, CPU 45%. FPS is low. What should you do?","o":["Lower the graphics settings or get a more powerful GPU","Protsessorni almashtirish","Increase RAM to 64 GB","Defragmenting the disk"],"a":0,"e":"The GPU is the bottleneck — reduce the load on it or strengthen the GPU."},
    {"q":"All indicators are low (CPU 10%, RAM 40%, disk 5%), but a file opens slowly from the server. The likely cause?","o":["Tarmoq","Protsessor","RAM","Monitor"],"a":0,"e":"The computer’s resources are idle — the problem is outside: the network or the server."},
-   {"q":"Noutbuk 2 daqiqa tez ishlab, keyin keskin sekinlashadi; CPU chastotasi pasayib ketadi. Sabab?","o":["Overheating (throttling) — check the cooling system","RAM yetmaydi","No space on the disk","Windows litsenziyasi"],"a":0,"e":"The processor overheats and lowers its frequency to protect itself. Prevention — in Lab 19."}]
+   {"q":"Noutbuk 2 daqiqa tez ishlab, keyin keskin sekinlashadi; CPU chastotasi pasayib ketadi. Sabab?","o":["Overheating (throttling) — check the cooling system","Not enough RAM","No space on the disk","Windows litsenziyasi"],"a":0,"e":"The processor overheats and lowers its frequency to protect itself. Prevention — in Lab 19."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. VRAM from DxDiag.txt" data-desc="A line copied from DxDiag.txt is entered, for example “Dedicated Memory: 4058 MB”. Convert MB to GB (1 GB = 1024 MB) and print “VRAM: X GB” (to 1 decimal place). On the second line: if it is less than 1 GB — “Tur: o‘rnatilgan grafika”, otherwise — “Tur: diskret videokarta” (these two output lines stay in Uzbek; in English: “Type: integrated graphics” / “Type: discrete graphics card”)." data-stdin="Dedicated Memory: 4058 MB">
@@ -972,7 +972,7 @@ else:
     print("Tur: diskret videokarta")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. Is the RAM enough?" data-desc="Two lines: installed RAM (GB) and the highest memory in use during the load test (GB, may be fractional). Print the usage percentage rounded to a whole number as “Bandlik: X%” (output stays in Uzbek; “Bandlik” = “Usage”). Then: under 70% — “RAM: yetarli” (sufficient), 70–90% (both included) — “RAM: chegarada” (borderline), over 90% — “RAM: yetarli emas, qo‘shish kerak” (insufficient, add more)." data-stdin="8\n7.6">
+  <div class="w-py" id="py-2" data-title="4. Is the RAM enough?" data-desc="Two lines: the installed RAM (GB) and the peak memory in use during the load test (GB, may be fractional). Print the usage percentage rounded to an integer (round) as «Bandlik: X%». Then: below 70% — «RAM: yetarli», 70–90% (both inclusive) — «RAM: chegarada», above 90% — «RAM: yetarli emas, qo‘shish kerak»." data-stdin="8\n7.6">
   <script type="text/plain" class="kod">
 jami = float(input())
 band = float(input())
@@ -1152,7 +1152,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html"><small>← Previous lesson</small><b>Lab work 1. Determining the Technical Parameters of Modern Technical Devices</b></a><a class="next" href="03_Periferik_qurilmalarni_ulash_va_sozlash.html"><small>Next lesson →</small><b>Lab work 3. Connecting and Configuring Peripheral Devices</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · based on the course syllabus “Modern Technical Devices and Their Use” (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Modern Technical Devices and Their Use” course syllabus (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

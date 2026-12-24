@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>实验课 2. 确定并评估计算机配置 — 现代技术设备及其使用</title>
-<meta name="description" content="在实验课1中，你读取了设备的各项单独参数。今天是一次完整的诊断“试驾”：你将用Windows内置工具msinfo32、dxdiag、systeminfo和tpm.msc确定计算机配置，把报告导出为文件，然后将配置与具体任务（办公……">
+<meta name="description" content="在实验课1中你读取了设备的个别参数。今天是一次完整的诊断“试驾”：用Windows内置工具msinfo32、dxdiag、systeminfo和tpm.msc查明电脑配置，将报告导出为文件，再把配置与具体任务（办公、编程、视频剪辑、3D）的要求进行比较，找出瓶颈（bottleneck），选出最有用的…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "laboratoriya", "num": 2, "prog": "ztv", "title": "确定并评估计算机配置", "lead": "1-laboratoriyada qurilmaning alohida parametrlarini o‘qidingiz. Bugun — <b>to‘liq diagnostik «test-drayv»</b>: kompyuter konfiguratsiyasini Windows’ning ichki vositalari <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> va <code>tpm.msc</code> bilan aniqlaysiz, hisobotlarni faylga eksport qilasiz, keyin esa konfiguratsiyani aniq vazifa (ofis, dasturlash, video montaj, 3D) talablari bilan solishtirib, <b>tor joyni</b> (bottleneck) topasiz va eng foydali yangilashni tanlaysiz.", "duration": "2 个学时（80 分钟）", "goals": ["msinfo32, dxdiag, systeminfo va tpm.msc vositalarini ochib, ulardan kerakli ma’lumotni topa olasiz", "你能导出系统报告（.txt）并附在实验报告中", "你能解释BIOS模式、Secure Boot、TPM和系统类型等“隐藏”参数", "你能区分显示适配器的专用显存和共享显存", "你能根据Task Manager中的负载找出配置的瓶颈", "你能将配置与任务要求对比，并给出有依据的升级建议"], "plan": ["确定并评估计算机配置"], "file": "02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "laboratoriya", "num": 2, "prog": "ztv", "title": "确定并评估计算机配置", "lead": "在实验课1中你读取了设备的个别参数。今天是一次<b>完整的诊断“试驾”</b>：用Windows内置工具<code>msinfo32</code>、<code>dxdiag</code>、<code>systeminfo</code>和<code>tpm.msc</code>查明电脑配置，将报告导出为文件，再把配置与具体任务（办公、编程、视频剪辑、3D）的要求进行比较，找出<b>瓶颈</b>（bottleneck），选出最有用的升级方案。", "duration": "2 个学时（80 分钟）", "goals": ["能打开msinfo32、dxdiag、systeminfo和tpm.msc并从中找到所需信息", "你能导出系统报告（.txt）并附在实验报告中", "你能解释BIOS模式、Secure Boot、TPM和系统类型等“隐藏”参数", "你能区分显示适配器的专用显存和共享显存", "你能根据Task Manager中的负载找出配置的瓶颈", "你能将配置与任务要求对比，并给出有依据的升级建议"], "plan": ["确定并评估计算机配置"], "file": "02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
-  <span class="crumb">/ 实验课 / 实验课2</span>
+  <span class="crumb">/ 实验课 / 实验课 2</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -633,16 +633,16 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">实验课 · 现代技术设备</span>
   <h1>确定并评估计算机配置</h1>
-  <p class="lead">1-laboratoriyada qurilmaning alohida parametrlarini o‘qidingiz. Bugun — <b>to‘liq diagnostik «test-drayv»</b>: kompyuter konfiguratsiyasini Windows’ning ichki vositalari <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> va <code>tpm.msc</code> bilan aniqlaysiz, hisobotlarni faylga eksport qilasiz, keyin esa konfiguratsiyani aniq vazifa (ofis, dasturlash, video montaj, 3D) talablari bilan solishtirib, <b>tor joyni</b> (bottleneck) topasiz va eng foydali yangilashni tanlaysiz.</p>
+  <p class="lead">在实验课1中你读取了设备的个别参数。今天是一次<b>完整的诊断“试驾”</b>：用Windows内置工具<code>msinfo32</code>、<code>dxdiag</code>、<code>systeminfo</code>和<code>tpm.msc</code>查明电脑配置，将报告导出为文件，再把配置与具体任务（办公、编程、视频剪辑、3D）的要求进行比较，找出<b>瓶颈</b>（bottleneck），选出最有用的升级方案。</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>实验课2</b></span>
-    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">:ik-kitob: <b>实验课 2</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-noutbuk: <b>设备模拟器</b> · 试驾</span>
-    <span class="chip">⚡ 找出瓶颈 — 升级对的部件</span>
+    <span class="chip">⚡ 找到瓶颈，正确升级</span>
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>msinfo32, dxdiag, systeminfo va tpm.msc vositalarini ochib, ulardan kerakli ma’lumotni topa olasiz</li><li>你能导出系统报告（.txt）并附在实验报告中</li><li>你能解释BIOS模式、Secure Boot、TPM和系统类型等“隐藏”参数</li><li>你能区分显示适配器的专用显存和共享显存</li><li>你能根据Task Manager中的负载找出配置的瓶颈</li><li>你能将配置与任务要求对比，并给出有依据的升级建议</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>确定并评估计算机配置</li></ol></div></div><div class="pyto"><p>评估的黄金法则：<b>世上没有“好电脑”，只有适合某项具体任务的好电脑</b>。适合办公的机器，在4K剪辑时会“喘不过气”。所以请始终先写下<b>任务</b>，再对比数字。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能打开msinfo32、dxdiag、systeminfo和tpm.msc并从中找到所需信息</li><li>你能导出系统报告（.txt）并附在实验报告中</li><li>你能解释BIOS模式、Secure Boot、TPM和系统类型等“隐藏”参数</li><li>你能区分显示适配器的专用显存和共享显存</li><li>你能根据Task Manager中的负载找出配置的瓶颈</li><li>你能将配置与任务要求对比，并给出有依据的升级建议</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>确定并评估计算机配置</li></ol></div></div><div class="pyto"><p>评估的黄金法则：<b>世上没有“好电脑”，只有适合某项具体任务的好电脑</b>。适合办公的机器，在4K剪辑时会“喘不过气”。所以请始终先写下<b>任务</b>，再对比数字。</p></div></section>
 <div class="hook"><b class="q">电脑很慢：需要换新处理器，还是别的？</b><p>设计工作室的熟人抱怨：“在Premiere里导出视频要一个小时，打开Chrome要一分钟。换个新处理器行不行？”你打开Task Manager：处理器占用18%，而磁盘是100%。在这里换新处理器就是白白浪费钱——罪魁祸首是老旧的HDD。今天你就要成为这样的“诊断师”：完整记录配置，并用证据说明是哪个部件拖住了系统。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -671,11 +671,11 @@ code{color:var(--accent)}
     <tr><td>DirectX诊断工具</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code></td><td>DirectX版本、显示适配器、VRAM、当前显示模式、驱动程序、声音和输入设备</td><td>“Save All Information…” (DxDiag.txt)</td></tr>
     <tr><td>systeminfo</td><td>cmd → <code>systeminfo</code></td><td>操作系统安装日期、上次启动时间、内存、已安装的更新、网卡</td><td><code>systeminfo &gt; tizim.txt</code></td></tr>
     <tr><td>TPM管理</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>tpm.msc</code></td><td>是否有TPM、其状态和规范版本（1.2 / 2.0）</td><td>屏幕截图</td></tr>
-    <tr><td>Vazifalar dispetcheri</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td>各部件的<b>实时负载</b>（%）、进程</td><td>屏幕截图</td></tr>
+    <tr><td>任务管理器</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td>各部件的<b>实时负载</b>（%）、进程</td><td>屏幕截图</td></tr>
     <tr><td>Device Manager</td><td><kbd>Win</kbd>+<kbd>X</kbd> → Device Manager</td><td>所有设备及其状态、驱动程序</td><td>—</td></tr>
   </tbody></table></div>
   <div class="callout def"><span class="ct">评估配置</span><p>评估就是将配置参数与<b>具体任务的要求</b>对比，并对每个部件得出结论：“不足”、“最低”、“推荐水平”或“冗余”。水平最低的部件就是系统的瓶颈；升级正是从它开始。</p></div>
-  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"msinfo32的数据可以保存为文本文件。","a":true,"e":"Fayl → Eksport; natija — oddiy .txt fayl."},
    {"s":"dxdiag中的“Display Memory”始终指显卡自带的内存。","a":false,"e":"Display Memory = ajratilgan + umumiy xotira yig‘indisi. Videokartaning o‘z xotirasi — «Dedicated Memory»."},
    {"s":"如果Task Manager中磁盘100%而处理器15%，则瓶颈是磁盘。","a":true,"e":"处理器在等活干，而磁盘忙不过来。"},
@@ -709,14 +709,14 @@ code{color:var(--accent)}
     <li><div class="st-title">请打开</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>msinfo32</code> → Enter。或在“开始”菜单中搜索“System Information”。打开可能需要5–10秒——不要关闭窗口。</p></li>
     <li><div class="st-title">System Summary</div><p>左侧窗格最上面的一项。请记下：<b>OS Name</b>（版本）、<b>Version</b>（构建号）、<b>System Manufacturer / Model</b>、<b>System Type</b>（x64-based PC）、<b>Processor</b>（名称、频率、“Core(s)”和“Logical Processor(s)”）、<b>BIOS Version/Date</b>、<b>BIOS Mode</b>（UEFI/Legacy）、<b>Secure Boot State</b>、<b>Installed Physical Memory (RAM)</b>、<b>Total / Available Physical Memory</b>。</p></li>
     <li><div class="st-title">部件 (Components)</div><p><span class="menu">Components → Display</span> — 显示适配器名称和驱动程序；<span class="menu">Components → Storage → Disks</span> — 磁盘型号和容量（也有以字节表示的）。<span class="menu">Problem Devices</span>一项应当为空——否则请记入报告。</p></li>
-    <li><div class="st-title">导出</div><p><span class="menu">File → Export</span> → 文件名：<code>Xingshi_LAB-PC-14_msinfo.txt</code> → Save。整份报告会写入一个文本文件（可能有几MB）。</p></li>
+    <li><div class="st-title">导出</div><p><span class="menu">File → Export</span> → 文件名：<code>Familiya_LAB-PC-14_msinfo.txt</code> → Save。整份报告会写入一个文本文件（可能有几MB）。</p></li>
   </ol>
 
   <h3>第2步. dxdiag、systeminfo和TPM</h3>
   <ol class="steps">
     <li><div class="st-title">运行dxdiag</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code>。如果首次运行时询问是否检查驱动程序的数字签名——选“Yes”。等待底部的绿色指示条停止。</p></li>
     <li><div class="st-title">阅读各个选项卡</div><p><b>System</b>：处理器、内存、page file、<b>DirectX Version</b>。<b>Display</b>（笔记本上可能有两个——集成的和独立的）：<b>Name</b>、<b>Display Memory</b>、<b>Dedicated Memory</b>、<b>Shared Memory</b>、<b>Current Display Mode</b>、<b>Driver Model</b>（WDDM）、<b>Feature Levels</b>。<b>Sound</b>和<b>Input</b> — 声音和输入设备。底部的“Notes”栏会列出问题（“No problems found”即为正常）。</p></li>
-    <li><div class="st-title">保存</div><p>“Save All Information…” → <code>Xingshi_LAB-PC-14_dxdiag.txt</code>。</p></li>
+    <li><div class="st-title">保存</div><p>“Save All Information…” → <code>Familiya_LAB-PC-14_dxdiag.txt</code>。</p></li>
     <li><div class="st-title">systeminfo</div><p>打开cmd并输入<code>systeminfo</code>。特别有用的行：<b>Original Install Date</b>（操作系统何时安装）、<b>System Boot Time</b>（上次启动）、<b>Total Physical Memory</b>、<b>Hotfix(s)</b>。写入文件：<code>systeminfo &gt; tizim.txt</code>。</p></li>
     <li><div class="st-title">TPM状态</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>tpm.msc</code>。“Status: The TPM is ready for use”，下方为“Specification Version: 2.0” — Windows 11的要求已满足。“Compatible TPM cannot be found” — 没有TPM，或在UEFI中被关闭。</p></li>
   </ol>
@@ -819,7 +819,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   <div class="table-wrap"><div class="cap">表2.2. 按负载特征诊断</div>
   <table><thead><tr><th>特征 (Task Manager)</th><th>诊断</th><th>常见对策</th></tr></thead><tbody>
     <tr><td>磁盘“Active time”100%，CPU低；磁盘类型为HDD</td><td>磁盘瓶颈</td><td>换成SSD — 最明显的升级</td></tr>
-    <tr><td>内存90%以上，磁盘也很忙（分页）</td><td>RAM yetmaydi</td><td>增加内存（检查是否有空闲插槽）</td></tr>
+    <tr><td>内存90%以上，磁盘也很忙（分页）</td><td>内存不足</td><td>增加内存（检查是否有空闲插槽）</td></tr>
     <tr><td>CPU长时间100%，其余较低</td><td>处理器瓶颈</td><td>核心更多的处理器，或优化任务</td></tr>
     <tr><td>GPU 100%（游戏、渲染），CPU中等</td><td>显示适配器瓶颈</td><td>更强的GPU，或降低图形设置</td></tr>
     <tr><td>全都很低，但运行很慢</td><td>网络、驱动程序或过热问题</td><td>实验课13–18中的诊断</td></tr>
@@ -944,7 +944,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   <p class="lead-p">7个任务，由易到难。模型上的8道题和评估器中的3个订单也计入此列表。</p>
 
   <div class="w-match" data-title="1. 信息在哪个工具里？" data-desc="把每项信息与能最快显示它的工具对应起来。"><script type="application/json">
-  [["BIOS模式和Secure Boot状态","msinfo32 → System Summary"],["DirectX版本和显示适配器的专用显存","dxdiag"],["Windows安装日期和上次启动时间","systeminfo"],["TPM规范版本","tpm.msc"],["各部件的当前负载（%）","Vazifalar dispetcheri"],["哪个进程在向磁盘写入","resmon (Resource Monitor)"]]
+  [["BIOS模式和Secure Boot状态","msinfo32 → System Summary"],["DirectX版本和显示适配器的专用显存","dxdiag"],["Windows安装日期和上次启动时间","systeminfo"],["TPM规范版本","tpm.msc"],["各部件的当前负载（%）","任务管理器"],["哪个进程在向磁盘写入","resmon (Resource Monitor)"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 作出诊断" data-desc="根据负载特征找出瓶颈。"><script type="application/json">
@@ -952,7 +952,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
    {"q":"Chrome开了30个标签页：内存96%，磁盘活跃，CPU 40%。瓶颈是什么？","o":["RAM","Protsessor","Videokarta","Wi-Fi"],"a":0,"e":"内存用完了——Windows写入分页文件，所以磁盘也很忙。"},
    {"q":"3D游戏中GPU 99%，CPU 45%，FPS低。该怎么办？","o":["降低图形设置或换更强的GPU","Protsessorni almashtirish","把内存增加到64 GB","磁盘碎片整理"],"a":0,"e":"GPU是瓶颈——需要降低它的负载或增强GPU。"},
    {"q":"所有指标都很低（CPU 10%，内存40%，磁盘5%），但从服务器打开文件很慢。可能的原因？","o":["Tarmoq","Protsessor","RAM","Monitor"],"a":0,"e":"电脑资源是空闲的——问题出在外部：网络或服务器。"},
-   {"q":"Noutbuk 2 daqiqa tez ishlab, keyin keskin sekinlashadi; CPU chastotasi pasayib ketadi. Sabab?","o":["过热（throttling）——检查散热系统","RAM yetmaydi","磁盘没有空间","Windows litsenziyasi"],"a":0,"e":"处理器过热后会降低频率来保护自己。预防方法见实验课19。"}]
+   {"q":"Noutbuk 2 daqiqa tez ishlab, keyin keskin sekinlashadi; CPU chastotasi pasayib ketadi. Sabab?","o":["过热（throttling）——检查散热系统","内存不足","磁盘没有空间","Windows litsenziyasi"],"a":0,"e":"处理器过热后会降低频率来保护自己。预防方法见实验课19。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. 从DxDiag.txt得到VRAM" data-desc="输入从DxDiag.txt复制的一行，例如“Dedicated Memory: 4058 MB”。把MB换算成GB（1 GB = 1024 MB），输出“VRAM: X GB”（保留1位小数）。第二行：如果小于1 GB——输出“Tur: o‘rnatilgan grafika”，否则——输出“Tur: diskret videokarta”（这两行输出保持乌兹别克语；中文意思：“类型：集成显卡” / “类型：独立显卡”）。" data-stdin="Dedicated Memory: 4058 MB">
@@ -972,7 +972,7 @@ else:
     print("Tur: diskret videokarta")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. 内存够用吗？" data-desc="两行：已安装内存（GB）和负载测试中占用内存的最高值（GB，可以是小数）。把占用百分比四舍五入为整数，输出“Bandlik: X%”（输出保持乌兹别克语；“Bandlik”＝“占用率”）。然后：低于70%——“RAM: yetarli”（足够），70–90%（两端都包含）——“RAM: chegarada”（临界），高于90%——“RAM: yetarli emas, qo‘shish kerak”（不足，需要增加）。" data-stdin="8\n7.6">
+  <div class="w-py" id="py-2" data-title="4. 内存够用吗？" data-desc="两行输入：已安装内存（GB）和负载测试中的峰值占用内存（GB，可为小数）。将占用百分比四舍五入为整数（round），按«Bandlik: X%»输出。然后：低于70%输出«RAM: yetarli»，70–90%（含两端）输出«RAM: chegarada»，高于90%输出«RAM: yetarli emas, qo‘shish kerak»。" data-stdin="8\n7.6">
   <script type="text/plain" class="kod">
 jami = float(input())
 band = float(input())
@@ -1081,7 +1081,7 @@ else:
     <li>评估 = 配置 ↔ 任务要求；要区分最低和推荐水平。</li>
     <li>升级从瓶颈开始，并重新测量结果。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"哪个工具显示显示适配器的专用显存（Dedicated Memory）？","o":["dxdiag","systeminfo","tpm.msc","ncpa.cpl"],"a":0,"e":"Display选项卡中分别列出Display、Dedicated和Shared Memory。"},
    {"q":"如何把msinfo32报告保存到文件？","o":["Fayl → Eksport","Ctrl+P","Save All Information","systeminfo /save"],"a":0,"e":"«Save All Information» — dxdiag tugmasi; msinfo32 da Fayl → Eksport."},
    {"q":"“Secure Boot State: Unsupported”表示什么？","o":["系统处于Legacy模式，或不支持UEFI Secure Boot","Secure Boot已启用","Antivirus yo‘q","TPM 2.0 bor"],"a":0,"e":"Unsupported — joriy rejimda Secure Boot mavjud emas; ko‘pincha BIOS Mode: Legacy bilan birga uchraydi."},
@@ -1152,7 +1152,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html"><small>← 上一课</small><b>实验课 1. 确定现代技术设备的技术参数</b></a><a class="next" href="03_Periferik_qurilmalarni_ulash_va_sozlash.html"><small>下一课 →</small><b>实验课 3. 连接并配置外围设备</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《现代技术设备及其使用》课程大纲（ZTVF2606） · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《现代技术设备及其使用》课程大纲（ZTVF2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

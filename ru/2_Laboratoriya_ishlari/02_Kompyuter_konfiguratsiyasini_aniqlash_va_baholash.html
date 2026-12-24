@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лабораторная работа 2. Определение и оценка конфигурации компьютера — Современные технические средства и их использование</title>
-<meta name="description" content="В лабораторной работе 1 вы считывали отдельные параметры устройства. Сегодня — полноценный диагностический «тест-драйв»: вы определите конфигурацию компьютера встроенными средствами Windows msinfo32, dxdiag, systeminfo и tpm.msc, экспортируете отчёты в файлы, затем сравните конфигурацию с требованиями задачи (офис…">
+<meta name="description" content="В лабораторной работе № 1 вы читали отдельные параметры устройства. Сегодня — полный диагностический «тест-драйв»: вы определите конфигурацию компьютера встроенными средствами Windows msinfo32, dxdiag, systeminfo и tpm.msc, экспортируете отчёты в файл, а затем сравните конфигурацию с требованиями…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "laboratoriya", "num": 2, "prog": "ztv", "title": "Определение и оценка конфигурации компьютера", "lead": "1-laboratoriyada qurilmaning alohida parametrlarini o‘qidingiz. Bugun — <b>to‘liq diagnostik «test-drayv»</b>: kompyuter konfiguratsiyasini Windows’ning ichki vositalari <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> va <code>tpm.msc</code> bilan aniqlaysiz, hisobotlarni faylga eksport qilasiz, keyin esa konfiguratsiyani aniq vazifa (ofis, dasturlash, video montaj, 3D) talablari bilan solishtirib, <b>tor joyni</b> (bottleneck) topasiz va eng foydali yangilashni tanlaysiz.", "duration": "2 академических часа (80 минут)", "goals": ["msinfo32, dxdiag, systeminfo va tpm.msc vositalarini ochib, ulardan kerakli ma’lumotni topa olasiz", "вы сможете экспортировать системные отчёты (.txt) и приложить их к отчёту по работе", "вы сможете объяснить «скрытые» параметры: режим BIOS, Secure Boot, TPM и тип системы", "вы сможете различать выделенную и общую память видеоадаптера", "вы сможете определить узкое место конфигурации по нагрузке в Task Manager", "вы сможете сравнить конфигурацию с требованиями задачи и дать обоснованную рекомендацию по обновлению"], "plan": ["Определение и оценка конфигурации компьютера"], "file": "02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "laboratoriya", "num": 2, "prog": "ztv", "title": "Определение и оценка конфигурации компьютера", "lead": "В лабораторной работе № 1 вы читали отдельные параметры устройства. Сегодня — <b>полный диагностический «тест-драйв»</b>: вы определите конфигурацию компьютера встроенными средствами Windows <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> и <code>tpm.msc</code>, экспортируете отчёты в файл, а затем сравните конфигурацию с требованиями конкретной задачи (офис, программирование, видеомонтаж, 3D), найдёте <b>узкое место</b> (bottleneck) и выберете самое полезное обновление.", "duration": "2 академических часа (80 минут)", "goals": ["умеете открывать средства msinfo32, dxdiag, systeminfo и tpm.msc и находить в них нужную информацию", "вы сможете экспортировать системные отчёты (.txt) и приложить их к отчёту по работе", "вы сможете объяснить «скрытые» параметры: режим BIOS, Secure Boot, TPM и тип системы", "вы сможете различать выделенную и общую память видеоадаптера", "вы сможете определить узкое место конфигурации по нагрузке в Task Manager", "вы сможете сравнить конфигурацию с требованиями задачи и дать обоснованную рекомендацию по обновлению"], "plan": ["Определение и оценка конфигурации компьютера"], "file": "02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Современные технические средства и их использование</span></a>
@@ -633,16 +633,16 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">Лабораторная работа · Современные технические средства</span>
   <h1>Определение и оценка конфигурации компьютера</h1>
-  <p class="lead">1-laboratoriyada qurilmaning alohida parametrlarini o‘qidingiz. Bugun — <b>to‘liq diagnostik «test-drayv»</b>: kompyuter konfiguratsiyasini Windows’ning ichki vositalari <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> va <code>tpm.msc</code> bilan aniqlaysiz, hisobotlarni faylga eksport qilasiz, keyin esa konfiguratsiyani aniq vazifa (ofis, dasturlash, video montaj, 3D) talablari bilan solishtirib, <b>tor joyni</b> (bottleneck) topasiz va eng foydali yangilashni tanlaysiz.</p>
+  <p class="lead">В лабораторной работе № 1 вы читали отдельные параметры устройства. Сегодня — <b>полный диагностический «тест-драйв»</b>: вы определите конфигурацию компьютера встроенными средствами Windows <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code> и <code>tpm.msc</code>, экспортируете отчёты в файл, а затем сравните конфигурацию с требованиями конкретной задачи (офис, программирование, видеомонтаж, 3D), найдёте <b>узкое место</b> (bottleneck) и выберете самое полезное обновление.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лабораторная работа 2</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">:ik-noutbuk: <b>Симуляторы устройств</b> · тест-драйв</span>
-    <span class="chip">⚡ Найди узкое место — обнови нужное</span>
+    <span class="chip">⚡ Найди узкое место — обнови правильно</span>
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>msinfo32, dxdiag, systeminfo va tpm.msc vositalarini ochib, ulardan kerakli ma’lumotni topa olasiz</li><li>вы сможете экспортировать системные отчёты (.txt) и приложить их к отчёту по работе</li><li>вы сможете объяснить «скрытые» параметры: режим BIOS, Secure Boot, TPM и тип системы</li><li>вы сможете различать выделенную и общую память видеоадаптера</li><li>вы сможете определить узкое место конфигурации по нагрузке в Task Manager</li><li>вы сможете сравнить конфигурацию с требованиями задачи и дать обоснованную рекомендацию по обновлению</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Определение и оценка конфигурации компьютера</li></ol></div></div><div class="pyto"><p>Золотое правило оценки: <b>«хорошего компьютера» вообще не бывает — бывает компьютер, хороший для конкретной задачи</b>. Машина, отличная для офиса, «задохнётся» на 4K-монтаже. Поэтому всегда сначала запишите <b>задачу</b>, а затем сравнивайте цифры.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>умеете открывать средства msinfo32, dxdiag, systeminfo и tpm.msc и находить в них нужную информацию</li><li>вы сможете экспортировать системные отчёты (.txt) и приложить их к отчёту по работе</li><li>вы сможете объяснить «скрытые» параметры: режим BIOS, Secure Boot, TPM и тип системы</li><li>вы сможете различать выделенную и общую память видеоадаптера</li><li>вы сможете определить узкое место конфигурации по нагрузке в Task Manager</li><li>вы сможете сравнить конфигурацию с требованиями задачи и дать обоснованную рекомендацию по обновлению</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Определение и оценка конфигурации компьютера</li></ol></div></div><div class="pyto"><p>Золотое правило оценки: <b>«хорошего компьютера» вообще не бывает — бывает компьютер, хороший для конкретной задачи</b>. Машина, отличная для офиса, «задохнётся» на 4K-монтаже. Поэтому всегда сначала запишите <b>задачу</b>, а затем сравнивайте цифры.</p></div></section>
 <div class="hook"><b class="q">Компьютер тормозит: нужен новый процессор или что-то другое?</b><p>Знакомая из дизайн-студии жалуется: «Экспорт видео в Premiere идёт час, а Chrome открывается целую минуту. Может, купить новый процессор?» Вы открываете Task Manager: процессор загружен на 18%, а диск — на 100%. Новый процессор здесь был бы деньгами на ветер — виноват старый HDD. Сегодня вы станете таким же «диагностом»: полностью запишете конфигурацию и докажете фактами, какой компонент тормозит систему.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -671,11 +671,11 @@ code{color:var(--accent)}
     <tr><td>Средство диагностики DirectX</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code></td><td>Версия DirectX, видеоадаптер, VRAM, текущий режим дисплея, драйвер, звуковые устройства и устройства ввода</td><td>«Save All Information…» (DxDiag.txt)</td></tr>
     <tr><td>systeminfo</td><td>cmd → <code>systeminfo</code></td><td>Дата установки ОС, время последней загрузки, ОЗУ, установленные обновления, сетевые адаптеры</td><td><code>systeminfo &gt; tizim.txt</code></td></tr>
     <tr><td>Управление TPM</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>tpm.msc</code></td><td>Наличие TPM, его состояние и версия спецификации (1.2 / 2.0)</td><td>снимок экрана</td></tr>
-    <tr><td>Vazifalar dispetcheri</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td><b>нагрузка компонентов в реальном времени</b> (%), процессы</td><td>снимок экрана</td></tr>
+    <tr><td>Диспетчер задач</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td><b>нагрузка компонентов в реальном времени</b> (%), процессы</td><td>снимок экрана</td></tr>
     <tr><td>Device Manager</td><td><kbd>Win</kbd>+<kbd>X</kbd> → Device Manager</td><td>все устройства и их состояние, драйверы</td><td>—</td></tr>
   </tbody></table></div>
   <div class="callout def"><span class="ct">Оценка конфигурации</span><p>Оценка — это сравнение параметров конфигурации с <b>требованиями конкретной задачи</b> и вывод по каждому компоненту: «недостаточно», «минимум», «рекомендуемый уровень» или «избыточный запас». Компонент с самым низким уровнем — узкое место системы; обновление начинают именно с него.</p></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Данные msinfo32 можно сохранить в текстовый файл.","a":true,"e":"Fayl → Eksport; natija — oddiy .txt fayl."},
    {"s":"«Display Memory» в dxdiag всегда означает собственную память видеокарты.","a":false,"e":"Display Memory = ajratilgan + umumiy xotira yig‘indisi. Videokartaning o‘z xotirasi — «Dedicated Memory»."},
    {"s":"Если в Task Manager диск 100%, а процессор 15%, то узкое место — диск.","a":true,"e":"Процессор ждёт работу, а диск не успевает."},
@@ -689,7 +689,7 @@ code{color:var(--accent)}
 
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-maqsad: Цель работы</h4><p>Полностью определить аппаратную и программную конфигурацию компьютера с помощью диагностических средств Windows, задокументировать отчёты, проанализировать нагрузку на компоненты и, оценив конфигурацию по требованиям заданной задачи, выработать обоснованную рекомендацию по обновлению.</p></div>
-    <div class="card"><h4 style="margin-top:0">Оборудование и программы</h4><ul>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Оборудование и программы</h4><ul>
       <li>Лабораторный компьютер с установленной Windows 10/11</li>
       <li>Встроенные средства: <code>msinfo32</code>, <code>dxdiag</code>, <code>systeminfo</code>, <code>tpm.msc</code>, Task Manager</li>
       <li>Для нагрузки: браузер (10–15 вкладок), видеоплеер, офисная программа</li>
@@ -819,7 +819,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   <div class="table-wrap"><div class="cap">Таблица 2.2. Диагностика по признакам нагрузки</div>
   <table><thead><tr><th>Признак (Task Manager)</th><th>Диагноз</th><th>Обычное решение</th></tr></thead><tbody>
     <tr><td>Диск «Active time» 100%, CPU низкая; тип диска — HDD</td><td>узкое место — диск</td><td>Перейти на SSD — самое заметное обновление</td></tr>
-    <tr><td>Память 90%+, диск тоже занят (подкачка)</td><td>RAM yetmaydi</td><td>Добавить ОЗУ (проверьте, есть ли свободный слот)</td></tr>
+    <tr><td>Память 90%+, диск тоже занят (подкачка)</td><td>Не хватает RAM</td><td>Добавить ОЗУ (проверьте, есть ли свободный слот)</td></tr>
     <tr><td>CPU долго 100%, остальное низкое</td><td>узкое место — процессор</td><td>процессор с большим числом ядер или оптимизация задачи</td></tr>
     <tr><td>GPU 100% (игры, рендеринг), CPU умеренная</td><td>узкое место — видеоадаптер</td><td>более мощный GPU или снижение графических настроек</td></tr>
     <tr><td>Всё низкое, но работает медленно</td><td>проблема сети, драйвера или перегрева</td><td>Диагностика в лабораторных работах 13–18</td></tr>
@@ -944,7 +944,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   <p class="lead-p">7 заданий, от лёгкого к сложному. 8 вопросов по макету и 3 заказа в оценщике тоже входят в этот список.</p>
 
   <div class="w-match" data-title="1. В каком средстве эта информация?" data-desc="Сопоставьте каждую информацию со средством, которое показывает её быстрее всего."><script type="application/json">
-  [["Режим BIOS и состояние Secure Boot","msinfo32 → System Summary"],["Версия DirectX и выделенная память видеоадаптера","dxdiag"],["Дата установки Windows и время последней загрузки","systeminfo"],["Версия спецификации TPM","tpm.msc"],["Текущая нагрузка компонентов (%)","Vazifalar dispetcheri"],["Какой процесс пишет на диск","resmon (Resource Monitor)"]]
+  [["Режим BIOS и состояние Secure Boot","msinfo32 → System Summary"],["Версия DirectX и выделенная память видеоадаптера","dxdiag"],["Дата установки Windows и время последней загрузки","systeminfo"],["Версия спецификации TPM","tpm.msc"],["Текущая нагрузка компонентов (%)","Диспетчер задач"],["Какой процесс пишет на диск","resmon (Resource Monitor)"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Поставьте диагноз" data-desc="Определите узкое место по признакам нагрузки."><script type="application/json">
@@ -952,7 +952,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
    {"q":"В Chrome 30 вкладок: ОЗУ 96%, диск активен, CPU 40%. Узкое место?","o":["RAM","Protsessor","Videokarta","Wi-Fi"],"a":0,"e":"Память закончилась — Windows пишет в файл подкачки, поэтому диск тоже занят."},
    {"q":"В 3D-игре GPU 99%, CPU 45%. FPS низкий. Что делать?","o":["Снизить графические настройки или поставить более мощный GPU","Protsessorni almashtirish","Увеличить ОЗУ до 64 ГБ","Дефрагментация диска"],"a":0,"e":"Узкое место — GPU: нужно снизить нагрузку на него или усилить GPU."},
    {"q":"Все показатели низкие (CPU 10%, ОЗУ 40%, диск 5%), но файл с сервера открывается медленно. Вероятная причина?","o":["Tarmoq","Protsessor","RAM","Monitor"],"a":0,"e":"Ресурсы компьютера свободны — проблема снаружи: сеть или сервер."},
-   {"q":"Noutbuk 2 daqiqa tez ishlab, keyin keskin sekinlashadi; CPU chastotasi pasayib ketadi. Sabab?","o":["Перегрев (throttling) — проверить систему охлаждения","RAM yetmaydi","Нет места на диске","Windows litsenziyasi"],"a":0,"e":"Процессор перегревается и снижает частоту, чтобы защитить себя. Профилактика — в лабораторной работе 19."}]
+   {"q":"Noutbuk 2 daqiqa tez ishlab, keyin keskin sekinlashadi; CPU chastotasi pasayib ketadi. Sabab?","o":["Перегрев (throttling) — проверить систему охлаждения","Не хватает RAM","Нет места на диске","Windows litsenziyasi"],"a":0,"e":"Процессор перегревается и снижает частоту, чтобы защитить себя. Профилактика — в лабораторной работе 19."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. VRAM из DxDiag.txt" data-desc="Вводится строка, скопированная из DxDiag.txt, например «Dedicated Memory: 4058 MB». Переведите МБ в ГБ (1 ГБ = 1024 МБ) и выведите «VRAM: X GB» (с точностью до 1 знака). Во второй строке: если меньше 1 ГБ — «Tur: o‘rnatilgan grafika», иначе — «Tur: diskret videokarta» (эти две выводимые строки остаются на узбекском; по-русски: «Тип: встроенная графика» / «Тип: дискретная видеокарта»)." data-stdin="Dedicated Memory: 4058 MB">
@@ -972,7 +972,7 @@ else:
     print("Tur: diskret videokarta")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. Хватает ли ОЗУ?" data-desc="Две строки: установленная ОЗУ (ГБ) и максимальная занятая память в тесте под нагрузкой (ГБ, может быть дробным). Выведите процент занятости, округлив до целого, как «Bandlik: X%» (вывод остаётся на узбекском; «Bandlik» = «Занятость»). Затем: меньше 70% — «RAM: yetarli» (достаточно), 70–90% (обе границы включаются) — «RAM: chegarada» (на пределе), больше 90% — «RAM: yetarli emas, qo‘shish kerak» (недостаточно, нужно добавить)." data-stdin="8\n7.6">
+  <div class="w-py" id="py-2" data-title="4. Хватает ли ОЗУ?" data-desc="Две строки: установленная RAM (ГБ) и максимальный объём занятой памяти в нагрузочном тесте (ГБ, может быть дробным). Выведите процент занятости, округлённый до целого (round), в виде «Bandlik: X%». Затем: меньше 70% — «RAM: yetarli», 70–90% (обе границы включительно) — «RAM: chegarada», больше 90% — «RAM: yetarli emas, qo‘shish kerak»." data-stdin="8\n7.6">
   <script type="text/plain" class="kod">
 jami = float(input())
 band = float(input())
@@ -1152,7 +1152,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html"><small>← Предыдущее занятие</small><b>Лабораторная работа 1. Определение технических параметров современных технических средств</b></a><a class="next" href="03_Periferik_qurilmalarni_ulash_va_sozlash.html"><small>Следующее занятие →</small><b>Лабораторная работа 3. Подключение и настройка периферийных устройств</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · по программе дисциплины «Современные технические средства и их использование» (ZTVF2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Современные технические средства и их использование» (ZTVF2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

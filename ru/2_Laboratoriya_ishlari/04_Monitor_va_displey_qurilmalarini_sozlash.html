@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лабораторная работа 4. Настройка мониторов и устройств отображения — Современные технические средства и их использование</title>
-<meta name="description" content="Четвёртая лабораторная — «тест-драйв экрана». Монитор достали из коробки, кабель подключён — теперь его нужно правильно настроить: родное разрешение, максимальная частота обновления, масштаб, ориентация, режимы двух экранов, ночной свет и калибровка цвета. В Windows 10/11 Settings → System → Display">
+<meta name="description" content="Четвёртая лабораторная — «тест-драйв экрана». Монитор достали из коробки, кабель подключили — теперь его нужно правильно настроить: родное (native) разрешение, максимальная частота обновления, масштаб, ориентация, режимы двух экранов, ночной свет и калибровка цвета.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ztv", "title": "Настройка мониторов и устройств отображения", "lead": "Четвёртая лабораторная — <b>«тест-драйв экрана»</b>. Монитор достали из коробки, кабель подключён — теперь его нужно правильно настроить: родное разрешение, максимальная частота обновления, масштаб, ориентация, режимы двух экранов, ночной свет и калибровка цвета. В браузерном макете окна Windows 10/11 <span class=\"menu\">Settings → System → Display</span> вы решите четыре реальные ситуации и поохотитесь на «мёртвый пиксель», а затем повторите всё на настоящем мониторе.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете объяснить связь между родным разрешением монитора, частотой обновления и плотностью пикселей", "вы сможете настроить разрешение, масштаб, ориентацию и частоту обновления в Windows 10/11 по точному пути", "вы сможете выбрать из режимов Win+P (Duplicate, Extend, Second screen only) тот, что подходит к ситуации", "вы сможете рассчитать «рабочую область» после масштабирования и обосновать подходящий масштаб", "вы сможете пользоваться Night light, ClearType и калибровкой цвета (dccw)", "вы сможете находить мёртвые и «залипшие» пиксели с помощью тестовых изображений"], "plan": ["Настройка мониторов и устройств отображения"], "file": "04_Monitor_va_displey_qurilmalarini_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ztv", "title": "Настройка мониторов и устройств отображения", "lead": "Четвёртая лабораторная — <b>«тест-драйв экрана»</b>. Монитор достали из коробки, кабель подключили — теперь его нужно правильно настроить: родное (native) разрешение, максимальная частота обновления, масштаб, ориентация, режимы двух экранов, ночной свет и калибровка цвета. В браузерном макете окна <span class=\"menu\">Параметры → Система → Дисплей</span> Windows 10/11 вы решите четыре реальные ситуации, поохотитесь за «битым пикселем», а затем повторите всё на настоящем мониторе.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете объяснить связь между родным разрешением монитора, частотой обновления и плотностью пикселей", "вы сможете настроить разрешение, масштаб, ориентацию и частоту обновления в Windows 10/11 по точному пути", "вы сможете выбрать из режимов Win+P (Duplicate, Extend, Second screen only) тот, что подходит к ситуации", "вы сможете рассчитать «рабочую область» после масштабирования и обосновать подходящий масштаб", "вы сможете пользоваться Night light, ClearType и калибровкой цвета (dccw)", "вы сможете находить мёртвые и «залипшие» пиксели с помощью тестовых изображений"], "plan": ["Настройка мониторов и устройств отображения"], "file": "04_Monitor_va_displey_qurilmalarini_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Современные технические средства и их использование</span></a>
@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">Лабораторная работа · Современные технические средства</span>
   <h1>Настройка мониторов и устройств отображения</h1>
-  <p class="lead">Четвёртая лабораторная — <b>«тест-драйв экрана»</b>. Монитор достали из коробки, кабель подключён — теперь его нужно правильно настроить: родное разрешение, максимальная частота обновления, масштаб, ориентация, режимы двух экранов, ночной свет и калибровка цвета. В браузерном макете окна Windows 10/11 <span class="menu">Settings → System → Display</span> вы решите четыре реальные ситуации и поохотитесь на «мёртвый пиксель», а затем повторите всё на настоящем мониторе.</p>
+  <p class="lead">Четвёртая лабораторная — <b>«тест-драйв экрана»</b>. Монитор достали из коробки, кабель подключили — теперь его нужно правильно настроить: родное (native) разрешение, максимальная частота обновления, масштаб, ориентация, режимы двух экранов, ночной свет и калибровка цвета. В браузерном макете окна <span class="menu">Параметры → Система → Дисплей</span> Windows 10/11 вы решите четыре реальные ситуации, поохотитесь за «битым пикселем», а затем повторите всё на настоящем мониторе.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лабораторная работа 4</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
@@ -676,7 +676,7 @@ code{color:var(--accent)}
     <tr><td>OLED</td><td>каждый пиксель сам излучает свет, подсветки нет</td><td>идеальный чёрный, очень быстрый отклик</td><td>риск «выгорания» (burn-in) при долгом статичном изображении</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">«Договорённость» трёх сторон</span><p>Максимальная частота, которую предлагает Windows, — наибольшее значение, которое поддерживают <b>все три</b> звена: монитор, кабель (версия порта) и видеокарта. Если в паспорте 165 Hz, а в списке не больше 60 Hz — сначала проверьте кабель и порт, потом драйвер видеокарты.</p></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Если текст кажется мелким, самый правильный путь — понизить разрешение.","a":false,"e":"Понижение разрешения размывает изображение. Нужно остаться на родном разрешении и увеличить масштаб."},
    {"s":"«LED-монитор» обычно означает LCD-монитор с LED-подсветкой.","a":true,"e":"Экран, где каждый пиксель горит сам, — это OLED. Надпись «LED» относится к подсветке."},
    {"s":"В режиме Duplicate можно открывать разные окна на двух экранах.","a":false,"e":"При Duplicate на обоих экранах одно и то же изображение. Для разных окон — Extend."},
@@ -690,7 +690,7 @@ code{color:var(--accent)}
 
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-maqsad: Цель работы</h4><p>Настроить основные параметры мониторов и устройств отображения (разрешение, частота обновления, масштаб, ориентация, цвет) средствами Windows 10/11 и меню OSD монитора, применить режимы работы с несколькими дисплеями и оценить качество экрана с помощью тестовых изображений.</p></div>
-    <div class="card"><h4 style="margin-top:0">Оборудование и программы</h4><ul>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Оборудование и программы</h4><ul>
       <li>Компьютер или ноутбук с Windows 10/11</li>
       <li>Монитор и подходящий кабель (DisplayPort или HDMI); по возможности — второй монитор или проектор</li>
       <li>Руководство или паспорт монитора (родное разрешение и максимальные Hz)</li>
@@ -709,9 +709,9 @@ code{color:var(--accent)}
   <h3>Этап 1. «Пройдитесь» по окну Display</h3>
   <ol class="steps">
     <li><div class="st-title">Откройте настройки дисплея</div><p>Щёлкните правой кнопкой на пустом месте рабочего стола → <span class="menu">Display settings</span> или <kbd>Win</kbd>+<kbd>I</kbd> → <span class="menu">System → Display</span>. Если экранов несколько, на схеме выше появятся пронумерованные прямоугольники; кнопка <b>Identify</b> выводит на каждый экран крупную цифру.</p></li>
-    <li><div class="st-title">Ruxsat</div><p>В блоке «Scale &amp; layout» в пункте <span class="menu">Display resolution</span> выберите в списке значение с пометкой «(Recommended)». Это родное разрешение монитора.</p></li>
+    <li><div class="st-title">Разрешение</div><p>В блоке «Scale &amp; layout» в пункте <span class="menu">Display resolution</span> выберите в списке значение с пометкой «(Recommended)». Это родное разрешение монитора.</p></li>
     <li><div class="st-title">Масштаб</div><p><span class="menu">Scale</span>: 100%, 125%, 150%… Начните со значения, которое рекомендует Windows; если текст слишком мелкий или слишком крупный, измените на одну ступень. После масштабирования некоторые старые программы могут выглядеть размыто — это нормально.</p></li>
-    <li><div class="st-title">Yo‘nalish</div><p><span class="menu">Display orientation</span>: Landscape, Portrait, Landscape (flipped), Portrait (flipped). Если подставка монитора поворачивается, его можно использовать вертикально.</p></li>
+    <li><div class="st-title">Направление</div><p><span class="menu">Display orientation</span>: Landscape, Portrait, Landscape (flipped), Portrait (flipped). Если подставка монитора поворачивается, его можно использовать вертикально.</p></li>
     <li><div class="st-title">Частота обновления</div><p>Windows 11: <span class="menu">System → Display → Advanced display → Choose a refresh rate</span>. Windows 10: <span class="menu">Display → Advanced display settings → Display adapter properties → вкладка Monitor</span>. Выберите наибольшее значение в списке. В этом же окне в блоке «Display information» видны текущий режим и глубина цвета.</p></li>
     <li><div class="st-title">Второй экран</div><p><kbd>Win</kbd>+<kbd>P</kbd> — быстрая панель: <b>PC screen only</b>, <b>Duplicate</b>, <b>Extend</b>, <b>Second screen only</b>. Для полной настройки — <span class="menu">Multiple displays</span> в окне Display: перетащите экраны на схеме так, чтобы они соответствовали их физическому расположению; «Make this my main display». Если экран не виден — <b>Detect</b>.</p></li>
     <li><div class="st-title">Night light и HDR</div><p><span class="menu">Display → Night light</span>: включение, Strength, расписание (от заката до восхода или по часам). На мониторе с поддержкой HDR — пункт <span class="menu">Display → HDR</span>.</p></li>
@@ -753,7 +753,7 @@ code{color:var(--accent)}
     <div class="a04-g">
       <div class="a04-f">
         <h5>Multiple displays (Win+P)</h5>
-        <label>Rejim</label><select data-k="mode"><option value="pc">PC screen only</option><option value="dup">Повторение</option><option value="ext">Kengaytirish</option><option value="sec">Second screen only</option></select>
+        <label>Режим</label><select data-k="mode"><option value="pc">PC screen only</option><option value="dup">Повторение</option><option value="ext">Расширить</option><option value="sec">Second screen only</option></select>
         <h5>Scale and layout</h5>
         <label>Масштаб</label><select data-k="scale"><option>100</option><option>125</option><option>150</option><option>175</option><option>200</option><option>225</option><option>250</option></select>
         <label>Display resolution</label><select data-k="res"></select>
@@ -761,7 +761,7 @@ code{color:var(--accent)}
         <h5>Advanced display</h5>
         <label>Частота обновления</label><select data-k="hz"></select>
         <h5>Brightness and color</h5>
-        <label>Tungi yorug‘lik</label><label class="a04-sw"><input type="checkbox" data-k="night"> yoqilgan</label>
+        <label>Ночной свет</label><label class="a04-sw"><input type="checkbox" data-k="night"> включено</label>
       </div>
       <div class="a04-pv"><div class="a04-mon"><div class="a04-scr"></div><div class="a04-night"></div></div><div class="a04-info"></div></div>
     </div>
@@ -783,7 +783,7 @@ code{color:var(--accent)}
         req:{res:'2880x1800',scale:'200',hz:'90',night:true}}
     ];
     var cur=0, done=[false,false,false,false], st=S.map(function(s){ return {mode:'pc',scale:'100',res:s.res[1],or:'l',hz:String(s.hz[0]),night:false}; });
-    var NM={mode:'Rejim',scale:'Masshtab',res:'Ruxsat',or:'Yo‘nalish',hz:'Chastota',night:'Tungi yorug‘lik'};
+    var NM={mode:'Режим',scale:'Masshtab',res:'Разрешение',or:'Направление',hz:'Chastota',night:'Ночной свет'};
     function q(k){ return w.querySelector('[data-k="'+k+'"]'); }
     function load(){
       var s=S[cur], t=st[cur];
@@ -925,10 +925,10 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-quiz" data-title="2. Какой режим Win+P?" data-desc="Выберите режим, подходящий к ситуации."><script type="application/json">
-  [{"q":"Лектор хочет видеть слайд на проекторе, а заметки — на ноутбуке.","o":["Kengaytirish","Takrorlash","PC screen only","Second screen only"],"a":0,"e":"Разное содержимое на разных экранах — Extend."},
-   {"q":"На кассе магазина и покупатель, и кассир должны видеть один и тот же чек.","o":["Takrorlash","Kengaytirish","Second screen only","PC screen only"],"a":0,"e":"Одно и то же изображение на обоих экранах — Duplicate."},
-   {"q":"Работа на большом мониторе при закрытой крышке ноутбука (экран ноутбука не нужен).","o":["Second screen only","Takrorlash","Kengaytirish","PC screen only"],"a":0,"e":"Second screen only — изображение только на внешнем мониторе."},
-   {"q":"Отключить проектор и вернуться к работе только на ноутбуке.","o":["PC screen only","Takrorlash","Kengaytirish","Second screen only"],"a":0,"e":"PC screen only."}]
+  [{"q":"Лектор хочет видеть слайд на проекторе, а заметки — на ноутбуке.","o":["Расширить","Takrorlash","PC screen only","Second screen only"],"a":0,"e":"Разное содержимое на разных экранах — Extend."},
+   {"q":"На кассе магазина и покупатель, и кассир должны видеть один и тот же чек.","o":["Takrorlash","Расширить","Second screen only","PC screen only"],"a":0,"e":"Одно и то же изображение на обоих экранах — Duplicate."},
+   {"q":"Работа на большом мониторе при закрытой крышке ноутбука (экран ноутбука не нужен).","o":["Second screen only","Takrorlash","Расширить","PC screen only"],"a":0,"e":"Second screen only — изображение только на внешнем мониторе."},
+   {"q":"Отключить проектор и вернуться к работе только на ноутбуке.","o":["PC screen only","Takrorlash","Расширить","Second screen only"],"a":0,"e":"PC screen only."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Рабочая область и соотношение сторон" data-desc="Три строки: пиксели по горизонтали, пиксели по вертикали, процент масштаба (целое число). Выведите две строки: «Ish maydoni: W×H» (каждое значение — пиксели × 100 ÷ масштаб, целочисленное деление //) и «Nisbat: a:b» (сокращённое на НОД; используйте math.gcd). Знак умножения — «×». (Слова «Ish maydoni» и «Nisbat» выводятся по-узбекски в точности как написано; пояснение: рабочая область, соотношение.)" data-stdin="2560\n1440\n125">
@@ -957,7 +957,7 @@ print(f"Nisbat: {w // g}:{h // g}")
   [{"q":"Где в Windows 11 выбирается частота обновления?","o":["System → Display → Advanced display","Tizim → Ovoz","Shaxsiylashtirish → Fon","Bluetooth & devices → Mouse"],"a":0,"e":"Список «Choose a refresh rate»."},
    {"q":"Как узнать, какой из нескольких мониторов «1»?","o":["Кнопка «Identify» в окне Display","Win+L","Vazifalar dispetcheri","Fayl boshqaruvchisi"],"a":0,"e":"На каждом экране появляется крупная цифра."},
    {"q":"Как открыть настройку текста ClearType?","o":["Win+R → cttune","Win+R → dccw","Win+R → devmgmt.msc","Win+R → msinfo32"],"a":0,"e":"cttune — ClearType Text Tuner; dccw — rang kalibrlash."},
-   {"q":"Второй монитор подключён, но Windows его не видит. Какая кнопка в окне Display?","o":["Aniqlash (Detect)","Aniqlash (Identify)","Tungi yorug‘lik","HDR"],"a":0,"e":"Detect заново ищет подключённые дисплеи. Identify показывает номера."},
+   {"q":"Второй монитор подключён, но Windows его не видит. Какая кнопка в окне Display?","o":["Aniqlash (Detect)","Aniqlash (Identify)","Ночной свет","HDR"],"a":0,"e":"Detect заново ищет подключённые дисплеи. Identify показывает номера."},
    {"q":"Как автоматически сделать цвет экрана теплее для вечерней работы?","o":["Display → Night light → расписание","Masshtabni 200% qilish","Ruxsatni pasaytirish","Сделать ориентацию Portrait"],"a":0,"e":"Расписание Night light включается по часам или на закате."}]
   </script></div>
 
@@ -994,11 +994,11 @@ print(f"Nisbat: {w // g}:{h // g}")
         #a04-boss .a04-br{margin-top:10px;white-space:pre-line;font-weight:600}
       </style>
       <div class="a04-bf">
-        <label>Режим Win+P</label><select data-b="mode"><option value="">—</option><option value="dup">Повторение</option><option value="ext">Kengaytirish</option><option value="sec">Second screen only</option></select>
+        <label>Режим Win+P</label><select data-b="mode"><option value="">—</option><option value="dup">Повторение</option><option value="ext">Расширить</option><option value="sec">Second screen only</option></select>
         <label>Разрешение проектора</label><select data-b="res"><option value="">—</option><option value="1024">1024×768</option><option value="1920">1920×1080</option><option value="1280">1280×720</option></select>
         <label>Положение проектора на схеме</label><select data-b="pos"><option value="">—</option><option value="r">справа от ноутбука</option><option value="l">слева от ноутбука</option><option value="t">над ноутбуком</option></select>
-        <label>Main display</label><select data-b="main"><option value="">—</option><option value="nb">экран ноутбука</option><option value="pr">proyektor</option></select>
-        <label>Монитор показа слайдов в программе презентаций</label><select data-b="show"><option value="">—</option><option value="pr">proyektor</option><option value="nb">экран ноутбука</option><option value="auto">без разницы</option></select>
+        <label>Main display</label><select data-b="main"><option value="">—</option><option value="nb">экран ноутбука</option><option value="pr">проектор</option></select>
+        <label>Монитор показа слайдов в программе презентаций</label><select data-b="show"><option value="">—</option><option value="pr">проектор</option><option value="nb">экран ноутбука</option><option value="auto">без разницы</option></select>
       </div>
       <div class="row" style="margin-top:10px"><button class="btn sm primary a04-bc" type="button">:ik-tekshir: Проверить</button></div>
       <div class="a04-br"></div>
@@ -1099,7 +1099,7 @@ print(f"Nisbat: {w // g}:{h // g}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="03_Periferik_qurilmalarni_ulash_va_sozlash.html"><small>← Предыдущее занятие</small><b>Лабораторная работа 3. Подключение и настройка периферийных устройств</b></a><a class="next" href="05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"><small>Следующее занятие →</small><b>Лабораторная работа 5. Работа с клавиатурой, мышью, веб-камерой и микрофоном</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · по программе дисциплины «Современные технические средства и их использование» (ZTVF2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Современные технические средства и их использование» (ZTVF2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

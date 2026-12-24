@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 8. Audio and Video Technical Devices — Modern Technical Devices and Their Use</title>
-<meta name="description" content="You send a voice message — the microphone turns air vibrations into an electrical signal, and the sound card turns it into numbers. Your friend listens in headphones — the numbers become vibrations again. Video works the same way: light — sensor — numbers — screen. In this lesson you take audio and video devices out of the box and">
+<meta name="description" content="You send a voice message — the microphone turns vibrations in the air into an electrical signal, and the sound card turns that into numbers. Your friend listens on headphones — the numbers turn back into vibrations. Video is the same: light — sensor — numbers — screen.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/en/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "ztv", "title": "Audio and Video Technical Devices", "lead": "You send a voice message — the microphone turns air vibrations into an electrical signal, and the sound card turns it into numbers. Your friend listens in headphones — the numbers become vibrations again. Video works the same way: light — sensor — numbers — screen. In this lesson you take audio and video devices out of the box and see the secret of “digitization” inside them in a simulator: sampling, quantization, aliasing, clipping — you test it all with your own eyes (and, optionally, your ears).", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the functions and main parameters of the microphone, speaker, headphones, sound card, video camera and video capture card", "you can choose microphone types (dynamic, condenser) and polar patterns to suit the situation", "you can explain the stages of converting an analog signal into digital (sampling, quantization, encoding) and the Nyquist theorem", "you can calculate the size of an audio file and the bitrate from the sampling rate, bit depth and number of channels", "you can explain the main parameters of digital video (resolution, fps, exposure, white balance) and their effect on quality", "you can connect audio-video devices correctly and adjust the sound level (gain) and picture quality"], "plan": ["The Tasks of the Microphone, Speaker, Headphones, Sound Card, Video Camera and Other Audio-Video Devices Are Studied", "The Main Principles of Processing Digital Audio and Video Signals Are Covered", "The Issues of Connecting Devices and Configuring Sound and Image Quality Are Reviewed"], "file": "08_Audio_va_video_texnik_vositalari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "ztv", "title": "Audio and Video Technical Devices", "lead": "You send a voice message — the microphone turns vibrations in the air into an electrical signal, and the sound card turns that into numbers. Your friend listens on headphones — the numbers turn back into vibrations. Video is the same: light — sensor — numbers — screen. In this lesson you will take audio and video devices out of the box and see the secret of the “digitisation” inside them in a simulator: sampling, quantisation, aliasing, clipping — you will test it all with your own eyes (and, if you like, ears).", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the functions and main parameters of the microphone, speaker, headphones, sound card, video camera and video capture card", "you can choose microphone types (dynamic, condenser) and polar patterns to suit the situation", "you can explain the stages of converting an analog signal into digital (sampling, quantization, encoding) and the Nyquist theorem", "you can calculate the size of an audio file and the bitrate from the sampling rate, bit depth and number of channels", "you can explain the main parameters of digital video (resolution, fps, exposure, white balance) and their effect on quality", "you can connect audio-video devices correctly and adjust the sound level (gain) and picture quality"], "plan": ["The Tasks of the Microphone, Speaker, Headphones, Sound Card, Video Camera and Other Audio-Video Devices Are Studied", "The Main Principles of Processing Digital Audio and Video Signals Are Covered", "The Issues of Connecting Devices and Configuring Sound and Image Quality Are Reviewed"], "file": "08_Audio_va_video_texnik_vositalari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -631,9 +631,9 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Modern Technical Devices</span>
+  <span class="kicker">Lecture · Modern technical devices</span>
   <h1>Audio and Video Technical Devices</h1>
-  <p class="lead">You send a voice message — the microphone turns air vibrations into an electrical signal, and the sound card turns it into numbers. Your friend listens in headphones — the numbers become vibrations again. Video works the same way: light — sensor — numbers — screen. In this lesson you take audio and video devices out of the box and see the secret of “digitization” inside them in a simulator: sampling, quantization, aliasing, clipping — you test it all with your own eyes (and, optionally, your ears).</p>
+  <p class="lead">You send a voice message — the microphone turns vibrations in the air into an electrical signal, and the sound card turns that into numbers. Your friend listens on headphones — the numbers turn back into vibrations. Video is the same: light — sensor — numbers — screen. In this lesson you will take audio and video devices out of the box and see the secret of the “digitisation” inside them in a simulator: sampling, quantisation, aliasing, clipping — you will test it all with your own eyes (and, if you like, ears).</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 8</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
@@ -672,9 +672,9 @@ code{color:var(--accent)}
     <svg viewBox="0 0 680 150" role="img" aria-label="Audio chain: sound, microphone, ADC, computer, DAC, speaker">
       <g font-family="Plus Jakarta Sans, sans-serif" font-size="12.5">
         <path d="M10 75 q10 -25 20 0 t20 0 t20 0" fill="none" stroke="#FB923C" stroke-width="3"/><text x="40" y="115" text-anchor="middle" class="svg-text">sound (air)</text>
-        <rect x="90" y="50" width="80" height="50" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="130" y="80" text-anchor="middle" class="svg-text">mikrofon</text>
+        <rect x="90" y="50" width="80" height="50" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="130" y="80" text-anchor="middle" class="svg-text">microphone</text>
         <rect x="200" y="50" width="80" height="50" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#2563EB" stroke-width="2"/><text x="240" y="80" text-anchor="middle" class="svg-text">ADC</text>
-        <rect x="310" y="40" width="90" height="70" rx="10" fill="#34D399" fill-opacity=".2" stroke="#059669" stroke-width="2"/><text x="355" y="72" text-anchor="middle" class="svg-text">kompyuter</text><text x="355" y="90" text-anchor="middle" class="svg-muted">0101 1100…</text>
+        <rect x="310" y="40" width="90" height="70" rx="10" fill="#34D399" fill-opacity=".2" stroke="#059669" stroke-width="2"/><text x="355" y="72" text-anchor="middle" class="svg-text">computer</text><text x="355" y="90" text-anchor="middle" class="svg-muted">0101 1100…</text>
         <rect x="430" y="50" width="80" height="50" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#2563EB" stroke-width="2"/><text x="470" y="80" text-anchor="middle" class="svg-text">DAC</text>
         <rect x="540" y="50" width="80" height="50" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="580" y="80" text-anchor="middle" class="svg-text">kolonka</text>
         <path d="M630 75 q8 -20 16 0 t16 0" fill="none" stroke="#FB923C" stroke-width="3"/>
@@ -916,9 +916,9 @@ code{color:var(--accent)}
     <tr><td>3.5 mm TRRS (4 contacts)</td><td>analog stereo + microphone</td><td>phone headsets, a laptop’s combined jack</td><td>there are two contact-order standards — if they don’t match, the microphone won’t work</td></tr>
     <tr><td>6.35 mm jack</td><td>analog</td><td>studio headphones, guitar, mixers</td><td>connects to 3.5 mm with an adapter</td></tr>
     <tr><td>XLR (3-pin)</td><td>analog, balanced</td><td>professional microphones, mixers</td><td>resistant to noise on long cables; phantom +48 V is supplied through it</td></tr>
-    <tr><td>USB / USB-C</td><td>raqamli</td><td>USB microphone, headset, external sound card</td><td>the ADC/DAC is in the device itself</td></tr>
+    <tr><td>USB / USB-C</td><td>digital</td><td>USB microphone, headset, external sound card</td><td>the ADC/DAC is in the device itself</td></tr>
     <tr><td>Optical (S/PDIF, Toslink)</td><td>digital, light</td><td>TV → soundbar, receiver</td><td>not sensitive to electrical interference</td></tr>
-    <tr><td>HDMI (ARC/eARC)</td><td>raqamli</td><td>returning TV sound to a soundbar/receiver</td><td>picture and sound over a single cable</td></tr>
+    <tr><td>HDMI (ARC/eARC)</td><td>digital</td><td>returning TV sound to a soundbar/receiver</td><td>picture and sound over a single cable</td></tr>
     <tr><td>Bluetooth</td><td>wireless, compressed</td><td>wireless headphones, speaker</td><td>there may be latency (Lecture 10)</td></tr>
   </tbody></table></div>
 
@@ -991,7 +991,7 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
   [{"q":"What function does an ADC perform?","o":["Converts an analog signal into digital form","Converts a digital signal into analog","Ovozni kuchaytiradi","Videoni siqadi"],"a":0,"e":"Analog-to-Digital Converter."},
@@ -1066,7 +1066,7 @@ code{color:var(--accent)}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="07_Proyektorlar_va_interaktiv_doskalar.html"><small>← Previous lesson</small><b>Lecture 7. Projectors and Interactive Whiteboards</b></a><a class="next" href="09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><small>Next lesson →</small><b>Lecture 9. Tools for Processing Digital Images and Video</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · based on the course syllabus “Modern Technical Devices and Their Use” (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Modern Technical Devices and Their Use” course syllabus (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лабораторная работа 14 . Подключение и настройка устройств Bluetooth и Wi-Fi Современные технические средства и их использование</title>
-<meta name="description" content="Сегодня в симуляторе соединения устройств Bluetooth в Windows вы можете подключить мышь, клавиатуру (PIN), телефон (сравнение номеров) и диктофон, отклонить посторонний запрос, а затем включить Wi-Fi.">
+<title>Лабораторная работа 14. Подключение и настройка устройств Bluetooth и Wi-Fi — Современные технические средства и их использование</title>
+<meta name="description" content="Наушники не подключаются, а если и подключатся, звук глухой, «как в телефоне»; а Wi-Fi вечером начинает тормозить. Сегодня в симуляторе сопряжения Bluetooth-устройств в Windows мы подключим мышь, клавиатуру (PIN), телефон (сравнение чисел) и наушники, отклоним чужой запрос, затем проанализируем…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "Подключение и настройка устройств Bluetooth и Wi-Fi", "lead": "Naushnik ulanmayapti, ulansa ham ovoz «telefondagidek» xira; Wi-Fi esa kechqurun sekinlashib qoladi. Bugun Windows’da Bluetooth qurilmalarni <b>juftlash simulyatori</b>da sichqoncha, klaviatura (PIN), telefon (raqamni solishtirish) va naushnikni ulaymiz, begona so‘rovni rad etamiz, so‘ng Wi-Fi’ni <b>netsh</b> bilan tahlil qilib, tirband efirda eng yaxshi kanalni tanlaymiz.", "duration": "2 академических часа (80 минут)", "goals": ["Теперь вы знаете, как добавить, подключить, отсоединить и удалить устройство Bluetooth в Windows 10/11", "вы можете распознать и использовать методы соединения (Just Works, ввод PIN-кода, сверка номеров)", "Вы можете объяснить разницу между Bluetooth-профилями (A2DP, HFP, HID, AVRCP) и Stereo / Hands-Free в наушнике", "Подключение к сети Wi-Fi позволяет читать свойства через настройки и команды netsh wlan", "Вы можете оценить качество соединения на основе диапазонов 2,4 и 5 ГГц, каналов и уровня сигнала.", "Вы можете диагностировать и устранять основные сбои в беспроводной связи."], "plan": ["Подключение и настройка устройств Bluetooth и Wi-Fi"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "Подключение и настройка устройств Bluetooth и Wi-Fi", "lead": "Наушники не подключаются, а если и подключатся, звук глухой, «как в телефоне»; а Wi-Fi вечером начинает тормозить. Сегодня в <b>симуляторе сопряжения</b> Bluetooth-устройств в Windows мы подключим мышь, клавиатуру (PIN), телефон (сравнение чисел) и наушники, отклоним чужой запрос, затем проанализируем Wi-Fi с помощью <b>netsh</b> и выберем лучший канал в загруженном эфире.", "duration": "2 академических часа (80 минут)", "goals": ["Теперь вы знаете, как добавить, подключить, отсоединить и удалить устройство Bluetooth в Windows 10/11", "вы можете распознать и использовать методы соединения (Just Works, ввод PIN-кода, сверка номеров)", "Вы можете объяснить разницу между Bluetooth-профилями (A2DP, HFP, HID, AVRCP) и Stereo / Hands-Free в наушнике", "Подключение к сети Wi-Fi позволяет читать свойства через настройки и команды netsh wlan", "Вы можете оценить качество соединения на основе диапазонов 2,4 и 5 ГГц, каналов и уровня сигнала.", "Вы можете диагностировать и устранять основные сбои в беспроводной связи."], "plan": ["Подключение и настройка устройств Bluetooth и Wi-Fi"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Современные технические средства и их использование</span></a>
-  <span class="crumb">/ Лабораторное дело / 14-лабораторное дело</span>
+  <span class="crumb">/ Лабораторная работа / Лабораторная работа 14</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цветовую тему" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -633,12 +633,12 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">Лабораторная работа · Современные технические средства</span>
   <h1>Подключение и настройка устройств Bluetooth и Wi-Fi</h1>
-  <p class="lead">Naushnik ulanmayapti, ulansa ham ovoz «telefondagidek» xira; Wi-Fi esa kechqurun sekinlashib qoladi. Bugun Windows’da Bluetooth qurilmalarni <b>juftlash simulyatori</b>da sichqoncha, klaviatura (PIN), telefon (raqamni solishtirish) va naushnikni ulaymiz, begona so‘rovni rad etamiz, so‘ng Wi-Fi’ni <b>netsh</b> bilan tahlil qilib, tirband efirda eng yaxshi kanalni tanlaymiz.</p>
+  <p class="lead">Наушники не подключаются, а если и подключатся, звук глухой, «как в телефоне»; а Wi-Fi вечером начинает тормозить. Сегодня в <b>симуляторе сопряжения</b> Bluetooth-устройств в Windows мы подключим мышь, клавиатуру (PIN), телефон (сравнение чисел) и наушники, отклоним чужой запрос, затем проанализируем Wi-Fi с помощью <b>netsh</b> и выберем лучший канал в загруженном эфире.</p>
   <div class="meta">
-    <span class="chip">: двухкнига: <b>Лабораторная работа No 14</b></span>
+    <span class="chip">:ik-kitob: <b>Лабораторная работа 14</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">: ноутбук: <b>Симуляторы установки</b> · тест-драйв</span>
-    <span class="chip">Пара. Проверка. Выбор канала.</span>
+    <span class="chip">:ik-noutbuk: <b>Симуляторы устройств</b> · тест-драйв</span>
+    <span class="chip">⚡ Выполни сопряжение. Проверь. Выбери канал.</span>
   </div>
   <div class="num">14</div>
 </header>
@@ -667,14 +667,14 @@ code{color:var(--accent)}
   <h2>О лабораторной работе</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p style="margin:0">Навыки безопасного сопряжения, подключения и управления Bluetooth-устройствами в Windows, определения подключений к сетям Wi-Fi и их параметров (диапазон, канал, сигнал, безопасность), оценки качества беспроводного соединения и устранения неполадок.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Оборудование и программы</h4><p style="margin:0">Ноутбук Windows 10/11 с адаптером Bluetooth и Wi-Fi, устройства Bluetooth (мышь, клавиатура, наушники или колонка), смартфон, маршрутизатор Wi-Fi или точка доступа лаборатории; Настройки, Диспетчер устройств, командная строка<code>сетевой</code>), на этой странице пары и симуляторы каналов.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Оборудование и программы</h4><p style="margin:0">Ноутбук Windows 10/11 с адаптером Bluetooth и Wi-Fi, устройства Bluetooth (мышь, клавиатура, наушники или колонка), смартфон, маршрутизатор Wi-Fi или точка доступа лаборатории; Настройки, Диспетчер устройств, командная строка<code>netsh wlan</code>), на этой странице пары и симуляторы каналов.</p></div>
   </div>
   <h3>Порядок выполнения</h3>
   <ol class="num-list">
     <li>Найдите адаптеры Bluetooth и Wi-Fi ноутбука в Диспетчере устройств (модель, версия драйвера).</li>
     <li>Выполните семь миссий в симуляторе спаривания.</li>
     <li>Типовое задание 1: подключите реальное устройство Bluetooth (накопитель или мышь) и смартфон; сравнить выход Stereo и Hands-Free на накопителе.</li>
-    <li>Примерное задание 2: Подключиться к Wi-Fi, установить настройки и <code>netsh wlan показывать интерфейсы</code> Напишите параметры через</li>
+    <li>Примерное задание 2: Подключиться к Wi-Fi, установить настройки и <code>netsh wlan show interfaces</code> Напишите параметры через</li>
     <li>Выполните 3 раунда в симуляторе канала; независимые задания и Boss level.</li>
     <li>Отправьте отчёт в пост урока в Discord.</li>
   </ol>
@@ -727,7 +727,7 @@ code{color:var(--accent)}
     </svg>
     <figcaption><b>Рисунок 14.1 .</b> 2,4 ГГц диапазон: центральные каналы находятся в диапазоне 5 МГц, а ширина около 20 МГц соседних каналов перекрывают друг друга. Поэтому практически рекомендуются 1, 6 и 11 каналов.</figcaption>
   </figure>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Когда устройство Bluetooth включено, оно автоматически входит в режим сопряжения.","a":false,"e":"Многие устройства переходят в режим сопряжения самостоятельно (нажатием на кнопку)."},
    {"s":"На 2,4 ГГц каналы 1, 6 и 11 не перекрываются.","a":true,"e":"В диапазоне 20 МГц между ними достаточное расстояние."},
    {"s":"Сигнал 5 ГГц лучше проходит сквозь стены, чем сигнал 2,4 ГГц.","a":false,"e":"Yuqori chastota to‘siqlarda ko‘proq so‘nadi; 5 GHz tezroq va kamroq tirband, lekin masofasi qisqaroq."},
@@ -741,15 +741,15 @@ code{color:var(--accent)}
 
   <h3>Пример задания 1. подключение устройства Bluetooth (Windows 11 / 10)</h3>
   <ol class="steps">
-    <li><div class="st-title">Bluetooth’ni yoqing</div><p><kbd>С помощью Win</kbd>+<kbd>А . ~ ~ ~ В</kbd> (быстрые настройки) → кнопка Bluetooth, или <b>Настройки → Bluetooth и устройства</b> (включает Bluetooth &amp; Windows 10: Settings → Devices → Bluetooth: Не поддерживается. &amp; другие устройства .</p></li>
+    <li><div class="st-title">Включите Bluetooth</div><p><kbd>Win</kbd>+<kbd>A</kbd> (быстрые настройки) → кнопка Bluetooth, или <b>Настройки → Bluetooth и устройства</b> (включает Bluetooth &amp; Windows 10: Settings → Devices → Bluetooth: Не поддерживается. &amp; другие устройства .</p></li>
     <li><div class="st-title">Перевести устройство в парежный режим</div><p>Нажмите и удержите кнопку  инструкцией (обычно 37 секунд) Светофор начинает быстро угасать. Если пользователь подключен к другому телефону, сначала отсоединитесь от него.</p></li>
     <li><div class="st-title">Добавить устройство</div><p><b>Добавить устройство</b> (Добавить устройство) → <b>Блютуз</b>Выберите устройство из списка. Если он не отображается: в Windows 11 используйте функцию Bluetooth devices discovery <b>Расширенное</b> Переведите в режим Advanced или увеличьте устройство.</p></li>
     <li><div class="st-title">Подтвердить</div><p>Для клавиатуры набирать PIN-код с экрана на клавиатуре Enter; для телефона при совпадении 6-значных цифр обоих экранов подключать/соединять; мышь и устройство обычно не подтверждают (Just Works).</p></li>
     <li><div class="st-title">Профили пользователей</div><p>В списке подключенных аудиоустройств часто появляются два типа: <b>Стерео</b> (Музыка A2DP , высокое качество, без микрофонов) и <b>Без рук</b> (HFP с микрофоном, более низкое качество). Настройки для музыки → Система → Звук → Выход в режиме стерео. При включении микрофона система переходит на режим Hands-Free это естественное ограничение классического Bluetooth (в новых устройствах LE Audio эта разница уменьшается).</p></li>
-    <li><div class="st-title">Управление</div><p>Рядом с устройством <b>…</b> меню: Отключить или <b>Удалить устройство</b> (Remove device) полностью забыть об устройстве. Удаление проблемного устройства и его репарирование - один из самых эффективных методов лечения. Обмен файлами: <kbd>С помощью Win</kbd>+<kbd>R (по умолчанию)</kbd> → <code>fsquirt</code> Мастер передачи файлов Bluetooth</p></li>
+    <li><div class="st-title">Управление</div><p>Рядом с устройством <b>…</b> меню: Отключить или <b>Удалить устройство</b> (Remove device) полностью забыть об устройстве. Удаление проблемного устройства и его репарирование - один из самых эффективных методов лечения. Обмен файлами: <kbd>Win</kbd>+<kbd>R</kbd> → <code>fsquirt</code> Мастер передачи файлов Bluetooth</p></li>
   </ol>
 
-  <h3>Симулятор: Bluetooth-парировка</h3>
+  <h3>:ik-oyin: Симулятор: сопряжение Bluetooth</h3>
   <p>Слева Настройки Windows 11, справа Устройства на рабочем столе. <b>нажать и держать</b> Миссии выполняются в любом порядке, результат определяется автоматически.</p>
   <div class="widget" id="a14-bt">
     <style>
@@ -787,10 +787,10 @@ code{color:var(--accent)}
     <div class="a14-g">
       <div class="a14-win">
         <h5>Настройки › Bluetooth и устройства</h5>
-        <div class="a14-tg"><span>Блютуз</span><button type="button" class="a14-sw" aria-label="Включить Bluetooth"></button></div>
+        <div class="a14-tg"><span>Bluetooth</span><button type="button" class="a14-sw" aria-label="Включить Bluetooth"></button></div>
         <div class="a14-tg"><span>Устройства</span><button type="button" class="btn sm a14-add">+ Добавить устройство</button></div>
         <div class="a14-dl"></div>
-        <div class="a14-out">Выход звука: <select class="inp a14-so" style="padding:4px 6px;font-size:.82rem"><option value="spk">Noutbuk karnaylari</option></select></div>
+        <div class="a14-out">Выход звука: <select class="inp a14-so" style="padding:4px 6px;font-size:.82rem"><option value="spk">Динамики ноутбука</option></select></div>
         <div class="a14-mod"></div>
       </div>
       <div><div class="a14-devs"></div></div>
@@ -803,7 +803,7 @@ code{color:var(--accent)}
     var w=document.getElementById('a14-bt'); if(!w) return;
     function q(s){ return w.querySelector(s); }
     function code(){ return String(100000+Math.floor(Math.random()*900000)); }
-    var D, S, M=[['Bluetooth’ni yoqing'],['Переключить мышь в паре и подключиться'],['Подключить клавиатуру с помощью PIN-кода'],['Соединить телефон по номеру'],['Отказаться от запроса на соединение'],['Подключить громкоговоритель и выбрать выход стерео для музыки'],['Удалить мышь , которая больше не нужна (Remove)']];
+    var D, S, M=[['Включите Bluetooth'],['Переключить мышь в паре и подключиться'],['Подключить клавиатуру с помощью PIN-кода'],['Соединить телефон по номеру'],['Отказаться от запроса на соединение'],['Подключить громкоговоритель и выбрать выход стерео для музыки'],['Удалить мышь , которая больше не нужна (Remove)']];
     function reset(){ D={mouse:{nm:'Sichqoncha MX-2',t:'Sichqoncha',st:'off',m:'just'},kb:{nm:'Klaviatura K-380',t:'Klaviatura',st:'off',m:'pin'},hp:{nm:'Naushnik Air-5',t:'Naushnik',st:'off',m:'just'},ph:{nm:'Telefon Aziza',t:'Telefon',st:'off',m:'num'}};
       S={bt:false,done:[0,0,0,0,0,0,0],fail:false,pin:null,ncode:null,pcode:null,popup:false}; q('.a14-res').textContent=''; q('.a14-mod').className='a14-mod'; render(); }
     function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7 Мастер Bluetooth! Теперь повторяйте на ваших реальных устройствах.'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missiyalari'); } }
@@ -862,14 +862,33 @@ code{color:var(--accent)}
 
   <h3>Пример задания 2 . Wi-Fi: подключение и чтение параметров</h3>
   <ol class="steps">
-    <li><div class="st-title">Подключите</div><p>Значок сети в панели задач или <kbd>С помощью Win</kbd>+<kbd>А . ~ ~ ~ В</kbd> → Wi-Fi → выберите сеть → пароль. Windows 11: <b>Настройки → Сеть и Интернет → Wi-Fi</b>.</p></li>
+    <li><div class="st-title">Подключите</div><p>Значок сети в панели задач или <kbd>Win</kbd>+<kbd>A</kbd> → Wi-Fi → выберите сеть → пароль. Windows 11: <b>Настройки → Сеть и Интернет → Wi-Fi</b>.</p></li>
     <li><div class="st-title">Свойства</div><p>Сеть подключения на странице Wi-Fi → <b>... свойства</b> либо <b>Спецификации устройства</b> (Hardware properties): SSID, протокол (например, Wi-Fi 6 (802.11ax)), тип безопасности, <b>диапазон сети</b>, <b>канал</b>, скорость соединения, адрес IPv4.</p></li>
     <li><div class="st-title">netsh</div><p>Выполните следующие команды с командной строки и перенесите результаты в отчет.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Командная строка</span></div><pre>C:\&gt; netsh wlan show interfaces Name: Wi-Fi Description: Intel(R) Wi-Fi 6 AX201 160MHz State: connected SSID: ADU-Kafedra Network type: Infrastructure Radio type: 802.11ax Authentication: WPA2-Personal Cipher: CCMP Группа частот: 5 GHz Канал: 36 Скорость приема (Мбит / с) 573,5 Скорость передачи (Мбит / с): 573,5 Сигнал: 86% Профиль: ADU-Кафедра C:\&gt; netsh wlan показывать сети mode=bssid     &lt;- окружающие сети, каналы, сигнал C:\&gt; netsh wlan показывать профили                &lt;- сохраненные сети C:\&gt; netsh wlan показывать драйверы                 &lt;- стандарты , используемые адаптером</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Командная строка</span></div><pre>C:\&gt; netsh wlan show interfaces
+
+    Name                   : Wi-Fi
+    Description            : Intel(R) Wi-Fi 6 AX201 160MHz
+    State                  : connected
+    SSID                   : ADU-Kafedra
+    Network type           : Infrastructure
+    Radio type             : 802.11ax
+    Authentication         : WPA2-Personal
+    Cipher                 : CCMP
+    Band                   : 5 GHz
+    Channel                : 36
+    Receive rate (Mbps)    : 573.5
+    Transmit rate (Mbps)   : 573.5
+    Signal                 : 86%
+    Profile                : ADU-Kafedra
+
+C:\&gt; netsh wlan show networks mode=bssid     &lt;- atrofdagi tarmoqlar, kanallar, signal
+C:\&gt; netsh wlan show profiles                &lt;- saqlangan tarmoqlar
+C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan standartlar</pre></div>
   <div class="callout info"><span class="ct">Процент и дБм</span><p>Windows отображает сигнал в процентах. Ориентировочная зависимость: <b>процент ≈ 2 × (dBm + 100)</b>Сигналы, выделяемые в диапазоне от 86% ≈ −57 дБм до 50% ≈ −75 дБм. Для видеозвонков рекомендуется сигнал примерно -67 дБм (≈ 66%) и более.</p></div>
 
-  <h3>Симулятор: выбор канала (3 раунда)</h3>
+  <h3>:ik-wifi: Симулятор: выбор канала (3 раунда)</h3>
   <p>Вы настраиваете маршрутизатор кафедры. В спектре вы видите смежные сети (чем сильнее сигнал, тем выше tepa). На каждом раунде выберите канал с наименьшими помехами для вашего маршрутизатора. Модель упрощена: частичное покрытие хуже, чем разделение одного канала как в практике.</p>
   <div class="widget" id="a14-ch">
     <style>
@@ -886,7 +905,7 @@ code{color:var(--accent)}
     <svg viewBox="0 0 640 220" aria-label="Спектр Wi-Fi"><g class="a14-sp"></g></svg>
     <div class="a14-pick"></div>
     <div class="a14-sc">Показатель напряженности:</div>
-    <div class="row" style="margin-top:8px"><button class="btn sm primary a14-chk" type="button">Проверка раунда</button><span class="a14-res" style="font-weight:600"></span></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a14-chk" type="button">:ik-tekshir: Проверить раунд</button><span class="a14-res" style="font-weight:600"></span></div>
   </div>
   <script>
   (function(){
@@ -924,14 +943,14 @@ code{color:var(--accent)}
     <li>Bluetooth: включение → режим сопряжения (нажатие и поддержание) → присоединение устройства → подтверждение.</li>
     <li>Поиск клавиатуры PIN; телефон сопоставление номера; если не соответствует аннулирование.</li>
     <li>Слушатель: Stereo (A2DP) музыка; Hands-Free (HFP) с микрофоном, низкое качество.</li>
-    <li><code>netsh wlan показывать интерфейсы</code> SSID, диапазон, канал, сигнал, скорость, безопасность.</li>
+    <li><code>netsh wlan show interfaces</code> SSID, диапазон, канал, сигнал, скорость, безопасность.</li>
     <li>2,4 ГГц: 1/6/11; при подвижном 5 GHz.</li>
   </ol></div>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Испытать на реальных устройствах"><script type="application/json">
   [{"t":"Громкоговоритель и микрофон","task":"<p>Играйте музыку на Bluetooth-связке, а затем начинайте запись с микрофона в приложении Windows \"Голосовой рекордер\".</p>","predict":{"q":"Как изменится качество музыки?","o":["Головокружение, как в телефоне","Yaxshilanadi","O‘zgarmaydi","Музыка полностью отключится и не вернется"],"a":0},"result":"Зачастую это приводит к значительному снижению качества.","why":"Когда требуется микрофон, классический Bluetooth-связный переключается на HFP: двусторонний звук с узким диапазоном частот.","more":"Прекратите запись и снова выберите Stereo output. Попробуйте использовать отдельный микрофон (ноутбук или USB) в сочетании с Stereo-выходом громкоговорителя для лучшего звучания при видеозвонке."},
-   {"t":"Расстояние и стенка","task":"<p><code>netsh wlan показывать интерфейсы</code> Напишите значение Signal на стороне маршрутизатора, а затем за двумя стенами.</p>","predict":{"q":"Как изменится сигнал при 5 ГГц?","o":["Снижается сильнее , чем при 2,4 ГГц","Umuman o‘zgarmaydi","Ko‘tariladi","Только скорость меняется, а не сигнал."],"a":0},"result":"Через стены сигнал частоты 5 ГГц значительно снижается, а скорость соединения падает.","why":"Высокочастотные радиоволны проникают больше в барьеры.","more":"Сравните, подключившись к сети 2,4 ГГц в том же месте."},
+   {"t":"Расстояние и стенка","task":"<p><code>netsh wlan show interfaces</code> Напишите значение Signal на стороне маршрутизатора, а затем за двумя стенами.</p>","predict":{"q":"Как изменится сигнал при 5 ГГц?","o":["Снижается сильнее , чем при 2,4 ГГц","Umuman o‘zgarmaydi","Ko‘tariladi","Только скорость меняется, а не сигнал."],"a":0},"result":"Через стены сигнал частоты 5 ГГц значительно снижается, а скорость соединения падает.","why":"Высокочастотные радиоволны проникают больше в барьеры.","more":"Сравните, подключившись к сети 2,4 ГГц в том же месте."},
    {"t":"Qo‘shni tarmoqlar","task":"<p><code>netsh wlan show networks mode=bssid</code> ni ishga tushiring va har bir tarmoqning kanalini yozing.</p>","predict":{"q":"Какие каналы вы ожидаете наиболее часто на 2,4 ГГц?","o":["1, 6 va 11","Faqat 13","Faqat 3 va 8","Hammasi teng"],"a":0},"result":"Чаще всего скопление появляется около 1, 6, 11 (рутеры автоматически выбирают из них).","why":"Эти три канала не перекрывают друг друга рекомендуемый план.","more":"Сравните результат с раундами в симуляторе канализации."},
    {"t":"Удалить устройство и перепаряться","task":"<p>Отключите проблемное устройство Bluetooth с помощью системы Remove device и снова соедините его.</p>","predict":{"q":"Почему это часто помогает?","o":["Старые ключи и настройки будут удалены, а затем перенастроены","Драйвер выключен и не возвращается","Увеличение версии Bluetooth","Batareya to‘ladi"],"a":0},"result":"Многие проблемы с отключениями и не подключением исчезнут.","why":"Если данные пары становятся несовместимыми с обеих сторон (например, устройство подключено к другому компьютеру), перепаривание обновляет их.","more":"Если это не помогает, Диспетчер устройств → Обновление драйвера адаптера Bluetooth."}]
   </script></div>
@@ -998,7 +1017,7 @@ code{color:var(--accent)}
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: диагностика Wi-Fi в кафедре</h3>
-    <p>Кафедра пришла с пятью жалобами. <code>сетчатая</code> либо <code>ipconfig</code> Выберите наиболее вероятную причину. <span class="xp">+ 50 очко</span></p>
+    <p>Кафедра пришла с пятью жалобами. <code>netsh</code> либо <code>ipconfig</code> Выберите наиболее вероятную причину. <span class="xp">+ 50 очко</span></p>
     <div id="a14-boss">
       <style>
         #a14-boss .a14-c{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
@@ -1007,7 +1026,7 @@ code{color:var(--accent)}
         #a14-boss select{width:100%}
       </style>
       <div class="a14-cs"></div>
-      <div class="row"><button class="btn sm primary a14-chk" type="button">:ик-текшер: Проверка диагноза</button><span class="a14-res" style="font-weight:600"></span></div>
+      <div class="row"><button class="btn sm primary a14-chk" type="button">:ik-tekshir: Проверить диагноз</button><span class="a14-res" style="font-weight:600"></span></div>
     </div>
     <script>
     (function(){
@@ -1032,15 +1051,15 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="hayot">
-    <div><span class="e">Музыка:</span><b>Беспроводный подключатель</b>Музыка в метро A2DP; HFP в телеграм-звонке.</div>
-    <div><span class="e">: двойной:</span><b>Домашний маршрутизатор</b>Если в ночное время интернета будет медленнее, проверьте канал и диапазон сначала, а потом позвоните провайдеру.</div>
-    <div><span class="e">: двухщитный:</span><b>Кафе и аэропорт</b>Банковское приложение на открытом Wi-Fi только через мобильный Интернет или VPN.</div>
+    <div><span class="e">:ik-musiqa:</span><b>Беспроводные наушники</b>Музыка в метро — A2DP; звонок в Telegram — HFP. Разница в качестве звука для вас больше не секрет.</div>
+    <div><span class="e">:ik-uy:</span><b>Домашний роутер</b>Если вечером интернет тормозит — сначала проверьте канал и диапазон, а провайдеру звоните потом.</div>
+    <div><span class="e">:ik-qalqon:</span><b>Кафе и аэропорт</b>Банковское приложение в открытой Wi-Fi-сети — только через мобильный интернет или VPN.</div>
   </div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Как обычно соединяется клавиатура Bluetooth?","o":["Собрать экранный ПИН на клавиатуре и нажать Enter","Raqamni solishtirish","QR kod","Без пароля, автоматически всегда"],"a":0,"e":"Passkey Entry - естественный способ для устройства с клавиатурой."},
-   {"q":"Какой выходной сигнал будет использоваться для музыки в Bluetooth наушниках?","o":["Stereo (A2DP)","Hands-Free (HFP)","Noutbuk karnaylari","HDMI"],"a":0,"e":"Стерео высокое качество, только выход."},
+   {"q":"Какой выходной сигнал будет использоваться для музыки в Bluetooth наушниках?","o":["Stereo (A2DP)","Hands-Free (HFP)","Динамики ноутбука","HDMI"],"a":0,"e":"Стерео высокое качество, только выход."},
    {"q":"Не перекрывающиеся каналы на 2,4 ГГц?","o":["1, 6, 11","1, 2, 3","5, 10, 13","Barchasi qoplanmaydi"],"a":0,"e":"Диапазон канала 5 МГц, ширина ≈ 20 МГц."},
-   {"q":"Команда, показывающая текущий канал и сигнал Wi-Fi?","o":["netsh wlan показывать интерфейсы","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"show interfaces SSID, Band, Channel, Signal, частоты."},
+   {"q":"Команда, показывающая текущий канал и сигнал Wi-Fi?","o":["netsh wlan show interfaces","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"show interfaces SSID, Band, Channel, Signal, частоты."},
    {"q":"Wi-Fi ulangan, IP esa 169.254.x.x. Sabab?","o":["Адрес не извлечен с сервера DHCP","Сигнал слишком сильный","Kanal 36","WPA3 ishlatilmoqda"],"a":0,"e":"169.254.x.x — APIPA: DHCP javob bermaganda Windows o‘zi beradigan manzil."}]
   </script></div>
 </section>
@@ -1061,7 +1080,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Тема самостоятельного образования в программе предмета: <b>Принцип работы и практическое применение технологий Wi-Fi и Bluetooth</b> (4 часа) Настройте план беспроводного подключения для любого места или задачи: какие устройства будут подключаться через Bluetooth, какие через Wi-Fi, план диапазона и канала, настройки безопасности. <code>netsh wlan показывать сети mode=bssid</code> Вы можете использовать Google, чтобы изучить окружающую сеть и сделать выбор канала.</p>
+  <p>Тема самостоятельного образования в программе предмета: <b>Принцип работы и практическое применение технологий Wi-Fi и Bluetooth</b> (4 часа) Настройте план беспроводного подключения для любого места или задачи: какие устройства будут подключаться через Bluetooth, какие через Wi-Fi, план диапазона и канала, настройки безопасности. <code>netsh wlan show networks mode=bssid</code> Вы можете использовать Google, чтобы изучить окружающую сеть и сделать выбор канала.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Студенческий жилой массив: 20 комнат, много смежных сетей.",
    "Офис: 8 сотрудников, сетевой принтер и Bluetooth.",
@@ -1106,8 +1125,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><small>← Предыдущий урок</small><b>Лабораторная работа 13. Работа с интерфейсами HDMI, VGA, DisplayPort и USB</b></a><a class="next" href="15_Videokonferensiya_texnik_vositalarini_sozlash.html"><small>Следующий урок →</small><b>Работа лаборатории No 15 - Настройка технических средств видеоконференцсвязи</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Современные технические средства и их использование на основе научной программы (ЗТВФ2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">Дом: Главная страница eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><small>← Предыдущее занятие</small><b>Лабораторная работа 13. Работа с интерфейсами HDMI, VGA, DisplayPort и USB</b></a><a class="next" href="15_Videokonferensiya_texnik_vositalarini_sozlash.html"><small>Следующее занятие →</small><b>Лабораторная работа 15. Настройка технических средств видеоконференции</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Современные технические средства и их использование» (ZTVF2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

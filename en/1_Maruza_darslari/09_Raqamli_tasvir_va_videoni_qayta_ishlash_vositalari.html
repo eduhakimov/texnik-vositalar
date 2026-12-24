@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 9. Tools for Processing Digital Images and Video — Modern Technical Devices and Their Use</title>
-<meta name="description" content="Your phone camera has a “4K 60” mode, yet Instagram compresses the video anyway; the designer says “send it in CMYK”, and the printer prints colors duller than on the screen. In this lesson you will study the “DNA” of digital images and video — pixel, color model, resolution, fps, bitrate, codec and container — mix colors yourself, try real JPEG compression in the browser and calculate a memory card for video.">
+<meta name="description" content="Your phone camera has a “4K 60” mode, yet Instagram compresses the video anyway; the designer says “send it in CMYK”, and the printer produces duller colours than the ones on screen.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/en/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ztv", "title": "Tools for Processing Digital Images and Video", "lead": "Telefon kamerangizda «4K 60» rejimi bor, Instagram esa videoni baribir siqib yuboradi; dizayner «CMYK’da yuboring» deydi, printer esa ekrandagidan xiraroq rang chiqaradi. Bu darsda raqamli tasvir va videoning «DNK»sini — piksel, rang modeli, ruxsat, fps, bitreyt, kodek va konteynerni o‘rganasiz, ranglarni o‘zingiz aralashtirasiz, haqiqiy JPEG siqishni brauzerda sinab ko‘rasiz va video uchun xotira kartasini hisoblaysiz.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the concepts of raster and vector images, pixel, resolution, PPI/DPI and color depth", "you can explain the difference between the RGB and CMYK color models and convert from one model to the other", "tasvir (JPEG, PNG, WebP, HEIC, RAW, SVG) va video (MP4, MKV, MOV, WebM; H.264, H.265, AV1) formatlarini vazifaga qarab tanlay olasiz", "you can calculate video size, memory card capacity and the required write speed from resolution, fps and bitrate", "you can choose technical tools for creating, editing, storing and presenting images and video", "you can identify the factors that affect the quality of digital content and prevent quality loss"], "plan": ["The Main Concepts, Formats and Technical Parameters of Digital Images and Video Are Studied", "The Technical Devices Used for Creating, Editing, Storing and Demonstrating Images and Video Are Reviewed", "The Factors Affecting the Quality of Digital Content Are Analyzed"], "file": "09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ztv", "title": "Tools for Processing Digital Images and Video", "lead": "Your phone camera has a “4K 60” mode, yet Instagram compresses the video anyway; the designer says “send it in CMYK”, and the printer produces duller colours than the ones on screen. In this lesson you will study the “DNA” of digital images and video — pixel, colour model, resolution, fps, bitrate, codec and container — mix colours yourself, try real JPEG compression in the browser and calculate the memory card needed for a video.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the concepts of raster and vector images, pixel, resolution, PPI/DPI and color depth", "you can explain the difference between the RGB and CMYK color models and convert from one model to the other", "can choose image (JPEG, PNG, WebP, HEIC, RAW, SVG) and video (MP4, MKV, MOV, WebM; H.264, H.265, AV1) formats according to the task", "you can calculate video size, memory card capacity and the required write speed from resolution, fps and bitrate", "you can choose technical tools for creating, editing, storing and presenting images and video", "you can identify the factors that affect the quality of digital content and prevent quality loss"], "plan": ["The Main Concepts, Formats and Technical Parameters of Digital Images and Video Are Studied", "The Technical Devices Used for Creating, Editing, Storing and Demonstrating Images and Video Are Reviewed", "The Factors Affecting the Quality of Digital Content Are Analyzed"], "file": "09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -631,9 +631,9 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture · Modern Technical Devices</span>
+  <span class="kicker">Lecture · Modern technical devices</span>
   <h1>Tools for Processing Digital Images and Video</h1>
-  <p class="lead">Telefon kamerangizda «4K 60» rejimi bor, Instagram esa videoni baribir siqib yuboradi; dizayner «CMYK’da yuboring» deydi, printer esa ekrandagidan xiraroq rang chiqaradi. Bu darsda raqamli tasvir va videoning «DNK»sini — piksel, rang modeli, ruxsat, fps, bitreyt, kodek va konteynerni o‘rganasiz, ranglarni o‘zingiz aralashtirasiz, haqiqiy JPEG siqishni brauzerda sinab ko‘rasiz va video uchun xotira kartasini hisoblaysiz.</p>
+  <p class="lead">Your phone camera has a “4K 60” mode, yet Instagram compresses the video anyway; the designer says “send it in CMYK”, and the printer produces duller colours than the ones on screen. In this lesson you will study the “DNA” of digital images and video — pixel, colour model, resolution, fps, bitrate, codec and container — mix colours yourself, try real JPEG compression in the browser and calculate the memory card needed for a video.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 9</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
@@ -642,7 +642,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the concepts of raster and vector images, pixel, resolution, PPI/DPI and color depth</li><li>you can explain the difference between the RGB and CMYK color models and convert from one model to the other</li><li>tasvir (JPEG, PNG, WebP, HEIC, RAW, SVG) va video (MP4, MKV, MOV, WebM; H.264, H.265, AV1) formatlarini vazifaga qarab tanlay olasiz</li><li>you can calculate video size, memory card capacity and the required write speed from resolution, fps and bitrate</li><li>you can choose technical tools for creating, editing, storing and presenting images and video</li><li>you can identify the factors that affect the quality of digital content and prevent quality loss</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The Main Concepts, Formats and Technical Parameters of Digital Images and Video Are Studied</li><li>The Technical Devices Used for Creating, Editing, Storing and Demonstrating Images and Video Are Reviewed</li><li>The Factors Affecting the Quality of Digital Content Are Analyzed</li></ol></div></div><div class="pyto"><p>Today’s box holds — pixels! Every picture is really a table of numbers, and every video is a rapid succession of such tables. The JPEG compression in the simulator is real: your browser actually compresses the picture and measures its size :ik-kalkulyator:</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the concepts of raster and vector images, pixel, resolution, PPI/DPI and color depth</li><li>you can explain the difference between the RGB and CMYK color models and convert from one model to the other</li><li>can choose image (JPEG, PNG, WebP, HEIC, RAW, SVG) and video (MP4, MKV, MOV, WebM; H.264, H.265, AV1) formats according to the task</li><li>you can calculate video size, memory card capacity and the required write speed from resolution, fps and bitrate</li><li>you can choose technical tools for creating, editing, storing and presenting images and video</li><li>you can identify the factors that affect the quality of digital content and prevent quality loss</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The Main Concepts, Formats and Technical Parameters of Digital Images and Video Are Studied</li><li>The Technical Devices Used for Creating, Editing, Storing and Demonstrating Images and Video Are Reviewed</li><li>The Factors Affecting the Quality of Digital Content Are Analyzed</li></ol></div></div><div class="pyto"><p>Today’s box holds — pixels! Every picture is really a table of numbers, and every video is a rapid succession of such tables. The JPEG compression in the simulator is real: your browser actually compresses the picture and measures its size :ik-kalkulyator:</p></div></section>
 <div class="hook"><b class="q">Why is a picture sent to Telegram “as a file” sharper?</b><p>If you send a picture the ordinary way, the messenger shrinks it and recompresses it — saving traffic and server space. When you send it “as a file”, the original pixels and the original compression level are kept. Both may be JPEG, but the <b>resolution and compression level</b> are different. The quality of a digital image is controlled by exactly such parameters — today we will “get our hands on” them.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -752,8 +752,8 @@ code{color:var(--accent)}
   <h3>Image formats</h3>
   <div class="table-wrap"><div class="cap">Table 9.1. Main image formats</div>
   <table><thead><tr><th>Format</th><th>Compression</th><th>Transparency / animation</th><th>When to use</th></tr></thead><tbody>
-    <tr><td>JPEG</td><td>yo‘qotishli</td><td>no / no</td><td>photos, social networks; poor for text and lines</td></tr>
-    <tr><td>PNG</td><td>yo‘qotishsiz</td><td>yes / no</td><td>screenshots, logos, graphics with text, transparent background</td></tr>
+    <tr><td>JPEG</td><td>lossy</td><td>no / no</td><td>photos, social networks; poor for text and lines</td></tr>
+    <tr><td>PNG</td><td>lossless</td><td>yes / no</td><td>screenshots, logos, graphics with text, transparent background</td></tr>
     <tr><td>GIF</td><td>lossless, but 256 colors</td><td>simple / yes</td><td>simple animation, stickers (unsuitable for photos)</td></tr>
     <tr><td>WebP, AVIF</td><td>both kinds</td><td>yes / yes</td><td>websites: usually smaller than JPEG/PNG</td></tr>
     <tr><td>HEIC (HEIF)</td><td>lossy, efficient</td><td>yes / yes</td><td>the default format of many modern smartphones; some programs may not open it</td></tr>
@@ -765,7 +765,7 @@ code{color:var(--accent)}
   <h3>Video parameters</h3>
   <div class="table-wrap"><div class="cap">Table 9.2. Main parameters of video</div>
   <table><thead><tr><th>Parameter</th><th>Common values</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Permission</td><td>HD 1280×720 · Full HD 1920×1080 · QHD 2560×1440 · 4K UHD 3840×2160 · 8K 7680×4320</td><td>for cinemas, DCI 4K — 4096×2160</td></tr>
+    <tr><td>Resolution</td><td>HD 1280×720 · Full HD 1920×1080 · QHD 2560×1440 · 4K UHD 3840×2160 · 8K 7680×4320</td><td>for cinemas, DCI 4K — 4096×2160</td></tr>
     <tr><td>Aspect ratio</td><td>16:9 (horizontal), 9:16 (Reels, Shorts, TikTok), 1:1, 4:3, 21:9</td><td>shoot to suit the platform</td></tr>
     <tr><td>Frame rate</td><td>24 (23,976), 25, 30 (29,97), 50, 60, 120+</td><td>in countries with a 50 Hz mains, the traditional 25/50 fps</td></tr>
     <tr><td>Scan</td><td>progressive (p) or interlaced (i): 1080p, 1080i</td><td>“i” is old TV technology; on a computer it gives a “comb” artifact</td></tr>
@@ -843,9 +843,9 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-saqlash: Video bitrate and memory calculator</h4>
     <div class="m09-f">
-      <label>Permission<select class="m09-r"><option value="1280x720">720p (1280×720)</option><option value="1920x1080" selected>1080p (1920×1080)</option><option value="2560x1440">1440p (2560×1440)</option><option value="3840x2160">4K UHD (3840×2160)</option></select></label>
+      <label>Resolution<select class="m09-r"><option value="1280x720">720p (1280×720)</option><option value="1920x1080" selected>1080p (1920×1080)</option><option value="2560x1440">1440p (2560×1440)</option><option value="3840x2160">4K UHD (3840×2160)</option></select></label>
       <label>Frame rate<select class="m09-fps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label>
-      <label>Kodek<select class="m09-cd"><option value="1">H.264 (AVC)</option><option value="0.6">H.265 (HEVC) ≈ ×0.6</option><option value="0.5">AV1 ≈ ×0.5</option></select></label>
+      <label>Codec<select class="m09-cd"><option value="1">H.264 (AVC)</option><option value="0.6">H.265 (HEVC) ≈ ×0.6</option><option value="0.5">AV1 ≈ ×0.5</option></select></label>
       <label>Quality level<select class="m09-q"><option value="0.05">Web / economical</option><option value="0.1" selected>Good</option><option value="0.2">High (reserve for editing)</option></select></label>
       <label>Duration, minutes<input type="number" class="m09-t" min="1" max="600" value="10"></label>
       <label>Memory card, GB<select class="m09-sd"><option>32</option><option selected>64</option><option>128</option><option>256</option></select></label>
@@ -1014,10 +1014,10 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
-  [{"q":"What is the smallest element of a raster image called?","o":["Piksel","Vektor","Kadr","Kodek"],"a":0,"e":"Picture element — pixel."},
+  [{"q":"What is the smallest element of a raster image called?","o":["Piksel","Vektor","Kadr","Codec"],"a":0,"e":"Picture element — pixel."},
    {"q":"Which format is suitable for a logo to stay sharp at any size?","o":["SVG","JPEG","GIF","BMP"],"a":0,"e":"SVG — a vector format."},
    {"q":"How many colors can an RGB image with 8 bits per channel have?","o":["≈ 16,7 mln","256","65 536","≈ 1,07 mlrd"],"a":0,"e":"256³ = 16 777 216."},
    {"q":"Which is the main color model for print (the printing industry)?","o":["CMYK","RGB","HSV","YUV"],"a":0,"e":"Inks subtract light — a subtractive model."},
@@ -1089,7 +1089,7 @@ code{color:var(--accent)}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="08_Audio_va_video_texnik_vositalari.html"><small>← Previous lesson</small><b>Lecture 8. Audio and Video Technical Devices</b></a><a class="next" href="10_Simsiz_texnologiyalar_va_zamonaviy_ulanish_vositalari.html"><small>Next lesson →</small><b>Lecture 10. Wireless Technologies and Modern Connection Tools</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · based on the course syllabus “Modern Technical Devices and Their Use” (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Modern Technical Devices and Their Use” course syllabus (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

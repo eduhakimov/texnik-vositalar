@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лабораторная работа 6. Установка и настройка принтеров и устройств MFP — Современные технические средства и их использование</title>
-<meta name="description" content="Сегодня в студию поступило новое многофункциональное устройство (МФУ): принтер, сканер и копир в одном корпусе. Вы добавите его в Windows 10/11 по USB и по сети (IP-адрес), напечатаете пробную страницу, настроите параметры печати и, главное, научитесь работать с очередью печати: устраните ситуации «offline», «замялась бумага» и «очередь зависла» в симуляторе и на лабораторном компьютере.">
+<meta name="description" content="Сегодня в студию привезли новое многофункциональное устройство (МФУ): принтер, сканер и копир в одном корпусе. Вы добавите его в Windows 10/11 по USB и по сети (по IP-адресу), распечатаете пробную страницу, настроите параметры печати и, главное, научитесь работать с очередью печати (print queue)…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "Установка и настройка принтеров и устройств MFP", "lead": "Сегодня в студию поступило новое <b>многофункциональное устройство (МФУ)</b>: принтер, сканер и копир в одном корпусе. Вы добавите его в Windows 10/11 по USB и по сети (IP-адрес), напечатаете пробную страницу, настроите параметры печати и, главное, научитесь работать с <b>очередью печати</b> (print queue): устраните ситуации «offline», «замялась бумага» и «очередь зависла» в симуляторе и на лабораторном компьютере.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете различать типы принтеров и состав МФУ, а также способы их подключения (USB, Ethernet, Wi-Fi)", "вы сможете добавить принтер в Windows 10/11 автоматически и вручную (по IP-адресу)", "вы сможете выбрать принтер по умолчанию и правильно настроить параметр «Разрешить Windows управлять принтером по умолчанию»", "вы сможете напечатать пробную страницу и настроить параметры печати (двусторонняя печать, копии, страниц на листе)", "вы сможете приостанавливать, возобновлять, перезапускать и отменять документы в очереди печати", "вы сможете перезапустить службу Print Spooler и очистить зависшую очередь", "вы сможете рассчитать расход бумаги и стоимость одной страницы"], "plan": ["Установка и настройка принтеров и устройств MFP"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "Установка и настройка принтеров и устройств MFP", "lead": "Сегодня в студию привезли новое <b>многофункциональное устройство (МФУ)</b>: принтер, сканер и копир в одном корпусе. Вы добавите его в Windows 10/11 по USB и по сети (по IP-адресу), распечатаете пробную страницу, настроите параметры печати и, главное, научитесь работать с <b>очередью печати</b> (print queue): устраните ситуации «offline», «замятие бумаги», «очередь зависла» в симуляторе и на лабораторном компьютере.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете различать типы принтеров и состав МФУ, а также способы их подключения (USB, Ethernet, Wi-Fi)", "вы сможете добавить принтер в Windows 10/11 автоматически и вручную (по IP-адресу)", "вы сможете выбрать принтер по умолчанию и правильно настроить параметр «Разрешить Windows управлять принтером по умолчанию»", "вы сможете напечатать пробную страницу и настроить параметры печати (двусторонняя печать, копии, страниц на листе)", "вы сможете приостанавливать, возобновлять, перезапускать и отменять документы в очереди печати", "вы сможете перезапустить службу Print Spooler и очистить зависшую очередь", "вы сможете рассчитать расход бумаги и стоимость одной страницы"], "plan": ["Установка и настройка принтеров и устройств MFP"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Современные технические средства и их использование</span></a>
@@ -633,12 +633,12 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">Лабораторная работа · Современные технические средства</span>
   <h1>Установка и настройка принтеров и устройств MFP</h1>
-  <p class="lead">Сегодня в студию поступило новое <b>многофункциональное устройство (МФУ)</b>: принтер, сканер и копир в одном корпусе. Вы добавите его в Windows 10/11 по USB и по сети (IP-адрес), напечатаете пробную страницу, настроите параметры печати и, главное, научитесь работать с <b>очередью печати</b> (print queue): устраните ситуации «offline», «замялась бумага» и «очередь зависла» в симуляторе и на лабораторном компьютере.</p>
+  <p class="lead">Сегодня в студию привезли новое <b>многофункциональное устройство (МФУ)</b>: принтер, сканер и копир в одном корпусе. Вы добавите его в Windows 10/11 по USB и по сети (по IP-адресу), распечатаете пробную страницу, настроите параметры печати и, главное, научитесь работать с <b>очередью печати</b> (print queue): устраните ситуации «offline», «замятие бумаги», «очередь зависла» в симуляторе и на лабораторном компьютере.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лабораторная работа 6</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">:ik-noutbuk: <b>Симуляторы устройств</b> · тест-драйв</span>
-    <span class="chip">⚡ Подключили, напечатали, очередь чиста</span>
+    <span class="chip">⚡ Подключено, напечатано, очередь чиста</span>
   </div>
   <div class="num">06</div>
 </header>
@@ -678,7 +678,7 @@ code{color:var(--accent)}
     <tr><td>Ethernet (проводная сеть)</td><td>стабильно, пользуется весь офис</td><td>нужен IP-адрес (часто статический или зарезервированный)</td><td>Standard TCP/IP Port</td></tr>
     <tr><td>Wi-Fi</td><td>без кабеля, работает и с телефоном</td><td>чувствителен к сигналу и смене IP</td><td>TCP/IP или WSD</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Принтеру, печатающему кассовые чеки, нужен картридж с чернилами.","a":false,"e":"Кассовые принтеры обычно термические — краска не используется, темнеет специальная термобумага."},
    {"s":"Когда вы добавляете сетевой принтер по IP-адресу, важно, чтобы IP-адрес принтера не менялся.","a":true,"e":"Если IP изменится, порт будет «смотреть» на старый адрес, и принтер станет offline. Поэтому принтеру назначают статический IP или резервирование DHCP."},
    {"s":"Если остановить службу Print Spooler, печать станет ещё быстрее.","a":false,"e":"Если Spooler остановится, печать не будет работать вообще — он управляет очередью."},
@@ -692,7 +692,7 @@ code{color:var(--accent)}
 
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-maqsad: Цель работы</h4><p>Сформировать навыки подключения принтера и МФУ к компьютеру по USB и по сети, установки в Windows 10/11, настройки принтера по умолчанию и параметров печати, печати пробной страницы, управления очередью печати и устранения типичных неисправностей с помощью службы Print Spooler.</p></div>
-    <div class="card"><h4 style="margin-top:0">Оборудование и программы</h4><ul>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Оборудование и программы</h4><ul>
       <li>Компьютер с Windows 10 или 11 (права администратора — через лаборанта)</li>
       <li>Лазерный или струйный принтер / МФУ, USB-кабель (типа A–B), сетевой кабель</li>
       <li>Бумага A4 (5–10 листов для проверки)</li>
@@ -775,7 +775,7 @@ Running  Spooler   Print Spooler</pre></div>
     <div class="a06-g">
       <div>
         <div class="a06-win">
-          <div class="a06-tb"><span class="a06-title">Ofis MFP</span><span class="a06-pst"></span></div>
+          <div class="a06-tb"><span class="a06-title">Офисное МФУ</span><span class="a06-pst"></span></div>
           <div class="a06-tw"><table><thead><tr><th>Документ</th><th>Статус</th><th>Страниц</th></tr></thead><tbody></tbody></table></div>
           <div class="a06-act">
             <button class="btn sm" type="button" data-a="pause">:ik-pauza: Остановить</button>
@@ -803,7 +803,7 @@ Running  Spooler   Print Spooler</pre></div>
         </div>
         <div class="a06-box"><h5>services.msc → Print Spooler</h5>
           <div class="a06-out a06-svc"></div>
-          <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="stop">Остановка</button><button class="btn sm" type="button" data-a="clear">Очистить spool\PRINTERS</button><button class="btn sm" type="button" data-a="start">Запуск</button></div>
+          <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="stop">Остановка</button><button class="btn sm" type="button" data-a="clear">Очистить spool\PRINTERS</button><button class="btn sm" type="button" data-a="start">Запустить</button></div>
         </div>
       </div>
     </div>
@@ -1183,7 +1183,7 @@ print(f"Hafta: {kun // kun_hafta}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"><small>← Предыдущее занятие</small><b>Лабораторная работа 5. Работа с клавиатурой, мышью, веб-камерой и микрофоном</b></a><a class="next" href="07_Skaner_qurilmasi_bilan_ishlash_va_hujjatlarni_raqamlashtirish.html"><small>Следующее занятие →</small><b>Лабораторная работа 7. Работа со сканером и оцифровка документов</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Современные технические средства и их использование» (ZTVF2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Современные технические средства и их использование» (ZTVF2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

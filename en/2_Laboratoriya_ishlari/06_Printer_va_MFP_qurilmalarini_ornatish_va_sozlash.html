@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab work 6. Installing and Configuring Printers and MFP Devices — Modern Technical Devices and Their Use</title>
-<meta name="description" content="Today a new multifunction device (MFP) has arrived at the studio: printer, scanner and copier in one housing. You will add it to Windows 10/11 over USB and the network (IP address), print a test page, adjust the print settings and, most importantly, learn to work with the print queue: you will fix “offline”, “paper jam” and “stuck queue” situations in the simulator and on the lab computer.">
+<meta name="description" content="Today a new multifunction device (MFP) has arrived in the studio: printer, scanner and copier in one case. You will add it to Windows 10/11 via USB and over the network (IP address), print a test page, adjust the print settings and, most importantly, learn to work with the print queue (print…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "Installing and Configuring Printers and MFP Devices", "lead": "Today a new <b>multifunction device (MFP)</b> has arrived at the studio: printer, scanner and copier in one housing. You will add it to Windows 10/11 over USB and the network (IP address), print a test page, adjust the print settings and, most importantly, learn to work with the <b>print queue</b>: you will fix “offline”, “paper jam” and “stuck queue” situations in the simulator and on the lab computer.", "duration": "2 academic hours (80 minutes)", "goals": ["you can tell printer types and the parts of an MFP apart, and their connection methods (USB, Ethernet, Wi-Fi)", "you can add a printer in Windows 10/11 both automatically and manually (by IP address)", "you can choose the default printer and set the “Let Windows manage my default printer” option correctly", "you can print a test page and adjust the print settings (double-sided, copies, pages per sheet)", "you can pause, resume, restart and cancel documents in the print queue", "you can restart the Print Spooler service and clear a stuck queue", "you can calculate paper consumption and the cost of one page"], "plan": ["Installing and Configuring Printers and MFP Devices"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "Installing and Configuring Printers and MFP Devices", "lead": "Today a new <b>multifunction device (MFP)</b> has arrived in the studio: printer, scanner and copier in one case. You will add it to Windows 10/11 via USB and over the network (IP address), print a test page, adjust the print settings and, most importantly, learn to work with the <b>print queue</b> (print queue): you will fix situations such as “offline”, “paper jam” and “queue stuck” in a simulator and on a lab computer.", "duration": "2 academic hours (80 minutes)", "goals": ["you can tell printer types and the parts of an MFP apart, and their connection methods (USB, Ethernet, Wi-Fi)", "you can add a printer in Windows 10/11 both automatically and manually (by IP address)", "you can choose the default printer and set the “Let Windows manage my default printer” option correctly", "you can print a test page and adjust the print settings (double-sided, copies, pages per sheet)", "you can pause, resume, restart and cancel documents in the print queue", "you can restart the Print Spooler service and clear a stuck queue", "you can calculate paper consumption and the cost of one page"], "plan": ["Installing and Configuring Printers and MFP Devices"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -633,7 +633,7 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">Lab work · Modern technical devices</span>
   <h1>Installing and Configuring Printers and MFP Devices</h1>
-  <p class="lead">Today a new <b>multifunction device (MFP)</b> has arrived at the studio: printer, scanner and copier in one housing. You will add it to Windows 10/11 over USB and the network (IP address), print a test page, adjust the print settings and, most importantly, learn to work with the <b>print queue</b>: you will fix “offline”, “paper jam” and “stuck queue” situations in the simulator and on the lab computer.</p>
+  <p class="lead">Today a new <b>multifunction device (MFP)</b> has arrived in the studio: printer, scanner and copier in one case. You will add it to Windows 10/11 via USB and over the network (IP address), print a test page, adjust the print settings and, most importantly, learn to work with the <b>print queue</b> (print queue): you will fix situations such as “offline”, “paper jam” and “queue stuck” in a simulator and on a lab computer.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lab work 6</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
@@ -662,8 +662,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>Printer types were covered in detail in Lecture 5. For the lab the most important things are <b>where they are used</b> and their connection methods.</p>
   <div class="table-wrap"><div class="cap">Table 6.1. Printer types: a quick refresher</div>
   <table><thead><tr><th>Type</th><th>How it works</th><th>Strength</th><th>Where it is found</th></tr></thead><tbody>
@@ -736,7 +736,7 @@ Running  Spooler   Print Spooler</pre></div>
     <li><div class="st-title">Windows test page</div><p>Printer page → <b>Print test page</b>. The printed page shows the printer name, the driver name and version, and the port name — add a photo of it to your report. If the page does not come out, open the queue.</p></li>
     <li><div class="st-title">Print settings</div><p><b>Printing preferences</b>: paper size (A4), orientation, <b>double-sided</b> (Print on both sides — long or short edge), <b>pages per sheet</b> (Pages per sheet), quality or toner-saving mode. The value set here becomes the default for all applications.</p></li>
     <li><div class="st-title">For a single document</div><p>In the application’s “Print” window (<kbd>Ctrl</kbd>+<kbd>P</kbd>), for this document only: number of copies, “Collate” (in the order 1,2,3, 1,2,3), page range (for example <code>1-5, 8</code>), double-sided.</p></li>
-    <li><div class="st-title">Sharing (optional)</div><p>USB printer: <b>Printer properties → Sharing → “Share this printer”</b>. On another computer: <code>\\COMPUTER-NAME</code> → double-click the printer. In the lab, do this with the lab assistant’s permission.</p></li>
+    <li><div class="st-title">Sharing (optional)</div><p>USB printer: <b>Printer properties → Sharing → “Share this printer”</b>. On another computer: <code>\\KOMPYUTER-NOMI</code> → double-click the printer. In the lab, do this with the lab assistant’s permission.</p></li>
   </ol>
 
   <h3>Step 4. Queue simulator: “The printer doesn’t print”</h3>
@@ -775,7 +775,7 @@ Running  Spooler   Print Spooler</pre></div>
     <div class="a06-g">
       <div>
         <div class="a06-win">
-          <div class="a06-tb"><span class="a06-title">Ofis MFP</span><span class="a06-pst"></span></div>
+          <div class="a06-tb"><span class="a06-title">Office MFP</span><span class="a06-pst"></span></div>
           <div class="a06-tw"><table><thead><tr><th>Document</th><th>Status</th><th>Pages</th></tr></thead><tbody></tbody></table></div>
           <div class="a06-act">
             <button class="btn sm" type="button" data-a="pause">:ik-pauza: Pause</button>
@@ -803,7 +803,7 @@ Running  Spooler   Print Spooler</pre></div>
         </div>
         <div class="a06-box"><h5>services.msc → Print Spooler</h5>
           <div class="a06-out a06-svc"></div>
-          <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="stop">Stop</button><button class="btn sm" type="button" data-a="clear">Clear spool\PRINTERS</button><button class="btn sm" type="button" data-a="start">Run</button></div>
+          <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="stop">Stop</button><button class="btn sm" type="button" data-a="clear">Clear spool\PRINTERS</button><button class="btn sm" type="button" data-a="start">Launch</button></div>
         </div>
       </div>
     </div>
@@ -973,8 +973,8 @@ Running  Spooler   Print Spooler</pre></div>
   </ul>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">7 tasks from easy to hard, all checked automatically. The queue simulator (4 scenarios) and the 3 questions in the calculator also count towards your grade.</p>
 
   <div class="w-match" data-title="1. Printer type and where it is used" data-desc="Match the most suitable printer type to each job."><script type="application/json">
@@ -1183,7 +1183,7 @@ print(f"Hafta: {kun // kun_hafta}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"><small>← Previous lesson</small><b>Lab work 5. Working with the Keyboard, Mouse, Webcam and Microphone</b></a><a class="next" href="07_Skaner_qurilmasi_bilan_ishlash_va_hujjatlarni_raqamlashtirish.html"><small>Next lesson →</small><b>Lab work 7. Working with a Scanner and Digitizing Documents</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · based on the course programme “Modern Technical Devices and Their Use” (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Modern Technical Devices and Their Use” course syllabus (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

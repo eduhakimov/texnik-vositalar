@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laboratory work No 10 - Connecting audio devices and setting sound parameters Use of modern technical tools</title>
-<meta name="description" content="The speaker is connected, and the audio comes from your laptop. You can't zoom in, or you have a voice that's too low to be heard. Today we're going to calibrate audio devices, select input and output devices on Windows, test left and right channels with real test signals, and then use the mixer simulator">
+<title>Lab work 10. Connecting Audio Devices and Configuring Sound Parameters — Modern Technical Devices and Their Use</title>
+<meta name="description" content="The speaker is connected — but the sound comes out of the laptop. In Zoom they can't hear you, or your voice “crackles” and breaks up.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "laboratoriya", "num": 10, "prog": "ztv", "title": "Connect audio devices and configure sound settings", "lead": "The speaker's plugged in, and the audio is coming out of your laptop. So you can't hear yourself with Zoom, or you have a shrunken voice. <b>output and input</b> We're going to select the devices, test the left and right channels with a real test signal. <b>the mixer simulator</b>And we can do it without clipping, without noise.", "duration": "2 academic hours (80 minutes)", "goals": ["You can identify and connect audio connectors (3.5 mm TRS/TRRS, USB, XLR, HDMI, optical, Bluetooth)", "In Windows, you can select a standard input and output device, and adjust the volume and balance", "You can test the left and right channels of your colon with a test signal", "You can set the microphone to the recommended speech range (approximately −12...−6 dBFS)", "You can control the balance of clipping, noise and background music in the mixer", "you can do simple calculations on discretion frequency, resolution and dB"], "plan": ["Connect audio devices and configure sound settings"], "file": "10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "laboratoriya", "num": 10, "prog": "ztv", "title": "Connecting Audio Devices and Configuring Sound Parameters", "lead": "The speaker is connected — but the sound comes out of the laptop. In Zoom they can't hear you, or your voice “crackles” and breaks up. Today we will connect audio devices properly, choose the <b>output and input</b> devices in Windows, check the left and right channels with a real test signal and set levels without clipping or noise in a <b>mixer simulator</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["You can identify and connect audio connectors (3.5 mm TRS/TRRS, USB, XLR, HDMI, optical, Bluetooth)", "In Windows, you can select a standard input and output device, and adjust the volume and balance", "You can test the left and right channels of your colon with a test signal", "You can set the microphone to the recommended speech range (approximately −12...−6 dBFS)", "You can control the balance of clipping, noise and background music in the mixer", "you can do simple calculations on discretion frequency, resolution and dB"], "plan": ["Connecting Audio Devices and Configuring Sound Parameters"], "file": "10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern technical means and their use</span></a>
-  <span class="crumb">/ Laboratory work / 10 laboratory work</span>
+  <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
+  <span class="crumb">/ Lab work / Lab work 10</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Laboratory work · Modern equipment</span>
-  <h1>Connect audio devices and configure sound settings</h1>
-  <p class="lead">The speaker's plugged in, and the audio is coming out of your laptop. So you can't hear yourself with Zoom, or you have a shrunken voice. <b>output and input</b> We're going to select the devices, test the left and right channels with a real test signal. <b>the mixer simulator</b>And we can do it without clipping, without noise.</p>
+  <span class="kicker">Lab work · Modern technical devices</span>
+  <h1>Connecting Audio Devices and Configuring Sound Parameters</h1>
+  <p class="lead">The speaker is connected — but the sound comes out of the laptop. In Zoom they can't hear you, or your voice “crackles” and breaks up. Today we will connect audio devices properly, choose the <b>output and input</b> devices in Windows, check the left and right channels with a real test signal and set levels without clipping or noise in a <b>mixer simulator</b>.</p>
   <div class="meta">
-    <span class="chip">- two books: <b>Laboratory work 10</b></span>
+    <span class="chip">:ik-kitob: <b>Lab work 10</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
-    <span class="chip">The notebook: <b>Simulators of the installation</b> · test drive</span>
-    <span class="chip">Listen. Measure. Balance yourself.</span>
+    <span class="chip">:ik-noutbuk: <b>Device simulators</b> · test drive</span>
+    <span class="chip">⚡ Listen. Measure. Balance.</span>
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can identify and connect audio connectors (3.5 mm TRS/TRRS, USB, XLR, HDMI, optical, Bluetooth)</li><li>In Windows, you can select a standard input and output device, and adjust the volume and balance</li><li>You can test the left and right channels of your colon with a test signal</li><li>You can set the microphone to the recommended speech range (approximately −12...−6 dBFS)</li><li>You can control the balance of clipping, noise and background music in the mixer</li><li>you can do simple calculations on discretion frequency, resolution and dB</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Connect audio devices and configure sound settings</li></ol></div></div><div class="pyto"><p>The two rules of voice editing: <b>move the microphone closer</b> (change the distance, not the amplifier) and <b>Do not touch 0 dBFS</b> then the digital audio is cut and no software can recover it.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can identify and connect audio connectors (3.5 mm TRS/TRRS, USB, XLR, HDMI, optical, Bluetooth)</li><li>In Windows, you can select a standard input and output device, and adjust the volume and balance</li><li>You can test the left and right channels of your colon with a test signal</li><li>You can set the microphone to the recommended speech range (approximately −12...−6 dBFS)</li><li>You can control the balance of clipping, noise and background music in the mixer</li><li>you can do simple calculations on discretion frequency, resolution and dB</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Connecting Audio Devices and Configuring Sound Parameters</li></ol></div></div><div class="pyto"><p>The two rules of voice editing: <b>move the microphone closer</b> (change the distance, not the amplifier) and <b>Do not touch 0 dBFS</b> then the digital audio is cut and no software can recover it.</p></div></section>
 <div class="hook"><b class="q">Why is the sound coming from your laptop instead of a new speaker?</b><p>You bring a new USB stick into the classroom, and it's plugged in, and the light is on... but music still comes out of that laptop's tiny speaker. <b>which device is standard</b> and the <b>floors</b> So today we're going to sort them out.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -662,7 +662,7 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Procedure" data-sub="Laboratory">
+<section class="sec" data-toc="Work procedure" data-sub="Lab">
   <h2>About the lab work</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Skills in connecting audio devices to a computer, selecting and configuring output and input devices in Windows, checking stereo channels, balancing microphone and background noise levels without clipping and with low noise.</p></div>
@@ -687,8 +687,8 @@ code{color:var(--accent)}
   </ul>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 10.1 Audio connectors and connections</div>
   <table><thead><tr><th>Connector</th><th>Signal</th><th>Where it is found</th><th>Note</th></tr></thead><tbody>
     <tr><td>3.5 mm, green</td><td>Analog stereo output (line out)</td><td>Computer back panel</td><td>Bathing suit, column</td></tr>
@@ -714,19 +714,19 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Connecting and configuring" data-sub="Topic 10.1">
-  <h2>Connect audio devices and configure sound settings</h2>
+  <h2>Connecting Audio Devices and Configuring Sound Parameters</h2>
   <p class="lead-p">Previously <b>output</b> (listening), then <b>entry</b> (writing), and at the end of both <b>and balance</b>Do each step on your computer, and then click "Customize".</p>
 
   <h3>Sample assignment 1 . Output device and stereo test</h3>
   <ol class="steps">
     <li><div class="st-title">Connect and wait</div><p>Plug in the driver or column (3.5 mm into a green cell; USB into any USB port). The first time that the USB device is plugged in, Windows will install the driver automatically Wait a few seconds.</p></li>
-    <li><div class="st-title">Select standard output</div><p>Windows 11: What is it ? <b>The Settings</b> (<kbd>The Win</kbd>+<kbd>I to</kbd>) → <b>The system</b> (System) → <b>The Sound</b> (Sound) → <b>Exit the system</b> Select a device in the (Output) section. Faster way: use the speaker icon → next to the audio slider on the taskbar <b>›</b> → device. in Windows 10 also Settings → System → Sound → Choose your output device.</p></li>
-    <li><div class="st-title">Classic window: mmsys.cpl</div><p><kbd>The Win</kbd>+<kbd>R is</kbd> → <code>mmsys.cpl</code> → <b>Performed</b> (Playback) label. Select the device <b>Set as Standard</b> (Set by default). <b>Features of</b> (Properties) → <b>Lines and lines</b> (Levels) → <b>Balance sheet</b> Check that the left and right channels are the same in Balance. <b>Additional</b> The standard format (e.g., 24 bit, 48000 Hz) and <b>Testing</b> The test button.</p></li>
+    <li><div class="st-title">Select standard output</div><p>Windows 11: What is it ? <b>The Settings</b> (<kbd>Win</kbd>+<kbd>I</kbd>) → <b>The system</b> (System) → <b>The Sound</b> (Sound) → <b>Exit the system</b> Select a device in the (Output) section. Faster way: use the speaker icon → next to the audio slider on the taskbar <b>›</b> → device. in Windows 10 also Settings → System → Sound → Choose your output device.</p></li>
+    <li><div class="st-title">Classic window: mmsys.cpl</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mmsys.cpl</code> → <b>Performed</b> (Playback) label. Select the device <b>Set as Standard</b> (Set by default). <b>Features of</b> (Properties) → <b>Lines and lines</b> (Levels) → <b>Balance sheet</b> Check that the left and right channels are the same in Balance. <b>Additional</b> The standard format (e.g., 24 bit, 48000 Hz) and <b>Testing</b> The test button.</p></li>
     <li><div class="st-title">Height Chain</div><p>The height you hear depends on several things: the height in the app → <b>Sound mixer</b> The app slider in (Volume mixer, Settings → System → Sound → Voice mixer) → total height → the column itself. If there is no sound, check the chain from beginning to end.</p></li>
     <li><div class="st-title">Left and Right</div><p>Listen to the left and right channels separately with the generator below. Look for L and R symbols on the receiver. In a pair of speakers, the left speaker should be to the left of the listener.</p></li>
   </ol>
 
-  <h3>Test-signal generator: left, right and hearing test</h3>
+  <h3>:ik-musiqa: Test signal generator: left, right and hearing test</h3>
   <p><b>Previously</b> Turn the speaker down, then turn it on. The generator creates a true tone in your browser (Web Audio). In Test mode, the signal will randomly sound on either the left or right channel. Choose which side you want to hear from.</p>
   <div class="widget" id="a10-lr">
     <style>
@@ -740,7 +740,7 @@ code{color:var(--accent)}
     </style>
     <div class="w-head"><span class="w-badge">The Generator</span><span class="w-title">Stereo channel testing</span><span class="w-score"></span></div>
     <div class="a10-g">
-      <div class="ctrl"><label>Height <output class="a10-vo">15%</output></label><input type="range" class="a10-v" min="1" max="60" value="15" aria-label="balandlik"></div>
+      <div class="ctrl"><label>Height <output class="a10-vo">15%</output></label><input type="range" class="a10-v" min="1" max="60" value="15" aria-label="height"></div>
       <div class="ctrl"><label>Frequency</label><select class="inp a10-f"><option value="250">250 Hz (low)</option><option value="440" selected>440 Hz ( Lya )</option><option value="1000">1000 Hz (measured tone)</option><option value="8000">8000 Hz (high)</option></select></div>
     </div>
     <div class="a10-hd"><span class="a10-L">L is</span><span class="a10-R">R is</span></div>
@@ -751,7 +751,7 @@ code{color:var(--accent)}
       <button class="btn sm a10-stop" type="button">Stop</button>
     </div>
     <div class="a10-big">
-      <button class="btn sm primary a10-test" type="button">Test: 6 randomly selected signals</button>
+      <button class="btn sm primary a10-test" type="button">:ik-musiqa: Test: 6 random signals</button>
       <button class="btn sm a10-ans" type="button" data-a="-1" disabled>I heard it on the left</button>
       <button class="btn sm a10-ans" type="button" data-a="1" disabled>I heard right</button>
     </div>
@@ -794,7 +794,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Chat mode</div><p><code>mmsys.cpl</code> → <b>Contacts</b> (Communications) Note: Windows automatically lowers other sounds during a call (e.g., 80%). When recording video lessons, this may give you an unexpected silence if necessary select Do nothing.</p></li>
   </ol>
 
-  <h3>: two-thirds: Simulator: mixer and surface indicators</h3>
+  <h3>:ik-oyin: Simulator: mixer and level meters</h3>
   <p>The script: <b>online course recording</b>. The microphone (speech), background music, and system notifications are all recorded in a single recording. Achieve the following with distance, boost, fader, and Mute. Indicators oscillate vibrant, while checks are calculated at nominal peak levels.</p>
   <div class="widget" id="a10-mix">
     <style>
@@ -908,8 +908,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">Stereo test and mixer the first two tasks.</p>
 
   <div class="w-match" data-title="3 . Connector → task" data-desc="Adapt each connector or housing to its function."><script type="application/json">
@@ -922,7 +922,7 @@ code{color:var(--accent)}
   </script></div>
 
   <h3>4 , Audio Calculator</h3>
-  <p>Formulalar: dB = 20·log<sub>10</sub>(A₂/A₁); Nayquist chastotasi = f<sub>s</sub> / 2; PCM oqimi = f<sub>s</sub> × bit × kanal; nazariy dinamik diapazon ≈ 6,02 × bit dB. 1 MB = 10<sup>6</sup> bayt deb oling. ±2% xatolikka ruxsat.</p>
+  <p>Formulas: dB = 20·log<sub>10</sub>(A₂/A₁); Nyquist frequency = f<sub>s</sub> / 2; PCM stream = f<sub>s</sub> × bit × channels; theoretical dynamic range ≈ 6.02 × bit dB. Take 1 MB = 10<sup>6</sup> bytes. A ±2% error is allowed.</p>
   <div class="widget" id="a10-calc">
     <style>
       #a10-calc .a10-q{display:grid;grid-template-columns:minmax(0,1fr) 130px 28px;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;font-size:.92rem}
@@ -998,9 +998,9 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="hayot">
-    <div><span class="e">The microphone:</span><b>Videos and blogs</b>Audio recording for YouTube or Telegram: nearby microphone, −12...−6 dBFS, notifications are on.</div>
-    <div><span class="e">: two people:</span><b>Events</b>In the university auditorium, a mixer tunes each microphone channel individually -- just like in a simulator.</div>
-    <div><span class="e">The two-chat:</span><b>Chat on the Internet</b>Most of the problem with "We can't hear you" on Zoom/Teams is that it's the wrong input device.</div>
+    <div><span class="e">:ik-mikrofon:</span><b>Video lessons and blogs</b>Voice recording for YouTube or Telegram: a close microphone, −12…−6 dBFS, notifications off.</div>
+    <div><span class="e">:ik-odamlar:</span><b>Events</b>In a university hall the sound engineer adjusts each microphone channel separately — just like in the simulator.</div>
+    <div><span class="e">:ik-chat:</span><b>Online communication</b>Most “we can't hear you” problems in Zoom/Teams come from the wrong input device being selected.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"A practical target for the peak level in speech recording?","o":["Taxminan −12…−6 dBFS","0 dBFS","+6 dBFS","−50 dBFS"],"a":0,"e":"It's a lot slower than the clipping, and much louder than the noise."},
@@ -1072,8 +1072,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_Interaktiv_doska_bilan_ishlash.html"><small>← Previous lesson</small><b>Laboratory work 9. working with interactive board</b></a><a class="next" href="11_Videokamera_va_veb_kamera_bilan_ishlash.html"><small>Next class →</small><b>Laboratory work 11 - working with video camera and webcam</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li On the basis of Modern technical means and their use science program (ZTVF2606) · Andijan State University <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_Interaktiv_doska_bilan_ishlash.html"><small>← Previous lesson</small><b>Lab work 9. Working with an Interactive Whiteboard</b></a><a class="next" href="11_Videokamera_va_veb_kamera_bilan_ishlash.html"><small>Next lesson →</small><b>Lab work 11. Working with a Video Camera and Webcam</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Modern Technical Devices and Their Use” course syllabus (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лабораторная работа No 17 . Установка и обновление драйверов устройств Использование современных технических средств</title>
-<meta name="description" content="Новый принтер подключен не печатает. Обновление Windows отсутствует Wi-Fi. В большинстве случаев виноваты драйверы. Сегодня вы работаете с Диспетчером устройств, дополнительными драйверами Windows Update и pnputil: определение неизвестного устройства по идентификатору оборудования, драйвер">
+<title>Лабораторная работа 17. Установка и обновление драйверов устройств — Современные технические средства и их использование</title>
+<meta name="description" content="Подключили новый принтер — не печатает. Windows обновилась — пропал Wi‑Fi. В большинстве таких случаев «виноват» драйвер.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ztv", "title": "Установка и обновление драйверов", "lead": "Новый принтер подключен не печатает. Обновление Windows Wi-Fi отсутствует. В большинстве случаев виноваты <b>драйвер</b>. Сегодня мы представили Диспетчер устройств , дополнительные драйверы и <code>пнпутил</code> Вы узнаете, как идентифицировать неизвестное устройство по идентификатору аппаратного обеспечения, установить драйвер, обновить, отменить и удалить, а в симуляторе вы будете лечить шесть устройств с желтым знаком.", "duration": "2 академических часа (80 минут)", "goals": ["Откройте диспетчер устройств и посмотрите на желтый треугольник, стрелку вниз и надпись \"Другие устройства\"", "вы можете определить причину сбоя по кодам ошибок (Code 10, 22, 28, 43, 52)", "Вы можете найти производителя неизвестного устройства по идентификатору оборудования (VEN/DEV, VID/PID)", "вы можете установить драйвер автоматически, с помощью дополнительных обновлений Windows Update и пакета разработчиков", "После проблемного обновления вы можете полностью удалить и переустановить драйвер", "Вы можете создать точку восстановления перед изменением и проверить результат с помощью pnputil и PowerShell"], "plan": ["Установка и обновление драйверов"], "file": "17_Qurilma_drayverlarini_ornatish_va_yangilash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ztv", "title": "Установка и обновление драйверов устройств", "lead": "Подключили новый принтер — не печатает. Windows обновилась — пропал Wi‑Fi. В большинстве таких случаев «виноват» <b>драйвер</b>. Сегодня вы поработаете с Диспетчером устройств (Device Manager), необязательными драйверами Windows Update и <code>pnputil</code>: научитесь определять неизвестное устройство по Hardware ID, устанавливать, обновлять, откатывать и удалять драйвер, а в симуляторе «вылечите» 6 устройств с жёлтым значком.", "duration": "2 академических часа (80 минут)", "goals": ["Откройте диспетчер устройств и посмотрите на желтый треугольник, стрелку вниз и надпись \"Другие устройства\"", "вы можете определить причину сбоя по кодам ошибок (Code 10, 22, 28, 43, 52)", "Вы можете найти производителя неизвестного устройства по идентификатору оборудования (VEN/DEV, VID/PID)", "вы можете установить драйвер автоматически, с помощью дополнительных обновлений Windows Update и пакета разработчиков", "После проблемного обновления вы можете полностью удалить и переустановить драйвер", "Вы можете создать точку восстановления перед изменением и проверить результат с помощью pnputil и PowerShell"], "plan": ["Установка и обновление драйверов устройств"], "file": "17_Qurilma_drayverlarini_ornatish_va_yangilash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Современные технические средства и их использование</span></a>
-  <span class="crumb">/ Лабораторное дело / Лабораторное дело No 17</span>
+  <span class="crumb">/ Лабораторная работа / Лабораторная работа 17</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цветовую тему" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -632,17 +632,17 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">Лабораторная работа · Современные технические средства</span>
-  <h1>Установка и обновление драйверов</h1>
-  <p class="lead">Новый принтер подключен не печатает. Обновление Windows Wi-Fi отсутствует. В большинстве случаев виноваты <b>драйвер</b>. Сегодня мы представили Диспетчер устройств , дополнительные драйверы и <code>пнпутил</code> Вы узнаете, как идентифицировать неизвестное устройство по идентификатору аппаратного обеспечения, установить драйвер, обновить, отменить и удалить, а в симуляторе вы будете лечить шесть устройств с желтым знаком.</p>
+  <h1>Установка и обновление драйверов устройств</h1>
+  <p class="lead">Подключили новый принтер — не печатает. Windows обновилась — пропал Wi‑Fi. В большинстве таких случаев «виноват» <b>драйвер</b>. Сегодня вы поработаете с Диспетчером устройств (Device Manager), необязательными драйверами Windows Update и <code>pnputil</code>: научитесь определять неизвестное устройство по Hardware ID, устанавливать, обновлять, откатывать и удалять драйвер, а в симуляторе «вылечите» 6 устройств с жёлтым значком.</p>
   <div class="meta">
-    <span class="chip">: двухкнига: <b>Лабораторная работа No 17</b></span>
+    <span class="chip">:ik-kitob: <b>Лабораторная работа 17</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">: ноутбук: <b>Симуляторы установки</b> · тест-драйв</span>
-    <span class="chip">Желтый знак Вопрос, код Ответ</span>
+    <span class="chip">:ik-noutbuk: <b>Симуляторы устройств</b> · тест-драйв</span>
+    <span class="chip">⚡ Жёлтый значок — вопрос, код — ответ</span>
   </div>
   <div class="num">17</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>Откройте диспетчер устройств и посмотрите на желтый треугольник, стрелку вниз и надпись "Другие устройства"</li><li>вы можете определить причину сбоя по кодам ошибок (Code 10, 22, 28, 43, 52)</li><li>Вы можете найти производителя неизвестного устройства по идентификатору оборудования (VEN/DEV, VID/PID)</li><li>вы можете установить драйвер автоматически, с помощью дополнительных обновлений Windows Update и пакета разработчиков</li><li>После проблемного обновления вы можете полностью удалить и переустановить драйвер</li><li>Вы можете создать точку восстановления перед изменением и проверить результат с помощью pnputil и PowerShell</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Установка и обновление драйверов</li></ol></div></div><div class="pyto"><p>Золотое правило работы с драйвером: <b>сначала точка восстановления, затем переход</b>. Загружать драйверы можно только из официального источника: Windows Update, веб-сайта производителя компьютера или устройства. Неизвестные программы в стиле Driver Booster Источник угрозы:ик-щит:</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>Откройте диспетчер устройств и посмотрите на желтый треугольник, стрелку вниз и надпись "Другие устройства"</li><li>вы можете определить причину сбоя по кодам ошибок (Code 10, 22, 28, 43, 52)</li><li>Вы можете найти производителя неизвестного устройства по идентификатору оборудования (VEN/DEV, VID/PID)</li><li>вы можете установить драйвер автоматически, с помощью дополнительных обновлений Windows Update и пакета разработчиков</li><li>После проблемного обновления вы можете полностью удалить и переустановить драйвер</li><li>Вы можете создать точку восстановления перед изменением и проверить результат с помощью pnputil и PowerShell</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Установка и обновление драйверов устройств</li></ol></div></div><div class="pyto"><p>Золотое правило работы с драйверами: <b>сначала точка восстановления, потом изменения</b>. Берите драйвер только из официального источника: Windows Update, сайт производителя компьютера или устройства. Неизвестные программы в духе «Driver Booster» — источник опасности :ik-qalqon:</p></div></section>
 <div class="hook"><b class="q">Почему Wi-Fi, который работал вчера, не работает сегодня?</b><p>Вечером ноутбук установил обновления и снова включил их. Утром в панели задач нет знака Wi‐Fi, а на диспетчере устройств рядом с адаптером появился желтый треугольник: <i>Не удалось запустить устройство (код 10)</i>Не стоит паниковать и переустанавливать Windows: в панели драйверов <b>Возвращение к предыдущему драйверу</b> Сегодня мы узнаем, какой символ и в каком коде используется .</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -667,19 +667,19 @@ code{color:var(--accent)}
   <div class="grid c3">
     <div class="feature"><div class="ic">!</div><h4>Желтый треугольник</h4><p>Устройство с проблемой: отсутствует драйвер, не запускается или ошибка.</p></div>
     <div class="feature"><div class="ic">↓</div><h4>Стрелка вниз</h4><p>Устройство отключено вручную (код 22). Это не сбой кто-то его отключил.</p></div>
-    <div class="feature"><div class="ic">?</div><h4>Boshqa qurilmalar</h4><p>Windows распознала устройство, но не смогла найти соответствующий драйвер: Неизвестное устройство, PCI ... Контроллер (обычно Code 28).</p></div>
+    <div class="feature"><div class="ic">?</div><h4>Другие устройства</h4><p>Windows распознала устройство, но не смогла найти соответствующий драйвер: Неизвестное устройство, PCI ... Контроллер (обычно Code 28).</p></div>
   </div>
   <div class="table-wrap"><div class="cap">Таблица 17.1 . Наиболее распространенные коды ошибок</div>
   <table><thead><tr><th>Код</th><th>Сообщение Windows (краткое)</th><th>Вероятная причина</th><th>Первая мера</th></tr></thead><tbody>
     <tr><td>1</td><td>Неверная конфигурация устройства</td><td>Драйвер отсутствует или недействителен</td><td>Обновление драйвера</td></tr>
     <tr><td>10</td><td>Не удалось запустить установку</td><td>Несовместимый или поврежденный драйвер, часто после обновления</td><td>Драйвер Roll Back или производителя</td></tr>
-    <tr><td>22</td><td>Qurilma o‘chirilgan</td><td>Удалить вручную</td><td>Включить устройство</td></tr>
+    <tr><td>22</td><td>Устройство отключено</td><td>Удалить вручную</td><td>Включить устройство</td></tr>
     <tr><td>28</td><td>Драйверы не установлены</td><td>Windows не нашла подходящего драйвера</td><td>Идентификатор оборудования → драйвер производителя или дополнительные обновления</td></tr>
     <tr><td>43</td><td>Установка прервана из-за сообщения проблемы</td><td>Чаще всего аппарат: кабель, порт, питание; иногда драйвер</td><td>Изменить порт/кабель, а затем переустановить</td></tr>
     <tr><td>45</td><td>Устройство не подключено</td><td>Ранее подключенное устройство, сейчас нет (arvoh)</td><td>Показывать → скрытые устройства; удалять ненужные</td></tr>
     <tr><td>52</td><td>Невозможно проверить цифровую подпись</td><td>Драйвер без подписи или измененный</td><td>Удалить драйвер и установить официально подписанную версию</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Устройство с стрелкой вниз - это, конечно же, неисправное устройство.","a":false,"e":"Стрелка означает, что устройство отключено вручную (код 22). Прочитать достаточно."},
    {"s":"В Hardware ID указано, что устройство VEN_8086 принадлежит компании Intel.","a":true,"e":"8086 - это код производителя Intel PCI. 10DE - NVIDIA, 1002 - AMD, 10EC - Realtek."},
    {"s":"Кнопка \"Отменить драйвер\" всегда включена.","a":false,"e":"Активный только в том случае, если предыдущий драйвер сохранен в Driver Store. В новом установленном устройстве он будет выкрашен в серое."},
@@ -688,25 +688,25 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Лабораторная работа" data-sub="Тема 17.1">
-  <h2>Установка и обновление драйверов</h2>
+  <h2>Установка и обновление драйверов устройств</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-maqsad: Цель работы</h4><p>Анализ состояния устройств в Windows; определение подходящих драйверов для неизвестных и проблемных устройств, установка из официального источника, обновление, отклонение и удаление навыков; безопасное выполнение изменений (с точкой восстановления) и документирование.</p></div>
-    <div class="card"><h4 style="margin-top:0">Оборудование и программы</h4><p>Компьютер с Windows 10/11 (с правами администратора; на лабораторном компьютере с разрешением учителя); USB-устройства (флеш-карта, мышь, веб-камера или принтер); Интернет.<code>devmgmt.msc</code>), Windows Update, Системная защита, PowerShell / Командная строка (администратор).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Оборудование и программы</h4><p>Компьютер с Windows 10/11 (с правами администратора; на лабораторном компьютере с разрешением учителя); USB-устройства (флеш-карта, мышь, веб-камера или принтер); Интернет.<code>devmgmt.msc</code>), Windows Update, Системная защита, PowerShell / Командная строка (администратор).</p></div>
   </div>
   <div class="callout warn"><b>Будьте осторожны.</b> Не отключайте сетевой адаптер или драйвер дискового контроллера на реальном компьютере Интернет и загрузка системы могут быть прерваны. Экспериментируйте с USB-устройствами (флешку, мышь, камеру). Опрашивайте сложные ситуации в симуляторе ниже.</div>
 
   <h3>Типовое задание 1 . Резерв безопасности: точка восстановления</h3>
   <ol class="steps">
-    <li><div class="st-title">Открыть защиту системы</div><p><kbd>С помощью Win</kbd>+<kbd>R (по умолчанию)</kbd> → <code>Защита системных свойств</code> (или Start → Создать точку восстановления). Защита для системного диска (C:) в списке Настройки защиты <b>Загружены</b> быть; если открыто <b>Настройка → Включить защиту системы</b>.</p></li>
-    <li><div class="st-title">Создать точку</div><p><b>Создать</b> → название: <code>Лаборатория 17 - перед драйверами</code> → в течение нескольких секунд. Если драйвер вызовет проблему, в этом окне <b>Восстановление системы</b> И вы возвращаетесь в прошлое.</p></li>
+    <li><div class="st-title">Открыть защиту системы</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>SystemPropertiesProtection</code> (или Start → Создать точку восстановления). Защита для системного диска (C:) в списке Настройки защиты <b>Загружены</b> быть; если открыто <b>Настройка → Включить защиту системы</b>.</p></li>
+    <li><div class="st-title">Создать точку</div><p><b>Создать</b> → название: <code>Lab17 - drayverlardan oldin</code> → в течение нескольких секунд. Если драйвер вызовет проблему, в этом окне <b>Восстановление системы</b> И вы возвращаетесь в прошлое.</p></li>
   </ol>
 
   <h3>Типовое задание 2 . Читать диспетчера установок</h3>
   <ol class="steps">
-    <li><div class="st-title">Откройте</div><p><kbd>С помощью Win</kbd>+<kbd>X (показать)</kbd> → <b>Диспетчер устройств</b> либо <code>devmgmt.msc</code>Если есть проблемное устройство, его категория будет открыта автоматически.</p></li>
+    <li><div class="st-title">Откройте</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <b>Диспетчер устройств</b> либо <code>devmgmt.msc</code>Если есть проблемное устройство, его категория будет открыта автоматически.</p></li>
     <li><div class="st-title">Скрытые устройства</div><p><b>Просмотр → Показать скрытые устройства</b>: устройства, отмеченные буквой были подключены ранее, сейчас отсутствуют (код 45).</p></li>
     <li><div class="st-title">Окно свойств</div><p>Двойной клик на устройстве. <b>Общее</b> код состояния и ошибки; <b>Драйвер</b> поставщик, дата, версия, владелец цифровой подписи и кнопки (Подключить, Вернуть назад, Удалить, Удалить); <b>Подробности (Details)</b> → Из списка Особенности <b>Идентификаторы устройств (Hardware Ids)</b>.</p></li>
-    <li><div class="st-title">Читать идентификатор оборудования</div><p><code>PCI\VEN_10EC&amp;DEV_8168</code> VEN_10EC (Realtek), DEV_8168 (семья гигабитных контроллеров Ethernet от Realtek). <code>USB\VID_046D&amp;PID_... (по умолчанию)</code> VID_046D (Logitech). После того, как вы узнаете производителя <b>с сайта производителя или компании</b> Вы ищете.</p></li>
+    <li><div class="st-title">Читать идентификатор оборудования</div><p><code>PCI\VEN_10EC&amp;DEV_8168</code> VEN_10EC (Realtek), DEV_8168 (семья гигабитных контроллеров Ethernet от Realtek). <code>USB\VID_046D&amp;PID_…</code> VID_046D (Logitech). После того, как вы узнаете производителя <b>с сайта производителя или компании</b> Вы ищете.</p></li>
   </ol>
   <div class="table-wrap"><div class="cap">Таблица 17.2.Коды производителей, наиболее распространенные (VEN PCI, VID USB)</div>
   <table><thead><tr><th>Код</th><th>Производитель</th><th>Где встречается</th></tr></thead><tbody>
@@ -745,7 +745,14 @@ code{color:var(--accent)}
     <li><div class="st-title">Чистая переустановка</div><p>Если драйвер поврежден: правая кнопка → <b>Удалить устройство (Uninstall device)</b> → необходимое <b>Попытка удаления драйвера устройства</b> знак → из меню <b>Действие → Сканирование изменений оборудования (Scan for hardware changes)</b>. Windows обнаруживает устройство и устанавливает драйвер.</p></li>
     <li><div class="st-title">Остановить автоматическое замена (если необходимо)</div><p>Windows Update снова установит версию bad: <b>Характеристики системы → Оборудование → Параметры установки устройств</b> Это временная мера, подождите исправления от производителя.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Аудит драйверов PowerShell (Administrator)</span></div><pre>PS&gt; Get-PnpDevice -PresentOnly. Where-Object Status -ne ' OK' Select-Object Status, Class, FriendlyName, InstanceId # Список проблемных устройств PS&gt; pnputil /enum-devices /problem # устройства с кодом ошибки (Windows 10 2004+) PS&gt; pnputil /enum-drivers # Пакеты oemNN.inf из магазина драйверов PS&gt; pnputil /add-driver C:\Drivers\*.inf /subdirs /install PS Ошибка установки&gt; driverquery /v /fo table. more # загруженные драйверы</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Аудит драйверов PowerShell (Administrator)</span></div><pre>PS&gt; Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK' |
+      Select-Object Status, Class, FriendlyName, InstanceId
+# muammoli qurilmalar ro‘yxati
+
+PS&gt; pnputil /enum-devices /problem          # xato kodli qurilmalar (Windows 10 2004+)
+PS&gt; pnputil /enum-drivers                   # Driver Store’dagi oemNN.inf paketlar
+PS&gt; pnputil /add-driver C:\Drivers\*.inf /subdirs /install
+PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div>
 
   <h3>Лабораторный симулятор: Диспетчер установок Клиника</h3>
   <p>На этом компьютере <b>6 проблем</b> Выберите устройство, ознакомьтесь с его характеристиками (состояние, драйвер, идентификатор оборудования, комментарии) и выполните соответствующие действия. <b>6/6 исправлено, ошибки ≤ 2</b>.</p>
@@ -768,7 +775,7 @@ code{color:var(--accent)}
       #a17-dm .a17-log{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface-2);font:.8rem/1.5 var(--f-mono);max-height:160px;overflow:auto}
       #a17-dm .a17-st{font:800 1.05rem var(--f-display);margin:8px 0 0}
     </style>
-    <h4 style="margin-top:0">Настройка: Диспетчер устройств DESKTOP-LAB17</h4>
+    <h4 style="margin-top:0">:ik-sozlama: Диспетчер устройств — DESKTOP-LAB17</h4>
     <div class="a17-g">
       <div class="a17-tree" id="a17-tree"></div>
       <div>
@@ -801,7 +808,7 @@ code{color:var(--accent)}
       {c:'Tarmoq adapterlari',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'Не удалось запустить устройство (код 10)',prov:'Intel',date:'kecha o‘rnatilgan',ver:'новая версия Windows Update',sig:'Microsoft Windows Hardware Compatibility Publisher (издатель совместимости оборудования)',hw:'PCI\\VEN_8086&DEV_…',note:'Вчера вечером был установлен новый драйвер через Windows Update. До сих пор Wi-Fi работал без проблем.',fix:['rb'],why:'Вернулся к предыдущему драйверу Wi-Fi восстановлен. Запишите в журнале и дождитесь исправления от производителя.'},
       {c:'Tarmoq adapterlari',n:'Realtek PCIe GbE Family Controller',s:'ok'},
       {c:'Bluetooth',n:'Генеральный адаптер Bluetooth',s:'w',bad:1,code:'52',st:'Windows не может проверить цифровую подпись драйверов, необходимых для данного устройства (Код 52)',prov:'noma’lum',date:'—',ver:'1.0.0.1',sig:'Цифровая подпись отсутствует',hw:'USB\\VID_8087&PID_…',note:'Пользователь скачал и установил драйвер по ссылке на форуме. VID_8087 Код USB-устройства Intel',fix:['un'],why:'Удалить драйвер без подписи, установить официально подписанный Bluetooth включен.'},
-      {c:'Boshqa qurilmalar',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'Драйверы для этого устройства не установлены. (Code 28)',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'Windows qayta o‘rnatilgandan keyin paydo bo‘lgan. VEN_8086 — Intel; bu ko‘pincha chipset tarkibidagi boshqaruv interfeysi. Avtomatik qidirish «drayver topilmadi» degan.',fix:['oem','wu'],why:'Установлен драйвер чипсета/интерфейса управления от производителя ноутбука устройство перешло в соответствующую категорию.'},
+      {c:'Другие устройства',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'Драйверы для этого устройства не установлены. (Code 28)',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'Windows qayta o‘rnatilgandan keyin paydo bo‘lgan. VEN_8086 — Intel; bu ko‘pincha chipset tarkibidagi boshqaruv interfeysi. Avtomatik qidirish «drayver topilmadi» degan.',fix:['oem','wu'],why:'Установлен драйвер чипсета/интерфейса управления от производителя ноутбука устройство перешло в соответствующую категорию.'},
       {c:'USB kontrollerlari',n:'Unknown USB Device (Device Descriptor Request Failed)',s:'w',bad:1,code:'43',st:'Windows остановила это устройство, потому что оно сообщило о проблеме. (Код 43)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',note:'Внешний диск, подключенный к порту на передней панели. Кабель согнут. Устройство не готово даже для самопознания (дескриптор).',fix:['phy'],why:'Диск подключен к порту на заднем панели новым кабелем обнаружен внешний диск.'},
       {c:'USB kontrollerlari',n:'USB Root Hub (USB 3.0)',s:'ok'}
     ]; }
@@ -891,7 +898,7 @@ code{color:var(--accent)}
   <ul class="checklist">
     <li data-pts="2">Создана точка восстановления (скриншот с именем и датой)</li>
     <li data-pts="2">Диспетчер устройств: скриншот с указанием всех категорий, скрытых устройств</li>
-    <li data-pts="2">PowerShell: <code>Get-PnpDevice -PresentOnly. Where-Object Status -не ' OK' (включает в себя файл " ОК ")</code> результат (даже если пустой)</li>
+    <li data-pts="2">PowerShell: <code>Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK'</code> результат (даже если пустой)</li>
     <li data-pts="2">Таблица для 3 устройств: название, идентификатор оборудования, производитель (по VEN/VID), версия и дата драйвера</li>
     <li data-pts="2">Windows Update → Скриншот страницы для необязательных обновлений и заключение о том , какие из них необходимы</li>
   </ul>
@@ -910,7 +917,7 @@ code{color:var(--accent)}
   </script></div>
   <p><b>Отчет</b> файл: <code>Lab17_Familiya_Guruh.pdf</code>. Состав:</p>
   <ul class="checklist">
-    <li data-pts="1">Информация о названии, компьютере и ОТ (выпуск и версия Windows: <code>winver (по умолчанию)</code>)</li>
+    <li data-pts="1">Информация о названии, компьютере и ОТ (выпуск и версия Windows: <code>winver</code>)</li>
     <li data-pts="2">Таблица состояния устройств: название, категория, статус/код, идентификатор оборудования, версия и дата драйвера</li>
     <li data-pts="2">Журнал симулятора: для 6 состояний признак → код → причина → действие</li>
     <li data-pts="2">Скриншоты действий на реальном компьютере (точка восстановления, тег драйвера, дополнительные обновления, PowerShell)</li>
@@ -950,7 +957,7 @@ code{color:var(--accent)}
   [{"q":"Быстрый способ открыть диспетчер устройств?","o":["Win+X → Qurilmalar dispetcheri yoki devmgmt.msc","Ctrl+Alt+Del → Закрыть","Win+L","Win+D"],"a":0,"e":"Win+X menyusi yoki Win+R oynasiga devmgmt.msc."},
    {"q":"Wi-Fi не работает с Code 10 после обновления Windows. Первый шаг?","o":["Возвращение к предыдущему драйверу","Переустановка Windows","Удалить устройство","Routerni almashtirish"],"a":0,"e":"Проблема возникла после обновления Roll Back - это самое быстрое и безопасное решение."},
    {"q":"Где дополнительные обновления драйверов в Windows 11?","o":["Windows Update → Дополнительные параметры → Необязательные обновления","Панель управления → Шрифты","Диспетчер задач → Запуск","Explorer → Ko‘rinish"],"a":0,"e":"Обновления драйверов выбираются здесь вручную."},
-   {"q":"Что означает код 52?","o":["Не удалось проверить цифровую подпись драйвера","Qurilma o‘chirilgan","Qurilma ulanmagan","Драйвер слишком свежий"],"a":0,"e":"Пакет драйверов без подписи или с изменением."},
+   {"q":"Что означает код 52?","o":["Не удалось проверить цифровую подпись драйвера","Устройство отключено","Qurilma ulanmagan","Драйвер слишком свежий"],"a":0,"e":"Пакет драйверов без подписи или с изменением."},
    {"q":"Команда, которая перечисляет установленные пакеты драйверов в Driver Store?","o":["pnputil /enum-drivers","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"pnputil /enum-drivers — oemNN.inf paketlarini ko‘rsatadi."}]
   </script></div>
 </section>
@@ -1005,8 +1012,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="16_Mobil_qurilmalarni_kompyuter_va_boshqa_texnik_vositalarga_ula.html"><small>← Предыдущий урок</small><b>Лабораторная работа No 16 - Подключение мобильных устройств к компьютерам и другим техническим средствам</b></a><a class="next" href="18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><small>Следующий урок →</small><b>Лабораторная работа No 18 . Диагностика технических средств и выявление неисправностей</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Современные технические средства и их использование на основе научной программы (ЗТВФ2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">Дом: Главная страница eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="16_Mobil_qurilmalarni_kompyuter_va_boshqa_texnik_vositalarga_ula.html"><small>← Предыдущее занятие</small><b>Лабораторная работа 16. Подключение мобильных устройств к компьютеру и другим техническим средствам</b></a><a class="next" href="18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><small>Следующее занятие →</small><b>Лабораторная работа 18. Диагностика технических средств и выявление неисправностей</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Современные технические средства и их использование» (ZTVF2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

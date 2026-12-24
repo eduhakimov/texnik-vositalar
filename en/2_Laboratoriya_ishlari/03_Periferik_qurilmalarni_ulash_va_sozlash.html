@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab work 3. Connecting and Configuring Peripheral Devices — Modern Technical Devices and Their Use</title>
-<meta name="description" content="Lab three is a &quot;plug-and-test&quot; day. You will recognize every socket on the back panel of a computer, plug peripheral devices from a keyboard to an external SSD into the right port, check in Windows 10/11 through Device Manager (devmgmt.msc) and Settings that they are recognized, and get used to ejecting a flash drive safely.">
+<meta name="description" content="The third lab is a “plug and test” day. You will learn to recognise every slot on the computer's rear panel, connect peripherals from a keyboard to an external SSD to the right port, check that Windows 10/11 has recognised them through Device Manager (devmgmt.msc) and Settings, and make it a habit…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/03_Periferik_qurilmalarni_ulash_va_sozlash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/03_Periferik_qurilmalarni_ulash_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/03_Periferik_qurilmalarni_ulash_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/03_Periferik_qurilmalarni_ulash_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/03_Periferik_qurilmalarni_ulash_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/03_Periferik_qurilmalarni_ulash_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "laboratoriya", "num": 3, "prog": "ztv", "title": "Connecting and Configuring Peripheral Devices", "lead": "Uchinchi laboratoriya — <b>«ulash-sinash» kuni</b>. Kompyuterning orqa panelidagi har bir uyani tanib olasiz, klaviaturadan tashqi SSD gacha bo‘lgan periferik qurilmalarni to‘g‘ri portga ulaysiz, Windows 10/11 da ular tanilganini <b>Qurilmalar dispetcheri</b> (devmgmt.msc) va Sozlamalar orqali tekshirasiz hamda flesh-diskni «xavfsiz» chiqarishni odat qilasiz. Brauzerdagi «ulash simulyatori» va dispetcher maketi xatolarni qo‘rqmasdan qilib ko‘rish uchun.", "duration": "2 academic hours (80 minutes)", "goals": ["kompyuter panelidagi USB-A (2.0 va 3.x), USB-C, HDMI, DisplayPort, 3,5 mm audio va RJ-45 uyalarini tashqi ko‘rinishi va rangidan taniy olasiz", "you can choose the most suitable port for each peripheral device and explain why", "you can check connected devices in the \"Bluetooth & devices\" and \"Sound\" sections of Settings", "you can tell a device's state (normal, disabled, no driver) from its icon in Device Manager and perform simple actions", "you can follow the procedure for safely removing external storage devices", "you can plan a workstation with a hub or a docking station when there are not enough ports"], "plan": ["Connecting and Configuring Peripheral Devices"], "file": "03_Periferik_qurilmalarni_ulash_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "laboratoriya", "num": 3, "prog": "ztv", "title": "Connecting and Configuring Peripheral Devices", "lead": "The third lab is a <b>“plug and test” day</b>. You will learn to recognise every slot on the computer's rear panel, connect peripherals from a keyboard to an external SSD to the right port, check that Windows 10/11 has recognised them through <b>Device Manager</b> (devmgmt.msc) and Settings, and make it a habit to eject a flash drive “safely”. The in-browser “connection simulator” and Device Manager mock-up let you make mistakes without fear.", "duration": "2 academic hours (80 minutes)", "goals": ["can recognise the USB-A (2.0 and 3.x), USB-C, HDMI, DisplayPort, 3.5 mm audio and RJ-45 slots on the computer panel by their appearance and colour", "you can choose the most suitable port for each peripheral device and explain why", "you can check connected devices in the \"Bluetooth & devices\" and \"Sound\" sections of Settings", "you can tell a device's state (normal, disabled, no driver) from its icon in Device Manager and perform simple actions", "you can follow the procedure for safely removing external storage devices", "you can plan a workstation with a hub or a docking station when there are not enough ports"], "plan": ["Connecting and Configuring Peripheral Devices"], "file": "03_Periferik_qurilmalarni_ulash_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lab work · Modern Technical Devices</span>
+  <span class="kicker">Lab work · Modern technical devices</span>
   <h1>Connecting and Configuring Peripheral Devices</h1>
-  <p class="lead">Uchinchi laboratoriya — <b>«ulash-sinash» kuni</b>. Kompyuterning orqa panelidagi har bir uyani tanib olasiz, klaviaturadan tashqi SSD gacha bo‘lgan periferik qurilmalarni to‘g‘ri portga ulaysiz, Windows 10/11 da ular tanilganini <b>Qurilmalar dispetcheri</b> (devmgmt.msc) va Sozlamalar orqali tekshirasiz hamda flesh-diskni «xavfsiz» chiqarishni odat qilasiz. Brauzerdagi «ulash simulyatori» va dispetcher maketi xatolarni qo‘rqmasdan qilib ko‘rish uchun.</p>
+  <p class="lead">The third lab is a <b>“plug and test” day</b>. You will learn to recognise every slot on the computer's rear panel, connect peripherals from a keyboard to an external SSD to the right port, check that Windows 10/11 has recognised them through <b>Device Manager</b> (devmgmt.msc) and Settings, and make it a habit to eject a flash drive “safely”. The in-browser “connection simulator” and Device Manager mock-up let you make mistakes without fear.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lab work 3</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-noutbuk: <b>Device simulators</b> · test drive</span>
-    <span class="chip">⚡ The right socket — a peaceful life</span>
+    <span class="chip">⚡ The right slot — a quiet life</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>kompyuter panelidagi USB-A (2.0 va 3.x), USB-C, HDMI, DisplayPort, 3,5 mm audio va RJ-45 uyalarini tashqi ko‘rinishi va rangidan taniy olasiz</li><li>you can choose the most suitable port for each peripheral device and explain why</li><li>you can check connected devices in the "Bluetooth & devices" and "Sound" sections of Settings</li><li>you can tell a device's state (normal, disabled, no driver) from its icon in Device Manager and perform simple actions</li><li>you can follow the procedure for safely removing external storage devices</li><li>you can plan a workstation with a hub or a docking station when there are not enough ports</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Connecting and Configuring Peripheral Devices</li></ol></div></div><div class="pyto"><p>Lab rule: <b>do not use force</b>. A connector should slide into the socket easily. It does not go in? Then it is a different socket or the connector is upside down. The old joke about "turning USB-A three times" is no accident: look first, then plug in.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>can recognise the USB-A (2.0 and 3.x), USB-C, HDMI, DisplayPort, 3.5 mm audio and RJ-45 slots on the computer panel by their appearance and colour</li><li>you can choose the most suitable port for each peripheral device and explain why</li><li>you can check connected devices in the "Bluetooth & devices" and "Sound" sections of Settings</li><li>you can tell a device's state (normal, disabled, no driver) from its icon in Device Manager and perform simple actions</li><li>you can follow the procedure for safely removing external storage devices</li><li>you can plan a workstation with a hub or a docking station when there are not enough ports</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Connecting and Configuring Peripheral Devices</li></ol></div></div><div class="pyto"><p>Lab rule: <b>do not use force</b>. A connector should slide into the socket easily. It does not go in? Then it is a different socket or the connector is upside down. The old joke about "turning USB-A three times" is no accident: look first, then plug in.</p></div></section>
 <div class="hook"><b class="q">Why does a new external SSD run "so slowly"?</b><p>Your classmate bought a 1 TB external SSD: the box says "up to 1000 MB/s". But a 20 GB video project folder takes several minutes to copy. The reason is simple: he plugged the drive into the <b>black</b> USB socket on the front of the computer — that is USB 2.0, with a theoretical limit of 480 Mbit/s. The <b>blue</b> socket on the back panel or USB-C works several times faster. Connecting peripherals is not "just sticking it in" — it is the art of choosing the right socket. That is what we learn today.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -661,8 +661,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>By the direction of data flow, peripheral devices are divided into <b>input</b> (keyboard, mouse, microphone, scanner), <b>output</b> (monitor, printer, speaker) and <b>input-output / storage</b> (external drive, flash drive, MFP, touchscreen). For connecting, what matters is which <b>port</b> and which <b>cable</b> it is.</p>
   <div class="table-wrap"><div class="cap">Table 3.1. Main sockets on a desktop computer panel</div>
   <table><thead><tr><th>Socket</th><th>How to recognize it</th><th>What is usually plugged in</th></tr></thead><tbody>
@@ -724,10 +724,10 @@ code{color:var(--accent)}
         <rect x="385" y="44" width="34" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="393" y="52" width="18" height="12" fill="currentColor" opacity=".25"/>
         <text x="402" y="105">RJ-45</text>
         <circle cx="460" cy="48" r="8" fill="#22C55E"/><circle cx="490" cy="48" r="8" fill="#EC4899"/><circle cx="520" cy="48" r="8" fill="#3B82F6"/>
-        <text x="460" y="78">chiqish</text><text x="490" y="92">mikrofon</text><text x="520" y="78">kirish</text>
+        <text x="460" y="78">output</text><text x="490" y="92">microphone</text><text x="520" y="78">input</text>
         <text x="490" y="119">3.5 mm audio</text>
         <rect x="570" y="40" width="110" height="60" rx="6" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
-        <text x="625" y="66">videokarta</text><text x="625" y="82">chiqishlari</text>
+        <text x="625" y="66">video card</text><text x="625" y="82">chiqishlari</text>
         <text x="360" y="170" font-size="13" opacity=".85">Monitor — to the graphics card if there is one; drive — to blue or USB-C; keyboard and mouse — to the black socket</text>
       </g>
     </svg>
@@ -860,7 +860,7 @@ code{color:var(--accent)}
     <div class="a03-prop">Select a device and click "Properties".</div>
     <ul class="a03-tasks">
       <li data-t="1">1) Find the disabled webcam and enable it.</li>
-      <li data-t="2">2) Open the properties of the device with no driver installed. What is the error code? <select class="a03-sel"><option value="">— choose —</option><option value="10">Code 10: the device cannot start</option><option value="22">Code 22: the device is disabled</option><option value="28">Code 28: the drivers are not installed</option><option value="43">Code 43: the device reported a problem</option></select> <button class="btn sm a03-ans" type="button">Answer</button></li>
+      <li data-t="2">2) Open the properties of the device with no driver installed. What is the error code? <select class="a03-sel"><option value="">— select —</option><option value="10">Code 10: the device cannot start</option><option value="22">Code 22: the device is disabled</option><option value="28">Code 28: the drivers are not installed</option><option value="43">Code 43: the device reported a problem</option></select> <button class="btn sm a03-ans" type="button">Answer</button></li>
       <li data-t="3">3) "Plug in" the flash drive; if it does not appear in the list, scan for hardware changes and make sure it appears under "Disk drives".</li>
     </ul>
   </div>
@@ -934,8 +934,8 @@ code{color:var(--accent)}
   </ul>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">7 tasks from easy to hard; each is checked automatically. The connection simulator and the Device Manager mock-up are also part of this list.</p>
 
   <div class="w-match" data-title="1. The socket and its mark" data-desc="Match each socket with its outward mark."><script type="application/json">
@@ -1032,7 +1032,7 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
       <label class="a03-o"><input type="checkbox" value="eth"><span><b>USB-A → RJ-45 adapter</b></span></label>
       <label class="a03-o"><input type="checkbox" value="bt"><span><b>Bluetooth keyboard and mouse</b> set</span></label>
       <p style="margin:10px 0 4px">Where does the second monitor connect?</p>
-      <select class="a03-m2"><option value="">— choose —</option><option value="dock">To the docking station's HDMI output</option><option value="split">Through an HDMI splitter to the laptop's HDMI</option><option value="usb">To a USB-A socket with an ordinary USB cable</option></select>
+      <select class="a03-m2"><option value="">— select —</option><option value="dock">To the docking station's HDMI output</option><option value="split">Through an HDMI splitter to the laptop's HDMI</option><option value="usb">To a USB-A socket with an ordinary USB cable</option></select>
       <div class="row" style="margin-top:10px"><button class="btn sm primary a03-bc" type="button">:ik-tekshir: Check</button></div>
       <div class="a03-r"></div>
     </div>
@@ -1137,7 +1137,7 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><small>← Previous lesson</small><b>Lab work 2. Determining and Evaluating the Computer Configuration</b></a><a class="next" href="04_Monitor_va_displey_qurilmalarini_sozlash.html"><small>Next lesson →</small><b>Lab work 4. Configuring Monitors and Display Devices</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · based on the syllabus of "Modern Technical Devices and Their Use" (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Modern Technical Devices and Their Use” course syllabus (ZTVF2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

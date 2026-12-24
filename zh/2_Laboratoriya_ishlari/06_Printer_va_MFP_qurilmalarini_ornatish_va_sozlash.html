@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>实验课 6. 安装并配置打印机和MFP设备 — 现代技术设备及其使用</title>
-<meta name="description" content="今天工作室新到一台多功能一体机（MFP）：打印机、扫描仪和复印机集于一体。你要通过 USB 和网络（IP 地址）把它添加到 Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理打印队列：在模拟器和实验室计算机上排除“offline”、“卡纸”和“队列卡死”等状况。">
+<meta name="description" content="今天工作室来了一台新的多功能一体机（MFP）：打印机、扫描仪和复印机集于一身。你将通过USB和网络（IP地址）把它添加到Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理打印队列（print queue）：在模拟器和实验室电脑上排除“脱机”、“卡纸”、“队列卡住”等情况。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "安装并配置打印机和MFP设备", "lead": "今天工作室新到一台<b>多功能一体机（MFP）</b>：打印机、扫描仪和复印机集于一体。你要通过 USB 和网络（IP 地址）把它添加到 Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理<b>打印队列</b>（print queue）：在模拟器和实验室计算机上排除“offline”、“卡纸”和“队列卡死”等状况。", "duration": "2 个学时（80 分钟）", "goals": ["你能区分打印机的类型和 MFP 的组成，以及它们的连接方式（USB、Ethernet、Wi-Fi）", "你能在 Windows 10/11 中自动和手动（按 IP 地址）添加打印机", "你能选择默认打印机，并正确设置“让 Windows 管理我的默认打印机”选项", "你能打印测试页，并调整打印设置（双面、份数、每张纸的页数）", "你能对打印队列中的文档执行暂停、继续、重新启动和取消", "你能重启 Print Spooler 服务并清除卡死的队列", "你能计算用纸量和单页成本"], "plan": ["安装并配置打印机和MFP设备"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "安装并配置打印机和MFP设备", "lead": "今天工作室来了一台新的<b>多功能一体机（MFP）</b>：打印机、扫描仪和复印机集于一身。你将通过USB和网络（IP地址）把它添加到Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理<b>打印队列</b>（print queue）：在模拟器和实验室电脑上排除“脱机”、“卡纸”、“队列卡住”等情况。", "duration": "2 个学时（80 分钟）", "goals": ["你能区分打印机的类型和 MFP 的组成，以及它们的连接方式（USB、Ethernet、Wi-Fi）", "你能在 Windows 10/11 中自动和手动（按 IP 地址）添加打印机", "你能选择默认打印机，并正确设置“让 Windows 管理我的默认打印机”选项", "你能打印测试页，并调整打印设置（双面、份数、每张纸的页数）", "你能对打印队列中的文档执行暂停、继续、重新启动和取消", "你能重启 Print Spooler 服务并清除卡死的队列", "你能计算用纸量和单页成本"], "plan": ["安装并配置打印机和MFP设备"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -633,12 +633,12 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">实验课 · 现代技术设备</span>
   <h1>安装并配置打印机和MFP设备</h1>
-  <p class="lead">今天工作室新到一台<b>多功能一体机（MFP）</b>：打印机、扫描仪和复印机集于一体。你要通过 USB 和网络（IP 地址）把它添加到 Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理<b>打印队列</b>（print queue）：在模拟器和实验室计算机上排除“offline”、“卡纸”和“队列卡死”等状况。</p>
+  <p class="lead">今天工作室来了一台新的<b>多功能一体机（MFP）</b>：打印机、扫描仪和复印机集于一身。你将通过USB和网络（IP地址）把它添加到Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理<b>打印队列</b>（print queue）：在模拟器和实验室电脑上排除“脱机”、“卡纸”、“队列卡住”等情况。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实验课 6</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-noutbuk: <b>设备模拟器</b> · 试驾</span>
-    <span class="chip">⚡ 连上了，打出来了，队列干净了</span>
+    <span class="chip">⚡ 已连接，已打印，队列清空</span>
   </div>
   <div class="num">06</div>
 </header>
@@ -678,7 +678,7 @@ code{color:var(--accent)}
     <tr><td>Ethernet（有线网络）</td><td>稳定，整个办公室都能用</td><td>需要 IP 地址（通常是静态或预留的）</td><td>Standard TCP/IP Port</td></tr>
     <tr><td>Wi-Fi</td><td>无需线缆，手机也能用</td><td>对信号和 IP 变化敏感</td><td>TCP/IP 或 WSD</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"打印收银小票的打印机需要墨盒。","a":false,"e":"收银打印机通常是热敏的——不用墨水，是特殊热敏纸变黑。"},
    {"s":"通过 IP 地址添加网络打印机时，打印机的 IP 地址不能变化，这一点很重要。","a":true,"e":"如果 IP 变了，端口仍然“看着”旧地址，打印机就会变成 offline。所以要给打印机设置静态 IP 或 DHCP 预留。"},
    {"s":"如果停止 Print Spooler 服务，打印会变得更快。","a":false,"e":"Spooler 一停，打印就完全无法工作——队列是由它管理的。"},
@@ -775,7 +775,7 @@ Running  Spooler   Print Spooler</pre></div>
     <div class="a06-g">
       <div>
         <div class="a06-win">
-          <div class="a06-tb"><span class="a06-title">Ofis MFP</span><span class="a06-pst"></span></div>
+          <div class="a06-tb"><span class="a06-title">办公多功能一体机</span><span class="a06-pst"></span></div>
           <div class="a06-tw"><table><thead><tr><th>文件</th><th>状态</th><th>页数</th></tr></thead><tbody></tbody></table></div>
           <div class="a06-act">
             <button class="btn sm" type="button" data-a="pause">:ik-pauza: 停止</button>
@@ -803,7 +803,7 @@ Running  Spooler   Print Spooler</pre></div>
         </div>
         <div class="a06-box"><h5>services.msc → Print Spooler</h5>
           <div class="a06-out a06-svc"></div>
-          <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="stop">停止</button><button class="btn sm" type="button" data-a="clear">清空 spool\PRINTERS</button><button class="btn sm" type="button" data-a="start">运行</button></div>
+          <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="stop">停止</button><button class="btn sm" type="button" data-a="clear">清空 spool\PRINTERS</button><button class="btn sm" type="button" data-a="start">启动</button></div>
         </div>
       </div>
     </div>
@@ -1112,7 +1112,7 @@ print(f"Hafta: {kun // kun_hafta}")
     <li>队列卡死：停止 Spooler → 删除 spool\PRINTERS 里的文件 → 启动。</li>
     <li>纸张数 = 份数 × ⌈⌈页数 ÷ 每张纸的页数⌉ ÷ 面数⌉。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"队列窗口标题写着“Paused”。该怎么办？","o":["在打印机菜单中取消勾选“Pause printing”","Drayverni o‘chirish","重装计算机","Qog‘ozni almashtirish"],"a":0,"e":"整台打印机都被暂停了——文档在队列中等待。"},
    {"q":"Windows 测试页打印出来了。这能确认什么？","o":["驱动程序、端口和连接工作正常","Kartrij to‘la","Printer rangli","Spooler o‘chirilgan"],"a":0,"e":"测试页检查的是整条路径——从 Windows 到打印机。"},
    {"q":"如果 Print Spooler 停止了会怎样？","o":["任何程序都无法打印","只是不能彩色打印","打印机运行更快","只有 PDF 打印机能用"],"a":0,"e":"所有打印机（包括虚拟的）都通过 Spooler 工作。"},
@@ -1183,7 +1183,7 @@ print(f"Hafta: {kun // kun_hafta}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"><small>← 上一课</small><b>实验课 5. 使用键盘、鼠标、网络摄像头和麦克风</b></a><a class="next" href="07_Skaner_qurilmasi_bilan_ishlash_va_hujjatlarni_raqamlashtirish.html"><small>下一课 →</small><b>实验课 7. 使用扫描仪并将文档数字化</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《现代技术设备及其使用》课程大纲（ZTVF2606）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《现代技术设备及其使用》课程大纲（ZTVF2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

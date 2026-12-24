@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>实验课 4. 配置显示器和显示设备 — 现代技术设备及其使用</title>
-<meta name="description" content="第四次实验是一场“屏幕试驾”。显示器已拆箱，线缆已接好——现在要把它正确设置好：原生分辨率、最高刷新率、缩放、方向、双屏模式、夜间模式和色彩校准。在 Windows 10/11 的 Settings → System → Display">
+<meta name="description" content="第四次实验课是“屏幕试驾”。显示器开箱、接好线——现在要正确设置：原生（native）分辨率、最高刷新率、缩放、方向、双屏模式、夜间模式和色彩校准。你将在浏览器中仿真的Windows 10/11 设置 → 系统 → 屏幕窗口里解决四个真实情境，捕捉“坏点”，然后在真实显示器上把一切重做一遍。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html">
 <meta name="theme-color" content="#F7F6FB">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ztv", "title": "配置显示器和显示设备", "lead": "第四次实验是一场<b>“屏幕试驾”</b>。显示器已拆箱，线缆已接好——现在要把它正确设置好：原生分辨率、最高刷新率、缩放、方向、双屏模式、夜间模式和色彩校准。你将在 Windows 10/11 <span class=\"menu\">Settings → System → Display</span> 窗口的浏览器模拟界面中解决四个真实情景，并去“捉”一个“坏点”，然后在真实显示器上把一切重做一遍。", "duration": "2 个学时（80 分钟）", "goals": ["你能解释显示器的原生分辨率、刷新率和像素密度之间的关系", "你能按准确路径在 Windows 10/11 中设置分辨率、缩放、方向和刷新率", "你能根据情景从 Win+P 模式（Duplicate、Extend、Second screen only）中选出合适的一种", "你能计算缩放后的“工作区”并说明所选缩放比例的理由", "你能使用 Night light、ClearType 和色彩校准（dccw）工具", "你能借助测试图像找出坏点和亮点（卡死像素）"], "plan": ["配置显示器和显示设备"], "file": "04_Monitor_va_displey_qurilmalarini_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ztv", "title": "配置显示器和显示设备", "lead": "第四次实验课是<b>“屏幕试驾”</b>。显示器开箱、接好线——现在要正确设置：原生（native）分辨率、最高刷新率、缩放、方向、双屏模式、夜间模式和色彩校准。你将在浏览器中仿真的Windows 10/11 <span class=\"menu\">设置 → 系统 → 屏幕</span>窗口里解决四个真实情境，捕捉“坏点”，然后在真实显示器上把一切重做一遍。", "duration": "2 个学时（80 分钟）", "goals": ["你能解释显示器的原生分辨率、刷新率和像素密度之间的关系", "你能按准确路径在 Windows 10/11 中设置分辨率、缩放、方向和刷新率", "你能根据情景从 Win+P 模式（Duplicate、Extend、Second screen only）中选出合适的一种", "你能计算缩放后的“工作区”并说明所选缩放比例的理由", "你能使用 Night light、ClearType 和色彩校准（dccw）工具", "你能借助测试图像找出坏点和亮点（卡死像素）"], "plan": ["配置显示器和显示设备"], "file": "04_Monitor_va_displey_qurilmalarini_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -633,12 +633,12 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">实验课 · 现代技术设备</span>
   <h1>配置显示器和显示设备</h1>
-  <p class="lead">第四次实验是一场<b>“屏幕试驾”</b>。显示器已拆箱，线缆已接好——现在要把它正确设置好：原生分辨率、最高刷新率、缩放、方向、双屏模式、夜间模式和色彩校准。你将在 Windows 10/11 <span class="menu">Settings → System → Display</span> 窗口的浏览器模拟界面中解决四个真实情景，并去“捉”一个“坏点”，然后在真实显示器上把一切重做一遍。</p>
+  <p class="lead">第四次实验课是<b>“屏幕试驾”</b>。显示器开箱、接好线——现在要正确设置：原生（native）分辨率、最高刷新率、缩放、方向、双屏模式、夜间模式和色彩校准。你将在浏览器中仿真的Windows 10/11 <span class="menu">设置 → 系统 → 屏幕</span>窗口里解决四个真实情境，捕捉“坏点”，然后在真实显示器上把一切重做一遍。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实验课 4</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-noutbuk: <b>设备模拟器</b> · 试驾</span>
-    <span class="chip">⚡ 原生分辨率——清晰的世界</span>
+    <span class="chip">⚡ 原生分辨率，清晰世界</span>
   </div>
   <div class="num">04</div>
 </header>
@@ -676,7 +676,7 @@ code{color:var(--accent)}
     <tr><td>OLED</td><td>每个像素自己发光，没有背光</td><td>完美的黑色，响应极快</td><td>长时间显示静态画面有“烧屏”（burn-in）风险</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">三方“协议”</span><p>Windows 提供的最大刷新率，是显示器、线缆（接口版本）和显卡<b>三者</b>都支持的最大值。如果规格书写着 165 Hz，列表里却最高只有 60 Hz——先检查线缆和接口，再检查显卡驱动。</p></div>
-  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"如果文字显得太小，最正确的做法是降低分辨率。","a":false,"e":"降低分辨率会让画面变模糊。应保持原生分辨率，并增大缩放。"},
    {"s":"“LED 显示器”通常指带 LED 背光的 LCD 显示器。","a":true,"e":"每个像素自己发光的屏幕才是 OLED。“LED”字样指的是背光。"},
    {"s":"在 Duplicate 模式下，可以在两块屏幕上打开不同的窗口。","a":false,"e":"Duplicate 时两块屏幕显示同一画面。想要不同窗口，请用 Extend。"},
@@ -709,9 +709,9 @@ code{color:var(--accent)}
   <h3>第 1 步。“走一遍”Display 窗口</h3>
   <ol class="steps">
     <li><div class="st-title">打开显示设置</div><p>在桌面空白处右键 → <span class="menu">Display settings</span>，或 <kbd>Win</kbd>+<kbd>I</kbd> → <span class="menu">System → Display</span>。如果有多块屏幕，上方示意图中会出现带编号的矩形；<b>Identify</b> 按钮会在每块屏幕上显示一个大数字。</p></li>
-    <li><div class="st-title">Ruxsat</div><p>在“Scale &amp; layout”区域的 <span class="menu">Display resolution</span> 中，从列表里选择标有“(Recommended)”的值。这就是显示器的原生分辨率。</p></li>
+    <li><div class="st-title">分辨率</div><p>在“Scale &amp; layout”区域的 <span class="menu">Display resolution</span> 中，从列表里选择标有“(Recommended)”的值。这就是显示器的原生分辨率。</p></li>
     <li><div class="st-title">规模</div><p><span class="menu">Scale</span>：100%、125%、150%……先从 Windows 推荐的值开始；如果文字太小或太大，就调一档。缩放后，一些旧程序可能显得模糊——这是正常现象。</p></li>
-    <li><div class="st-title">Yo‘nalish</div><p><span class="menu">Display orientation</span>：Landscape、Portrait、Landscape (flipped)、Portrait (flipped)。如果显示器支架能旋转，就可以竖着用。</p></li>
+    <li><div class="st-title">专业方向</div><p><span class="menu">Display orientation</span>：Landscape、Portrait、Landscape (flipped)、Portrait (flipped)。如果显示器支架能旋转，就可以竖着用。</p></li>
     <li><div class="st-title">刷新率</div><p>Windows 11：<span class="menu">System → Display → Advanced display → Choose a refresh rate</span>。Windows 10：<span class="menu">Display → Advanced display settings → Display adapter properties → Monitor 选项卡</span>。选择列表中的最大值。在同一窗口的“Display information”区域还能看到当前模式和色深。</p></li>
     <li><div class="st-title">第二块屏幕</div><p><kbd>Win</kbd>+<kbd>P</kbd>——快速面板：<b>PC screen only</b>、<b>Duplicate</b>、<b>Extend</b>、<b>Second screen only</b>。完整设置请用 Display 窗口中的 <span class="menu">Multiple displays</span>：在示意图中拖动屏幕，使其与实际摆放位置一致；“Make this my main display”。如果看不到屏幕——点 <b>Detect</b>。</p></li>
     <li><div class="st-title">Night light 与 HDR</div><p><span class="menu">Display → Night light</span>：开启、强度（Strength）、计划（日落到日出，或按时间）。支持 HDR 的显示器——<span class="menu">Display → HDR</span> 项。</p></li>
@@ -753,7 +753,7 @@ code{color:var(--accent)}
     <div class="a04-g">
       <div class="a04-f">
         <h5>Multiple displays (Win+P)</h5>
-        <label>Rejim</label><select data-k="mode"><option value="pc">PC screen only</option><option value="dup">复习</option><option value="ext">Kengaytirish</option><option value="sec">Second screen only</option></select>
+        <label>模式</label><select data-k="mode"><option value="pc">PC screen only</option><option value="dup">复习</option><option value="ext">扩展</option><option value="sec">Second screen only</option></select>
         <h5>Scale and layout</h5>
         <label>规模</label><select data-k="scale"><option>100</option><option>125</option><option>150</option><option>175</option><option>200</option><option>225</option><option>250</option></select>
         <label>Display resolution</label><select data-k="res"></select>
@@ -761,7 +761,7 @@ code{color:var(--accent)}
         <h5>Advanced display</h5>
         <label>刷新率</label><select data-k="hz"></select>
         <h5>Brightness and color</h5>
-        <label>Tungi yorug‘lik</label><label class="a04-sw"><input type="checkbox" data-k="night"> yoqilgan</label>
+        <label>夜间模式</label><label class="a04-sw"><input type="checkbox" data-k="night"> 已开启</label>
       </div>
       <div class="a04-pv"><div class="a04-mon"><div class="a04-scr"></div><div class="a04-night"></div></div><div class="a04-info"></div></div>
     </div>
@@ -783,7 +783,7 @@ code{color:var(--accent)}
         req:{res:'2880x1800',scale:'200',hz:'90',night:true}}
     ];
     var cur=0, done=[false,false,false,false], st=S.map(function(s){ return {mode:'pc',scale:'100',res:s.res[1],or:'l',hz:String(s.hz[0]),night:false}; });
-    var NM={mode:'Rejim',scale:'Masshtab',res:'Ruxsat',or:'Yo‘nalish',hz:'Chastota',night:'Tungi yorug‘lik'};
+    var NM={mode:'模式',scale:'Masshtab',res:'分辨率',or:'专业方向',hz:'Chastota',night:'夜间模式'};
     function q(k){ return w.querySelector('[data-k="'+k+'"]'); }
     function load(){
       var s=S[cur], t=st[cur];
@@ -925,10 +925,10 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-quiz" data-title="2. 哪种 Win+P 模式？" data-desc="选择适合该情景的模式。"><script type="application/json">
-  [{"q":"演讲者想在投影仪上显示幻灯片，在笔记本上看备注。","o":["Kengaytirish","Takrorlash","PC screen only","Second screen only"],"a":0,"e":"不同屏幕上显示不同内容——Extend。"},
-   {"q":"在商店收银台，顾客和收银员都要看到同一张小票。","o":["Takrorlash","Kengaytirish","Second screen only","PC screen only"],"a":0,"e":"两块屏幕上显示同一画面——Duplicate。"},
-   {"q":"合上笔记本盖子，在大显示器上工作（不需要笔记本屏幕）。","o":["Second screen only","Takrorlash","Kengaytirish","PC screen only"],"a":0,"e":"Second screen only——画面只在外接显示器上。"},
-   {"q":"拔掉投影仪，回到只用笔记本工作。","o":["PC screen only","Takrorlash","Kengaytirish","Second screen only"],"a":0,"e":"PC screen only。"}]
+  [{"q":"演讲者想在投影仪上显示幻灯片，在笔记本上看备注。","o":["扩展","Takrorlash","PC screen only","Second screen only"],"a":0,"e":"不同屏幕上显示不同内容——Extend。"},
+   {"q":"在商店收银台，顾客和收银员都要看到同一张小票。","o":["Takrorlash","扩展","Second screen only","PC screen only"],"a":0,"e":"两块屏幕上显示同一画面——Duplicate。"},
+   {"q":"合上笔记本盖子，在大显示器上工作（不需要笔记本屏幕）。","o":["Second screen only","Takrorlash","扩展","PC screen only"],"a":0,"e":"Second screen only——画面只在外接显示器上。"},
+   {"q":"拔掉投影仪，回到只用笔记本工作。","o":["PC screen only","Takrorlash","扩展","Second screen only"],"a":0,"e":"PC screen only。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. 工作区与宽高比" data-desc="输入三行：水平像素、垂直像素、缩放百分比（整数）。输出两行：“Ish maydoni: W×H”（每个值为 像素 × 100 ÷ 缩放，整除 //）和“Nisbat: a:b”（按最大公约数约分；使用 math.gcd）。乘号为“×”。（“Ish maydoni”和“Nisbat”按原样用乌兹别克语输出；释义：工作区、比例。）" data-stdin="2560\n1440\n125">
@@ -957,7 +957,7 @@ print(f"Nisbat: {w // g}:{h // g}")
   [{"q":"在 Windows 11 中，刷新率在哪里选择？","o":["System → Display → Advanced display","Tizim → Ovoz","Shaxsiylashtirish → Fon","Bluetooth & devices → Mouse"],"a":0,"e":"“Choose a refresh rate”列表。"},
    {"q":"有多台显示器时，怎么知道哪一台是“1”？","o":["Display 窗口中的“Identify”按钮","Win+L","Vazifalar dispetcheri","Fayl boshqaruvchisi"],"a":0,"e":"每块屏幕上都会出现一个大数字。"},
    {"q":"怎样打开 ClearType 文字调节器？","o":["Win+R → cttune","Win+R → dccw","Win+R → devmgmt.msc","Win+R → msinfo32"],"a":0,"e":"cttune — ClearType Text Tuner; dccw — rang kalibrlash."},
-   {"q":"第二台显示器已连接，但 Windows 看不到它。Display 窗口中该点哪个按钮？","o":["Aniqlash (Detect)","Aniqlash (Identify)","Tungi yorug‘lik","HDR"],"a":0,"e":"Detect 会重新搜索已连接的显示器。Identify 会显示编号。"},
+   {"q":"第二台显示器已连接，但 Windows 看不到它。Display 窗口中该点哪个按钮？","o":["Aniqlash (Detect)","Aniqlash (Identify)","夜间模式","HDR"],"a":0,"e":"Detect 会重新搜索已连接的显示器。Identify 会显示编号。"},
    {"q":"怎样让屏幕在晚上工作时自动变暖？","o":["Display → Night light → 计划","Masshtabni 200% qilish","Ruxsatni pasaytirish","把方向设为 Portrait"],"a":0,"e":"Night light 计划可按时间或日落时开启。"}]
   </script></div>
 
@@ -994,11 +994,11 @@ print(f"Nisbat: {w // g}:{h // g}")
         #a04-boss .a04-br{margin-top:10px;white-space:pre-line;font-weight:600}
       </style>
       <div class="a04-bf">
-        <label>Win+P 模式</label><select data-b="mode"><option value="">—</option><option value="dup">复习</option><option value="ext">Kengaytirish</option><option value="sec">Second screen only</option></select>
+        <label>Win+P 模式</label><select data-b="mode"><option value="">—</option><option value="dup">复习</option><option value="ext">扩展</option><option value="sec">Second screen only</option></select>
         <label>投影仪分辨率</label><select data-b="res"><option value="">—</option><option value="1024">1024×768</option><option value="1920">1920×1080</option><option value="1280">1280×720</option></select>
         <label>投影仪在示意图中的位置</label><select data-b="pos"><option value="">—</option><option value="r">在笔记本右侧</option><option value="l">在笔记本左侧</option><option value="t">在笔记本上方</option></select>
-        <label>Main display</label><select data-b="main"><option value="">—</option><option value="nb">笔记本屏幕</option><option value="pr">proyektor</option></select>
-        <label>演示程序中的幻灯片放映显示器</label><select data-b="show"><option value="">—</option><option value="pr">proyektor</option><option value="nb">笔记本屏幕</option><option value="auto">没有区别</option></select>
+        <label>Main display</label><select data-b="main"><option value="">—</option><option value="nb">笔记本屏幕</option><option value="pr">投影仪</option></select>
+        <label>演示程序中的幻灯片放映显示器</label><select data-b="show"><option value="">—</option><option value="pr">投影仪</option><option value="nb">笔记本屏幕</option><option value="auto">没有区别</option></select>
       </div>
       <div class="row" style="margin-top:10px"><button class="btn sm primary a04-bc" type="button">:ik-tekshir: 检查</button></div>
       <div class="a04-br"></div>
@@ -1028,7 +1028,7 @@ print(f"Nisbat: {w // g}:{h // g}")
     <li>Night light、cttune、dccw——为了舒适和色彩。</li>
     <li>坏点在浅色背景上可见，亮点在黑色背景上可见。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"27″ QHD 显示器上文字太小。最正确的解决办法是？","o":["分辨率保持 2560×1440，缩放 125%","Ruxsat 1920×1080","Ruxsat 1280×720","Yo‘nalishni o‘zgartirish"],"a":0,"e":"原生分辨率保持清晰，缩放则放大元素。"},
    {"q":"显示器是 165 Hz，但列表中最高只有 60 Hz。你首先检查什么？","o":["线缆和接口类型，然后是显卡驱动","Tungi yorug‘likni","Ovoz sozlamalarini","鼠标 DPI"],"a":0,"e":"刷新率是三方协议：显示器、线缆/接口、显卡。"},
    {"q":"哪种技术没有背光？","o":["OLED","IPS","VA","QLED"],"a":0,"e":"OLED pikseli o‘zi yorug‘lik chiqaradi; qolganlari LCD + orqa yoritish."},
@@ -1099,7 +1099,7 @@ print(f"Nisbat: {w // g}:{h // g}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="03_Periferik_qurilmalarni_ulash_va_sozlash.html"><small>← 上一课</small><b>实验课 3. 连接并配置外围设备</b></a><a class="next" href="05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"><small>下一课 →</small><b>实验课 5. 使用键盘、鼠标、网络摄像头和麦克风</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《现代技术设备及其使用》课程大纲（ZTVF2606）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《现代技术设备及其使用》课程大纲（ZTVF2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
