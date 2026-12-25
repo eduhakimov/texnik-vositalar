@@ -754,14 +754,14 @@ code{color:var(--accent)}
     ];
     var NM={vga:'VGA (D-Sub)',dvi:'DVI-D',hdmi:'HDMI (A)',dp:'DisplayPort',mdp:'Mini DisplayPort',usba:'USB-A',usbb:'USB-B',usbc:'USB-C'};
     var order=P.slice().sort(function(){ return Math.random()-.5; }), g=w.querySelector('.a13-g');
-    var opts='<option value="">— nomi —</option>'+Object.keys(NM).map(function(k){ return '<option value="'+k+'">'+NM[k]+'</option>'; }).join('');
+    var opts='<option value="">— name —</option>'+Object.keys(NM).map(function(k){ return '<option value="'+k+'">'+NM[k]+'</option>'; }).join('');
     order.forEach(function(p,i){ var d=document.createElement('div'); d.className='a13-c'; d.dataset.k=p[0];
       d.innerHTML='<svg viewBox="0 0 160 76" aria-label="ulagich '+(i+1)+'">'+p[1]+'</svg><select class="inp" aria-label="ulagich nomi">'+opts+'</select><small></small>'; g.appendChild(d); });
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       g.querySelectorAll('.a13-c').forEach(function(d){ var ok=d.querySelector('select').value===d.dataset.k; d.className='a13-c '+(ok?'ok':'no'); if(ok) got++;
-        var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'Belgi: '+p[2]; });
+        var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'Sign: '+p[2]; });
       w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' — you know connectors by sight!':'');
-      w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'Port aniqlagich'); });
+      w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'Port identifier'); });
   })();
   </script>
 
@@ -833,7 +833,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on real equipment"><script type="application/json">
-  [{"t":"Full HD over VGA","task":"<p>Connect the monitor over VGA at 1920×1080 and compare small text with an HDMI connection.</p>","predict":{"q":"What difference might there be?","o":["Over VGA text is a little softer and may have a “shadow” at the edges","No difference","VGA tiniqroq","Over VGA the colors are inverted"],"a":0},"result":"The analog signal is redigitized on the digital matrix — if phase and sync are not exact, the text looks softer.","why":"VGA is analog; cable quality and length affect the signal. “Auto Adjust” in the monitor menu partly fixes this.","more":"Run Auto Adjust (or Clock/Phase) in the monitor menu and compare again."},
+  [{"t":"Full HD over VGA","task":"<p>Connect the monitor over VGA at 1920×1080 and compare small text with an HDMI connection.</p>","predict":{"q":"What difference might there be?","o":["Over VGA text is a little softer and may have a “shadow” at the edges","No difference","VGA is sharper","Over VGA the colors are inverted"],"a":0},"result":"The analog signal is redigitized on the digital matrix — if phase and sync are not exact, the text looks softer.","why":"VGA is analog; cable quality and length affect the signal. “Auto Adjust” in the monitor menu partly fixes this.","more":"Run Auto Adjust (or Clock/Phase) in the monitor menu and compare again."},
    {"t":"A USB 3 flash drive in a USB 2.0 port","task":"<p>Plug a fast flash drive first into a blue (USB 3.x), then a black (USB 2.0) port and copy the same file.</p>","predict":{"q":"How does the copy speed change?","o":["Noticeably slower on the USB 2.0 port (usually not above about 40 MB/s)","The same","USB 2.0 is faster","The flash drive does not work"],"a":0},"result":"On USB 2.0 speed is limited to the theoretical 480 Mbit/s, in practice usually tens of MB/s.","why":"A connection runs at the lowest generation common to both sides.","more":"On some computers Windows also shows a “device can perform faster” notification."},
    {"t":"An old HDMI cable and 4K@60","task":"<p>Connect a 4K@60 monitor with an old (High Speed) HDMI cable, then with a Premium High Speed or DP cable, and compare the refresh rate in Advanced display.</p>","predict":{"q":"What can happen with the old cable?","o":["Dropping to 30 Hz, flickering or picture dropouts","4K@60 always works","The sound disappears, the picture is perfect","The resolution rises to 8K"],"a":0},"result":"If the cable cannot carry the required speed stably, the system chooses a lower mode or the signal drops.","why":"4K@60 (8 bit) needs ≈ 13 Gbit/s; a High Speed cable is certified for 10.2 Gbit/s.","more":"Look at the certification label on the cable box."},
    {"t":"USB-C adapter “No Signal”","task":"<p>Try plugging the USB-C → HDMI adapter into another USB-C port of the laptop (if there is one).</p>","predict":{"q":"Why might it work in one port and not in another?","o":["Only some ports support DP Alt Mode/Thunderbolt","The adapter is not two-way","Cable length","Windows license"],"a":0},"result":"On some laptops only one (often marked) USB-C port outputs a picture.","why":"The shape is the same, the capabilities inside the port differ.","more":"Look for a DP or lightning mark next to the port."}]
@@ -881,7 +881,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     ];
     var box=w.querySelector('.a13-ss');
     S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a13-s';
-      d.innerHTML='<p><b>'+(i+1)+'.</b> '+s[0]+'</p><div class="a13-pt">'+s[1]+'</div><select class="inp" aria-label="yechim"><option value="">— tanlang —</option>'+s[2].map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select><small></small>'; box.appendChild(d); });
+      d.innerHTML='<p><b>'+(i+1)+'.</b> '+s[0]+'</p><div class="a13-pt">'+s[1]+'</div><select class="inp" aria-label="yechim"><option value="">— select —</option>'+s[2].map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select><small></small>'; box.appendChild(d); });
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a13-s').forEach(function(d,i){ var v=d.querySelector('select').value, ok=v!==''&&S[i][3].indexOf(+v)>=0; d.className='a13-s '+(ok?'ok':'no'); d.querySelector('small').textContent=(ok?'✓ ':'✗ ')+S[i][4]; if(ok) got++; });
       w.querySelector('.a13-res').textContent=got+' / '+S.length; w.querySelector('.w-score').textContent=got+' / '+S.length;
@@ -1249,7 +1249,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

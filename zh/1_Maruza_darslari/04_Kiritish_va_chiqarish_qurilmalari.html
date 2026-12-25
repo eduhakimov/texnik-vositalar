@@ -656,9 +656,9 @@ code{color:var(--accent)}
   [
    {"t":"输入设备（input device）","d":"将外部世界的信息（按压、运动、声音、光）转换为计算机可处理的数字信号的设备。"},
    {"t":"输出设备（output device）","d":"将数字数据转换为人能够感知的形式（图像、文字、声音、振动、实物）的设备。"},
-   {"t":"Rezistiv sensor","d":"一种触摸面板：按压时两层导电层相互接触，根据电阻（电压）的变化确定触点坐标。"},
+   {"t":"电阻式触摸屏","d":"一种触摸面板：按压时两层导电层相互接触，根据电阻（电压）的变化确定触点坐标。"},
    {"t":"投射式电容传感器（PCAP）","d":"由透明电极组成的网格；手指靠近时，电极之间的电容发生变化。是智能手机和平板电脑的主流技术，支持多点触控。"},
-   {"t":"Multitach (multi-touch)","d":"屏幕同时分别识别多个触点的能力（双指缩放、旋转）。"},
+   {"t":"多点触控（multi-touch）","d":"屏幕同时分别识别多个触点的能力（双指缩放、旋转）。"},
    {"t":"数位板","d":"用专用笔绘画和书写的输入设备；可检测笔的位置、压力和倾斜角度。"},
    {"t":"像素密度（PPI）","d":"屏幕每英寸包含的像素数。数值越高，图像越平滑，像素越不明显。"},
    {"t":"OLED","d":"有机发光二极管显示屏：每个子像素自行发光，没有背光，黑色就是真正的黑色。"},
@@ -805,7 +805,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="先预测，再在模拟器中验证"><script type="application/json">
   [{"t":"自电容，两根手指呈对角线","task":"<p>在“自电容”模式下，把一根手指放在左上角，另一根放在右下角。</p>","predict":{"q":"控制器会看到多少个候选触点？","o":["2","3","4","8"],"a":2},"result":"4个：2个真实触点 + 2个“鬼点”。","why":"2行 × 2列 = 4个交叉点。如果只有行和列的信号，就无法知道哪一对是真实的。"},
-   {"t":"同样的情形，互电容（mutual）模式","task":"<p>现在切换到“互电容”模式。</p>","predict":{"q":"Natija?","o":["又是4个触点","恰好2个触点","单个点","什么都没有"],"a":1},"result":"恰好2个触点。","why":"每个交叉点都单独测量——只有手指下方的电容发生变化，因此没有“鬼点”。"}]
+   {"t":"同样的情形，互电容（mutual）模式","task":"<p>现在切换到“互电容”模式。</p>","predict":{"q":"结果是什么？","o":["又是4个触点","恰好2个触点","单个点","什么都没有"],"a":1},"result":"恰好2个触点。","why":"每个交叉点都单独测量——只有手指下方的电容发生变化，因此没有“鬼点”。"}]
   </script></div>
 
   <h3>数位板</h3>
@@ -987,7 +987,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">专业人员的视角</span><p>选择新的交互方式时，不要看它有多“酷”，而要看<b>任务、用户和环境</b>：嘈杂的车间里语音控制效果很差；电容屏不适合戴手套的工人；处理个人数据的生物识别系统必须满足保护要求（第14讲）。</p></div>
 
   <div class="w-match" data-title="场景与最合适的技术"><script type="application/json">
-  [["双手忙碌的外科医生翻阅影像","语音或非接触式手势"],["手部活动受限的用户操控计算机","眼动追踪"],["商店货架上经常更换的价签","电子墨水（e-ink）"],["无声提示智能手机收到了消息","触觉反馈（振动）"],["未来飞行员的培训","VR trenajyor"],["冬天戴手套使用的工业面板","电阻式触摸屏"]]
+  [["双手忙碌的外科医生翻阅影像","语音或非接触式手势"],["手部活动受限的用户操控计算机","眼动追踪"],["商店货架上经常更换的价签","电子墨水（e-ink）"],["无声提示智能手机收到了消息","触觉反馈（振动）"],["未来飞行员的培训","VR 训练模拟器"],["冬天戴手套使用的工业面板","电阻式触摸屏"]]
   </script></div>
 
   <div class="w-tf" data-title="快速检测：主题4.3"><script type="application/json">
@@ -1025,7 +1025,7 @@ code{color:var(--accent)}
     <div><span class="e">:ik-hujjat:</span><b>印刷厂</b>如果设计师不把文件转换为CMYK，印出来的颜色就会发暗。</div>
   </div>
   <div class="w-order" data-title="LCD中的光路" data-desc="请按顺序排列光线从LED背光到你的眼睛所经过的各层。"><script type="application/json">
-  ["LED 背光","后偏光片","液晶层","彩色滤光片（R、G、B）","Old qutblagich","用户的眼睛"]
+  ["LED 背光","后偏光片","液晶层","彩色滤光片（R、G、B）","前偏光片","用户的眼睛"]
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"自电容（self）方式在两根手指时会产生“鬼点”。","a":true,"e":"因为只有行和列的信号，所以会出现4个候选点。"},
@@ -1040,9 +1040,9 @@ code{color:var(--accent)}
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 4 结业测试"><script type="application/json">
   [{"q":"输入设备的主要功能是什么？","o":["把物理量转换为数字信号","把数字数据转换为油墨","长期存储数据","为计算机供电"],"a":0,"e":"模数转换。"},
-   {"q":"智能手机中实现多点触控的主要技术是什么？","o":["投射式电容（互电容）","Rezistiv","表面声波","磁带"],"a":0,"e":"每个交叉点单独测量——可以准确区分多根手指。"},
-   {"q":"哪种触摸屏戴手套也能轻松使用？","o":["Rezistiv","普通电容式","仅OLED","Hech biri"],"a":0,"e":"电阻式屏幕响应压力。"},
-   {"q":"关于EMR绘图板的笔，下列哪项说法正确？","o":["它从绘图板的磁场中获取能量，可以无需电池工作","它只能通过蓝牙工作","只有接触屏幕时才能检测到它的位置","Bosimni sezmaydi"],"a":0,"e":"笔内的谐振回路对绘图板的磁场作出响应。"},
+   {"q":"智能手机中实现多点触控的主要技术是什么？","o":["投射式电容（互电容）","电阻式","表面声波","磁带"],"a":0,"e":"每个交叉点单独测量——可以准确区分多根手指。"},
+   {"q":"哪种触摸屏戴手套也能轻松使用？","o":["电阻式","普通电容式","仅OLED","以上都不是"],"a":0,"e":"电阻式屏幕响应压力。"},
+   {"q":"关于EMR绘图板的笔，下列哪项说法正确？","o":["它从绘图板的磁场中获取能量，可以无需电池工作","它只能通过蓝牙工作","只有接触屏幕时才能检测到它的位置","无法感应压力"],"a":0,"e":"笔内的谐振回路对绘图板的磁场作出响应。"},
    {"q":"哪种显示屏的黑色是因为像素关闭而成为“真正的黑色”？","o":["OLED","LCD（LED背光）","QLED","Mini-LED"],"a":0,"e":"OLED没有背光——像素关闭时就没有光。"},
    {"q":"24″显示器，1920×1080。PPI大约是多少？","o":["≈92","≈141","≈220","≈46"],"a":0,"e":"√(1920² + 1080²) ≈ 2203 ÷ 24 ≈ 92."},
    {"q":"显示器使用哪种颜色模型？","o":["RGB——加色模型","CMYK — 减色模式","只有黑白","HSL——印刷用模型"],"a":0,"e":"屏幕自身发光：R + G + B = 白色。"},
@@ -1299,7 +1299,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -659,7 +659,7 @@ code{color:var(--accent)}
    {"t":"LMS","d":"Learning Management System — an online learning platform that manages courses, assignments, tests and grades (for example, Moodle)."},
    {"t":"Blended learning","d":"A planned combination of traditional classroom teaching and online learning."},
    {"t":"Flipped classroom","d":"Students study the theory at home from a video or a text, and class time is spent on practice and discussion."},
-   {"t":"SAMR modeli","d":"How deeply technology affects learning: Substitution, Augmentation, Modification, Redefinition."},
+   {"t":"SAMR model","d":"How deeply technology affects learning: Substitution, Augmentation, Modification, Redefinition."},
    {"t":"Requirements analysis","d":"Finding out what the task requires: users, room, content type, constraints, budget — the first step of any selection."},
    {"t":"Weighted decision matrix","d":"A method of comparing alternatives: score each one against the criteria, multiply by the importance weight of each criterion, and compare the total scores."},
    {"t":"Total cost of ownership (TCO)","d":"Total Cost of Ownership — purchase price + installation + training + consumables + electricity + maintenance + disposal."},
@@ -690,7 +690,7 @@ code{color:var(--accent)}
   <div class="callout note"><span class="ct">Important</span><p>Technology does not improve the quality of education by itself. Text slides read aloud from a projector are just a more expensive copy of what is written on the blackboard. The result comes from the combination of <b>a pedagogical goal + a suitable tool + a prepared user</b>.</p></div>
 
   <div class="w-match" data-title="Area and technical device"><script type="application/json">
-  [["Hybrid lecture","PTZ camera, ceiling microphones, interactive panel"],["A district administration's meeting with its districts","Video selector and hall system"],["Accounting documents","MFP and electronic document management"],["Supermarket kassasi","POS terminal and barcode scanner"],["Telemeditsina","Video call and medical monitoring devices"],["Mobil reportaj","Smartphone, gimbal and wearable microphone"]]
+  [["Hybrid lecture","PTZ camera, ceiling microphones, interactive panel"],["A district administration's meeting with its districts","Video selector and hall system"],["Accounting documents","MFP and electronic document management"],["Supermarket checkout","POS terminal and barcode scanner"],["Telemedicine","Video call and medical monitoring devices"],["Mobile reporting","Smartphone, gimbal and wearable microphone"]]
   </script></div>
 </section>
 
@@ -713,7 +713,7 @@ code{color:var(--accent)}
         <rect x="20" y="190" width="160" height="44" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text class="t" x="100" y="210" text-anchor="middle" font-weight="700">S — Substitution</text><text class="m" x="100" y="226" text-anchor="middle" font-size="10.5">paper test → PDF test</text>
         <rect x="190" y="140" width="160" height="94" rx="8" fill="rgba(96,165,250,.22)" stroke="#60A5FA"/><text class="t" x="270" y="160" text-anchor="middle" font-weight="700">A — Augmentation</text><text class="m" x="270" y="176" text-anchor="middle" font-size="10.5">online test: automatic</text><text class="m" x="270" y="190" text-anchor="middle" font-size="10.5">grading, instant result</text>
         <rect x="360" y="90" width="160" height="144" rx="8" fill="rgba(167,139,250,.2)" stroke="#A78BFA"/><text class="t" x="440" y="110" text-anchor="middle" font-weight="700">M — Modification</text><text class="m" x="440" y="126" text-anchor="middle" font-size="10.5">students draw a project</text><text class="m" x="440" y="140" text-anchor="middle" font-size="10.5">in groups on the panel</text>
-        <rect x="530" y="40" width="170" height="194" rx="8" fill="rgba(167,139,250,.32)" stroke="#A78BFA"/><text class="t" x="615" y="60" text-anchor="middle" font-weight="700">R — Redefinition</text><text class="m" x="615" y="76" text-anchor="middle" font-size="10.5">with students from another</text><text class="m" x="615" y="90" text-anchor="middle" font-size="10.5">city, they create a video</text><text class="m" x="615" y="104" text-anchor="middle" font-size="10.5">project together and</text><text class="m" x="615" y="118" text-anchor="middle" font-size="10.5">uzatish</text>
+        <rect x="530" y="40" width="170" height="194" rx="8" fill="rgba(167,139,250,.32)" stroke="#A78BFA"/><text class="t" x="615" y="60" text-anchor="middle" font-weight="700">R — Redefinition</text><text class="m" x="615" y="76" text-anchor="middle" font-size="10.5">with students from another</text><text class="m" x="615" y="90" text-anchor="middle" font-size="10.5">city, they create a video</text><text class="m" x="615" y="104" text-anchor="middle" font-size="10.5">project together and</text><text class="m" x="615" y="118" text-anchor="middle" font-size="10.5">transmission</text>
       </g>
       <text class="m" x="20" y="24" font-size="11.5">Enhancement  →</text>
       <text class="m" x="530" y="24" font-size="11.5">Transformation</text>
@@ -808,7 +808,7 @@ code{color:var(--accent)}
       else out.push(':ik-kompyuter: For a picture of this size a <b>projector + screen</b> is suitable. Extra ceiling-mounted (repeater) displays for the middle rows also help.');
       if(inch>86){ var lm=Math.round(h*wImg*lux/100)*100; out.push(':ik-quyosh: Screen area ≈ '+f1(h*wImg)+' m² × chosen illuminance ≈ <b>'+lm+' lumens</b> — about that bright a projector (approximate). In a bright room you need a brighter model or an ambient-light-rejecting screen.'); }
       if(k===4 && dmax/6*1.5<h) out.push(':ik-info: For detailed text the screen grew noticeably. Showing code and tables in a large font or streaming the screen to students\' devices are also solutions.');
-      if(area>60||N>40) out.push(':ik-mikrofon: Xona '+Math.round(area)+' m², '+N+' students — a <b>sound reinforcement system</b> is recommended: a wireless (wearable) microphone for the teacher and speakers distributed around the room.');
+      if(area>60||N>40) out.push(':ik-mikrofon: Room '+Math.round(area)+' m², '+N+' students — a <b>sound reinforcement system</b> is recommended: a wireless (wearable) microphone for the teacher and speakers distributed around the room.');
       else out.push(':ik-karnay: Small room: if the panel or projector speaker is not enough for video sound, two active speakers will do.');
       var dev=Math.ceil(N*1.5), ap=Math.max(1,Math.ceil(dev/30));
       out.push(':ik-wifi: Students\' devices ≈ '+dev+' (about 1.5 per person). Roughly <b>'+ap+' Wi-Fi access points</b> (at 25–40 active devices each) and a wired connection at the teacher\'s desk.');
@@ -934,11 +934,11 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 15"><script type="application/json">
   [{"q":"What is a set of technical devices?","o":["A collection of devices serving one goal, matched to each other and working as a single system","Devices bought from one shop","A list of the most expensive devices","Computers only"],"a":0,"e":"The key features are compatibility and a single goal."},
-   {"q":"What does level \"A\" mean in the SAMR model?","o":["Augmentation — the task is the same, but there is a functional improvement","Substitution","Redefinition","Avtomatlashtirish"],"a":0,"e":"Augmentation."},
+   {"q":"What does level \"A\" mean in the SAMR model?","o":["Augmentation — the task is the same, but there is a functional improvement","Substitution","Redefinition","Automation"],"a":0,"e":"Augmentation."},
    {"q":"The approach in which students work in class with their own devices?","o":["BYOD","LMS","TCO","MCU"],"a":0,"e":"Bring Your Own Device."},
    {"q":"The first step in choosing technical devices?","o":["Defining the task and the users","Finding the cheapest model","Drawing up the purchase contract","Pilot test"],"a":0,"e":"Without requirements there are neither criteria nor a choice."},
    {"q":"How is the total score calculated in a weighted decision matrix?","o":["Σ (criterion weight × alternative score)","The highest of the scores","The inverse of price","The number of criteria"],"a":0,"e":"Each criterion's score is multiplied by its importance."},
-   {"q":"What is NOT included in TCO?","o":["A competitor's advertising budget","Sarf materiallari","Electric power","Maintenance service"],"a":0,"e":"TCO is your own ownership costs."},
+   {"q":"What is NOT included in TCO?","o":["A competitor's advertising budget","Consumables","Electric power","Maintenance service"],"a":0,"e":"TCO is your own ownership costs."},
    {"q":"The farthest seat is 9 m away. For detailed text (4× rule), the image height is about?","o":["2,25 m","1,5 m","4,5 m","0,9 m"],"a":0,"e":"9 / 4 = 2,25 m."},
    {"q":"Which tools must definitely be added to the set for a hybrid lesson in a large lecture hall?","o":["Camera, room microphones and a screen for remote participants","Projector only","Wi-Fi only","Printer only"],"a":0,"e":"Both sides must be able to see and hear each other."},
    {"q":"An example of the \"backup plan\" principle in integrated use?","o":["An HDMI cable and a local file alongside wireless casting","Two identical remotes","Buying a more expensive model","Extending the warranty"],"a":0,"e":"The lesson continues even if the main method fails."},
@@ -1194,7 +1194,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

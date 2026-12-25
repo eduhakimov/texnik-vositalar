@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="9 терминов"><script type="application/json">
   [
-   {"t":"Ekspozitsiya (exposure)","d":"Количество света на сенсоре регулируется временем экспозиции (выдержкой), диафрагмой и чувствительностью (gain/ISO). EV — ступень экспозиции: +1 EV = вдвое больше света."},
-   {"t":"Gain / ISO","d":"Электронное усиление сигнала сенсора. Изображение светлеет, но растёт и шум (зерно)."},
+   {"t":"Экспозиция (exposure)","d":"Количество света на сенсоре регулируется временем экспозиции (выдержкой), диафрагмой и чувствительностью (gain/ISO). EV — ступень экспозиции: +1 EV = вдвое больше света."},
+   {"t":"Усиление / ISO (Gain / ISO)","d":"Электронное усиление сигнала сенсора. Изображение светлеет, но растёт и шум (зерно)."},
    {"t":"Баланс белого (white balance)","d":"«Нейтрализация» цвета источника света: настройка усиления цветов, чтобы белый предмет выглядел белым. Задаётся в кельвинах (K)."},
    {"t":"Цветовая температура","d":"Цвет света: лампа накаливания ≈ 2700–3200 K (тёплый, желтоватый), дневной свет ≈ 5500–6500 K (нейтрально-холодный)."},
    {"t":"Частота кадров (fps)","d":"Число кадров в секунду: 25/30 — стандартное видео, 60 — плавное движение. Частота кадров ограничивает экспозицию: при 30 fps один кадр ≤ 1/30 с."},
    {"t":"Мерцание (flicker) и 50 Гц","d":"Светильники, зависящие от частоты сети, мерцают. В Узбекистане сеть 50 Гц — в камере выбирают «Powerline frequency» 50 Гц."},
    {"t":"Угол обзора (FOV)","d":"Угол, который охватывает камера. Широкий угол — вся комната; узкий — только лицо и плечи."},
    {"t":"UVC (USB Video Class)","d":"Стандартный класс подключения камер по USB: Windows распознаёт их без специального драйвера. У многих современных видеокамер тоже есть режим «USB webcam»."},
-   {"t":"Bitreyt","d":"Скорость сжатого видеопотока, Мбит/с. Объём файла = битрейт × время / 8 (в МБ)."}
+   {"t":"Битрейт","d":"Скорость сжатого видеопотока, Мбит/с. Объём файла = битрейт × время / 8 (в МБ)."}
   ]
   </script></div>
 </section>
@@ -715,7 +715,7 @@ code{color:var(--accent)}
         <circle cx="440" cy="22" r="10" fill="#60A5FA"/>
         <text x="458" y="26" fill="#60A5FA">контровой (back)</text>
         <rect x="40" y="30" width="80" height="60" fill="rgba(147,197,253,.2)" stroke="#94A3B8"/>
-        <text x="80" y="64" text-anchor="middle" fill="#94A3B8">deraza</text>
+        <text x="80" y="64" text-anchor="middle" fill="#94A3B8">окно</text>
         <text x="80" y="110" text-anchor="middle" fill="#94A3B8" font-size="10">сбоку — хорошо</text>
       </g>
     </svg>
@@ -759,7 +759,7 @@ code{color:var(--accent)}
       #a11-cam .a11-tg{display:flex;gap:8px;align-items:center;font-size:.86rem}
     </style>
     <div class="w-head"><span class="w-badge">Симулятор</span><span class="w-title">Веб-камера: экспозиция · баланс белого · gain · фокус · 50 Гц</span><span class="w-score"></span></div>
-    <div class="seg a11-sc" style="margin-bottom:10px"><button type="button" class="on" data-s="kech">Вечерняя комната</button><button type="button" data-s="ofis">Офис (LED)</button><button type="button" data-s="deraza">Deraza orqada</button><button type="button" data-s="boss">Босс: вечерний эфир</button></div>
+    <div class="seg a11-sc" style="margin-bottom:10px"><button type="button" class="on" data-s="kech">Вечерняя комната</button><button type="button" data-s="ofis">Офис (LED)</button><button type="button" data-s="deraza">Окно сзади</button><button type="button" data-s="boss">Босс: вечерний эфир</button></div>
     <div class="demo">
       <div><div class="a11-cv"><canvas width="480" height="270" aria-label="Изображение камеры"></canvas><span class="a11-rec">● 1080p30</span></div>
         <div class="a11-rd"><span>Лист: <span class="a11-sw"></span> R <b class="a11-r">0</b> G <b class="a11-g">0</b> B <b class="a11-b">0</b></span><span>Обрезано: <b class="a11-cl">0%</b></span></div></div>
@@ -783,7 +783,7 @@ code{color:var(--accent)}
     var cv=q('canvas'), ctx=cv.getContext('2d'), W=480, H=270;
     var base=document.createElement('canvas'); base.width=W; base.height=H; var bx=base.getContext('2d');
     var tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; var tx=tmp.getContext('2d');
-    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'Вечерняя комната'},ofis:{Ts:4500,lux:.75,art:true,nm:'Офис'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'Deraza orqada'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
+    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'Вечерняя комната'},ofis:{Ts:4500,lux:.75,art:true,nm:'Офис'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'Окно сзади'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
     var cur='kech', st={turned:false,ringOn:false}, f0=8, refl=null, mask=null, phase=0;
     var CARD={x:262,y:178,w:52,h:58};
     function tint(K){ var d=0.00012*(6500-K); return [1+d,1,Math.max(.2,1-d)]; }
@@ -833,7 +833,7 @@ code{color:var(--accent)}
       q('.a11-ev').value=0; q('.a11-gn').value=0; q('.a11-wb').value=6500; q('.a11-fo').value=f0>10?f0-6:f0+6; q('.a11-pl').value='60'; q('.a11-res').textContent=''; extra(); scene(); render(); }
     ['.a11-ev','.a11-gn','.a11-wb','.a11-fo'].forEach(function(s){ q(s).addEventListener('input',render); }); q('.a11-pl').addEventListener('change',render);
     w.querySelectorAll('.a11-sc button').forEach(function(b){ b.addEventListener('click',function(){ load(b.dataset.s); }); });
-    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Avtomatika '+q('.a11-wb').value+' K выбрано — уточните вручную по листу.'; });
+    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Автоматика '+q('.a11-wb').value+' K выбрано — уточните вручную по листу.'; });
     q('.a11-chk').addEventListener('click',function(){ var R=crit(true), got=R.filter(function(r){return r[0];}).length;
       q('.a11-res').textContent=SC[cur].nm+': '+got+' / '+R.length+(got===R.length?(cur==='boss'?' — босс побеждён! Эфир готов.':' — отличный кадр!'):'');
       w.querySelector('.w-score').textContent=got+' / '+R.length;
@@ -875,9 +875,9 @@ code{color:var(--accent)}
   <p class="lead-p">Первые три сценария симулятора — задание 1. Дальше — продолжение: от простых к сложным.</p>
 
   <div class="w-match" data-title="2. Параметр → влияние" data-desc="Сопоставьте параметр камеры со свойством изображения, на которое он влияет сильнее всего."><script type="application/json">
-  [["Gain / ISO","Вместе с яркостью шум (зерно)"],
+  [["Усиление / ISO (Gain / ISO)","Вместе с яркостью шум (зерно)"],
    ["Время экспозиции (выдержка)","Смазывание движущихся объектов"],
-   ["Diafragma (f-son)","Размытие фона (глубина резкости)"],
+   ["Диафрагма (число f)","Размытие фона (глубина резкости)"],
    ["Oq balans","Общий цветовой оттенок (желтоватый или синеватый)"],
    ["Угол обзора (FOV)","Какая часть комнаты помещается в кадр"],
    ["Частота кадров (fps)","Плавность движения"]]
@@ -973,9 +973,9 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Главный минус повышения gain?","o":["Растёт шум","Разрешение падает","Цвета инвертируются","Пропадает фокус"],"a":0,"e":"Gain усиливает вместе с сигналом и шум."},
    {"q":"Правильное значение баланса белого при лампе накаливания?","o":["Примерно 3000 K","Примерно 6500 K","Примерно 10000 K","Не имеет значения"],"a":0,"e":"Тёплый свет — низкая цветовая температура."},
-   {"q":"Какое значение anti-flicker убирает мерцание под LED-лампой в Узбекистане?","o":["50 Hz","60 Hz","100 Hz","Выкл."],"a":0,"e":"Частота электросети — 50 Гц."},
+   {"q":"Какое значение anti-flicker убирает мерцание под LED-лампой в Узбекистане?","o":["50 Гц","60 Гц","100 Hz","Выкл."],"a":0,"e":"Частота электросети — 50 Гц."},
    {"q":"Какая выдержка соответствует правилу 180° при 30 fps?","o":["1/60 s","1/30 s","1/15 s","1/1000 s"],"a":0,"e":"1 / (2 × 30) = 1/60 s."},
-   {"q":"Универсальный способ подключить видеокамеру к компьютеру для живого изображения (если нет режима UVC)?","o":["Выход HDMI → устройство захвата HDMI-USB","Подключить карту памяти","Bluetooth","Audio jek"],"a":0,"e":"Устройство захвата превращает сигнал HDMI в UVC-камеру для компьютера."}]
+   {"q":"Универсальный способ подключить видеокамеру к компьютеру для живого изображения (если нет режима UVC)?","o":["Выход HDMI → устройство захвата HDMI-USB","Подключить карту памяти","Bluetooth","Аудиоразъём"],"a":0,"e":"Устройство захвата превращает сигнал HDMI в UVC-камеру для компьютера."}]
   </script></div>
 </section>
 
@@ -1228,7 +1228,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

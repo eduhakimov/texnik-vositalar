@@ -655,12 +655,12 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回忆一下术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Videokonferensiya (videoconferencing)","d":"在两个或更多参与者之间，通过网络实时交换图像、声音和数据（屏幕、文件、聊天）的技术。"},
+   {"t":"视频会议（videoconferencing）","d":"在两个或更多参与者之间，通过网络实时交换图像、声音和数据（屏幕、文件、聊天）的技术。"},
    {"t":"终端设备（endpoint）","d":"参与者使用的设备：电脑、智能手机或专用会议室系统（room system）——配有摄像头、麦克风、屏幕和软件客户端。"},
    {"t":"编解码器（codec）","d":"编解码器：在传输前压缩图像和声音、接收后再还原的算法。视频：H.264、VP8、VP9、AV1；音频：Opus等。"},
    {"t":"带宽（bandwidth）","d":"单位时间内通过信道传输的数据量。通常以 Mbit/s 为单位。上传（upload）和下载（download）分别评估。"},
    {"t":"延迟（latency）","d":"信号从一端传到另一端所需的时间（ms）。延迟大时，交谈双方会互相打断。"},
-   {"t":"Jitter","d":"数据包到达时间的不均匀。抖动大时，声音会“断断续续”，画面会跳动。"},
+   {"t":"抖动（Jitter）","d":"数据包到达时间的不均匀。抖动大时，声音会“断断续续”，画面会跳动。"},
    {"t":"回声消除（AEC）","d":"Acoustic Echo Cancellation——用算法去除从扬声器传出、又回到麦克风的对方声音。"},
    {"t":"SFU","d":"Selective Forwarding Unit——从每位参与者那里接收一路流，再按所需质量转发给其他人的服务器。是现代平台的主流架构。"},
    {"t":"WebRTC","d":"一套开放标准和 API，使浏览器无需额外软件即可实现实时音视频通信。"},
@@ -683,7 +683,7 @@ code{color:var(--accent)}
         <rect x="290" y="40" width="100" height="56" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="340" y="64">网络</text><text class="m" x="340" y="81" font-size="11">（Wi-Fi、LAN、4G）</text>
         <rect x="420" y="30" width="120" height="76" rx="12" fill="rgba(52,211,153,.14)" stroke="#34D399"/><text class="t" x="480" y="60">Server</text><text class="m" x="480" y="77" font-size="11">（SFU / MCU，</text><text class="m" x="480" y="92" font-size="11">在云端）</text>
         <rect x="570" y="40" width="80" height="56" rx="10" fill="rgba(251,146,60,.14)" stroke="#FB923C"/><text class="t" x="610" y="64">译码</text><text class="m" x="610" y="81" font-size="11">（还原）</text>
-        <rect x="670" y="40" width="80" height="56" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="710" y="64">屏幕 +</text><text class="t" x="710" y="81">naushnik</text>
+        <rect x="670" y="40" width="80" height="56" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="710" y="64">屏幕 +</text><text class="t" x="710" y="81">耳机</text>
       </g>
       <g stroke-width="2.5" fill="none" stroke="#A78BFA"><path d="M120 68 H150 M260 68 H290 M390 68 H420 M540 68 H570 M650 68 H670"/></g>
       <g font-size="11.5" class="m" text-anchor="middle">
@@ -894,7 +894,7 @@ code{color:var(--accent)}
         <label>主光源</label><select class="m11-l"><option value="back">窗户在我身后，而不是在摄像头身后</option><option value="top" selected>只有天花板上的灯</option><option value="front">窗户或台灯在我脸的正前方</option></select>
         <label>摄像头高度</label><select class="m11-h"><option value="low" selected>笔记本放在桌上——摄像头从下往上拍</option><option value="eye">与视线齐平（笔记本下垫几本书）</option><option value="high">太高，从上往下拍</option></select>
         <label>背景</label><select class="m11-b"><option value="mess" selected>凌乱的房间、衣服</option><option value="blur">虚拟背景 / 模糊</option><option value="clean">干净的墙或书架</option></select>
-        <label>声音输出</label><select class="m11-o"><option value="spk" selected>笔记本扬声器</option><option value="hp">naushnik</option></select>
+        <label>声音输出</label><select class="m11-o"><option value="spk" selected>笔记本扬声器</option><option value="hp">耳机</option></select>
         <label>麦克风</label><select class="m11-m"><option value="int" selected>笔记本内置麦克风</option><option value="head">耳麦麦克风</option><option value="usb">USB 心形麦克风（20–30 cm）</option></select>
         <label>噪声抑制（软件设置）</label><select class="m11-ns"><option value="off" selected>关闭</option><option value="on">已开启</option></select>
       </div>
@@ -948,7 +948,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-quiz" data-title="选择设备"><script type="application/json">
-  [{"q":"宿舍里住着三名学生，而且都在同时上在线课。哪种麦克风最合适？","o":["心形耳麦或心形 USB 麦克风","全向桌面麦克风","笔记本的内置麦克风","Spikerfon"],"a":0,"e":"心形麦克风主要接收前方（你）的声音，削弱邻座的声音。"},
+  [{"q":"宿舍里住着三名学生，而且都在同时上在线课。哪种麦克风最合适？","o":["心形耳麦或心形 USB 麦克风","全向桌面麦克风","笔记本的内置麦克风","免提扬声器话机"],"a":0,"e":"心形麦克风主要接收前方（你）的声音，削弱邻座的声音。"},
    {"q":"老师说“我听到了自己回传的声音”。学生那边可能出了什么问题？","o":["学生用扬声器听，并且麦克风是开着的","学生的摄像头关着","学生的网速很快","学生处于画廊模式"],"a":0,"e":"扬声器的声音回到麦克风，形成回声。戴耳机或关掉麦克风就有帮助。"},
    {"q":"画面里你的脸很暗，背景却很亮。原因是什么？","o":["光源（窗户）在你身后","摄像头分辨率低","麦克风灵敏度低","编解码器不对"],"a":0,"e":"逆光：摄像头按明亮的背景调整曝光，脸就变暗了。"}]
   </script></div>
@@ -1071,7 +1071,7 @@ code{color:var(--accent)}
    {"q":"服务器不解码视频流，而是按所需质量把它们分发给其他参与者。这是哪种架构？","o":["SFU","MCU","P2P","LAN"],"a":0,"e":"Selective Forwarding Unit——选择性转发。"},
    {"q":"在多人 SFU 通话中，随着参与者增多，你的上传（upload）消耗会怎样变化？","o":["几乎不变——你只向服务器发送一路流","与参与者人数成正比增加","减少一半","降为零"],"a":0,"e":"分发由服务器完成。"},
    {"q":"按照ITU-T G.114建议，要让通话舒适，单向时延大约应为多少？","o":["不超过 150 ms","超过1秒","必须小于 5 ms","时延无关紧要"],"a":0,"e":"约 150 ms 以内的延迟能让交谈保持自然。"},
-   {"q":"在嘈杂的宿舍中使用，哪种麦克风指向性图形更好？","o":["Kardioid","全方位","双向（8字形）","没有区别"],"a":0,"e":"心形主要接收前方的声音。"},
+   {"q":"在嘈杂的宿舍中使用，哪种麦克风指向性图形更好？","o":["心形指向","全方位","双向（8字形）","没有区别"],"a":0,"e":"心形主要接收前方的声音。"},
    {"q":"回声最常见的原因是什么？","o":["对方的声音从扬声器传出，又回到开着的麦克风","摄像头分辨率低","屏幕亮度高","编解码器过时"],"a":0,"e":"耳机几乎能完全解决这个问题。"},
    {"q":"为了均匀照亮画面中的脸部，主光应该在哪里？","o":["脸的正前方（摄像头一侧）","后方（窗户在身后）","仅在天花板上","从下方，桌子下面"],"a":0,"e":"背后的光会造成逆光，只有天花板灯则会在眼下形成阴影。"},
    {"q":"在混合式课程中，远程学生听不到教室里的提问。正确的解决办法是什么？","o":["在教室安装吸顶或桌面麦克风（或复述问题）","把摄像头换成 4K","提高投影仪亮度","开启画廊模式"],"a":0,"e":"问题出在声音采集上——需要额外的麦克风。"},
@@ -1327,7 +1327,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

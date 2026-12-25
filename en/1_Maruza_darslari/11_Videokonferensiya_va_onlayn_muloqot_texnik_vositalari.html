@@ -655,7 +655,7 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Videokonferensiya (videoconferencing)","d":"A technology for exchanging picture, sound and data (screen, file, chat) in real time over a network between two or more participants."},
+   {"t":"Videoconferencing","d":"A technology for exchanging picture, sound and data (screen, file, chat) in real time over a network between two or more participants."},
    {"t":"Endpoint","d":"The device a participant uses: a computer, a smartphone or a dedicated room system — with a camera, microphone, screen and a software client."},
    {"t":"Codec","d":"Coder-decoder: an algorithm that compresses video and audio before transmission and restores them on receipt. Video: H.264, VP8, VP9, AV1; audio: Opus and others."},
    {"t":"Bandwidth","d":"The amount of data transmitted over a channel per unit of time. Usually measured in Mbit/s. Upload (sending) and download (receiving) are assessed separately."},
@@ -683,7 +683,7 @@ code{color:var(--accent)}
         <rect x="290" y="40" width="100" height="56" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="340" y="64">Network</text><text class="m" x="340" y="81" font-size="11">(Wi-Fi, LAN, 4G)</text>
         <rect x="420" y="30" width="120" height="76" rx="12" fill="rgba(52,211,153,.14)" stroke="#34D399"/><text class="t" x="480" y="60">Server</text><text class="m" x="480" y="77" font-size="11">(SFU / MCU,</text><text class="m" x="480" y="92" font-size="11">in the cloud)</text>
         <rect x="570" y="40" width="80" height="56" rx="10" fill="rgba(251,146,60,.14)" stroke="#FB923C"/><text class="t" x="610" y="64">Decode</text><text class="m" x="610" y="81" font-size="11">(restoring)</text>
-        <rect x="670" y="40" width="80" height="56" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="710" y="64">Screen +</text><text class="t" x="710" y="81">naushnik</text>
+        <rect x="670" y="40" width="80" height="56" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="710" y="64">Screen +</text><text class="t" x="710" y="81">headset</text>
       </g>
       <g stroke-width="2.5" fill="none" stroke="#A78BFA"><path d="M120 68 H150 M260 68 H290 M390 68 H420 M540 68 H570 M650 68 H670"/></g>
       <g font-size="11.5" class="m" text-anchor="middle">
@@ -894,7 +894,7 @@ code{color:var(--accent)}
         <label>Main light source</label><select class="m11-l"><option value="back">the window is behind me, not behind the camera</option><option value="top" selected>only the ceiling light</option><option value="front">a window or lamp in front of my face</option></select>
         <label>Camera height</label><select class="m11-h"><option value="low" selected>laptop on the desk — camera from below</option><option value="eye">at eye level (books under the laptop)</option><option value="high">too high, looking down</option></select>
         <label>Background</label><select class="m11-b"><option value="mess" selected>messy room, clothes</option><option value="blur">virtual background / blur</option><option value="clean">a clean wall or shelf</option></select>
-        <label>Sound output</label><select class="m11-o"><option value="spk" selected>laptop speaker</option><option value="hp">naushnik</option></select>
+        <label>Sound output</label><select class="m11-o"><option value="spk" selected>laptop speaker</option><option value="hp">headset</option></select>
         <label>Microphone</label><select class="m11-m"><option value="int" selected>laptop built-in microphone</option><option value="head">headset microphone</option><option value="usb">USB cardioid microphone (20–30 cm)</option></select>
         <label>Noise suppression (app setting)</label><select class="m11-ns"><option value="off" selected>off</option><option value="on">on</option></select>
       </div>
@@ -948,7 +948,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-quiz" data-title="Choosing devices"><script type="application/json">
-  [{"q":"Three students live in one dorm room and all are in an online class at the same time. Which microphone is the most suitable?","o":["A cardioid headset or a cardioid USB microphone","An omnidirectional desk microphone","The laptop’s built-in microphone","Spikerfon"],"a":0,"e":"A cardioid microphone mainly picks up the sound in front (yours) and attenuates the neighbors’ voices."},
+  [{"q":"Three students live in one dorm room and all are in an online class at the same time. Which microphone is the most suitable?","o":["A cardioid headset or a cardioid USB microphone","An omnidirectional desk microphone","The laptop’s built-in microphone","Speakerphone"],"a":0,"e":"A cardioid microphone mainly picks up the sound in front (yours) and attenuates the neighbors’ voices."},
    {"q":"The teacher says “I hear my own voice coming back”. What could be the student’s problem?","o":["The student listens through a speaker and the microphone is on","The student’s camera is off","The student’s Internet is fast","The student is in gallery mode"],"a":0,"e":"The speaker sound returns to the microphone and creates echo. Headphones or muting the microphone helps."},
    {"q":"In the frame your face is dark and the background is very bright. The cause?","o":["The light source (window) is behind you","Low camera resolution","Low microphone sensitivity","Wrong codec"],"a":0,"e":"Backlight: the camera sets the exposure for the bright background and the face goes dark."}]
   </script></div>
@@ -1071,7 +1071,7 @@ code{color:var(--accent)}
    {"q":"The server distributes streams to other participants at the required quality without decoding them. Which architecture is this?","o":["SFU","MCU","P2P","LAN"],"a":0,"e":"Selective Forwarding Unit — selective forwarding."},
    {"q":"In a multi-participant SFU call, how does your upload consumption change as the number of participants grows?","o":["It barely changes — you send one stream to the server","It grows in proportion to the number of participants","It decreases twofold","It drops to zero"],"a":0,"e":"The server does the distribution."},
    {"q":"According to ITU-T G.114, about how long may one-way delay be for a comfortable conversation?","o":["Up to 150 ms","More than 1 second","It must be less than 5 ms","Delay does not matter"],"a":0,"e":"Latency up to about 150 ms keeps the conversation natural."},
-   {"q":"Which microphone pattern is preferable for working in a noisy dorm room?","o":["Kardioid","All-round","Bidirectional (figure-eight)","It makes no difference"],"a":0,"e":"Cardioid mainly picks up sound from the front."},
+   {"q":"Which microphone pattern is preferable for working in a noisy dorm room?","o":["Cardioid","All-round","Bidirectional (figure-eight)","It makes no difference"],"a":0,"e":"Cardioid mainly picks up sound from the front."},
    {"q":"The most common cause of echo?","o":["The other person’s voice comes out of the speaker and returns to the open microphone","Low camera resolution","High screen brightness","The codec is outdated"],"a":0,"e":"Headphones solve this problem almost completely."},
    {"q":"Where should the main light be to light the face evenly in the frame?","o":["In front of the face (from the camera’s side)","Behind (window behind you)","On the ceiling only","From below, under the desk"],"a":0,"e":"Light from behind gives backlight, only a ceiling light — shadows under the eyes."},
    {"q":"In a hybrid class, remote students cannot hear questions from the auditorium. What is the correct solution?","o":["Install ceiling or table microphones in the auditorium (or repeat the question)","Replace the camera with a 4K one","Increase the projector brightness","Turn on gallery mode"],"a":0,"e":"The problem is in sound capture — extra microphones are needed."},
@@ -1327,7 +1327,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

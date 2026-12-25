@@ -657,12 +657,12 @@ code{color:var(--accent)}
    {"t":"预防性维护（preventive maintenance）","d":"不等故障发生，而是按计划定期进行的清洁、检查、调整和更换老化部件的工作。"},
    {"t":"电压突增（surge）","d":"电网中短时间出现的、远高于正常值的电压脉冲。原因：雷电、大功率用电设备的接入和断开。"},
    {"t":"接地（grounding）","d":"把设备外壳与大地电位相连：保护人免遭电击，并保护设备免受干扰和静电荷的影响。"},
-   {"t":"Stabilizator (AVR)","d":"Automatic Voltage Regulator —— 即使输入电压变化，也能使输出电压保持接近正常值的设备。"},
+   {"t":"稳压器（AVR）","d":"Automatic Voltage Regulator —— 即使输入电压变化，也能使输出电压保持接近正常值的设备。"},
    {"t":"UPS（不间断电源）","d":"Uninterruptible Power Supply —— 断电时用自带蓄电池短时间为设备供电，让你能够保存工作并正常关机的设备。"},
    {"t":"VA 和 W","d":"VA是视在功率，W是有功（有用）功率。W = VA × 功率因数（PF）。选择UPS时两者都要看。"},
-   {"t":"Autentifikatsiya","d":"确认用户确实是其所声称身份的过程：密码、验证码、指纹等。"},
+   {"t":"身份认证","d":"确认用户确实是其所声称身份的过程：密码、验证码、指纹等。"},
    {"t":"多因素认证（MFA）","d":"至少使用两种不同类型的因素：你知道的（密码）、你拥有的（手机、密钥）、你本身的（生物特征）。"},
-   {"t":"Shifrlash (encryption)","d":"把数据变成没有密钥就无法读取的形式。例如，全盘加密即使在笔记本被盗时也能保护数据。"},
+   {"t":"加密（encryption）","d":"把数据变成没有密钥就无法读取的形式。例如，全盘加密即使在笔记本被盗时也能保护数据。"},
    {"t":"备份（backup）","d":"与原件分开保存的数据副本。“3-2-1”规则：3 份副本，2 种介质，其中 1 份异地保存。"}
   ]
   </script></div>
@@ -742,8 +742,8 @@ code{color:var(--accent)}
       {k:'pc',n:'台式计算机',c:6,t:[['清洁外表面和键盘',2,10,1],['清除机箱内部灰尘',3,30,1],['检查更新和杀毒软件状态',2,10,0],['检查磁盘健康状况（S.M.A.R.T.）和可用空间',3,10,0],['评估导热硅脂和风扇状态',4,40,0]]},
       {k:'nb',n:'笔记本电脑',c:2,t:[['清洁屏幕和键盘',1,5,1],['检查电池状态',3,5,0],['清洁通风口',4,30,1],['检查是否已做备份',2,10,0]]},
       {k:'lp',n:'激光打印机 / 多功能一体机',c:1,t:[['检查碳粉和纸张库存',1,2,0],['清洁纸路和搓纸轮',2,15,1],['清洁扫描仪玻璃',1,3,1],['维修检查（搓纸轮、定影器寿命）',4,60,0]]},
-      {k:'ip',n:'Purkagichli printer',c:0,t:[['打印测试页，防止打印头干涸',1,3,0],['检查墨水量',1,2,0],['用软件清洁打印头（必要时）',2,10,0]]},
-      {k:'pj',n:'Proyektor',c:1,t:[['关机后等待冷却，然后再拔电源',0,2,0],['清洁空气滤网',2,10,1],['用光学擦拭布清洁镜头',2,5,1],['检查灯泡（或光源）使用时数',2,2,0]]},
+      {k:'ip',n:'喷墨打印机',c:0,t:[['打印测试页，防止打印头干涸',1,3,0],['检查墨水量',1,2,0],['用软件清洁打印头（必要时）',2,10,0]]},
+      {k:'pj',n:'投影仪',c:1,t:[['关机后等待冷却，然后再拔电源',0,2,0],['清洁空气滤网',2,10,1],['用光学擦拭布清洁镜头',2,5,1],['检查灯泡（或光源）使用时数',2,2,0]]},
       {k:'ib',n:'交互式面板 / 白板',c:1,t:[['清洁屏幕表面',1,5,1],['检查触控精度（校准）',2,10,0],['软件和固件更新',3,15,0]]},
       {k:'up',n:'UPS',c:2,t:[['自检（self-test）和指示灯',2,5,0],['检查电池状态和连接',3,10,1],['评估是否需要更换电池',4,20,0]]}
     ];
@@ -764,7 +764,7 @@ code{color:var(--accent)}
         g.forEach(function(r){ h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+(r[2]*r[3])+'</td></tr>'; }); h+='</tbody></table></div>'; });
       if(!devs) h='<p style="color:var(--muted)">请至少输入一种设备的数量。</p>';
       var hrs=Math.round(mins/60);
-      h+='<div class="m14-sum">:ik-soat: 设备总数：<b>'+devs+'</b>。年度预防性维护工时 ≈ <b>'+hrs+' 小时</b>（每月 ≈ '+Math.round(hrs/12)+' soat).'+(env?' 多灰尘的环境加快了清洁工作的频率。':'')+'<br><small style="color:var(--muted)">请对比：一次意外故障往往意味着课堂或工作日中断，还有更换部件和维修的费用。</small></div>';
+      h+='<div class="m14-sum">:ik-soat: 设备总数：<b>'+devs+'</b>。年度预防性维护工时 ≈ <b>'+hrs+' 小时</b>（每月 ≈ '+Math.round(hrs/12)+' 小时）。'+(env?' 多灰尘的环境加快了清洁工作的频率。':'')+'<br><small style="color:var(--muted)">请对比：一次意外故障往往意味着课堂或工作日中断，还有更换部件和维修的费用。</small></div>';
       w.querySelector('.m14-out').innerHTML=h;
     }
     [].forEach.call(w.querySelectorAll('input,select'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
@@ -839,7 +839,7 @@ code{color:var(--accent)}
       var std=[400,600,800,1000,1500,2000,3000], pick=std.filter(function(s){return s>=VA;})[0];
       var h='<p>:ik-tez: 总负载：<b>'+Math.round(P)+' W</b>；加25%余量：<b>'+Math.round(W)+' W</b>.</p>';
       h+='<p>:ik-kalkulyator: 所需视在功率： '+Math.round(W)+' / '+String(pf).replace('.',',')+' ≈ <b>'+Math.round(VA)+' VA</b> → '+(pick?'按常见规格系列选<b>'+pick+' VA</b> 及以上型号':'该负载需要多台 UPS 或功率更大的系统')+'。此时UPS的瓦数也必须至少为 '+Math.round(W)+' W。</p>';
-      h+='<p>:ik-vaqt: 预计后备时间： '+wh+' Wh × 0,85 / '+Math.round(P)+' W ≈ <b>'+(P>0?f1(t):'—')+' daqiqa</b>. '+(P>0&&t<5?'这太短了——只够保存工作并关机。':(P>0?'足够保存工作并正常关机。':''))+'</p>';
+      h+='<p>:ik-vaqt: 预计后备时间： '+wh+' Wh × 0,85 / '+Math.round(P)+' W ≈ <b>'+(P>0?f1(t):'—')+' 分钟</b>。 '+(P>0&&t<5?'这太短了——只够保存工作并关机。':(P>0?'足够保存工作并正常关机。':''))+'</p>';
       h+='<p style="color:var(--muted);font-size:.85rem">实际时间取决于电池老化程度、温度和逆变器效率；大负载下电池无法放出全部标称能量。</p>';
       if(laser) h+='<p style="color:var(--bad)">:ik-ogoh: 不要把激光打印机插到UPS的电池供电插座上！定影器加热时电流极大，会使UPS过载。许多制造商建议插到普通的带滤波排插上（因此计算中未包含它）。</p>';
       w.querySelector('.m14-res').innerHTML=h;
@@ -861,7 +861,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="危险与防护"><script type="application/json">
-  [["Momaqaldiroqdagi impuls","防浪涌滤波器，或拔掉设备插头"],["长时间低电压","Stabilizator (AVR)"],["突然断电","UPS"],["机壳“麻手”","接地插座和规范安装"],["投影仪关机（过热）","清洁滤网并通风"],["笔记本电脑被盗","安全锁和磁盘加密"]]
+  [["雷击浪涌","防浪涌滤波器，或拔掉设备插头"],["长时间低电压","稳压器（AVR）"],["突然断电","UPS"],["机壳“麻手”","接地插座和规范安装"],["投影仪关机（过热）","清洁滤网并通风"],["笔记本电脑被盗","安全锁和磁盘加密"]]
   </script></div>
 </section>
 
@@ -954,7 +954,7 @@ code{color:var(--accent)}
     ];
     var found={}, err=0, nf=0;
     function msg(s){ w.querySelector('.m14-msg').innerHTML=s; }
-    function stat(){ w.querySelector('.m14-f').textContent='Topildi: '+nf+'/6'; w.querySelector('.m14-e').textContent='Xato: '+err; }
+    function stat(){ w.querySelector('.m14-f').textContent='找到： '+nf+'/6'; w.querySelector('.m14-e').textContent='错误： '+err; }
     [].forEach.call(w.querySelectorAll('.m14-hs'),function(g){
       g.addEventListener('click',function(){
         var i=+g.getAttribute('data-i'), h=H[i];
@@ -974,9 +974,9 @@ code{color:var(--accent)}
   <p>技术设备中保存的个人数据（护照、电话、住址、成绩、医疗信息）在乌兹别克斯坦受法律保护。组织在收集、存储和传输此类数据时，必须确保其安全。对技术专员来说，这转化为具体要求：限制访问权限、加密、备份，以及销毁旧磁盘并使数据无法恢复。</p>
 
   <div class="w-quiz" data-title="认证与防护"><script type="application/json">
-  [{"q":"哪种组合才是真正的多因素认证？","o":["密码 + 手机上的一次性验证码","密码 + 密保问题的答案","两个不同的密码","PIN-kod + parol"],"a":0,"e":"你知道的（密码）+ 你拥有的（手机）——两种不同类型的因素。"},
+  [{"q":"哪种组合才是真正的多因素认证？","o":["密码 + 手机上的一次性验证码","密码 + 密保问题的答案","两个不同的密码","PIN 码 + 密码"],"a":0,"e":"你知道的（密码）+ 你拥有的（手机）——两种不同类型的因素。"},
    {"q":"笔记本被盗时，哪种措施最能保护其中的数据？","o":["全盘加密","更换桌面壁纸","关闭声音","降低屏幕亮度"],"a":0,"e":"加密的磁盘没有密钥就无法读取。"},
-   {"q":"“3-2-1”规则中的“1”表示什么？","o":["至少有一份副本在异地（云端或另一栋楼）","Bitta parol","每天备份一次","一种介质就够了"],"a":0,"e":"火灾或盗窃可能毁掉存放在同一地点的所有副本。"}]
+   {"q":"“3-2-1”规则中的“1”表示什么？","o":["至少有一份副本在异地（云端或另一栋楼）","一个密码","每天备份一次","一种介质就够了"],"a":0,"e":"火灾或盗窃可能毁掉存放在同一地点的所有副本。"}]
   </script></div>
 </section>
 
@@ -1019,11 +1019,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 14 结业测试"><script type="application/json">
-  [{"q":"在故障发生前按计划进行的维护叫什么？","o":["Profilaktik","Tuzatuvchi","Avariyaviy","Kafolatli"],"a":0,"e":"Preventive maintenance."},
+  [{"q":"在故障发生前按计划进行的维护叫什么？","o":["预防性","纠错性","Avariyaviy","有保证的"],"a":0,"e":"Preventive maintenance."},
    {"q":"清除机箱内灰尘的正确方法是？","o":["先断电，用压缩空气和防静电毛刷，并按住风扇","开机状态下用吸尘器","用湿抹布擦主板","用嘴吹"],"a":0,"e":"安全和 ESD 规则。"},
    {"q":"灯泡投影仪关机后为什么不应立即拔掉电源？","o":["风扇需要给灯泡降温","为了保留画面","为了给遥控器充电","为了让滤网自行清洁"],"a":0,"e":"灯泡在未冷却的情况下过热，寿命会缩短。"},
-   {"q":"哪种设备能防护长时间低电压？","o":["稳压器（AVR）或互动式/在线式 UPS","普通插排","Bluetooth adapter","USB-xab"],"a":0,"e":"把电压调整到正常值。"},
-   {"q":"Yuklama 400 W, zaxira 25%, PF = 0,8. Kerakli UPS quvvati taxminan?","o":["625 VA","400 VA","320 VA","500 VA"],"a":0,"e":"400 × 1.25 = 500 W；500 / 0.8 = 625 VA。"},
+   {"q":"哪种设备能防护长时间低电压？","o":["稳压器（AVR）或互动式/在线式 UPS","普通插排","Bluetooth adapter","USB 集线器"],"a":0,"e":"把电压调整到正常值。"},
+   {"q":"负载 400 W，余量 25%，PF = 0.8。所需 UPS 容量大约是多少？","o":["625 VA","400 VA","320 VA","500 VA"],"a":0,"e":"400 × 1.25 = 500 W；500 / 0.8 = 625 VA。"},
    {"q":"不建议把哪种设备接到 UPS 的电池插座上？","o":["激光打印机","显示器","Wi-Fi router","主机"],"a":0,"e":"定影器电流大。"},
    {"q":"信息安全的 CIA 三要素是什么？","o":["保密性、完整性、可用性","电脑、互联网、杀毒软件","密码、PIN、指纹","副本、归档、云"],"a":0,"e":"Confidentiality, Integrity, Availability。"},
    {"q":"指纹属于哪一类认证因素？","o":["生物识别（“你自己”）","所知信息","你拥有的","都不是"],"a":0,"e":"人体的特征。"},
@@ -1281,7 +1281,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

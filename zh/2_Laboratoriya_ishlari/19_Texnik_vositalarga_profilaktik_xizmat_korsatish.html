@@ -721,7 +721,7 @@ code{color:var(--accent)}
     <div class="tab" data-label="Optimallashtirish">
       <ol class="steps">
         <li><div class="st-title">dfrgui</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dfrgui</code>：查看每个磁盘的类型（固态硬盘 / 硬盘驱动器）、上次运行日期和状态。</p></li>
-        <li><div class="st-title">表格</div><p><b>计划优化</b>应为“启用”（通常每周一次）。对 SSD，Windows 发送 TRIM；对 HDD，进行碎片整理。无需手动干预。</p></li>
+        <li><div class="st-title">排班表</div><p><b>计划优化</b>应为“启用”（通常每周一次）。对 SSD，Windows 发送 TRIM；对 HDD，进行碎片整理。无需手动干预。</p></li>
       </ol>
     </div>
     <div class="tab" data-label="Ishga tushirish">
@@ -804,7 +804,7 @@ code{color:var(--accent)}
     ];
     var ch={};
     function render(){
-      var h=''; T.forEach(function(t,i){ h+='<div class="a19-row" data-i="'+i+'"><div class="a19-t">'+(i+1)+'. '+t[0]+'<small>~'+t[1]+' daqiqa '+({p:'（每台电脑）',r:'（整个教室或单台设备）',n:'（每台笔记本）'}[t[4]])+'</small></div><div class="a19-seg">'+F.map(function(f){return '<button type="button" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div><div class="a19-e"></div></div>'; });
+      var h=''; T.forEach(function(t,i){ h+='<div class="a19-row" data-i="'+i+'"><div class="a19-t">'+(i+1)+'. '+t[0]+'<small>~'+t[1]+' 分钟 '+({p:'（每台电脑）',r:'（整个教室或单台设备）',n:'（每台笔记本）'}[t[4]])+'</small></div><div class="a19-seg">'+F.map(function(f){return '<button type="button" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div><div class="a19-e"></div></div>'; });
       document.getElementById('a19-list').innerHTML=h;
     }
     W.addEventListener('click',function(e){ var b=e.target.closest('.a19-seg button'); if(!b) return; var r=b.closest('.a19-row'); ch[r.dataset.i]=b.dataset.f;
@@ -825,7 +825,7 @@ code{color:var(--accent)}
           rows+='<tr><td>'+(k===0?'<b>'+f[1]+'</b>':'')+'</td><td>'+t[0]+'</td><td>'+per+'</td><td>'+Math.round(min/60*10)/10+'</td></tr>'; }); });
       T.forEach(function(t,i){ if(!ch[i]) miss++; });
       if(!rows){ o.innerHTML='<p>请先选择周期。</p>'; return; }
-      o.innerHTML='<div class="table-wrap" style="margin-top:10px"><div class="cap">维护日历（估算：15 台电脑、1 台投影仪、1 台打印机、1 台 UPS、5 台笔记本；250 个工作日）</div><table><thead><tr><th>周期</th><th>工作</th><th>对象数量</th><th>每年小时数</th></tr></thead><tbody>'+rows+'</tbody></table></div><p><b>Jami: ~'+Math.round(tot/60)+' soat/yil</b> (≈ '+Math.round(tot/60/12*10)/10+' soat/oy).'+(miss?' <i>'+miss+' 项工作未列入计划。</i>':'')+' 请在报告中把这个数字作为“维护所耗工时”，并与一次严重故障的代价（维修 + 停课）作比较。</p>';
+      o.innerHTML='<div class="table-wrap" style="margin-top:10px"><div class="cap">维护日历（估算：15 台电脑、1 台投影仪、1 台打印机、1 台 UPS、5 台笔记本；250 个工作日）</div><table><thead><tr><th>周期</th><th>工作</th><th>对象数量</th><th>每年小时数</th></tr></thead><tbody>'+rows+'</tbody></table></div><p><b>Jami: ~'+Math.round(tot/60)+' 小时/年</b>（≈ '+Math.round(tot/60/12*10)/10+' soat/oy).'+(miss?' <i>'+miss+' 项工作未列入计划。</i>':'')+' 请在报告中把这个数字作为“维护所耗工时”，并与一次严重故障的代价（维修 + 停课）作比较。</p>';
     });
     document.getElementById('a19-clr').addEventListener('click',function(){ ch={}; render(); document.getElementById('a19-res').innerHTML=''; document.getElementById('a19-out').innerHTML=''; });
     render();
@@ -834,7 +834,7 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"吸尘器与电路板","task":"<p>一名学生想用家用吸尘器的刷头清洁机箱内部，并让刷头接触电路板。</p>","predict":{"q":"Asosiy xavf?","o":["没有任何风险","静电放电，以及吸走或弄断小零件","只是噪音大","Windows 会关机"],"a":1},"result":"有静电和机械损伤风险。","why":"塑料刷和气流会产生静电；强吸力可能扯掉跳线帽和小元件。","more":"用压缩空气 + 防静电手环；吸尘器只用于外部栅格和滤网，不碰电路板。"},
+  [{"t":"吸尘器与电路板","task":"<p>一名学生想用家用吸尘器的刷头清洁机箱内部，并让刷头接触电路板。</p>","predict":{"q":"主要风险是什么？","o":["没有任何风险","静电放电，以及吸走或弄断小零件","只是噪音大","Windows 会关机"],"a":1},"result":"有静电和机械损伤风险。","why":"塑料刷和气流会产生静电；强吸力可能扯掉跳线帽和小元件。","more":"用压缩空气 + 防静电手环；吸尘器只用于外部栅格和滤网，不碰电路板。"},
    {"t":"磁盘清理与“下载”","task":"<p>磁盘清理时勾选了所有项目，包括 <b>下载（Downloads）</b>。</p>","predict":{"q":"会发生什么？","o":["只删除临时文件","“下载”文件夹中的个人文件也会被删除","什么都不会删除","Windows 会被重装"],"a":1},"result":"“下载”文件夹会被清空。","why":"这一类别里是真正的用户文件（安装包、PDF、图片）。","more":"先检查“下载”；把需要的文件移到“文档”。"},
    {"t":"有备份，却恢复不了","task":"<p>某教研室两年来每天备份到外置硬盘。某天主硬盘坏了。</p>","predict":{"q":"最大的风险在哪里？","o":["没有任何风险","备份从未测试过——可能已损坏或不完整","外置硬盘太大","网速慢"],"a":1},"result":"结果发现，最近 5 个月备份一直因错误中断，却没人看到警告。","why":"不定期检查备份过程和恢复结果，是最常见的错误。","more":"每周：查看备份报告；每季度：做一次恢复测试。"},
    {"t":"SSD 与碎片整理","task":"在 <p><code>dfrgui</code> 窗口中，C: 盘类型为“固态硬盘”，状态为“正常（上次运行：5 天前）”。</p>","predict":{"q":"还需要做什么？","o":["每天用第三方软件做碎片整理","什么都不用——Windows 已按计划执行 TRIM","格式化磁盘","把 SSD 换成 HDD"],"a":1},"result":"一切正常。","why":"Windows 会自动“优化”SSD（TRIM），不做碎片整理。","more":"只需确认计划已启用、状态为“正常”。"}]
@@ -861,7 +861,7 @@ code{color:var(--accent)}
    ["启动应用","禁用拖慢开机的程序"],
    ["文件历史记录","自动把个人文件备份到外置硬盘"],
    ["防静电手环","防静电放电保护"],
-   ["Mikrofibra mato","清洁屏幕而不划伤"]]
+   ["超细纤维布","清洁屏幕而不划伤"]]
   </script></div>
 
   <h3>任务 4：正确的决定</h3>
@@ -931,10 +931,10 @@ code{color:var(--accent)}
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"预防性维护的主要目的是？","o":["在故障发生前加以预防","只修已经坏了的设备","更快地更换设备","让保修失效"],"a":0,"e":"计划性维护能降低意外停机和昂贵维修的概率。"},
-   {"q":"要让磁盘清理同时清除系统文件，应点哪个按钮？","o":["清理系统文件","其他选项","格式化","Optimallashtirish"],"a":0,"e":"该按钮会把 Windows Update 残留等系统文件也加入列表。"},
-   {"q":"3-2-1 规则中的“1”表示什么？","o":["有一份副本异地保存（如云端）","单个文件","每天一次","Bitta parol"],"a":0,"e":"这样即使发生火灾或盗窃，数据也能保住。"},
+   {"q":"要让磁盘清理同时清除系统文件，应点哪个按钮？","o":["清理系统文件","其他选项","格式化","优化"],"a":0,"e":"该按钮会把 Windows Update 残留等系统文件也加入列表。"},
+   {"q":"3-2-1 规则中的“1”表示什么？","o":["有一份副本异地保存（如云端）","单个文件","每天一次","一个密码"],"a":0,"e":"这样即使发生火灾或盗窃，数据也能保住。"},
    {"q":"清洁机箱内部时如何防范 ESD？","o":["戴防静电手环，或经常触摸机箱金属","不戴橡胶手套操作","在地毯上操作","让电脑保持开机"],"a":0,"e":"让身体与机箱电位一致可降低放电风险。"},
-   {"q":"Windows 会自动为 SSD 做什么？","o":["TRIM（优化）","Defragmentatsiya","格式化","低级格式化"],"a":0,"e":"dfrgui 对 SSD 做“优化”——即发送 TRIM。"}]
+   {"q":"Windows 会自动为 SSD 做什么？","o":["TRIM（优化）","碎片整理","格式化","低级格式化"],"a":0,"e":"dfrgui 对 SSD 做“优化”——即发送 TRIM。"}]
   </script></div>
 </section>
 
@@ -1176,7 +1176,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

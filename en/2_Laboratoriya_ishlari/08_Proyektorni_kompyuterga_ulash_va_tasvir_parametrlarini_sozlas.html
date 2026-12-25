@@ -721,7 +721,7 @@ code{color:var(--accent)}
         <text x="255" y="205" text-anchor="middle" fill="#FB923C">Projector</text>
         <path d="M300 160 L600 30 M300 170 L600 200" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
         <rect x="600" y="30" width="12" height="170" fill="rgba(167,139,250,.25)" stroke="#A78BFA"/>
-        <text x="630" y="118" fill="#A78BFA">W is</text>
+        <text x="630" y="118" fill="#A78BFA">W</text>
         <path d="M300 220 L600 220" stroke="#34D399" stroke-width="1.5"/>
         <path d="M300 214 L300 226 M600 214 L600 226" stroke="#34D399" stroke-width="1.5"/>
         <text x="450" y="214" text-anchor="middle" fill="#34D399">D = TR × W</text>
@@ -835,7 +835,7 @@ code{color:var(--accent)}
       box.querySelectorAll('label').forEach(function(l,i){ var v=l.querySelector('select').value; var ok=v===SC[i][1]; if(ok) got++; l.className=v?(ok?'ok':'no'):'no'; });
       w.querySelector('.a08-res').textContent=got+' / '+SC.length+(got===SC.length?' — excellent! Now repeat it on a real laptop.':' — go over the ones marked in red in the simulator again.');
       w.querySelector('.w-score').textContent=got+' / '+SC.length;
-      if(window.KG&&KG.setScore) KG.setScore('a08-winp',got,SC.length,'Win+P vaziyatlari');
+      if(window.KG&&KG.setScore) KG.setScore('a08-winp',got,SC.length,'Win+P situations');
     });
     show('dup');
   })();
@@ -996,7 +996,7 @@ code{color:var(--accent)}
     w.querySelector('.a08-chk').addEventListener('click',function(){
       var got=0;
       box.querySelectorAll('.a08-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=Math.max(0.02*Q[i][1],0.01)+(i===3?0.7:0); d.querySelector('.a08-m').textContent=ok?'✓':'✗'; d.querySelector('.a08-m').style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a08-res').textContent=got+' / '+Q.length+(got===Q.length?' — barakalla!':' — check the formula again: D = TR × W.');
+      w.querySelector('.a08-res').textContent=got+' / '+Q.length+(got===Q.length?' — well done!':' — check the formula again: D = TR × W.');
       w.querySelector('.w-score').textContent=got+' / '+Q.length;
       if(window.KG&&KG.setScore) KG.setScore('a08-calc',got,Q.length,'Projection calculator');
     });
@@ -1078,7 +1078,7 @@ code{color:var(--accent)}
         w.querySelectorAll('.a08-q').forEach(function(d,i){ var f=d.querySelector('input,select'), ok;
           if(typeof A[i]==='number'){ var v=parseFloat(f.value.replace(',','.')); ok=!isNaN(v)&&Math.abs(v-A[i])<=0.02*A[i]; } else ok=f.value===A[i];
           var m=d.querySelector('.a08-m'); m.textContent=ok?'✓':'✗'; m.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-        w.querySelector('.a08-res').textContent=got===6?'6 / 6 — the project is ready! You calculated like a real engineer.':got+' / 6. Maslahat: D = TR × W; 16:10 da H = W × 10 / 16; WUXGA = 1920×1200.';
+        w.querySelector('.a08-res').textContent=got===6?'6 / 6 — the project is ready! You calculated like a real engineer.':got+' / 6. Tip: D = TR × W; at 16:10 H = W × 10 / 16; WUXGA = 1920×1200.';
         if(window.KG&&KG.setScore) KG.setScore('a08-boss',got,6,'Boss: the Room 301 project');
       });
     })();
@@ -1094,11 +1094,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-video:</span><b>Movie night</b>“Second screen only” and a dark hall: the light of the laptop screen distracts no one.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In which Win+P mode does the laptop screen go off?","o":["Second screen only","Takrorlash","Extension","PC screen only"],"a":0,"e":"In “Second screen only” mode the picture goes only to the projector."},
-   {"q":"TR = 2,0, ekran eni 1,5 m. Masofa?","o":["3,0 m","0,75 m","1,5 m","3,5 m"],"a":0,"e":"D = TR × W = 2,0 × 1,5 = 3,0 m."},
+  [{"q":"In which Win+P mode does the laptop screen go off?","o":["Second screen only","Duplicate","Extension","PC screen only"],"a":0,"e":"In “Second screen only” mode the picture goes only to the projector."},
+   {"q":"TR = 2.0, screen width 1.5 m. The distance?","o":["3,0 m","0,75 m","1,5 m","3,5 m"],"a":0,"e":"D = TR × W = 2,0 × 1,5 = 3,0 m."},
    {"q":"When is focus adjusted while setting up a projector?","o":["After keystone and zoom, at the very end","First of all","Before switching the projector on","Never — it is automatic"],"a":0,"e":"If the geometry and size change, the focus changes too."},
    {"q":"“No Signal” appears. What is checked first?","o":["The source (Source) selected on the projector","Lamp hours","Air filter","The projector firmware version"],"a":0,"e":"The quickest and most common cause is that another input is selected."},
-   {"q":"Which cable carries sound too?","o":["HDMI","VGA","Both of them","Hech biri"],"a":0,"e":"HDMI carries digital picture and sound together; VGA only analog picture."}]
+   {"q":"Which cable carries sound too?","o":["HDMI","VGA","Both of them","None of them"],"a":0,"e":"HDMI carries digital picture and sound together; VGA only analog picture."}]
   </script></div>
 </section>
 
@@ -1351,7 +1351,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -655,13 +655,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"便携设备（portable device）","d":"由自主电源（电池）供电、便于随身携带的技术设备：智能手机、平板电脑、笔记本电脑、智能手表、电子书阅读器。"},
-   {"t":"SoC (System on a Chip)","d":"单芯片系统：处理器核心、图形处理器、神经网络处理器、信号处理器，通常还有调制解调器，都集成在同一块晶片上。"},
+   {"t":"片上系统（SoC，System on a Chip）","d":"单芯片系统：处理器核心、图形处理器、神经网络处理器、信号处理器，通常还有调制解调器，都集成在同一块晶片上。"},
    {"t":"NPU","d":"Neural Processing Unit——专用模块，能以较低功耗完成人工智能任务（人脸识别、照片处理、语音识别）。"},
    {"t":"LPDDR","d":"Low Power DDR——用于移动设备的低功耗运行内存类型。"},
    {"t":"UFS / eMMC","d":"智能手机和平板电脑中的永久（闪存）存储标准。UFS 更快，eMMC 多见于较便宜的设备。"},
    {"t":"mAh 和 Wh","d":"mAh是电荷量（毫安时），Wh是能量（瓦时）。Wh = mAh × 电压（V）/ 1000。电压不同的设备只有按Wh才能正确比较。"},
    {"t":"Li-ion / Li-polymer 电池","d":"现代便携设备的可充电电池。随着时间和充电循环次数增加，其容量会逐渐下降。"},
-   {"t":"USB Power Delivery (USB PD)","d":"通过 USB-C 的快速充电标准：设备与充电器相互协商电压和功率。"},
+   {"t":"USB 供电协议（USB Power Delivery，USB PD）","d":"通过 USB-C 的快速充电标准：设备与充电器相互协商电压和功率。"},
    {"t":"NFC","d":"Near Field Communication——几厘米距离内的无线通信：非接触支付、设备快速配对、电子钥匙。"},
    {"t":"OTG (On-The-Go)","d":"可将 U 盘、键盘、鼠标等 USB 设备直接连接到智能手机或平板电脑的功能。"}
   ]
@@ -735,8 +735,8 @@ code{color:var(--accent)}
     var w=document.getElementById('m12-cmp'); if(!w) return;
     var P={
       sm:{n:'智能手机',scr:6.7,kg:0.2,wh:19,ram:8,sto:256,cpu:3},
-      pl:{n:'Planshet',scr:11,kg:0.5,wh:30,ram:8,sto:128,cpu:3},
-      nb:{n:'Ultrabuk',scr:14,kg:1.3,wh:55,ram:16,sto:512,cpu:4},
+      pl:{n:'平板电脑',scr:11,kg:0.5,wh:30,ram:8,sto:128,cpu:3},
+      nb:{n:'超极本',scr:14,kg:1.3,wh:55,ram:16,sto:512,cpu:4},
       wk:{n:'高性能笔记本电脑',scr:16,kg:2.3,wh:80,ram:32,sto:1024,cpu:5},
       sw:{n:'智能手表',scr:1.8,kg:0.04,wh:1.2,ram:2,sto:32,cpu:1}
     };
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       w.querySelector('.m12-bars').innerHTML='<div class="m12-row"><span></span><b style="color:#A78BFA">A: '+st[0].n+'</b><b style="color:#FB923C">B: '+st[1].n+'</b></div>'+h;
       var pa=Math.round(ta/tw*100), pb=Math.round(tb/tw*100), r=w.querySelector('.m12-res');
       var win=pa===pb?'两者相当——由额外标准（价格、生态系统、保修）决定。':(pa>pb?'<b>A</b> ('+st[0].n+') 更适合这项任务。':'<b>B</b> ('+st[1].n+') 更适合这项任务。');
-      r.innerHTML=':ik-kubok: Vaznli baho: A — <b>'+pa+'</b>, B — <b>'+pb+'</b>（满分100）。 '+win+'<br><small style="color:var(--muted)">各项标准的权重 (×) 随场景而变：对快递员来说小巧和电池最重要，对剪辑师来说性能和存储最重要。</small>';
+      r.innerHTML=':ik-kubok: 加权得分：A — <b>'+pa+'</b>, B — <b>'+pb+'</b>（满分100）。 '+win+'<br><small style="color:var(--muted)">各项标准的权重 (×) 随场景而变：对快递员来说小巧和电池最重要，对剪辑师来说性能和存储最重要。</small>';
     }
     build(0); build(1);
     w.querySelector('.m12-pr').addEventListener('change',upd);
@@ -1031,15 +1031,15 @@ code{color:var(--accent)}
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 12 结业测试"><script type="application/json">
   [{"q":"SoC是什么？","o":["集成了处理器、图形、AI 模块和其他系统的单个芯片","电池类型","屏幕面板","移动运营商标准"],"a":0,"e":"System on a Chip——单晶片系统。"},
-   {"q":"要正确比较不同电压电池的能量，应使用哪个单位？","o":["Wh (vatt-soat)","mAh","V","Gs"],"a":0,"e":"mAh 只是电荷量，Wh 才是能量。"},
+   {"q":"要正确比较不同电压电池的能量，应使用哪个单位？","o":["Wh（瓦时）","mAh","V","Gs"],"a":0,"e":"mAh 只是电荷量，Wh 才是能量。"},
    {"q":"一块 4000 mAh、3.8 V 的电池，能量大约是多少？","o":["15,2 Wh","4000 Wh","1,05 Wh","38 Wh"],"a":0,"e":"4000 × 3,8 / 1000 = 15,2 Wh."},
-   {"q":"如果电池为 20 Wh 的设备平均耗电 2 W，大约能工作多少小时？","o":["10 soat","40 soat","2 小时","22 soat"],"a":0,"e":"20 / 2 = 10 soat."},
-   {"q":"移动设备中哪种运行内存类型功耗低？","o":["LPDDR","HDD","UFS","SD karta"],"a":0,"e":"Low Power DDR。UFS 是永久存储。"},
+   {"q":"如果电池为 20 Wh 的设备平均耗电 2 W，大约能工作多少小时？","o":["10 小时","40 小时","2 小时","22 小时"],"a":0,"e":"20 / 2 = 10 小时。"},
+   {"q":"移动设备中哪种运行内存类型功耗低？","o":["LPDDR","HDD","UFS","SD 卡"],"a":0,"e":"Low Power DDR。UFS 是永久存储。"},
    {"q":"哪种技术可在几厘米距离内实现非接触支付？","o":["NFC","5G","Wi-Fi","GNSS"],"a":0,"e":"Near Field Communication。"},
    {"q":"通过 USB-C 让设备和充电器协商电压与功率的标准是什么？","o":["USB Power Delivery","Bluetooth LE","Miracast","eSIM"],"a":0,"e":"USB PD."},
    {"q":"公司集中管理移动设备的系统叫什么？","o":["MDM","BYOD","OTG","ISP"],"a":0,"e":"BYOD指员工用自己的设备办公；MDM则是设备管理系统。"},
    {"q":"为快递员选择设备时，哪些标准权重最大？","o":["小巧和续航","性能和存储","屏幕对角线和图形","键盘质量"],"a":0,"e":"整天在户外、在移动中工作。"},
-   {"q":"对 Li-ion 电池伤害最大的因素是什么？","o":["高温和长时间完全放电","开着 Wi-Fi","深色模式 (dark mode)","Bluetooth naushnik"],"a":0,"e":"高温和深度放电会使容量迅速下降。"}]
+   {"q":"对 Li-ion 电池伤害最大的因素是什么？","o":["高温和长时间完全放电","开着 Wi-Fi","深色模式 (dark mode)","蓝牙耳机"],"a":0,"e":"高温和深度放电会使容量迅速下降。"}]
   </script></div>
 </section>
 
@@ -1069,7 +1069,7 @@ code{color:var(--accent)}
     <li>为所选设备列出所需的外围设备和配件清单，并写出 5 条安全建议。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["Uzum Market 快递员","移动记者（为新闻网站做报道）","中学教师（演示和在线评分）","Videomontajchi-frilanser","农艺师（田间监测）","急救医士","药店连锁仓库员工（条形码）","导游（音频、地图、拍照）","房地产经纪人（拍照、合同、见客户）","学生程序员（写代码、在线课程）","集市个体经营者（QR 码收款、算账）","婚礼和活动摄影师"]
+  ["Uzum Market 快递员","移动记者（为新闻网站做报道）","中学教师（演示和在线评分）","自由职业视频剪辑师","农艺师（田间监测）","急救医士","药店连锁仓库员工（条形码）","导游（音频、地图、拍照）","房地产经纪人（拍照、合同、见客户）","学生程序员（写代码、在线课程）","集市个体经营者（QR 码收款、算账）","婚礼和活动摄影师"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1290,7 +1290,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

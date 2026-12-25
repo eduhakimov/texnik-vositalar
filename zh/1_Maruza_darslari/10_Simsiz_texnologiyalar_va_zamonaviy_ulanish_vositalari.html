@@ -656,10 +656,10 @@ code{color:var(--accent)}
    {"t":"dBm","d":"信号功率的对数单位（相对于 1 mW）。在 Wi-Fi 接收中，−50 dBm 为优秀，−70 dBm 为一般，−85 dBm 几乎断线。"},
    {"t":"SSID","d":"Wi-Fi 网络的名称——即你在手机列表中看到的名字。"},
    {"t":"WPA2 / WPA3","d":"Wi-Fi网络的加密与保护标准。WEP和开放网络不安全；WPA3是最新的。"},
-   {"t":"Juftlash (pairing)","d":"两台 Bluetooth 设备互相“认识”并交换加密密钥。以后的连接会自动完成。"},
-   {"t":"BLE (Bluetooth Low Energy)","d":"Bluetooth 的超低功耗模式：健身手环、传感器、信标（beacon）。"},
+   {"t":"配对（pairing）","d":"两台 Bluetooth 设备互相“认识”并交换加密密钥。以后的连接会自动完成。"},
+   {"t":"低功耗蓝牙（BLE，Bluetooth Low Energy）","d":"Bluetooth 的超低功耗模式：健身手环、传感器、信标（beacon）。"},
    {"t":"NFC","d":"Near Field Communication——几厘米距离内的通信（13.56 MHz）：非接触支付、门禁卡、快速配对。"},
-   {"t":"Mesh tarmoq","d":"由多个接入点（节点）组成一个统一的 Wi-Fi 网络、均匀覆盖整个家的系统。"}
+   {"t":"Mesh 网络","d":"由多个接入点（节点）组成一个统一的 Wi-Fi 网络、均匀覆盖整个家的系统。"}
   ]
   </script></div>
 </section>
@@ -686,7 +686,7 @@ code{color:var(--accent)}
   <h3>蓝牙</h3>
   <p>Bluetooth 是一种个人区域网络（PAN）技术：距离短、功率低。它同样工作在 2.4 GHz，但为避免干扰，它会<b>跳频</b>（frequency hopping）：经典 Bluetooth 每秒切换信道数百次。有两种模式：<b>经典（BR/EDR）</b>——用于连续音频流（耳机、音箱），<b>BLE</b>——用于低能耗的短消息（手表、传感器、信标）。新一代还加入了通过 BLE 传输音频（LE Audio）。</p>
   <div class="table-wrap"><div class="cap">表 10.2. Bluetooth 配置文件——设备“能做什么”</div>
-  <table><thead><tr><th>画像</th><th>作用</th><th>示例</th></tr></thead><tbody>
+  <table><thead><tr><th>配置文件</th><th>作用</th><th>示例</th></tr></thead><tbody>
     <tr><td>A2DP</td><td>传输高质量立体声音频</td><td>耳机里的音乐</td></tr>
     <tr><td>HFP / HSP</td><td>双向语音通信（带麦克风）</td><td>耳麦、汽车“免提”系统</td></tr>
     <tr><td>AVRCP</td><td>远程控制播放</td><td>耳机上的“下一首”按钮</td></tr>
@@ -703,10 +703,10 @@ code{color:var(--accent)}
     <tr><td>经典 Bluetooth</td><td>2.4 GHz</td><td>通常 ≈ 10 m</td><td>几 Mbit/s</td><td>耳机、音箱、键盘</td></tr>
     <tr><td>BLE</td><td>2.4 GHz</td><td>几十米</td><td>小</td><td>智能手表、传感器、信标</td></tr>
     <tr><td>NFC</td><td>13.56 MHz</td><td>几 cm</td><td>很低</td><td>支付、门禁卡、快速配对</td></tr>
-    <tr><td>Infraqizil (IR)</td><td>不可见光</td><td>视线范围内几米</td><td>很低</td><td>电视、空调、投影仪遥控器</td></tr>
+    <tr><td>红外线（IR）</td><td>不可见光</td><td>视线范围内几米</td><td>很低</td><td>电视、空调、投影仪遥控器</td></tr>
     <tr><td>RFID</td><td>多种（LF、HF、UHF）</td><td>从 cm 到米</td><td>小</td><td>仓库、图书馆、通行证</td></tr>
     <tr><td>Zigbee / Z-Wave / Thread</td><td>各种</td><td>房间至住宅（mesh）</td><td>小</td><td>智能家居：灯、传感器、门锁</td></tr>
-    <tr><td>移动通信（4G/5G）</td><td>运营商频段</td><td>kilometrlar</td><td>几十至几百 Mbit/s</td><td>移动 Internet、热点</td></tr>
+    <tr><td>移动通信（4G/5G）</td><td>运营商频段</td><td>数公里</td><td>几十至几百 Mbit/s</td><td>移动 Internet、热点</td></tr>
     <tr><td>UWB</td><td>几 GHz，超宽频带</td><td>几十米</td><td>中等</td><td>精确定位、数字钥匙、物品追踪器</td></tr>
   </tbody></table></div>
 
@@ -755,7 +755,7 @@ code{color:var(--accent)}
       w.querySelector('.m10-nv').textContent=n;
       if(k==='nfc'){
         var ok=d<=0.04;
-        w.querySelector('.m10-o').innerHTML='<div class="m10-c">距离<b>'+(d<1?(d*100).toFixed(1)+' sm':d.toFixed(1)+' m')+'</b></div><div class="m10-c">Holat<b>'+(ok?'ulanadi':'ulanmaydi')+'</b></div>';
+        w.querySelector('.m10-o').innerHTML='<div class="m10-c">距离<b>'+(d<1?(d*100).toFixed(1)+' sm':d.toFixed(1)+' m')+'</b></div><div class="m10-c">状态<b>'+(ok?'ulanadi':'ulanmaydi')+'</b></div>';
         w.querySelector('.m10-v').innerHTML=ok?':ik-ok: NFC可以工作：手机几乎贴着终端。距离短是一项安全优势。':':ik-xato: NFC只在几厘米范围内工作（电感耦合）。请把滑块拖到最左边——小于4厘米。';
         draw(d,n,null,ok?4:0); return;
       }
@@ -772,7 +772,7 @@ code{color:var(--accent)}
     }
     function draw(d,n,m,q){
       var fr=Math.max(0,Math.min(1,(Math.log10(d)-Math.log10(0.03))/(Math.log10(60)-Math.log10(0.03)))), x2=120+fr*470, col=['#DC2626','#F97316','#EAB308','#22C55E','#16A34A'][q], h='';
-      h+='<rect x="30" y="55" width="40" height="40" rx="8" fill="#A78BFA" stroke="#6D28D9"/><text x="50" y="112" text-anchor="middle" font-size="11" class="svg-muted">uzatkich</text>';
+      h+='<rect x="30" y="55" width="40" height="40" rx="8" fill="#A78BFA" stroke="#6D28D9"/><text x="50" y="112" text-anchor="middle" font-size="11" class="svg-muted">发射器</text>';
       for(var j=0;j<n;j++){var wx=60+(x2-60)*(j+1)/(n+1);h+='<rect x="'+(wx-5)+'" y="20" width="10" height="110" rx="2" fill="'+(m===3?'#6B7280':m===2?'#B45309':m===1?'#D6D3D1':'#93C5FD')+'" opacity=".9"/>';}
       for(var a=1;a<=3;a++){h+='<path d="M'+(70+a*10)+' '+(75-a*12)+' q'+(a*8)+' '+(a*12)+' 0 '+(a*24)+'" fill="none" stroke="'+col+'" stroke-width="2.5" opacity="'+(1-a*0.2)+'"/>';}
       h+='<rect x="'+(x2-12)+'" y="52" width="24" height="44" rx="5" fill="#334155"/><rect x="'+(x2-9)+'" y="57" width="18" height="30" rx="2" fill="'+col+'"/>';
@@ -866,9 +866,9 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="预测：无线问题"><script type="application/json">
   [{"t":"微波炉","task":"<p>厨房里微波炉工作时，笔记本电脑上 2.4 GHz Wi-Fi 的视频会“卡住”。</p>","predict":{"q":"是什么原因？","o":["微波炉占用了 Internet 流量","微波炉也在 2.4 GHz 附近辐射，造成干扰","路由器过热了","视频码率提高了"],"a":1},"result":"关掉微波炉或把笔记本电脑连到 5 GHz 后，问题消失了。","why":"微波炉与许多蓝牙及其他设备工作在同一频段；它的屏蔽并不完美。"},
-   {"t":"信号强，速度低","task":"<p>手机上的 Wi-Fi 图标是满格，但在多层住宅里晚上 Internet 非常慢。</p>","predict":{"q":"最可能的原因？","o":["信号太强","大量邻近网络在相同或重叠信道上造成的干扰（或运营商限速）","Telefon eski","密码很长"],"a":1},"result":"Wi-Fi分析工具显示6号信道上有15个网络；切换到5 GHz后速度提高了。","why":"图标只显示信号强度，不显示干扰和信道占用情况。"},
-   {"t":"耳机与视频通话","task":"<p>Bluetooth 耳机里音乐很棒，但在 Zoom 课上开启麦克风后，声音变得像“电话”一样。</p>","predict":{"q":"发生了什么？","o":["Naushnik buzildi","设备从 A2DP 配置文件切换到了 HFP","Internet sekinlashdi","Zoom 压缩了声音"],"a":1},"result":"单独选择电脑麦克风后，耳机留在 A2DP，声音恢复了。","why":"HFP 是双向但频带窄的配置文件。"},
-   {"t":"Ochiq Wi-Fi","task":"<p>你在咖啡馆里的无密码“Free_WiFi”网络上想登录银行应用。</p>","predict":{"q":"最安全的做法是哪个？","o":["什么都不做——有 HTTPS","使用移动 Internet（4G/5G）或可信的 VPN","Wi-Fi 名称看起来正规就没关系","打开 Bluetooth"],"a":1},"result":"金融操作通过移动 Internet 完成。","why":"在开放网络上流量可能没有加密，还有伪造接入点（evil twin）的风险。"}]
+   {"t":"信号强，速度低","task":"<p>手机上的 Wi-Fi 图标是满格，但在多层住宅里晚上 Internet 非常慢。</p>","predict":{"q":"最可能的原因？","o":["信号太强","大量邻近网络在相同或重叠信道上造成的干扰（或运营商限速）","手机太旧","密码很长"],"a":1},"result":"Wi-Fi分析工具显示6号信道上有15个网络；切换到5 GHz后速度提高了。","why":"图标只显示信号强度，不显示干扰和信道占用情况。"},
+   {"t":"耳机与视频通话","task":"<p>Bluetooth 耳机里音乐很棒，但在 Zoom 课上开启麦克风后，声音变得像“电话”一样。</p>","predict":{"q":"发生了什么？","o":["耳机坏了","设备从 A2DP 配置文件切换到了 HFP","网速变慢了","Zoom 压缩了声音"],"a":1},"result":"单独选择电脑麦克风后，耳机留在 A2DP，声音恢复了。","why":"HFP 是双向但频带窄的配置文件。"},
+   {"t":"开放式 Wi-Fi","task":"<p>你在咖啡馆里的无密码“Free_WiFi”网络上想登录银行应用。</p>","predict":{"q":"最安全的做法是哪个？","o":["什么都不做——有 HTTPS","使用移动 Internet（4G/5G）或可信的 VPN","Wi-Fi 名称看起来正规就没关系","打开 Bluetooth"],"a":1},"result":"金融操作通过移动 Internet 完成。","why":"在开放网络上流量可能没有加密，还有伪造接入点（evil twin）的风险。"}]
   </script></div>
 </section>
 
@@ -900,7 +900,7 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">IoT 安全</span><p>便宜的智能设备通常带默认密码，且很少更新。规则：更改默认密码，更新固件，把 IoT 设备接入<b>单独的（访客）网络</b>，关闭不用的远程访问功能。详见讲座14。</p></div>
 
   <div class="w-match" data-title="场景与技术"><script type="application/json">
-  [["在地铁里用手机刷闸机","NFC"],["无线鼠标和键盘","Bluetooth (HID)"],["不用线缆把笔记本电脑连到房间里的投影仪","基于 Wi-Fi 的无线显示（Miracast）"],["在家控制 10 盏智能灯","Zigbee/Thread（通过 hub）或 Wi-Fi"],["用遥控器控制空调","Infraqizil (IR)"],["在城外让笔记本电脑连上 Internet","手机的移动热点（4G/5G）"]]
+  [["在地铁里用手机刷闸机","NFC"],["无线鼠标和键盘","Bluetooth (HID)"],["不用线缆把笔记本电脑连到房间里的投影仪","基于 Wi-Fi 的无线显示（Miracast）"],["在家控制 10 盏智能灯","Zigbee/Thread（通过 hub）或 Wi-Fi"],["用遥控器控制空调","红外线（IR）"],["在城外让笔记本电脑连上 Internet","手机的移动热点（4G/5G）"]]
   </script></div>
 
   <div class="hayot">
@@ -946,12 +946,12 @@ code{color:var(--accent)}
   [{"q":"Wi-Fi 基于哪一族 IEEE 标准？","o":["802.11","802.3","802.15.4","1394"],"a":0,"e":"802.3——有线以太网；802.15.4——Zigbee等低功耗网络的基础。"},
    {"q":"哪个 Wi-Fi 频段通常穿墙最好、传得最远？","o":["2.4 GHz","5 GHz","6 GHz","都一样"],"a":0,"e":"频率越低，衰减越小。"},
    {"q":"2.4 GHz 频段中经典的互不重叠信道三件套是哪一组？","o":["1, 6, 11","1, 2, 3","4, 8, 12","2, 7, 9"],"a":0,"e":"信道之间至少要相差 5 个编号。"},
-   {"q":"NFC 通常在多远的距离工作？","o":["几厘米","10 米","100 米","1 kilometr"],"a":0,"e":"因此它用于支付既方便又安全。"},
+   {"q":"NFC 通常在多远的距离工作？","o":["几厘米","10 米","100 米","1 公里"],"a":0,"e":"因此它用于支付既方便又安全。"},
    {"q":"Bluetooth 耳机通过哪个配置文件传输高质量立体声音乐？","o":["A2DP","HID","HFP","AVRCP"],"a":0,"e":"HFP——语音通信，AVRCP——控制，HID——输入设备。"},
    {"q":"保护 Wi-Fi 网络最正确的选择是哪个？","o":["WPA3（或 WPA2/WPA3）和强密码","WEP","开放网络，但隐藏 SSID","WPS PIN"],"a":0,"e":"WEP和WPS PIN很弱；隐藏SSID并不是防护手段。"},
    {"q":"对 Wi-Fi 来说，哪个信号水平最好？","o":["−45 dBm","−70 dBm","−85 dBm","−95 dBm"],"a":0,"e":"越接近零——越强。"},
    {"q":"不经路由器、通过 Wi-Fi 直接连接两台设备的技术是哪个？","o":["Wi-Fi Direct","Mesh","WPS","NFC"],"a":0,"e":"例如，从手机直接打印到打印机。"},
-   {"q":"Wi-Fi 6 这一代的主要创新是哪个？","o":["OFDMA——把信道同时划分给多个用户","仅2.4 GHz","有线连接","Infraqizil nur"],"a":0,"e":"在拥挤环境中提高效率。"},
+   {"q":"Wi-Fi 6 这一代的主要创新是哪个？","o":["OFDMA——把信道同时划分给多个用户","仅2.4 GHz","有线连接","红外光"],"a":0,"e":"在拥挤环境中提高效率。"},
    {"q":"建议把智能家居设备接入哪个网络？","o":["单独的访客/IoT 网络","主网络，使用默认密码","连到开放的Wi-Fi","仅用 WEP 保护的网络"],"a":0,"e":"被攻破的 IoT 设备不应触及主要电脑。"}]
   </script></div>
 </section>
@@ -1202,7 +1202,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

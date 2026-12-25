@@ -650,7 +650,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="9 терминов"><script type="application/json">
   [
    {"t":"МФУ (многофункциональное устройство, MFP)","d":"Устройство, объединяющее в одном корпусе принтер, сканер, копир и иногда факс. Самое распространённое в офисах и деканатах."},
-   {"t":"Printer drayveri","d":"Программа, которая учит Windows «языку» принтера: превращает документ в команды, понятные принтеру, и показывает его возможности (двусторонняя печать, лотки)."},
+   {"t":"Драйвер принтера","d":"Программа, которая учит Windows «языку» принтера: превращает документ в команды, понятные принтеру, и показывает его возможности (двусторонняя печать, лотки)."},
    {"t":"Очередь печати (print queue)","d":"Список документов, отправленных на принтер, но ещё не напечатанных. У каждого документа есть состояние: в очереди, печатается, приостановлен, ошибка."},
    {"t":"Print Spooler (служба буферизации)","d":"Служба Windows: временно хранит документы на диске и по очереди передаёт их принтеру. Если зависнет — вся печать остановится."},
    {"t":"Принтер по умолчанию (default printer)","d":"Принтер, который автоматически выбирается в окне «Печать». Windows может управлять им сама (последний использованный) или вы можете задать его жёстко."},
@@ -827,7 +827,7 @@ Running  Spooler   Print Spooler</pre></div>
     var N={wait:'В очереди',printing:'Печатается',paused:'Приостановлено',error:'Ошибка — замятие бумаги',deleting:'Удаляется…',printed:'Напечатано'};
     function printed(n,full){ return jobs.some(function(j){ return j.n===n&&j.s==='printed'&&(!full||j.clean); }); }
     function q(s){ return w.querySelector(s); }
-    function load(){ var s=S[cur]; st=JSON.parse(JSON.stringify(s.st)); jobs=s.jobs.map(function(j){ return {id:++seq,n:j[0],p:j[1],s:j[2],d:j[3],clean:j[3]===0}; }); sel=-1; log=[]; tabs(); q('.a06-sc').innerHTML='<b>Ssenariy:</b> '+s.txt; q('.a06-msg').textContent=ok[cur]?'Этот сценарий решён ✓':'Найдите неисправность и устраните её.'; draw(); }
+    function load(){ var s=S[cur]; st=JSON.parse(JSON.stringify(s.st)); jobs=s.jobs.map(function(j){ return {id:++seq,n:j[0],p:j[1],s:j[2],d:j[3],clean:j[3]===0}; }); sel=-1; log=[]; tabs(); q('.a06-sc').innerHTML='<b>Сценарий:</b> '+s.txt; q('.a06-msg').textContent=ok[cur]?'Этот сценарий решён ✓':'Найдите неисправность и устраните её.'; draw(); }
     function tabs(){ var t=q('.a06-tabs'); t.innerHTML=''; S.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
     function say(m){ log.unshift(m); log=log.slice(0,3); }
     function draw(){
@@ -842,7 +842,7 @@ Running  Spooler   Print Spooler</pre></div>
       w.querySelector('[data-p="paused"]').checked=st.paused; w.querySelector('[data-p="offline"]').checked=st.offline; w.querySelector('[data-p="manage"]').checked=st.manage;
       q('.a06-def').textContent='Принтер по умолчанию: '+(st.def==='mfp'?'Офисное МФУ':'Microsoft Print to PDF')+(st.manage?' (управляет Windows)':'');
       q('.a06-lcd').textContent=st.jam?'ОШИБКА: Замятие бумаги. Откройте заднюю крышку.':'Готов. Лоток A4: бумага есть.';
-      q('.a06-svc').textContent='Holat: '+(st.spool?'Выполняется (Running)':'Остановлена (Stopped)');
+      q('.a06-svc').textContent='Состояние: '+(st.spool?'Выполняется (Running)':'Остановлена (Stopped)');
       q('.a06-out').textContent=log.join(' · ');
     }
     function act(a){
@@ -930,11 +930,11 @@ Running  Spooler   Print Spooler</pre></div>
     function fm(x){ return Math.round(x).toLocaleString('ru-RU'); }
     function upd(){
       var n=Math.max(1,parseInt(g('n'),10)||1), c=Math.max(1,parseInt(g('c'),10)||1), pps=+g('pps'), dup=g('dup')==='1', sh=sheets(n,c,pps,dup);
-      w.querySelector('[data-o="sheets"]').textContent='Листов: '+sh+' · sahifa yuzasi: '+(c*Math.ceil(n/pps));
+      w.querySelector('[data-o="sheets"]').textContent='Листов: '+sh+' · площадь страницы: '+(c*Math.ceil(n/pps));
       var cp=+g('cp')||0, y=Math.max(1,+g('y')||1), pp=+g('pp')||0;
       if(!cp&&!pp){ w.querySelector('[data-o="cost"]').textContent='Введите цены'; return; }
       var t=cp/y, s=pp/500, tot=c*Math.ceil(n/pps)*t+sh*s;
-      w.querySelector('[data-o="cost"]').textContent='1 sahifa toneri: '+t.toFixed(1)+' сум · 1 лист: '+s.toFixed(1)+' сум · всего: '+fm(tot)+' сум';
+      w.querySelector('[data-o="cost"]').textContent='Тонер на 1 страницу: '+t.toFixed(1)+' сум · 1 лист: '+s.toFixed(1)+' сум · всего: '+fm(tot)+' сум';
     }
     w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
     var A=[sheets(50,3,1,true),sheets(37,2,2,true),sheets(120,1,4,false)];
@@ -956,7 +956,7 @@ Running  Spooler   Print Spooler</pre></div>
   [{"t":"Заголовок очереди","task":"<p>В заголовке окна очереди написано: <b>«Ofis MFP — Use Printer Offline»</b>. Принтер включён и в сети.</p>","predict":{"q":"Выходят ли документы?","o":["Да, сразу","Нет — документы в автономном режиме на принтер не отправляются","Только первый","Только чёрно-белая"],"a":1},"result":"Не выводится","why":"Если отмечено «Use printer offline», Windows удерживает документы в очереди.","more":"Окно очереди → меню Printer → снимите галочку."},
    {"t":"Ошибка и «Продолжить»","task":"<p>Документ в состоянии «Ошибка — замятие бумаги». Студент вынул замятый лист и ищет в очереди для документа «Продолжить».</p>","predict":{"q":"Какое действие самое верное?","o":["«Перезапустить» (Restart) документ","Отправить документ ещё раз","Выключить компьютер","Удалить драйвер"],"a":0},"result":"Перезапуск","why":"Restart печатает документ с начала, и очередь идёт. Повторная отправка добавляет вторую копию в конец очереди, а первый остаётся в состоянии ошибки.","more":"Некоторые принтеры после извлечения листа продолжают сами — но может остаться недопечатанная страница."},
    {"t":"Изменился IP","task":"<p>Принтер добавлен через TCP/IP-порт 192.168.1.50. Роутер перезагрузили, и принтер получил новый адрес 192.168.1.73.</p>","predict":{"q":"Что произойдёт в Windows?","o":["Ничего не изменится","Принтер отображается как offline, документы остаются в очереди","Принтер сам найдёт новый адрес","IP компьютера изменится"],"a":1},"result":"Принтер не в сети","why":"Порт TCP/IP обращается к старому адресу. Ответа нет — принтер «offline».","more":"Решение: статический IP принтеру или резервирование DHCP на роутере; либо изменить порт на новый IP (Свойства принтера → Порты)."},
-   {"t":"4 страницы на листе","task":"<p>30 слайдов, 4 страницы на листе, двусторонняя печать, 1 копия.</p>","predict":{"q":"Сколько листов нужно?","o":["4","8","15","30"],"a":0},"result":"4 листа","why":"⌈30 ÷ 4⌉ = 8 tomon; ikki tomonlama ⌈8 ÷ 2⌉ = 4 varaq.","more":"Текст становится очень мелким — 2 или 4 страницы подходят для слайдов, а не для текста."}]
+   {"t":"4 страницы на листе","task":"<p>30 слайдов, 4 страницы на листе, двусторонняя печать, 1 копия.</p>","predict":{"q":"Сколько листов нужно?","o":["4","8","15","30"],"a":0},"result":"4 листа","why":"⌈30 ÷ 4⌉ = 8 сторон; при двусторонней печати ⌈8 ÷ 2⌉ = 4 листа.","more":"Текст становится очень мелким — 2 или 4 страницы подходят для слайдов, а не для текста."}]
   </script></div>
 
   <h3>Форма отчёта</h3>
@@ -978,7 +978,7 @@ Running  Spooler   Print Spooler</pre></div>
   <p class="lead-p">7 заданий от простого к сложному, все проверяются автоматически. Симулятор очереди (4 сценария) и 3 вопроса в калькуляторе тоже входят в оценку.</p>
 
   <div class="w-match" data-title="1. Тип принтера и где он применяется" data-desc="Подберите каждой задаче наиболее подходящий тип принтера."><script type="application/json">
-  [["Чеки на кассе магазина","Termik printer"],["Три копии банковского бланка за один раз","Matritsali printer"],["Сотни страниц текста в день в деканате","Лазерный принтер / МФУ"],["Печать цветных фото дома","Purkagichli printer"],["Сканирование, копирование и печать документа","MFP"],["Этикетки для курьерских посылок","Термический принтер этикеток"]]
+  [["Чеки на кассе магазина","Термопринтер"],["Три копии банковского бланка за один раз","Матричный принтер"],["Сотни страниц текста в день в деканате","Лазерный принтер / МФУ"],["Печать цветных фото дома","Струйный принтер"],["Сканирование, копирование и печать документа","MFP"],["Этикетки для курьерских посылок","Термический принтер этикеток"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Где это выполняется?" data-desc="Выберите правильный путь в Windows 10/11."><script type="application/json">
@@ -997,7 +997,7 @@ pps = int(input())
 tomon = int(input())
 # maslahat: butunga yuqoriga yaxlitlash — (a + b - 1) // b
   </script>
-  <script type="application/json" class="testlar">[{"in":"50\n3\n1\n2","out":"Varaq: 75"},{"in":"37\n2\n2\n2","out":"Varaq: 20"},{"in":"120\n1\n4\n1","out":"Varaq: 30"},{"in":"7\n10\n1\n2","out":"Varaq: 40","nom":"toq sahifa, ikki tomonlama"},{"in":"1\n25\n1\n1","out":"Varaq: 25"},{"in":"30\n1\n4\n2","out":"Varaq: 4"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50\n3\n1\n2","out":"Varaq: 75"},{"in":"37\n2\n2\n2","out":"Varaq: 20"},{"in":"120\n1\n4\n1","out":"Varaq: 30"},{"in":"7\n10\n1\n2","out":"Varaq: 40","nom":"нечётное число страниц, двусторонняя печать"},{"in":"1\n25\n1\n1","out":"Varaq: 25"},{"in":"30\n1\n4\n2","out":"Varaq: 4"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 c = int(input())
@@ -1014,7 +1014,7 @@ resurs = int(input())
 kunlik = int(input())
 kun_hafta = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1600\n60\n5","out":"Kun: 26\nHafta: 5"},{"in":"3000\n100\n6","out":"Kun: 30\nHafta: 5"},{"in":"1000\n150\n5","out":"Kun: 6\nHafta: 1"},{"in":"700\n200\n5","out":"Kun: 3\nHafta: 0","nom":"bir haftaga ham yetmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1600\n60\n5","out":"Kun: 26\nHafta: 5"},{"in":"3000\n100\n6","out":"Kun: 30\nHafta: 5"},{"in":"1000\n150\n5","out":"Kun: 6\nHafta: 1"},{"in":"700\n200\n5","out":"Kun: 3\nHafta: 0","nom":"не хватит даже на неделю"}]</script>
   <script type="text/plain" class="yechim">
 resurs = int(input())
 kunlik = int(input())
@@ -1030,7 +1030,7 @@ print(f"Hafta: {kun // kun_hafta}")
 
   <div class="w-trials" data-title="6. Диагноз по признаку" data-desc="Предскажите причину в каждом случае."><script type="application/json">
   [{"t":"Полосы на странице","task":"<p>Лазерный принтер на каждой странице оставляет в одном и том же месте вертикальную серую полосу.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Дефект/загрязнение барабана (drum) или картриджа","Драйвер устарел","Слабый сигнал Wi-Fi","Слишком белая бумага"],"a":0},"result":"Барабан или картридж","why":"Повторяющийся дефект на странице — признак механической части (барабан, вал). Программная проблема такой одинаковой полосы не даёт.","more":"Профилактика и чистка — в Лабораторной работе 19."},
-   {"t":"Непонятные иероглифы","task":"<p>Только что установленный принтер вместо документа печатает много листов непонятных символов.</p>","predict":{"q":"Sabab?","o":["Выбран неверный драйвер (другая модель или язык)","Тонер закончился","Бумага влажная","Низкое разрешение монитора"],"a":0},"result":"Драйвер не подходит","why":"Принтер не понимает пришедшие команды и печатает их как текст.","more":"Установите драйвер производителя, предназначенный именно для этой модели."},
+   {"t":"Непонятные иероглифы","task":"<p>Только что установленный принтер вместо документа печатает много листов непонятных символов.</p>","predict":{"q":"Причина?","o":["Выбран неверный драйвер (другая модель или язык)","Тонер закончился","Бумага влажная","Низкое разрешение монитора"],"a":0},"result":"Драйвер не подходит","why":"Принтер не понимает пришедшие команды и печатает их как текст.","more":"Установите драйвер производителя, предназначенный именно для этой модели."},
    {"t":"Не цветная печать","task":"<p>Струйный принтер печатает цветную картинку только в красновато-синих тонах, жёлтого нет.</p>","predict":{"q":"Что вы проверите?","o":["Уровень жёлтых чернил и прочистку сопел","Print Spooler","IP-адрес","Двусторонний режим"],"a":0},"result":"Жёлтый картридж/сопло","why":"Отсутствие одного цвета — чернила этого цвета закончились или его сопло засохло.","more":"Страница «Проверка сопел» в сервисном меню принтера показывает, какого цвета нет."}]
   </script></div>
 
@@ -1116,7 +1116,7 @@ print(f"Hafta: {kun // kun_hafta}")
   [{"q":"В заголовке окна очереди написано «Paused». Что нужно сделать?","o":["Снять галочку «Pause printing» в меню принтера","Удалить драйвер","Переустановить компьютер","Заменить бумагу"],"a":0,"e":"Приостановлен весь принтер — документы ждут в очереди."},
    {"q":"Пробная страница Windows напечаталась. Что это подтверждает?","o":["Драйвер, порт и подключение работают правильно","Картридж полный","Цветной принтер","Spooler выключен"],"a":0,"e":"Пробная страница проверяет весь путь — от Windows до принтера."},
    {"q":"Что произойдёт, если Print Spooler остановлен?","o":["Печатать из любой программы нельзя","Не печатается только цвет","Принтер работает быстрее","Работает только PDF-принтер"],"a":0,"e":"Все принтеры (и виртуальные) работают через Spooler."},
-   {"q":"Документ на 25 страниц, 4 копии, двусторонняя печать, 1 страница на листе. Сколько листов?","o":["52","50","100","26"],"a":0,"e":"⌈25 ÷ 2⌉ = 13 varaq × 4 = 52."},
+   {"q":"Документ на 25 страниц, 4 копии, двусторонняя печать, 1 страница на листе. Сколько листов?","o":["52","50","100","26"],"a":0,"e":"⌈25 ÷ 2⌉ = 13 листов × 4 = 52."},
    {"q":"Картридж стоит K сум, его ресурс — R страниц. Как рассчитывается стоимость тонера одной страницы?","o":["K ÷ R","K × R","R ÷ K","K − R"],"a":0,"e":"Цену картриджа делим на число страниц, которые он печатает; к этому добавляется цена листа."}]
   </script></div>
 </section>
@@ -1370,7 +1370,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

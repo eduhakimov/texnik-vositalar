@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"dxdiag (DirectX诊断工具)","d":"报告图形、声音和输入设备、DirectX版本及驱动程序的信息。“Save All Information”——DxDiag.txt。"},
    {"t":"BIOS模式：UEFI与Legacy","d":"启动计算机的固件模式。现代系统用UEFI；旧的“Legacy”模式不支持Secure Boot。"},
    {"t":"Secure Boot（安全启动）","d":"UEFI功能：只运行带数字签名的引导程序。在msinfo32中显示为“Secure Boot State: On/Off/Unsupported”。"},
-   {"t":"TPM (Trusted Platform Module)","d":"存储密钥的硬件模块。Windows 11要求TPM 2.0。状态查看：tpm.msc。"},
+   {"t":"TPM（Trusted Platform Module）","d":"存储密钥的硬件模块。Windows 11要求TPM 2.0。状态查看：tpm.msc。"},
    {"t":"专用显存与共享显存","d":"Dedicated — 显卡自带的内存（VRAM）。Shared — 显示适配器向内存“借用”的部分。dxdiag会把两者分开显示。"},
    {"t":"瓶颈 (bottleneck)","d":"限制整个系统速度的部件：它占用100%，而其余部件都在“等待”。"},
    {"t":"最低要求与推荐要求","d":"最低要求 — 程序能运行，但很慢。推荐要求 — 使用舒适、流畅。评估始终以推荐水平为准。"}
@@ -865,20 +865,20 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
     ];
     var PR={
       ofis:{n:'办公与学习',min:{cpu:0,ram:0,disk:0,gpu:0,scr:0},rec:{cpu:1,ram:1,disk:1,gpu:0,scr:1}},
-      dev:{n:'Dasturlash',min:{cpu:1,ram:1,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:2,disk:2,gpu:0,scr:1}},
+      dev:{n:'编程',min:{cpu:1,ram:1,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:2,disk:2,gpu:0,scr:1}},
       foto:{n:'照片与平面设计',min:{cpu:1,ram:2,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:3,disk:2,gpu:1,scr:2}},
       video:{n:'4K 视频剪辑',min:{cpu:2,ram:2,disk:2,gpu:1,scr:1},rec:{cpu:3,ram:3,disk:2,gpu:2,scr:2}},
       d3:{n:'3D图形与游戏',min:{cpu:2,ram:2,disk:1,gpu:2,scr:1},rec:{cpu:3,ram:2,disk:2,gpu:3,scr:2}}
     };
     var T=[
-      {n:'1-buyurtma',p:'dev',start:{cpu:2,ram:1,disk:0,gpu:0,scr:1},max:2,b:'编程课学生：“同时打开Android Studio和浏览器时，电脑就卡死。”最多更换2个部件，使配置达到推荐水平。'},
-      {n:'2-buyurtma',p:'ofis',start:{cpu:1,ram:0,disk:0,gpu:0,scr:0},max:3,b:'院系办公室秘书：文档、Excel、视频通话。旧电脑。至少达到“推荐”水平，但不要多花钱：最多更换3个部件，且每个只提升到所需水平。',exact:true},
-      {n:'3-buyurtma',p:'video',start:{cpu:3,ram:2,disk:2,gpu:0,scr:1},max:3,b:'多媒体工作室：4K视频剪辑。处理器很强，但剪辑很慢。最多更换3个部件。'}
+      {n:'订单 1',p:'dev',start:{cpu:2,ram:1,disk:0,gpu:0,scr:1},max:2,b:'编程课学生：“同时打开Android Studio和浏览器时，电脑就卡死。”最多更换2个部件，使配置达到推荐水平。'},
+      {n:'订单 2',p:'ofis',start:{cpu:1,ram:0,disk:0,gpu:0,scr:0},max:3,b:'院系办公室秘书：文档、Excel、视频通话。旧电脑。至少达到“推荐”水平，但不要多花钱：最多更换3个部件，且每个只提升到所需水平。',exact:true},
+      {n:'订单 3',p:'video',start:{cpu:3,ram:2,disk:2,gpu:0,scr:1},max:3,b:'多媒体工作室：4K视频剪辑。处理器很强，但剪辑很慢。最多更换3个部件。'}
     ];
     var cur=0, solved=[false,false,false], cfg={}, prof='dev';
     var f=w.querySelector('.a02-f'), bars=w.querySelector('.a02-bars'), verd=w.querySelector('.a02-verd'), res=w.querySelector('.a02-res'), tb=w.querySelector('.a02-tasks');
     var ps=document.createElement('select'); Object.keys(PR).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=PR[k].n; ps.appendChild(o); });
-    var pl=document.createElement('label'); pl.textContent='Profil'; f.appendChild(pl); f.appendChild(ps);
+    var pl=document.createElement('label'); pl.textContent='配置文件'; f.appendChild(pl); f.appendChild(ps);
     K.forEach(function(c){ var l=document.createElement('label'); l.textContent=c.n; var s=document.createElement('select'); s.setAttribute('data-k',c.k);
       c.o.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t; s.appendChild(o); }); f.appendChild(l); f.appendChild(s);
       s.addEventListener('change',function(){ cfg[c.k]=+s.value; draw(); }); });
@@ -890,7 +890,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
       K.forEach(function(c){ var L=level(c.k), d=document.createElement('div'), mx=c.o.length-1;
         d.innerHTML='<b>'+c.n+':</b> '+c.o[cfg[c.k]]+' — <span style="color:'+LC[L]+';font-weight:700">'+LN[L]+'</span><div class="a02-bar2"><span style="width:'+Math.round((cfg[c.k]+1)/(mx+1)*100)+'%;background:'+LC[L]+'"></span></div>';
         bars.appendChild(d); if(L<worst){ worst=L; wk=c.n; } });
-      verd.innerHTML=worst>=2?':ik-ok: Konfiguratsiya «'+PR[prof].n+'”场景的推荐水平。':':ik-ogoh: Tor joy: <b>'+wk+'</b> ('+LN[worst]+'）。请从它开始升级。';
+      verd.innerHTML=worst>=2?':ik-ok: 配置“'+PR[prof].n+'”场景的推荐水平。':':ik-ogoh: Tor joy: <b>'+wk+'</b> ('+LN[worst]+'）。请从它开始升级。';
     }
     function load(i){ cur=i; var t=T[i]; prof=t.p; ps.value=t.p; ps.disabled=true; cfg=JSON.parse(JSON.stringify(t.start));
       K.forEach(function(c){ f.querySelector('[data-k="'+c.k+'"]').value=cfg[c.k]; });
@@ -922,7 +922,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   [{"t":"8 GB“显存”？","task":"<p>dxdiag：Display Memory 8.0 GB，Dedicated Memory 128 MB，Shared Memory 7.9 GB。</p>","predict":{"q":"这是什么显示适配器？","o":["8 GB的强大独立显卡","使用内存的集成 (integrated) 显卡","没有显卡","两块显卡"],"a":1},"result":"集成显卡","why":"专用内存非常小，几乎全是“Shared”——也就是取自主内存。","more":"独立显卡的Dedicated Memory有几个GB（例如3.9 GB）。"},
    {"t":"升级到Windows 11","task":"<p>msinfo32: BIOS Mode — Legacy, Secure Boot State — Unsupported. tpm.msc: «Compatible TPM cannot be found».</p>","predict":{"q":"按官方要求能安装Windows 11吗？","o":["能，完全没有问题","当前设置下不行：需要UEFI+Secure Boot和TPM 2.0","只要增加内存就行","只要有网络就行"],"a":1},"result":"暂时没有","why":"Windows 11要求UEFI、支持Secure Boot的系统以及TPM 2.0。有时这些功能只是在UEFI设置中被关闭了。","more":"只有经教师许可才能更改UEFI设置。"},
    {"t":"卡死的笔记本","task":"<p>笔记本：4核，8 GB内存，HDD。Task Manager：CPU 22%，Memory 61%，Disk 100%（Active time）。</p>","predict":{"q":"最有价值的一项升级是？","o":["更换处理器","把HDD换成SSD","更换显示器","加装显卡"],"a":1},"result":"HDD → SSD","why":"磁盘100%占用，其余部件都在等待。这种情况下，SSD能让系统速度提升数倍。","more":"笔记本的处理器通常是焊死的——甚至无法更换。"},
-   {"t":"内存升级方案","task":"<p>Task Manager → Memory：8 GB，“Slots used: 2 of 2”，规格SODIMM。</p>","predict":{"q":"如何升到16 GB？","o":["再增加一条8 GB内存条","把两条换成2×8 GB","只需更改Windows设置","Imkonsiz"],"a":1},"result":"两条都更换（2×8 GB）","why":"两个插槽都被占用（可能是2×4 GB）。没有空闲插槽——必须把内存条换成容量更大的。","more":"两条相同的内存条以双通道 (dual-channel) 模式工作——这也会带来速度提升。"}]
+   {"t":"内存升级方案","task":"<p>Task Manager → Memory：8 GB，“Slots used: 2 of 2”，规格SODIMM。</p>","predict":{"q":"如何升到16 GB？","o":["再增加一条8 GB内存条","把两条换成2×8 GB","只需更改Windows设置","无法实现"],"a":1},"result":"两条都更换（2×8 GB）","why":"两个插槽都被占用（可能是2×4 GB）。没有空闲插槽——必须把内存条换成容量更大的。","more":"两条相同的内存条以双通道 (dual-channel) 模式工作——这也会带来速度提升。"}]
   </script></div>
 
   <h3>报告格式</h3>
@@ -960,7 +960,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
 qator = input()
 # ikki nuqtadan keyingi qismni oling, «MB» ni olib tashlang
   </script>
-  <script type="application/json" class="testlar">[{"in":"Dedicated Memory: 4058 MB","out":"VRAM: 4.0 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 128 MB","out":"VRAM: 0.1 GB\nTur: o‘rnatilgan grafika"},{"in":"Dedicated Memory: 8031 MB","out":"VRAM: 7.8 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 1024 MB","out":"VRAM: 1.0 GB\nTur: diskret videokarta","nom":"chegara 1 GB"},{"in":"Dedicated Memory:   512 MB","out":"VRAM: 0.5 GB\nTur: o‘rnatilgan grafika","nom":"ortiqcha bo‘sh joylar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Dedicated Memory: 4058 MB","out":"VRAM: 4.0 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 128 MB","out":"VRAM: 0.1 GB\nTur: o‘rnatilgan grafika"},{"in":"Dedicated Memory: 8031 MB","out":"VRAM: 7.8 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 1024 MB","out":"VRAM: 1.0 GB\nTur: diskret videokarta","nom":"阈值 1 GB"},{"in":"Dedicated Memory:   512 MB","out":"VRAM: 0.5 GB\nTur: o‘rnatilgan grafika","nom":"多余的空格"}]</script>
   <script type="text/plain" class="yechim">
 qator = input()
 mb = int(qator.split(":")[1].replace("MB", "").strip())
@@ -977,7 +977,7 @@ else:
 jami = float(input())
 band = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"8\n7.6","out":"Bandlik: 95%\nRAM: yetarli emas, qo‘shish kerak"},{"in":"16\n9.4","out":"Bandlik: 59%\nRAM: yetarli"},{"in":"16\n12.8","out":"Bandlik: 80%\nRAM: chegarada"},{"in":"10\n7","out":"Bandlik: 70%\nRAM: chegarada","nom":"chegara 70%"},{"in":"10\n9","out":"Bandlik: 90%\nRAM: chegarada","nom":"chegara 90%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8\n7.6","out":"Bandlik: 95%\nRAM: yetarli emas, qo‘shish kerak"},{"in":"16\n9.4","out":"Bandlik: 59%\nRAM: yetarli"},{"in":"16\n12.8","out":"Bandlik: 80%\nRAM: chegarada"},{"in":"10\n7","out":"Bandlik: 70%\nRAM: chegarada","nom":"阈值 70%"},{"in":"10\n9","out":"Bandlik: 90%\nRAM: chegarada","nom":"临界值 90%"}]</script>
   <script type="text/plain" class="yechim">
 jami = float(input())
 band = float(input())
@@ -996,14 +996,14 @@ else:
   </script></div>
 
   <div class="w-trials" data-title="6. 阅读要求" data-desc="将程序要求与配置对比。"><script type="application/json">
-  [{"t":"最低与推荐","task":"<p>Dastur talablari: <b>minimal</b> — 8 GB RAM, 4 yadro; <b>tavsiya</b> — 16 GB RAM, 6 yadro. Kompyuter: 8 GB RAM, 6 yadro.</p>","predict":{"q":"如何评价？","o":["全部达到推荐水平","能运行，但内存是瓶颈（处于最低水平）","Umuman ishlamaydi","处理器是瓶颈"],"a":1},"result":"内存 — 最低水平，是瓶颈","why":"处理器符合推荐要求，而内存只达到最低要求。在大型项目中，变慢正是由内存造成的。","more":"建议：把内存增加到16 GB（检查是否有空闲插槽）。"},
-   {"t":"64 bit talabi","task":"<p>该程序只能在64位系统上运行。msinfo32：System Type——x64-based PC；OS Name——Windows 10 Pro；systeminfo：“OS”不是32位。</p>","predict":{"q":"能安装吗？","o":["能 — 处理器和操作系统都是64位","不能 — x64就是32位","只有Windows 11才行","无法确定"],"a":0,"e":""},"result":"Ha","why":"x64-based PC是64位架构；操作系统也是64位。要求满足。","more":"“关于”窗口中会写“64位操作系统，基于x64的处理器”。"},
-   {"t":"余量过大","task":"<p>秘书的电脑：12核以上，64 GB内存，高端独立GPU。任务 — Word、Excel、邮件。</p>","predict":{"q":"如何评价该配置？","o":["相对任务而言过剩 — 资金使用效率低","不够","Ideal muvozanat","处理器是瓶颈"],"a":0},"result":"余量过大","why":"办公任务只会用到这些资源的一小部分。评估衡量的是与任务的匹配程度，而不是“强大”与否。","more":"这笔钱更适合花在比如优质显示器和UPS上。"}]
+  [{"t":"最低与推荐","task":"<p>软件要求：<b>最低配置</b>——8 GB 内存、4 核；<b>推荐配置</b>——16 GB 内存、6 核。计算机：8 GB 内存、6 核。</p>","predict":{"q":"如何评价？","o":["全部达到推荐水平","能运行，但内存是瓶颈（处于最低水平）","完全无法工作","处理器是瓶颈"],"a":1},"result":"内存 — 最低水平，是瓶颈","why":"处理器符合推荐要求，而内存只达到最低要求。在大型项目中，变慢正是由内存造成的。","more":"建议：把内存增加到16 GB（检查是否有空闲插槽）。"},
+   {"t":"64 位要求","task":"<p>该程序只能在64位系统上运行。msinfo32：System Type——x64-based PC；OS Name——Windows 10 Pro；systeminfo：“OS”不是32位。</p>","predict":{"q":"能安装吗？","o":["能 — 处理器和操作系统都是64位","不能 — x64就是32位","只有Windows 11才行","无法确定"],"a":0,"e":""},"result":"Ha","why":"x64-based PC是64位架构；操作系统也是64位。要求满足。","more":"“关于”窗口中会写“64位操作系统，基于x64的处理器”。"},
+   {"t":"余量过大","task":"<p>秘书的电脑：12核以上，64 GB内存，高端独立GPU。任务 — Word、Excel、邮件。</p>","predict":{"q":"如何评价该配置？","o":["相对任务而言过剩 — 资金使用效率低","不够","理想平衡","处理器是瓶颈"],"a":0},"result":"余量过大","why":"办公任务只会用到这些资源的一小部分。评估衡量的是与任务的匹配程度，而不是“强大”与否。","more":"这笔钱更适合花在比如优质显示器和UPS上。"}]
   </script></div>
 
   <div class="w-quiz" data-title="7. 阅读报告（基于msinfo32模型）" data-desc="回到上面的LAB-PC-14模型并作答。"><script type="application/json">
   [{"q":"LAB-PC-14满足Windows 11对BIOS/Secure Boot的要求吗？","o":["满足：BIOS Mode — UEFI，Secure Boot — On","不满足：Legacy模式","不满足：Secure Boot Off","没有数据"],"a":0,"e":"System Summary中的两行都符合要求。TPM需要另外在tpm.msc中检查。"},
-   {"q":"为什么“Installed 16 GB”，但“Total Physical Memory 15.8 GB”？","o":["一部分被保留给硬件","模块故障","内存以2种不同速度运行","Windows 32 bitli"],"a":0,"e":"系统可见的内存比安装的略少是正常的。"},
+   {"q":"为什么“Installed 16 GB”，但“Total Physical Memory 15.8 GB”？","o":["一部分被保留给硬件","模块故障","内存以2种不同速度运行","Windows 是 32 位的"],"a":0,"e":"系统可见的内存比安装的略少是正常的。"},
    {"q":"模型中SSD的容量是512 105 932 800字节。Windows会显示多少？","o":["476,94 GB","512 GB","500 GB","488 GB"],"a":0,"e":"512 105 932 800 ÷ 2³⁰ ≈ 476.94 — 实验课1中讲过的GB/GiB差异。"},
    {"q":"dxdiag中的“(12 CPUs)”表示什么？","o":["12个逻辑处理器（线程）","12个物理处理器","12 核","12 GHz"],"a":0,"e":"dxdiag统计的是逻辑处理器；物理核心是6个（msinfo32中的Core(s)）。"}]
   </script></div>
@@ -1083,8 +1083,8 @@ else:
   </ol></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"哪个工具显示显示适配器的专用显存（Dedicated Memory）？","o":["dxdiag","systeminfo","tpm.msc","ncpa.cpl"],"a":0,"e":"Display选项卡中分别列出Display、Dedicated和Shared Memory。"},
-   {"q":"如何把msinfo32报告保存到文件？","o":["文件 → 导出","Ctrl+P","Save All Information","systeminfo /save"],"a":0,"e":"«Save All Information» — dxdiag tugmasi; msinfo32 da Fayl → Eksport."},
-   {"q":"“Secure Boot State: Unsupported”表示什么？","o":["系统处于Legacy模式，或不支持UEFI Secure Boot","Secure Boot已启用","没有杀毒软件","TPM 2.0 bor"],"a":0,"e":"Unsupported表示当前模式下无法使用Secure Boot；常与BIOS Mode: Legacy同时出现。"},
+   {"q":"如何把msinfo32报告保存到文件？","o":["文件 → 导出","Ctrl+P","Save All Information","systeminfo /save"],"a":0,"e":"“Save All Information”是 dxdiag 的按钮；在 msinfo32 中是 文件 → 导出。"},
+   {"q":"“Secure Boot State: Unsupported”表示什么？","o":["系统处于Legacy模式，或不支持UEFI Secure Boot","Secure Boot已启用","没有杀毒软件","具有 TPM 2.0"],"a":0,"e":"Unsupported表示当前模式下无法使用Secure Boot；常与BIOS Mode: Legacy同时出现。"},
    {"q":"如何确定配置的瓶颈？","o":["在负载下达到100%并保持在该水平的部件","最贵的部件","最旧的部件","数值最大的参数"],"a":0,"e":"瓶颈是让其他部件等待的那个部件；只有在负载下观察才能发现。"},
    {"q":"程序要求：推荐 — 16 GB内存。电脑有16 GB。该部件的水平？","o":["达到推荐水平","Minimal","不够","余量过大"],"a":0,"e":"与要求完全吻合 — 推荐水平。更高的就是冗余。"}]
   </script></div>
@@ -1339,7 +1339,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

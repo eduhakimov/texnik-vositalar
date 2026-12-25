@@ -743,7 +743,7 @@ code{color:var(--accent)}
       <div class="ctrl"><label>Высота <output class="a10-vo">15%</output></label><input type="range" class="a10-v" min="1" max="60" value="15" aria-label="высота"></div>
       <div class="ctrl"><label>Частота</label><select class="inp a10-f"><option value="250">250 Гц (низкий)</option><option value="440" selected>440 Гц («ля»)</option><option value="1000">1000 Гц (измерительный тон)</option><option value="8000">8000 Гц (высокий)</option></select></div>
     </div>
-    <div class="a10-hd"><span class="a10-L">L (всего)</span><span class="a10-R">R</span></div>
+    <div class="a10-hd"><span class="a10-L">L</span><span class="a10-R">R</span></div>
     <div class="a10-big">
       <button class="btn sm a10-pl" type="button" data-p="-1">◀ Только левый</button>
       <button class="btn sm a10-pl" type="button" data-p="0">Оба канала</button>
@@ -776,7 +776,7 @@ code{color:var(--accent)}
     w.querySelectorAll('.a10-pl').forEach(function(b){ b.addEventListener('click',function(){ play(+b.dataset.p); st.textContent=b.dataset.p==='0'?'Оба канала: звук должен слышаться «в центре головы».':(b.dataset.p==='-1'?'Только левый канал: звук только в левом ухе.':'Только правый канал: звук только в правом ухе.'); }); });
     w.querySelector('.a10-stop').addEventListener('click',function(){ stop(); st.textContent='Остановлено.'; });
     function ans(on){ w.querySelectorAll('.a10-ans').forEach(function(b){ b.disabled=!on; }); }
-    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Natija: '+g+' / 6. '+(g===6?'Каналы подключены правильно.':(g<=1?'Вероятно, наушники надеты наоборот (L/R) или каналы перепутаны!':'Проверьте ещё раз, немного увеличив громкость.'));
+    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Результат: '+g+' / 6. '+(g===6?'Каналы подключены правильно.':(g<=1?'Вероятно, наушники надеты наоборот (L/R) или каналы перепутаны!':'Проверьте ещё раз, немного увеличив громкость.'));
         w.querySelector('.w-score').textContent=g+' / 6'; if(window.KG&&KG.setScore) KG.setScore('a10-lr',g,6,'Тест «лево — право»'); tst=null; return; }
       tst.cur=Math.random()<.5?-1:1; tst.i++; st.textContent='Signal '+tst.i+' / 6 — с какой стороны вы услышали?'; play(tst.cur,700); lamp(null); ans(true); }
     w.querySelector('.a10-test').addEventListener('click',function(){ if(!AC) return; tst={i:0,ok:0,cur:0}; next(); });
@@ -829,13 +829,13 @@ code{color:var(--accent)}
     var DIST={10:-26,30:-32,100:-42}, NOISE=-70, sc='dars', CH=[];
     function mk(){ CH = sc==='dars' ? [
         {id:'mic',nm:'Микрофон',sub:'nutq',mic:true,dist:100,boost:0,f:0,mute:false},
-        {id:'mus',nm:'Fon musiqasi',sub:'pleyer',src:-8,f:0,mute:false},
+        {id:'mus',nm:'Фоновая музыка',sub:'pleyer',src:-8,f:0,mute:false},
         {id:'sys',nm:'Системные звуки',sub:'bildirishnomalar',src:-4,f:0,mute:false},
         {id:'mst',nm:'Master',sub:'общий выход',master:true,f:0}]
       : [
         {id:'m1',nm:'Микрофон 1',sub:'boshlovchi',mic:true,dist:30,boost:0,f:0,mute:false},
         {id:'m2',nm:'Микрофон 2',sub:'mehmon',mic:true,dist:100,boost:0,f:0,mute:false},
-        {id:'mus',nm:'Fon musiqasi',sub:'intro/fon',src:-6,f:0,mute:false},
+        {id:'mus',nm:'Фоновая музыка',sub:'intro/fon',src:-6,f:0,mute:false},
         {id:'sys',nm:'Системные звуки',sub:'bildirishnomalar',src:-4,f:0,mute:false},
         {id:'mst',nm:'Master',sub:'общий выход',master:true,f:0}];
       var box=w.querySelector('.a10-chs'); box.innerHTML='';
@@ -855,7 +855,7 @@ code{color:var(--accent)}
     function fmt(v){ return v===-Infinity?'−∞':(v>0?'+':'')+v.toFixed(1); }
     function pos(db){ return Math.max(0,Math.min(100,(db+60)/60*100)); }
     function upd(){ CH.forEach(function(c){ var p=c.master?master():peak(c); c.el.querySelector('.a10-fv').textContent=(c.f>0?'+':'')+c.f+' dB'; c.el.querySelector('b').style.left=pos(p)+'%';
-        c.el.querySelector('.a10-pk').textContent='Номинальный пик: '+fmt(p)+' dBFS'+(p>0?'  KLIPPING!':'');
+        c.el.querySelector('.a10-pk').textContent='Номинальный пик: '+fmt(p)+' dBFS'+(p>0?'  КЛИППИНГ!':'');
         c.el.querySelector('.a10-sn').textContent=c.mic?('SNR: '+(DIST[c.dist]-NOISE)+' дБ · шум: '+fmt(NOISE+c.boost+c.f)+' dBFS'):''; c.nom=p; });
       crit(false); }
     function get(id){ for(var i=0;i<CH.length;i++) if(CH[i].id===id) return CH[i]; }
@@ -903,7 +903,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Попробуйте на своём компьютере"><script type="application/json">
   [{"t":"Монитор, подключённый по HDMI","task":"<p>Подключите компьютер по HDMI к монитору без динамиков. Откройте список Параметры → Система → Звук → Вывод.</p>","predict":{"q":"Что появится в списке?","o":["Новое устройство вывода с названием монитора","Ничего не изменится","Список микрофонов исчезнет","Только Bluetooth-устройства"],"a":0},"result":"Обычно появляется новое устройство с названием монитора (или «Digital Audio (HDMI)»), и иногда Windows сама делает его устройством по умолчанию.","why":"HDMI передаёт и звук. Если у монитора нет динамиков, звук будто «пропадает» — нужно заново выбрать выход.","more":"Подключите наушники к выходу 3,5 мм монитора и послушайте звук, пришедший по HDMI."},
    {"t":"Boost +30 dB","task":"<p>В свойствах микрофона выставьте Microphone Boost на максимум и запишите 10 секунд в тихой комнате.</p>","predict":{"q":"Что слышно на записи?","o":["Заметный фоновый шум (шипение)","Полная тишина","Голос ускоряется","Эхо исчезает"],"a":0},"result":"Даже в тишине слышны шипение, вентилятор компьютера и комнатные шумы.","why":"Boost вместе с сигналом усиливает и собственный шум микрофона и усилителя.","more":"Верните Boost на 0 или +10 дБ, приблизьте микрофон и сравните."},
-   {"t":"Klipping","task":"<p>В Audacity выставьте входной уровень на максимум и громко говорите в микрофон.</p>","predict":{"q":"Как выглядит форма волны?","o":["Пики плоско «срезаны», Audacity может отметить их красным","Очень тонкая линия","Ничего не записывается","Волна становится вдвое длиннее"],"a":0},"result":"Волна «прилипает» к верхней и нижней границе; если включить View → Show Clipping, срезанные участки видны красными линиями.","why":"Значение выше 0 dBFS в цифровом формате записать нельзя — пики срезаются.","more":"Понизьте уровень, запишите заново и добейтесь, чтобы пик был примерно −12…−6 dBFS."},
+   {"t":"Клиппинг","task":"<p>В Audacity выставьте входной уровень на максимум и громко говорите в микрофон.</p>","predict":{"q":"Как выглядит форма волны?","o":["Пики плоско «срезаны», Audacity может отметить их красным","Очень тонкая линия","Ничего не записывается","Волна становится вдвое длиннее"],"a":0},"result":"Волна «прилипает» к верхней и нижней границе; если включить View → Show Clipping, срезанные участки видны красными линиями.","why":"Значение выше 0 dBFS в цифровом формате записать нельзя — пики срезаются.","more":"Понизьте уровень, запишите заново и добейтесь, чтобы пик был примерно −12…−6 dBFS."},
    {"t":"Гарнитура и TRRS","task":"<p>Подключите компьютерную гарнитуру с двумя отдельными джеками (зелёным и розовым) к единственному комбинированному гнезду 3,5 мм ноутбука только зелёным джеком.</p>","predict":{"q":"Что работает?","o":["Наушники работают, микрофон гарнитуры — нет","Работают оба","Ничего не работает","Работает только микрофон"],"a":0},"result":"Звук слышен, но микрофон не подключён.","why":"В гнезде TRRS микрофон идёт по четвёртому контакту. Чтобы объединить два джека в один TRRS, нужен переходник-«сплиттер».","more":"Обратный случай: если подключить TRRS-гарнитуру только в зелёное (TRS) гнездо компьютера, микрофон работать не будет."}]
   </script></div>
 </section>
@@ -1260,7 +1260,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -656,9 +656,9 @@ code{color:var(--accent)}
   [
    {"t":"Input device","d":"A device that converts information from the outside world (a press, motion, sound, light) into a digital signal a computer can process."},
    {"t":"Output device","d":"A device that converts digital data into a form a human can perceive (an image, text, sound, vibration, an object)."},
-   {"t":"Rezistiv sensor","d":"A touch panel in which, when pressed, two conductive layers touch each other and the coordinates of the point are determined from the change in resistance (voltage)."},
+   {"t":"Resistive sensor","d":"A touch panel in which, when pressed, two conductive layers touch each other and the coordinates of the point are determined from the change in resistance (voltage)."},
    {"t":"Projected capacitive sensor (PCAP)","d":"A grid of transparent electrodes; when a finger comes near, the capacitance between the electrodes changes. The main technology in smartphones and tablets; supports multitouch."},
-   {"t":"Multitach (multi-touch)","d":"The ability of a screen to detect several touch points separately at the same time (zooming with two fingers, rotating)."},
+   {"t":"Multi-touch","d":"The ability of a screen to detect several touch points separately at the same time (zooming with two fingers, rotating)."},
    {"t":"Graphics tablet","d":"An input device for drawing and writing with a special pen; it detects the pen's position, pressure and tilt."},
    {"t":"Pixel density (PPI)","d":"The number of pixels per inch of the screen. The higher it is, the smoother the image and the less visible the pixels."},
    {"t":"OLED","d":"An organic light-emitting diode display in which every subpixel emits light itself: there is no backlight, and black is true black."},
@@ -805,7 +805,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="Predict, then check in the simulator"><script type="application/json">
   [{"t":"Self capacitance, two fingers on a diagonal","task":"<p>In the «Self capacitance» mode, place one finger at the top left and the other at the bottom right corner.</p>","predict":{"q":"How many candidate points does the controller see?","o":["2","3","4","8"],"a":2},"result":"4: 2 real + 2 «ghosts».","why":"2 rows × 2 columns = 4 intersections. With only row and column signals, it is unknown which pair is real."},
-   {"t":"The same situation, mutual mode","task":"<p>Now switch to the «Mutual capacitance» mode.</p>","predict":{"q":"Natija?","o":["Another 4 points","Exactly 2 points","A single point","Nothing"],"a":1},"result":"Exactly 2 points.","why":"Every intersection is measured separately — capacitance changes only under the fingers, so there are no «ghosts»."}]
+   {"t":"The same situation, mutual mode","task":"<p>Now switch to the «Mutual capacitance» mode.</p>","predict":{"q":"Result?","o":["Another 4 points","Exactly 2 points","A single point","Nothing"],"a":1},"result":"Exactly 2 points.","why":"Every intersection is measured separately — capacitance changes only under the fingers, so there are no «ghosts»."}]
   </script></div>
 
   <h3>Graphics tablet</h3>
@@ -987,7 +987,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Specialist's view</span><p>When choosing a new interface, look not at how «exciting» it is but at <b>the task, the user and the environment</b>: voice control works badly in a noisy workshop; a capacitive screen is no good for a worker in gloves; a biometric system that handles personal data must meet protection requirements (Lecture 14).</p></div>
 
   <div class="w-match" data-title="Situation and the most suitable technology"><script type="application/json">
-  [["A surgeon with busy hands flipping through images","Voice or touchless gesture"],["A user with limited hand movement controlling a computer","Eye tracking"],["Frequently changing price tags on a shop shelf","Electronic ink (e-ink)"],["Silently notifying that a message arrived on a smartphone","Haptics (vibration)"],["Training of future pilots","VR trenajyor"],["An industrial panel used in winter with gloves","Resistive touchscreen"]]
+  [["A surgeon with busy hands flipping through images","Voice or touchless gesture"],["A user with limited hand movement controlling a computer","Eye tracking"],["Frequently changing price tags on a shop shelf","Electronic ink (e-ink)"],["Silently notifying that a message arrived on a smartphone","Haptics (vibration)"],["Training of future pilots","VR simulator"],["An industrial panel used in winter with gloves","Resistive touchscreen"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 4.3"><script type="application/json">
@@ -1025,7 +1025,7 @@ code{color:var(--accent)}
     <div><span class="e">:ik-hujjat:</span><b>Print shop</b>If the designer does not convert the file to CMYK, the printed colours turn dull.</div>
   </div>
   <div class="w-order" data-title="The light path in an LCD" data-desc="Arrange the layers the light passes through from the LED backlight to your eye."><script type="application/json">
-  ["LED backlight","Rear polarizer","Liquid crystal layer","Color filters (R, G, B)","Old qutblagich","The user's eye"]
+  ["LED backlight","Rear polarizer","Liquid crystal layer","Color filters (R, G, B)","Front polarizer","The user's eye"]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"The self-capacitance method gives «ghost» points with two fingers.","a":true,"e":"Because there are only row and column signals, 4 candidates appear."},
@@ -1040,9 +1040,9 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
   [{"q":"What is the main function of an input device?","o":["Converting a physical quantity into a digital signal","Converting digital data into ink","Storing data for a long time","Supplying the computer with electricity"],"a":0,"e":"Analog-to-digital conversion."},
-   {"q":"Which main technology provides multitouch in smartphones?","o":["Projected capacitive (mutual capacitance)","Rezistiv","Surface acoustic wave","Magnetic tape"],"a":0,"e":"Every intersection is measured separately — several fingers are told apart exactly."},
-   {"q":"Which touchscreen works easily with gloves on?","o":["Rezistiv","Ordinary capacitive","OLED only","Hech biri"],"a":0,"e":"A resistive screen responds to pressure."},
-   {"q":"Which statement about an EMR graphics tablet pen is correct?","o":["It takes energy from the tablet's field and can work without a battery","It works only via Bluetooth","Its position is detected only when it touches the screen","Bosimni sezmaydi"],"a":0,"e":"The resonant circuit in the pen responds to the tablet's field."},
+   {"q":"Which main technology provides multitouch in smartphones?","o":["Projected capacitive (mutual capacitance)","Resistive","Surface acoustic wave","Magnetic tape"],"a":0,"e":"Every intersection is measured separately — several fingers are told apart exactly."},
+   {"q":"Which touchscreen works easily with gloves on?","o":["Resistive","Ordinary capacitive","OLED only","None of them"],"a":0,"e":"A resistive screen responds to pressure."},
+   {"q":"Which statement about an EMR graphics tablet pen is correct?","o":["It takes energy from the tablet's field and can work without a battery","It works only via Bluetooth","Its position is detected only when it touches the screen","Does not sense pressure"],"a":0,"e":"The resonant circuit in the pen responds to the tablet's field."},
    {"q":"On which display is black «true black» because the pixel is switched off?","o":["OLED","LCD (LED backlit)","QLED","Mini-LED"],"a":0,"e":"An OLED has no backlight — when a pixel is off, there is no light either."},
    {"q":"A 24″ monitor, 1920×1080. About what is the PPI?","o":["≈92","≈141","≈220","≈46"],"a":0,"e":"√(1920² + 1080²) ≈ 2203 ÷ 24 ≈ 92."},
    {"q":"In which colour model does a monitor work?","o":["RGB is additive","CMYK — subtractive","Black and white only","HSL — the print-shop model"],"a":0,"e":"The screen emits light: R + G + B = white."},
@@ -1299,7 +1299,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

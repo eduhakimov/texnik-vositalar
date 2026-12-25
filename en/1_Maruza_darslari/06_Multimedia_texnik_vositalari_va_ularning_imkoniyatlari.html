@@ -652,9 +652,9 @@ code{color:var(--accent)}
   [
    {"t":"Multimedia","d":"Text, image, audio, video and animation presented together in one information product, often interactively."},
    {"t":"Interactivity","d":"The user's ability to «talk» to the content: pressing buttons, choosing, skipping, answering."},
-   {"t":"Media komponent","d":"A part of a multimedia product: text, graphics (image), audio, video or animation."},
+   {"t":"Media component","d":"A part of a multimedia product: text, graphics (image), audio, video or animation."},
    {"t":"Codec","d":"An algorithm that compresses (encodes) audio or video and decodes it back (coder–decoder): H.264, AAC, MP3, Opus and others."},
-   {"t":"Konteyner (container)","d":"A format that places video, audio and subtitle streams into a single file: MP4, MKV, MOV, WebM."},
+   {"t":"Container","d":"A format that places video, audio and subtitle streams into a single file: MP4, MKV, MOV, WebM."},
    {"t":"Frame","d":"A separate still picture that makes up a video or animation."},
    {"t":"fps (frames per second)","d":"The number of frames shown in one second. Cinema is usually 24 fps; video and games use 30, 60 and more."},
    {"t":"Rendering","d":"The process of calculating a finished image or video file from an edited project (layers, effects, a 3D scene)."},
@@ -773,7 +773,7 @@ code{color:var(--accent)}
       var mx=Math.max(raw,comp);
       bars.innerHTML='<div class="m06-bar"><span>Xom (siqilmagan)</span><div class="m06-tr"><div class="m06-fill" style="width:'+(raw/mx*100)+'%;background:var(--accent-2)"></div></div></div>'+
         '<div class="m06-bar"><span>Compressed</span><div class="m06-tr"><div class="m06-fill" style="width:'+Math.max(1,comp/mx*100)+'%;background:var(--accent)"></div></div></div>';
-      out.textContent=info+'\nXom hajm:      '+fmt(raw)+'\nCompressed:      '+fmt(comp)+'  ('+cl+')\nCompression ratio ≈ '+(raw/comp).toFixed(0)+' marta';
+      out.textContent=info+'\nXom hajm:      '+fmt(raw)+'\nCompressed:      '+fmt(comp)+'  ('+cl+')\nCompression ratio ≈ '+(raw/comp).toFixed(0)+' times';
     }
     function tab(t){cur=t;w.querySelectorAll('.m06-tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t);});f.innerHTML=F[t];f.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});calc();}
     w.querySelectorAll('.m06-tabs button').forEach(function(b){b.addEventListener('click',function(){tab(b.getAttribute('data-t'));});});
@@ -952,10 +952,10 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m06-kit'); if(!w) return;
-    var I={mic:'USB microphone',xlr:'XLR microphone + audio interface',nau:'Yopiq naushnik',cam:'Webcam (1080p)',kam:'Camcorder or mirrorless camera',led:'Light (LED panel / ring)',gim:'Stabilizator (gimbal)',pet:'Lavalier microphone',tab:'Graphics tablet',cap:'Video capture card',obs:'Screen recording / streaming program (OBS)',aud:'Audio editor (Audacity)',vid:'Video editor (Shotcut, CapCut)',gpu:'Powerful graphics card (GPU)',ble:'3D software (Blender)',pro:'Projector',kol:'Large speakers (concert)',prn:'Laser printer'};
+    var I={mic:'USB microphone',xlr:'XLR microphone + audio interface',nau:'Closed-back headphones',cam:'Webcam (1080p)',kam:'Camcorder or mirrorless camera',led:'Light (LED panel / ring)',gim:'Gimbal',pet:'Lavalier microphone',tab:'Graphics tablet',cap:'Video capture card',obs:'Screen recording / streaming program (OBS)',aud:'Audio editor (Audacity)',vid:'Video editor (Shotcut, CapCut)',gpu:'Powerful graphics card (GPU)',ble:'3D software (Blender)',pro:'Projector',kol:'Large speakers (concert)',prn:'Laser printer'};
     var S={
-      pod:{n:'Podkast',t:'<b>Order:</b> the student council wants to record a weekly audio podcast: two people talk, the recording is cleaned up and posted to a Telegram channel.',need:['nau','aud'],any:[['mic','xlr']],bad:['pro','kol','prn','ble','gim','tab']},
-      dars:{n:'Video-dars',t:'<b>Order:</b> a teacher wants to record a video lesson showing a program on the computer screen, while also appearing in a corner.',need:['obs','vid'],any:[['cam','kam'],['mic','pet','xlr']],bad:['kol','prn','gim','pro']},
+      pod:{n:'Podcast',t:'<b>Order:</b> the student council wants to record a weekly audio podcast: two people talk, the recording is cleaned up and posted to a Telegram channel.',need:['nau','aud'],any:[['mic','xlr']],bad:['pro','kol','prn','ble','gim','tab']},
+      dars:{n:'Video lesson',t:'<b>Order:</b> a teacher wants to record a video lesson showing a program on the computer screen, while also appearing in a corner.',need:['obs','vid'],any:[['cam','kam'],['mic','pet','xlr']],bad:['kol','prn','gim','pro']},
       stream:{n:'Game streaming',t:'<b>Order:</b> an esports club wants to broadcast a game from a game console live, with the commentator\'s face and voice.',need:['cap','obs','nau'],any:[['cam','kam'],['mic','xlr']],bad:['prn','kol','tab','pro']},
       anim:{n:'Animated clip',t:'<b>Order:</b> a startup needs a 30-second 3D animated advertising clip for its app, with sound.',need:['ble','gpu','vid'],any:[['mic','xlr']],bad:['cap','prn','gim','kol']}
     };
@@ -972,7 +972,7 @@ code{color:var(--accent)}
       s.need.forEach(function(k){var d=box.querySelector('[data-k="'+k+'"]');if(ch[k]){ok++;d.classList.add('ok');}else{miss.push(I[k]);d.classList.add('miss');}});
       s.any.forEach(function(g){var hit=g.filter(function(k){return ch[k];});if(hit.length){ok++;hit.forEach(function(k){box.querySelector('[data-k="'+k+'"]').classList.add('ok');});}else{miss.push(g.map(function(k){return I[k];}).join(' yoki '));g.forEach(function(k){box.querySelector('[data-k="'+k+'"]').classList.add('miss');});}});
       s.bad.forEach(function(k){if(ch[k]){bad.push(I[k]);box.querySelector('[data-k="'+k+'"]').classList.add('no');}});
-      var h='<b>Natija: '+ok+' / '+tot+' zarur pozitsiya</b>';
+      var h='<b>Result: '+ok+' / '+tot+' position needed</b>';
       if(miss.length) h+='<br>:ik-ogoh: Yetishmaydi: '+miss.join('; ')+'.';
       if(bad.length) h+='<br>:ik-xato: Unnecessary for this order (money is wasted): '+bad.join('; ')+'.';
       if(!miss.length&&!bad.length) h+='<br>:ik-ok: Excellent! The kit is complete with no extra costs. The other unmarked “neutral” items (lighting, stabilizer, etc.) improve quality but are not required.';
@@ -1289,7 +1289,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

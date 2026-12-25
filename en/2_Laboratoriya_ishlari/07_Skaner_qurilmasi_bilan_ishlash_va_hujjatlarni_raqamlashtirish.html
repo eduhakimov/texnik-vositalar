@@ -934,7 +934,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
   [{"t":"DPI twice as high","task":"<p>An A4 document as a 300 dpi color BMP is <b>26.1 MB</b>. What if the same document is scanned at 600 dpi?</p>","predict":{"q":"About how big will it be?","o":["≈ 52 MB","≈ 104 MB","≈ 26 MB","≈ 39 MB"],"a":1},"result":"≈ 104,4 MB","why":"Both width and height get twice the pixels: 2 × 2 = 4 times.","more":"So “600 dpi just in case” means 4 times more space and time."},
    {"t":"Black-and-white JPEG","task":"<p>A student chose <b>Black and white</b> mode and <b>JPEG</b> format in Windows Scan.</p>","predict":{"q":"What happens?","o":["The smallest file results","The picture is saved as a grayscale JPEG, or the program offers another format","The scanner does not work","The file will be in color"],"a":1},"result":"JPEG has no 1-bit mode","why":"JPEG can store only grayscale and color images. For a black-and-white document PDF, TIFF or PNG is better.","more":"As a result the file is bigger than expected and compression “noise” appears around lines."},
-   {"t":"OCR and low resolution","task":"<p>A book page was scanned at 75 dpi and OCR was run.</p>","predict":{"q":"What will the result be?","o":["Mukammal matn","Many errors: letters are recognized wrongly","OCR makes the picture color","The file comes out empty"],"a":1},"result":"Many errors","why":"Too few pixels fall on each letter; the recognition program confuses “e” with “c” and “rn” with “m”.","more":"The usual recommendation for OCR is 300 dpi."},
+   {"t":"OCR and low resolution","task":"<p>A book page was scanned at 75 dpi and OCR was run.</p>","predict":{"q":"What will the result be?","o":["Perfect text","Many errors: letters are recognized wrongly","OCR makes the picture color","The file comes out empty"],"a":1},"result":"Many errors","why":"Too few pixels fall on each letter; the recognition program confuses “e” with “c” and “rn” with “m”.","more":"The usual recommendation for OCR is 300 dpi."},
    {"t":"Skewed sheet","task":"<p>A document was scanned lying 5° skewed on the glass. <b>Deskew</b> was pressed in NAPS2.</p>","predict":{"q":"What does Deskew do?","o":["Straightens the page by rotating it","Removes the color","Increases the DPI","Deletes the blank page"],"a":0},"result":"The skew is corrected automatically","why":"The program finds the direction of the text lines and rotates the page back by that angle.","more":"A correctly placed sheet is still better: rotation blurs the image slightly."}]
   </script></div>
 
@@ -963,9 +963,9 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="2. Windows tools" data-desc="Questions about the menus and settings of scanning tools."><script type="application/json">
   [{"q":"Which item do you change to use the scanner via the ADF in the Windows Scan app?","o":["Source → Feeder","File type → PDF","Color mode → Color","Save file to"],"a":0,"e":"Source: Flatbed — the glass, Feeder — the automatic feeder."},
    {"q":"How do you quickly launch Windows Fax and Scan?","o":["Win+R → wfs","Win+R → msinfo32","Win+R → dxdiag","Win+R → ncpa.cpl"],"a":0,"e":"wfs — Windows Fax and Scan. To scan, choose the Scan mode at the bottom."},
-   {"q":"Where does Windows Scan save scans by default?","o":["To the Pictures\\Scans folder","Ish stoliga","C:\\Windows ga","To Downloads\\Temp"],"a":0,"e":"You can change the folder under “Save file to”."},
-   {"q":"Which section of Device Manager is the scanner in?","o":["Imaging devices","Displey adapterlari","Tarmoq adapterlari","Disk drives"],"a":0,"e":"Some MFPs also have separate entries under “Printers” or “Software devices”."},
-   {"q":"Which tool suits creating a multi-page searchable PDF?","o":["NAPS2 (with OCR enabled)","Windows Fax and Scan","Paint","Bloknot"],"a":0,"e":"Windows Fax and Scan saves each page as a separate image; NAPS2 combines them into one PDF and runs OCR."}]
+   {"q":"Where does Windows Scan save scans by default?","o":["To the Pictures\\Scans folder","On the desktop","C:\\Windows ga","To Downloads\\Temp"],"a":0,"e":"You can change the folder under “Save file to”."},
+   {"q":"Which section of Device Manager is the scanner in?","o":["Imaging devices","Display adapters","Network adapters","Disk drives"],"a":0,"e":"Some MFPs also have separate entries under “Printers” or “Software devices”."},
+   {"q":"Which tool suits creating a multi-page searchable PDF?","o":["NAPS2 (with OCR enabled)","Windows Fax and Scan","Paint","Notepad"],"a":0,"e":"Windows Fax and Scan saves each page as a separate image; NAPS2 combines them into one PDF and runs OCR."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Size of a scan file" data-desc="Four lines: original width (mm), height (mm), DPI, colour depth (bits: 1, 8 or 24). Make the pixel dimensions integers with round() and print «Piksel: WxH», then print the uncompressed size (1 MB = 10⁶ bytes) to one decimal place as «Hajm: X MB»." data-stdin="210\n297\n300\n24">
@@ -976,7 +976,7 @@ dpi = int(input())
 bit = int(input())
 # 1 dyuym = 25.4 mm
   </script>
-  <script type="application/json" class="testlar">[{"in":"210\n297\n300\n24","out":"Piksel: 2480x3508\nHajm: 26.1 MB","nom":"A4 rangli"},{"in":"210\n297\n300\n1","out":"Piksel: 2480x3508\nHajm: 1.1 MB","nom":"A4 qora-oq"},{"in":"100\n150\n600\n24","out":"Piksel: 2362x3543\nHajm: 25.1 MB","nom":"foto 600 dpi"},{"in":"85.6\n54\n300\n24","out":"Piksel: 1011x638\nHajm: 1.9 MB","nom":"ID karta"},{"in":"148\n210\n200\n8","out":"Piksel: 1165x1654\nHajm: 1.9 MB","nom":"A5 kulrang"}]</script>
+  <script type="application/json" class="testlar">[{"in":"210\n297\n300\n24","out":"Piksel: 2480x3508\nHajm: 26.1 MB","nom":"A4 colour"},{"in":"210\n297\n300\n1","out":"Piksel: 2480x3508\nHajm: 1.1 MB","nom":"A4 black and white"},{"in":"100\n150\n600\n24","out":"Piksel: 2362x3543\nHajm: 25.1 MB","nom":"photo at 600 dpi"},{"in":"85.6\n54\n300\n24","out":"Piksel: 1011x638\nHajm: 1.9 MB","nom":"ID card"},{"in":"148\n210\n200\n8","out":"Piksel: 1165x1654\nHajm: 1.9 MB","nom":"A5 grayscale"}]</script>
   <script type="text/plain" class="yechim">
 w_mm = float(input())
 h_mm = float(input())
@@ -995,7 +995,7 @@ orig = float(input())
 nusxa = float(input())
 pdpi = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n20\n300","out":"Kerak: 600 dpi\nTanlang: 600 dpi","nom":"2 baravar"},{"in":"10\n10\n300","out":"Kerak: 300 dpi\nTanlang: 300 dpi","nom":"1:1"},{"in":"15\n15\n150","out":"Kerak: 150 dpi\nTanlang: 150 dpi"},{"in":"9\n45\n300","out":"Kerak: 1500 dpi\nOptik ruxsat yetmaydi","nom":"5 baravar"},{"in":"3.6\n36\n300","out":"Kerak: 3000 dpi\nOptik ruxsat yetmaydi","nom":"slayd → plakat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n20\n300","out":"Kerak: 600 dpi\nTanlang: 600 dpi","nom":"2 times"},{"in":"10\n10\n300","out":"Kerak: 300 dpi\nTanlang: 300 dpi","nom":"1:1"},{"in":"15\n15\n150","out":"Kerak: 150 dpi\nTanlang: 150 dpi"},{"in":"9\n45\n300","out":"Kerak: 1500 dpi\nOptik ruxsat yetmaydi","nom":"5 times"},{"in":"3.6\n36\n300","out":"Kerak: 3000 dpi\nOptik ruxsat yetmaydi","nom":"slide → poster"}]</script>
   <script type="text/plain" class="yechim">
 import math
 orig = float(input())
@@ -1025,7 +1025,7 @@ else:
   <div class="w-trials" data-title="7. Fault diagnosis" data-desc="Find the cause from the symptom."><script type="application/json">
   [{"t":"A vertical line on every scan","task":"<p>On a flatbed scanner every scan has a thin vertical line in the same place.</p>","predict":{"q":"Most likely cause?","o":["A spot or dust on the glass or sensor window","DPI is too high","Wrong format","The USB cable is long"],"a":0},"result":"A spot or dust on the glass","why":"As the carriage moves, the sensor “draws” a spot at one point along the whole length. This is especially common in ADF scanners, which have a narrow glass strip.","more":"Wipe the glass with a dry soft cloth."},
    {"t":"The scanner is not in the list","task":"<p>The MFP prints, but Windows Scan says “No scanners were detected”.</p>","predict":{"q":"What should be checked first?","o":["Whether the driver / full software package for the scanner part is installed","Monitor cable","Keyboard language","Screen resolution"],"a":0,"e":""},"result":"Scanner driver","why":"On many MFPs Windows automatically installs only the printer driver; the scanner part needs the manufacturer's full package.","more":"Working with drivers is covered in Lab work 17."},
-   {"t":"ADF tiqildi","task":"<p>The ADF stopped at the second sheet and reported “Paper jam”.</p>","predict":{"q":"Most likely cause?","o":["The sheets are stapled or crumpled","DPI past","PDF format","Grayscale mode"],"a":0},"result":"The sheets were not prepared","why":"Staples, paper clips, stuck or bent sheets jam the feed rollers.","more":"Fan the sheets apart before loading the stack and even out the edges."}]
+   {"t":"ADF jammed","task":"<p>The ADF stopped at the second sheet and reported “Paper jam”.</p>","predict":{"q":"Most likely cause?","o":["The sheets are stapled or crumpled","Low DPI","PDF format","Grayscale mode"],"a":0},"result":"The sheets were not prepared","why":"Staples, paper clips, stuck or bent sheets jam the feed rollers.","more":"Fan the sheets apart before loading the stack and even out the edges."}]
   </script></div>
 </section>
 
@@ -1113,7 +1113,7 @@ else:
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"About what pixel size does an A4 sheet scanned at 200 dpi have?","o":["1654 × 2339","2480 × 3508","827 × 1169","3307 × 4677"],"a":0,"e":"210 ÷ 25,4 × 200 ≈ 1654; 297 ÷ 25,4 × 200 ≈ 2339."},
    {"q":"Which setting is best for OCR of text?","o":["300 dpi, grayscale, PDF","75 dpi, color, JPEG","1200 dpi, color, BMP","150 dpi, black and white, GIF"],"a":0,"e":"300 dpi is the balance between recognition accuracy and size."},
-   {"q":"The same document in grayscale (8-bit) mode is 8.7 MB (uncompressed). How much will it be in color mode?","o":["≈ 26,1 MB","≈ 17,4 MB","≈ 8,7 MB","≈ 69,6 MB"],"a":0,"e":"24 ÷ 8 = 3 baravar."},
+   {"q":"The same document in grayscale (8-bit) mode is 8.7 MB (uncompressed). How much will it be in color mode?","o":["≈ 26,1 MB","≈ 17,4 MB","≈ 8,7 MB","≈ 69,6 MB"],"a":0,"e":"24 ÷ 8 = 3 times."},
    {"q":"A scanner says “optical resolution 1200 dpi, interpolation 9600 dpi”. Which of them is the real resolution?","o":["1200 dpi","9600 dpi","10 800 dpi","Both of them"],"a":0,"e":"Interpolation adds no new detail."},
    {"q":"In duplex mode 10 sheets were scanned, and the back side of 3 of them is blank. How many useful pages remain in the PDF?","o":["17","20","10","13"],"a":0,"e":"10 × 2 = 20 pages, 3 blank pages are deleted — 17."}]
   </script></div>
@@ -1368,7 +1368,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -865,20 +865,20 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
     ];
     var PR={
       ofis:{n:'Офис и учёба',min:{cpu:0,ram:0,disk:0,gpu:0,scr:0},rec:{cpu:1,ram:1,disk:1,gpu:0,scr:1}},
-      dev:{n:'Dasturlash',min:{cpu:1,ram:1,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:2,disk:2,gpu:0,scr:1}},
+      dev:{n:'Программирование',min:{cpu:1,ram:1,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:2,disk:2,gpu:0,scr:1}},
       foto:{n:'Фото и графический дизайн',min:{cpu:1,ram:2,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:3,disk:2,gpu:1,scr:2}},
       video:{n:'Монтаж 4K-видео',min:{cpu:2,ram:2,disk:2,gpu:1,scr:1},rec:{cpu:3,ram:3,disk:2,gpu:2,scr:2}},
       d3:{n:'3D-графика и игры',min:{cpu:2,ram:2,disk:1,gpu:2,scr:1},rec:{cpu:3,ram:2,disk:2,gpu:3,scr:2}}
     };
     var T=[
-      {n:'1-buyurtma',p:'dev',start:{cpu:2,ram:1,disk:0,gpu:0,scr:1},max:2,b:'Студент курса программирования: «Когда открыты Android Studio и браузер, компьютер зависает». Доведите конфигурацию до рекомендуемого уровня, изменив не более 2 компонентов.'},
-      {n:'2-buyurtma',p:'ofis',start:{cpu:1,ram:0,disk:0,gpu:0,scr:0},max:3,b:'Секретарь деканата: документы, Excel, видеозвонки. Старый компьютер. Нужен как минимум уровень «рекомендуемый», но не тратьте лишнего: измените не более 3 компонентов и повышайте каждый только до нужного уровня.',exact:true},
-      {n:'3-buyurtma',p:'video',start:{cpu:3,ram:2,disk:2,gpu:0,scr:1},max:3,b:'Мультимедийная студия: монтаж роликов 4K. Процессор мощный, но монтаж идёт медленно. Измените не более 3 компонентов.'}
+      {n:'Заказ 1',p:'dev',start:{cpu:2,ram:1,disk:0,gpu:0,scr:1},max:2,b:'Студент курса программирования: «Когда открыты Android Studio и браузер, компьютер зависает». Доведите конфигурацию до рекомендуемого уровня, изменив не более 2 компонентов.'},
+      {n:'Заказ 2',p:'ofis',start:{cpu:1,ram:0,disk:0,gpu:0,scr:0},max:3,b:'Секретарь деканата: документы, Excel, видеозвонки. Старый компьютер. Нужен как минимум уровень «рекомендуемый», но не тратьте лишнего: измените не более 3 компонентов и повышайте каждый только до нужного уровня.',exact:true},
+      {n:'Заказ 3',p:'video',start:{cpu:3,ram:2,disk:2,gpu:0,scr:1},max:3,b:'Мультимедийная студия: монтаж роликов 4K. Процессор мощный, но монтаж идёт медленно. Измените не более 3 компонентов.'}
     ];
     var cur=0, solved=[false,false,false], cfg={}, prof='dev';
     var f=w.querySelector('.a02-f'), bars=w.querySelector('.a02-bars'), verd=w.querySelector('.a02-verd'), res=w.querySelector('.a02-res'), tb=w.querySelector('.a02-tasks');
     var ps=document.createElement('select'); Object.keys(PR).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=PR[k].n; ps.appendChild(o); });
-    var pl=document.createElement('label'); pl.textContent='Profil'; f.appendChild(pl); f.appendChild(ps);
+    var pl=document.createElement('label'); pl.textContent='Профиль'; f.appendChild(pl); f.appendChild(ps);
     K.forEach(function(c){ var l=document.createElement('label'); l.textContent=c.n; var s=document.createElement('select'); s.setAttribute('data-k',c.k);
       c.o.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t; s.appendChild(o); }); f.appendChild(l); f.appendChild(s);
       s.addEventListener('change',function(){ cfg[c.k]=+s.value; draw(); }); });
@@ -890,7 +890,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
       K.forEach(function(c){ var L=level(c.k), d=document.createElement('div'), mx=c.o.length-1;
         d.innerHTML='<b>'+c.n+':</b> '+c.o[cfg[c.k]]+' — <span style="color:'+LC[L]+';font-weight:700">'+LN[L]+'</span><div class="a02-bar2"><span style="width:'+Math.round((cfg[c.k]+1)/(mx+1)*100)+'%;background:'+LC[L]+'"></span></div>';
         bars.appendChild(d); if(L<worst){ worst=L; wk=c.n; } });
-      verd.innerHTML=worst>=2?':ik-ok: Konfiguratsiya «'+PR[prof].n+'».':':ik-ogoh: Tor joy: <b>'+wk+'</b> ('+LN[worst]+'). Начните обновление с него.';
+      verd.innerHTML=worst>=2?':ik-ok: Конфигурация «'+PR[prof].n+'».':':ik-ogoh: Tor joy: <b>'+wk+'</b> ('+LN[worst]+'). Начните обновление с него.';
     }
     function load(i){ cur=i; var t=T[i]; prof=t.p; ps.value=t.p; ps.disabled=true; cfg=JSON.parse(JSON.stringify(t.start));
       K.forEach(function(c){ f.querySelector('[data-k="'+c.k+'"]').value=cfg[c.k]; });
@@ -922,7 +922,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   [{"t":"8 ГБ «видеопамяти»?","task":"<p>dxdiag: Display Memory 8,0 ГБ, Dedicated Memory 128 МБ, Shared Memory 7,9 ГБ.</p>","predict":{"q":"Что это за видеоадаптер?","o":["Мощная дискретная карта на 8 ГБ","Встроенная (integrated) графика, использующая ОЗУ","Видеокарты нет","Две видеокарты"],"a":1},"result":"Встроенная графика","why":"Выделенной памяти очень мало, почти всё — «Shared», то есть берётся из оперативной памяти.","more":"У дискретной карты Dedicated Memory — несколько ГБ (например, 3,9 ГБ)."},
    {"t":"Переход на Windows 11","task":"<p>msinfo32: BIOS Mode — Legacy, Secure Boot State — Unsupported. tpm.msc: «Compatible TPM cannot be found».</p>","predict":{"q":"Можно ли установить Windows 11 по официальным требованиям?","o":["Да, никаких проблем","С текущими настройками нет: нужны UEFI+Secure Boot и TPM 2.0","Только если добавить ОЗУ","Только если есть интернет"],"a":1},"result":"Пока нет","why":"Windows 11 требует UEFI, систему с поддержкой Secure Boot и TPM 2.0. Иногда они просто отключены в настройках UEFI.","more":"Менять настройки UEFI можно только с разрешения преподавателя."},
    {"t":"Зависающий ноутбук","task":"<p>Ноутбук: 4 ядра, 8 ГБ ОЗУ, HDD. Task Manager: CPU 22%, Memory 61%, Disk 100% (Active time).</p>","predict":{"q":"Какое одно обновление самое полезное?","o":["Замена процессора","Заменить HDD на SSD","Замена монитора","Добавление видеокарты"],"a":1},"result":"HDD → SSD","why":"Диск загружен на 100%, остальные ждут. В этом случае SSD ускорит работу системы в несколько раз.","more":"В ноутбуках процессор обычно припаян — его даже нельзя заменить."},
-   {"t":"План добавления ОЗУ","task":"<p>Task Manager → Memory: 8 ГБ, «Slots used: 2 of 2», форм-фактор SODIMM.</p>","predict":{"q":"Как получить 16 ГБ?","o":["Добавить ещё один модуль на 8 ГБ","Заменить два модуля на 2×8 ГБ","Только настройкой Windows","Imkonsiz"],"a":1},"result":"Заменить оба модуля (2×8 ГБ)","why":"Оба слота заняты (вероятно, 2×4 ГБ). Свободного слота нет — модули нужно заменить на модули большего объёма.","more":"Два одинаковых модуля работают в двухканальном (dual-channel) режиме — это тоже даёт прирост скорости."}]
+   {"t":"План добавления ОЗУ","task":"<p>Task Manager → Memory: 8 ГБ, «Slots used: 2 of 2», форм-фактор SODIMM.</p>","predict":{"q":"Как получить 16 ГБ?","o":["Добавить ещё один модуль на 8 ГБ","Заменить два модуля на 2×8 ГБ","Только настройкой Windows","Невозможно"],"a":1},"result":"Заменить оба модуля (2×8 ГБ)","why":"Оба слота заняты (вероятно, 2×4 ГБ). Свободного слота нет — модули нужно заменить на модули большего объёма.","more":"Два одинаковых модуля работают в двухканальном (dual-channel) режиме — это тоже даёт прирост скорости."}]
   </script></div>
 
   <h3>Форма отчёта</h3>
@@ -960,7 +960,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
 qator = input()
 # ikki nuqtadan keyingi qismni oling, «MB» ni olib tashlang
   </script>
-  <script type="application/json" class="testlar">[{"in":"Dedicated Memory: 4058 MB","out":"VRAM: 4.0 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 128 MB","out":"VRAM: 0.1 GB\nTur: o‘rnatilgan grafika"},{"in":"Dedicated Memory: 8031 MB","out":"VRAM: 7.8 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 1024 MB","out":"VRAM: 1.0 GB\nTur: diskret videokarta","nom":"chegara 1 GB"},{"in":"Dedicated Memory:   512 MB","out":"VRAM: 0.5 GB\nTur: o‘rnatilgan grafika","nom":"ortiqcha bo‘sh joylar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Dedicated Memory: 4058 MB","out":"VRAM: 4.0 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 128 MB","out":"VRAM: 0.1 GB\nTur: o‘rnatilgan grafika"},{"in":"Dedicated Memory: 8031 MB","out":"VRAM: 7.8 GB\nTur: diskret videokarta"},{"in":"Dedicated Memory: 1024 MB","out":"VRAM: 1.0 GB\nTur: diskret videokarta","nom":"порог 1 ГБ"},{"in":"Dedicated Memory:   512 MB","out":"VRAM: 0.5 GB\nTur: o‘rnatilgan grafika","nom":"лишние пробелы"}]</script>
   <script type="text/plain" class="yechim">
 qator = input()
 mb = int(qator.split(":")[1].replace("MB", "").strip())
@@ -977,7 +977,7 @@ else:
 jami = float(input())
 band = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"8\n7.6","out":"Bandlik: 95%\nRAM: yetarli emas, qo‘shish kerak"},{"in":"16\n9.4","out":"Bandlik: 59%\nRAM: yetarli"},{"in":"16\n12.8","out":"Bandlik: 80%\nRAM: chegarada"},{"in":"10\n7","out":"Bandlik: 70%\nRAM: chegarada","nom":"chegara 70%"},{"in":"10\n9","out":"Bandlik: 90%\nRAM: chegarada","nom":"chegara 90%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8\n7.6","out":"Bandlik: 95%\nRAM: yetarli emas, qo‘shish kerak"},{"in":"16\n9.4","out":"Bandlik: 59%\nRAM: yetarli"},{"in":"16\n12.8","out":"Bandlik: 80%\nRAM: chegarada"},{"in":"10\n7","out":"Bandlik: 70%\nRAM: chegarada","nom":"порог 70%"},{"in":"10\n9","out":"Bandlik: 90%\nRAM: chegarada","nom":"граница 90%"}]</script>
   <script type="text/plain" class="yechim">
 jami = float(input())
 band = float(input())
@@ -996,14 +996,14 @@ else:
   </script></div>
 
   <div class="w-trials" data-title="6. Чтение требований" data-desc="Сравните требования программы и конфигурацию."><script type="application/json">
-  [{"t":"Минимальные и рекомендуемые","task":"<p>Dastur talablari: <b>minimal</b> — 8 GB RAM, 4 yadro; <b>tavsiya</b> — 16 GB RAM, 6 yadro. Kompyuter: 8 GB RAM, 6 yadro.</p>","predict":{"q":"Оценка?","o":["Всё на рекомендуемом уровне","Работает, но ОЗУ — узкое место (минимальный уровень)","Umuman ishlamaydi","Узкое место — процессор"],"a":1},"result":"ОЗУ — минимальный уровень, узкое место","why":"Процессор соответствует рекомендации, а ОЗУ — только минимуму. В больших проектах замедление будет именно из-за памяти.","more":"Рекомендация: увеличить ОЗУ до 16 ГБ (проверьте, есть ли свободный слот)."},
-   {"t":"64 bit talabi","task":"<p>Программа работает только в 64-разрядной системе. msinfo32: System Type — x64-based PC; OS Name — Windows 10 Pro; systeminfo: «OS» не 32-разрядная.</p>","predict":{"q":"Можно ли установить?","o":["Да — и процессор, и ОС 64-разрядные","Нет — x64 означает 32 бита","Только в Windows 11","Определить невозможно"],"a":0,"e":""},"result":"Ha","why":"x64-based PC — 64-разрядная архитектура; ОС тоже 64-разрядная. Требование выполнено.","more":"В окне «О системе» написано «64-разрядная операционная система, процессор x64»."},
-   {"t":"Избыточный запас","task":"<p>Компьютер секретаря: 12+ ядер, 64 ГБ ОЗУ, дискретный GPU высокого уровня. Задачи — Word, Excel, почта.</p>","predict":{"q":"Оценка конфигурации?","o":["Избыточна для задачи — средства потрачены неэффективно","Недостаточно","Ideal muvozanat","Узкое место — процессор"],"a":0},"result":"Избыточный запас","why":"Офисные задачи используют лишь малую часть таких ресурсов. Оценка измеряет не «мощность», а соответствие задаче.","more":"Эти деньги полезнее было бы потратить, например, на качественный монитор и ИБП."}]
+  [{"t":"Минимальные и рекомендуемые","task":"<p>Требования программы: <b>минимальные</b> — 8 ГБ RAM, 4 ядра; <b>рекомендуемые</b> — 16 ГБ RAM, 6 ядер. Компьютер: 8 ГБ RAM, 6 ядер.</p>","predict":{"q":"Оценка?","o":["Всё на рекомендуемом уровне","Работает, но ОЗУ — узкое место (минимальный уровень)","Вообще не работает","Узкое место — процессор"],"a":1},"result":"ОЗУ — минимальный уровень, узкое место","why":"Процессор соответствует рекомендации, а ОЗУ — только минимуму. В больших проектах замедление будет именно из-за памяти.","more":"Рекомендация: увеличить ОЗУ до 16 ГБ (проверьте, есть ли свободный слот)."},
+   {"t":"Требование 64 бит","task":"<p>Программа работает только в 64-разрядной системе. msinfo32: System Type — x64-based PC; OS Name — Windows 10 Pro; systeminfo: «OS» не 32-разрядная.</p>","predict":{"q":"Можно ли установить?","o":["Да — и процессор, и ОС 64-разрядные","Нет — x64 означает 32 бита","Только в Windows 11","Определить невозможно"],"a":0,"e":""},"result":"Ha","why":"x64-based PC — 64-разрядная архитектура; ОС тоже 64-разрядная. Требование выполнено.","more":"В окне «О системе» написано «64-разрядная операционная система, процессор x64»."},
+   {"t":"Избыточный запас","task":"<p>Компьютер секретаря: 12+ ядер, 64 ГБ ОЗУ, дискретный GPU высокого уровня. Задачи — Word, Excel, почта.</p>","predict":{"q":"Оценка конфигурации?","o":["Избыточна для задачи — средства потрачены неэффективно","Недостаточно","Идеальный баланс","Узкое место — процессор"],"a":0},"result":"Избыточный запас","why":"Офисные задачи используют лишь малую часть таких ресурсов. Оценка измеряет не «мощность», а соответствие задаче.","more":"Эти деньги полезнее было бы потратить, например, на качественный монитор и ИБП."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Чтение отчёта (по макету msinfo32)" data-desc="Вернитесь к макету LAB-PC-14 выше и ответьте."><script type="application/json">
   [{"q":"Удовлетворяет ли LAB-PC-14 требованию Windows 11 по BIOS/Secure Boot?","o":["Да: BIOS Mode — UEFI, Secure Boot — On","Нет: режим Legacy","Нет: Secure Boot Off","Нет данных"],"a":0,"e":"Обе строки в System Summary соответствуют требованию. TPM нужно отдельно проверить в tpm.msc."},
-   {"q":"Почему «Installed 16 GB», но «Total Physical Memory 15,8 GB»?","o":["Часть зарезервирована для оборудования","Неисправный модуль","ОЗУ работает на 2 разных скоростях","Windows 32 bitli"],"a":0,"e":"Нормально, что видимая системе память немного меньше установленной."},
+   {"q":"Почему «Installed 16 GB», но «Total Physical Memory 15,8 GB»?","o":["Часть зарезервирована для оборудования","Неисправный модуль","ОЗУ работает на 2 разных скоростях","Windows 32-разрядная"],"a":0,"e":"Нормально, что видимая системе память немного меньше установленной."},
    {"q":"Объём SSD на макете — 512 105 932 800 байт. Сколько покажет Windows?","o":["476,94 GB","512 GB","500 GB","488 GB"],"a":0,"e":"512 105 932 800 ÷ 2³⁰ ≈ 476,94 — разница ГБ/ГиБ из лабораторной работы 1."},
    {"q":"Что означает запись «(12 CPUs)» в dxdiag?","o":["12 логических процессоров (потоков)","12 физических процессоров","12 ядер","12 GHz"],"a":0,"e":"dxdiag считает логические процессоры; физических ядер — 6 (Core(s) в msinfo32)."}]
   </script></div>
@@ -1083,8 +1083,8 @@ else:
   </ol></div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Какое средство показывает выделенную память видеоадаптера (Dedicated Memory)?","o":["dxdiag","systeminfo","tpm.msc","ncpa.cpl"],"a":0,"e":"На вкладке Display отдельно указаны Display, Dedicated и Shared Memory."},
-   {"q":"Как сохранить отчёт msinfo32 в файл?","o":["Файл → Экспорт","Ctrl+P","Save All Information","systeminfo /save"],"a":0,"e":"«Save All Information» — dxdiag tugmasi; msinfo32 da Fayl → Eksport."},
-   {"q":"Что означает «Secure Boot State: Unsupported»?","o":["Система в режиме Legacy или не поддерживает UEFI Secure Boot","Secure Boot включён","Нет антивируса","TPM 2.0 bor"],"a":0,"e":"Unsupported — в текущем режиме Secure Boot недоступен; часто встречается вместе с BIOS Mode: Legacy."},
+   {"q":"Как сохранить отчёт msinfo32 в файл?","o":["Файл → Экспорт","Ctrl+P","Save All Information","systeminfo /save"],"a":0,"e":"«Save All Information» — кнопка dxdiag; в msinfo32 — Файл → Экспорт."},
+   {"q":"Что означает «Secure Boot State: Unsupported»?","o":["Система в режиме Legacy или не поддерживает UEFI Secure Boot","Secure Boot включён","Нет антивируса","Есть TPM 2.0"],"a":0,"e":"Unsupported — в текущем режиме Secure Boot недоступен; часто встречается вместе с BIOS Mode: Legacy."},
    {"q":"Как определяется узкое место конфигурации?","o":["Компонент, который под нагрузкой доходит до 100% и остаётся на этом уровне","Самый дорогой компонент","Самый старый компонент","Параметр с самым большим числом"],"a":0,"e":"Узкое место — компонент, которого ждут остальные; его выявляет только наблюдение под нагрузкой."},
    {"q":"Требование программы: рекомендуемое — 16 ГБ ОЗУ. В компьютере 16 ГБ. Уровень компонента?","o":["На рекомендуемом уровне","Minimal","Недостаточно","Избыточный запас"],"a":0,"e":"Точно соответствует требованию — рекомендуемый уровень. Всё выше — запас."}]
   </script></div>
@@ -1339,7 +1339,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

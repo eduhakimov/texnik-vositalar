@@ -649,7 +649,7 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Ekspozitsiya (exposure)","d":"The amount of light reaching the sensor is controlled by exposure time (shutter), aperture and sensitivity (gain/ISO). EV is the exposure step: +1 EV = twice as much light."},
+   {"t":"Exposure","d":"The amount of light reaching the sensor is controlled by exposure time (shutter), aperture and sensitivity (gain/ISO). EV is the exposure step: +1 EV = twice as much light."},
    {"t":"Gain / ISO","d":"Electronic amplification of the sensor signal. The picture gets brighter, but noise (grain) increases too."},
    {"t":"White balance (white balance)","d":"“Neutralizing” the color of the light source: adjusting color gains so that a white object looks white. Given in kelvins (K)."},
    {"t":"Color temperature","d":"The color of light: an incandescent lamp ≈ 2700–3200 K (warm, yellowish), daylight ≈ 5500–6500 K (neutral-cool)."},
@@ -657,7 +657,7 @@ code{color:var(--accent)}
    {"t":"Flicker and 50 Hz","d":"Lamps that depend on the mains frequency flicker. In Uzbekistan the mains is 50 Hz — in the camera choose “Powerline frequency” 50 Hz."},
    {"t":"Field of view (FOV)","d":"The angle the camera covers. Wide angle — the whole room; narrow angle — only face and shoulders."},
    {"t":"UVC (USB Video Class)","d":"The standard class for connecting cameras over USB: Windows recognizes it without a special driver. Many modern camcorders also have a “USB webcam” mode."},
-   {"t":"Bitreyt","d":"The speed of a compressed video stream, Mbit/s. File size = bitrate × time / 8 (in MB)."}
+   {"t":"Bitrate","d":"The speed of a compressed video stream, Mbit/s. File size = bitrate × time / 8 (in MB)."}
   ]
   </script></div>
 </section>
@@ -715,7 +715,7 @@ code{color:var(--accent)}
         <circle cx="440" cy="22" r="10" fill="#60A5FA"/>
         <text x="458" y="26" fill="#60A5FA">back (back)</text>
         <rect x="40" y="30" width="80" height="60" fill="rgba(147,197,253,.2)" stroke="#94A3B8"/>
-        <text x="80" y="64" text-anchor="middle" fill="#94A3B8">deraza</text>
+        <text x="80" y="64" text-anchor="middle" fill="#94A3B8">window</text>
         <text x="80" y="110" text-anchor="middle" fill="#94A3B8" font-size="10">from the side: good</text>
       </g>
     </svg>
@@ -759,7 +759,7 @@ code{color:var(--accent)}
       #a11-cam .a11-tg{display:flex;gap:8px;align-items:center;font-size:.86rem}
     </style>
     <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">Webcam: exposure · white balance · gain · focus · 50 Hz</span><span class="w-score"></span></div>
-    <div class="seg a11-sc" style="margin-bottom:10px"><button type="button" class="on" data-s="kech">Room in the evening</button><button type="button" data-s="ofis">Office (LED)</button><button type="button" data-s="deraza">Deraza orqada</button><button type="button" data-s="boss">Boss: evening broadcast</button></div>
+    <div class="seg a11-sc" style="margin-bottom:10px"><button type="button" class="on" data-s="kech">Room in the evening</button><button type="button" data-s="ofis">Office (LED)</button><button type="button" data-s="deraza">The window is behind</button><button type="button" data-s="boss">Boss: evening broadcast</button></div>
     <div class="demo">
       <div><div class="a11-cv"><canvas width="480" height="270" aria-label="Camera picture"></canvas><span class="a11-rec">● 1080p30</span></div>
         <div class="a11-rd"><span>Sheet: <span class="a11-sw"></span> R <b class="a11-r">0</b> G <b class="a11-g">0</b> B <b class="a11-b">0</b></span><span>Clipped: <b class="a11-cl">0%</b></span></div></div>
@@ -783,7 +783,7 @@ code{color:var(--accent)}
     var cv=q('canvas'), ctx=cv.getContext('2d'), W=480, H=270;
     var base=document.createElement('canvas'); base.width=W; base.height=H; var bx=base.getContext('2d');
     var tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; var tx=tmp.getContext('2d');
-    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'Room in the evening'},ofis:{Ts:4500,lux:.75,art:true,nm:'Office'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'Deraza orqada'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
+    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'Room in the evening'},ofis:{Ts:4500,lux:.75,art:true,nm:'Office'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'The window is behind'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
     var cur='kech', st={turned:false,ringOn:false}, f0=8, refl=null, mask=null, phase=0;
     var CARD={x:262,y:178,w:52,h:58};
     function tint(K){ var d=0.00012*(6500-K); return [1+d,1,Math.max(.2,1-d)]; }
@@ -833,7 +833,7 @@ code{color:var(--accent)}
       q('.a11-ev').value=0; q('.a11-gn').value=0; q('.a11-wb').value=6500; q('.a11-fo').value=f0>10?f0-6:f0+6; q('.a11-pl').value='60'; q('.a11-res').textContent=''; extra(); scene(); render(); }
     ['.a11-ev','.a11-gn','.a11-wb','.a11-fo'].forEach(function(s){ q(s).addEventListener('input',render); }); q('.a11-pl').addEventListener('change',render);
     w.querySelectorAll('.a11-sc button').forEach(function(b){ b.addEventListener('click',function(){ load(b.dataset.s); }); });
-    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Avtomatika '+q('.a11-wb').value+' K chosen — fine-tune it by hand on the sheet.'; });
+    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Auto mode '+q('.a11-wb').value+' K chosen — fine-tune it by hand on the sheet.'; });
     q('.a11-chk').addEventListener('click',function(){ var R=crit(true), got=R.filter(function(r){return r[0];}).length;
       q('.a11-res').textContent=SC[cur].nm+': '+got+' / '+R.length+(got===R.length?(cur==='boss'?' — Boss defeated! The broadcast is ready.':' — an excellent shot!'):'');
       w.querySelector('.w-score').textContent=got+' / '+R.length;
@@ -877,7 +877,7 @@ code{color:var(--accent)}
   <div class="w-match" data-title="2. Parameter → effect" data-desc="Match each camera parameter with the picture property it affects most."><script type="application/json">
   [["Gain / ISO","Noise (grain) along with brightness"],
    ["Exposure time (shutter)","Smearing of moving objects"],
-   ["Diafragma (f-son)","Background blur (depth of field)"],
+   ["Aperture (f-number)","Background blur (depth of field)"],
    ["Oq balans","The overall color cast (yellowish or bluish)"],
    ["Field of view (FOV)","How much of the room fits into the frame"],
    ["Frame rate (fps)","Smoothness of motion"]]
@@ -975,7 +975,7 @@ code{color:var(--accent)}
    {"q":"The right white balance value under incandescent light?","o":["About 3000 K","About 6500 K","About 10000 K","It does not matter"],"a":0,"e":"Warm light — low color temperature."},
    {"q":"In Uzbekistan, the anti-flicker value to remove flicker under an LED lamp?","o":["50 Hz","60 Hz","100 Hz","Off"],"a":0,"e":"The mains frequency is 50 Hz."},
    {"q":"The exposure time matching the 180° rule at 30 fps?","o":["1/60 s","1/30 s","1/15 s","1/1000 s"],"a":0,"e":"1 / (2 × 30) = 1/60 s."},
-   {"q":"A universal way to connect a camcorder to a computer for live picture (if there is no UVC mode)?","o":["HDMI output → HDMI-USB capture device","Connect the memory card","Bluetooth","Audio jek"],"a":0,"e":"A capture device turns the HDMI signal into a UVC camera for the computer."}]
+   {"q":"A universal way to connect a camcorder to a computer for live picture (if there is no UVC mode)?","o":["HDMI output → HDMI-USB capture device","Connect the memory card","Bluetooth","Audio jack"],"a":0,"e":"A capture device turns the HDMI signal into a UVC camera for the computer."}]
   </script></div>
 </section>
 
@@ -1228,7 +1228,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

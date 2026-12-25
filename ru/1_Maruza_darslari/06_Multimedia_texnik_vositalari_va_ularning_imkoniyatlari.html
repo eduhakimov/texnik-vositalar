@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, затем нажмите на карточку, чтобы проверить.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Multimedia","d":"Текст, изображение, аудио, видео и анимация, представленные вместе в одном информационном продукте, часто интерактивно."},
+   {"t":"Мультимедиа","d":"Текст, изображение, аудио, видео и анимация, представленные вместе в одном информационном продукте, часто интерактивно."},
    {"t":"Интерактивность (interactivity)","d":"Возможность пользователя «общаться» с контентом: нажимать кнопки, выбирать, пропускать, отвечать."},
-   {"t":"Media komponent","d":"Часть мультимедийного продукта: текст, графика (изображение), аудио, видео или анимация."},
+   {"t":"Медиакомпонент","d":"Часть мультимедийного продукта: текст, графика (изображение), аудио, видео или анимация."},
    {"t":"Кодек (codec)","d":"Алгоритм, сжимающий (кодирующий) аудио или видео и восстанавливающий его (coder–decoder): H.264, AAC, MP3, Opus и другие."},
-   {"t":"Konteyner (container)","d":"Формат, помещающий видео-, аудио- и субтитровые потоки в один файл: MP4, MKV, MOV, WebM."},
+   {"t":"Контейнер (container)","d":"Формат, помещающий видео-, аудио- и субтитровые потоки в один файл: MP4, MKV, MOV, WebM."},
    {"t":"Кадр (frame)","d":"Отдельная неподвижная картинка, из которых состоит видео или анимация."},
    {"t":"fps (frames per second)","d":"Количество кадров, показываемых за одну секунду. Кино — обычно 24 fps, видео и игры — 30, 60 и больше."},
-   {"t":"Rendering","d":"Процесс вычисления готового файла изображения или видео из отредактированного проекта (слои, эффекты, 3D-сцена)."},
+   {"t":"Рендеринг (Rendering)","d":"Процесс вычисления готового файла изображения или видео из отредактированного проекта (слои, эффекты, 3D-сцена)."},
    {"t":"Оцифровка (digitization)","d":"Превращение аналогового сигнала (звук, свет) в последовательность чисел: через дискретизацию и квантование."},
    {"t":"Сжатие (compression)","d":"Уменьшение размера файла. Бывает без потерь (lossless — ZIP, FLAC, PNG) и с потерями (lossy — JPEG, MP3, H.264)."}
   ]
@@ -773,7 +773,7 @@ code{color:var(--accent)}
       var mx=Math.max(raw,comp);
       bars.innerHTML='<div class="m06-bar"><span>Xom (siqilmagan)</span><div class="m06-tr"><div class="m06-fill" style="width:'+(raw/mx*100)+'%;background:var(--accent-2)"></div></div></div>'+
         '<div class="m06-bar"><span>Сжатый</span><div class="m06-tr"><div class="m06-fill" style="width:'+Math.max(1,comp/mx*100)+'%;background:var(--accent)"></div></div></div>';
-      out.textContent=info+'\nXom hajm:      '+fmt(raw)+'\nСжатый:      '+fmt(comp)+'  ('+cl+')\nСтепень сжатия ≈ '+(raw/comp).toFixed(0)+' marta';
+      out.textContent=info+'\nXom hajm:      '+fmt(raw)+'\nСжатый:      '+fmt(comp)+'  ('+cl+')\nСтепень сжатия ≈ '+(raw/comp).toFixed(0)+' раз(а)';
     }
     function tab(t){cur=t;w.querySelectorAll('.m06-tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t);});f.innerHTML=F[t];f.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});calc();}
     w.querySelectorAll('.m06-tabs button').forEach(function(b){b.addEventListener('click',function(){tab(b.getAttribute('data-t'));});});
@@ -952,10 +952,10 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m06-kit'); if(!w) return;
-    var I={mic:'USB-микрофон',xlr:'XLR-микрофон + аудиоинтерфейс',nau:'Yopiq naushnik',cam:'Веб-камера (1080p)',kam:'Видеокамера или беззеркальная камера',led:'Осветитель (LED-панель / кольцо)',gim:'Stabilizator (gimbal)',pet:'Петличный (lavalier) микрофон',tab:'Графический планшет',cap:'Карта захвата видео',obs:'Программа записи экрана / стриминга (OBS)',aud:'Аудиоредактор (Audacity)',vid:'Видеоредактор (Shotcut, CapCut)',gpu:'Мощная видеокарта (GPU)',ble:'3D-программа (Blender)',pro:'Проектор',kol:'Большие колонки (концертные)',prn:'Лазерный принтер'};
+    var I={mic:'USB-микрофон',xlr:'XLR-микрофон + аудиоинтерфейс',nau:'Наушники закрытого типа',cam:'Веб-камера (1080p)',kam:'Видеокамера или беззеркальная камера',led:'Осветитель (LED-панель / кольцо)',gim:'Стабилизатор (gimbal)',pet:'Петличный (lavalier) микрофон',tab:'Графический планшет',cap:'Карта захвата видео',obs:'Программа записи экрана / стриминга (OBS)',aud:'Аудиоредактор (Audacity)',vid:'Видеоредактор (Shotcut, CapCut)',gpu:'Мощная видеокарта (GPU)',ble:'3D-программа (Blender)',pro:'Проектор',kol:'Большие колонки (концертные)',prn:'Лазерный принтер'};
     var S={
-      pod:{n:'Podkast',t:'<b>Заказ:</b> студенческий совет хочет записывать еженедельный аудиоподкаст: беседуют двое, запись очищается и публикуется в Telegram-канале.',need:['nau','aud'],any:[['mic','xlr']],bad:['pro','kol','prn','ble','gim','tab']},
-      dars:{n:'Video-dars',t:'<b>Заказ:</b> преподаватель хочет записать видеоурок, показывая программу на экране компьютера и при этом оставаясь видимым в углу.',need:['obs','vid'],any:[['cam','kam'],['mic','pet','xlr']],bad:['kol','prn','gim','pro']},
+      pod:{n:'Подкаст',t:'<b>Заказ:</b> студенческий совет хочет записывать еженедельный аудиоподкаст: беседуют двое, запись очищается и публикуется в Telegram-канале.',need:['nau','aud'],any:[['mic','xlr']],bad:['pro','kol','prn','ble','gim','tab']},
+      dars:{n:'Видеоурок',t:'<b>Заказ:</b> преподаватель хочет записать видеоурок, показывая программу на экране компьютера и при этом оставаясь видимым в углу.',need:['obs','vid'],any:[['cam','kam'],['mic','pet','xlr']],bad:['kol','prn','gim','pro']},
       stream:{n:'Игровой стрим',t:'<b>Заказ:</b> киберспортивный клуб хочет транслировать в прямом эфире игру с игровой консоли с лицом и голосом комментатора.',need:['cap','obs','nau'],any:[['cam','kam'],['mic','xlr']],bad:['prn','kol','tab','pro']},
       anim:{n:'Анимационный ролик',t:'<b>Заказ:</b> стартапу нужен 30-секундный 3D-анимационный рекламный ролик для приложения, со звуком.',need:['ble','gpu','vid'],any:[['mic','xlr']],bad:['cap','prn','gim','kol']}
     };
@@ -972,7 +972,7 @@ code{color:var(--accent)}
       s.need.forEach(function(k){var d=box.querySelector('[data-k="'+k+'"]');if(ch[k]){ok++;d.classList.add('ok');}else{miss.push(I[k]);d.classList.add('miss');}});
       s.any.forEach(function(g){var hit=g.filter(function(k){return ch[k];});if(hit.length){ok++;hit.forEach(function(k){box.querySelector('[data-k="'+k+'"]').classList.add('ok');});}else{miss.push(g.map(function(k){return I[k];}).join(' yoki '));g.forEach(function(k){box.querySelector('[data-k="'+k+'"]').classList.add('miss');});}});
       s.bad.forEach(function(k){if(ch[k]){bad.push(I[k]);box.querySelector('[data-k="'+k+'"]').classList.add('no');}});
-      var h='<b>Natija: '+ok+' / '+tot+' zarur pozitsiya</b>';
+      var h='<b>Результат: '+ok+' / '+tot+' поз. нужно</b>';
       if(miss.length) h+='<br>:ik-ogoh: Yetishmaydi: '+miss.join('; ')+'.';
       if(bad.length) h+='<br>:ik-xato: Лишнее для этого заказа (деньги тратятся впустую): '+bad.join('; ')+'.';
       if(!miss.length&&!bad.length) h+='<br>:ik-ok: Отлично! Комплект полный и без лишних расходов. Остальные неотмеченные «нейтральные» предметы (осветитель, стабилизатор и т. п.) повышают качество, но не обязательны.';
@@ -1289,7 +1289,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

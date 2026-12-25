@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"Режимы Win+P","d":"Только экран компьютера, Повторяющийся (Duplicate), Расширить (Extend), Только второй экран."},
    {"t":"Presenter View (режим докладчика)","d":"PowerPoint: в зале — слайд, на экране ноутбука — заметки, следующий слайд и таймер. Работает в режиме расширения."},
    {"t":"Документ-камера","d":"Камера, выводящая в реальном времени на экран бумагу, книгу или предмет на столе. Часто подключается как USB-веб-камера (UVC)."},
-   {"t":"ANSI lumen","d":"Стандартная мера яркости проектора. Чем светлее помещение и больше изображение, тем больше нужно."},
+   {"t":"ANSI-люмен","d":"Стандартная мера яркости проектора. Чем светлее помещение и больше изображение, тем больше нужно."},
    {"t":"Гибридное занятие","d":"Занятие одновременно с участниками в аудитории и онлайн. Обе группы должны видеть и слышать."},
    {"t":"Родное разрешение (native resolution)","d":"Реальное число пикселей проектора или панели. Когда выход компьютера совпадает с ним, текст самый чёткий."}
   ]
@@ -852,7 +852,7 @@ code{color:var(--accent)}
       var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
       document.getElementById('a20-out').innerHTML=r.map(function(x){return '<div class="a20-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
       var s=document.getElementById('a20-sc'), perfect=!bad&&!warn;
-      s.innerHTML=perfect?':ik-kubok: Все пункты зелёные — конфигурация для этой комнаты готова!':'Красных: '+bad+', жёлтых: '+warn+'. Tanlovni yaxshilang.';
+      s.innerHTML=perfect?':ik-kubok: Все пункты зелёные — конфигурация для этой комнаты готова!':'Красных: '+bad+', жёлтых: '+warn+'. Улучшите выбор.';
       s.style.color=perfect?'var(--ok)':(bad?'var(--bad)':'var(--warn)');
       if(perfect){ var k=n.d<=7?'s':(n.d<=12?'m':'l'); won[k]=1; W.querySelectorAll('#a20-rooms span').forEach(function(sp){ sp.classList.toggle('on',!!won[sp.dataset.k]); }); }
       return perfect;
@@ -861,7 +861,7 @@ code{color:var(--accent)}
     document.getElementById('a20-tz').addEventListener('click',function(){
       check(); var n=need(), sel=function(id){ var e=document.getElementById('a20-'+id); return e.options[e.selectedIndex].text; };
       var t='<div class="table-wrap" style="margin-top:10px"><div class="cap">Лист технического задания (скопируйте в отчёт)</div><table><tbody>'+
-        [['Комната','самый дальний ряд '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Kontent / gibrid',sel('c')+'; gibrid: '+sel('h')],['Требуемое изображение','высота ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['Звук',sel('mic')+'; '+sel('spk')],['Камера',sel('cam')+'; hujjat kamerasi: '+sel('doc')],['Подключение',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+        [['Комната','самый дальний ряд '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Контент / гибрид',sel('c')+'; gibrid: '+sel('h')],['Требуемое изображение','высота ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['Звук',sel('mic')+'; '+sel('spk')],['Камера',sel('cam')+'; документ-камера: '+sel('doc')],['Подключение',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
       document.getElementById('a20-out').insertAdjacentHTML('beforeend',t);
     });
     plan();
@@ -870,7 +870,7 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Duplicate и Presenter View","task":"<p>Преподаватель выбрал в Win+P режим <b>Повторяющийся (Duplicate)</b> и нажал F5 при включённом в PowerPoint Presenter View.</p>","predict":{"q":"Что увидит зал?","o":["Только слайды","Presenter View с заметками и следующим слайдом","Чёрный экран","Ish stolini"],"a":1},"result":"Зал тоже увидит Presenter View — ваши заметки.","why":"В режиме повтора оба экрана показывают одно и то же.","more":"Для Presenter View: Win+P → Расширить."},
+  [{"t":"Duplicate и Presenter View","task":"<p>Преподаватель выбрал в Win+P режим <b>Повторяющийся (Duplicate)</b> и нажал F5 при включённом в PowerPoint Presenter View.</p>","predict":{"q":"Что увидит зал?","o":["Только слайды","Presenter View с заметками и следующим слайдом","Чёрный экран","Рабочий стол"],"a":1},"result":"Зал тоже увидит Presenter View — ваши заметки.","why":"В режиме повтора оба экрана показывают одно и то же.","more":"Для Presenter View: Win+P → Расширить."},
    {"t":"Где звук видео?","task":"<p>Ноутбук подключён к проектору по HDMI, отдельные активные колонки в комнате — к ноутбуку через 3.5 мм. Запустили слайд с видео.</p>","predict":{"q":"Откуда может пойти звук?","o":["Всегда из колонок","Из выбранного Windows устройства вывода — часто HDMI (динамик проектора)","Ниоткуда","Из обоих сразу"],"a":1},"result":"Звук еле слышен из маленького динамика проектора.","why":"При подключении HDMI Windows может сделать его выходом по умолчанию.","more":"Значок звука → смените устройство вывода на колонки и проверьте до занятия."},
    {"t":"Панель выглядит маленькой","task":"<p>В аудитории длиной 12 м установили интерактивную панель 75″. Основной контент — формулы.</p>","predict":{"q":"Что получат студенты на задних рядах?","o":["Читается отлично","Формулы и мелкий текст не читаются","Меняется только цвет","Звука не слышно"],"a":1},"result":"Задние ряды не могут прочитать формулы.","why":"Правило 6×: 12 м / 6 = нужна высота изображения 2 м (больше ~160″). Высота панели 75″ ~0,93 м.","more":"Решение: проектор + большой экран или дополнительные дисплеи в середине зала."},
    {"t":"Документ-камера «пропала»","task":"<p>В Zoom идёт демонстрация экрана. Преподаватель подключил документ-камеру, открыл её в приложении Windows «Камера» и вывел на экран проектора.</p>","predict":{"q":"Увидят ли онлайн-студенты документ-камеру?","o":["Да, автоматически","Только если она в демонстрируемом окне или экране либо в Zoom выбрано «Content from 2nd Camera»","Никогда","Только с телефона"],"a":1},"result":"Если Zoom демонстрирует только окно PowerPoint — не увидят.","why":"Онлайн-участники видят только то, чем поделились.","more":"Zoom: Share → Advanced → Content from 2nd Camera или смените демонстрируемый источник."}]
@@ -1218,7 +1218,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

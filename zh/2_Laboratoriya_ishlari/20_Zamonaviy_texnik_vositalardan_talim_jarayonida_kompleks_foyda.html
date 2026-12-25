@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"Win+P 模式","d":"仅电脑屏幕、复制（Duplicate）、扩展（Extend）、仅第二屏幕。"},
    {"t":"Presenter View（演示者视图）","d":"PowerPoint：教室里显示幻灯片，笔记本屏幕上显示备注、下一张和计时器。需在扩展模式下使用。"},
    {"t":"实物展台","d":"把桌上的纸张、书本或实物实时显示到屏幕上的摄像头。通常作为 USB 摄像头（UVC）连接。"},
-   {"t":"ANSI lumen","d":"投影仪亮度的标准单位。房间越亮、画面越大，需要的数值越高。"},
+   {"t":"ANSI 流明","d":"投影仪亮度的标准单位。房间越亮、画面越大，需要的数值越高。"},
    {"t":"混合式课堂","d":"现场与线上学员同时参与的课堂。两部分人都要看得见、听得清。"},
    {"t":"原生分辨率（native resolution）","d":"投影仪或面板的实际像素数。电脑输出与之一致时，文字最清晰。"}
   ]
@@ -852,7 +852,7 @@ code{color:var(--accent)}
       var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
       document.getElementById('a20-out').innerHTML=r.map(function(x){return '<div class="a20-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
       var s=document.getElementById('a20-sc'), perfect=!bad&&!warn;
-      s.innerHTML=perfect?':ik-kubok: 各项全绿——这个房间的配置方案完成！':'红色： '+bad+'，黄色： '+warn+'. Tanlovni yaxshilang.';
+      s.innerHTML=perfect?':ik-kubok: 各项全绿——这个房间的配置方案完成！':'红色： '+bad+'，黄色： '+warn+'。请改进你的选择。';
       s.style.color=perfect?'var(--ok)':(bad?'var(--bad)':'var(--warn)');
       if(perfect){ var k=n.d<=7?'s':(n.d<=12?'m':'l'); won[k]=1; W.querySelectorAll('#a20-rooms span').forEach(function(sp){ sp.classList.toggle('on',!!won[sp.dataset.k]); }); }
       return perfect;
@@ -861,7 +861,7 @@ code{color:var(--accent)}
     document.getElementById('a20-tz').addEventListener('click',function(){
       check(); var n=need(), sel=function(id){ var e=document.getElementById('a20-'+id); return e.options[e.selectedIndex].text; };
       var t='<div class="table-wrap" style="margin-top:10px"><div class="cap">技术任务单（复制到报告中）</div><table><tbody>'+
-        [['房间','最远一排 '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Kontent / gibrid',sel('c')+'; gibrid: '+sel('h')],['所需画面','高度 ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['声音',sel('mic')+'; '+sel('spk')],['摄像机',sel('cam')+'; hujjat kamerasi: '+sel('doc')],['连接',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+        [['房间','最远一排 '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['内容 / 混合',sel('c')+'; gibrid: '+sel('h')],['所需画面','高度 ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['声音',sel('mic')+'; '+sel('spk')],['摄像机',sel('cam')+'；实物展台： '+sel('doc')],['连接',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
       document.getElementById('a20-out').insertAdjacentHTML('beforeend',t);
     });
     plan();
@@ -870,7 +870,7 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"Duplicate 与 Presenter View","task":"<p>老师在 Win+P 中选了<b>复制（Duplicate）</b>模式，并在启用 Presenter View 的 PowerPoint 中按了 F5。</p>","predict":{"q":"全场会看到什么？","o":["只有幻灯片","带备注和下一张的 Presenter View","黑屏","Ish stolini"],"a":1},"result":"全场看到的也是 Presenter View——包括你的备注。","why":"复制模式下两块屏幕显示相同画面。","more":"使用 Presenter View：Win+P → 扩展。"},
+  [{"t":"Duplicate 与 Presenter View","task":"<p>老师在 Win+P 中选了<b>复制（Duplicate）</b>模式，并在启用 Presenter View 的 PowerPoint 中按了 F5。</p>","predict":{"q":"全场会看到什么？","o":["只有幻灯片","带备注和下一张的 Presenter View","黑屏","桌面"],"a":1},"result":"全场看到的也是 Presenter View——包括你的备注。","why":"复制模式下两块屏幕显示相同画面。","more":"使用 Presenter View：Win+P → 扩展。"},
    {"t":"视频的声音去哪了？","task":"<p>笔记本用 HDMI 接投影仪，房间里另有有源音箱通过 3.5 mm 接笔记本。播放了带视频的幻灯片。</p>","predict":{"q":"声音可能从哪里出来？","o":["总是从音箱","从 Windows 选定的输出设备——常常是 HDMI（投影仪扬声器）","哪里都不出声","两处同时出声"],"a":1},"result":"声音从投影仪的小扬声器发出，几乎听不见。","why":"接上 HDMI 时，Windows 可能把它设为默认输出。","more":"点声音图标 → 把输出设备改为音箱，并在课前试一下。"},
    {"t":"大屏显得太小","task":"<p>在 12 m 长的教室里装了一块 75″ 交互式大屏。主要内容是公式。</p>","predict":{"q":"后排学生看到的效果如何？","o":["看得一清二楚","公式和小字看不清","只有颜色变化","听不到声音"],"a":1},"result":"后排看不清公式。","why":"6× 法则：12 m / 6 = 画面高度需 2 m（大于约 160″）。75″ 大屏高约 0.93 m。","more":"解决办法：投影仪 + 大幕布，或在教室中部加装显示屏。"},
    {"t":"实物展台“消失”了","task":"<p>Zoom 中正在共享屏幕。老师把实物展台接到笔记本，用 Windows“相机”应用打开并显示到投影幕上。</p>","predict":{"q":"线上学生能看到实物展台吗？","o":["是的，自动","只有当它在所共享的窗口或屏幕中，或在 Zoom 里选了“Content from 2nd Camera”","从不","只有用手机才行"],"a":1},"result":"如果 Zoom 只共享了 PowerPoint 窗口，他们就看不到。","why":"线上参会者只能看到被共享的内容。","more":"Zoom：Share → Advanced → Content from 2nd Camera，或切换共享来源。"}]
@@ -1218,7 +1218,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

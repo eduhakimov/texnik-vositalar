@@ -656,10 +656,10 @@ code{color:var(--accent)}
   [
    {"t":"基本（内部）设备","d":"计算机运行所必需、位于主机箱内的设备：处理器、内存、主板、系统盘、电源。"},
    {"t":"外围设备（peripheral）","d":"从外部连接到计算机、扩展其功能的设备：键盘、鼠标、显示器、打印机、摄像头、外置硬盘。"},
-   {"t":"Interfeys (interface)","d":"连接设备的规则与手段的总称：接口形状、信号类型、协议和速度（USB、HDMI、Bluetooth）。"},
+   {"t":"接口（interface）","d":"连接设备的规则与手段的总称：接口形状、信号类型、协议和速度（USB、HDMI、Bluetooth）。"},
    {"t":"端口与连接器（port, connector）","d":"端口是计算机上的插座；连接器（接头）是线缆末端的插头。例如USB-C端口和USB-C接头。"},
    {"t":"驱动程序（driver）","d":"教会操作系统使用某个特定设备的程序。"},
-   {"t":"Plug and Play（PnP，即插即用）","d":"“插上就用”：操作系统自动识别新设备并安装所需的驱动程序。"},
+   {"t":"即插即用（Plug and Play，PnP）","d":"“插上就用”：操作系统自动识别新设备并安装所需的驱动程序。"},
    {"t":"热插拔（hot-plug）","d":"无需关闭计算机即可连接和断开设备的能力（USB、Thunderbolt）。"},
    {"t":"DPI / CPI","d":"鼠标灵敏度：每移动1英寸（2.54 cm）向光标发送的点数（计数）。"},
    {"t":"轮询率（polling rate）","d":"计算机每秒查询设备状态的次数：125、500、1000 Hz。越高，延迟越小。"},
@@ -833,7 +833,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="先预测，再用计算器验证"><script type="application/json">
   [{"t":"从 Full HD 到 4K","task":"<p>DPI = 800，系数1.00。把分辨率从1920改为3840。</p>","predict":{"q":"距离会怎样变化？","o":["减小一半","保持不变","增加一倍","增加到四倍"],"a":2},"result":"从约6.1 cm增加到约12.2 cm。","why":"水平像素数翻了一倍，而鼠标每英寸发送的步数不变——所以距离也翻倍。"},
-   {"t":"提高DPI","task":"<p>在4K下，把DPI从800提高到1600。</p>","predict":{"q":"Natija?","o":["距离又回到约6.1 cm","距离 ≈24 cm","保持不变","光标不可见"],"a":0},"result":"约6.1 cm——手感和Full HD时一样。","why":"像素翻倍，DPI也翻倍——比例保持不变。这就是网吧问题的解决办法！"}]
+   {"t":"提高DPI","task":"<p>在4K下，把DPI从800提高到1600。</p>","predict":{"q":"结果是什么？","o":["距离又回到约6.1 cm","距离 ≈24 cm","保持不变","光标不可见"],"a":0},"result":"约6.1 cm——手感和Full HD时一样。","why":"像素翻倍，DPI也翻倍——比例保持不变。这就是网吧问题的解决办法！"}]
   </script></div>
 
   <div class="table-wrap"><div class="cap">表3.2 设备的主要参数：“在技术参数里看什么？”</div>
@@ -847,7 +847,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="参数与设备"><script type="application/json">
-  [["N-key rollover","Klaviatura"],["1000 Hz轮询率","Sichqoncha"],["IPS, 144 Gs","Monitor"],["1080p/60, FOV 90°","网络摄像头"],["Kardioid, XLR","Mikrofon"],["1 TB, USB 3.2 Gen 2","外置 SSD"]]
+  [["N-key rollover","键盘"],["1000 Hz轮询率","鼠标"],["IPS, 144 Gs","显示器"],["1080p/60, FOV 90°","网络摄像头"],["心形指向，XLR","麦克风"],["1 TB, USB 3.2 Gen 2","外置 SSD"]]
   </script></div>
 </section>
 
@@ -990,7 +990,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m03-usb'); if(!w) return;
     var I=[['USB 2.0',480],['USB 3.2 Gen 1',5000],['USB 3.2 Gen 2',10000],['USB4 / Thunderbolt',40000],['Gigabit Ethernet',1000]];
     var s=w.querySelector('.m03-s'), dv=w.querySelector('.m03-dv');
-    function fmt(t){ if(t<60) return t.toFixed(1)+' s'; if(t<3600) return Math.floor(t/60)+' daq '+Math.round(t%60)+' s'; return (t/3600).toFixed(1)+' soat'; }
+    function fmt(t){ if(t<60) return t.toFixed(1)+' s'; if(t<3600) return Math.floor(t/60)+' daq '+Math.round(t%60)+' s'; return (t/3600).toFixed(1)+' 小时'; }
     function upd(){
       var GB=+s.value, dev=+dv.value; w.querySelector('.m03-sv').textContent=GB;
       var T=I.map(function(x){ var real=x[1]/8*0.65; if(dev) real=Math.min(real,dev); return GB*1000/real; });
@@ -1006,7 +1006,7 @@ code{color:var(--accent)}
   [{"s":"USB-C是速度标准，其速度始终是40 Gbit/s。","a":false,"e":"USB-C是一种接口外形。速度取决于端口和线缆支持的标准（从USB 2.0到USB4）。"},
    {"s":"VGA是模拟接口，不传输声音。","a":true,"e":"因此用VGA连接投影仪时，声音要通过单独的线缆传送。"},
    {"s":"HDMI在传输图像的同时也传输声音。","a":true,"e":"因此它是电视机和投影仪上最方便的接口。"},
-   {"s":"480 Mbit/s的速度等于480 MB/s。","a":false,"e":"1 bayt = 8 bit: 480 Mbit/s ≈ 60 MB/s (nazariy)."}]
+   {"s":"480 Mbit/s的速度等于480 MB/s。","a":false,"e":"1 字节 = 8 位：480 Mbit/s ≈ 60 MB/s（理论值）。"}]
   </script></div>
 </section>
 
@@ -1055,13 +1055,13 @@ code{color:var(--accent)}
   [{"q":"下列哪一个是基本设备（不是外围设备）？","o":["内存","网络摄像头","打印机","外置 SSD"],"a":0,"e":"没有内存，计算机无法工作。"},
    {"q":"触摸显示器属于哪一类？","o":["输入输出","仅输入","仅输出","外部存储"],"a":0,"e":"它输出图像，并输入触摸。"},
    {"q":"操作系统自动识别新的USB设备并安装其驱动程序，这叫什么？","o":["Plug and Play","Hot swap RAID","Overclocking","Dual channel"],"a":0,"e":"“插上就用”。"},
-   {"q":"屏幕宽1920像素，DPI为800，系数为1。要让光标穿过屏幕，鼠标大约需要移动多少cm？","o":["≈6,1 sm","≈2,4 sm","≈12,2 sm","≈24 sm"],"a":0,"e":"1920 ÷ 800 = 2,4 dyuym × 2,54 ≈ 6,1 sm."},
-   {"q":"在嘈杂的房间和舞台上，更常使用哪种麦克风？","o":["Dinamik","Kondensator","全指向录音棚麦克风","激光"],"a":0,"e":"动圈麦克风耐用，灵敏度较低。"},
+   {"q":"屏幕宽1920像素，DPI为800，系数为1。要让光标穿过屏幕，鼠标大约需要移动多少cm？","o":["≈6,1 sm","≈2,4 sm","≈12,2 sm","≈24 sm"],"a":0,"e":"1920 ÷ 800 = 2.4 英寸 × 2.54 ≈ 6.1 厘米。"},
+   {"q":"在嘈杂的房间和舞台上，更常使用哪种麦克风？","o":["动态","电容器","全指向录音棚麦克风","激光"],"a":0,"e":"动圈麦克风耐用，灵敏度较低。"},
    {"q":"USB 2.0的最高理论速度是多少？","o":["480 Mbit/s","12 Mbit/s","5 Gbit/s","40 Gbit/s"],"a":0,"e":"USB 2.0 Hi-Speed — 480 Mbit/s."},
    {"q":"哪种接口只传输模拟图像？","o":["VGA","HDMI","DisplayPort","USB4"],"a":0,"e":"VGA是模拟的，无声音。"},
    {"q":"关于USB-C，下列哪项说法正确？","o":["它是一种接口外形；功能取决于端口和线缆标准","始终以40 Gbit/s运行","仅用于充电","只有Apple设备才有"],"a":0,"e":"USB-C端口可能是USB 2.0到USB4中的任何一种。"},
    {"q":"以480 Mbit/s（理论值）传输一个10 GB的文件需要多长时间？","o":["≈167 s","≈21 s","≈2 s","≈480 s"],"a":0,"e":"10 000 MB × 8 = 80 000 Mbit ÷ 480 ≈ 167 s."},
-   {"q":"键盘能正确识别同时按下的多个按键，这种能力叫什么？","o":["N-key rollover","Polling rate","DPI","FOV"],"a":0,"e":"NKRO对游戏玩家和快速打字的人很重要。"}]
+   {"q":"键盘能正确识别同时按下的多个按键，这种能力叫什么？","o":["N-key rollover","回报率（Polling rate）","DPI","FOV"],"a":0,"e":"NKRO对游戏玩家和快速打字的人很重要。"}]
   </script></div>
 </section>
 
@@ -1090,7 +1090,7 @@ code{color:var(--accent)}
     <li>画出连接示意图：哪台设备接到哪个端口/接口；如需转接头，请标明。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["在线授课教师的家庭工位","平面设计师的工位","播客录音棚","银行出纳的工位","电竞馆的游戏位","院系办公室秘书的工位","Videomontaj studiyasi","图书管理员的工位（借书与扫描）","程序员的工位（双显示器）","商店收银台（条码、小票）","门诊部医生的工位","远程办公的经理（笔记本电脑 + 扩展坞）"]
+  ["在线授课教师的家庭工位","平面设计师的工位","播客录音棚","银行出纳的工位","电竞馆的游戏位","院系办公室秘书的工位","视频剪辑工作室","图书管理员的工位（借书与扫描）","程序员的工位（双显示器）","商店收银台（条码、小票）","门诊部医生的工位","远程办公的经理（笔记本电脑 + 扩展坞）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1311,7 +1311,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

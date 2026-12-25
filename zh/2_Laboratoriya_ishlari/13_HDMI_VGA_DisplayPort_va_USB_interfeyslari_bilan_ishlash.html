@@ -754,14 +754,14 @@ code{color:var(--accent)}
     ];
     var NM={vga:'VGA (D-Sub)',dvi:'DVI-D',hdmi:'HDMI (A)',dp:'DisplayPort',mdp:'Mini DisplayPort',usba:'USB-A',usbb:'USB-B',usbc:'USB-C'};
     var order=P.slice().sort(function(){ return Math.random()-.5; }), g=w.querySelector('.a13-g');
-    var opts='<option value="">— nomi —</option>'+Object.keys(NM).map(function(k){ return '<option value="'+k+'">'+NM[k]+'</option>'; }).join('');
+    var opts='<option value="">— 名称 —</option>'+Object.keys(NM).map(function(k){ return '<option value="'+k+'">'+NM[k]+'</option>'; }).join('');
     order.forEach(function(p,i){ var d=document.createElement('div'); d.className='a13-c'; d.dataset.k=p[0];
       d.innerHTML='<svg viewBox="0 0 160 76" aria-label="ulagich '+(i+1)+'">'+p[1]+'</svg><select class="inp" aria-label="ulagich nomi">'+opts+'</select><small></small>'; g.appendChild(d); });
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       g.querySelectorAll('.a13-c').forEach(function(d){ var ok=d.querySelector('select').value===d.dataset.k; d.className='a13-c '+(ok?'ok':'no'); if(ok) got++;
-        var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'Belgi: '+p[2]; });
+        var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'特征： '+p[2]; });
       w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' ——你一眼就能认出各种接口！':'');
-      w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'Port aniqlagich'); });
+      w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'接口识别器'); });
   })();
   </script>
 
@@ -833,7 +833,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="在真实设备上试一试"><script type="application/json">
-  [{"t":"通过VGA输出Full HD","task":"<p>用VGA以1920×1080连接显示器，与HDMI连接比较小字效果。</p>","predict":{"q":"可能有什么区别？","o":["VGA下文字略模糊，边缘可能有“重影”","没有区别","VGA tiniqroq","VGA下颜色反转"],"a":0},"result":"模拟信号在数字面板上要重新数字化——如果相位和同步不准，文字看起来就偏软。","why":"VGA是模拟信号；线缆质量和长度会影响信号。显示器菜单中的“Auto Adjust”能部分改善。","more":"在显示器菜单中执行Auto Adjust（或Clock/Phase），再比较一次。"},
+  [{"t":"通过VGA输出Full HD","task":"<p>用VGA以1920×1080连接显示器，与HDMI连接比较小字效果。</p>","predict":{"q":"可能有什么区别？","o":["VGA下文字略模糊，边缘可能有“重影”","没有区别","VGA 更清晰","VGA下颜色反转"],"a":0},"result":"模拟信号在数字面板上要重新数字化——如果相位和同步不准，文字看起来就偏软。","why":"VGA是模拟信号；线缆质量和长度会影响信号。显示器菜单中的“Auto Adjust”能部分改善。","more":"在显示器菜单中执行Auto Adjust（或Clock/Phase），再比较一次。"},
    {"t":"USB 3 U 盘插在 USB 2.0 端口上","task":"<p>把高速U盘先插蓝色（USB 3.x）端口，再插黑色（USB 2.0）端口，复制同一个文件。</p>","predict":{"q":"复制速度会有什么变化？","o":["在USB 2.0端口上明显变慢（通常不超过约40 MB/s）","两者相同","USB 2.0 更快","U 盘无法工作"],"a":0},"result":"USB 2.0速度上限为理论值480 Mbit/s，实际通常为几十MB/s。","why":"连接按两端共同支持的最低代数工作。","more":"在某些电脑上，Windows还会提示“此设备的运行速度可以更快”。"},
    {"t":"旧HDMI线与4K@60","task":"<p>把4K@60显示器先用旧（High Speed）HDMI线连接，再用Premium High Speed或DP线连接，比较Advanced display中的刷新率。</p>","predict":{"q":"用旧线缆可能出现什么情况？","o":["降到30 Hz、闪烁或画面中断","4K@60总是正常工作","没有声音，画面很好","分辨率提高到8K"],"a":0},"result":"如果线缆无法稳定传输所需速率，系统会选择较低模式或信号中断。","why":"4K@60（8位）需要≈ 13 Gbit/s；High Speed线缆认证速率为10.2 Gbit/s。","more":"请查看线缆包装盒上的认证标签。"},
    {"t":"USB-C转接头显示“No Signal”","task":"<p>试着把USB-C → HDMI转接头插到笔记本的另一个USB-C端口（如果有）。</p>","predict":{"q":"为什么可能一个端口能用而另一个不行？","o":["只有部分端口支持DP Alt Mode/Thunderbolt","转接头不是双向的","线缆长度","Windows 许可证"],"a":0},"result":"有些笔记本只有一个（通常带标记的）USB-C端口能输出画面。","why":"外形相同，端口内部的功能却不同。","more":"请查找端口旁的DP或闪电标志。"}]
@@ -881,7 +881,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     ];
     var box=w.querySelector('.a13-ss');
     S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a13-s';
-      d.innerHTML='<p><b>'+(i+1)+'.</b> '+s[0]+'</p><div class="a13-pt">'+s[1]+'</div><select class="inp" aria-label="yechim"><option value="">— tanlang —</option>'+s[2].map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select><small></small>'; box.appendChild(d); });
+      d.innerHTML='<p><b>'+(i+1)+'.</b> '+s[0]+'</p><div class="a13-pt">'+s[1]+'</div><select class="inp" aria-label="yechim"><option value="">— 请选择 —</option>'+s[2].map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select><small></small>'; box.appendChild(d); });
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a13-s').forEach(function(d,i){ var v=d.querySelector('select').value, ok=v!==''&&S[i][3].indexOf(+v)>=0; d.className='a13-s '+(ok?'ok':'no'); d.querySelector('small').textContent=(ok?'✓ ':'✗ ')+S[i][4]; if(ok) got++; });
       w.querySelector('.a13-res').textContent=got+' / '+S.length; w.querySelector('.w-score').textContent=got+' / '+S.length;
@@ -1249,7 +1249,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

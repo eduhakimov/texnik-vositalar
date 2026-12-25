@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"Ekspozitsiya (exposure)","d":"到达传感器的光量由曝光时间（快门）、光圈和感光度（gain/ISO）控制。EV是曝光档位：+1 EV = 光量翻倍。"},
-   {"t":"Gain / ISO","d":"对传感器信号进行电子放大。画面变亮，但噪点也增多。"},
+   {"t":"曝光（exposure）","d":"到达传感器的光量由曝光时间（快门）、光圈和感光度（gain/ISO）控制。EV是曝光档位：+1 EV = 光量翻倍。"},
+   {"t":"增益 / ISO（Gain / ISO）","d":"对传感器信号进行电子放大。画面变亮，但噪点也增多。"},
    {"t":"白平衡（white balance）","d":"“中和”光源颜色：调整各颜色增益，使白色物体看起来是白的。单位为开尔文（K）。"},
    {"t":"色温","d":"光的颜色：白炽灯 ≈ 2700–3200 K（暖黄），日光 ≈ 5500–6500 K（中性偏冷）。"},
    {"t":"帧率（fps）","d":"每秒帧数：25/30为标准视频，60为流畅运动。帧率限制曝光时间：30 fps时每帧 ≤ 1/30 s。"},
    {"t":"频闪（flicker）与50 Hz","d":"依赖电网频率的灯具会频闪。乌兹别克斯坦电网为50 Hz——在摄像头中把“Powerline frequency”设为50 Hz。"},
    {"t":"视场角（FOV）","d":"摄像头覆盖的角度。广角——整个房间；窄角——只有脸和肩膀。"},
    {"t":"UVC（USB Video Class）","d":"摄像头通过USB连接的标准类别：Windows无需专用驱动即可识别。许多现代摄像机也有“USB webcam”模式。"},
-   {"t":"Bitreyt","d":"压缩视频流的速率，单位Mbit/s。文件大小 = 码率 × 时间 / 8（以MB计）。"}
+   {"t":"码率","d":"压缩视频流的速率，单位Mbit/s。文件大小 = 码率 × 时间 / 8（以MB计）。"}
   ]
   </script></div>
 </section>
@@ -715,7 +715,7 @@ code{color:var(--accent)}
         <circle cx="440" cy="22" r="10" fill="#60A5FA"/>
         <text x="458" y="26" fill="#60A5FA">背光（back）</text>
         <rect x="40" y="30" width="80" height="60" fill="rgba(147,197,253,.2)" stroke="#94A3B8"/>
-        <text x="80" y="64" text-anchor="middle" fill="#94A3B8">deraza</text>
+        <text x="80" y="64" text-anchor="middle" fill="#94A3B8">窗户</text>
         <text x="80" y="110" text-anchor="middle" fill="#94A3B8" font-size="10">侧面光：好</text>
       </g>
     </svg>
@@ -759,7 +759,7 @@ code{color:var(--accent)}
       #a11-cam .a11-tg{display:flex;gap:8px;align-items:center;font-size:.86rem}
     </style>
     <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">网络摄像头：曝光 · 白平衡 · 增益 · 对焦 · 50 Hz</span><span class="w-score"></span></div>
-    <div class="seg a11-sc" style="margin-bottom:10px"><button type="button" class="on" data-s="kech">傍晚的房间</button><button type="button" data-s="ofis">办公室（LED）</button><button type="button" data-s="deraza">Deraza orqada</button><button type="button" data-s="boss">终极挑战：晚间直播</button></div>
+    <div class="seg a11-sc" style="margin-bottom:10px"><button type="button" class="on" data-s="kech">傍晚的房间</button><button type="button" data-s="ofis">办公室（LED）</button><button type="button" data-s="deraza">窗户在背后</button><button type="button" data-s="boss">终极挑战：晚间直播</button></div>
     <div class="demo">
       <div><div class="a11-cv"><canvas width="480" height="270" aria-label="摄像头画面"></canvas><span class="a11-rec">● 1080p30</span></div>
         <div class="a11-rd"><span>白纸：<span class="a11-sw"></span> R <b class="a11-r">0</b> G <b class="a11-g">0</b> B <b class="a11-b">0</b></span><span>过曝：<b class="a11-cl">0%</b></span></div></div>
@@ -783,7 +783,7 @@ code{color:var(--accent)}
     var cv=q('canvas'), ctx=cv.getContext('2d'), W=480, H=270;
     var base=document.createElement('canvas'); base.width=W; base.height=H; var bx=base.getContext('2d');
     var tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; var tx=tmp.getContext('2d');
-    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'傍晚的房间'},ofis:{Ts:4500,lux:.75,art:true,nm:'办公室'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'Deraza orqada'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
+    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'傍晚的房间'},ofis:{Ts:4500,lux:.75,art:true,nm:'办公室'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'窗户在背后'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
     var cur='kech', st={turned:false,ringOn:false}, f0=8, refl=null, mask=null, phase=0;
     var CARD={x:262,y:178,w:52,h:58};
     function tint(K){ var d=0.00012*(6500-K); return [1+d,1,Math.max(.2,1-d)]; }
@@ -833,7 +833,7 @@ code{color:var(--accent)}
       q('.a11-ev').value=0; q('.a11-gn').value=0; q('.a11-wb').value=6500; q('.a11-fo').value=f0>10?f0-6:f0+6; q('.a11-pl').value='60'; q('.a11-res').textContent=''; extra(); scene(); render(); }
     ['.a11-ev','.a11-gn','.a11-wb','.a11-fo'].forEach(function(s){ q(s).addEventListener('input',render); }); q('.a11-pl').addEventListener('change',render);
     w.querySelectorAll('.a11-sc button').forEach(function(b){ b.addEventListener('click',function(){ load(b.dataset.s); }); });
-    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Avtomatika '+q('.a11-wb').value+' K已选定——请对照纸张手动微调。'; });
+    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='自动模式 '+q('.a11-wb').value+' K已选定——请对照纸张手动微调。'; });
     q('.a11-chk').addEventListener('click',function(){ var R=crit(true), got=R.filter(function(r){return r[0];}).length;
       q('.a11-res').textContent=SC[cur].nm+': '+got+' / '+R.length+(got===R.length?(cur==='boss'?' ——Boss被击败！直播准备就绪。':' ——画面很棒！'):'');
       w.querySelector('.w-score').textContent=got+' / '+R.length;
@@ -875,9 +875,9 @@ code{color:var(--accent)}
   <p class="lead-p">模拟器的前三个场景是任务 1。下面是后续题目，由易到难。</p>
 
   <div class="w-match" data-title="2. 参数 → 影响" data-desc="将摄像头参数与它影响最大的画面属性配对。"><script type="application/json">
-  [["Gain / ISO","亮度和噪点"],
+  [["增益 / ISO（Gain / ISO）","亮度和噪点"],
    ["曝光时间（快门）","运动物体的拖影"],
-   ["Diafragma (f-son)","背景虚化（景深）"],
+   ["光圈（f 值）","背景虚化（景深）"],
    ["Oq balans","整体色调（偏黄或偏蓝）"],
    ["视场角（FOV）","房间有多少进入画面"],
    ["帧率（fps）","运动流畅度"]]
@@ -975,7 +975,7 @@ code{color:var(--accent)}
    {"q":"白炽灯下正确的白平衡值是多少？","o":["约 3000 K","约 6500 K","约 10000 K","无关紧要"],"a":0,"e":"暖光——色温低。"},
    {"q":"在乌兹别克斯坦，LED灯下消除频闪的anti-flicker值是多少？","o":["50 Hz","60 Hz","100 Hz","关闭"],"a":0,"e":"电网频率是50 Hz。"},
    {"q":"30 fps时符合180°规则的曝光时间是多少？","o":["1/60 s","1/30 s","1/15 s","1/1000 s"],"a":0,"e":"1 / (2 × 30) = 1/60 s."},
-   {"q":"（没有UVC模式时）把摄像机接到电脑做实时画面的通用方法是什么？","o":["HDMI输出 → HDMI-USB采集设备","连接存储卡","Bluetooth","Audio jek"],"a":0,"e":"采集设备把HDMI信号变成电脑可识别的UVC摄像头。"}]
+   {"q":"（没有UVC模式时）把摄像机接到电脑做实时画面的通用方法是什么？","o":["HDMI输出 → HDMI-USB采集设备","连接存储卡","Bluetooth","音频插孔"],"a":0,"e":"采集设备把HDMI信号变成电脑可识别的UVC摄像头。"}]
   </script></div>
 </section>
 
@@ -1228,7 +1228,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

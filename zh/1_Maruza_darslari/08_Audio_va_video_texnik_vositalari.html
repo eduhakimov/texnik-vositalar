@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"采样率（sample rate）","d":"每秒对信号测量多少次：44.1 kHz（CD）、48 kHz（视频）、96 kHz（录音棚）。"},
    {"t":"位深（bit depth）","d":"每次测量用多少位记录：16 bit——65,536个电平，24 bit——1670万个电平。它决定动态范围。"},
    {"t":"奈奎斯特频率","d":"采样率的一半。要无失真地录制信号，信号中的最高频率必须低于这个值。"},
-   {"t":"Aliasing","d":"高于奈奎斯特频率的信号被错误地录成一个较低的“假”频率。"},
+   {"t":"混叠（Aliasing）","d":"高于奈奎斯特频率的信号被错误地录成一个较低的“假”频率。"},
    {"t":"dBFS","d":"数字信号电平：0 dBFS——可能的最大值。超过它就是削波。"},
    {"t":"削波（clipping）","d":"信号超出允许的范围，峰值被“削掉”。声音沙哑、失真。"},
    {"t":"幻象电源（+48 V）","d":"通过XLR线给电容麦克风供电的直流电压。由音频接口或调音台提供。"},
@@ -676,7 +676,7 @@ code{color:var(--accent)}
         <rect x="200" y="50" width="80" height="50" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#2563EB" stroke-width="2"/><text x="240" y="80" text-anchor="middle" class="svg-text">ADC</text>
         <rect x="310" y="40" width="90" height="70" rx="10" fill="#34D399" fill-opacity=".2" stroke="#059669" stroke-width="2"/><text x="355" y="72" text-anchor="middle" class="svg-text">电脑</text><text x="355" y="90" text-anchor="middle" class="svg-muted">0101 1100…</text>
         <rect x="430" y="50" width="80" height="50" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#2563EB" stroke-width="2"/><text x="470" y="80" text-anchor="middle" class="svg-text">DAC</text>
-        <rect x="540" y="50" width="80" height="50" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="580" y="80" text-anchor="middle" class="svg-text">kolonka</text>
+        <rect x="540" y="50" width="80" height="50" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="580" y="80" text-anchor="middle" class="svg-text">音箱</text>
         <path d="M630 75 q8 -20 16 0 t16 0" fill="none" stroke="#FB923C" stroke-width="3"/>
         <g stroke="#827C9E" stroke-width="2"><path d="M170 75h28"/><path d="M280 75h28"/><path d="M400 75h28"/><path d="M510 75h28"/></g>
         <text x="185" y="135" text-anchor="middle" class="svg-muted">模拟（电压）</text><text x="355" y="135" text-anchor="middle" class="svg-muted">数字（数字量）</text><text x="525" y="135" text-anchor="middle" class="svg-muted">模拟（电压）</text>
@@ -718,7 +718,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m08-pol'); if(!w) return;
-    var P={omni:['全向（omni）',1,0,'各个方向灵敏度相同。适合圆桌交谈、录环境氛围；但也会录下噪声。'],card:['Kardioid',0.5,0.5,'录制正前方，几乎听不到后方（180°时为零）。人声、播客、舞台——最常用。'],sup:['Superkardioid',0.37,0.63,'指向更窄，拾取的侧向噪声更少；背后有一个小旁瓣。用于舞台、电影（枪式麦克风）。'],fig8:['Sakkizsimon (figure-8)',0,1,'前后相等，两侧（90°）静音。双人采访、录音棚技巧。']};
+    var P={omni:['全向（omni）',1,0,'各个方向灵敏度相同。适合圆桌交谈、录环境氛围；但也会录下噪声。'],card:['Kardioid',0.5,0.5,'录制正前方，几乎听不到后方（180°时为零）。人声、播客、舞台——最常用。'],sup:['Superkardioid',0.37,0.63,'指向更窄，拾取的侧向噪声更少；背后有一个小旁瓣。用于舞台、电影（枪式麦克风）。'],fig8:['8 字形指向（figure-8）',0,1,'前后相等，两侧（90°）静音。双人采访、录音棚技巧。']};
     var cur='card', svg=w.querySelector('svg'), A=w.querySelector('.m08-a'), bb=w.querySelector('.m08-b');
     Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=P[k][0];b.setAttribute('data-k',k);b.addEventListener('click',function(){cur=k;draw();});bb.appendChild(b);});
     function draw(){
@@ -760,7 +760,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="设备及其用途"><script type="application/json">
-  [["音频接口","连接XLR麦克风，提供幻象电源和ADC"],["Sabvufer","发出低频（低音）声音"],["动圈麦克风","在嘈杂的舞台上录制人声"],["Petlichka","别在讲师衣服上的小麦克风"],["视频采集卡","通过USB把HDMI信号送入电脑"],["实物展台","把桌上的书显示到屏幕上"]]
+  [["音频接口","连接XLR麦克风，提供幻象电源和ADC"],["低音炮","发出低频（低音）声音"],["动圈麦克风","在嘈杂的舞台上录制人声"],["领夹麦克风","别在讲师衣服上的小麦克风"],["视频采集卡","通过USB把HDMI信号送入电脑"],["实物展台","把桌上的书显示到屏幕上"]]
   </script></div>
 </section>
 
@@ -898,7 +898,7 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-tf" data-title="快速检查：主题8.2"><script type="application/json">
-  [{"s":"在48 kHz采样时，可录制的最高频率理论上小于24 kHz。","a":true,"e":"Naykvist chastotasi = 48 / 2 = 24 kHz."},
+  [{"s":"在48 kHz采样时，可录制的最高频率理论上小于24 kHz。","a":true,"e":"奈奎斯特频率 = 48 / 2 = 24 kHz。"},
    {"s":"把位深从16 bit提高到24 bit，主要是扩大动态范围。","a":true,"e":"每一位增加 ≈ 6 dB。"},
    {"s":"有削波的录音事后很容易在软件中完全恢复。","a":false,"e":"被削掉的峰值的信息已经丢失——无法找回。"},
    {"s":"立体声CD音频的比特率约为1411 kbit/s。","a":true,"e":"44 100 × 16 × 2 = 1 411 200 bit/s."}]
@@ -950,7 +950,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="预测：录音中的问题"><script type="application/json">
   [{"t":"嗡嗡声","task":"<p>笔记本接着充电器时，外接音箱里一直有低沉的嗡嗡声；拔掉充电器就消失了。</p>","predict":{"q":"最可能的原因？","o":["音箱坏了","接地环路（ground loop）：设备通过不同的接地点形成了电流回路","采样率低","Bluetooth xalaqiti"],"a":1},"result":"把所有设备接到同一个排插上，或安装接地环路隔离器（ground loop isolator），问题就消失了。","why":"50 Hz的电网频率及其谐波“泄漏”进了音频线路。"},
-   {"t":"Chiyillash","task":"<p>教室里打开了麦克风，扬声器在大厅里，讲师走到了扬声器旁边。</p>","predict":{"q":"会发生什么？","o":["声音变得更清晰","声反馈：响亮的啸叫","什么都不会改变","麦克风会关闭"],"a":1},"result":"响亮的啸叫（feedback）。","why":"扬声器的声音回到麦克风，再次被放大——回路闭合。把扬声器放在麦克风前方，并让心形麦克风的背面朝向扬声器。"},
+   {"t":"啸叫","task":"<p>教室里打开了麦克风，扬声器在大厅里，讲师走到了扬声器旁边。</p>","predict":{"q":"会发生什么？","o":["声音变得更清晰","声反馈：响亮的啸叫","什么都不会改变","麦克风会关闭"],"a":1},"result":"响亮的啸叫（feedback）。","why":"扬声器的声音回到麦克风，再次被放大——回路闭合。把扬声器放在麦克风前方，并让心形麦克风的背面朝向扬声器。"},
    {"t":"人脸偏黄","task":"<p>摄像机的白平衡锁定在“日光”，而房间用暖色的白炽灯照明。</p>","predict":{"q":"视频里的色彩会怎样？","o":["太蓝","偏黄橙色调","黑白","正确"],"a":1},"result":"画面偏黄；把白平衡设为 ≈ 3000 K 后，白墙变回了白色。","why":"摄像机把光线当成了日光，没有校正它的暖色。"},
    {"t":"耳麦话筒","task":"<p>把4触点（TRRS）的手机耳麦插到了电脑上只用于耳机的3触点（TRS）插孔。</p>","predict":{"q":"什么能工作？","o":["一切正常","耳机能用，麦克风不能用（或者声音怪异）","什么都不能用，电脑还会坏","只有麦克风能用"],"a":1},"result":"能听，没有麦克风。","why":"TRS插孔没有麦克风触点。需要分线转接头（TRRS → 2 × TRS）或USB耳麦。"}]
   </script></div>
@@ -999,7 +999,7 @@ code{color:var(--accent)}
    {"q":"什么是混叠（aliasing）？","o":["高于奈奎斯特的频率被录成一个假的低频","信号峰值被削掉","声音的回声","文件的压缩"],"a":0,"e":"峰值被削掉——是削波。"},
    {"q":"16 bit音频有多少个量化电平？","o":["65 536","16","256","1024"],"a":0,"e":"2^16 = 65 536."},
    {"q":"立体声、48 kHz、16 bit的PCM音频比特率是多少？","o":["1536 kbit/s","768 kbit/s","128 kbit/s","3072 kbit/s"],"a":0,"e":"48 000 × 16 × 2 = 1 536 000 bit/s."},
-   {"q":"哪种麦克风需要幻象电源（+48 V）？","o":["Kondensator (XLR)","Dinamik","任何USB麦克风","都不是"],"a":0,"e":"USB电容麦克风从USB获取电力。"},
+   {"q":"哪种麦克风需要幻象电源（+48 V）？","o":["电容式（XLR）","动态","任何USB麦克风","都不是"],"a":0,"e":"USB电容麦克风从USB获取电力。"},
    {"q":"在嘈杂的舞台上录人声，哪个选择最合适？","o":["心形动圈麦克风","圆形（omni）电容麦克风","8字形铝带麦克风","笔记本的内置麦克风"],"a":0,"e":"对后方和侧面噪音收录少，坚固。"},
    {"q":"录制语音时，建议峰值大约在什么电平？","o":["−12…−6 dBFS","高于0 dBFS","−60 dBFS","正好 +6 dBFS"],"a":0,"e":"为避免削波留有余量。"},
    {"q":"日光的色温大约是多少？","o":["5500–6500 K","1000 K","2700 K","20 000 K"],"a":0,"e":"白炽灯 ≈ 2700–3200 K。"},
@@ -1253,7 +1253,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

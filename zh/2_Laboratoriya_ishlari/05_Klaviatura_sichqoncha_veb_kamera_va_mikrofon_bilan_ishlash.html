@@ -657,7 +657,7 @@ code{color:var(--accent)}
    {"t":"提高指针精确度（Enhance pointer precision）","d":"Windows 中的鼠标加速：移动越快，光标走得越远。办公时方便，设计和游戏中动作则难以预测。"},
    {"t":"网络摄像头（webcam）","d":"通过 USB 连接到计算机或内置于笔记本的摄像机。主要参数：分辨率（720p、1080p）、帧率（fps）、视角、自动对焦。"},
    {"t":"麦克风灵敏度与电平（input level）","d":"麦克风把声音转换成信号的强度。在Windows中可在0–100之间调节；太低别人听不到你，太高声音会“破音”、噪声增多。"},
-   {"t":"Ruxsat (permission)","d":"操作系统或浏览器授予应用使用摄像头／麦克风的权限。Windows中：设置 → 隐私和安全性；浏览器中：地址栏里的锁形图标。"}
+   {"t":"权限（permission）","d":"操作系统或浏览器授予应用使用摄像头／麦克风的权限。Windows中：设置 → 隐私和安全性；浏览器中：地址栏里的锁形图标。"}
   ]
   </script></div>
 </section>
@@ -973,7 +973,7 @@ code{color:var(--accent)}
     function camOK(s){ return v('shut')&&v('cA')&&(s.app==='store'?v('cS'):v('cD'))&&(s.app==='browser'?v('bC')==='allow':true)&&v('sC')===s.cam; }
     function micOK(s){ return v('hwmic')&&v('mA')&&(s.app==='store'?v('mS'):v('mD'))&&(s.app==='browser'?v('bM')==='allow':true)&&v('sM')===s.mic; }
     function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; S.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
-    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Ssenariy:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'此场景已解决 ✓':'请找出故障。'; upd(); }
+    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>情景：</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'此场景已解决 ✓':'请找出故障。'; upd(); }
     function upd(){ var s=S[cur], c=camOK(s), m=micOK(s); var cam=w.querySelector('.a05-cam'); cam.className='a05-cam'+(c?' on':'');
       w.querySelector('.a05-ct').textContent=!v('shut')?'遮挡盖已关闭——画面全黑':'没有图像';
       w.querySelector('.a05-st').innerHTML=(c?':ik-ok: 摄像头工作正常':':ik-xato: 摄像头无法工作')+'<br>'+(m?':ik-ok: 麦克风工作正常':':ik-xato: 麦克风无法工作'); }
@@ -1020,7 +1020,7 @@ code{color:var(--accent)}
           stream=s; var AC=window.AudioContext||window.webkitAudioContext; if(!AC){ msg.textContent='不支持音频分析。'; return; }
           ctx=new AC(); var src=ctx.createMediaStreamSource(s), an=ctx.createAnalyser(); an.fftSize=512; src.connect(an);
           var buf=new Uint8Array(an.fftSize), peak=0;
-          var tr=s.getAudioTracks()[0]; msg.innerHTML=':ik-ok: Ulandi: '+(tr&&tr.label?tr.label:'mikrofon')+'. Gapiring!';
+          var tr=s.getAudioTracks()[0]; msg.innerHTML=':ik-ok: 已连接： '+(tr&&tr.label?tr.label:'mikrofon')+'。请讲话！';
           (function loop(){ an.getByteTimeDomainData(buf); var m=0; for(var i=0;i<buf.length;i++){ var d=Math.abs(buf[i]-128); if(d>m) m=d; } var p=Math.min(100,m/128*140); peak=Math.max(p,peak*0.97); bar.style.width=peak+'%'; raf=requestAnimationFrame(loop); })();
         }).catch(function(e){ msg.innerHTML=':ik-ogoh: 无法获取麦克风（'+(e&&e.name?e.name:'xato')+'）。请检查：设备是否已连接，Windows 麦克风权限和浏览器中的网站权限是否已开启。'; });
       }catch(e){ msg.textContent='无法访问麦克风。'; }
@@ -1067,9 +1067,9 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="2. 键盘和鼠标" data-desc="5 道实际情境题。"><script type="application/json">
   [{"q":"键盘完全不能用了，但鼠标可以用。你如何输入密码？","o":["通过屏幕键盘（On-Screen Keyboard）","没有办法","用鼠标右键","通过 BIOS"],"a":0,"e":"在登录界面也可以通过“辅助功能”图标打开屏幕键盘。"},
    {"q":"哪个 Windows 组合键会弹出布局列表？","o":["Win + Space","Win + L","Ctrl + Alt + Del","Win + D"],"a":0,"e":"Win + L 是锁定，Win + D 是显示桌面。"},
-   {"q":"鼠标 1600 DPI，Windows 速度 10。把它移动 4 cm。光标移动多少像素？","o":["≈ 2520","1600","6400","≈ 630"],"a":0,"e":"4 sm ≈ 1,575 dyuym; 1600 × 1,575 ≈ 2520 piksel."},
+   {"q":"鼠标 1600 DPI，Windows 速度 10。把它移动 4 cm。光标移动多少像素？","o":["≈ 2520","1600","6400","≈ 630"],"a":0,"e":"4 厘米 ≈ 1.575 英寸；1600 × 1.575 ≈ 2520 像素。"},
    {"q":"对平面设计师来说，“提高指针精确度”建议保持什么状态？","o":["关闭——使动作始终一致","开启——为了更快地工作","没有区别","只在触摸板上开启"],"a":0,"e":"加速功能让光标移动距离取决于移动速度；做精细工作时这会造成干扰。"},
-   {"q":"键盘上同时按下 4 个键时，只记录了 3 个。这种现象叫什么？","o":["Ghosting / rollover 限制","Debounce","Input lag","键盘布局切换"],"a":0,"e":"由于薄膜键盘的矩阵结构，某些组合会“丢失”。"}]
+   {"q":"键盘上同时按下 4 个键时，只记录了 3 个。这种现象叫什么？","o":["Ghosting / rollover 限制","消抖","Input lag","键盘布局切换"],"a":0,"e":"由于薄膜键盘的矩阵结构，某些组合会“丢失”。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. 横跨屏幕的距离" data-desc="三行：屏幕宽度（像素）、鼠标 DPI、Windows 指针倍数（小数，例如 1.0）。以“Siljish: X sm”[移动距离：X cm] 的形式输出完全横跨屏幕需要把鼠标移动多少 cm，精确到一位小数（1 英寸 = 2.54 cm）。" data-stdin="1920\n800\n1.0">
@@ -1078,7 +1078,7 @@ px = int(input())
 dpi = int(input())
 k = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1920\n800\n1.0","out":"Siljish: 6.1 sm"},{"in":"3840\n800\n1.0","out":"Siljish: 12.2 sm","nom":"4K monitor"},{"in":"2560\n400\n2.0","out":"Siljish: 8.1 sm"},{"in":"1920\n1600\n0.5","out":"Siljish: 6.1 sm","nom":"DPI 2x, tezlik 0.5x"},{"in":"1366\n1200\n1.25","out":"Siljish: 2.3 sm"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1920\n800\n1.0","out":"Siljish: 6.1 sm"},{"in":"3840\n800\n1.0","out":"Siljish: 12.2 sm","nom":"4K monitor"},{"in":"2560\n400\n2.0","out":"Siljish: 8.1 sm"},{"in":"1920\n1600\n0.5","out":"Siljish: 6.1 sm","nom":"DPI 2 倍，速度 0.5 倍"},{"in":"1366\n1200\n1.25","out":"Siljish: 2.3 sm"}]</script>
   <script type="text/plain" class="yechim">
 px = int(input())
 dpi = int(input())
@@ -1113,7 +1113,7 @@ else:
   </script></div>
 
   <div class="w-trials" data-title="6. 诊断场景" data-desc="根据每个迹象预测故障原因。"><script type="application/json">
-  [{"t":"指示条无反应","task":"<p>Sound → Input → “Test your microphone”：说话时指示条完全不动。所选设备是“Stereo Mix”。</p>","predict":{"q":"Sabab?","o":["选择的不是麦克风，而是录制计算机输出声音的虚拟设备","麦克风烧坏了","无 Internet","摄像头已关闭"],"a":0},"result":"选错了设备","why":"Stereo Mix “录制”的是送往扬声器的声音，而不是你的声音。","more":"请从列表中选择耳机或麦克风阵列。"},
+  [{"t":"指示条无反应","task":"<p>Sound → Input → “Test your microphone”：说话时指示条完全不动。所选设备是“Stereo Mix”。</p>","predict":{"q":"原因是什么？","o":["选择的不是麦克风，而是录制计算机输出声音的虚拟设备","麦克风烧坏了","无 Internet","摄像头已关闭"],"a":0},"result":"选错了设备","why":"Stereo Mix “录制”的是送往扬声器的声音，而不是你的声音。","more":"请从列表中选择耳机或麦克风阵列。"},
    {"t":"黑色方块","task":"<p>Camera 应用打开了，摄像头指示灯不亮，画面位置是黑色背景和一个被划了斜线的摄像头图标。</p>","predict":{"q":"最快的检查方法是什么？","o":["物理遮挡盖或键盘上的摄像头开关（F 键）","更新Windows","更换显示器","重新连接鼠标"],"a":0},"result":"遮挡盖或硬件开关","why":"许多笔记本有从电路上关闭摄像头的按键或滑块——此时系统可能根本看不到摄像头。","more":"之后再检查 Windows Privacy → Camera 权限。"},
    {"t":"声音破音","task":"<p>同学能听到你，但你的声音沙哑、“破音”。输入音量为 100，耳机离嘴很近。</p>","predict":{"q":"该怎么做？","o":["降低输入音量并把麦克风稍微移远","进一步提高输入音量","关闭摄像头","调换排列"],"a":0},"result":"降低音量级别","why":"信号超过上限而被“削波”（clipping）。通常 60–80 左右的电平和 2–3 指宽的距离就足够了。","more":"这个主题将在实验课 10（音频设备）中更深入地学习。"}]
   </script></div>
@@ -1453,7 +1453,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

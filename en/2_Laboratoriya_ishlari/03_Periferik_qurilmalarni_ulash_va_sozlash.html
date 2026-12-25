@@ -727,7 +727,7 @@ code{color:var(--accent)}
         <text x="460" y="78">output</text><text x="490" y="92">microphone</text><text x="520" y="78">input</text>
         <text x="490" y="119">3.5 mm audio</text>
         <rect x="570" y="40" width="110" height="60" rx="6" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
-        <text x="625" y="66">graphics card</text><text x="625" y="82">chiqishlari</text>
+        <text x="625" y="66">graphics card</text><text x="625" y="82">outputs</text>
         <text x="360" y="170" font-size="13" opacity=".85">Monitor — to the graphics card if there is one; drive — to blue or USB-C; keyboard and mouse — to the black socket</text>
       </g>
     </svg>
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       ['Monitor (has DP and HDMI cables)',{dp:2,hd:1},'For a computer monitor DisplayPort is preferable: it supports high Hz better. HDMI works too.'],
       ['External SSD (USB-C — USB-C cable)',{uc:2,u3:1},'For a fast SSD, USB-C (10 Gbit/s) is best. USB 3.x is also good (with an adapter/cable); USB 2.0 is very slow.'],
       ['USB 3.0 flash drive',{u3:2,uc:0,u2:1},'A blue socket gives the flash drive its full speed; in a black one it drops to USB 2.0 speed.'],
-      ['Naushnik (3,5 mm)',{ag:2},'Green is audio output. No sound is heard from the pink socket.'],
+      ['Headphones (3.5 mm)',{ag:2},'Green is audio output. No sound is heard from the pink socket.'],
       ['Microphone (3.5 mm)',{ap:2},'Pink is the microphone input.'],
       ['Printer (USB-B — USB-A cable)',{u2:2,u3:1},'A printer does not transfer much data — USB 2.0 is enough.'],
       ['Ethernet cable',{rj:2},'A wired network connects only to the RJ-45 socket.']
@@ -797,7 +797,7 @@ code{color:var(--accent)}
         b.innerHTML='<span class="a03-sw" style="background:'+p[1]+'"></span>'+p[0]+'<span class="a03-u">free: '+(p[2]-used(k))+' / '+p[2]+(who.length?' · '+who.join(', '):'')+'</span>';
         function act(){ if(cur<0){ msg.textContent='First select a device on the left.'; return; }
           if(used(k)>=p[2]){ msg.textContent='No free socket of this type is left:  '+p[0]+'.'; return; }
-          asg[cur]=k; checked=false; msg.textContent='«'+D[cur][0]+'» → '+p[0]+' ga ulandi.'; cur=-1; render(); }
+          asg[cur]=k; checked=false; msg.textContent='«'+D[cur][0]+'» → '+p[0]+' — connected.'; cur=-1; render(); }
         b.addEventListener('click',act); b.addEventListener('keydown',function(e){ if(e.key==='Enter') act(); });
         pan.appendChild(b); });
     }
@@ -875,7 +875,7 @@ code{color:var(--accent)}
       {c:'Klaviaturalar',o:true,it:[{n:'HID keyboard device',s:'ok'}]},
       {c:'Monitors',o:false,it:[{n:'Generic PnP monitor',s:'ok'}]},
       {c:'Mice and other pointing devices',o:true,it:[{n:'HID-compliant mouse',s:'ok'}]},
-      {c:'Tarmoq adapterlari',o:false,it:[{n:'Gigabit Ethernet adapter',s:'ok'}]},
+      {c:'Network adapters',o:false,it:[{n:'Gigabit Ethernet adapter',s:'ok'}]},
       {c:'USB kontrollerlari',o:false,it:[{n:'USB Root Hub (USB 3.0)',s:'ok'},{n:'USB Mass Storage Device',s:'ok'}]}
     ];
     var sel=null, plugged=false, scanned=false, done={};
@@ -895,7 +895,7 @@ code{color:var(--accent)}
       if(a==='scan'){ if(plugged&&!scanned){ scanned=true; T[2].it.push({n:'USB flash drive 32 GB',s:'ok'}); T[2].o=true; render(); var sf=mark(3); prop.innerHTML=':ik-ok: Scanning is complete: a new device appeared under “Disk drives”.'+sf; } else prop.textContent='Scan complete. No change.'; return; }
       if(!sel){ prop.textContent='First select a device from the list.'; return; }
       if(a==='prop'){ prop.innerHTML='<b>'+sel.n+'</b> — Device status: '+(sel.s==='ok'?'This device is working properly.':sel.code===22?'This device is disabled. (Code 22)':'The drivers for this device are not installed. (Code 28)'); if(sel.code===28) w.dataset.seen='1'; return; }
-      if(a==='en'){ if(sel.s==='off'){ sel.s='ok'; delete sel.code; render(); var sf=sel.n.indexOf('webcam')>=0?mark(1):''; prop.innerHTML=':ik-ok: '+sel.n+' yoqildi.'+sf; } else if(sel.s==='warn') prop.textContent='Enabling will not help: the device is not disabled, it needs a driver (Lab work 17).'; else prop.textContent='The device is already enabled.'; return; }
+      if(a==='en'){ if(sel.s==='off'){ sel.s='ok'; delete sel.code; render(); var sf=sel.n.indexOf('webcam')>=0?mark(1):''; prop.innerHTML=':ik-ok: '+sel.n+' turned on.'+sf; } else if(sel.s==='warn') prop.textContent='Enabling will not help: the device is not disabled, it needs a driver (Lab work 17).'; else prop.textContent='The device is already enabled.'; return; }
       if(a==='dis'){ if(sel.s==='ok'){ prop.innerHTML=':ik-ogoh: No need to disable a working device — today we only check.'; } else prop.textContent='This action is not needed.'; }
     }); });
     w.querySelector('.a03-ans').addEventListener('click',function(){ var v=w.querySelector('.a03-sel').value;
@@ -916,7 +916,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
   [{"t":"The headset gives no sound","task":"<p>A computer headset has two connectors. The student plugged both into the <b>pink</b> and <b>blue</b> sockets.</p>","predict":{"q":"What happens?","o":["Everything works","No sound, because the headphones are not in the output socket","The computer shuts down","Only the volume goes down"],"a":1},"result":"No sound is heard","why":"Headphones must go into the green (output) socket. Pink is the microphone, blue is line in.","more":"Some modern sound cards allow remapping a socket, but by default it is like this."},
    {"t":"A computer with a graphics card","task":"<p>A desktop computer has a separate graphics card. The monitor cable is plugged into the HDMI socket on the motherboard.</p>","predict":{"q":"Most likely result?","o":["No picture, or games are slow","Everything is optimal","The monitor gets damaged","No sound, but the picture is great"],"a":0,"e":""},"result":"Most often there is no picture at all","why":"When a separate graphics card is installed, the motherboard output is usually disabled. Even if it is enabled, the power of the graphics card is not used.","more":"Rule: monitor — to the graphics card."},
-   {"t":"The flash drive does not show up","task":"<p>The flash drive is plugged in, its light is on, but there is no new drive in \"This PC\". In Device Manager it is there under \"Disk drives\".</p>","predict":{"q":"Ehtimolli sabab?","o":["The flash drive has no drive letter assigned or it is not formatted","The keyboard is faulty","The monitor resolution is low","Wi-Fi is off"],"a":0},"result":"No drive letter, or a partition/format problem","why":"The device is recognized at hardware level, but it has no partition Windows can read, or no letter is assigned.","more":"To check: Win+X → Disk Management. Formatting erases the data — be careful!"},
+   {"t":"The flash drive does not show up","task":"<p>The flash drive is plugged in, its light is on, but there is no new drive in \"This PC\". In Device Manager it is there under \"Disk drives\".</p>","predict":{"q":"Likely cause?","o":["The flash drive has no drive letter assigned or it is not formatted","The keyboard is faulty","The monitor resolution is low","Wi-Fi is off"],"a":0},"result":"No drive letter, or a partition/format problem","why":"The device is recognized at hardware level, but it has no partition Windows can read, or no letter is assigned.","more":"To check: Win+X → Disk Management. Formatting erases the data — be careful!"},
    {"t":"A keyboard in the blue socket","task":"<p>All black sockets are taken; the keyboard was plugged into a blue USB 3.x socket.</p>","predict":{"q":"Does the keyboard work?","o":["Yes, USB is backward compatible","No, it works only in a black socket","Only if a driver is installed","It works, but the letters appear slowly"],"a":0},"result":"Yes, it works fine","why":"USB 3.x ports are backward compatible with USB 2.0 devices.","more":"There is only one downside: a fast port gets \"occupied\"."}]
   </script></div>
 
@@ -959,7 +959,7 @@ code{color:var(--accent)}
 port = input()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2.0\n3\n100\n100\n500","out":"Jami: 700 mA\nYetmaydi: 200 mA kam"},{"in":"3.0\n3\n100\n100\n500","out":"Jami: 700 mA\nYetadi"},{"in":"2.0\n2\n100\n400","out":"Jami: 500 mA\nYetadi","nom":"chegara 500"},{"in":"3.0\n4\n300\n300\n200\n200","out":"Jami: 1000 mA\nYetmaydi: 100 mA kam"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2.0\n3\n100\n100\n500","out":"Jami: 700 mA\nYetmaydi: 200 mA kam"},{"in":"3.0\n3\n100\n100\n500","out":"Jami: 700 mA\nYetadi"},{"in":"2.0\n2\n100\n400","out":"Jami: 500 mA\nYetadi","nom":"boundary 500"},{"in":"3.0\n4\n300\n300\n200\n200","out":"Jami: 1000 mA\nYetmaydi: 100 mA kam"}]</script>
   <script type="text/plain" class="yechim">
 port = input()
 n = int(input())
@@ -991,7 +991,7 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
   <div class="w-trials" data-title="6. Studio problems" data-desc="In each situation choose the most correct action."><script type="application/json">
   [{"t":"The mouse \"freezes\"","task":"<p>The USB receiver of a wireless mouse is at the back of the computer, next to the metal case. The cursor freezes from time to time.</p>","predict":{"q":"What do you do first?","o":["Move the receiver to the front panel or, through an extension cable, closer to the mouse","Reinstalling Windows","Replace the monitor","Unplug the keyboard"],"a":0},"result":"Move the receiver closer","why":"A metal case and other USB 3.x devices can interfere with the 2.4 GHz signal. Reducing the distance and obstacles is the simplest fix.","more":"Check the battery too."},
    {"t":"The microphone is silent","task":"<p>The headset is plugged into the right sockets, but the Settings → Sound → Input bar does not move. \"Microphone array (laptop)\" is selected in the Input list.</p>","predict":{"q":"What should be done?","o":["Select the headset microphone from the Input list","Turn off the speaker","Move the cable to the green socket","Change the screen resolution"],"a":0},"result":"Choose the right input device","why":"Windows knows several microphones; the one you use must be selected in the list.","more":"We will check the privacy settings (microphone access) in Lab work 5."},
-   {"t":"Printer ulanmaydi","task":"<p>When a USB printer is plugged in, Device Manager shows \"Other devices → Unknown device\", state: Code 28.</p>","predict":{"q":"Cause and solution?","o":["No driver — install the manufacturer's driver or use Windows Update","The cable is in the wrong socket — plug it into the green socket","The printer is disabled — Enable","Increase the monitor resolution"],"a":0},"result":"A driver must be installed","why":"Code 28 — the drivers are not installed.","more":"Full work with printers is in Lab work 6, drivers in Lab work 17."}]
+   {"t":"The printer will not connect","task":"<p>When a USB printer is plugged in, Device Manager shows \"Other devices → Unknown device\", state: Code 28.</p>","predict":{"q":"Cause and solution?","o":["No driver — install the manufacturer's driver or use Windows Update","The cable is in the wrong socket — plug it into the green socket","The printer is disabled — Enable","Increase the monitor resolution"],"a":0},"result":"A driver must be installed","why":"Code 28 — the drivers are not installed.","more":"Full work with printers is in Lab work 6, drivers in Lab work 17."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Which port to choose?" data-desc="Choose the connection that best fits the situation."><script type="application/json">
@@ -1071,7 +1071,7 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
    {"q":"Where in Settings do you select the microphone?","o":["Settings → System → Sound → Input","Settings → Personalization","Settings → Accounts","Settings → Time & language"],"a":0,"e":"In the Input section you choose the device and test it with the \"Input volume\" bar."},
    {"q":"The device status is \"This device is disabled. (Code 22)\". The solution?","o":["Enable device","Uninstall the driver","Formatting the computer","Plug the cable into the green socket"],"a":0,"e":"Code 22 — the device was disabled manually."},
    {"q":"What is the correct way to safely disconnect an external drive?","o":["This PC → right-click the drive → Eject","Pull the cable without turning off the computer","Formatting a disk","Turn off the monitor"],"a":0,"e":"Or the \"Safely Remove Hardware\" icon on the taskbar."},
-   {"q":"A laptop has one USB-C and you need: monitor, Ethernet, charging. The most correct solution?","o":["USB-C docking station (PD, HDMI, RJ-45)","Passiv USB 2.0 hub","HDMI splitter","Bluetooth adapter"],"a":0,"e":"A dock provides picture, network, USB and charging through one cable."}]
+   {"q":"A laptop has one USB-C and you need: monitor, Ethernet, charging. The most correct solution?","o":["USB-C docking station (PD, HDMI, RJ-45)","Passive USB 2.0 hub","HDMI splitter","Bluetooth adapter"],"a":0,"e":"A dock provides picture, network, USB and charging through one cable."}]
   </script></div>
 </section>
 
@@ -1324,7 +1324,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

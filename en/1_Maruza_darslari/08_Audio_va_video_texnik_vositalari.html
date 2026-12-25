@@ -676,7 +676,7 @@ code{color:var(--accent)}
         <rect x="200" y="50" width="80" height="50" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#2563EB" stroke-width="2"/><text x="240" y="80" text-anchor="middle" class="svg-text">ADC</text>
         <rect x="310" y="40" width="90" height="70" rx="10" fill="#34D399" fill-opacity=".2" stroke="#059669" stroke-width="2"/><text x="355" y="72" text-anchor="middle" class="svg-text">computer</text><text x="355" y="90" text-anchor="middle" class="svg-muted">0101 1100…</text>
         <rect x="430" y="50" width="80" height="50" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#2563EB" stroke-width="2"/><text x="470" y="80" text-anchor="middle" class="svg-text">DAC</text>
-        <rect x="540" y="50" width="80" height="50" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="580" y="80" text-anchor="middle" class="svg-text">kolonka</text>
+        <rect x="540" y="50" width="80" height="50" rx="10" fill="#A78BFA" fill-opacity=".2" stroke="#6D28D9" stroke-width="2"/><text x="580" y="80" text-anchor="middle" class="svg-text">speaker</text>
         <path d="M630 75 q8 -20 16 0 t16 0" fill="none" stroke="#FB923C" stroke-width="3"/>
         <g stroke="#827C9E" stroke-width="2"><path d="M170 75h28"/><path d="M280 75h28"/><path d="M400 75h28"/><path d="M510 75h28"/></g>
         <text x="185" y="135" text-anchor="middle" class="svg-muted">analog (voltage)</text><text x="355" y="135" text-anchor="middle" class="svg-muted">digital (numbers)</text><text x="525" y="135" text-anchor="middle" class="svg-muted">analog (voltage)</text>
@@ -718,7 +718,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m08-pol'); if(!w) return;
-    var P={omni:['Omnidirectional',1,0,'The same from all sides. Round-table talk, room atmosphere; but it records noise too.'],card:['Kardioid',0.5,0.5,'Records the front, hardly hears the rear (zero at 180°). Vocals, podcasts, stage — the most common.'],sup:['Superkardioid',0.37,0.63,'Narrower, picks up less side noise; has a small rear lobe. Stage, film (shotgun microphones).'],fig8:['Sakkizsimon (figure-8)',0,1,'Front and back equal, the sides (90°) silent. Two-person interviews, studio techniques.']};
+    var P={omni:['Omnidirectional',1,0,'The same from all sides. Round-table talk, room atmosphere; but it records noise too.'],card:['Kardioid',0.5,0.5,'Records the front, hardly hears the rear (zero at 180°). Vocals, podcasts, stage — the most common.'],sup:['Superkardioid',0.37,0.63,'Narrower, picks up less side noise; has a small rear lobe. Stage, film (shotgun microphones).'],fig8:['Figure-8',0,1,'Front and back equal, the sides (90°) silent. Two-person interviews, studio techniques.']};
     var cur='card', svg=w.querySelector('svg'), A=w.querySelector('.m08-a'), bb=w.querySelector('.m08-b');
     Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=P[k][0];b.setAttribute('data-k',k);b.addEventListener('click',function(){cur=k;draw();});bb.appendChild(b);});
     function draw(){
@@ -760,7 +760,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Device and its purpose"><script type="application/json">
-  [["Audio interface","connects an XLR microphone, provides phantom power and an ADC"],["Sabvufer","produces low-frequency (bass) sounds"],["Dynamic microphone","recording vocals on a noisy stage"],["Petlichka","a small microphone worn on the lecturer’s clothing"],["Video capture card","brings an HDMI signal into the computer over USB"],["Document camera","shows a book lying on the desk on the screen"]]
+  [["Audio interface","connects an XLR microphone, provides phantom power and an ADC"],["Subwoofer","produces low-frequency (bass) sounds"],["Dynamic microphone","recording vocals on a noisy stage"],["Lavalier mic","a small microphone worn on the lecturer’s clothing"],["Video capture card","brings an HDMI signal into the computer over USB"],["Document camera","shows a book lying on the desk on the screen"]]
   </script></div>
 </section>
 
@@ -898,7 +898,7 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-tf" data-title="Quick check: Topic 8.2"><script type="application/json">
-  [{"s":"At 48 kHz sampling, the highest frequency that can be recorded is, in theory, below 24 kHz.","a":true,"e":"Naykvist chastotasi = 48 / 2 = 24 kHz."},
+  [{"s":"At 48 kHz sampling, the highest frequency that can be recorded is, in theory, below 24 kHz.","a":true,"e":"Nyquist frequency = 48 / 2 = 24 kHz."},
    {"s":"Raising the bit depth from 16 to 24 bit mainly widens the dynamic range.","a":true,"e":"Each bit adds ≈ 6 dB."},
    {"s":"A recording with clipping can easily be fully restored later in software.","a":false,"e":"The information about the cut-off peaks is lost — it cannot be recovered."},
    {"s":"The bitrate of stereo CD audio is about 1411 kbit/s.","a":true,"e":"44 100 × 16 × 2 = 1 411 200 bit/s."}]
@@ -950,7 +950,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="Predict: problems in a recording"><script type="application/json">
   [{"t":"Humming","task":"<p>The laptop is connected to its charger, and a constant low hum is heard in the external speaker; unplug the charger and it disappears.</p>","predict":{"q":"Most likely cause?","o":["The speaker is broken","A ground loop: the devices have formed a current loop through different grounding points","The sampling rate is low","Bluetooth xalaqiti"],"a":1},"result":"Plugging all devices into one power strip or installing a ground loop isolator got rid of the problem.","why":"The 50 Hz mains frequency and its harmonics “leak” into the audio line."},
-   {"t":"Chiyillash","task":"<p>The microphone was turned on in the auditorium, the speakers are in the hall, and the lecturer walked up to a speaker.</p>","predict":{"q":"What happens?","o":["The sound becomes clearer","Acoustic feedback: a loud squeal","Nothing changes","The microphone turns off"],"a":1},"result":"A loud squeal (feedback).","why":"The speaker’s sound returns to the microphone and is amplified again — the loop closes. Place the speakers in front of the microphone and point the back of a cardioid microphone toward the speaker."},
+   {"t":"Squealing","task":"<p>The microphone was turned on in the auditorium, the speakers are in the hall, and the lecturer walked up to a speaker.</p>","predict":{"q":"What happens?","o":["The sound becomes clearer","Acoustic feedback: a loud squeal","Nothing changes","The microphone turns off"],"a":1},"result":"A loud squeal (feedback).","why":"The speaker’s sound returns to the microphone and is amplified again — the loop closes. Place the speakers in front of the microphone and point the back of a cardioid microphone toward the speaker."},
    {"t":"Yellow faces","task":"<p>The camera’s white balance is locked to “Daylight”, while the room is lit by warm-colored incandescent lamps.</p>","predict":{"q":"What will the colors look like in the video?","o":["Too blue","With a yellow-orange cast","Black and white","Correct"],"a":1},"result":"The picture came out yellowish; after setting white balance to ≈ 3000 K, the white wall looked white.","why":"The camera assumed the light was daylight and did not correct its warm color."},
    {"t":"Headset microphone","task":"<p>A 4-contact (TRRS) phone headset was plugged into a computer’s 3-contact (TRS) jack meant only for headphones.</p>","predict":{"q":"What works?","o":["Everything works","The headphones work, the microphone doesn’t (or the sound is odd)","Nothing works and the computer breaks","Only the microphone works"],"a":1},"result":"There is listening, no microphone.","why":"A TRS jack has no microphone contact. You need a splitter adapter (TRRS → 2 × TRS) or a USB headset."}]
   </script></div>
@@ -999,7 +999,7 @@ code{color:var(--accent)}
    {"q":"What is aliasing?","o":["A frequency above Nyquist being recorded as a false low frequency","Cutting off of the signal peaks","The echo of a sound","Compression of a file"],"a":0,"e":"Cutting off of the peaks is clipping."},
    {"q":"How many quantization levels does 16-bit audio have?","o":["65 536","16","256","1024"],"a":0,"e":"2^16 = 65 536."},
    {"q":"What is the bitrate of stereo, 48 kHz, 16 bit PCM audio?","o":["1536 kbit/s","768 kbit/s","128 kbit/s","3072 kbit/s"],"a":0,"e":"48 000 × 16 × 2 = 1 536 000 bit/s."},
-   {"q":"Which microphone requires phantom power (+48 V)?","o":["Kondensator (XLR)","Dinamik","Any USB microphone","None of them"],"a":0,"e":"USB condenser microphones get power from USB."},
+   {"q":"Which microphone requires phantom power (+48 V)?","o":["Condenser (XLR)","Dynamic","Any USB microphone","None of them"],"a":0,"e":"USB condenser microphones get power from USB."},
    {"q":"Which choice is best for vocals on a noisy stage?","o":["A cardioid dynamic microphone","An omnidirectional (omni) condenser microphone","A figure-eight ribbon microphone","A laptop’s built-in microphone"],"a":0,"e":"It picks up little rear and side noise, and is rugged."},
    {"q":"At roughly what level are the peaks recommended to be in a speech recording?","o":["−12…−6 dBFS","Above 0 dBFS","−60 dBFS","Exactly +6 dBFS"],"a":0,"e":"It leaves a reserve against clipping."},
    {"q":"What is the approximate color temperature of daylight?","o":["5500–6500 K","1000 K","2700 K","20 000 K"],"a":0,"e":"An incandescent lamp ≈ 2700–3200 K."},
@@ -1253,7 +1253,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

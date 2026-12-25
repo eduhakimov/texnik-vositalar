@@ -659,8 +659,8 @@ code{color:var(--accent)}
    {"t":"Device Manager","d":"A tool that shows all devices in Windows, their status and drivers. Launch: devmgmt.msc or the Win+X menu."},
    {"t":"Digitally signed driver","d":"A driver verified by the manufacturer and Microsoft and confirmed with a digital signature. Unsigned drivers can be dangerous."},
    {"t":"Roll Back Driver","d":"A function that returns a driver to its previous version when a problem appears after an update."},
-   {"t":"Konfiguratsiya","d":"Adjusting device parameters to working conditions: resolution, frequency, default device, port, power mode and more."},
-   {"t":"Diagnostika","d":"The process of checking a device’s technical condition and finding the cause of a fault."},
+   {"t":"Configuration","d":"Adjusting device parameters to working conditions: resolution, frequency, default device, port, power mode and more."},
+   {"t":"Diagnostics","d":"The process of checking a device’s technical condition and finding the cause of a fault."},
    {"t":"POST","d":"Power-On Self-Test — the initial self-check that BIOS/UEFI performs when the computer is switched on. If there is an error, it signals by a beep or an indicator."},
    {"t":"S.M.A.R.T.","d":"A self-monitoring system of hard disks and SSDs: errors, reallocated sectors, power-on hours and other indicators."},
    {"t":"Event Viewer","d":"A log that records Windows system, application and security events (errors, warnings) over time. Launch: eventvwr.msc."}
@@ -823,8 +823,8 @@ usbhub       USB Hub Driver         Kernel
     var w=document.getElementById('m13-dm'); if(!w) return;
     var A=[['upd','Update the driver'],['rb','Roll Back'],['en','Switch the device on'],['rs','Uninstall and rescan for hardware'],['no','Doing nothing']];
     var D0=[
-      {c:'Displey adapterlari',n:'Video adapter (integrated)',s:'ok',st:'This device is working properly.\nThe device is working correctly.',note:'User complaint: “After the driver was updated yesterday the screen flickers and the resolution dropped to 1024×768.”',a:'rb',why:'The problem started after the update — the quickest and safest fix is to go back to the previously working driver.'},
-      {c:'Tarmoq adapterlari',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\nThe device is turned off.',note:'Complaint: “The Wi-Fi list doesn’t show up at all.”',a:'en',why:'Code 22 — the device has simply been disabled. Enabling it is enough.'},
+      {c:'Display adapters',n:'Video adapter (integrated)',s:'ok',st:'This device is working properly.\nThe device is working correctly.',note:'User complaint: “After the driver was updated yesterday the screen flickers and the resolution dropped to 1024×768.”',a:'rb',why:'The problem started after the update — the quickest and safest fix is to go back to the previously working driver.'},
+      {c:'Network adapters',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\nThe device is turned off.',note:'Complaint: “The Wi-Fi list doesn’t show up at all.”',a:'en',why:'Code 22 — the device has simply been disabled. Enabling it is enough.'},
       {c:'Other devices',n:'Unknown device',s:'warn',st:'The drivers for this device are not installed. (Code 28)\nDrivers for the device are not installed.',note:'Hardware ID: USB\\VID_xxxx&PID_yyyy — a newly connected document scanner.',a:'upd',why:'Code 28 — there is no driver. Identify the manufacturer by the hardware ID and install the official driver.'},
       {c:'Kameralar',n:'USB webcam',s:'warn',st:'Windows has stopped this device because it has reported problems. (Code 43)\nWindows stopped the device because it reported a problem.',note:'Complaint: “The camera is connected through a USB hub and works only sometimes.”',a:'rs',why:'Code 43 is often a connection or power problem. Turn the device off, plug it directly into a computer port and rescan; if it recurs, check the cable or the camera.'},
       {c:'Print queues',n:'Laser printer (USB)',s:'warn',st:'This device cannot start. (Code 10)\nThe device cannot be started.',note:'The printer is connected with the generic driver installed by Windows.',a:'upd',why:'For Code 10 the first step is to install or update the manufacturer’s matching driver.'},
@@ -1040,7 +1040,7 @@ usbhub       USB Hub Driver         Kernel
     <div><span class="e">:ik-telefon:</span><b>Call-centre tech support</b>The question “Have you tried turning it off and on?” seems funny, but it is exactly the “start with the simple” principle.</div>
   </div>
   <div class="w-match" data-title="Tool and its purpose"><script type="application/json">
-  [["devmgmt.msc","Status of devices and drivers"],["eventvwr.msc","System error log"],["mdsched.exe","Checking RAM"],["sfc /scannow","Restoring system files"],["msinfo32","A full report about the system"],["Multimetr","Measuring voltage and cable breaks"]]
+  [["devmgmt.msc","Status of devices and drivers"],["eventvwr.msc","System error log"],["mdsched.exe","Checking RAM"],["sfc /scannow","Restoring system files"],["msinfo32","A full report about the system"],["Multimeter","Measuring voltage and cable breaks"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"Even without a driver the OS can recognize a device, but cannot use all of its capabilities.","a":true,"e":"For example, an “Unknown device” or functions limited by a generic driver."},
@@ -1063,7 +1063,7 @@ usbhub       USB Hub Driver         Kernel
    {"q":"What is the first stage of the diagnostic method?","o":["Gathering information (symptom, time, previous changes)","Open up the device","Replace parts","Reinstalling the OS"],"a":0,"e":"First, a precise symptom and context."},
    {"q":"Which built-in Windows tool checks RAM?","o":["mdsched.exe (Windows Memory Diagnostic)","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic."},
    {"q":"The computer turns on but there is no picture on the monitor. What is checked first?","o":["That the monitor is on and the correct input source is selected","Replace the graphics card","Check the processor","Reinstalling the OS"],"a":0,"e":"From simple to complex."},
-   {"q":"What is the method of testing by replacing a suspect cable with a known working one called?","o":["The “known good part” replacement method","Roll back","Plug and Play","Hujjatlashtirish"],"a":0,"e":"If the problem moves with the part, that part is to blame."}]
+   {"q":"What is the method of testing by replacing a suspect cable with a known working one called?","o":["The “known good part” replacement method","Roll back","Plug and Play","Documentation"],"a":0,"e":"If the problem moves with the part, that part is to blame."}]
   </script></div>
 </section>
 
@@ -1314,7 +1314,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

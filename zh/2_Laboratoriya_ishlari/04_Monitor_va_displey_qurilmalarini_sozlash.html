@@ -779,7 +779,7 @@ code{color:var(--accent)}
         req:{mode:'dup',res:'1024x768',scale:'100'}},
       {nom:'3. 竖屏显示器',task:'<b>客户：</b>一位开发者给笔记本接了一台额外的 24″ FHD 显示器（1920×1080，75 Hz），并把它在支架上旋转了 90°。要求：笔记本屏幕和显示器上显示<b>不同</b>的窗口，显示器竖放，最高刷新率，原生分辨率。',nat:'1920x1080',res:['1920x1080','1680x1050','1280x1024','1024x768'],hz:[50,60,75],d:24,
         req:{mode:'ext',or:'p',hz:'75',res:'1920x1080'}},
-      {nom:'4. Kechki ish',task:'<b>客户：</b>14″ 笔记本，原生 2880×1800，90 Hz。晚上写文档。要求：原生分辨率，工作区为 <b>1440×900</b> 个“逻辑像素”（让文字读起来像在 FHD 屏幕上一样），最高刷新率，减少蓝光。',nat:'2880x1800',res:['2880x1800','1920x1200','1680x1050','1440x900'],hz:[60,90],d:14,
+      {nom:'4. 晚间工作',task:'<b>客户：</b>14″ 笔记本，原生 2880×1800，90 Hz。晚上写文档。要求：原生分辨率，工作区为 <b>1440×900</b> 个“逻辑像素”（让文字读起来像在 FHD 屏幕上一样），最高刷新率，减少蓝光。',nat:'2880x1800',res:['2880x1800','1920x1200','1680x1050','1440x900'],hz:[60,90],d:14,
         req:{res:'2880x1800',scale:'200',hz:'90',night:true}}
     ];
     var cur=0, done=[false,false,false,false], st=S.map(function(s){ return {mode:'pc',scale:'100',res:s.res[1],or:'l',hz:String(s.hz[0]),night:false}; });
@@ -925,10 +925,10 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-quiz" data-title="2. 哪种 Win+P 模式？" data-desc="选择适合该情景的模式。"><script type="application/json">
-  [{"q":"演讲者想在投影仪上显示幻灯片，在笔记本上看备注。","o":["扩展方式","Takrorlash","PC screen only","Second screen only"],"a":0,"e":"不同屏幕上显示不同内容——Extend。"},
-   {"q":"在商店收银台，顾客和收银员都要看到同一张小票。","o":["Takrorlash","扩展方式","Second screen only","PC screen only"],"a":0,"e":"两块屏幕上显示同一画面——Duplicate。"},
-   {"q":"合上笔记本盖子，在大显示器上工作（不需要笔记本屏幕）。","o":["Second screen only","Takrorlash","扩展方式","PC screen only"],"a":0,"e":"Second screen only——画面只在外接显示器上。"},
-   {"q":"拔掉投影仪，回到只用笔记本工作。","o":["PC screen only","Takrorlash","扩展方式","Second screen only"],"a":0,"e":"PC screen only。"}]
+  [{"q":"演讲者想在投影仪上显示幻灯片，在笔记本上看备注。","o":["扩展方式","复制","PC screen only","Second screen only"],"a":0,"e":"不同屏幕上显示不同内容——Extend。"},
+   {"q":"在商店收银台，顾客和收银员都要看到同一张小票。","o":["复制","扩展方式","Second screen only","PC screen only"],"a":0,"e":"两块屏幕上显示同一画面——Duplicate。"},
+   {"q":"合上笔记本盖子，在大显示器上工作（不需要笔记本屏幕）。","o":["Second screen only","复制","扩展方式","PC screen only"],"a":0,"e":"Second screen only——画面只在外接显示器上。"},
+   {"q":"拔掉投影仪，回到只用笔记本工作。","o":["PC screen only","复制","扩展方式","Second screen only"],"a":0,"e":"PC screen only。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. 工作区与宽高比" data-desc="输入三行：水平像素、垂直像素、缩放百分比（整数）。输出两行：“Ish maydoni: W×H”（每个值为 像素 × 100 ÷ 缩放，整除 //）和“Nisbat: a:b”（按最大公约数约分；使用 math.gcd）。乘号为“×”。（“Ish maydoni”和“Nisbat”按原样用乌兹别克语输出；释义：工作区、比例。）" data-stdin="2560\n1440\n125">
@@ -956,7 +956,7 @@ print(f"Nisbat: {w // g}:{h // g}")
   <div class="w-quiz" data-title="5. Windows 路径" data-desc="所需设置在哪里？"><script type="application/json">
   [{"q":"在 Windows 11 中，刷新率在哪里选择？","o":["System → Display → Advanced display","系统 → 声音","个性化 → 背景","Bluetooth & devices → Mouse"],"a":0,"e":"“Choose a refresh rate”列表。"},
    {"q":"有多台显示器时，怎么知道哪一台是“1”？","o":["Display 窗口中的“Identify”按钮","Win+L","任务管理器","文件管理器"],"a":0,"e":"每块屏幕上都会出现一个大数字。"},
-   {"q":"怎样打开 ClearType 文字调节器？","o":["Win+R → cttune","Win+R → dccw","Win+R → devmgmt.msc","Win+R → msinfo32"],"a":0,"e":"cttune — ClearType Text Tuner; dccw — rang kalibrlash."},
+   {"q":"怎样打开 ClearType 文字调节器？","o":["Win+R → cttune","Win+R → dccw","Win+R → devmgmt.msc","Win+R → msinfo32"],"a":0,"e":"cttune 是 ClearType 文本调谐器；dccw 是颜色校准。"},
    {"q":"第二台显示器已连接，但 Windows 看不到它。Display 窗口中该点哪个按钮？","o":["检测（Detect）","识别（Identify）","夜间模式","HDR"],"a":0,"e":"Detect 会重新搜索已连接的显示器。Identify 会显示编号。"},
    {"q":"怎样让屏幕在晚上工作时自动变暖？","o":["Display → Night light → 计划","把缩放设为200%","降低分辨率","把方向设为 Portrait"],"a":0,"e":"Night light 计划可按时间或日落时开启。"}]
   </script></div>
@@ -1029,7 +1029,7 @@ print(f"Nisbat: {w // g}:{h // g}")
     <li>坏点在浅色背景上可见，亮点在黑色背景上可见。</li>
   </ol></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"27″ QHD 显示器上文字太小。最正确的解决办法是？","o":["分辨率保持 2560×1440，缩放 125%","Ruxsat 1920×1080","Ruxsat 1280×720","更改方向"],"a":0,"e":"原生分辨率保持清晰，缩放则放大元素。"},
+  [{"q":"27″ QHD 显示器上文字太小。最正确的解决办法是？","o":["分辨率保持 2560×1440，缩放 125%","分辨率 1920×1080","分辨率 1280×720","更改方向"],"a":0,"e":"原生分辨率保持清晰，缩放则放大元素。"},
    {"q":"显示器是 165 Hz，但列表中最高只有 60 Hz。你首先检查什么？","o":["线缆和接口类型，然后是显卡驱动","夜间模式","声音设置","鼠标 DPI"],"a":0,"e":"刷新率是三方协议：显示器、线缆/接口、显卡。"},
    {"q":"哪种技术没有背光？","o":["OLED","IPS","VA","QLED"],"a":0,"e":"OLED像素自身发光；其余都是LCD加背光。"},
    {"q":"3840×2160 的屏幕，缩放 200%。工作区是多少？","o":["1920×1080","3840×2160","2560×1440","7680×4320"],"a":0,"e":"3840 ÷ 2 = 1920; 2160 ÷ 2 = 1080."},
@@ -1286,7 +1286,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

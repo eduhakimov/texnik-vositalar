@@ -657,7 +657,7 @@ code{color:var(--accent)}
    {"t":"宽高比（aspect ratio）","d":"画面宽与高之比：4:3、16:10、16:9。选错的话，圆会变成椭圆。"},
    {"t":"梯形校正（Keystone）","d":"校正投影仪斜对幕布时产生的梯形。数字梯形校正会“丢掉”一部分像素。"},
    {"t":"投射比（throw ratio）","d":"距离与画面宽度之比：TR = D / W。TR = 1.5时，3米距离处画面宽2米。"},
-   {"t":"ANSI lumen","d":"投影仪亮度的标准单位。明亮的房间和大幕布需要更多流明。"}
+   {"t":"ANSI 流明","d":"投影仪亮度的标准单位。明亮的房间和大幕布需要更多流明。"}
   ]
   </script></div>
 </section>
@@ -721,7 +721,7 @@ code{color:var(--accent)}
         <text x="255" y="205" text-anchor="middle" fill="#FB923C">投影仪</text>
         <path d="M300 160 L600 30 M300 170 L600 200" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
         <rect x="600" y="30" width="12" height="170" fill="rgba(167,139,250,.25)" stroke="#A78BFA"/>
-        <text x="630" y="118" fill="#A78BFA">在W</text>
+        <text x="630" y="118" fill="#A78BFA">W</text>
         <path d="M300 220 L600 220" stroke="#34D399" stroke-width="1.5"/>
         <path d="M300 214 L300 226 M600 214 L600 226" stroke="#34D399" stroke-width="1.5"/>
         <text x="450" y="214" text-anchor="middle" fill="#34D399">D = TR × W</text>
@@ -835,7 +835,7 @@ code{color:var(--accent)}
       box.querySelectorAll('label').forEach(function(l,i){ var v=l.querySelector('select').value; var ok=v===SC[i][1]; if(ok) got++; l.className=v?(ok?'ok':'no'):'no'; });
       w.querySelector('.a08-res').textContent=got+' / '+SC.length+(got===SC.length?' ——太好了！现在到真实的笔记本上再做一遍。':' ——请在模拟器中重新查看标红的项目。');
       w.querySelector('.w-score').textContent=got+' / '+SC.length;
-      if(window.KG&&KG.setScore) KG.setScore('a08-winp',got,SC.length,'Win+P vaziyatlari');
+      if(window.KG&&KG.setScore) KG.setScore('a08-winp',got,SC.length,'Win+P 应用情景');
     });
     show('dup');
   })();
@@ -996,7 +996,7 @@ code{color:var(--accent)}
     w.querySelector('.a08-chk').addEventListener('click',function(){
       var got=0;
       box.querySelectorAll('.a08-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=Math.max(0.02*Q[i][1],0.01)+(i===3?0.7:0); d.querySelector('.a08-m').textContent=ok?'✓':'✗'; d.querySelector('.a08-m').style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a08-res').textContent=got+' / '+Q.length+(got===Q.length?' — barakalla!':' ——请再看公式：D = TR × W。');
+      w.querySelector('.a08-res').textContent=got+' / '+Q.length+(got===Q.length?' ——做得好！':' ——请再看公式：D = TR × W。');
       w.querySelector('.w-score').textContent=got+' / '+Q.length;
       if(window.KG&&KG.setScore) KG.setScore('a08-calc',got,Q.length,'投影计算器');
     });
@@ -1078,7 +1078,7 @@ code{color:var(--accent)}
         w.querySelectorAll('.a08-q').forEach(function(d,i){ var f=d.querySelector('input,select'), ok;
           if(typeof A[i]==='number'){ var v=parseFloat(f.value.replace(',','.')); ok=!isNaN(v)&&Math.abs(v-A[i])<=0.02*A[i]; } else ok=f.value===A[i];
           var m=d.querySelector('.a08-m'); m.textContent=ok?'✓':'✗'; m.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-        w.querySelector('.a08-res').textContent=got===6?'6 / 6——项目完成！你像真正的工程师一样完成了计算。':got+' / 6. Maslahat: D = TR × W; 16:10 da H = W × 10 / 16; WUXGA = 1920×1200.';
+        w.querySelector('.a08-res').textContent=got===6?'6 / 6——项目完成！你像真正的工程师一样完成了计算。':got+' / 6。提示：D = TR × W；16:10 时 H = W × 10 / 16；WUXGA = 1920×1200。';
         if(window.KG&&KG.setScore) KG.setScore('a08-boss',got,6,'Boss关：301教室项目');
       });
     })();
@@ -1094,11 +1094,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-video:</span><b>电影之夜</b>“仅第二屏幕”加上暗下来的大厅：笔记本屏幕的光不会打扰任何人。</div>
   </div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"Win+P的哪种模式会关闭笔记本屏幕？","o":["仅第二屏幕","Takrorlash","扩展方式","仅电脑屏幕"],"a":0,"e":"在“仅第二屏幕”（Second screen only）模式下，画面只输出到投影仪。"},
-   {"q":"TR = 2,0, ekran eni 1,5 m. Masofa?","o":["3,0 m","0,75 m","1,5 m","3,5 m"],"a":0,"e":"D = TR × W = 2,0 × 1,5 = 3,0 m."},
+  [{"q":"Win+P的哪种模式会关闭笔记本屏幕？","o":["仅第二屏幕","复制","扩展方式","仅电脑屏幕"],"a":0,"e":"在“仅第二屏幕”（Second screen only）模式下，画面只输出到投影仪。"},
+   {"q":"TR = 2.0，屏幕宽 1.5 m。距离是多少？","o":["3,0 m","0,75 m","1,5 m","3,5 m"],"a":0,"e":"D = TR × W = 2,0 × 1,5 = 3,0 m."},
    {"q":"调试投影仪时什么时候调焦？","o":["在梯形校正和变焦之后，放在最后","最先","打开投影仪之前","从不——它是自动的"],"a":0,"e":"几何形状和大小一变，焦距也随之改变。"},
    {"q":"出现“No Signal”。首先检查什么？","o":["投影仪上选定的信号源（Source）","灯泡使用时数","空气滤网","投影仪固件版本"],"a":0,"e":"最快可查、也最常见的原因是选了别的输入端。"},
-   {"q":"哪种线缆也能传输声音？","o":["HDMI","VGA","两者都能","Hech biri"],"a":0,"e":"HDMI同时传输数字图像和声音；VGA只传模拟图像。"}]
+   {"q":"哪种线缆也能传输声音？","o":["HDMI","VGA","两者都能","以上都不是"],"a":0,"e":"HDMI同时传输数字图像和声音；VGA只传模拟图像。"}]
   </script></div>
 </section>
 
@@ -1351,7 +1351,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

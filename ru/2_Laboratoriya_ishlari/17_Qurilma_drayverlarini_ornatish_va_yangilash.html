@@ -651,9 +651,9 @@ code{color:var(--accent)}
   [
    {"t":"Драйвер (driver)","d":"Программа-«переводчик» между операционной системой и устройством. Обычно пакет из файлов .inf, .sys и .cat."},
    {"t":"Диспетчер устройств (Device Manager)","d":"Средство Windows, показывающее все устройства, их состояние и драйверы: Win+X → Диспетчер устройств или devmgmt.msc."},
-   {"t":"Hardware ID","d":"Идентификатор устройства: PCI\\VEN_8086&DEV_… или USB\\VID_046D&PID_…. VEN/VID — производитель, DEV/PID — модель."},
+   {"t":"ИД оборудования (Hardware ID)","d":"Идентификатор устройства: PCI\\VEN_8086&DEV_… или USB\\VID_046D&PID_…. VEN/VID — производитель, DEV/PID — модель."},
    {"t":"Код ошибки (Code NN)","d":"Число в поле состояния устройства: 10 — не запускается, 22 — отключено, 28 — драйвер не установлен, 43 — устройство сообщило об ошибке, 52 — не проверена цифровая подпись."},
-   {"t":"Roll Back Driver","d":"Возврат к предыдущей версии драйвера. Активно, только если прежний драйвер сохранён в системе."},
+   {"t":"Откатить драйвер (Roll Back Driver)","d":"Возврат к предыдущей версии драйвера. Активно, только если прежний драйвер сохранён в системе."},
    {"t":"Необязательные обновления","d":"Раздел Windows Update: обновления драйверов, не устанавливаемые автоматически, выбираются здесь вручную."},
    {"t":"Driver Store и pnputil","d":"Driver Store — место, где Windows хранит установленные пакеты драйверов. pnputil — инструмент командной строки для работы с ними."},
    {"t":"Цифровая подпись","d":"Гарантия, что пакет драйвера подписан производителем и не изменён. Современная Windows обычно не загружает неподписанный драйвер."}
@@ -801,12 +801,12 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
     };
     function D(){ return [
       {c:'Аудиовходы и аудиовыходы',n:'Speakers (Realtek(R) Audio)',s:'ok'},
-      {c:'Displey adapterlari',n:'Microsoft Basic Display Adapter',s:'ok',bad:1,code:'—',st:'Устройство работает нормально.',prov:'Microsoft',date:'21.06.2006',ver:'10.0.x',sig:'Microsoft Windows',hw:'PCI\\VEN_8086&DEV_…&SUBSYS_…',note:'Разрешение только 1024×768, яркость не регулируется. Это «запасной» универсальный драйвер Windows: настоящий графический драйвер не установлен.',fix:['wu','oem'],why:'Установлен графический драйвер Intel (VEN_8086): разрешение 1920×1080, яркость регулируется.'},
+      {c:'Видеоадаптеры',n:'Microsoft Basic Display Adapter',s:'ok',bad:1,code:'—',st:'Устройство работает нормально.',prov:'Microsoft',date:'21.06.2006',ver:'10.0.x',sig:'Microsoft Windows',hw:'PCI\\VEN_8086&DEV_…&SUBSYS_…',note:'Разрешение только 1024×768, яркость не регулируется. Это «запасной» универсальный драйвер Windows: настоящий графический драйвер не установлен.',fix:['wu','oem'],why:'Установлен графический драйвер Intel (VEN_8086): разрешение 1920×1080, яркость регулируется.'},
       {c:'Kameralar',n:'Integrated Camera',s:'d',bad:1,code:'22',st:'Это устройство отключено. (Code 22)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\VID_…&PID_…&MI_00',note:'Студент говорит: «камера не работает». Недавно кто-то отключил камеру ради конфиденциальности.',fix:['en'],why:'Устройство включено — камера работает.'},
       {c:'Klaviaturalar',n:'Standard PS/2 Keyboard',s:'ok'},
       {c:'Sichqonchalar',n:'HID-compliant mouse',s:'ok'},
-      {c:'Tarmoq adapterlari',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'Запуск этого устройства невозможен. (Code 10)',prov:'Intel',date:'установлен вчера',ver:'новая версия (Windows Update)',sig:'Microsoft Windows Hardware Compatibility Publisher',hw:'PCI\\VEN_8086&DEV_…',note:'Вчера вечером через Windows Update установлен новый драйвер. До этого Wi‑Fi работал без проблем. Кнопка «Откатить драйвер» активна.',fix:['rb'],why:'Откатили на прежний драйвер — Wi‑Fi восстановлен. Запишите в журнал и ждите исправленную версию от производителя.'},
-      {c:'Tarmoq adapterlari',n:'Realtek PCIe GbE Family Controller',s:'ok'},
+      {c:'Сетевые адаптеры',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'Запуск этого устройства невозможен. (Code 10)',prov:'Intel',date:'установлен вчера',ver:'новая версия (Windows Update)',sig:'Microsoft Windows Hardware Compatibility Publisher',hw:'PCI\\VEN_8086&DEV_…',note:'Вчера вечером через Windows Update установлен новый драйвер. До этого Wi‑Fi работал без проблем. Кнопка «Откатить драйвер» активна.',fix:['rb'],why:'Откатили на прежний драйвер — Wi‑Fi восстановлен. Запишите в журнал и ждите исправленную версию от производителя.'},
+      {c:'Сетевые адаптеры',n:'Realtek PCIe GbE Family Controller',s:'ok'},
       {c:'Bluetooth',n:'Generic Bluetooth Adapter',s:'w',bad:1,code:'52',st:'Windows не может проверить цифровую подпись драйверов, необходимых для этого устройства. (Code 52)',prov:'неизвестно',date:'—',ver:'1.0.0.1',sig:'Нет цифровой подписи',hw:'USB\\VID_8087&PID_…',note:'Пользователь скачал драйвер по ссылке с форума, чтобы было «побыстрее», и установил. VID_8087 — код USB-устройств Intel.',fix:['un'],why:'Неподписанный драйвер удалён, установлен официальный подписанный — Bluetooth работает.'},
       {c:'Другие устройства',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'Для этого устройства не установлены драйверы. (Code 28)',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'Появилось после переустановки Windows. VEN_8086 — Intel; часто это интерфейс управления в составе чипсета. Автопоиск ответил «драйвер не найден».',fix:['oem','wu'],why:'Установлен драйвер чипсета/интерфейса управления от производителя ноутбука — устройство перешло в свою категорию.'},
       {c:'USB kontrollerlari',n:'Unknown USB Device (Device Descriptor Request Failed)',s:'w',bad:1,code:'43',st:'Windows остановила это устройство, так как оно сообщило о неполадках. (Code 43)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',note:'Внешний диск в порту на передней панели. Кабель перегнут. Устройство даже не успело представиться (дескриптор).',fix:['phy'],why:'Диск подключён новым кабелем к порту на задней панели — внешний диск распознан.'},
@@ -824,7 +824,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
     function panel(){
       var p=document.getElementById('a17-p'); if(sel<0){ p.innerHTML='Выберите устройство слева. Жёлтый «!» — проблема, серый «↓» — отключено. Но проверяйте и устройства без значков!'; return; }
       var d=devs[sel];
-      var rows=[['Holat',d.st||'Устройство работает нормально.'],['Поставщик драйвера',d.prov||'производитель'],['Дата драйвера',d.date||'—'],['Версия',d.ver||'—'],['Цифровая подпись',d.sig||'Microsoft Windows Hardware Compatibility Publisher'],['Hardware Ids',d.hw||'—']];
+      var rows=[['Состояние',d.st||'Устройство работает нормально.'],['Поставщик драйвера',d.prov||'производитель'],['Дата драйвера',d.date||'—'],['Версия',d.ver||'—'],['Цифровая подпись',d.sig||'Microsoft Windows Hardware Compatibility Publisher'],['Hardware Ids',d.hw||'—']];
       var h='<b>'+d.n+'</b><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</table>';
       if(d.note) h+='<p style="margin:8px 0 0"><b>Пояснение:</b> '+d.note+'</p>';
       if(d.done) h+='<p style="margin:8px 0 0;color:var(--ok)"><b>:ik-ok: Исправлено.</b> '+d.why+'</p>';
@@ -832,7 +832,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
       p.innerHTML=h;
     }
     function stat(){ var s=document.getElementById('a17-st'); var win=fixed===total&&mist<=2;
-      s.innerHTML='Tuzatildi: '+fixed+' / '+total+' · ошибок: '+mist+(fixed===total?(win?' — :ik-kubok: отлично, клиника закрыта!':' — всё исправлено, но ошибок много. Попробуйте ещё раз.'):'');
+      s.innerHTML='Исправлено: '+fixed+' / '+total+' · ошибок: '+mist+(fixed===total?(win?' — :ik-kubok: отлично, клиника закрыта!':' — всё исправлено, но ошибок много. Попробуйте ещё раз.'):'');
       s.style.color=fixed===total?(win?'var(--ok)':'var(--warn)'):'var(--text)'; }
     function L(m){ log.innerHTML+='<br>'+m; log.scrollTop=log.scrollHeight; }
     W.addEventListener('click',function(e){
@@ -1200,7 +1200,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

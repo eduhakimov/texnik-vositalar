@@ -739,9 +739,9 @@ code{color:var(--accent)}
     var seen={};
     function it(ic,t){ return '<span class="a16-it">:ik-'+ic+':<span>'+t+'</span></span>'; }
     var V={
-      none:['此电脑', it('papka','文件')+it('papka','Yuklanmalar')+it('kompyuter','Mahalliy disk (C:)'), '手机只在充电，资源管理器中看不到它。这是使用公共 USB 接口时最安全的模式。'],
-      mtp:['此电脑 › Galaxy A54', it('papka','文件')+it('kompyuter','Mahalliy disk (C:)')+it('telefon','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Download')+it('papka','Pictures')+it('papka','Music')+it('papka','Documents'), 'MTP：可看到手机存储的所有公共文件夹。可以传输、删除文件，新建文件夹。'],
-      ptp:['此电脑 › Galaxy A54（相机）', it('papka','文件')+it('kompyuter','Mahalliy disk (C:)')+it('kamera','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Pictures'), 'PTP：手机显示为相机——只有照片/视频文件夹。配合 Photos → Import 很方便。'],
+      none:['此电脑', it('papka','文件')+it('papka','Yuklanmalar')+it('kompyuter','本地磁盘 (C:)'), '手机只在充电，资源管理器中看不到它。这是使用公共 USB 接口时最安全的模式。'],
+      mtp:['此电脑 › Galaxy A54', it('papka','文件')+it('kompyuter','本地磁盘 (C:)')+it('telefon','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Download')+it('papka','Pictures')+it('papka','Music')+it('papka','Documents'), 'MTP：可看到手机存储的所有公共文件夹。可以传输、删除文件，新建文件夹。'],
+      ptp:['此电脑 › Galaxy A54（相机）', it('papka','文件')+it('kompyuter','本地磁盘 (C:)')+it('kamera','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Pictures'), 'PTP：手机显示为相机——只有照片/视频文件夹。配合 Photos → Import 很方便。'],
       teth:['Tarmoq ulanishlari (ncpa.cpl)', it('wifi','Wi‑Fi——已断开')+it('tarmoq','Ethernet 3 — Remote NDIS based Internet Sharing Device'), 'USB 调制解调器：Windows 识别出新的以太网适配器并使用手机的移动网络。看不到文件！'],
       midi:['设备管理器 › 声音、视频和游戏控制器', it('musiqa','Galaxy A54（MIDI 设备）'), 'MIDI：手机作为乐器/控制器连接（供音乐软件使用）。看不到文件。']
     };
@@ -840,7 +840,7 @@ code{color:var(--accent)}
     function render(){
       root.innerHTML='';
       order.forEach(function(si,k){ var s=S[si]; var c=document.createElement('div'); c.className='a16-c'; c.dataset.i=si;
-        c.innerHTML='<p><b>'+(k+1)+'.</b> '+s.t+'</p><select aria-label="ulanish turi"><option value="">— tanlang —</option>'+M.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>';}).join('')+'</select><div class="a16-e"></div>';
+        c.innerHTML='<p><b>'+(k+1)+'.</b> '+s.t+'</p><select aria-label="ulanish turi"><option value="">— 请选择 —</option>'+M.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>';}).join('')+'</select><div class="a16-e"></div>';
         root.appendChild(c); });
       document.getElementById('a16-res').innerHTML='';
     }
@@ -862,9 +862,9 @@ code{color:var(--accent)}
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
   [{"t":"两根线，一部手机","task":"<p>同一部手机先后用两根不同的线连接。用 1 号线时资源管理器中能看到手机；用 2 号线时手机能充电，但 USB 菜单根本不出现。</p>","predict":{"q":"原因是什么？","o":["2 号线仅能充电（没有数据线芯）","Windows 驱动程序损坏了","手机存储已满","接口速度太快"],"a":0},"result":"2 号线是“仅供电”线。","why":"USB 线中供电和数据线芯是分开的。廉价线可能没有数据线芯——手机“看不到”电脑。","more":"在报告中给线缆做标记：“DATA”和“仅充电”。"},
-   {"t":"同时使用 USB 调制解调器和 Wi‑Fi","task":"<p>笔记本连着家里的 Wi‑Fi，又以 USB 调制解调器模式接上了手机。</p>","predict":{"q":"Windows 会使用哪个连接？","o":["永远只用 Wi‑Fi","通常优先有线（以太网）适配器——即 USB 调制解调器","两个都会停止工作","Tasodifiy"],"a":1},"result":"流量往往开始走 USB 调制解调器，消耗手机流量。","why":"Windows 按路由跃点数选择：有线适配器的优先级通常更高。","more":"不需要时关闭 USB 调制解调器，或把它设为“按流量计费的连接”。"},
+   {"t":"同时使用 USB 调制解调器和 Wi‑Fi","task":"<p>笔记本连着家里的 Wi‑Fi，又以 USB 调制解调器模式接上了手机。</p>","predict":{"q":"Windows 会使用哪个连接？","o":["永远只用 Wi‑Fi","通常优先有线（以太网）适配器——即 USB 调制解调器","两个都会停止工作","随机"],"a":1},"result":"流量往往开始走 USB 调制解调器，消耗手机流量。","why":"Windows 按路由跃点数选择：有线适配器的优先级通常更高。","more":"不需要时关闭 USB 调制解调器，或把它设为“按流量计费的连接”。"},
    {"t":"直接在手机上编辑","task":"<p>一名学生通过 MTP 在资源管理器中打开手机里的 Word 文档，编辑后点了“保存”。</p>","predict":{"q":"最可能发生什么？","o":["全部保存到手机里","文件存到临时副本中，或报错","手机会关机","文件变成 PDF"],"a":1},"result":"修改内容可能停留在临时文件夹中，或出现“无法写入文件”的错误。","why":"MTP 不是普通磁盘——它整文件传输，很多程序无法直接编辑。","more":"规则：先复制到电脑，编辑后再传回去。"},
-   {"t":"USB‑C → HDMI 与黑屏","task":"<p>一名学生买了个新的 USB‑C → HDMI 转接器，把手机接到投影仪上。投影仪显示“无信号”。同一个转接器在笔记本上却能用。</p>","predict":{"q":"Sabab?","o":["手机不支持通过 USB‑C 输出视频","Adapter buzuq","投影仪老旧","HDMI 线太长"],"a":0},"result":"手机不支持 DisplayPort Alt Mode。","why":"转接器在笔记本上能用，说明它没问题。能否输出视频取决于手机的芯片组和接口。","more":"解决办法：无线投屏（Cast/Miracast），或通过电脑展示。"}]
+   {"t":"USB‑C → HDMI 与黑屏","task":"<p>一名学生买了个新的 USB‑C → HDMI 转接器，把手机接到投影仪上。投影仪显示“无信号”。同一个转接器在笔记本上却能用。</p>","predict":{"q":"原因是什么？","o":["手机不支持通过 USB‑C 输出视频","适配器故障","投影仪老旧","HDMI 线太长"],"a":0},"result":"手机不支持 DisplayPort Alt Mode。","why":"转接器在笔记本上能用，说明它没问题。能否输出视频取决于手机的芯片组和接口。","more":"解决办法：无线投屏（Cast/Miracast），或通过电脑展示。"}]
   </script></div>
 </section>
 
@@ -879,7 +879,7 @@ code{color:var(--accent)}
   <div class="w-match" data-title="配对"><script type="application/json">
   [["MTP","手机存储文件夹显示在资源管理器中"],
    ["PTP","手机像相机一样：照片和视频"],
-   ["USB-modem","Windows 中出现新的以太网适配器"],
+   ["USB 网络共享","Windows 中出现新的以太网适配器"],
    ["Wi‑Fi 热点","多台设备凭密码连接"],
    ["Phone Link","在电脑上查看短信和通知"],
    ["DisplayPort Alt Mode","从 USB‑C 接口向显示器输出画面"],
@@ -895,7 +895,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="连接问题"><script type="application/json">
   [{"q":"Android 手机已连接、在充电，但资源管理器里看不到。USB 菜单中选的是“不传输数据”。你怎么办？","o":["选择“传输文件”模式","删除驱动程序","把手机恢复出厂设置","把线换到别的接口等一等"],"a":0,"e":"是该模式关闭了数据传输。点一下即可解决。"},
    {"q":"iPhone 已连接，但资源管理器中的“Internal Storage”是空的。","o":["iPhone 没有解锁，也没点“信任”","线太新了","Windows 11 不支持 iPhone","因为照片是 HEIC 格式"],"a":0,"e":"锁屏或未授信的 iPhone 不会向电脑展示文件。"},
-   {"q":"笔记本连上了手机热点，有 Wi‑Fi 图标，但网站打不开。","o":["手机移动数据未开启，或流量用完了","笔记本屏幕太小","Bluetooth yoqilmagan","热点密码太长"],"a":0,"e":"热点只是一座“桥”。手机本身必须能上网。"},
+   {"q":"笔记本连上了手机热点，有 Wi‑Fi 图标，但网站打不开。","o":["手机移动数据未开启，或流量用完了","笔记本屏幕太小","蓝牙未开启","热点密码太长"],"a":0,"e":"热点只是一座“桥”。手机本身必须能上网。"},
    {"q":"Windows 打不开从 iPhone 传来的照片，扩展名是 .HEIC。","o":["安装 HEIF 扩展，或在 iPhone 上启用“自动”传输","删除照片","更换网线","提高屏幕分辨率"],"a":0,"e":"HEIC 是高效压缩格式；Windows 装了编解码扩展即可打开，或由 iPhone 转成 JPEG。"},
    {"q":"手机屏幕通过 Miracast 投到了投影仪上，但视频滞后 1–2 秒。","o":["这是无线传输延迟——改用线缆或从电脑播放视频","调高投影仪亮度","必须重启手机","连接蓝牙耳机"],"a":0,"e":"无线投屏存在编码和网络延迟；动态内容用线缆更好。"}]
   </script></div>
@@ -988,7 +988,7 @@ code{color:var(--accent)}
    {"q":"开启 USB 调制解调器后，Windows 中会出现什么？","o":["一个新的以太网网络适配器","一个新的 C: 盘","一台新打印机","一台新显示器"],"a":0,"e":"通常是“Remote NDIS based Internet Sharing Device”适配器。"},
    {"q":"要连接 Phone Link，Android 手机上需要哪个应用？","o":["Link to Windows","Google Drive","Smart Switch","Telegram"],"a":0,"e":"Link to Windows 是 Phone Link 在 Android 端的搭档。"},
    {"q":"要通过 USB‑C → HDMI 把手机屏幕投到投影仪，手机必须支持什么？","o":["DisplayPort Alt Mode（通过 USB‑C 传视频）","NFC","Wi‑Fi 6","5G"],"a":0,"e":"视频输出是 USB‑C 接口的一种独立模式。"},
-   {"q":"在公共 USB 接口给手机充电时最安全的模式是？","o":["仅充电（不传数据）","传输文件","USB-modem","PTP"],"a":0,"e":"关闭数据传输后，无法通过接口访问文件。"}]
+   {"q":"在公共 USB 接口给手机充电时最安全的模式是？","o":["仅充电（不传数据）","传输文件","USB 网络共享","PTP"],"a":0,"e":"关闭数据传输后，无法通过接口访问文件。"}]
   </script></div>
 </section>
 
@@ -1230,7 +1230,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -657,7 +657,7 @@ code{color:var(--accent)}
    {"t":"Enhance pointer precision (Enhance pointer precision)","d":"Mouse acceleration in Windows: the faster you move, the farther the cursor goes. Convenient in the office; in design work and games the movement becomes unpredictable."},
    {"t":"Webcam","d":"A video camera connected to the computer by USB or built into the laptop. Main parameters: resolution (720p, 1080p), frame rate (fps), field of view, autofocus."},
    {"t":"Microphone sensitivity and input level (input level)","d":"How strongly the microphone turns sound into a signal. In Windows it is set from 0 to 100; too low — you are not heard, too high — the sound distorts and noise grows."},
-   {"t":"Ruxsat (permission)","d":"The permission the operating system or browser gives an app to use the camera/microphone. In Windows: Settings → Privacy and security; in a browser: the lock icon in the address bar."}
+   {"t":"Permission","d":"The permission the operating system or browser gives an app to use the camera/microphone. In Windows: Settings → Privacy and security; in a browser: the lock icon in the address bar."}
   ]
   </script></div>
 </section>
@@ -973,7 +973,7 @@ code{color:var(--accent)}
     function camOK(s){ return v('shut')&&v('cA')&&(s.app==='store'?v('cS'):v('cD'))&&(s.app==='browser'?v('bC')==='allow':true)&&v('sC')===s.cam; }
     function micOK(s){ return v('hwmic')&&v('mA')&&(s.app==='store'?v('mS'):v('mD'))&&(s.app==='browser'?v('bM')==='allow':true)&&v('sM')===s.mic; }
     function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; S.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
-    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Ssenariy:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'This scenario is solved ✓':'Find the fault.'; upd(); }
+    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Scenario:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'This scenario is solved ✓':'Find the fault.'; upd(); }
     function upd(){ var s=S[cur], c=camOK(s), m=micOK(s); var cam=w.querySelector('.a05-cam'); cam.className='a05-cam'+(c?' on':'');
       w.querySelector('.a05-ct').textContent=!v('shut')?'Shutter closed — black image':'No picture';
       w.querySelector('.a05-st').innerHTML=(c?':ik-ok: The camera is working':':ik-xato: The camera is not working')+'<br>'+(m?':ik-ok: The microphone is working':':ik-xato: The microphone is not working'); }
@@ -1020,7 +1020,7 @@ code{color:var(--accent)}
           stream=s; var AC=window.AudioContext||window.webkitAudioContext; if(!AC){ msg.textContent='Audio analysis is not supported.'; return; }
           ctx=new AC(); var src=ctx.createMediaStreamSource(s), an=ctx.createAnalyser(); an.fftSize=512; src.connect(an);
           var buf=new Uint8Array(an.fftSize), peak=0;
-          var tr=s.getAudioTracks()[0]; msg.innerHTML=':ik-ok: Ulandi: '+(tr&&tr.label?tr.label:'mikrofon')+'. Gapiring!';
+          var tr=s.getAudioTracks()[0]; msg.innerHTML=':ik-ok: Connected: '+(tr&&tr.label?tr.label:'mikrofon')+'. Speak!';
           (function loop(){ an.getByteTimeDomainData(buf); var m=0; for(var i=0;i<buf.length;i++){ var d=Math.abs(buf[i]-128); if(d>m) m=d; } var p=Math.min(100,m/128*140); peak=Math.max(p,peak*0.97); bar.style.width=peak+'%'; raf=requestAnimationFrame(loop); })();
         }).catch(function(e){ msg.innerHTML=':ik-ogoh: Could not get the microphone ('+(e&&e.name?e.name:'xato')+'). Check: is the device connected, and are the Windows microphone permission and the site permission in the browser turned on.'; });
       }catch(e){ msg.textContent='Could not access the microphone.'; }
@@ -1067,7 +1067,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="2. Keyboard and mouse" data-desc="5 questions on practical situations."><script type="application/json">
   [{"q":"The keyboard stopped working completely, but the mouse works. How do you enter the password?","o":["Through the On-Screen Keyboard","There is no way","With the right mouse button","Through the BIOS"],"a":0,"e":"On the sign-in screen you can also open the on-screen keyboard through the Accessibility icon."},
    {"q":"Which Windows shortcut brings up the list of layouts?","o":["Win + Space","Win + L","Ctrl + Alt + Del","Win + D"],"a":0,"e":"Win + L is lock, Win + D is the desktop."},
-   {"q":"The mouse is 1600 DPI, the Windows speed is 10. Move it 4 cm. How many pixels does the cursor travel?","o":["≈ 2520","1600","6400","≈ 630"],"a":0,"e":"4 sm ≈ 1,575 dyuym; 1600 × 1,575 ≈ 2520 piksel."},
+   {"q":"The mouse is 1600 DPI, the Windows speed is 10. Move it 4 cm. How many pixels does the cursor travel?","o":["≈ 2520","1600","6400","≈ 630"],"a":0,"e":"4 cm ≈ 1.575 inches; 1600 × 1.575 ≈ 2520 pixels."},
    {"q":"For a graphic designer, how is it recommended to leave \"Enhance pointer precision\"?","o":["Off — so the movement is always the same","On — to work faster","It makes no difference","On only for the touchpad"],"a":0,"e":"Acceleration ties the cursor's path to speed; this gets in the way of precise work."},
    {"q":"When 4 keys were pressed at once on the keyboard, only 3 were registered. What is this phenomenon called?","o":["Ghosting / rollover limit","Debounce","Input lag","Layout switching"],"a":0,"e":"Because of the matrix layout of membrane keyboards, some combinations \"disappear\"."}]
   </script></div>
@@ -1078,7 +1078,7 @@ px = int(input())
 dpi = int(input())
 k = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1920\n800\n1.0","out":"Siljish: 6.1 sm"},{"in":"3840\n800\n1.0","out":"Siljish: 12.2 sm","nom":"4K monitor"},{"in":"2560\n400\n2.0","out":"Siljish: 8.1 sm"},{"in":"1920\n1600\n0.5","out":"Siljish: 6.1 sm","nom":"DPI 2x, tezlik 0.5x"},{"in":"1366\n1200\n1.25","out":"Siljish: 2.3 sm"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1920\n800\n1.0","out":"Siljish: 6.1 sm"},{"in":"3840\n800\n1.0","out":"Siljish: 12.2 sm","nom":"4K monitor"},{"in":"2560\n400\n2.0","out":"Siljish: 8.1 sm"},{"in":"1920\n1600\n0.5","out":"Siljish: 6.1 sm","nom":"DPI 2x, speed 0.5x"},{"in":"1366\n1200\n1.25","out":"Siljish: 2.3 sm"}]</script>
   <script type="text/plain" class="yechim">
 px = int(input())
 dpi = int(input())
@@ -1113,7 +1113,7 @@ else:
   </script></div>
 
   <div class="w-trials" data-title="6. Diagnostic scenarios" data-desc="Predict the cause of the fault from each sign."><script type="application/json">
-  [{"t":"The indicator stays still","task":"<p>Sound → Input → \"Test your microphone\": when you speak, the indicator does not move at all. The selected device is \"Stereo Mix\".</p>","predict":{"q":"Sabab?","o":["A virtual device that records the computer's output sound is selected, not the microphone","The microphone is burnt out","No Internet","The camera is off"],"a":0},"result":"The wrong device is selected","why":"Stereo Mix \"records\" the sound going to the speakers, not your voice.","more":"Choose the headset or the microphone array from the list."},
+  [{"t":"The indicator stays still","task":"<p>Sound → Input → \"Test your microphone\": when you speak, the indicator does not move at all. The selected device is \"Stereo Mix\".</p>","predict":{"q":"The reason?","o":["A virtual device that records the computer's output sound is selected, not the microphone","The microphone is burnt out","No Internet","The camera is off"],"a":0},"result":"The wrong device is selected","why":"Stereo Mix \"records\" the sound going to the speakers, not your voice.","more":"Choose the headset or the microphone array from the list."},
    {"t":"Black square","task":"<p>The Camera app opens, the camera light does not come on, and instead of an image there is a black background and a camera icon with a line through it.</p>","predict":{"q":"What is the quickest check?","o":["The physical shutter or the camera switch on the keyboard (F-key)","Update Windows","Replace the monitor","Reconnect the mouse"],"a":0},"result":"Shutter or hardware switch","why":"Many laptops have a button or slider that cuts power to the camera — then the system may not see the camera at all.","more":"After that, check the Windows Privacy → Camera permission."},
    {"t":"The sound distorts","task":"<p>Classmates can hear you, but your voice sounds hoarse and \"distorted\". The input volume is 100, the headset is very close to the mouth.</p>","predict":{"q":"What should be done?","o":["Lower the input volume and move the microphone slightly away","Raise the input volume even more","Turn off the camera","Rearrange"],"a":0},"result":"Lower the level","why":"The signal exceeds the limit and gets \"clipped\" (clipping). A level around 60–80 and a distance of 2–3 fingers is usually enough.","more":"This topic is studied more deeply in Lab work 10 (audio devices)."}]
   </script></div>
@@ -1453,7 +1453,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

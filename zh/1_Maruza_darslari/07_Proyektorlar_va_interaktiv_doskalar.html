@@ -651,7 +651,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"投影仪（projector）","d":"通过光学系统，把来自电脑或其他信号源的画面投射到大屏幕或墙面上的设备。"},
-   {"t":"ANSI lyumen","d":"投影仪亮度的标准度量：在屏幕9个点上测得的光通量的平均值。数值越大，投影仪越亮。"},
+   {"t":"ANSI 流明","d":"投影仪亮度的标准度量：在屏幕9个点上测得的光通量的平均值。数值越大，投影仪越亮。"},
    {"t":"对比度（contrast ratio）","d":"图像最白与最黑时的亮度之比，例如10000:1。在实际房间中，环境光会使它大幅下降。"},
    {"t":"投射比（throw ratio）","d":"投影仪到屏幕的距离与画面宽度之比。若为1.5，则2 m宽的画面需要3 m的距离。"},
    {"t":"短焦（short throw / UST）","d":"能在离屏幕很近的位置投出大画面的投影仪。超短焦（UST）投影仪只需放在离墙几十厘米的地方。"},
@@ -659,7 +659,7 @@ code{color:var(--accent)}
    {"t":"DLP","d":"Digital Light Processing：由数百万个微型反射镜（DMD芯片）反射光线来形成画面的技术。"},
    {"t":"3LCD","d":"使用三块分别对应红、绿、蓝的透明LCD面板，再用棱镜将它们合成的技术。"},
    {"t":"交互式白板（IWB）","d":"投影仪的画面投射在上面，并可用手指或笔触摸来控制电脑的表面。"},
-   {"t":"Kalibrlash (calibration)","d":"让白板上的触摸点与屏幕上光标的坐标相匹配：依次触摸系统显示的靶点即可完成。"}
+   {"t":"校准（calibration）","d":"让白板上的触摸点与屏幕上光标的坐标相匹配：依次触摸系统显示的靶点即可完成。"}
   ]
   </script></div>
 </section>
@@ -676,7 +676,7 @@ code{color:var(--accent)}
         <path d="M100 110 h50" stroke="#F59E0B" stroke-width="4"/>
         <rect x="150" y="80" width="70" height="60" rx="8" fill="#60A5FA" fill-opacity=".3" stroke="#2563EB" stroke-width="2"/><text x="185" y="160" text-anchor="middle" class="svg-text">面板 / 芯片</text><text x="185" y="176" text-anchor="middle" class="svg-muted">LCD · DLP · LCoS</text>
         <path d="M220 110 h60" stroke="#F59E0B" stroke-width="4"/>
-        <ellipse cx="300" cy="110" rx="18" ry="40" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/><text x="300" y="168" text-anchor="middle" class="svg-text">linza</text><text x="300" y="184" text-anchor="middle" class="svg-muted">对焦、变焦</text>
+        <ellipse cx="300" cy="110" rx="18" ry="40" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/><text x="300" y="168" text-anchor="middle" class="svg-text">镜头</text><text x="300" y="184" text-anchor="middle" class="svg-muted">对焦、变焦</text>
         <rect x="350" y="60" width="60" height="24" rx="6" fill="#34D399" fill-opacity=".25" stroke="#059669"/><text x="380" y="77" text-anchor="middle" font-size="11" class="svg-text">HDMI/VGA</text>
         <rect x="350" y="96" width="60" height="24" rx="6" fill="#FB923C" fill-opacity=".25" stroke="#EA580C"/><text x="380" y="113" text-anchor="middle" font-size="11" class="svg-text">处理器</text>
         <rect x="350" y="132" width="60" height="24" rx="6" fill="#94A3B8" fill-opacity=".25" stroke="#64748B"/><text x="380" y="149" text-anchor="middle" font-size="11" class="svg-text">风扇</text>
@@ -949,13 +949,13 @@ code{color:var(--accent)}
     }
     function fit(a,b){var n=a.length,ma=0,mb=0,i;for(i=0;i<n;i++){ma+=a[i];mb+=b[i];}ma/=n;mb/=n;var sab=0,saa=0;for(i=0;i<n;i++){sab+=(a[i]-ma)*(b[i]-mb);saa+=(a[i]-ma)*(a[i]-ma);}var k=saa?sab/saa:1;return [k,mb-k*ma];}
     function start(ev){ev.preventDefault();var p=pt(ev);
-      if(mode==='cal'){raw.push(distort(p));redraw();st.textContent='Nishon '+raw.length+' / 4 已通过。';
+      if(mode==='cal'){raw.push(distort(p));redraw();st.textContent='靶标 '+raw.length+' / 4 已通过。';
         if(raw.length===4){var fx=fit(raw.map(function(r){return r[0];}),tg.map(function(t){return t[0];})),fy=fit(raw.map(function(r){return r[1];}),tg.map(function(t){return t[1];}));Mp={ax:fx[0],bx:fx[1],ay:fy[0],by:fy[1]};mode='draw';
           var err=0;raw.forEach(function(r,i){var m=map(r);err+=Math.hypot(m[0]-tg[i][0],m[1]-tg[i][1]);});
           st.innerHTML=':ik-ok: 校准完成。靶点平均误差 ≈ '+(err/4).toFixed(1)+' px。现在画一画试试——线条会出现在笔尖下面。';redraw();}
         else redraw();return;}
       down=true;var m=map(distort(p));strokes.push([m]);prev=p;
-      var off=Math.hypot(m[0]-p[0],m[1]-p[1]);st.textContent=(Mp?'Kalibrlangan. ':'Kalibrlanmagan! ')+'笔与线之间的偏差 ≈'+Math.round(off)+' px';
+      var off=Math.hypot(m[0]-p[0],m[1]-p[1]);st.textContent=(Mp?'已校准。 ':'未校准！ ')+'笔与线之间的偏差 ≈'+Math.round(off)+' px';
     }
     function move(ev){if(!down)return;ev.preventDefault();var p=pt(ev);strokes[strokes.length-1].push(map(distort(p)));redraw();}
     function end(){down=false;}
@@ -1016,9 +1016,9 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-trials" data-title="预测：教室里的各种情况"><script type="application/json">
-  [{"t":"无信号","task":"<p>笔记本通过HDMI连接，投影仪已开机，但屏幕上显示“No signal”。</p>","predict":{"q":"你首先检查什么？","o":["更换灯泡","投影仪上是否选对了输入（Source），以及Win+P模式","重装笔记本系统","更换幕布"],"a":1},"result":"Proyektor VGA kirishida turgan ekan; HDMI 1 tanlangach, tasvir chiqdi.","why":"投影仪有多个输入，常常停留在上次使用的那个。而笔记本可能处于“仅电脑屏幕”模式。"},
+  [{"t":"无信号","task":"<p>笔记本通过HDMI连接，投影仪已开机，但屏幕上显示“No signal”。</p>","predict":{"q":"你首先检查什么？","o":["更换灯泡","投影仪上是否选对了输入（Source），以及Win+P模式","重装笔记本系统","更换幕布"],"a":1},"result":"投影仪停在 VGA 输入上；选择 HDMI 1 后画面出现了。","why":"投影仪有多个输入，常常停留在上次使用的那个。而笔记本可能处于“仅电脑屏幕”模式。"},
    {"t":"小字模糊","task":"<p>投影仪的原生分辨率是1280×800，而笔记本上为投影仪屏幕选的是1920×1080。</p>","predict":{"q":"结果会怎样？","o":["画面更清晰","投影仪会缩小画面——小字变模糊，比例可能失真","什么都不会改变","投影仪会关机"],"a":1},"result":"文字“发虚”，边缘被压扁。","why":"投影仪把信号重新缩放到自己的像素上。在原生分辨率下，每个像素正好对应面板上的一个像素。"},
-   {"t":"Qiyshiq trapetsiya","task":"<p>投影仪放在桌上，屏幕很高——画面是上宽下窄的梯形。</p>","predict":{"q":"最正确的解决办法是哪个？","o":["把数字keystone调到最大","调整投影仪的位置／高度或使用镜头位移；梯形校正是最后手段","把幕布倾斜","缩小变焦"],"a":1},"result":"投影仪垂直于屏幕中心摆放后，画面变成了正常的矩形。","why":"数字keystone会把画面“挤压”，减少有效像素数，使文字变差。"},
+   {"t":"歪斜的梯形","task":"<p>投影仪放在桌上，屏幕很高——画面是上宽下窄的梯形。</p>","predict":{"q":"最正确的解决办法是哪个？","o":["把数字keystone调到最大","调整投影仪的位置／高度或使用镜头位移；梯形校正是最后手段","把幕布倾斜","缩小变焦"],"a":1},"result":"投影仪垂直于屏幕中心摆放后，画面变成了正常的矩形。","why":"数字keystone会把画面“挤压”，减少有效像素数，使文字变差。"},
    {"t":"白板“没有反应”","task":"<p>交互式白板上有画面，但用笔触摸毫无反应。</p>","predict":{"q":"最可能的原因？","o":["投影仪灯泡老化","USB线没有连接或没有安装白板驱动","HDMI线不对","对比度低"],"a":1},"result":"接上USB线并安装驱动后，白板可以使用了；随后进行了校准。","why":"画面和触摸是各自独立的通道。"}]
   </script></div>
 
@@ -1079,14 +1079,14 @@ code{color:var(--accent)}
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 7 结业测试"><script type="application/json">
-  [{"q":"投影仪的亮度用什么单位表示？","o":["ANSI lyumen","dpi","Hz","dB"],"a":0,"e":"ANSI流明——光通量的标准度量。"},
+  [{"q":"投影仪的亮度用什么单位表示？","o":["ANSI 流明","dpi","Hz","dB"],"a":0,"e":"ANSI流明——光通量的标准度量。"},
    {"q":"在DLP技术中，什么形成画面？","o":["微型反射镜矩阵（DMD芯片）","三块透明LCD面板","阴极射线管","激光打印机的鼓"],"a":0,"e":"每个像素都是一面可倾斜的微镜。"},
    {"q":"3LCD投影仪的特点是什么？","o":["红、绿、蓝各有独立面板，并由棱镜合成","旋转的色轮","只有黑白画面","无需面板即可工作"],"a":0,"e":"三种颜色同时显示。"},
    {"q":"Throw ratio为1.5。要使画面宽度为2.4 m，投影仪应离屏幕多远？","o":["3,6 m","1,6 m","2,4 m","4,8 m"],"a":0,"e":"1,5 × 2,4 = 3,6 m."},
    {"q":"3000 lm的投影仪给3 m²的屏幕大约提供多大照度（不计损耗）？","o":["≈ 1000 lk","≈ 9000 lk","≈ 300 lk","≈ 3 lk"],"a":0,"e":"E = 3000 / 3 = 1000 lk."},
    {"q":"提高可见对比度最便宜的办法是哪个？","o":["减弱房间光线（窗帘、灯）","加大keystone","降低分辨率","加长线缆"],"a":0,"e":"环境光会抬高黑电平。"},
    {"q":"交互式白板上的触摸信号通常通过哪种线传到电脑？","o":["USB","VGA","电源线","3.5 mm 音频"],"a":0,"e":"画面——HDMI/VGA，触摸——USB。"},
-   {"q":"哪种白板技术只能配合专用笔使用？","o":["Elektromagnit","红外框","Rezistiv","带光学摄像头"],"a":0,"e":"白板内部的导线网感应带线圈的笔的磁场。"},
+   {"q":"哪种白板技术只能配合专用笔使用？","o":["电磁式","红外框","电阻式","带光学摄像头"],"a":0,"e":"白板内部的导线网感应带线圈的笔的磁场。"},
    {"q":"要在PowerPoint中使用Presenter View，需要哪种Win+P模式？","o":["扩展（Extend）","复制（Duplicate）","仅电脑屏幕","仅第二屏幕"],"a":0,"e":"两块屏幕必须显示不同的画面。"},
    {"q":"在校正梯形失真时，数字keystone为什么是“最后的手段”？","o":["有效分辨率下降，文字变模糊","投影仪过热","声音消失","灯泡很快损坏"],"a":0,"e":"画面被数字压缩——有一部分像素没有被利用。"}]
   </script></div>
@@ -1338,7 +1338,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

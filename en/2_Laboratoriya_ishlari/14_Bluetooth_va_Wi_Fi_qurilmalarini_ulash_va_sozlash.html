@@ -649,7 +649,7 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"Juftlash (pairing)","d":"Two Bluetooth devices “getting to know” each other and exchanging encryption keys. Done once; afterwards they connect automatically."},
+   {"t":"Pairing","d":"Two Bluetooth devices “getting to know” each other and exchanging encryption keys. Done once; afterwards they connect automatically."},
    {"t":"Pairing mode","d":"A state in which the device is visible to others and ready to pair. Usually turned on by holding a button; the light blinks fast."},
    {"t":"Numeric Comparison","d":"A 6-digit number appears on both screens; if they match, you confirm. For phones and computers."},
    {"t":"Passkey Entry","d":"The computer shows a number, you type it on the keyboard and press Enter. For Bluetooth keyboards."},
@@ -804,9 +804,9 @@ code{color:var(--accent)}
     function q(s){ return w.querySelector(s); }
     function code(){ return String(100000+Math.floor(Math.random()*900000)); }
     var D, S, M=[['Turn on Bluetooth'],['Put the mouse into pairing mode and connect it'],['Connect the keyboard with a PIN code'],['Connect the phone by comparing numbers'],['Reject a stranger’s pairing request'],['Connect the headphones and choose the Stereo output for music'],['Remove the mouse you no longer need (Remove)']];
-    function reset(){ D={mouse:{nm:'MX-2 mouse',t:'Mouse',st:'off',m:'just'},kb:{nm:'K-380 keyboard',t:'Keyboard',st:'off',m:'pin'},hp:{nm:'Naushnik Air-5',t:'Naushnik',st:'off',m:'just'},ph:{nm:'Aziza\'s phone',t:'Telefon',st:'off',m:'num'}};
+    function reset(){ D={mouse:{nm:'MX-2 mouse',t:'Mouse',st:'off',m:'just'},kb:{nm:'K-380 keyboard',t:'Keyboard',st:'off',m:'pin'},hp:{nm:'Air-5 headset',t:'Headphones',st:'off',m:'just'},ph:{nm:'Aziza\'s phone',t:'Phone',st:'off',m:'num'}};
       S={bt:false,done:[0,0,0,0,0,0,0],fail:false,pin:null,ncode:null,pcode:null,popup:false}; q('.a14-res').textContent=''; q('.a14-mod').className='a14-mod'; render(); }
-    function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7 — Bluetooth master! Now repeat it on your real devices.'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missiyalari'); } }
+    function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7 — Bluetooth master! Now repeat it on your real devices.'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missions'); } }
     function render(){
       q('.a14-sw').classList.toggle('on',S.bt);
       var dl=q('.a14-dl'); dl.innerHTML=''; Object.keys(D).forEach(function(k){ var d=D[k]; if(d.st!=='paired') return; var r=document.createElement('div');
@@ -817,7 +817,7 @@ code{color:var(--accent)}
       Object.keys(D).forEach(function(k){ var d=D[k], c=document.createElement('div'); c.className='a14-d';
         var led=d.st==='pair'?'pair':(d.st==='paired'&&S.bt?'con':'');
         var h='<b>'+d.nm+'</b><span class="a14-led '+led+'"></span><br><small>'+(d.st==='pair'?'pairing mode':(d.st==='paired'?(S.bt?'ulangan':'kutmoqda'):'yoqilgan'))+'</small>';
-        if(k==='ph') h+='<button type="button" class="btn sm" data-vis>'+(d.st==='pair'?'Discoverable: on':'Turn on Bluetooth and make it discoverable')+'</button>'+(S.pcode&&S.cur==='ph'?'<div style="margin-top:6px">On the phone screen:<div class="a14-code" style="font-size:1.05rem">'+S.pcode+'</div><button type="button" class="btn sm" data-ok>Juftlash</button></div>':'');
+        if(k==='ph') h+='<button type="button" class="btn sm" data-vis>'+(d.st==='pair'?'Discoverable: on':'Turn on Bluetooth and make it discoverable')+'</button>'+(S.pcode&&S.cur==='ph'?'<div style="margin-top:6px">On the phone screen:<div class="a14-code" style="font-size:1.05rem">'+S.pcode+'</div><button type="button" class="btn sm" data-ok>Pairing</button></div>':'');
         else if(d.st!=='paired') h+='<button type="button" class="btn sm a14-hold" data-hold="'+k+'">Press and hold the pairing button<i></i></button>';
         if(k==='kb'&&S.pin) h+='<input class="inp" data-kbin placeholder="klaviaturada tering + Enter" inputmode="numeric" aria-label="klaviatura PIN">';
         c.innerHTML=h; dv.appendChild(c);
@@ -851,7 +851,7 @@ code{color:var(--accent)}
       if(d.m==='pin'){ S.pin=code(); render(); mod('<h5>'+d.nm+'</h5><p>Type the following PIN on the keyboard and press Enter:</p><div class="a14-code">'+S.pin+'</div><p><small>(type it into the keyboard field on the right)</small></p>'); return; }
       if(d.m==='num'){ var c=code(); S.pcode=c; S.cur='ph'; S.phoneOk=false; S.pcOk=false;
         var m=mod('<h5>'+d.nm+'</h5><p>Check that the PIN on your phone matches this one:</p><div class="a14-code">'+c+'</div><div class="row"><button type="button" class="btn sm primary" data-y>Connect</button><button type="button" class="btn sm" data-n>Cancel</button></div><p><small>Also tap “Pair” on the phone.</small></p>');
-        m.querySelector('[data-y]').addEventListener('click',function(){ S.pcOk=true; this.disabled=true; this.textContent='Tasdiqlandi'; finishPhone(); });
+        m.querySelector('[data-y]').addEventListener('click',function(){ S.pcOk=true; this.disabled=true; this.textContent='Confirmed'; finishPhone(); });
         m.querySelector('[data-n]').addEventListener('click',closeMod); S.pcode=c; S.cur='ph'; renderKeepMod(); } }
     function renderKeepMod(){ render(); }
     q('.a14-rs').addEventListener('click',function(){ reset(); audio(); });
@@ -949,7 +949,7 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on real devices"><script type="application/json">
-  [{"t":"Headphones and microphone","task":"<p>Play music on Bluetooth headphones, then start recording from the headphone microphone in the Windows “Sound Recorder” app.</p>","predict":{"q":"How does the music quality change?","o":["It becomes muffled, like over a phone","Yaxshilanadi","Does not change","The music cuts off completely and never returns"],"a":0},"result":"Quality often drops noticeably.","why":"When the microphone is needed, a classic Bluetooth headset switches to the HFP profile: two-way but narrow-band audio.","more":"Stop recording and select the Stereo output again. For good sound in video calls, try a separate microphone (laptop or USB) combined with the headphones’ Stereo output."},
+  [{"t":"Headphones and microphone","task":"<p>Play music on Bluetooth headphones, then start recording from the headphone microphone in the Windows “Sound Recorder” app.</p>","predict":{"q":"How does the music quality change?","o":["It becomes muffled, like over a phone","It improves","Does not change","The music cuts off completely and never returns"],"a":0},"result":"Quality often drops noticeably.","why":"When the microphone is needed, a classic Bluetooth headset switches to the HFP profile: two-way but narrow-band audio.","more":"Stop recording and select the Stereo output again. For good sound in video calls, try a separate microphone (laptop or USB) combined with the headphones’ Stereo output."},
    {"t":"Distance and walls","task":"<p><code>Note the Signal value from netsh wlan show interfaces</code> near the router, then behind two walls.</p>","predict":{"q":"How does the signal change at 5 GHz?","o":["It drops more sharply than at 2.4 GHz","It does not change at all","It goes up","Only the speed changes, not the signal"],"a":0},"result":"Through walls the 5 GHz signal weakens noticeably, and the link speed drops too.","why":"High-frequency radio waves are attenuated more by obstacles.","more":"Connect to the 2.4 GHz network at the same spot and compare."},
    {"t":"Neighboring networks","task":"<p><code>Run netsh wlan show networks mode=bssid</code> and write down the channel of each network.</p>","predict":{"q":"Which channels do you expect to be most common at 2.4 GHz?","o":["1, 6 and 11","Only 13","Only 3 and 8","All are equal"],"a":0},"result":"Usually you see clustering around 1, 6, 11 (routers automatically pick from these).","why":"These three channels do not overlap — the recommended plan.","more":"Compare the result with the rounds in the channel simulator."},
    {"t":"“Remove device” and re-pairing","task":"<p>Delete a problematic (dropping) Bluetooth device with Remove device and pair it again.</p>","predict":{"q":"Why does this help in many cases?","o":["Old keys and settings are erased and negotiated afresh","The driver is deleted and never comes back","The Bluetooth version goes up","The battery gets charged"],"a":0},"result":"Many dropout and “won’t connect” problems disappear.","why":"If pairing data gets out of sync between the two sides (e.g. the device was connected to another computer), re-pairing refreshes it.","more":"If that does not help, update the Bluetooth adapter driver in Device Manager."}]
@@ -973,7 +973,7 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   [{"q":"Which band and channel is the laptop working on?","o":["5 GHz, channel 36","2.4 GHz, channel 6","6 GHz, channel 1","It cannot be determined"],"a":0,"e":"Band: 5 GHz, Channel: 36."},
    {"q":"Which Wi-Fi generation is being used?","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
    {"q":"About how many dBm is an 86% signal?","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
-   {"q":"What is the network security?","o":["WPA2-Personal, CCMP (AES) encryption","Ochiq tarmoq","WEP","No encryption"],"a":0,"e":"Authentication: WPA2-Personal, Cipher: CCMP."}]
+   {"q":"What is the network security?","o":["WPA2-Personal, CCMP (AES) encryption","Open network","WEP","No encryption"],"a":0,"e":"Authentication: WPA2-Personal, Cipher: CCMP."}]
   </script></div>
 
   <div class="w-order" data-title="5. The headset won’t connect" data-desc="Put the steps for troubleshooting a Bluetooth headset in order from the simplest to the most complex."><script type="application/json">
@@ -1056,11 +1056,11 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
     <div><span class="e">:ik-qalqon:</span><b>Cafés and airports</b>Use your banking app on open Wi-Fi only via mobile data or a VPN.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which method is usually used to pair a Bluetooth keyboard?","o":["Typing the on-screen PIN on the keyboard and pressing Enter","Numeric Comparison","QR kod","No password, always automatic"],"a":0,"e":"Passkey Entry is the natural method for a device that has a keyboard."},
+  [{"q":"Which method is usually used to pair a Bluetooth keyboard?","o":["Typing the on-screen PIN on the keyboard and pressing Enter","Numeric Comparison","QR code","No password, always automatic"],"a":0,"e":"Passkey Entry is the natural method for a device that has a keyboard."},
    {"q":"Which output do you choose for music on Bluetooth headphones?","o":["Stereo (A2DP)","Hands-Free (HFP)","Laptop speakers","HDMI"],"a":0,"e":"Stereo — high quality, output only."},
    {"q":"Which 2.4 GHz channels do not overlap?","o":["1, 6, 11","1, 2, 3","5, 10, 13","Not everything is covered"],"a":0,"e":"Channel spacing is 5 MHz, width ≈ 20 MHz."},
    {"q":"Which command shows the current Wi-Fi channel and signal?","o":["netsh wlan show interfaces","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"show interfaces — SSID, Band, Channel, Signal, speeds."},
-   {"q":"Wi-Fi is connected, but the IP is 169.254.x.x. Why?","o":["No address was obtained from the DHCP server","The signal is very strong","Channel 36","WPA3 ishlatilmoqda"],"a":0,"e":"169.254.x.x is APIPA: the address Windows assigns itself when DHCP does not respond."}]
+   {"q":"Wi-Fi is connected, but the IP is 169.254.x.x. Why?","o":["No address was obtained from the DHCP server","The signal is very strong","Channel 36","WPA3 is in use"],"a":0,"e":"169.254.x.x is APIPA: the address Windows assigns itself when DHCP does not respond."}]
   </script></div>
 </section>
 
@@ -1313,7 +1313,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

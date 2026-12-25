@@ -782,7 +782,7 @@ code{color:var(--accent)}
       <button class="btn sm a12-act" type="button">Activate (keyboard)</button>
       <button class="btn sm" type="button" data-k="F5">F5</button><button class="btn sm" type="button" data-k="ShiftF5">Shift+F5</button>
       <button class="btn sm" type="button" data-k="ArrowLeft">◀</button><button class="btn sm" type="button" data-k="ArrowRight">▶</button>
-      <button class="btn sm" type="button" data-k="b">B. Other</button><button class="btn sm" type="button" data-k="w">W is</button>
+      <button class="btn sm" type="button" data-k="b">B</button><button class="btn sm" type="button" data-k="w">W</button>
       <input class="inp a12-go" inputmode="numeric" style="width:70px" placeholder="№" aria-label="slide number"><button class="btn sm" type="button" data-k="Go">Enter</button>
       <button class="btn sm" type="button" data-k="Escape">Esc</button>
     </div>
@@ -794,7 +794,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-pv'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var SL=[['Modern technical tools','Lab work 12'],['Plan','connect · file · time'],['Presenter View','two screens, two jobs'],['Keyboard','F5, B, raqam+Enter'],['Video and sound','HDMI audio, compression'],['Fonts','placing it in a file'],['Backup','PDF, flash drive, cloud'],['Repetitsiya','time management'],['Questions','thank you!']];
+    var SL=[['Modern technical tools','Lab work 12'],['Plan','connect · file · time'],['Presenter View','two screens, two jobs'],['Keyboard','F5, B, number+Enter'],['Video and sound','HDMI audio, compression'],['Fonts','placing it in a file'],['Reserve','PDF, flash drive, cloud'],['Repetitsiya','time management'],['Questions','thank you!']];
     var NT=['Say hello and state the topic in one sentence.','3 parts: screens, file, time.','Win+P → Extend. The notes are only for me.','Number + Enter — the fastest navigation.','Make the sound go out to the projector over HDMI.','Embed fonts — safe on another computer.','PDF is plan B.','A time plan for each slide.','Black out the screen with B for questions.'];
     var M=[['Start the presentation from the beginning (F5)',function(e,s){ return e==='start1'; }],
       ['Go forward to slide 3 (→, N, Space or PgDn)',function(e,s){ return s.show&&s.i===2; }],
@@ -846,7 +846,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Reduce the media size</div><p><b>File → Info</b> → <b>Compress Media</b> → choose a quality level. The file becomes lighter and copies to a flash drive quickly.</p></li>
     <li><div class="st-title">Embed the fonts</div><p><b>File → Options → Save</b> → <b>Embed fonts in the file</b> → “Embed all characters” (if it will be edited on another computer). Save.</p></li>
     <li><div class="st-title">Check the sound path</div><p>If the video sound should come from the projector’s speaker: Settings → System → Sound → Output → the HDMI device (Lab 10). If there is a speaker, select it and test the volume in advance.</p></li>
-    <li><div class="st-title">Backup</div><p><b>File → Export → Create PDF/XPS</b>. Save the file and the PDF to a flash drive and to the cloud (for example, OneDrive or Google Drive). Open and check it on the classroom computer in advance.</p></li>
+    <li><div class="st-title">Reserve</div><p><b>File → Export → Create PDF/XPS</b>. Save the file and the PDF to a flash drive and to the cloud (for example, OneDrive or Google Drive). Open and check it on the classroom computer in advance.</p></li>
   </ol>
 
   <h3>:ik-vaqt: Simulator: rehearsal timer</h3>
@@ -872,7 +872,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-rh'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var P=[[8,'Introduction','Introduce yourself and state the topic.'],[15,'Muammo','Why do presentations fail for technical reasons?'],[12,'Ekranlar','Extend and Presenter View.'],[15,'Fayl','Backing up video, fonts and PDF.'],[15,'Time','Rehearsal and timer.'],[10,'Summary','Three rules and thank you.']];
+    var P=[[8,'Introduction','Introduce yourself and state the topic.'],[15,'Muammo','Why do presentations fail for technical reasons?'],[12,'Ekranlar','Extend and Presenter View.'],[15,'File','Backing up video, fonts and PDF.'],[15,'Time','Rehearsal and timer.'],[10,'Summary','Three rules and thank you.']];
     var mode='n', i=-1, t0=0, ts=[], iv=null;
     function fmt(s){ return s.toFixed(1); }
     function show(){ if(i<0||i>=P.length) return; q('.a12-tt').textContent=(i+1)+'. '+P[i][1]+' — plan: '+P[i][0]+' s'; q('.a12-ds').textContent=P[i][2]; }
@@ -883,10 +883,10 @@ code{color:var(--accent)}
       P.forEach(function(p,k){ var d=ts[k]-p[0], ok=Math.abs(d)<=tol; if(ok) got++; tot+=ts[k]; plan+=p[0]; h+='<tr><td>'+(k+1)+'. '+p[1]+'</td><td>'+p[0]+'</td><td>'+fmt(ts[k])+'</td><td>'+(d>0?'+':'')+fmt(d)+'</td><td class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</td></tr>'; });
       var tOk=mode==='b'?Math.abs(tot-plan)<=plan*0.03:Math.abs(tot-plan)<=plan*0.10; if(tOk) got++;
       h+='<tr><td><b>Jami</b></td><td><b>'+plan+'</b></td><td><b>'+fmt(tot)+'</b></td><td>'+(tot-plan>0?'+':'')+fmt(tot-plan)+'</td><td class="'+(tOk?'ok':'no')+'">'+(tOk?'✓':'✗')+'</td></tr></tbody></table></div>';
-      h+='<p style="font-weight:600">Natija: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' — Boss defeated! You feel time like a clock.':' — excellent! Try Boss mode.'):' — bring the pace on the red slides into line with the plan and try again.')+'</p>';
+      h+='<p style="font-weight:600">Result: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' — Boss defeated! You feel time like a clock.':' — excellent! Try Boss mode.'):' — bring the pace on the red slides into line with the plan and try again.')+'</p>';
       q('.a12-out').innerHTML=h; q('.a12-tt').textContent='It is over'; q('.a12-ds').textContent='Analyze the table.';
       w.querySelector('.w-score').textContent=got+' / '+(P.length+1);
-      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Boss: repetitsiya':'Rehearsal timer'); }
+      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Boss: rehearsal':'Rehearsal timer'); }
     q('.a12-go').addEventListener('click',function(){ reset(); i=0; t0=Date.now(); this.disabled=true; q('.a12-nx').disabled=false; show(); iv=setInterval(tick,100); });
     q('.a12-nx').addEventListener('click',function(){ ts.push((Date.now()-t0)/1000); i++; if(i>=P.length) return finish(); t0=Date.now(); show(); });
     q('.a12-st').addEventListener('click',reset);
@@ -944,7 +944,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="5. PowerPoint paths" data-desc="4 questions."><script type="application/json">
   [{"q":"Where is media compression?","o":["File → Info → Compress Media","Insert → Shapes","View → Ruler","Design → Themes"],"a":0,"e":"File → Info → Compress Media."},
    {"q":"The command that records the time of each slide?","o":["Slide Show → Rehearse Timings","Review → Spelling","Animations → Pane","File → Print"],"a":0,"e":"Rehearse Timings saves how long you stayed on each slide."},
-   {"q":"Where do you choose which monitor shows the slide show?","o":["Slide Show → Monitors → Monitor","Fayl → Hisob","Insert → Video","Design → Slide Size"],"a":0,"e":"The Monitor list in the Slide Show → Monitors group."},
+   {"q":"Where do you choose which monitor shows the slide show?","o":["Slide Show → Monitors → Monitor","File → Account","Insert → Video","Design → Slide Size"],"a":0,"e":"The Monitor list in the Slide Show → Monitors group."},
    {"q":"How is a PDF backup created?","o":["File → Export → Create PDF/XPS","Insert → Object","View → Slide Master","Slide Show → Record"],"a":0,"e":"File → Export → Create PDF/XPS."}]
   </script></div>
 
@@ -1255,7 +1255,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

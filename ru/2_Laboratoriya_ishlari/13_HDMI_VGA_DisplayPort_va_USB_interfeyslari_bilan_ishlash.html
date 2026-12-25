@@ -754,14 +754,14 @@ code{color:var(--accent)}
     ];
     var NM={vga:'VGA (D-Sub)',dvi:'DVI-D',hdmi:'HDMI (A)',dp:'DisplayPort',mdp:'Mini DisplayPort',usba:'USB-A',usbb:'USB-B',usbc:'USB-C'};
     var order=P.slice().sort(function(){ return Math.random()-.5; }), g=w.querySelector('.a13-g');
-    var opts='<option value="">— nomi —</option>'+Object.keys(NM).map(function(k){ return '<option value="'+k+'">'+NM[k]+'</option>'; }).join('');
+    var opts='<option value="">— название —</option>'+Object.keys(NM).map(function(k){ return '<option value="'+k+'">'+NM[k]+'</option>'; }).join('');
     order.forEach(function(p,i){ var d=document.createElement('div'); d.className='a13-c'; d.dataset.k=p[0];
       d.innerHTML='<svg viewBox="0 0 160 76" aria-label="ulagich '+(i+1)+'">'+p[1]+'</svg><select class="inp" aria-label="ulagich nomi">'+opts+'</select><small></small>'; g.appendChild(d); });
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       g.querySelectorAll('.a13-c').forEach(function(d){ var ok=d.querySelector('select').value===d.dataset.k; d.className='a13-c '+(ok?'ok':'no'); if(ok) got++;
-        var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'Belgi: '+p[2]; });
+        var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'Признак: '+p[2]; });
       w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' — вы узнаёте разъёмы на глаз!':'');
-      w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'Port aniqlagich'); });
+      w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'Определитель портов'); });
   })();
   </script>
 
@@ -833,7 +833,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Попробуйте на настоящей технике"><script type="application/json">
-  [{"t":"Full HD по VGA","task":"<p>Подключите монитор по VGA в 1920×1080 и сравните мелкий текст с подключением по HDMI.</p>","predict":{"q":"Какая может быть разница?","o":["По VGA текст чуть мягче, по краям возможна «тень»","Разницы нет","VGA tiniqroq","По VGA цвета инвертируются"],"a":0},"result":"Аналоговый сигнал заново оцифровывается для цифровой матрицы — если фаза и синхронизация неточны, текст выглядит мягче.","why":"VGA — аналоговый; качество и длина кабеля влияют на сигнал. «Auto Adjust» в меню монитора частично это исправляет.","more":"Выполните в меню монитора Auto Adjust (или Clock/Phase) и сравните снова."},
+  [{"t":"Full HD по VGA","task":"<p>Подключите монитор по VGA в 1920×1080 и сравните мелкий текст с подключением по HDMI.</p>","predict":{"q":"Какая может быть разница?","o":["По VGA текст чуть мягче, по краям возможна «тень»","Разницы нет","VGA чётче","По VGA цвета инвертируются"],"a":0},"result":"Аналоговый сигнал заново оцифровывается для цифровой матрицы — если фаза и синхронизация неточны, текст выглядит мягче.","why":"VGA — аналоговый; качество и длина кабеля влияют на сигнал. «Auto Adjust» в меню монитора частично это исправляет.","more":"Выполните в меню монитора Auto Adjust (или Clock/Phase) и сравните снова."},
    {"t":"Флешка USB 3 в порту USB 2.0","task":"<p>Подключите быструю флешку сначала в синий (USB 3.x), затем в чёрный (USB 2.0) порт и скопируйте один и тот же файл.</p>","predict":{"q":"Как изменится скорость копирования?","o":["В порту USB 2.0 заметно медленнее (обычно не выше примерно 40 МБ/с)","Такой же","USB 2.0 быстрее","Флешка не работает"],"a":0},"result":"В USB 2.0 скорость ограничена теоретическими 480 Мбит/с, на практике обычно десятки МБ/с.","why":"Соединение работает на самом младшем из поколений, общих для двух сторон.","more":"На некоторых компьютерах Windows также выводит уведомление «устройство может работать быстрее»."},
    {"t":"Старый кабель HDMI и 4K@60","task":"<p>Подключите монитор 4K@60 старым (High Speed) кабелем HDMI, затем кабелем Premium High Speed или DP и сравните частоту в Advanced display.</p>","predict":{"q":"Что может произойти со старым кабелем?","o":["Падение до 30 Гц, мерцание или пропадание изображения","4K@60 работает всегда","Звук пропадает, изображение отличное","Разрешение повышается до 8K"],"a":0},"result":"Если кабель не пропускает нужную скорость стабильно, система выбирает пониженный режим или сигнал прерывается.","why":"Для 4K@60 (8 бит) нужно ≈ 13 Гбит/с; кабель High Speed сертифицирован на 10,2 Гбит/с.","more":"Посмотрите на сертификационную наклейку на коробке кабеля."},
    {"t":"Переходник USB-C — «No Signal»","task":"<p>Попробуйте подключить переходник USB-C → HDMI в другой порт USB-C ноутбука (если он есть).</p>","predict":{"q":"Почему в одном порту может работать, а в другом нет?","o":["Только некоторые порты поддерживают DP Alt Mode/Thunderbolt","Переходник не двусторонний","Длина кабеля","Лицензия Windows"],"a":0},"result":"В некоторых ноутбуках изображение выводит только один (часто помеченный) порт USB-C.","why":"Форма одинаковая, а возможности внутри порта разные.","more":"Ищите значок DP или молнии рядом с портом."}]
@@ -881,7 +881,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     ];
     var box=w.querySelector('.a13-ss');
     S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a13-s';
-      d.innerHTML='<p><b>'+(i+1)+'.</b> '+s[0]+'</p><div class="a13-pt">'+s[1]+'</div><select class="inp" aria-label="yechim"><option value="">— tanlang —</option>'+s[2].map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select><small></small>'; box.appendChild(d); });
+      d.innerHTML='<p><b>'+(i+1)+'.</b> '+s[0]+'</p><div class="a13-pt">'+s[1]+'</div><select class="inp" aria-label="yechim"><option value="">— выберите —</option>'+s[2].map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select><small></small>'; box.appendChild(d); });
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a13-s').forEach(function(d,i){ var v=d.querySelector('select').value, ok=v!==''&&S[i][3].indexOf(+v)>=0; d.className='a13-s '+(ok?'ok':'no'); d.querySelector('small').textContent=(ok?'✓ ':'✗ ')+S[i][4]; if(ok) got++; });
       w.querySelector('.a13-res').textContent=got+' / '+S.length; w.querySelector('.w-score').textContent=got+' / '+S.length;
@@ -1249,7 +1249,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

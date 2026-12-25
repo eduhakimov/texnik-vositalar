@@ -801,12 +801,12 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
     };
     function D(){ return [
       {c:'Audio inputs and outputs',n:'Speakers (Realtek(R) Audio)',s:'ok'},
-      {c:'Displey adapterlari',n:'Microsoft Basic Display Adapter',s:'ok',bad:1,code:'—',st:'The device is working properly.',prov:'Microsoft',date:'21.06.2006',ver:'10.0.x',sig:'Microsoft Windows',hw:'PCI\\VEN_8086&DEV_…&SUBSYS_…',note:'Screen resolution is only 1024×768 and brightness cannot be adjusted. This is the Windows “fallback” universal driver: the real graphics driver is not installed.',fix:['wu','oem'],why:'The Intel (VEN_8086) graphics driver is installed: resolution 1920×1080, brightness adjustable.'},
+      {c:'Display adapters',n:'Microsoft Basic Display Adapter',s:'ok',bad:1,code:'—',st:'The device is working properly.',prov:'Microsoft',date:'21.06.2006',ver:'10.0.x',sig:'Microsoft Windows',hw:'PCI\\VEN_8086&DEV_…&SUBSYS_…',note:'Screen resolution is only 1024×768 and brightness cannot be adjusted. This is the Windows “fallback” universal driver: the real graphics driver is not installed.',fix:['wu','oem'],why:'The Intel (VEN_8086) graphics driver is installed: resolution 1920×1080, brightness adjustable.'},
       {c:'Kameralar',n:'Integrated Camera',s:'d',bad:1,code:'22',st:'This device is disabled. (Code 22)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\VID_…&PID_…&MI_00',note:'A student says “the camera does not work”. Recently someone disabled the camera for privacy.',fix:['en'],why:'The device is enabled — the camera works.'},
       {c:'Klaviaturalar',n:'Standard PS/2 Keyboard',s:'ok'},
       {c:'Sichqonchalar',n:'HID-compliant mouse',s:'ok'},
-      {c:'Tarmoq adapterlari',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'This device cannot start. (Code 10)',prov:'Intel',date:'installed yesterday',ver:'new version (Windows Update)',sig:'Microsoft Windows Hardware Compatibility Publisher',hw:'PCI\\VEN_8086&DEV_…',note:'Yesterday evening a new driver was installed via Windows Update. Until then Wi‑Fi worked fine. The “Roll Back Driver” button is active.',fix:['rb'],why:'Rolled back to the previous driver — Wi‑Fi is restored. Note it in the log and wait for a fixed version from the maker.'},
-      {c:'Tarmoq adapterlari',n:'Realtek PCIe GbE Family Controller',s:'ok'},
+      {c:'Network adapters',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'This device cannot start. (Code 10)',prov:'Intel',date:'installed yesterday',ver:'new version (Windows Update)',sig:'Microsoft Windows Hardware Compatibility Publisher',hw:'PCI\\VEN_8086&DEV_…',note:'Yesterday evening a new driver was installed via Windows Update. Until then Wi‑Fi worked fine. The “Roll Back Driver” button is active.',fix:['rb'],why:'Rolled back to the previous driver — Wi‑Fi is restored. Note it in the log and wait for a fixed version from the maker.'},
+      {c:'Network adapters',n:'Realtek PCIe GbE Family Controller',s:'ok'},
       {c:'Bluetooth',n:'Generic Bluetooth Adapter',s:'w',bad:1,code:'52',st:'Windows cannot verify the digital signature of the drivers required for this device. (Code 52)',prov:'unknown',date:'—',ver:'1.0.0.1',sig:'No digital signature',hw:'USB\\VID_8087&PID_…',note:'The user downloaded the driver from a forum link because it was “quicker” and installed it. VID_8087 is the code of Intel USB devices.',fix:['un'],why:'The unsigned driver was removed and the official signed one installed — Bluetooth works.'},
       {c:'Other devices',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'The drivers for this device are not installed. (Code 28)',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'It appeared after Windows was reinstalled. VEN_8086 is Intel; this is often a management interface in the chipset. Automatic search said “no driver found”.',fix:['oem','wu'],why:'The laptop maker’s chipset/management interface driver is installed — the device moved to its proper category.'},
       {c:'USB kontrollerlari',n:'Unknown USB Device (Device Descriptor Request Failed)',s:'w',bad:1,code:'43',st:'Windows has stopped this device because it has reported problems. (Code 43)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',note:'An external disk plugged into a front panel port. Its cable is bent. The device has not even managed to identify itself (descriptor).',fix:['phy'],why:'The disk was connected to a rear panel port with a new cable — the external disk is detected.'},
@@ -824,7 +824,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
     function panel(){
       var p=document.getElementById('a17-p'); if(sel<0){ p.innerHTML='Pick a device on the left. A yellow “!” means a problem, a grey “↓” means disabled. But also check devices with no mark!'; return; }
       var d=devs[sel];
-      var rows=[['Holat',d.st||'The device is working properly.'],['Driver provider',d.prov||'manufacturer'],['Driver date',d.date||'—'],['Version',d.ver||'—'],['Digital signature',d.sig||'Microsoft Windows Hardware Compatibility Publisher'],['Hardware Ids',d.hw||'—']];
+      var rows=[['Status',d.st||'The device is working properly.'],['Driver provider',d.prov||'manufacturer'],['Driver date',d.date||'—'],['Version',d.ver||'—'],['Digital signature',d.sig||'Microsoft Windows Hardware Compatibility Publisher'],['Hardware Ids',d.hw||'—']];
       var h='<b>'+d.n+'</b><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</table>';
       if(d.note) h+='<p style="margin:8px 0 0"><b>Comment:</b> '+d.note+'</p>';
       if(d.done) h+='<p style="margin:8px 0 0;color:var(--ok)"><b>:ik-ok: Fixed.</b> '+d.why+'</p>';
@@ -832,7 +832,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
       p.innerHTML=h;
     }
     function stat(){ var s=document.getElementById('a17-st'); var win=fixed===total&&mist<=2;
-      s.innerHTML='Tuzatildi: '+fixed+' / '+total+' · errors: '+mist+(fixed===total?(win?' — :ik-kubok: excellent, the clinic is closed!':' — everything is fixed, but there were many errors. Try again.'):'');
+      s.innerHTML='Corrected: '+fixed+' / '+total+' · errors: '+mist+(fixed===total?(win?' — :ik-kubok: excellent, the clinic is closed!':' — everything is fixed, but there were many errors. Try again.'):'');
       s.style.color=fixed===total?(win?'var(--ok)':'var(--warn)'):'var(--text)'; }
     function L(m){ log.innerHTML+='<br>'+m; log.scrollTop=log.scrollHeight; }
     W.addEventListener('click',function(e){
@@ -1200,7 +1200,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

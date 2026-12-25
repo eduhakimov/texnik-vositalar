@@ -651,9 +651,9 @@ code{color:var(--accent)}
   [
    {"t":"驱动程序（driver）","d":"操作系统与设备之间的“翻译”程序。通常是由 .inf、.sys 和 .cat 文件组成的软件包。"},
    {"t":"设备管理器（Device Manager）","d":"Windows 中显示所有设备及其状态和驱动的工具：Win+X → 设备管理器，或 devmgmt.msc。"},
-   {"t":"Hardware ID","d":"设备标识符：PCI\\VEN_8086&DEV_… 或 USB\\VID_046D&PID_…。VEN/VID 是厂商，DEV/PID 是型号。"},
+   {"t":"硬件 ID（Hardware ID）","d":"设备标识符：PCI\\VEN_8086&DEV_… 或 USB\\VID_046D&PID_…。VEN/VID 是厂商，DEV/PID 是型号。"},
    {"t":"错误代码（Code NN）","d":"设备状态栏中的数字：10——无法启动，22——已禁用，28——未安装驱动，43——设备报告了问题，52——无法验证数字签名。"},
-   {"t":"Roll Back Driver","d":"把驱动退回到上一版本。仅当系统中保留了旧驱动时可用。"},
+   {"t":"回退驱动程序（Roll Back Driver）","d":"把驱动退回到上一版本。仅当系统中保留了旧驱动时可用。"},
    {"t":"可选更新","d":"Windows Update 中的一个部分：不会自动安装的驱动更新在此手动选择。"},
    {"t":"Driver Store 与 pnputil","d":"Driver Store 是 Windows 存放已安装驱动包的地方。pnputil 是在命令行中管理它们的工具。"},
    {"t":"数字签名","d":"保证驱动包由厂商签名且未被改动。现代 Windows 通常不加载未签名的驱动。"}
@@ -801,12 +801,12 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
     };
     function D(){ return [
       {c:'音频输入和输出',n:'Speakers (Realtek(R) Audio)',s:'ok'},
-      {c:'Displey adapterlari',n:'Microsoft Basic Display Adapter',s:'ok',bad:1,code:'—',st:'设备运转正常。',prov:'Microsoft',date:'21.06.2006',ver:'10.0.x',sig:'Microsoft Windows',hw:'PCI\\VEN_8086&DEV_…&SUBSYS_…',note:'屏幕分辨率只有 1024×768，亮度无法调节。这是 Windows 的“备用”通用驱动：没有安装真正的显卡驱动。',fix:['wu','oem'],why:'已安装 Intel（VEN_8086）显卡驱动：分辨率 1920×1080，亮度可调。'},
+      {c:'显示适配器',n:'Microsoft Basic Display Adapter',s:'ok',bad:1,code:'—',st:'设备运转正常。',prov:'Microsoft',date:'21.06.2006',ver:'10.0.x',sig:'Microsoft Windows',hw:'PCI\\VEN_8086&DEV_…&SUBSYS_…',note:'屏幕分辨率只有 1024×768，亮度无法调节。这是 Windows 的“备用”通用驱动：没有安装真正的显卡驱动。',fix:['wu','oem'],why:'已安装 Intel（VEN_8086）显卡驱动：分辨率 1920×1080，亮度可调。'},
       {c:'Kameralar',n:'Integrated Camera',s:'d',bad:1,code:'22',st:'此设备已被禁用。(Code 22)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\VID_…&PID_…&MI_00',note:'学生说“摄像头不能用”。最近有人为保护隐私禁用了摄像头。',fix:['en'],why:'设备已启用——摄像头正常工作。'},
       {c:'Klaviaturalar',n:'Standard PS/2 Keyboard',s:'ok'},
       {c:'Sichqonchalar',n:'HID-compliant mouse',s:'ok'},
-      {c:'Tarmoq adapterlari',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'该设备无法启动。(Code 10)',prov:'Intel',date:'昨天安装',ver:'新版本（Windows Update）',sig:'Microsoft Windows Hardware Compatibility Publisher',hw:'PCI\\VEN_8086&DEV_…',note:'昨晚通过 Windows Update 安装了新驱动。此前 Wi‑Fi 一直正常。“回退驱动程序”按钮可用。',fix:['rb'],why:'已回退到旧驱动——Wi‑Fi 恢复。记入日志，等厂商发布修复版本。'},
-      {c:'Tarmoq adapterlari',n:'Realtek PCIe GbE Family Controller',s:'ok'},
+      {c:'网络适配器',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'该设备无法启动。(Code 10)',prov:'Intel',date:'昨天安装',ver:'新版本（Windows Update）',sig:'Microsoft Windows Hardware Compatibility Publisher',hw:'PCI\\VEN_8086&DEV_…',note:'昨晚通过 Windows Update 安装了新驱动。此前 Wi‑Fi 一直正常。“回退驱动程序”按钮可用。',fix:['rb'],why:'已回退到旧驱动——Wi‑Fi 恢复。记入日志，等厂商发布修复版本。'},
+      {c:'网络适配器',n:'Realtek PCIe GbE Family Controller',s:'ok'},
       {c:'Bluetooth',n:'Generic Bluetooth Adapter',s:'w',bad:1,code:'52',st:'Windows 无法验证此设备所需驱动程序的数字签名。(Code 52)',prov:'未知',date:'—',ver:'1.0.0.1',sig:'没有数字签名',hw:'USB\\VID_8087&PID_…',note:'用户图“快”，从论坛链接下载驱动并装上了。VID_8087 是 Intel USB 设备的代码。',fix:['un'],why:'已删除未签名驱动，安装官方签名驱动——蓝牙恢复正常。'},
       {c:'其他设备',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'该设备的驱动程序未安装。(Code 28)',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'重装 Windows 后出现。VEN_8086 是 Intel；通常是芯片组中的管理接口。自动搜索结果为“未找到驱动”。',fix:['oem','wu'],why:'已安装笔记本厂商的芯片组/管理接口驱动——设备归入了应属的类别。'},
       {c:'USB kontrollerlari',n:'Unknown USB Device (Device Descriptor Request Failed)',s:'w',bad:1,code:'43',st:'由于该设备报告了问题，Windows 已将其停止。(Code 43)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',note:'外接硬盘插在前面板接口上，线缆被折弯了。设备连自我识别（描述符）都没完成。',fix:['phy'],why:'用新线把硬盘接到后面板接口——外接硬盘识别成功。'},
@@ -824,7 +824,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
     function panel(){
       var p=document.getElementById('a17-p'); if(sel<0){ p.innerHTML='在左侧选择设备。黄色“!”表示有问题，灰色“↓”表示已禁用。但没有标记的设备也要检查！'; return; }
       var d=devs[sel];
-      var rows=[['Holat',d.st||'设备运转正常。'],['驱动程序提供商',d.prov||'制造商'],['驱动程序日期',d.date||'—'],['版本',d.ver||'—'],['数字签名',d.sig||'Microsoft Windows Hardware Compatibility Publisher'],['Hardware Ids',d.hw||'—']];
+      var rows=[['状态',d.st||'设备运转正常。'],['驱动程序提供商',d.prov||'制造商'],['驱动程序日期',d.date||'—'],['版本',d.ver||'—'],['数字签名',d.sig||'Microsoft Windows Hardware Compatibility Publisher'],['Hardware Ids',d.hw||'—']];
       var h='<b>'+d.n+'</b><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</table>';
       if(d.note) h+='<p style="margin:8px 0 0"><b>说明：</b> '+d.note+'</p>';
       if(d.done) h+='<p style="margin:8px 0 0;color:var(--ok)"><b>:ik-ok: 已修复。</b> '+d.why+'</p>';
@@ -832,7 +832,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
       p.innerHTML=h;
     }
     function stat(){ var s=document.getElementById('a17-st'); var win=fixed===total&&mist<=2;
-      s.innerHTML='Tuzatildi: '+fixed+' / '+total+' · 错误数： '+mist+(fixed===total?(win?' —— :ik-kubok: 太棒了，诊所可以下班了！':' ——全部修好了，但错误较多。请再试一次。'):'');
+      s.innerHTML='已更正： '+fixed+' / '+total+' · 错误数： '+mist+(fixed===total?(win?' —— :ik-kubok: 太棒了，诊所可以下班了！':' ——全部修好了，但错误较多。请再试一次。'):'');
       s.style.color=fixed===total?(win?'var(--ok)':'var(--warn)'):'var(--text)'; }
     function L(m){ log.innerHTML+='<br>'+m; log.scrollTop=log.scrollHeight; }
     W.addEventListener('click',function(e){
@@ -1200,7 +1200,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

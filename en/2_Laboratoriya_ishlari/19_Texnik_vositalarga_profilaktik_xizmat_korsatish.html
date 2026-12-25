@@ -721,7 +721,7 @@ code{color:var(--accent)}
     <div class="tab" data-label="Optimallashtirish">
       <ol class="steps">
         <li><div class="st-title">dfrgui</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dfrgui</code>: each disk’s type (Solid state drive / Hard disk drive), the date of the last run and its status.</p></li>
-        <li><div class="st-title">Table</div><p><b>Scheduled optimisation</b> should be “On” (usually weekly). Windows sends TRIM to an SSD and defragments an HDD, so you do not need to step in by hand.</p></li>
+        <li><div class="st-title">Schedule</div><p><b>Scheduled optimisation</b> should be “On” (usually weekly). Windows sends TRIM to an SSD and defragments an HDD, so you do not need to step in by hand.</p></li>
       </ol>
     </div>
     <div class="tab" data-label="Ishga tushirish">
@@ -804,7 +804,7 @@ code{color:var(--accent)}
     ];
     var ch={};
     function render(){
-      var h=''; T.forEach(function(t,i){ h+='<div class="a19-row" data-i="'+i+'"><div class="a19-t">'+(i+1)+'. '+t[0]+'<small>~'+t[1]+' daqiqa '+({p:'(for each computer)',r:'(for the whole class or one device)',n:'(for each laptop)'}[t[4]])+'</small></div><div class="a19-seg">'+F.map(function(f){return '<button type="button" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div><div class="a19-e"></div></div>'; });
+      var h=''; T.forEach(function(t,i){ h+='<div class="a19-row" data-i="'+i+'"><div class="a19-t">'+(i+1)+'. '+t[0]+'<small>~'+t[1]+' min '+({p:'(for each computer)',r:'(for the whole class or one device)',n:'(for each laptop)'}[t[4]])+'</small></div><div class="a19-seg">'+F.map(function(f){return '<button type="button" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div><div class="a19-e"></div></div>'; });
       document.getElementById('a19-list').innerHTML=h;
     }
     W.addEventListener('click',function(e){ var b=e.target.closest('.a19-seg button'); if(!b) return; var r=b.closest('.a19-row'); ch[r.dataset.i]=b.dataset.f;
@@ -825,7 +825,7 @@ code{color:var(--accent)}
           rows+='<tr><td>'+(k===0?'<b>'+f[1]+'</b>':'')+'</td><td>'+t[0]+'</td><td>'+per+'</td><td>'+Math.round(min/60*10)/10+'</td></tr>'; }); });
       T.forEach(function(t,i){ if(!ch[i]) miss++; });
       if(!rows){ o.innerHTML='<p>Choose the intervals first.</p>'; return; }
-      o.innerHTML='<div class="table-wrap" style="margin-top:10px"><div class="cap">Maintenance calendar (approximate: 15 computers, 1 projector, 1 printer, 1 UPS, 5 laptops; 250 working days)</div><table><thead><tr><th>Interval</th><th>Task</th><th>Number of items</th><th>Hours per year</th></tr></thead><tbody>'+rows+'</tbody></table></div><p><b>Jami: ~'+Math.round(tot/60)+' soat/yil</b> (≈ '+Math.round(tot/60/12*10)/10+' soat/oy).'+(miss?' <i>'+miss+' tasks are not in the plan.</i>':'')+' Use this figure in your report as “working time spent on maintenance” and compare it with the cost of one serious failure (repair + cancelled classes).</p>';
+      o.innerHTML='<div class="table-wrap" style="margin-top:10px"><div class="cap">Maintenance calendar (approximate: 15 computers, 1 projector, 1 printer, 1 UPS, 5 laptops; 250 working days)</div><table><thead><tr><th>Interval</th><th>Task</th><th>Number of items</th><th>Hours per year</th></tr></thead><tbody>'+rows+'</tbody></table></div><p><b>Jami: ~'+Math.round(tot/60)+' hours/year</b> (≈ '+Math.round(tot/60/12*10)/10+' soat/oy).'+(miss?' <i>'+miss+' tasks are not in the plan.</i>':'')+' Use this figure in your report as “working time spent on maintenance” and compare it with the cost of one serious failure (repair + cancelled classes).</p>';
     });
     document.getElementById('a19-clr').addEventListener('click',function(){ ch={}; render(); document.getElementById('a19-res').innerHTML=''; document.getElementById('a19-out').innerHTML=''; });
     render();
@@ -834,7 +834,7 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Vacuum cleaner and circuit board","task":"<p>A student wants to clean inside the system unit with a household vacuum cleaner brush, touching the boards.</p>","predict":{"q":"Asosiy xavf?","o":["There is no risk","Static discharge and sucking in or breaking small parts","Only noise","Windows shuts down"],"a":1},"result":"Risk of static charge and mechanical damage.","why":"A plastic brush and air flow build up static; strong suction can pull off jumpers and small parts.","more":"Compressed air + an antistatic wrist strap; use the vacuum only for outer grilles and filters, without touching boards."},
+  [{"t":"Vacuum cleaner and circuit board","task":"<p>A student wants to clean inside the system unit with a household vacuum cleaner brush, touching the boards.</p>","predict":{"q":"Main risk?","o":["There is no risk","Static discharge and sucking in or breaking small parts","Only noise","Windows shuts down"],"a":1},"result":"Risk of static charge and mechanical damage.","why":"A plastic brush and air flow build up static; strong suction can pull off jumpers and small parts.","more":"Compressed air + an antistatic wrist strap; use the vacuum only for outer grilles and filters, without touching boards."},
    {"t":"Disk Cleanup and “Downloads”","task":"<p>In Disk Cleanup all boxes were ticked, including <b>Downloads</b>.</p>","predict":{"q":"What happens?","o":["Only temporary files are deleted","Personal files in the Downloads folder are deleted too","Nothing is deleted","Windows is reinstalled"],"a":1},"result":"The Downloads folder is emptied.","why":"This category holds real user files (installers, PDFs, images).","more":"Look through Downloads first; move needed files to Documents."},
    {"t":"There is a backup but no restore","task":"<p>A department backed up to an external disk every day for 2 years. One day the main disk failed.</p>","predict":{"q":"Where is the biggest risk?","o":["There is no risk","The backup was never tested — it may be damaged or incomplete","The external disk is too big","The internet is slow"],"a":1},"result":"It turned out that for the last 5 months the backup had stopped with an error, and nobody saw the warning.","why":"Not regularly checking the backup process and restores is the most common mistake.","more":"Weekly: check the backup report; quarterly: a test restore."},
    {"t":"SSD and defragmentation","task":"In the <p><code>dfrgui</code> window, drive C: shows type “Solid state drive” and status “OK (last run: 5 days ago)”.</p>","predict":{"q":"What else needs to be done?","o":["Defragment daily with a third-party program","Nothing — Windows is already running TRIM on a schedule","Formatting a disk","Replace the SSD with an HDD"],"a":1},"result":"Everything is in order.","why":"Windows “optimizes” an SSD automatically (TRIM) and does not defragment it.","more":"It is enough to check that the schedule is on and the status is “OK”."}]
@@ -861,7 +861,7 @@ code{color:var(--accent)}
    ["Startup apps","Disabling programs that slow down boot"],
    ["File History","Automatic backup of personal files to an external disk"],
    ["Antistatic wrist strap","Protection against electrostatic discharge"],
-   ["Mikrofibra mato","Cleaning a screen without scratching it"]]
+   ["Microfibre cloth","Cleaning a screen without scratching it"]]
   </script></div>
 
   <h3>Task 4. The right decision</h3>
@@ -931,10 +931,10 @@ code{color:var(--accent)}
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"The main goal of preventive maintenance?","o":["To prevent a failure before it happens","To repair only broken devices","To replace devices sooner","To void the warranty"],"a":0,"e":"Planned work lowers the chance of unexpected downtime and costly repairs."},
-   {"q":"Which button in Disk Cleanup also cleans system files?","o":["Clean up system files","More Options","Formatting","Optimallashtirish"],"a":0,"e":"This button adds system files such as Windows Update leftovers to the list."},
-   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["One copy is kept in another place (e.g. the cloud)","A single file","Once a day","Bitta parol"],"a":0,"e":"So the data survives even a fire or theft."},
+   {"q":"Which button in Disk Cleanup also cleans system files?","o":["Clean up system files","More Options","Formatting","Optimization"],"a":0,"e":"This button adds system files such as Windows Update leftovers to the list."},
+   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["One copy is kept in another place (e.g. the cloud)","A single file","Once a day","One password"],"a":0,"e":"So the data survives even a fire or theft."},
    {"q":"How do you protect against ESD when cleaning inside a system unit?","o":["An antistatic wrist strap or regularly touching the case metal","Working without rubber gloves","Working on a carpet","Leaving the computer switched on"],"a":0,"e":"Equalizing the potential of body and case lowers the risk of discharge."},
-   {"q":"What does Windows do automatically for an SSD?","o":["TRIM (optimization)","Defragmentatsiya","Formatting","Low-level formatting"],"a":0,"e":"dfrgui “optimizes” an SSD — that is, sends TRIM."}]
+   {"q":"What does Windows do automatically for an SSD?","o":["TRIM (optimization)","Defragmentation","Formatting","Low-level formatting"],"a":0,"e":"dfrgui “optimizes” an SSD — that is, sends TRIM."}]
   </script></div>
 </section>
 
@@ -1176,7 +1176,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

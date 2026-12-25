@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"工作分解结构（WBS）","d":"把项目分解为小的、可执行可检查的任务：谁、做什么、何时完成。"},
    {"t":"风险登记表（risk register）","d":"可能出什么问题、概率、影响以及预防/备用措施。"},
    {"t":"测试记录","d":"每项需求对应：测试步骤、预期结果、实际结果、结论（通过/未通过）、证据（照片、截图）。"},
-   {"t":"Rubrika","d":"评分标准表：每项标准、权重（分值）和等级描述（优、良、及格）。"},
+   {"t":"评分量规","d":"评分标准表：每项标准、权重（分值）和等级描述（优、良、及格）。"},
    {"t":"Demo（现场演示）","d":"答辩时实时展示项目成果。备用：录屏视频或截图。"},
    {"t":"技术经济论证","d":"论证所选方案满足技术需求，并说明其费用（采购、运行）的合理性。"}
   ]
@@ -699,10 +699,10 @@ code{color:var(--accent)}
   <h3>示例任务 2：计划与风险</h3>
   <div class="table-wrap"><div class="cap">表 21.2 工作计划样例：“214 教室混合式研讨课”</div>
   <table><thead><tr><th>№</th><th>工作</th><th>负责人</th><th>期限</th><th>结果</th></tr></thead><tbody>
-    <tr><td>1</td><td>测量房间、登记现有设备、“之前”测量</td><td>一个A.</td><td>第 1 周</td><td>教室档案</td></tr>
-    <tr><td>2</td><td>4-6-8 计算、设备选择（第 20 次实验课的配置器）</td><td>在B.</td><td>第 1 周</td><td>技术任务单</td></tr>
+    <tr><td>1</td><td>测量房间、登记现有设备、“之前”测量</td><td>A.</td><td>第 1 周</td><td>教室档案</td></tr>
+    <tr><td>2</td><td>4-6-8 计算、设备选择（第 20 次实验课的配置器）</td><td>B.</td><td>第 1 周</td><td>技术任务单</td></tr>
     <tr><td>3</td><td>连接与调试：显示、声音、摄像头、混合式</td><td>A.、B.</td><td>第 2 周</td><td>连接示意图、设置记录</td></tr>
-    <tr><td>4</td><td>测试：可读性、声音、线上问卷、启动时间</td><td>时间：</td><td>第 2 周</td><td>测试记录</td></tr>
+    <tr><td>4</td><td>测试：可读性、声音、线上问卷、启动时间</td><td>V.</td><td>第 2 周</td><td>测试记录</td></tr>
     <tr><td>5</td><td>使用手册、维护计划、报告和演示文稿</td><td>所有类</td><td>第 3 周</td><td>报告、幻灯片、演示视频</td></tr>
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">表 21.3 风险表样例</div>
@@ -798,7 +798,7 @@ code{color:var(--accent)}
       $('foy').value='教研室教师、现场 45 名学生、线上最多 15 人';
       $('vos').value='投影仪，画面 ~150″，~6000 lm\n无线领夹麦克风\n功放和壁挂音箱\n广角 USB 摄像头\nUSB 实物展台\nHDMI + USB‑C 转接器';
       $('mez').value='后排能看清 24 pt (3/3)\n线上音质评分 ≥ 4/5（5 人）\n启动 ≤ 180 s\n视频声音现场和线上都能听到 (2/2)';
-      $('xav').value='Internet uzilsa — mobil hotspot; proyektor ishlamasa — demo video';
+      $('xav').value='断网时用手机热点；投影仪坏了用演示视频';
       $('mud').value='3 周';
     });
     $('pc').addEventListener('click',function(){
@@ -807,7 +807,7 @@ code{color:var(--accent)}
       add(nom.length>=10?'ok':'bad', nom.length>=10?'名称有了，且清楚。':'项目名称太短或缺失（至少 10 个字符：在哪里、做什么）。');
       add(mu.length>=40&&hasNum(mu)?'ok':(mu.length>=40?'warn':'bad'), mu.length>=40?(hasNum(mu)?'问题用数字描述了——有了“改造前”基准。':'问题中没有数字：请测量现状并用数字写出来。'):'问题陈述太短。');
       var smartM=hasNum(mq), smartT=/hafta|oy|kun|semestr|muddat|gacha/i.test(mq);
-      add(smartM&&smartT?'ok':'bad', smartM&&smartT?'目标可衡量且有时限（SMART）。':'Maqsadda '+(!smartM?'衡量指标（数字） ':'')+(!smartM&&!smartT?'va ':'')+(!smartT?'muddat ':'')+'否。');
+      add(smartM&&smartT?'ok':'bad', smartM&&smartT?'目标可衡量且有时限（SMART）。':'目标中 '+(!smartM?'衡量指标（数字） ':'')+(!smartM&&!smartT?'va ':'')+(!smartT?'muddat ':'')+'否。');
       add($('foy').value.trim().length>=5?'ok':'warn', $('foy').value.trim().length>=5?'已写明用户。':'请写明谁来使用。');
       add(vs.length>=3?'ok':'bad', vs.length>=3?'设备： '+vs.length+' ta.':'至少需要 3 种技术设备。');
       var mn=mz.filter(hasNum).length;
@@ -817,8 +817,8 @@ code{color:var(--accent)}
       var bad=r.filter(function(x){return x[0]==='bad';}).length, warn=r.filter(function(x){return x[0]==='warn';}).length;
       var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
       var h=r.map(function(x){return '<div class="a21-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
-      if(!bad){ h+='<div class="table-wrap" style="margin-top:10px"><div class="cap">Loyiha pasporti'+(warn?' （请改进黄色条目）':'')+'</div><table><tbody>'+
-        [['名称',esc(nom)],['问题',esc(mu)],['SMART 目标',esc(mq)],['用户',esc($('foy').value)],['技术设备',vs.map(esc).join('<br>')],['成果评价标准',mz.map(esc).join('<br>')],['Xavf / zaxira',esc(xv)],['期限',esc(md)]].map(function(x){return '<tr><th style="text-align:left;width:28%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+      if(!bad){ h+='<div class="table-wrap" style="margin-top:10px"><div class="cap">项目说明书'+(warn?' （请改进黄色条目）':'')+'</div><table><tbody>'+
+        [['名称',esc(nom)],['问题',esc(mu)],['SMART 目标',esc(mq)],['用户',esc($('foy').value)],['技术设备',vs.map(esc).join('<br>')],['成果评价标准',mz.map(esc).join('<br>')],['风险 / 备用',esc(xv)],['期限',esc(md)]].map(function(x){return '<tr><th style="text-align:left;width:28%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
         h+='<div class="a21-r ok">'+(warn?':ik-ogoh: 项目说明书已生成，但请改进黄色项。':':ik-kubok: 项目说明书完整——把它放到报告第一页！')+'</div>'; }
       $('po').innerHTML=h;
     });
@@ -837,7 +837,7 @@ code{color:var(--accent)}
       add(active.length>=5&&active.length<=8?'ok':'bad','标准数量： '+active.length+(active.length>=5&&active.length<=8?'.':' ——应在 5 到 8 之间（太少则笼统，太多则混乱）。'));
       var big=active.filter(function(c){return c[1]>35;}), small=active.filter(function(c){return c[1]<5;});
       add(!big.length&&!small.length?'ok':'warn', !big.length&&!small.length?'每项标准权重都在 5–35 之间。':'有标准的权重大于 35 或小于 5——请检查是否均衡。');
-      ['yechim','amal','sinov','himoya'].forEach(function(k){ add(cats[k]?'ok':'bad', cats[k]?'«'+CAT[k]+'» toifasi bor.':'«'+CAT[k]+'”类别缺失——它是项目评分的必备项。'); });
+      ['yechim','amal','sinov','himoya'].forEach(function(k){ add(cats[k]?'ok':'bad', cats[k]?'«'+CAT[k]+'”类别。':'«'+CAT[k]+'”类别缺失——它是项目评分的必备项。'); });
       var empty=active.filter(function(c){return c[0].length<8;});
       add(!empty.length?'ok':'warn', !empty.length?'标准名称清晰。':'有些标准名称太短——请写清楚评什么。');
       return r;
@@ -847,7 +847,7 @@ code{color:var(--accent)}
       var h=r.map(function(x){return '<div class="a21-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
       if(!bad){ h+='<div class="table-wrap" style="margin-top:10px"><div class="cap">项目评分量规</div><table><thead><tr><th>标准</th><th>分值</th><th>优（≥ 86%）</th><th>良（71–85%）</th><th>及格（55–70%）</th></tr></thead><tbody>'+
         C.filter(function(c){return c[1]>0;}).map(function(c){ var m=c[1]; return '<tr><td>'+esc(c[0])+'</td><td>'+m+'</td><td>'+Math.ceil(m*0.86)+'–'+m+'：完整、有依据、有证据</td><td>'+Math.ceil(m*0.71)+'–'+(Math.ceil(m*0.86)-1)+'：有小缺陷</td><td>'+Math.ceil(m*0.55)+'–'+(Math.ceil(m*0.71)-1)+'：部分达标，证据不足</td></tr>'; }).join('')+'</tbody></table></div>'; }
-      $('rs').innerHTML=bad?'Rubrikada '+bad+' 项严重缺陷。':':ik-kubok: 评分表已完成！'; $('rs').style.color=bad?'var(--bad)':'var(--ok)'; $('ro').innerHTML=h;
+      $('rs').innerHTML=bad?'评分标准中 '+bad+' 项严重缺陷。':':ik-kubok: 评分表已完成！'; $('rs').style.color=bad?'var(--bad)':'var(--ok)'; $('ro').innerHTML=h;
     });
     $('self').addEventListener('click',function(){
       var r=rcheck(), bad=r.filter(function(x){return x[0]==='bad';}).length;
@@ -868,7 +868,7 @@ code{color:var(--accent)}
   [{"t":"现场演示失败","task":"<p>答辩时投影仪识别不到学生的笔记本。学生没有备用方案，找转接器找了 4 分钟。</p>","predict":{"q":"评委不会给哪方面高分？","o":["项目题目","风险规划——没有备份本身就是项目缺陷","学生的名字","幻灯片颜色"],"a":1},"result":"“答辩”和“风险”两项标准会丢分。","why":"在技术设备类项目中，预见连接问题是能力的一部分。","more":"备用：转接器、U 盘中的演示文稿、演示视频、提前 10 分钟试机。"},
    {"t":"没有数字的成果","task":"<p>学生说：“我们配置好了系统，现在一切好用多了”。</p>","predict":{"q":"评委的第一个问题会是什么？","o":["“谢谢，很好”","“好了多少？怎么测的？”","“你喜欢什么颜色？”","不会提问"],"a":1},"result":"会要求拿出证据。","why":"“好”不是评价。测试记录和“前后对比”数字才是可信证据。","more":"每个目标至少配一项测量指标。"},
    {"t":"什么都买","task":"<p>项目：“智慧教室”。清单上有最贵的大屏、4 个摄像头、8 个音箱。房间是 20 座的研讨室。</p>","predict":{"q":"主要缺陷是什么？","o":["摄像头太少","没有需求分析的过度方案——缺少技术经济论证","面板颜色","没有任何缺陷"],"a":1},"result":"“技术方案与论证”项得低分。","why":"方案应与问题和房间参数相匹配，额外开支必须有理由。","more":"用实验 20 的配置器找出够用的最低配置。"},
-   {"t":"Jamoaviy loyiha","task":"<p>3 人团队。答辩时只有一人发言，另外两人答不出问题。</p>","predict":{"q":"评分时可能发生什么？","o":["人人都得同样的优","追问个人贡献，成绩可能不同","项目作废","什么都没有"],"a":1},"result":"会核查每个成员的角色和贡献。","why":"工作计划中分工要明确，每个成员都应能为自己的部分答辩。","more":"把汇报分成几部分：问题、方案、演示、测试——每人负责一部分。"}]
+   {"t":"团队项目","task":"<p>3 人团队。答辩时只有一人发言，另外两人答不出问题。</p>","predict":{"q":"评分时可能发生什么？","o":["人人都得同样的优","追问个人贡献，成绩可能不同","项目作废","什么都没有"],"a":1},"result":"会核查每个成员的角色和贡献。","why":"工作计划中分工要明确，每个成员都应能为自己的部分答辩。","more":"把汇报分成几部分：问题、方案、演示、测试——每人负责一部分。"}]
   </script></div>
 </section>
 
@@ -901,7 +901,7 @@ code{color:var(--accent)}
   <h3>任务 5：答辩准备</h3>
   <div class="w-quiz" data-title="演示规则"><script type="application/json">
   [{"q":"5–7 分钟的答辩中，最多时间应分给什么？","o":["方案和现场演示","理论引言和定义","团队成员简历","设备的完整技术参数"],"a":0,"e":"评委想看成果：做了什么、怎么运行。"},
-   {"q":"幻灯片上最可信的证据是什么？","o":["“前后对比”数字和测试记录","一句“运行得很好”","Uskuna reklamasi","网上找的图片"],"a":0,"e":"测量结果是可以核验的证据。"},
+   {"q":"幻灯片上最可信的证据是什么？","o":["“前后对比”数字和测试记录","一句“运行得很好”","设备广告","网上找的图片"],"a":0,"e":"测量结果是可以核验的证据。"},
    {"q":"幻灯片文字应怎样，才能让答辩教室后排看清？","o":["大字号、少文字、高对比","小字号、多文字","浅灰底配黄字","把整篇报告放到幻灯片上"],"a":0,"e":"你是技术设备专业人员——自己的演示文稿也要符合 4-6-8 法则。"},
    {"q":"评委问了你答不上来的问题。正确做法是？","o":["坦诚说明，解释如何查清，并提出稍后答复","靠猜并自信地给出错误答案","装作没听见问题","转移话题"],"a":0,"e":"工程上的诚实和懂得如何查证，是能力的标志。"}]
   </script></div>
@@ -959,7 +959,7 @@ code{color:var(--accent)}
     [{"q":"“为什么选投影仪而不是 86 英寸大屏？大屏更先进啊。”","o":["“房间长 11 m，文字按 6× 法则需要约 150″ 画面；86″ 大屏顾不到后排。计算和后排实拍测试照片在第 5 张幻灯片。”","“投影仪更便宜。”","“不喜欢大屏。”","“老师这么说的。”"],"a":0,"e":"需求 → 计算 → 证据：理想的工程式回答。"},
      {"q":"“你们的系统一年后还能这样运行吗？”","o":["“已制订维护日历：滤网每月、除尘每季度；维护日志表格和负责人都已确定。”","“当然，都是新的。”","“不知道，有保修。”","“这不是我们的事。”"],"a":0,"e":"运行与维护是项目的一部分。"},
      {"q":"“你怎么知道线上参会者听得清楚？”","o":["“5 名线上参会者的问卷：改造前平均 2.2 分，改造后 4.4 分；问卷见附录。”","“没人投诉。”","“麦克风很贵。”","“我们自己听过了。”"],"a":0,"e":"实测结果和测量方法才是可信证据。"},
-     {"q":"“你们项目的主要局限是什么？”","o":["“房间没有窗帘——白天对比度下降；下一阶段建议加装窗帘或换更亮的投影仪，预期效果已计算。”","“没有局限。”","“一切完美。”","«Bilmayman.»"],"a":0,"e":"清楚局限并指出改进方向，是成熟的表现。"}]
+     {"q":"“你们项目的主要局限是什么？”","o":["“房间没有窗帘——白天对比度下降；下一阶段建议加装窗帘或换更亮的投影仪，预期效果已计算。”","“没有局限。”","“一切完美。”","“我不知道。”"],"a":0,"e":"清楚局限并指出改进方向，是成熟的表现。"}]
     </script></div>
   </div>
 </section>
@@ -970,7 +970,7 @@ code{color:var(--accent)}
   [{"q":"SMART 目标中的“M”表示什么？","o":["可衡量（Measurable）","现代型（Modern）","数量多（Many）","大众型（Mass）"],"a":0,"e":"成果应能用数字或明确标准来检验。"},
    {"q":"测试记录的必备栏目有哪些？","o":["需求、测试步骤、预期结果、实际结果、结论","只有照片","只看成本","只有团队成员"],"a":0,"e":"对比预期结果与实际结果是测试的本质。"},
    {"q":"风险表中每项风险要写什么？","o":["概率、影响和预防/备用措施","只写风险名称","团队成员姓名","设备价格"],"a":0,"e":"概率和影响决定优先级，措施决定行动。"},
-   {"q":"评分量规中各项权重之和通常是多少？","o":["100","10","50","Ahamiyatsiz"],"a":0,"e":"百分制便于换算成百分比和五分制成绩。"},
+   {"q":"评分量规中各项权重之和通常是多少？","o":["100","10","50","无关紧要"],"a":0,"e":"百分制便于换算成百分比和五分制成绩。"},
    {"q":"答辩当天现场演示的最佳备份是？","o":["提前录好的演示视频和截图","什么都没有","只做口头解释","把设备留给评委"],"a":0,"e":"即使设备出故障，仍能展示成果。"}]
   </script></div>
 </section>
@@ -1213,7 +1213,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

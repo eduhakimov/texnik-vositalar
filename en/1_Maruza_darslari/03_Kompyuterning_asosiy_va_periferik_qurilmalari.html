@@ -656,7 +656,7 @@ code{color:var(--accent)}
   [
    {"t":"Main (internal) devices","d":"Devices located inside the system unit that are necessary for a computer to work: processor, RAM, motherboard, system disk, power supply unit."},
    {"t":"Peripheral device","d":"A device connected to a computer from outside that extends its capabilities: keyboard, mouse, monitor, printer, camera, external disk."},
-   {"t":"Interfeys (interface)","d":"The set of rules and means for connecting devices: connector shape, signal type, protocol and speed (USB, HDMI, Bluetooth)."},
+   {"t":"Interface","d":"The set of rules and means for connecting devices: connector shape, signal type, protocol and speed (USB, HDMI, Bluetooth)."},
    {"t":"Port and connector","d":"A port is a socket on the computer; a connector is the plug at the end of a cable. For example, a USB-C port and a USB-C connector."},
    {"t":"Driver","d":"A program that teaches the operating system to work with a particular device."},
    {"t":"Plug and Play (PnP)","d":"\"Plug in and use\": the OS recognises a new device by itself and installs the needed driver."},
@@ -833,7 +833,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="Predict, then check in the calculator"><script type="application/json">
   [{"t":"From Full HD to 4K","task":"<p>DPI = 800, coefficient 1.00. Change the resolution from 1920 to 3840.</p>","predict":{"q":"How does the distance change?","o":["It decreases twofold","Does not change","It increases twofold","It increases fourfold"],"a":2},"result":"From ≈6.1 cm to ≈12.2 cm.","why":"The number of horizontal pixels doubled, while the mouse sends the same number of steps per inch — so the distance doubles too."},
-   {"t":"Raising the DPI","task":"<p>At 4K raise the DPI from 800 to 1600.</p>","predict":{"q":"Natija?","o":["The distance is again ≈6.1 cm","Distance ≈24 cm","Does not change","The cursor is not visible"],"a":0},"result":"≈6.1 cm — it feels like it did at Full HD.","why":"The pixels doubled and the DPI doubled too — the ratio was kept. That is the solution to the internet café problem!"}]
+   {"t":"Raising the DPI","task":"<p>At 4K raise the DPI from 800 to 1600.</p>","predict":{"q":"Result?","o":["The distance is again ≈6.1 cm","Distance ≈24 cm","Does not change","The cursor is not visible"],"a":0},"result":"≈6.1 cm — it feels like it did at Full HD.","why":"The pixels doubled and the DPI doubled too — the ratio was kept. That is the solution to the internet café problem!"}]
   </script></div>
 
   <div class="table-wrap"><div class="cap">Table 3.2. The main specifications of devices: "what do we look for in the specification?"</div>
@@ -847,7 +847,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Specification and device"><script type="application/json">
-  [["N-key rollover","Klaviatura"],["1000 Hz polling rate","Sichqoncha"],["IPS, 144 Gs","Monitor"],["1080p/60, FOV 90°","Webcam"],["Kardioid, XLR","Mikrofon"],["1 TB, USB 3.2 Gen 2","External SSD"]]
+  [["N-key rollover","Keyboard"],["1000 Hz polling rate","Mouse"],["IPS, 144 Gs","Monitor"],["1080p/60, FOV 90°","Webcam"],["Cardioid, XLR","Microphone"],["1 TB, USB 3.2 Gen 2","External SSD"]]
   </script></div>
 </section>
 
@@ -990,7 +990,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m03-usb'); if(!w) return;
     var I=[['USB 2.0',480],['USB 3.2 Gen 1',5000],['USB 3.2 Gen 2',10000],['USB4 / Thunderbolt',40000],['Gigabit Ethernet',1000]];
     var s=w.querySelector('.m03-s'), dv=w.querySelector('.m03-dv');
-    function fmt(t){ if(t<60) return t.toFixed(1)+' s'; if(t<3600) return Math.floor(t/60)+' daq '+Math.round(t%60)+' s'; return (t/3600).toFixed(1)+' soat'; }
+    function fmt(t){ if(t<60) return t.toFixed(1)+' s'; if(t<3600) return Math.floor(t/60)+' daq '+Math.round(t%60)+' s'; return (t/3600).toFixed(1)+' h'; }
     function upd(){
       var GB=+s.value, dev=+dv.value; w.querySelector('.m03-sv').textContent=GB;
       var T=I.map(function(x){ var real=x[1]/8*0.65; if(dev) real=Math.min(real,dev); return GB*1000/real; });
@@ -1006,7 +1006,7 @@ code{color:var(--accent)}
   [{"s":"USB-C is a speed standard, and its speed is always 40 Gbit/s.","a":false,"e":"USB-C is a connector shape. The speed depends on the standard the port and cable support (from USB 2.0 to USB4)."},
    {"s":"VGA is an analog interface and it does not carry sound.","a":true,"e":"That is why when connecting to a projector via VGA, the sound is supplied by a separate cable."},
    {"s":"HDMI carries sound together with the image.","a":true,"e":"That is why it is the most convenient interface for TVs and projectors."},
-   {"s":"A speed of 480 Mbit/s equals 480 MB/s.","a":false,"e":"1 bayt = 8 bit: 480 Mbit/s ≈ 60 MB/s (nazariy)."}]
+   {"s":"A speed of 480 Mbit/s equals 480 MB/s.","a":false,"e":"1 byte = 8 bits: 480 Mbit/s ≈ 60 MB/s (theoretical)."}]
   </script></div>
 </section>
 
@@ -1055,8 +1055,8 @@ code{color:var(--accent)}
   [{"q":"Which of these is a main (non-peripheral) device?","o":["RAM","Webcam","Printer","External SSD"],"a":0,"e":"A computer does not work without RAM."},
    {"q":"Which group does a touchscreen monitor belong to?","o":["Input-output","Input only","Output only","External storage"],"a":0,"e":"It outputs the image and inputs touch."},
    {"q":"What is it called when the OS recognises a new USB device by itself and installs its driver?","o":["Plug and Play","Hot swap RAID","Overclocking","Dual channel"],"a":0,"e":"\"Plug in and use\"."},
-   {"q":"The screen is 1920 pixels wide, the DPI is 800, the coefficient is 1. About how many cm must the mouse move for the cursor to cross the screen?","o":["≈6,1 sm","≈2,4 sm","≈12,2 sm","≈24 sm"],"a":0,"e":"1920 ÷ 800 = 2,4 dyuym × 2,54 ≈ 6,1 sm."},
-   {"q":"Which microphone is used more in a noisy room and on stage?","o":["Dinamik","Kondensator","An omnidirectional studio microphone","Laser"],"a":0,"e":"A dynamic microphone is durable and less sensitive."},
+   {"q":"The screen is 1920 pixels wide, the DPI is 800, the coefficient is 1. About how many cm must the mouse move for the cursor to cross the screen?","o":["≈6,1 sm","≈2,4 sm","≈12,2 sm","≈24 sm"],"a":0,"e":"1920 ÷ 800 = 2.4 inches × 2.54 ≈ 6.1 cm."},
+   {"q":"Which microphone is used more in a noisy room and on stage?","o":["Dynamic","Capacitor","An omnidirectional studio microphone","Laser"],"a":0,"e":"A dynamic microphone is durable and less sensitive."},
    {"q":"What is the maximum theoretical speed of USB 2.0?","o":["480 Mbit/s","12 Mbit/s","5 Gbit/s","40 Gbit/s"],"a":0,"e":"USB 2.0 Hi-Speed — 480 Mbit/s."},
    {"q":"Which interface carries only an analog image?","o":["VGA","HDMI","DisplayPort","USB4"],"a":0,"e":"VGA is analog, with no sound."},
    {"q":"Which statement about USB-C is true?","o":["It is a connector shape; its capabilities depend on the port and cable standard","It always works at 40 Gbit/s","Only for charging","It exists only on Apple devices"],"a":0,"e":"A USB-C port can be anything from USB 2.0 to USB4."},
@@ -1090,7 +1090,7 @@ code{color:var(--accent)}
     <li>Draw a connection diagram: which device connects to which port/interface; if an adapter is needed, show it.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The home workplace of a teacher who gives online lessons","A graphic designer's workplace","A podcast recording studio","A bank cashier's workplace","A gaming seat in an internet café","A dean's office secretary's workplace","Videomontaj studiyasi","A librarian's workplace (issuing books and scanning)","A programmer's workplace (with two monitors)","A shop checkout (barcode, receipt)","A polyclinic doctor's workplace","A manager who works remotely (laptop + docking station)"]
+  ["The home workplace of a teacher who gives online lessons","A graphic designer's workplace","A podcast recording studio","A bank cashier's workplace","A gaming seat in an internet café","A dean's office secretary's workplace","Video editing studio","A librarian's workplace (issuing books and scanning)","A programmer's workplace (with two monitors)","A shop checkout (barcode, receipt)","A polyclinic doctor's workplace","A manager who works remotely (laptop + docking station)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1311,7 +1311,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

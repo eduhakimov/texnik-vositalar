@@ -660,7 +660,7 @@ code{color:var(--accent)}
    {"t":"Permanent memory (ROM / flash)","d":"Memory that is kept even when the power is off. For example, the flash chip on the motherboard that holds the UEFI (BIOS) firmware."},
    {"t":"SSD and HDD","d":"Storage devices. HDD — spinning magnetic platters and a read head; SSD — flash memory with no moving parts, much faster."},
    {"t":"NVMe","d":"A protocol for connecting an SSD over the PCI Express bus. It works several times faster than an SSD on a SATA connection."},
-   {"t":"Videoadapter (GPU)","d":"A device that computes the image and sends it to the monitor. It is either integrated (inside the processor) or discrete (a separate card with its own video memory)."},
+   {"t":"Video adapter (GPU)","d":"A device that computes the image and sends it to the monitor. It is either integrated (inside the processor) or discrete (a separate card with its own video memory)."},
    {"t":"Motherboard","d":"The main board on which all components are mounted and interconnected: socket, memory slots, PCIe, M.2, ports, chipset."},
    {"t":"Bus and PCIe","d":"A path that carries data between components. PCI Express is the high-speed bus to which the graphics card, NVMe SSDs and expansion cards connect."},
    {"t":"Power supply unit (PSU)","d":"It converts the alternating current from the socket into the direct voltages the components need. Its main specifications are power (W) and efficiency."}
@@ -911,7 +911,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m02-pc'); if(!w) return;
     var Q={
-      cpu:{n:'Protsessor',o:[
+      cpu:{n:'Processor',o:[
         {n:'4 cores / 8 threads, Socket-A, integrated GPU present',c:90,s:2,sk:'A',p:65,ig:1},
         {n:'6 cores / 12 threads, Socket-A, integrated GPU present',c:150,s:3,sk:'A',p:65,ig:1},
         {n:'8 cores / 16 threads, Socket-B, no integrated GPU',c:260,s:4,sk:'B',p:105,ig:0},
@@ -960,7 +960,7 @@ code{color:var(--accent)}
       if(!c.cpu.ig && c.gpu.c===0) E.push('The processor has no integrated graphics and no graphics card is chosen either — no image will appear on the monitor.');
       var pw=c.cpu.p+c.gpu.p+80;
       if(c.psu.v<pw) E.push('Power supply ('+c.psu.v+' W) is smaller than the estimated consumption ('+pw+' W) — the computer will shut down under load.');
-      else if(c.psu.v<pw*1.3) W.push('Low power headroom: '+c.psu.v+' W, recommended — at least '+Math.ceil(pw*1.3/10)*10+' Vt (≈30 % zaxira).');
+      else if(c.psu.v<pw*1.3) W.push('Low power headroom: '+c.psu.v+' W, recommended — at least '+Math.ceil(pw*1.3/10)*10+' W (≈30% headroom).');
       if(c.ram.s===1) W.push('8 GB and a single module — too little for a modern browser and editing, and there is no dual-channel mode either.');
       if(c.st.s===1) W.push('An HDD for the OS — loading and opening programs is slow. An SSD is recommended as the system disk.');
       var cost=0; keys.forEach(function(k){ cost+=c[k].c; });
@@ -998,7 +998,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="Predict, then check in the configurator"><script type="application/json">
   [{"t":"A processor without integrated graphics","task":"<p>Choose an 8-core (Socket-B) processor, a Socket-B board, 16 GB DDR5 and \"No separate card\".</p>","predict":{"q":"What does the configurator say?","o":["Everything is fine","No image appears on the monitor","The memory is incompatible","Budget exceeded"],"a":1},"result":"Error: no image appears on the monitor.","why":"This processor has no integrated GPU. A separate graphics card is needed for the image output."},
-   {"t":"DDR4 module on a DDR5 board","task":"<p>Choose a Socket-A, DDR5 board and 16 GB DDR4 memory.</p>","predict":{"q":"Natija?","o":["It works, only slower","The module does not fit the slot — an error","DDR4 automatically turns into DDR5","Only a warning"],"a":1},"result":"Compatibility error.","why":"The keys (notches) of DDR4 and DDR5 modules are in different places — they are physically incompatible."},
+   {"t":"DDR4 module on a DDR5 board","task":"<p>Choose a Socket-A, DDR5 board and 16 GB DDR4 memory.</p>","predict":{"q":"Result?","o":["It works, only slower","The module does not fit the slot — an error","DDR4 automatically turns into DDR5","Only a warning"],"a":1},"result":"Compatibility error.","why":"The keys (notches) of DDR4 and DDR5 modules are in different places — they are physically incompatible."},
    {"t":"A powerful GPU, a weak PSU","task":"<p>Choose the \"High-end\" graphics card and a 400 W power supply unit.</p>","predict":{"q":"What happens?","o":["Everything is fine","The power is not enough — an error","Only fan noise","The budget is saved, that is all"],"a":1},"result":"The power supply unit is smaller than the consumption.","why":"The processor, graphics card and other parts together draw more than 400 W; under load the system will shut down."}]
   </script></div>
 </section>
@@ -1008,13 +1008,13 @@ code{color:var(--accent)}
   <p class="lead-p">The same "inner world" — processor, memory, disk — comes in different "shells". The big block humming in an architect's office, the thin laptop on a student's shoulder and the "just a monitor" computer at the reception desk are all computers, but each is made for its own job.</p>
 
   <div class="grid c3">
-    <div class="feature"><div class="ic">:ik-zavod:</div><h4>Ish stansiyasi</h4><p>For heavy professional loads: a multi-core processor, large (often <b>ECC</b> — error-correcting) memory, a professional GPU, certified drivers, many disks and expansion slots. 3D, CAD, editing, scientific computing.</p></div>
+    <div class="feature"><div class="ic">:ik-zavod:</div><h4>Workstation</h4><p>For heavy professional loads: a multi-core processor, large (often <b>ECC</b> — error-correcting) memory, a professional GPU, certified drivers, many disks and expansion slots. 3D, CAD, editing, scientific computing.</p></div>
     <div class="feature"><div class="ic">:ik-noutbuk:</div><h4>Laptop</h4><p>Everything in one case: screen, keyboard, touchpad, battery, camera. Mobile (energy-efficient) processors, power and heat limits; the RAM is often soldered to the board — upgrading is limited.</p></div>
     <div class="feature"><div class="ic">:ik-kompyuter:</div><h4>All-in-one</h4><p>The system unit is inside the monitor case: few cables, compact, good-looking. But it is hard to upgrade and repair, and if the screen breaks, the whole computer goes to service.</p></div>
   </div>
 
   <div class="table-wrap"><div class="cap">Table 2.2. Comparing computer form factors (in general terms)</div>
-  <table><thead><tr><th>Criterion</th><th>Ish stansiyasi</th><th>Laptop</th><th>All-in-one</th><th>Ordinary desktop PC</th></tr></thead><tbody>
+  <table><thead><tr><th>Criterion</th><th>Workstation</th><th>Laptop</th><th>All-in-one</th><th>Ordinary desktop PC</th></tr></thead><tbody>
     <tr><td>Performance</td><td>the highest, stable even under long loads</td><td>limited by power and heat</td><td>average (often laptop components)</td><td>wide choice</td></tr>
     <tr><td>Portability</td><td>no</td><td>high (battery)</td><td>saves space, but stationary</td><td>no</td></tr>
     <tr><td>Upgrade</td><td>very easy, many slots</td><td>limited (often only the SSD)</td><td>difficult</td><td>easy</td></tr>
@@ -1035,7 +1035,7 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-match" data-title="Situation and the most suitable computer"><script type="application/json">
-  [["Large BIM models and rendering in an architecture bureau","Ish stansiyasi"],["A student who goes to lectures every day and works in the library","Laptop (ultrabook)"],["A polyclinic reception desk: a narrow table, minimal cables","Monoblok"],["A computer science classroom: 20 cheap, easily repairable computers","Ordinary desktop PC"],["A small information kiosk next to a shop checkout","Mini-PC"]]
+  [["Large BIM models and rendering in an architecture bureau","Workstation"],["A student who goes to lectures every day and works in the library","Laptop (ultrabook)"],["A polyclinic reception desk: a narrow table, minimal cables","All-in-one"],["A computer science classroom: 20 cheap, easily repairable computers","Ordinary desktop PC"],["A small information kiosk next to a shop checkout","Mini-PC"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 2.3"><script type="application/json">
@@ -1075,7 +1075,7 @@ code{color:var(--accent)}
     <div><span class="e">:ik-hujjat:</span><b>Accountant</b>4–6 cores, 16 GB, SSD: anything more is money wasted.</div>
   </div>
   <div class="w-match" data-title="Marking and component"><script type="application/json">
-  [["8C/16T, up to 4.5 GHz","Protsessor"],["32 GB DDR5-5600 (2×16)","RAM"],["1 TB, PCIe 4.0 x4, up to 7000 MB/s","NVMe SSD"],["8 GB VRAM, HDMI + 3×DisplayPort","Graphics card"],["750 W, 80 PLUS Gold","Power supply"],["ATX, 4 DDR5 slots, 2 M.2","Motherboard"]]
+  [["8C/16T, up to 4.5 GHz","Processor"],["32 GB DDR5-5600 (2×16)","RAM"],["1 TB, PCIe 4.0 x4, up to 7000 MB/s","NVMe SSD"],["8 GB VRAM, HDMI + 3×DisplayPort","Graphics card"],["750 W, 80 PLUS Gold","Power supply"],["ATX, 4 DDR5 slots, 2 M.2","Motherboard"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"RAM keeps data even when the power goes off.","a":false,"e":"RAM depends on power; for storage you need an SSD/HDD."},
@@ -1091,13 +1091,13 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="Final test for Lecture 2"><script type="application/json">
   [{"q":"According to the von Neumann principles, where is the program stored?","o":["Together with the data, in one memory","Only in the processor registers","Only on the graphics card","In a separate mechanical device"],"a":0,"e":"The program and data are stored in a shared memory."},
    {"q":"Which program starts first when a computer is switched on?","o":["UEFI (BIOS) firmware","Operating system","Browser","Antivirus"],"a":0,"e":"UEFI runs POST and finds the OS loader."},
-   {"q":"Which memory is cleared when the power goes off?","o":["RAM","NVMe SSD","HDD","UEFI flash-xotirasi"],"a":0,"e":"RAM is power-dependent memory."},
+   {"q":"Which memory is cleared when the power goes off?","o":["RAM","NVMe SSD","HDD","UEFI flash memory"],"a":0,"e":"RAM is power-dependent memory."},
    {"q":"Which storage device is usually the fastest?","o":["NVMe SSD","SATA SSD","HDD","DVD"],"a":0,"e":"NVMe works via PCIe and is much faster than the SATA limit."},
    {"q":"What does the label \"8C/16T\" mean?","o":["8 cores and 16 threads","8 GB and 16 GB of memory","8 GHz and 16 MB of cache","8 USB and 16 SATA ports"],"a":0,"e":"C — cores, T — threads."},
    {"q":"The processor has no integrated graphics and no graphics card is installed. The result?","o":["No image appears on the monitor","The computer works slowly, but there is an image","The image is only black and white","Nothing changes"],"a":0,"e":"There is no device that computes and outputs the image."},
    {"q":"The processor is 105 W, the graphics card 170 W, the other parts 80 W. Which PSU suits with an approximate ≈30 % reserve?","o":["550 Vt","300 Vt","400 Vt","250 Vt"],"a":0,"e":"355 W × 1.3 ≈ 462 W → the nearest higher value is 550 W."},
-   {"q":"Which chip connects the USB, SATA and network controllers to the processor?","o":["Chipset","Cache","Soket","TDP"],"a":0,"e":"The chipset is a bridge for peripherals."},
-   {"q":"In which type of computer is error-correcting ECC memory standard?","o":["A workstation and a server","Monoblok","Ultrabuk","Planshet"],"a":0,"e":"For reliability in professional and 24/7 systems."},
+   {"q":"Which chip connects the USB, SATA and network controllers to the processor?","o":["Chipset","Cache","Socket","TDP"],"a":0,"e":"The chipset is a bridge for peripherals."},
+   {"q":"In which type of computer is error-correcting ECC memory standard?","o":["A workstation and a server","All-in-one","Ultrabook","Tablet"],"a":0,"e":"For reliability in professional and 24/7 systems."},
    {"q":"What is the main drawback of an all-in-one?","o":["It is hard to upgrade and repair","It requires very many cables","A monitor cannot be connected","It works only as a server"],"a":0,"e":"Everything is in the screen case — replacing parts is complicated."}]
   </script></div>
 </section>
@@ -1348,7 +1348,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

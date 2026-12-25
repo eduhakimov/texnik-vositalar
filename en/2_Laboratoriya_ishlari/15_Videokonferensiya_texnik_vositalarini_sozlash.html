@@ -650,13 +650,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Headset","d":"Headphones and microphone in one device. Because the microphone is close to the mouth, the voice is clean with almost no echo."},
-   {"t":"Aks-sado (echo)","d":"The other person’s voice comes out of your speaker, goes back into your microphone and returns to them. The cure is headphones and echo cancellation (AEC)."},
+   {"t":"Echo","d":"The other person’s voice comes out of your speaker, goes back into your microphone and returns to them. The cure is headphones and echo cancellation (AEC)."},
    {"t":"Noise suppression","d":"The app reduces background noise (fan, keyboard, street) with an algorithm. Zoom, Meet and Teams offer several levels."},
    {"t":"Backlight","d":"The light source (a window) is behind you. The camera exposes for the background, and your face becomes a dark silhouette."},
    {"t":"Upload (upload speed)","d":"The speed of data going from your computer to the Internet. Your video and voice travel precisely through upload."},
    {"t":"Latency and jitter","d":"Latency is the time a packet takes to arrive (ms). Jitter is the variation in that time. With high jitter the voice turns “robotic”."},
    {"t":"Default communication device","d":"A separate role in Windows (Default Communication Device): calling apps may use exactly this device."},
-   {"t":"Test uchrashuv","d":"A test before the real call: Zoom — zoom.us/test, Meet — “Check your audio and video”, Teams — “Make a test call”."}
+   {"t":"Test meeting","d":"A test before the real call: Zoom — zoom.us/test, Meet — “Check your audio and video”, Teams — “Make a test call”."}
   ]
   </script></div>
 </section>
@@ -738,7 +738,7 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
   <div class="tabs">
     <div class="tab" data-label="Zoom">
       <ol class="steps">
-        <li><div class="st-title">Test uchrashuv</div><p>In the browser, go to <code>zoom.us/test</code> → <b>Join</b>. Zoom first checks the speaker (can you hear the ringtone?) and then the microphone (speak: do you hear your voice played back?).</p></li>
+        <li><div class="st-title">Test meeting</div><p>In the browser, go to <code>zoom.us/test</code> → <b>Join</b>. Zoom first checks the speaker (can you hear the ringtone?) and then the microphone (speak: do you hear your voice played back?).</p></li>
         <li><div class="st-title">Settings → Audio</div><p><b>Test Speaker</b>, <b>Test Mic</b>; choose the headset as the microphone. Automatic volume adjustment usually stays on. In dormitory or street noise, set background noise suppression to “Auto” or a higher level. Unless you are playing music, do not turn on “Original sound for musicians”.</p></li>
         <li><div class="st-title">Settings → Video</div><p>Select the camera; if the connection is good, <b>HD</b>; in low light, use low-light adjustment (Adjust for low light). “Mirror my video” affects only what you see; others see you the right way round.</p></li>
         <li><div class="st-title">Screen sharing</div><p>In the meeting, <b>Share Screen</b> → choose not the whole screen but <b>only the window you need</b> (for example, PowerPoint). If a slide has video or sound, tick <b>Share sound</b>.</p></li>
@@ -881,7 +881,7 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
       var mic=v('mic');
       add(mic==='usb'?'ok':'warn', mic==='usb'?12:5, 12, mic==='usb'?'The headset microphone is close to the mouth — the sound is clean.':(mic==='cam'?'The microphone is 2 m away: the voice is quiet with an “empty room” effect. Choose a closer microphone.':'The built-in microphone also picks up the keyboard and noise. A headset is better.'));
       var spk=v('spk');
-      if(spk==='lap' && mic!=='usb') add('bad',0,10,'Dinamik + ochiq mikrofon = aks-sado xavfi. Quloqchin ishlating.');
+      if(spk==='lap' && mic!=='usb') add('bad',0,10,'Speaker + open microphone = risk of echo. Use headphones.');
       else if(spk==='lap') add('warn',5,10,'There is a headset, but sound comes from the laptop speaker — switch the output to the headset too.');
       else if(spk==='bt') add('warn',5,10,'When the Bluetooth headset microphone is used, it switches to hands-free mode: quality drops and latency rises. Wired or USB is better.');
       else add('ok',10,10,'Headphones — the echo loop is broken.');
@@ -897,7 +897,7 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
       var pos=v('pos');
       add(pos==='eye'?'ok':'warn', pos==='eye'?8:3, 8, pos==='eye'?'The camera is at eye level.':(pos==='low'?'Shot from below — put the laptop on a stack of books.':'Too close — keep 50–70 cm so your shoulders are in the frame.'));
       var bg=v('bg');
-      add(bg==='mess'?'warn':'ok', bg==='mess'?2:6, 6, bg==='mess'?'The background is messy — blur it or choose a clean wall.':'Fon neytral.');
+      add(bg==='mess'?'warn':'ok', bg==='mess'?2:6, 6, bg==='mess'?'The background is messy — blur it or choose a clean wall.':'The background is neutral.');
       var net=v('net');
       if(net==='far') add('bad',0,10,'Upload ≈ 0.8 Mbit/s — not enough for HD video, audio will drop. Move closer to the router or connect a cable.');
       else if(net==='hot') add('warn',5,10,'The hotspot works, but the speed varies. Keep it as a backup.');
@@ -927,8 +927,8 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
   [{"t":"“Allow” twice","task":"<p>Meet opened in Chrome, and <b>Allow</b> was clicked when it asked for the microphone. But in Windows 11 “Let apps access your microphone” is off.</p>","predict":{"q":"Will Meet hear you?","o":["Yes, the browser permission is enough","No, Windows permission is needed too","It hears you only in Edge","Only if headphones are plugged in"],"a":1},"result":"Meet says “microphone not found or blocked”.","why":"Permission has two layers: Windows (the OS level) grants the browser, and the browser grants the site. If either is closed, there is no signal.","more":"Check <code>ms-settings:privacy-microphone</code> and the site settings in the address bar."},
    {"t":"The mysterious “drop” in Bluetooth headphone quality","task":"<p>A student enjoys great sound quality listening to music on Bluetooth headphones. Joining a Teams call, they also choose these headphones as the microphone.</p>","predict":{"q":"What happens?","o":["Nothing changes","Sound quality drops noticeably","The headphones switch off","The video stops"],"a":1},"result":"The other participants’ voices sound muffled, “like on a phone”.","why":"When the microphone turns on, most Bluetooth headphones switch to the hands-free profile — a two-way but narrow-band channel.","more":"Solution: choose the laptop or a USB microphone and keep Bluetooth only for listening (on some devices this restores high quality), or use a wired headset."},
-   {"t":"Two devices in one room","task":"<p>Two classmates in one room have joined the same Zoom meeting from their own laptops, both with microphone and speaker on.</p>","predict":{"q":"Natija?","o":["Everything is fine","Strong echo and howling (feedback)","Only the video freezes","Zoom removes one of them"],"a":1},"result":"Howling and echo — the whole meeting is disturbed.","why":"Sound from one laptop speaker gets into the other’s microphone and loops, growing louder.","more":"Rule: one room — one audio device. The others keep only video on and mute microphone and speaker (in Zoom, “Leave computer audio”)."},
-   {"t":"The virtual background “eats” you","task":"<p>The room is dark and the camera is cheap. A student set a virtual background (a sea view) in Zoom.</p>","predict":{"q":"How will it look?","o":["Mukammal","Hand and hair edges “vanish and reappear”","The background does not appear","The sound goes off"],"a":1},"result":"The silhouette edges flicker, and the body “melts” when the hands move.","why":"The algorithm separates person from background by light and contrast. With little light, the boundary is unclear.","more":"Light first, effects second. A plain wall or “Blur” makes fewer mistakes."}]
+   {"t":"Two devices in one room","task":"<p>Two classmates in one room have joined the same Zoom meeting from their own laptops, both with microphone and speaker on.</p>","predict":{"q":"Result?","o":["Everything is fine","Strong echo and howling (feedback)","Only the video freezes","Zoom removes one of them"],"a":1},"result":"Howling and echo — the whole meeting is disturbed.","why":"Sound from one laptop speaker gets into the other’s microphone and loops, growing louder.","more":"Rule: one room — one audio device. The others keep only video on and mute microphone and speaker (in Zoom, “Leave computer audio”)."},
+   {"t":"The virtual background “eats” you","task":"<p>The room is dark and the camera is cheap. A student set a virtual background (a sea view) in Zoom.</p>","predict":{"q":"How will it look?","o":["Perfect","Hand and hair edges “vanish and reappear”","The background does not appear","The sound goes off"],"a":1},"result":"The silhouette edges flicker, and the body “melts” when the hands move.","why":"The algorithm separates person from background by light and contrast. With little light, the boundary is unclear.","more":"Light first, effects second. A plain wall or “Blur” makes fewer mistakes."}]
   </script></div>
 </section>
 
@@ -1059,10 +1059,10 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
           if(it[1]) need++;
           if(c.checked && it[1]){ ok++; l.className='ok'; }
           else if(c.checked && !it[1]){ wrong++; l.className='bad'; msg.push(':ik-yoq: '+it[0]+' — '+it[2]); }
-          else if(!c.checked && it[1]){ l.className='miss'; msg.push(':ik-ogoh: Yetishmayapti: '+it[0]+' — '+it[2]); } });
+          else if(!c.checked && it[1]){ l.className='miss'; msg.push(':ik-ogoh: Missing: '+it[0]+' — '+it[2]); } });
         var o=document.getElementById('a15-bo');
-        if(ok===need && !wrong) o.innerHTML='<b style="color:var(--ok)">:ik-kubok: Boss yengildi! '+ok+'/'+need+'.</b> This set is based on the “one room, one audio device” rule and a backup plan.';
-        else o.innerHTML='<b>Natija: '+ok+'/'+need+' correct, '+wrong+' extra.</b><br>'+msg.join('<br>');
+        if(ok===need && !wrong) o.innerHTML='<b style="color:var(--ok)">:ik-kubok: Boss defeated! '+ok+'/'+need+'.</b> This set is based on the “one room, one audio device” rule and a backup plan.';
+        else o.innerHTML='<b>Result: '+ok+'/'+need+' correct, '+wrong+' extra.</b><br>'+msg.join('<br>');
       });
     })();
     </script>
@@ -1318,7 +1318,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

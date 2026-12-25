@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Multimedia","d":"文字、图像、音频、视频和动画在同一个信息产品中共同呈现，通常具有交互性。"},
+   {"t":"多媒体","d":"文字、图像、音频、视频和动画在同一个信息产品中共同呈现，通常具有交互性。"},
    {"t":"交互性（interactivity）","d":"用户与内容“互动”的能力：点按钮、选择、跳过、作答。"},
-   {"t":"Media komponent","d":"多媒体产品的一个组成部分：文字、图形（图像）、音频、视频或动画。"},
+   {"t":"媒体组件","d":"多媒体产品的一个组成部分：文字、图形（图像）、音频、视频或动画。"},
    {"t":"编解码器（codec）","d":"对音频或视频进行压缩编码并解码还原的算法（coder–decoder）：H.264、AAC、MP3、Opus等。"},
-   {"t":"Konteyner (container)","d":"把视频、音频和字幕流封装到一个文件中的格式：MP4、MKV、MOV、WebM。"},
+   {"t":"容器（container）","d":"把视频、音频和字幕流封装到一个文件中的格式：MP4、MKV、MOV、WebM。"},
    {"t":"帧（frame）","d":"组成视频或动画的单幅静止画面。"},
    {"t":"fps（frames per second）","d":"每秒显示的帧数。电影通常为24 fps，视频和游戏为30、60或更高。"},
-   {"t":"Rendering","d":"把编辑好的项目（图层、特效、3D场景）计算生成成品图像或视频文件的过程。"},
+   {"t":"渲染（Rendering）","d":"把编辑好的项目（图层、特效、3D场景）计算生成成品图像或视频文件的过程。"},
    {"t":"数字化（digitization）","d":"通过采样和量化把模拟信号（声音、光）转换为数字序列。"},
    {"t":"压缩（compression）","d":"减小文件大小。分为无损（lossless——ZIP、FLAC、PNG）和有损（lossy——JPEG、MP3、H.264）两类。"}
   ]
@@ -773,7 +773,7 @@ code{color:var(--accent)}
       var mx=Math.max(raw,comp);
       bars.innerHTML='<div class="m06-bar"><span>Xom (siqilmagan)</span><div class="m06-tr"><div class="m06-fill" style="width:'+(raw/mx*100)+'%;background:var(--accent-2)"></div></div></div>'+
         '<div class="m06-bar"><span>压缩后</span><div class="m06-tr"><div class="m06-fill" style="width:'+Math.max(1,comp/mx*100)+'%;background:var(--accent)"></div></div></div>';
-      out.textContent=info+'\nXom hajm:      '+fmt(raw)+'\n压缩后:      '+fmt(comp)+'  ('+cl+')\n压缩比 ≈ '+(raw/comp).toFixed(0)+' marta';
+      out.textContent=info+'\nXom hajm:      '+fmt(raw)+'\n压缩后:      '+fmt(comp)+'  ('+cl+')\n压缩比 ≈ '+(raw/comp).toFixed(0)+' 次';
     }
     function tab(t){cur=t;w.querySelectorAll('.m06-tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t);});f.innerHTML=F[t];f.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});calc();}
     w.querySelectorAll('.m06-tabs button').forEach(function(b){b.addEventListener('click',function(){tab(b.getAttribute('data-t'));});});
@@ -952,10 +952,10 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m06-kit'); if(!w) return;
-    var I={mic:'USB 麦克风',xlr:'XLR麦克风 + 音频接口',nau:'Yopiq naushnik',cam:'网络摄像头（1080p）',kam:'摄像机或无反相机',led:'补光灯（LED面板／环形灯）',gim:'Stabilizator (gimbal)',pet:'领夹（lavalier）麦克风',tab:'数位板',cap:'视频采集卡',obs:'录屏／直播软件（OBS）',aud:'音频编辑器（Audacity）',vid:'视频编辑器（Shotcut、CapCut）',gpu:'强大的显卡（GPU）',ble:'3D 软件（Blender）',pro:'投影仪',kol:'大型扬声器（演出用）',prn:'激光打印机'};
+    var I={mic:'USB 麦克风',xlr:'XLR麦克风 + 音频接口',nau:'封闭式耳机',cam:'网络摄像头（1080p）',kam:'摄像机或无反相机',led:'补光灯（LED面板／环形灯）',gim:'稳定器（gimbal）',pet:'领夹（lavalier）麦克风',tab:'数位板',cap:'视频采集卡',obs:'录屏／直播软件（OBS）',aud:'音频编辑器（Audacity）',vid:'视频编辑器（Shotcut、CapCut）',gpu:'强大的显卡（GPU）',ble:'3D 软件（Blender）',pro:'投影仪',kol:'大型扬声器（演出用）',prn:'激光打印机'};
     var S={
-      pod:{n:'Podkast',t:'<b>订单：</b>学生会想录制每周一期的音频播客：两个人对话，录音经过降噪处理后发布到Telegram频道。',need:['nau','aud'],any:[['mic','xlr']],bad:['pro','kol','prn','ble','gim','tab']},
-      dars:{n:'Video-dars',t:'<b>订单：</b>一位教师想录制视频课：展示计算机屏幕上的程序，同时自己也出现在角落里。',need:['obs','vid'],any:[['cam','kam'],['mic','pet','xlr']],bad:['kol','prn','gim','pro']},
+      pod:{n:'播客',t:'<b>订单：</b>学生会想录制每周一期的音频播客：两个人对话，录音经过降噪处理后发布到Telegram频道。',need:['nau','aud'],any:[['mic','xlr']],bad:['pro','kol','prn','ble','gim','tab']},
+      dars:{n:'视频课',t:'<b>订单：</b>一位教师想录制视频课：展示计算机屏幕上的程序，同时自己也出现在角落里。',need:['obs','vid'],any:[['cam','kam'],['mic','pet','xlr']],bad:['kol','prn','gim','pro']},
       stream:{n:'游戏直播',t:'<b>订单：</b>一家电竞俱乐部想直播游戏机上的游戏，同时带上解说员的脸和声音。',need:['cap','obs','nau'],any:[['cam','kam'],['mic','xlr']],bad:['prn','kol','tab','pro']},
       anim:{n:'动画短片',t:'<b>订单：</b>一家初创公司需要为其应用制作一段30秒、带声音的3D动画广告短片。',need:['ble','gpu','vid'],any:[['mic','xlr']],bad:['cap','prn','gim','kol']}
     };
@@ -972,7 +972,7 @@ code{color:var(--accent)}
       s.need.forEach(function(k){var d=box.querySelector('[data-k="'+k+'"]');if(ch[k]){ok++;d.classList.add('ok');}else{miss.push(I[k]);d.classList.add('miss');}});
       s.any.forEach(function(g){var hit=g.filter(function(k){return ch[k];});if(hit.length){ok++;hit.forEach(function(k){box.querySelector('[data-k="'+k+'"]').classList.add('ok');});}else{miss.push(g.map(function(k){return I[k];}).join(' yoki '));g.forEach(function(k){box.querySelector('[data-k="'+k+'"]').classList.add('miss');});}});
       s.bad.forEach(function(k){if(ch[k]){bad.push(I[k]);box.querySelector('[data-k="'+k+'"]').classList.add('no');}});
-      var h='<b>Natija: '+ok+' / '+tot+' zarur pozitsiya</b>';
+      var h='<b>结果： '+ok+' / '+tot+' 个所需位置</b>';
       if(miss.length) h+='<br>:ik-ogoh: Yetishmaydi: '+miss.join('; ')+'.';
       if(bad.length) h+='<br>:ik-xato: 对这个订单来说是多余的（白花钱）： '+bad.join('; ')+'.';
       if(!miss.length&&!bad.length) h+='<br>:ik-ok: 好极了！套装齐全且没有多余开支。其余未选中的“中性”物品（补光灯、稳定器等）能提高质量，但并非必需。';
@@ -1289,7 +1289,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

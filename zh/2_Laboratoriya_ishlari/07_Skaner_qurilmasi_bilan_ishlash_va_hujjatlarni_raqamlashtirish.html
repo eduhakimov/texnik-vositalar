@@ -655,7 +655,7 @@ code{color:var(--accent)}
    {"t":"双面扫描","d":"一次走纸（或自动翻面）扫描纸张两面。结果每张纸得到2页。"},
    {"t":"光学分辨率（DPI / PPI）","d":"传感器在1英寸（2.54厘米）长度上读取的点数。300 dpi相当于A4纸宽度约2480像素。“插值”分辨率是软件“补画”出来的点，并非真实精度。"},
    {"t":"色彩模式与色深","d":"黑白——1位/像素，灰度——8位（256级），彩色——24位（R、G、B每个通道8位）。"},
-   {"t":"OCR (Optical Character Recognition)","d":"光学字符识别：把图片中的文字转换为可编辑、可搜索的文本。"},
+   {"t":"光学字符识别（OCR，Optical Character Recognition）","d":"光学字符识别：把图片中的文字转换为可编辑、可搜索的文本。"},
    {"t":"可搜索PDF（searchable PDF）","d":"在页面图像上叠加一层隐形文字的PDF：外观是扫描件，但可以用Ctrl+F搜索并复制文字。"},
    {"t":"WIA与TWAIN","d":"程序与扫描仪“对话”所用的标准（驱动接口）。Windows自带工具使用WIA，许多专业软件使用TWAIN。"}
   ]
@@ -718,13 +718,13 @@ code{color:var(--accent)}
   <div class="tabs">
     <div class="tab" data-label="Windows Scan"><ol class="steps">
       <li><div class="st-title">扫描仪与来源</div><p>打开应用（按 <kbd>Win</kbd> 键输入“Scan”）。左侧面板中：<b>Scanner</b> 是你的设备；<b>Source</b> 可选 <b>Flatbed</b>（玻璃平板）或 <b>Feeder</b>（ADF）。如果设备支持，还会有“Auto-configured”。</p></li>
-      <li><div class="st-title">格式与其他设置</div><p><b>File type</b>：JPEG、PNG、TIFF、Bitmap、PDF 等。点击 <b>Show more</b>：<b>Color mode</b>（Color / Grayscale / Black and white）、<b>Resolution (DPI)</b>、<b>Save file to</b>（默认文件夹：<code>Rasmlar\Scans</code>）。如果选择 Feeder，可能出现纸张尺寸和双面扫描选项。</p></li>
+      <li><div class="st-title">格式与其他设置</div><p><b>File type</b>：JPEG、PNG、TIFF、Bitmap、PDF 等。点击 <b>Show more</b>：<b>Color mode</b>（Color / Grayscale / Black and white）、<b>Resolution (DPI)</b>、<b>Save file to</b>（默认文件夹：<code>图片\Scans</code>）。如果选择 Feeder，可能出现纸张尺寸和双面扫描选项。</p></li>
       <li><div class="st-title">Preview → Scan</div><p><b>Preview</b> 是低质量的快速预览；拖动边框四角划定扫描区域（例如只扫照片）。然后点击 <b>Scan</b>。完成后，“View”按钮可打开文件。</p></li>
     </ol></div>
     <div class="tab" data-label="Windows Fax and Scan"><ol class="steps">
       <li><div class="st-title">启动</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>wfs</code> → Enter。在左下角选择 <b>Scan</b> 模式（不是 Fax）。许多 Windows 版本都自带此工具，但有些系统需要在“可选功能”中启用。</p></li>
       <li><div class="st-title">New Scan</div><p>在工具栏点击 <b>New Scan</b>。窗口中有：<b>Profile</b>（Photo / Documents）、<b>Source</b>（Flatbed / Feeder）、<b>Paper size</b>、<b>Color format</b>（Color / Grayscale / Black and white）、<b>File type</b>（BMP、JPG、PNG、TIF）、<b>Resolution (DPI)</b>、<b>Brightness</b> 和 <b>Contrast</b>。</p></li>
-      <li><div class="st-title">Preview → Scan → 保存</div><p>结果会出现在列表中，默认保存到 <code>Hujjatlar\Scanned Documents</code> 文件夹。右键点击它 → <b>Save as</b> 或 <b>Forward as e-mail</b>。缺点：无法生成多页 PDF。</p></li>
+      <li><div class="st-title">Preview → Scan → 保存</div><p>结果会出现在列表中，默认保存到 <code>文档\Scanned Documents</code> 文件夹。右键点击它 → <b>Save as</b> 或 <b>Forward as e-mail</b>。缺点：无法生成多页 PDF。</p></li>
     </ol></div>
     <div class="tab" data-label="NAPS2"><ol class="steps">
       <li><div class="st-title">创建配置文件</div><p>安装 NAPS2（从官方网站）并打开 → <b>Profiles</b> → <b>New</b>。选择驱动（<b>WIA</b> 或 <b>TWAIN</b>；第一个不行就试第二个）、设备、<b>Paper source</b>（Glass / Feeder / Duplex）、<b>Page size</b>（A4）、<b>Resolution</b>、<b>Bit depth</b>（Color / Grayscale / Black &amp; White）。给配置文件起个清楚的名称，例如“OCR_matn_300”。</p></li>
@@ -934,7 +934,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
   [{"t":"DPI翻倍","task":"<p>一份A4文档以300 dpi彩色BMP保存为<b>26.1 MB</b>。如果同一文档以600 dpi扫描呢？</p>","predict":{"q":"大小约为多少？","o":["≈ 52 MB","≈ 104 MB","≈ 26 MB","≈ 39 MB"],"a":1},"result":"≈ 104,4 MB","why":"宽和高的像素都是原来的2倍：2 × 2 = 4倍。","more":"所以“以防万一用600 dpi”意味着4倍的空间和时间。"},
    {"t":"黑白 JPEG","task":"<p>一名学生在Windows Scan中选择了<b>Black and white</b>模式和<b>JPEG</b>格式。</p>","predict":{"q":"会发生什么？","o":["得到最小的文件","图片会存为灰度JPEG，或程序建议改用其他格式","扫描仪无法工作","文件会是彩色的"],"a":1},"result":"JPEG没有1位模式","why":"JPEG只能保存灰度和彩色图像。黑白文档用PDF、TIFF或PNG更合适。","more":"结果文件比预期大，线条周围还会出现压缩“噪点”。"},
-   {"t":"OCR与低分辨率","task":"<p>书页以75 dpi扫描后做了OCR。</p>","predict":{"q":"结果会怎样？","o":["Mukammal matn","错误很多：字母识别错误","OCR把图片变成彩色","文件显示为空"],"a":1},"result":"错误很多","why":"每个字母分到的像素太少；识别程序会把“e”认成“c”，把“rn”认成“m”。","more":"OCR的通常建议是300 dpi。"},
+   {"t":"OCR与低分辨率","task":"<p>书页以75 dpi扫描后做了OCR。</p>","predict":{"q":"结果会怎样？","o":["完美的文字","错误很多：字母识别错误","OCR把图片变成彩色","文件显示为空"],"a":1},"result":"错误很多","why":"每个字母分到的像素太少；识别程序会把“e”认成“c”，把“rn”认成“m”。","more":"OCR的通常建议是300 dpi。"},
    {"t":"纸张歪斜","task":"<p>文档在玻璃上歪了5°扫描。在NAPS2中点击了<b>Deskew</b>。</p>","predict":{"q":"Deskew有什么作用？","o":["旋转并摆正页面","去掉颜色","提高DPI","删除空白页"],"a":0},"result":"歪斜自动校正","why":"程序找出文字行的方向，再把页面按该角度反向旋转。","more":"把纸放正仍然更好：旋转会让图像略微变模糊。"}]
   </script></div>
 
@@ -963,9 +963,9 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="2. Windows 工具" data-desc="关于扫描工具菜单和设置的问题。"><script type="application/json">
   [{"q":"在Windows Scan应用中要通过ADF使用扫描仪，应修改哪一项？","o":["Source → Feeder","File type → PDF","Color mode → Color","Save file to"],"a":0,"e":"Source：Flatbed是玻璃平板，Feeder是自动进稿器。"},
    {"q":"如何快速启动Windows Fax and Scan？","o":["Win+R → wfs","Win+R → msinfo32","Win+R → dxdiag","Win+R → ncpa.cpl"],"a":0,"e":"wfs——Windows Fax and Scan。要扫描，请在下方选择Scan模式。"},
-   {"q":"Windows Scan默认把扫描件保存在哪里？","o":["图片\\Scans文件夹","Ish stoliga","C:\\Windows ga","下载\\Temp文件夹"],"a":0,"e":"可以在“Save file to”中更改文件夹。"},
-   {"q":"扫描仪在设备管理器的哪个类别下？","o":["图像设备（Imaging devices）","Displey adapterlari","Tarmoq adapterlari","磁盘驱动器"],"a":0,"e":"有些多功能一体机还会在“打印机”或“软件设备”下单独列出条目。"},
-   {"q":"要制作多页可搜索PDF，哪个工具合适？","o":["NAPS2（开启OCR）","Windows Fax and Scan","Paint","Bloknot"],"a":0,"e":"Windows Fax and Scan把每页单独存为图片；NAPS2则合成一个PDF并进行OCR。"}]
+   {"q":"Windows Scan默认把扫描件保存在哪里？","o":["图片\\Scans文件夹","到桌面","C:\\Windows ga","下载\\Temp文件夹"],"a":0,"e":"可以在“Save file to”中更改文件夹。"},
+   {"q":"扫描仪在设备管理器的哪个类别下？","o":["图像设备（Imaging devices）","显示适配器","网络适配器","磁盘驱动器"],"a":0,"e":"有些多功能一体机还会在“打印机”或“软件设备”下单独列出条目。"},
+   {"q":"要制作多页可搜索PDF，哪个工具合适？","o":["NAPS2（开启OCR）","Windows Fax and Scan","Paint","记事本"],"a":0,"e":"Windows Fax and Scan把每页单独存为图片；NAPS2则合成一个PDF并进行OCR。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. 扫描文件大小" data-desc="输入四行：原件宽度（mm）、高度（mm）、DPI、色彩深度（位数：1、8 或 24）。用 round() 把像素尺寸取整并输出«Piksel: WxH»，再把未压缩大小（1 MB = 10⁶ 字节）保留一位小数，输出«Hajm: X MB»。" data-stdin="210\n297\n300\n24">
@@ -976,7 +976,7 @@ dpi = int(input())
 bit = int(input())
 # 1 dyuym = 25.4 mm
   </script>
-  <script type="application/json" class="testlar">[{"in":"210\n297\n300\n24","out":"Piksel: 2480x3508\nHajm: 26.1 MB","nom":"A4 rangli"},{"in":"210\n297\n300\n1","out":"Piksel: 2480x3508\nHajm: 1.1 MB","nom":"A4 qora-oq"},{"in":"100\n150\n600\n24","out":"Piksel: 2362x3543\nHajm: 25.1 MB","nom":"foto 600 dpi"},{"in":"85.6\n54\n300\n24","out":"Piksel: 1011x638\nHajm: 1.9 MB","nom":"ID karta"},{"in":"148\n210\n200\n8","out":"Piksel: 1165x1654\nHajm: 1.9 MB","nom":"A5 kulrang"}]</script>
+  <script type="application/json" class="testlar">[{"in":"210\n297\n300\n24","out":"Piksel: 2480x3508\nHajm: 26.1 MB","nom":"A4 彩色"},{"in":"210\n297\n300\n1","out":"Piksel: 2480x3508\nHajm: 1.1 MB","nom":"A4 黑白"},{"in":"100\n150\n600\n24","out":"Piksel: 2362x3543\nHajm: 25.1 MB","nom":"照片 600 dpi"},{"in":"85.6\n54\n300\n24","out":"Piksel: 1011x638\nHajm: 1.9 MB","nom":"身份证卡片"},{"in":"148\n210\n200\n8","out":"Piksel: 1165x1654\nHajm: 1.9 MB","nom":"A5 灰度"}]</script>
   <script type="text/plain" class="yechim">
 w_mm = float(input())
 h_mm = float(input())
@@ -995,7 +995,7 @@ orig = float(input())
 nusxa = float(input())
 pdpi = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n20\n300","out":"Kerak: 600 dpi\nTanlang: 600 dpi","nom":"2 baravar"},{"in":"10\n10\n300","out":"Kerak: 300 dpi\nTanlang: 300 dpi","nom":"1:1"},{"in":"15\n15\n150","out":"Kerak: 150 dpi\nTanlang: 150 dpi"},{"in":"9\n45\n300","out":"Kerak: 1500 dpi\nOptik ruxsat yetmaydi","nom":"5 baravar"},{"in":"3.6\n36\n300","out":"Kerak: 3000 dpi\nOptik ruxsat yetmaydi","nom":"slayd → plakat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n20\n300","out":"Kerak: 600 dpi\nTanlang: 600 dpi","nom":"2 倍"},{"in":"10\n10\n300","out":"Kerak: 300 dpi\nTanlang: 300 dpi","nom":"1:1"},{"in":"15\n15\n150","out":"Kerak: 150 dpi\nTanlang: 150 dpi"},{"in":"9\n45\n300","out":"Kerak: 1500 dpi\nOptik ruxsat yetmaydi","nom":"5 倍"},{"in":"3.6\n36\n300","out":"Kerak: 3000 dpi\nOptik ruxsat yetmaydi","nom":"幻灯片 → 海报"}]</script>
   <script type="text/plain" class="yechim">
 import math
 orig = float(input())
@@ -1025,7 +1025,7 @@ else:
   <div class="w-trials" data-title="7. 故障诊断" data-desc="根据现象找出原因。"><script type="application/json">
   [{"t":"每张扫描件上都有竖线","task":"<p>平板扫描仪的所有扫描件在同一位置都有一条细竖线。</p>","predict":{"q":"最可能的原因？","o":["玻璃或传感器窗口上有污点／灰尘","DPI过高","格式不对","USB线太长"],"a":0},"result":"玻璃上的污点或灰尘","why":"传感器组件移动时，会把某一点的污迹沿整个长度“拖”成一条线。带ADF的扫描仪尤其常见——那里有一条窄玻璃条。","more":"用干的软布擦拭玻璃。"},
    {"t":"列表中没有扫描仪","task":"<p>多功能一体机能打印，但Windows Scan提示“No scanners were detected”。</p>","predict":{"q":"首先应检查什么？","o":["是否安装了扫描部分的驱动／完整软件包","显示器线缆","键盘语言","屏幕分辨率"],"a":0,"e":""},"result":"扫描仪驱动","why":"许多多功能一体机上Windows只自动安装打印机驱动；扫描部分需要厂商的完整软件包。","more":"驱动程序的操作见实验课17。"},
-   {"t":"ADF tiqildi","task":"<p>ADF在第二张纸处停下并提示“Paper jam”。</p>","predict":{"q":"最可能的原因？","o":["纸张钉在一起或皱了","DPI past","PDF format","灰度模式"],"a":0},"result":"纸张没有整理好","why":"订书钉、回形针、粘连或弯折的纸会卡住进纸滚轮。","more":"放入纸叠前先把纸抖开分离，并对齐边缘。"}]
+   {"t":"ADF 卡纸","task":"<p>ADF在第二张纸处停下并提示“Paper jam”。</p>","predict":{"q":"最可能的原因？","o":["纸张钉在一起或皱了","DPI 低","PDF format","灰度模式"],"a":0},"result":"纸张没有整理好","why":"订书钉、回形针、粘连或弯折的纸会卡住进纸滚轮。","more":"放入纸叠前先把纸抖开分离，并对齐边缘。"}]
   </script></div>
 </section>
 
@@ -1113,7 +1113,7 @@ else:
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"A4纸以200 dpi扫描后的像素尺寸大约是多少？","o":["1654 × 2339","2480 × 3508","827 × 1169","3307 × 4677"],"a":0,"e":"210 ÷ 25,4 × 200 ≈ 1654; 297 ÷ 25,4 × 200 ≈ 2339."},
    {"q":"对文字做OCR，哪种设置最合适？","o":["300 dpi，灰度，PDF","75 dpi，彩色，JPEG","1200 dpi，彩色，BMP","150 dpi，黑白，GIF"],"a":0,"e":"300 dpi是识别准确率与文件大小之间的平衡点。"},
-   {"q":"同一文档在灰度（8位）模式下为8.7 MB（未压缩）。彩色模式下是多大？","o":["≈ 26,1 MB","≈ 17,4 MB","≈ 8,7 MB","≈ 69,6 MB"],"a":0,"e":"24 ÷ 8 = 3 baravar."},
+   {"q":"同一文档在灰度（8位）模式下为8.7 MB（未压缩）。彩色模式下是多大？","o":["≈ 26,1 MB","≈ 17,4 MB","≈ 8,7 MB","≈ 69,6 MB"],"a":0,"e":"24 ÷ 8 = 3 倍。"},
    {"q":"扫描仪标注“光学分辨率1200 dpi，插值9600 dpi”。哪个是真实精度？","o":["1200 dpi","9600 dpi","10 800 dpi","两者都能"],"a":0,"e":"插值不会增加新细节。"},
    {"q":"双面模式扫描了10张纸，其中3张背面是空白。PDF中剩下多少有用页面？","o":["17","20","10","13"],"a":0,"e":"10 × 2 = 20页，删除3个空白页——17页。"}]
   </script></div>
@@ -1368,7 +1368,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -655,7 +655,7 @@ code{color:var(--accent)}
    {"t":"Двустороннее сканирование","d":"Сканирование обеих сторон листа за один проход (или с автоматическим переворотом). В итоге каждый лист — 2 страницы."},
    {"t":"Оптическое разрешение (DPI / PPI)","d":"Число точек, которые датчик считывает на дюйм (2,54 см). 300 dpi — это около 2480 пикселей по ширине A4. «Интерполированное» разрешение — точки, «дорисованные» программой, а не настоящая точность."},
    {"t":"Цветовой режим и глубина","d":"Чёрно-белый — 1 бит/пиксель, серый — 8 бит (256 уровней), цветной — 24 бита (по 8 бит на каналы R, G, B)."},
-   {"t":"OCR (Optical Character Recognition)","d":"Оптическое распознавание символов: превращение букв на картинке в редактируемый и доступный для поиска текст."},
+   {"t":"Оптическое распознавание символов (OCR, Optical Character Recognition)","d":"Оптическое распознавание символов: превращение букв на картинке в редактируемый и доступный для поиска текст."},
    {"t":"Поисковый PDF (searchable PDF)","d":"PDF с невидимым текстовым слоем поверх изображения страницы: выглядит как скан, но можно искать по Ctrl+F и копировать текст."},
    {"t":"WIA и TWAIN","d":"Стандарты (интерфейсы драйверов), по которым программы «общаются» со сканером. Встроенные средства Windows используют WIA, многие профессиональные программы — TWAIN."}
   ]
@@ -718,13 +718,13 @@ code{color:var(--accent)}
   <div class="tabs">
     <div class="tab" data-label="Windows Scan"><ol class="steps">
       <li><div class="st-title">Сканер и источник</div><p>Откройте приложение (нажмите <kbd>Win</kbd> и наберите «Scan»). На левой панели: <b>Scanner</b> — ваше устройство; <b>Source</b> — <b>Flatbed</b> (стекло) или <b>Feeder</b> (ADF). Если устройство поддерживает, есть также «Auto-configured».</p></li>
-      <li><div class="st-title">Формат и дополнительные настройки</div><p><b>File type</b>: JPEG, PNG, TIFF, Bitmap, PDF и другие. Нажмите <b>Show more</b>: <b>Color mode</b> (Color / Grayscale / Black and white), <b>Resolution (DPI)</b>, <b>Save file to</b> (папка по умолчанию: <code>Rasmlar\Scans</code>). Если выбран Feeder, могут появиться пункты размера бумаги и двустороннего сканирования.</p></li>
+      <li><div class="st-title">Формат и дополнительные настройки</div><p><b>File type</b>: JPEG, PNG, TIFF, Bitmap, PDF и другие. Нажмите <b>Show more</b>: <b>Color mode</b> (Color / Grayscale / Black and white), <b>Resolution (DPI)</b>, <b>Save file to</b> (папка по умолчанию: <code>Изображения\Scans</code>). Если выбран Feeder, могут появиться пункты размера бумаги и двустороннего сканирования.</p></li>
       <li><div class="st-title">Preview → Scan</div><p><b>Preview</b> — быстрый просмотр в низком качестве; перетащите углы рамки, чтобы отметить область сканирования (например, только фотографию). Затем <b>Scan</b>. Когда всё готово, кнопка «View» открывает файл.</p></li>
     </ol></div>
     <div class="tab" data-label="Windows Fax and Scan"><ol class="steps">
       <li><div class="st-title">Запуск</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>wfs</code> → Enter. В левом нижнем углу выберите режим <b>Scan</b> (не Fax). Это средство есть во многих редакциях Windows, но в некоторых системах его нужно включить в «Дополнительных компонентах».</p></li>
       <li><div class="st-title">New Scan</div><p>На панели инструментов нажмите <b>New Scan</b>. В окне: <b>Profile</b> (Photo / Documents), <b>Source</b> (Flatbed / Feeder), <b>Paper size</b>, <b>Color format</b> (Color / Grayscale / Black and white), <b>File type</b> (BMP, JPG, PNG, TIF), <b>Resolution (DPI)</b>, <b>Brightness</b> и <b>Contrast</b>.</p></li>
-      <li><div class="st-title">Preview → Scan → сохранить</div><p>Результат появляется в списке и по умолчанию попадает в папку <code>Hujjatlar\Scanned Documents</code>. Правой кнопкой по нему → <b>Save as</b> или <b>Forward as e-mail</b>. Недостаток: не умеет создавать многостраничный PDF.</p></li>
+      <li><div class="st-title">Preview → Scan → сохранить</div><p>Результат появляется в списке и по умолчанию попадает в папку <code>Документы\Scanned Documents</code>. Правой кнопкой по нему → <b>Save as</b> или <b>Forward as e-mail</b>. Недостаток: не умеет создавать многостраничный PDF.</p></li>
     </ol></div>
     <div class="tab" data-label="NAPS2"><ol class="steps">
       <li><div class="st-title">Создание профиля</div><p>Установите NAPS2 (с официального сайта) и откройте → <b>Profiles</b> → <b>New</b>. Выберите драйвер (<b>WIA</b> или <b>TWAIN</b>; если первый не работает, попробуйте второй), устройство, <b>Paper source</b> (Glass / Feeder / Duplex), <b>Page size</b> (A4), <b>Resolution</b>, <b>Bit depth</b> (Color / Grayscale / Black &amp; White). Назовите профиль понятно, например «OCR_matn_300».</p></li>
@@ -934,7 +934,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
   [{"t":"DPI вдвое больше","task":"<p>Документ A4 в цветном BMP при 300 dpi — <b>26,1 МБ</b>. А если отсканировать тот же документ при 600 dpi?</p>","predict":{"q":"Какой примерно будет объём?","o":["≈ 52 MB","≈ 104 MB","≈ 26 MB","≈ 39 MB"],"a":1},"result":"≈ 104,4 MB","why":"И по ширине, и по высоте пикселей вдвое больше: 2 × 2 = 4 раза.","more":"Поэтому «600 dpi на всякий случай» — это в 4 раза больше места и времени."},
    {"t":"Чёрно-белый JPEG","task":"<p>Студент выбрал в Windows Scan режим <b>Black and white</b> и формат <b>JPEG</b>.</p>","predict":{"q":"Что произойдёт?","o":["Получится самый маленький файл","Картинка сохраняется как серый JPEG или программа предлагает другой формат","Сканер не работает","Файл будет цветным"],"a":1},"result":"В JPEG нет 1-битного режима","why":"JPEG хранит только серые и цветные изображения. Для чёрно-белого документа правильнее PDF, TIFF или PNG.","more":"В итоге файл получается больше ожидаемого, а вокруг линий появляется «шум» сжатия."},
-   {"t":"OCR и низкое разрешение","task":"<p>Страницу книги отсканировали при 75 dpi и выполнили OCR.</p>","predict":{"q":"Каким будет результат?","o":["Mukammal matn","Много ошибок: буквы распознаны неверно","OCR делает картинку цветной","Файл получается пустым"],"a":1},"result":"Много ошибок","why":"На одну букву приходится слишком мало пикселей; программа распознавания путает «e» с «c», а «rn» с «m».","more":"Обычная рекомендация для OCR — 300 dpi."},
+   {"t":"OCR и низкое разрешение","task":"<p>Страницу книги отсканировали при 75 dpi и выполнили OCR.</p>","predict":{"q":"Каким будет результат?","o":["Идеальный текст","Много ошибок: буквы распознаны неверно","OCR делает картинку цветной","Файл получается пустым"],"a":1},"result":"Много ошибок","why":"На одну букву приходится слишком мало пикселей; программа распознавания путает «e» с «c», а «rn» с «m».","more":"Обычная рекомендация для OCR — 300 dpi."},
    {"t":"Перекошенный лист","task":"<p>Документ отсканировали, положив на стекло с перекосом 5°. В NAPS2 нажали <b>Deskew</b>.</p>","predict":{"q":"Что делает Deskew?","o":["Выравнивает страницу поворотом","Убирает цвет","Увеличивает DPI","Удаляет пустую страницу"],"a":0},"result":"Перекос исправляется автоматически","why":"Программа определяет направление строк текста и поворачивает страницу на этот угол в обратную сторону.","more":"Правильно положенный лист всё же лучше: поворот слегка размывает изображение."}]
   </script></div>
 
@@ -963,9 +963,9 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="2. Средства Windows" data-desc="Вопросы о меню и настройках средств сканирования."><script type="application/json">
   [{"q":"Какой пункт нужно изменить, чтобы в Windows Scan использовать сканер через ADF?","o":["Source → Feeder","File type → PDF","Color mode → Color","Save file to"],"a":0,"e":"Source: Flatbed — стекло, Feeder — автоподатчик."},
    {"q":"Как быстро запустить Windows Fax and Scan?","o":["Win+R → wfs","Win+R → msinfo32","Win+R → dxdiag","Win+R → ncpa.cpl"],"a":0,"e":"wfs — Windows Fax and Scan. Для сканирования выберите внизу режим Scan."},
-   {"q":"Куда Windows Scan по умолчанию сохраняет сканы?","o":["В папку Изображения\\Scans","Ish stoliga","C:\\Windows ga","В Загрузки\\Temp"],"a":0,"e":"Папку можно изменить в пункте «Save file to»."},
-   {"q":"В каком разделе Диспетчера устройств находится сканер?","o":["Устройства обработки изображений (Imaging devices)","Displey adapterlari","Tarmoq adapterlari","Дисковые устройства"],"a":0,"e":"Некоторые МФУ имеют отдельные записи и в разделах «Принтеры» или «Программные устройства»."},
-   {"q":"Какое средство подходит для создания многостраничного поискового PDF?","o":["NAPS2 (с включённым OCR)","Windows Fax and Scan","Paint","Bloknot"],"a":0,"e":"Windows Fax and Scan сохраняет каждую страницу отдельной картинкой; NAPS2 собирает их в один PDF и распознаёт."}]
+   {"q":"Куда Windows Scan по умолчанию сохраняет сканы?","o":["В папку Изображения\\Scans","На рабочий стол","C:\\Windows ga","В Загрузки\\Temp"],"a":0,"e":"Папку можно изменить в пункте «Save file to»."},
+   {"q":"В каком разделе Диспетчера устройств находится сканер?","o":["Устройства обработки изображений (Imaging devices)","Видеоадаптеры","Сетевые адаптеры","Дисковые устройства"],"a":0,"e":"Некоторые МФУ имеют отдельные записи и в разделах «Принтеры» или «Программные устройства»."},
+   {"q":"Какое средство подходит для создания многостраничного поискового PDF?","o":["NAPS2 (с включённым OCR)","Windows Fax and Scan","Paint","Блокнот"],"a":0,"e":"Windows Fax and Scan сохраняет каждую страницу отдельной картинкой; NAPS2 собирает их в один PDF и распознаёт."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Объём файла скана" data-desc="Четыре строки: ширина оригинала (мм), высота (мм), DPI, глубина цвета (бит: 1, 8 или 24). Размеры в пикселях округлите до целых через round() и выведите «Piksel: WxH», а несжатый объём (1 МБ = 10⁶ байт) с одним знаком после запятой — «Hajm: X MB»." data-stdin="210\n297\n300\n24">
@@ -976,7 +976,7 @@ dpi = int(input())
 bit = int(input())
 # 1 dyuym = 25.4 mm
   </script>
-  <script type="application/json" class="testlar">[{"in":"210\n297\n300\n24","out":"Piksel: 2480x3508\nHajm: 26.1 MB","nom":"A4 rangli"},{"in":"210\n297\n300\n1","out":"Piksel: 2480x3508\nHajm: 1.1 MB","nom":"A4 qora-oq"},{"in":"100\n150\n600\n24","out":"Piksel: 2362x3543\nHajm: 25.1 MB","nom":"foto 600 dpi"},{"in":"85.6\n54\n300\n24","out":"Piksel: 1011x638\nHajm: 1.9 MB","nom":"ID karta"},{"in":"148\n210\n200\n8","out":"Piksel: 1165x1654\nHajm: 1.9 MB","nom":"A5 kulrang"}]</script>
+  <script type="application/json" class="testlar">[{"in":"210\n297\n300\n24","out":"Piksel: 2480x3508\nHajm: 26.1 MB","nom":"A4 цветной"},{"in":"210\n297\n300\n1","out":"Piksel: 2480x3508\nHajm: 1.1 MB","nom":"A4 чёрно-белый"},{"in":"100\n150\n600\n24","out":"Piksel: 2362x3543\nHajm: 25.1 MB","nom":"фото 600 dpi"},{"in":"85.6\n54\n300\n24","out":"Piksel: 1011x638\nHajm: 1.9 MB","nom":"ID-карта"},{"in":"148\n210\n200\n8","out":"Piksel: 1165x1654\nHajm: 1.9 MB","nom":"A5 в оттенках серого"}]</script>
   <script type="text/plain" class="yechim">
 w_mm = float(input())
 h_mm = float(input())
@@ -995,7 +995,7 @@ orig = float(input())
 nusxa = float(input())
 pdpi = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n20\n300","out":"Kerak: 600 dpi\nTanlang: 600 dpi","nom":"2 baravar"},{"in":"10\n10\n300","out":"Kerak: 300 dpi\nTanlang: 300 dpi","nom":"1:1"},{"in":"15\n15\n150","out":"Kerak: 150 dpi\nTanlang: 150 dpi"},{"in":"9\n45\n300","out":"Kerak: 1500 dpi\nOptik ruxsat yetmaydi","nom":"5 baravar"},{"in":"3.6\n36\n300","out":"Kerak: 3000 dpi\nOptik ruxsat yetmaydi","nom":"slayd → plakat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n20\n300","out":"Kerak: 600 dpi\nTanlang: 600 dpi","nom":"В 2 раза"},{"in":"10\n10\n300","out":"Kerak: 300 dpi\nTanlang: 300 dpi","nom":"1:1"},{"in":"15\n15\n150","out":"Kerak: 150 dpi\nTanlang: 150 dpi"},{"in":"9\n45\n300","out":"Kerak: 1500 dpi\nOptik ruxsat yetmaydi","nom":"в 5 раз"},{"in":"3.6\n36\n300","out":"Kerak: 3000 dpi\nOptik ruxsat yetmaydi","nom":"слайд → плакат"}]</script>
   <script type="text/plain" class="yechim">
 import math
 orig = float(input())
@@ -1025,7 +1025,7 @@ else:
   <div class="w-trials" data-title="7. Диагностика неисправности" data-desc="Определите причину по признаку."><script type="application/json">
   [{"t":"Вертикальная полоса на каждом скане","task":"<p>На планшетном сканере на всех сканах в одном и том же месте тонкая вертикальная линия.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Пятно или пыль на стекле или окне датчика","Слишком высокий DPI","Неверный формат","Длинный USB-кабель"],"a":0},"result":"Пятно или пыль на стекле","why":"При движении каретки датчик «прочерчивает» пятнышко в одной точке по всей длине. В сканерах с ADF это бывает особенно часто — там узкая стеклянная полоска.","more":"Протрите стекло сухой мягкой тканью."},
    {"t":"Сканера нет в списке","task":"<p>МФУ печатает, но Windows Scan пишет «No scanners were detected».</p>","predict":{"q":"Что проверить в первую очередь?","o":["Установлен ли драйвер / полный пакет программ для сканирующей части","Кабель монитора","Язык клавиатуры","Разрешение экрана"],"a":0,"e":""},"result":"Драйвер сканера","why":"Во многих МФУ Windows автоматически ставит только драйвер принтера; для сканера нужен полный пакет производителя.","more":"Работа с драйверами — в лабораторной работе 17."},
-   {"t":"ADF tiqildi","task":"<p>ADF остановился на втором листе и выдал сообщение «Paper jam».</p>","predict":{"q":"Наиболее вероятная причина?","o":["Листы скреплены степлером или помяты","DPI past","PDF format","Режим оттенков серого"],"a":0},"result":"Листы не подготовлены","why":"Скобы, скрепки, слипшиеся или загнутые листы забивают ролики подачи.","more":"Перед загрузкой стопки разделите листы «веером» и выровняйте края."}]
+   {"t":"Замятие в ADF","task":"<p>ADF остановился на втором листе и выдал сообщение «Paper jam».</p>","predict":{"q":"Наиболее вероятная причина?","o":["Листы скреплены степлером или помяты","Низкий DPI","PDF format","Режим оттенков серого"],"a":0},"result":"Листы не подготовлены","why":"Скобы, скрепки, слипшиеся или загнутые листы забивают ролики подачи.","more":"Перед загрузкой стопки разделите листы «веером» и выровняйте края."}]
   </script></div>
 </section>
 
@@ -1113,7 +1113,7 @@ else:
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Каков примерно размер в пикселях листа A4, отсканированного при 200 dpi?","o":["1654 × 2339","2480 × 3508","827 × 1169","3307 × 4677"],"a":0,"e":"210 ÷ 25,4 × 200 ≈ 1654; 297 ÷ 25,4 × 200 ≈ 2339."},
    {"q":"Какая настройка самая правильная для OCR текста?","o":["300 dpi, серый, PDF","75 dpi, цветной, JPEG","1200 dpi, цветной, BMP","150 dpi, чёрно-белый, GIF"],"a":0,"e":"300 dpi — баланс между точностью распознавания и объёмом."},
-   {"q":"Один и тот же документ в сером (8 бит) режиме занимает 8,7 МБ (без сжатия). Сколько будет в цветном?","o":["≈ 26,1 MB","≈ 17,4 MB","≈ 8,7 MB","≈ 69,6 MB"],"a":0,"e":"24 ÷ 8 = 3 baravar."},
+   {"q":"Один и тот же документ в сером (8 бит) режиме занимает 8,7 МБ (без сжатия). Сколько будет в цветном?","o":["≈ 26,1 MB","≈ 17,4 MB","≈ 8,7 MB","≈ 69,6 MB"],"a":0,"e":"24 ÷ 8 = в 3 раза."},
    {"q":"На сканере написано «оптическое разрешение 1200 dpi, интерполяция 9600 dpi». Что из этого настоящая точность?","o":["1200 dpi","9600 dpi","10 800 dpi","Оба"],"a":0,"e":"Интерполяция не добавляет новых деталей."},
    {"q":"В дуплексном режиме отсканировано 10 листов, у 3 из них оборот пустой. Сколько полезных страниц останется в PDF?","o":["17","20","10","13"],"a":0,"e":"10 × 2 = 20 страниц, 3 пустые удаляются — 17."}]
   </script></div>
@@ -1368,7 +1368,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -651,10 +651,10 @@ code{color:var(--accent)}
   [
    {"t":"Interactive Whiteboard (IWB)","d":"Touch surface + projector + computer. A touch on the surface is sent to the computer as a mouse or pen signal."},
    {"t":"Interactive Flat Panel (IFP)","d":"A large LCD/LED display without a projector + a touch layer. It often has a built-in computer (Android or OPS module)."},
-   {"t":"Kalibrlash (orientatsiya)","d":"Matching sensor coordinates to picture coordinates: you touch targets that appear on the screen one by one (4, 9 or more)."},
+   {"t":"Calibration (orientation)","d":"Matching sensor coordinates to picture coordinates: you touch targets that appear on the screen one by one (4, 9 or more)."},
    {"t":"Infrared frame","d":"A grid of IR emitters and receivers along the board edges. A finger blocks the beams — the coordinate is found. Supports multitouch."},
    {"t":"Resistive surface","d":"Two conductive layers touch under pressure. Works with any object, but the surface is soft and scratch-prone."},
-   {"t":"Elektromagnit pero","d":"A wire grid under the surface detects the position of a special stylus. Very accurate, but does not work with a finger."},
+   {"t":"Electromagnetic stylus","d":"A wire grid under the surface detects the position of a special stylus. Very accurate, but does not work with a finger."},
    {"t":"Ultra short throw projector (UST)","d":"Mounted close above the board and gives a large picture from a few tens of centimeters — the teacher's shadow hardly falls on it."},
    {"t":"Digital ink (ink)","d":"Lines drawn with a pen. They are saved in the board software, exported to PDF or converted to text."},
    {"t":"Whiteboard software","d":"Pages, pen, marker, shapes, text, picture and export tools: OpenBoard (free), SMART Notebook, ActivInspire, Microsoft Whiteboard."}
@@ -715,7 +715,7 @@ code{color:var(--accent)}
     <tr><td>Electromagnetic</td><td>Only a special pen</td><td>Very accurate, a resting elbow does not interfere</td><td>Does not work with a finger; a lost pen is a problem</td></tr>
     <tr><td>Infrared frame</td><td>Finger, pen, pointer stick</td><td>Multitouch, hard and durable surface</td><td>Strong sunlight and dust on the frame interfere</td></tr>
     <tr><td>Optical (cameras)</td><td>Finger, pen</td><td>Suited to large surfaces</td><td>The camera’s line of sight must not be blocked</td></tr>
-    <tr><td>Ultratovush + IQ</td><td>A special pen (it sends a signal)</td><td>Portable: devices that can be fitted to any board</td><td>Pen battery, limited multitouch</td></tr>
+    <tr><td>Ultrasonic + IQ</td><td>A special pen (it sends a signal)</td><td>Portable: devices that can be fitted to any board</td><td>Pen battery, limited multitouch</td></tr>
     <tr><td>Interactive panel (IR or capacitive)</td><td>Finger, pen</td><td>No projector needed, bright, no shadow, little calibration required</td><td>High price in large sizes</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">Why is Win+P important?</span><p>Sensor coordinates are bound to <b>one display</b> in Windows. In Extend mode a touch may “land” on the laptop screen. For a board you usually choose <b>Duplicate</b>, or you indicate by hand which screen the sensor belongs to: <b>Control Panel</b> → <b>Hardware and Sound</b> → <b>Tablet PC Settings</b> → <b>Setup</b>. This item appears only when the system detects a touch or pen device.</p></div>
@@ -826,7 +826,7 @@ code{color:var(--accent)}
         DOTS.forEach(function(d,i){ ctx.fillStyle='#2563EB'; ctx.beginPath(); ctx.arc(d[0],d[1],6,0,7); ctx.fill(); ctx.fillStyle='#1E3A8A'; ctx.fillText(['A','B','C'][i],d[0]+9,d[1]-8); }); }
       (pages[pg]||[]).forEach(drawStroke); if(drawing) drawStroke(drawing);
       if(cal){ var t=cal.tg[cal.i]; ctx.strokeStyle='#EA580C'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(t[0]-14,t[1]); ctx.lineTo(t[0]+14,t[1]); ctx.moveTo(t[0],t[1]-14); ctx.lineTo(t[0],t[1]+14); ctx.stroke(); ctx.beginPath(); ctx.arc(t[0],t[1],8,0,7); ctx.stroke(); }
-      q('.a09-pg').textContent='Sahifa '+(pg+1)+' / '+pages.length; }
+      q('.a09-pg').textContent='Page '+(pg+1)+' / '+pages.length; }
     function nearStroke(s,p,r){ for(var i=0;i<s.pts.length;i++){ if(Math.hypot(s.pts[i][0]-p[0],s.pts[i][1]-p[1])<=r) return true; } return false; }
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); var p=pos(e);
       if(cal){ cal.raw.push(sense(p)); cal.i++; if(cal.i>=cal.n){ fit(); cal=null; paint(); renderTasks(); } else { MSG.textContent='Tap the center of the target: '+(cal.i+1)+' / '+cal.n; paint(); } return; }
@@ -876,10 +876,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on a real board"><script type="application/json">
-  [{"t":"Touching in Extend mode","task":"<p>On a calibrated board choose Win+P → <b>Extend</b> and touch the center of the board.</p>","predict":{"q":"Where does the cursor appear?","o":["Often on the laptop screen — the sensor is tied to display 1","Always exactly where you touch","Hech qayerda","On both screens at once"],"a":0},"result":"In many systems the touch “goes” to the corresponding point on the laptop screen.","why":"Windows ties a touch device to a specific display. In Extend the board is another display, but the binding stays as it was.","more":"Bind the sensor to the board display via Tablet PC Settings → Setup, or go back to Duplicate."},
+  [{"t":"Touching in Extend mode","task":"<p>On a calibrated board choose Win+P → <b>Extend</b> and touch the center of the board.</p>","predict":{"q":"Where does the cursor appear?","o":["Often on the laptop screen — the sensor is tied to display 1","Always exactly where you touch","Nowhere","On both screens at once"],"a":0},"result":"In many systems the touch “goes” to the corresponding point on the laptop screen.","why":"Windows ties a touch device to a specific display. In Extend the board is another display, but the binding stays as it was.","more":"Bind the sensor to the board display via Tablet PC Settings → Setup, or go back to Duplicate."},
    {"t":"The projector has shifted","task":"<p>After calibration move the projector (or the picture) by a few centimeters and draw again.</p>","predict":{"q":"What happens?","o":["The line drifts away from the pen tip — recalibration is needed","Nothing changes","The board switches off","Only the colors change"],"a":0},"result":"The line moves away from the pen tip in the direction of the shift.","why":"The sensor coordinates did not change but the picture moved — the calibration match is broken.","more":"That is why the projector and board are fixed firmly; do a quick check at the start of each lesson."},
    {"t":"Shadow and hand","task":"<p>During calibration stand directly in front of a target so that your shadow covers it.</p>","predict":{"q":"What is the likely consequence?","o":["You press the target center inaccurately — calibration error grows","Calibration becomes faster","The projector switches off","The shadow affects nothing"],"a":0},"result":"The target becomes invisible, the tap point drifts — the error grows.","why":"Calibration accuracy depends on the accuracy of the touch at each point.","more":"Stand to the side and reach out to tap. UST projectors have far fewer shadow problems."},
-   {"t":"With two fingers","task":"<p>On an infrared-frame board or panel try enlarging a picture with two fingers (pinch-zoom).</p>","predict":{"q":"Ishlaydimi?","o":["Yes, if the IR frame supports multitouch","Never","Only on an electromagnetic board","Only when connected by VGA"],"a":0},"result":"IR frames and panels with multitouch detect two or more touches.","why":"An IR frame can detect several blocked beams at once; an electromagnetic board works only with a stylus.","more":"For several students to write on the board at once, the number of multitouch points is an important parameter."}]
+   {"t":"With two fingers","task":"<p>On an infrared-frame board or panel try enlarging a picture with two fingers (pinch-zoom).</p>","predict":{"q":"Does it work?","o":["Yes, if the IR frame supports multitouch","Never","Only on an electromagnetic board","Only when connected by VGA"],"a":0},"result":"IR frames and panels with multitouch detect two or more touches.","why":"An IR frame can detect several blocked beams at once; an electromagnetic board works only with a stylus.","more":"For several students to write on the board at once, the number of multitouch points is an important parameter."}]
   </script></div>
 </section>
 
@@ -888,11 +888,11 @@ code{color:var(--accent)}
   <p class="lead-p">The 6 tasks in the mini-board simulator are the first assignment. The ones below continue it, from easy to hard.</p>
 
   <div class="w-match" data-title="2. Technology → feature" data-desc="Match each sensor technology with its most characteristic feature."><script type="application/json">
-  [["Rezistiv","Works by pressure, soft surface, prone to scratches"],
-   ["Elektromagnit","Only with a special stylus, very accurate"],
+  [["Resistive","Works by pressure, soft surface, prone to scratches"],
+   ["Electromagnetic","Only with a special stylus, very accurate"],
    ["Infrared frame","A grid of beams along the edges; finger and multitouch"],
    ["Optical (cameras)","Cameras in the corners “see” the pen or finger"],
-   ["Ultratovush + IQ","A module that receives the stylus signal and can be fitted to any board"],
+   ["Ultrasonic + IQ","A module that receives the stylus signal and can be fitted to any board"],
    ["Interactive panel","A large display without a projector, often with its own computer inside"]]
   </script></div>
 
@@ -927,9 +927,9 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-quiz" data-title="7. Diagnostics" data-desc="3 problem situations."><script type="application/json">
-  [{"q":"The board shows the picture but does not respond to touch at all. The first check?","o":["Whether the USB sensor cable is connected and the device appears in Device Manager","Projector focus","Duplicate in Win+P","Ruxsat 4K mi"],"a":0,"e":"Picture and sensor are separate channels. If there is a picture but no touch, the problem is in the sensor channel."},
+  [{"q":"The board shows the picture but does not respond to touch at all. The first check?","o":["Whether the USB sensor cable is connected and the device appears in Device Manager","Projector focus","Duplicate in Win+P","Is the resolution 4K"],"a":0,"e":"Picture and sensor are separate channels. If there is a picture but no touch, the problem is in the sensor channel."},
    {"q":"The line always appears 2 cm to the right of the pen tip. The solution?","o":["Recalibrate","Uninstall the driver","Increase the projector brightness","Choose a different pen color"],"a":0,"e":"A constant offset is a sign that the calibration match is broken."},
-   {"q":"On sunny days an IR-frame board keeps “pressing” itself. The cause and solution?","o":["Strong sunlight interferes with the IR sensors — close the curtains","Lampa eskirgan","The cable is too short","Too many pages"],"a":0,"e":"Sunlight contains infrared, which can “confuse” the frame's receivers."}]
+   {"q":"On sunny days an IR-frame board keeps “pressing” itself. The cause and solution?","o":["Strong sunlight interferes with the IR sensors — close the curtains","The lamp is worn out","The cable is too short","Too many pages"],"a":0,"e":"Sunlight contains infrared, which can “confuse” the frame's receivers."}]
   </script></div>
 </section>
 
@@ -964,7 +964,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"Through how many main channels is an interactive whiteboard connected to the computer?","o":["Two: picture (HDMI/VGA) and sensor (USB)","One: HDMI only","One: USB only","Three: HDMI, VGA, LAN — all required"],"a":0,"e":"The picture goes from computer to projector, the touch coordinates from board to computer."},
    {"q":"What does calibration match?","o":["Sensor coordinates to picture coordinates","Projector brightness","The sound volume","The file format"],"a":0,"e":"Calibration links the touch point to the exact place in the picture."},
-   {"q":"Which technology does not work with a finger?","o":["Elektromagnit","Infrared frame","Rezistiv","Optical"],"a":0,"e":"An electromagnetic board senses only the signal of a special stylus."},
+   {"q":"Which technology does not work with a finger?","o":["Electromagnetic","Infrared frame","Resistive","Optical"],"a":0,"e":"An electromagnetic board senses only the signal of a special stylus."},
    {"q":"If the picture is skewed, which calibration is more accurate?","o":["9-point","4-point","1-point","No calibration is needed"],"a":0,"e":"More points make it possible to account for skew and unevenness too."},
    {"q":"How does a yellow marker (highlighter) line differ from a pen line?","o":["Transparent and wide — the text underneath stays visible","Only thicker","It cannot be erased","It only writes text"],"a":0,"e":"A marker is semi-transparent and makes the important place stand out."}]
   </script></div>
@@ -1219,7 +1219,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

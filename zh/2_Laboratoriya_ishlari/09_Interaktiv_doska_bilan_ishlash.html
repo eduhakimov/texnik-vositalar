@@ -651,10 +651,10 @@ code{color:var(--accent)}
   [
    {"t":"交互式白板（Interactive Whiteboard，IWB）","d":"触摸表面 + 投影仪 + 计算机。表面上的触摸以鼠标或笔信号的形式传给计算机。"},
    {"t":"交互式平板（Interactive Flat Panel，IFP）","d":"无需投影仪的大型LCD/LED显示屏 + 触摸层。通常内置计算机（Android或OPS模块）。"},
-   {"t":"Kalibrlash (orientatsiya)","d":"将传感器坐标与画面坐标对齐：依次触摸屏幕上出现的靶点（4个、9个或更多）。"},
+   {"t":"校准（方向）","d":"将传感器坐标与画面坐标对齐：依次触摸屏幕上出现的靶点（4个、9个或更多）。"},
    {"t":"红外框","d":"白板边缘的红外发射器和接收器阵列。手指遮挡光线即可确定坐标。支持多点触控。"},
    {"t":"电阻式表面","d":"两层导电膜在压力下接触。任何物体都能操作，但表面柔软、易划伤。"},
-   {"t":"Elektromagnit pero","d":"表面下的导线网格检测专用笔的位置。非常精确，但不能用手指操作。"},
+   {"t":"电磁笔","d":"表面下的导线网格检测专用笔的位置。非常精确，但不能用手指操作。"},
    {"t":"超短焦投影仪（UST）","d":"安装在白板上方很近处，几十厘米距离即可投出大画面——几乎不会出现教师的影子。"},
    {"t":"数字墨迹（ink）","d":"用笔画出的线条。可保存在白板软件中、导出为PDF或转换为文字。"},
    {"t":"白板软件","d":"页面、笔、荧光笔、形状、文字、图片和导出工具：OpenBoard（免费）、SMART Notebook、ActivInspire、Microsoft Whiteboard。"}
@@ -715,7 +715,7 @@ code{color:var(--accent)}
     <tr><td>电磁式</td><td>仅限专用笔</td><td>非常精确，手肘接触不会干扰</td><td>手指无法操作，笔丢了就麻烦</td></tr>
     <tr><td>红外框</td><td>手指、笔、教鞭</td><td>支持多点触控，表面坚硬耐用</td><td>强烈阳光和边框灰尘会造成干扰</td></tr>
     <tr><td>光学式（摄像头）</td><td>手指、笔</td><td>适合大尺寸表面</td><td>不能遮挡摄像头视线</td></tr>
-    <tr><td>Ultratovush + IQ</td><td>专用笔（发射信号）</td><td>便携式：可安装在任意白板上的装置</td><td>笔需要电池，多点触控有限</td></tr>
+    <tr><td>超声波 + IQ</td><td>专用笔（发射信号）</td><td>便携式：可安装在任意白板上的装置</td><td>笔需要电池，多点触控有限</td></tr>
     <tr><td>交互式平板（红外或电容式）</td><td>手指、笔</td><td>无需投影仪，画面明亮、无阴影，很少需要校准</td><td>大尺寸价格高</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">为什么 Win+P 很重要？</span><p>传感器坐标绑定到 Windows 的<b>某一个显示器</b>。扩展模式下触摸可能“落”到笔记本屏幕上。使用白板时通常选<b>复制</b>模式，或手动指定传感器对应哪个屏幕：<b>控制面板</b>（Control Panel）→ <b>硬件和声音</b>（Hardware and Sound）→ <b>平板电脑设置</b>（Tablet PC Settings）→ <b>设置</b>（Setup）。只有系统检测到触摸或笔设备时才会显示此项。</p></div>
@@ -826,7 +826,7 @@ code{color:var(--accent)}
         DOTS.forEach(function(d,i){ ctx.fillStyle='#2563EB'; ctx.beginPath(); ctx.arc(d[0],d[1],6,0,7); ctx.fill(); ctx.fillStyle='#1E3A8A'; ctx.fillText(['A','B','C'][i],d[0]+9,d[1]-8); }); }
       (pages[pg]||[]).forEach(drawStroke); if(drawing) drawStroke(drawing);
       if(cal){ var t=cal.tg[cal.i]; ctx.strokeStyle='#EA580C'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(t[0]-14,t[1]); ctx.lineTo(t[0]+14,t[1]); ctx.moveTo(t[0],t[1]-14); ctx.lineTo(t[0],t[1]+14); ctx.stroke(); ctx.beginPath(); ctx.arc(t[0],t[1],8,0,7); ctx.stroke(); }
-      q('.a09-pg').textContent='Sahifa '+(pg+1)+' / '+pages.length; }
+      q('.a09-pg').textContent='页面 '+(pg+1)+' / '+pages.length; }
     function nearStroke(s,p,r){ for(var i=0;i<s.pts.length;i++){ if(Math.hypot(s.pts[i][0]-p[0],s.pts[i][1]-p[1])<=r) return true; } return false; }
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); var p=pos(e);
       if(cal){ cal.raw.push(sense(p)); cal.i++; if(cal.i>=cal.n){ fit(); cal=null; paint(); renderTasks(); } else { MSG.textContent='请点击靶心： '+(cal.i+1)+' / '+cal.n; paint(); } return; }
@@ -876,10 +876,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="在真实白板上试一试"><script type="application/json">
-  [{"t":"扩展模式下的触摸","task":"<p>在已校准的白板上选择Win+P → <b>扩展</b>，然后触摸白板中心。</p>","predict":{"q":"光标会出现在哪里？","o":["常常在笔记本屏幕上——传感器绑定在1号显示器","总是正好在触摸处","Hech qayerda","同时出现在两个屏幕上"],"a":0},"result":"在许多系统中，触摸会“跑到”笔记本屏幕的对应位置。","why":"Windows把触摸设备绑定到特定显示器。扩展模式下白板是另一个显示器，而绑定关系保持原样。","more":"通过Tablet PC设置 → 设置把传感器绑定到白板显示器，或改回复制模式。"},
+  [{"t":"扩展模式下的触摸","task":"<p>在已校准的白板上选择Win+P → <b>扩展</b>，然后触摸白板中心。</p>","predict":{"q":"光标会出现在哪里？","o":["常常在笔记本屏幕上——传感器绑定在1号显示器","总是正好在触摸处","任何地方都不","同时出现在两个屏幕上"],"a":0},"result":"在许多系统中，触摸会“跑到”笔记本屏幕的对应位置。","why":"Windows把触摸设备绑定到特定显示器。扩展模式下白板是另一个显示器，而绑定关系保持原样。","more":"通过Tablet PC设置 → 设置把传感器绑定到白板显示器，或改回复制模式。"},
    {"t":"投影仪移位了","task":"<p>校准后把投影仪（或画面）移动几厘米，再画一次。</p>","predict":{"q":"会发生什么？","o":["线条偏离笔尖——需要重新校准","什么都不会改变","白板关机","只有颜色改变"],"a":0},"result":"线条沿移位方向偏离笔尖。","why":"传感器坐标没变，画面却移动了——校准对应关系被破坏。","more":"因此投影仪和白板要牢固固定；每节课开始时快速检查一下。"},
    {"t":"影子与手","task":"<p>校准时直接站在靶点前，让影子遮住它。</p>","predict":{"q":"可能会有什么后果？","o":["靶心点得不准——校准误差增大","校准变快","投影仪关机","影子毫无影响"],"a":0},"result":"靶点看不见，点击位置偏移——误差变大。","why":"校准精度取决于每个点触摸的准确程度。","more":"请站到侧面伸手点击。超短焦投影仪的阴影问题少得多。"},
-   {"t":"用两根手指","task":"<p>在红外框白板或平板上试着用两根手指放大图片（pinch-zoom）。</p>","predict":{"q":"Ishlaydimi?","o":["如果红外框支持多点触控——可以","从不","只有电磁白板可以","只有接VGA时可以"],"a":0},"result":"支持多点触控的红外框和平板能识别两个及以上触点。","why":"红外框能同时检测多束被遮挡的光线；电磁白板只能用专用笔。","more":"要让多名学生同时在白板上书写，多点触控点数是重要参数。"}]
+   {"t":"用两根手指","task":"<p>在红外框白板或平板上试着用两根手指放大图片（pinch-zoom）。</p>","predict":{"q":"能运行吗？","o":["如果红外框支持多点触控——可以","从不","只有电磁白板可以","只有接VGA时可以"],"a":0},"result":"支持多点触控的红外框和平板能识别两个及以上触点。","why":"红外框能同时检测多束被遮挡的光线；电磁白板只能用专用笔。","more":"要让多名学生同时在白板上书写，多点触控点数是重要参数。"}]
   </script></div>
 </section>
 
@@ -888,11 +888,11 @@ code{color:var(--accent)}
   <p class="lead-p">迷你白板模拟器中的 6 项任务是第一道题。下面是后续题目，由易到难。</p>
 
   <div class="w-match" data-title="2. 技术 → 特点" data-desc="将每种传感器技术与其最典型的特点配对。"><script type="application/json">
-  [["Rezistiv","靠压力工作，表面柔软易划伤"],
-   ["Elektromagnit","只能用专用笔，非常精确"],
+  [["电阻式","靠压力工作，表面柔软易划伤"],
+   ["电磁式","只能用专用笔，非常精确"],
    ["红外框","边缘光线网格；支持手指和多点触控"],
    ["光学式（摄像头）","角落里的摄像头“看到”笔或手指"],
-   ["Ultratovush + IQ","接收笔信号、可装在任意白板上的模块"],
+   ["超声波 + IQ","接收笔信号、可装在任意白板上的模块"],
    ["交互式平板","无需投影仪的大屏，通常内置计算机"]]
   </script></div>
 
@@ -927,9 +927,9 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-quiz" data-title="7. 故障诊断" data-desc="3 个问题情景。"><script type="application/json">
-  [{"q":"白板有画面，但对触摸毫无反应。首先检查什么？","o":["USB传感器线是否接好、设备管理器中能否看到该设备","投影仪焦距","Win+P 中选了复制","Ruxsat 4K mi"],"a":0,"e":"图像和传感器是两条独立通道。有画面而无触摸，问题就在传感器通道。"},
+  [{"q":"白板有画面，但对触摸毫无反应。首先检查什么？","o":["USB传感器线是否接好、设备管理器中能否看到该设备","投影仪焦距","Win+P 中选了复制","分辨率是否为 4K"],"a":0,"e":"图像和传感器是两条独立通道。有画面而无触摸，问题就在传感器通道。"},
    {"q":"线条总是出现在笔尖右侧2厘米处。怎么解决？","o":["重新校准","卸载驱动","提高投影仪亮度","换一种画笔颜色"],"a":0,"e":"固定偏移说明校准对应关系已被破坏。"},
-   {"q":"晴天时红外框白板自己“乱点”。原因和解决办法是什么？","o":["强烈阳光干扰红外传感器——拉上窗帘","Lampa eskirgan","线缆太短","页面太多"],"a":0,"e":"阳光中含有红外光谱，会“迷惑”边框的接收器。"}]
+   {"q":"晴天时红外框白板自己“乱点”。原因和解决办法是什么？","o":["强烈阳光干扰红外传感器——拉上窗帘","灯泡老化","线缆太短","页面太多"],"a":0,"e":"阳光中含有红外光谱，会“迷惑”边框的接收器。"}]
   </script></div>
 </section>
 
@@ -964,7 +964,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"交互式白板通过几条主要通道与计算机相连？","o":["两条：图像（HDMI/VGA）和传感器（USB）","一条：仅HDMI","一条：仅USB","三条：HDMI、VGA、LAN——缺一不可"],"a":0,"e":"图像从计算机传到投影仪，触摸坐标从白板传回计算机。"},
    {"q":"校准对齐的是什么？","o":["传感器坐标与画面坐标","投影仪亮度","音量","文件格式"],"a":0,"e":"校准把触摸点与画面上的准确位置对应起来。"},
-   {"q":"哪种技术不能用手指操作？","o":["Elektromagnit","红外框","Rezistiv","光学"],"a":0,"e":"电磁白板只能感应专用笔的信号。"},
+   {"q":"哪种技术不能用手指操作？","o":["电磁式","红外框","电阻式","光学"],"a":0,"e":"电磁白板只能感应专用笔的信号。"},
    {"q":"画面歪斜时，哪种校准更准确？","o":["9 点式","4 点式","1 点式","无需校准"],"a":0,"e":"点数越多，越能把歪斜和不平整也考虑进去。"},
    {"q":"黄色荧光笔（highlighter）的线条与画笔线条有何不同？","o":["半透明且较宽——下面的文字仍可见","只是更粗","无法擦除","只能写文字"],"a":0,"e":"荧光笔是半透明的，用来突出重点。"}]
   </script></div>
@@ -1219,7 +1219,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

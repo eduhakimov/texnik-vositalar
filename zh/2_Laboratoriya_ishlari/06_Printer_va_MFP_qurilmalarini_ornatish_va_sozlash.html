@@ -650,7 +650,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
    {"t":"MFP（多功能一体机，МФУ）","d":"把打印机、扫描仪、复印机，有时还有传真集于一个机身的设备。在办公室和教务办公室里最常见。"},
-   {"t":"Printer drayveri","d":"教 Windows 学会打印机“语言”的程序：把文档转换成打印机能理解的命令，并显示它的功能（双面、纸盒）。"},
+   {"t":"打印机驱动程序","d":"教 Windows 学会打印机“语言”的程序：把文档转换成打印机能理解的命令，并显示它的功能（双面、纸盒）。"},
    {"t":"打印队列（print queue）","d":"已发送到打印机但尚未打印的文档列表。每个文档都有状态：排队中、正在打印、已暂停、错误。"},
    {"t":"Print Spooler（后台打印服务）","d":"Windows 服务：先把文档暂存在磁盘上，再依次传给打印机。它一旦卡死，所有打印都会停止。"},
    {"t":"默认打印机（default printer）","d":"“打印”窗口中自动选中的打印机。Windows 可以自己管理它（最近使用的一台），也可以由你固定指定。"},
@@ -827,7 +827,7 @@ Running  Spooler   Print Spooler</pre></div>
     var N={wait:'排队中',printing:'正在打印',paused:'已暂停',error:'错误——卡纸',deleting:'正在删除……',printed:'已打印'};
     function printed(n,full){ return jobs.some(function(j){ return j.n===n&&j.s==='printed'&&(!full||j.clean); }); }
     function q(s){ return w.querySelector(s); }
-    function load(){ var s=S[cur]; st=JSON.parse(JSON.stringify(s.st)); jobs=s.jobs.map(function(j){ return {id:++seq,n:j[0],p:j[1],s:j[2],d:j[3],clean:j[3]===0}; }); sel=-1; log=[]; tabs(); q('.a06-sc').innerHTML='<b>Ssenariy:</b> '+s.txt; q('.a06-msg').textContent=ok[cur]?'这个场景已解决 ✓':'找出故障并修好它。'; draw(); }
+    function load(){ var s=S[cur]; st=JSON.parse(JSON.stringify(s.st)); jobs=s.jobs.map(function(j){ return {id:++seq,n:j[0],p:j[1],s:j[2],d:j[3],clean:j[3]===0}; }); sel=-1; log=[]; tabs(); q('.a06-sc').innerHTML='<b>情景：</b> '+s.txt; q('.a06-msg').textContent=ok[cur]?'这个场景已解决 ✓':'找出故障并修好它。'; draw(); }
     function tabs(){ var t=q('.a06-tabs'); t.innerHTML=''; S.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
     function say(m){ log.unshift(m); log=log.slice(0,3); }
     function draw(){
@@ -842,7 +842,7 @@ Running  Spooler   Print Spooler</pre></div>
       w.querySelector('[data-p="paused"]').checked=st.paused; w.querySelector('[data-p="offline"]').checked=st.offline; w.querySelector('[data-p="manage"]').checked=st.manage;
       q('.a06-def').textContent='默认打印机： '+(st.def==='mfp'?'办公一体机':'Microsoft Print to PDF')+(st.manage?' （由Windows管理）':'');
       q('.a06-lcd').textContent=st.jam?'错误：卡纸。请打开后盖。':'就绪。A4 纸盒：有纸。';
-      q('.a06-svc').textContent='Holat: '+(st.spool?'正在运行（Running）':'已停止（Stopped）');
+      q('.a06-svc').textContent='状态： '+(st.spool?'正在运行（Running）':'已停止（Stopped）');
       q('.a06-out').textContent=log.join(' · ');
     }
     function act(a){
@@ -930,11 +930,11 @@ Running  Spooler   Print Spooler</pre></div>
     function fm(x){ return Math.round(x).toLocaleString('ru-RU'); }
     function upd(){
       var n=Math.max(1,parseInt(g('n'),10)||1), c=Math.max(1,parseInt(g('c'),10)||1), pps=+g('pps'), dup=g('dup')==='1', sh=sheets(n,c,pps,dup);
-      w.querySelector('[data-o="sheets"]').textContent='纸张数： '+sh+' · sahifa yuzasi: '+(c*Math.ceil(n/pps));
+      w.querySelector('[data-o="sheets"]').textContent='纸张数： '+sh+' · 页面面积： '+(c*Math.ceil(n/pps));
       var cp=+g('cp')||0, y=Math.max(1,+g('y')||1), pp=+g('pp')||0;
       if(!cp&&!pp){ w.querySelector('[data-o="cost"]').textContent='请输入价格'; return; }
       var t=cp/y, s=pp/500, tot=c*Math.ceil(n/pps)*t+sh*s;
-      w.querySelector('[data-o="cost"]').textContent='1 sahifa toneri: '+t.toFixed(1)+' 苏姆 · 1张： '+s.toFixed(1)+' 苏姆 · 合计： '+fm(tot)+' 苏姆';
+      w.querySelector('[data-o="cost"]').textContent='单页碳粉用量： '+t.toFixed(1)+' 苏姆 · 1张： '+s.toFixed(1)+' 苏姆 · 合计： '+fm(tot)+' 苏姆';
     }
     w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
     var A=[sheets(50,3,1,true),sheets(37,2,2,true),sheets(120,1,4,false)];
@@ -956,7 +956,7 @@ Running  Spooler   Print Spooler</pre></div>
   [{"t":"队列标题","task":"<p>队列窗口标题写着：<b>“Ofis MFP — Use Printer Offline”</b>。打印机已开机并在网络中。</p>","predict":{"q":"文档能打出来吗？","o":["是的，立即","不会——脱机模式下的文档不会发送到打印机","仅第一个","仅黑白"],"a":1},"result":"不会出现","why":"如果勾选了“Use printer offline”，Windows 会把文档留在队列中。","more":"队列窗口 → Printer 菜单 → 取消勾选。"},
    {"t":"错误与“继续”","task":"<p>文档处于“错误——卡纸”状态。学生取出了卡住的纸，正在队列中为该文档寻找“继续”。</p>","predict":{"q":"最正确的做法是什么？","o":["对文档执行“重新启动”（Restart）","再发送一次文档","关闭电脑","卸载驱动"],"a":0},"result":"重新启动","why":"Restart 会从头打印文档，队列继续前进。重新发送则会在队列末尾再加一份，第一份仍停留在错误状态。","more":"有些打印机取出纸后会自己继续——但可能留下一页没打完。"},
    {"t":"IP变了","task":"<p>打印机是通过TCP/IP端口192.168.1.50添加的。路由器重启后，打印机获得了新地址192.168.1.73。</p>","predict":{"q":"Windows 中会发生什么？","o":["什么都不会改变","打印机显示为 offline，文档留在队列中","打印机会自己找到新地址","计算机的 IP 会改变"],"a":1},"result":"打印机脱机","why":"TCP/IP 端口访问的是旧地址。没有回应——打印机就是“offline”。","more":"解决办法：给打印机设静态IP，或在路由器上做DHCP地址保留；或把端口改成新IP（打印机属性 → 端口）。"},
-   {"t":"每张纸打印 4 页","task":"<p>30 张幻灯片，每张纸 4 页，双面，1 份。</p>","predict":{"q":"需要多少张纸？","o":["4","8","15","30"],"a":0},"result":"4 张纸","why":"⌈30 ÷ 4⌉ = 8 tomon; ikki tomonlama ⌈8 ÷ 2⌉ = 4 varaq.","more":"文字会变得很小——2 页或 4 页适合幻灯片，不适合文本。"}]
+   {"t":"每张纸打印 4 页","task":"<p>30 张幻灯片，每张纸 4 页，双面，1 份。</p>","predict":{"q":"需要多少张纸？","o":["4","8","15","30"],"a":0},"result":"4 张纸","why":"⌈30 ÷ 4⌉ = 8 面；双面打印 ⌈8 ÷ 2⌉ = 4 张。","more":"文字会变得很小——2 页或 4 页适合幻灯片，不适合文本。"}]
   </script></div>
 
   <h3>报告格式</h3>
@@ -978,7 +978,7 @@ Running  Spooler   Print Spooler</pre></div>
   <p class="lead-p">7 道题，由易到难，全部自动检查。队列模拟器（4 个场景）和计算器中的 3 个问题也计入成绩。</p>
 
   <div class="w-match" data-title="1. 打印机类型和使用场所" data-desc="为每项任务匹配最合适的打印机类型。"><script type="application/json">
-  [["商店收银台的小票","Termik printer"],["一次打出银行单据的三联","Matritsali printer"],["教务办公室每天几百页文本","激光打印机 / MFP"],["在家打印彩色照片","Purkagichli printer"],["扫描、复印并打印文档","MFP"],["快递包裹的标签","热敏标签打印机"]]
+  [["商店收银台的小票","热敏打印机"],["一次打出银行单据的三联","针式打印机"],["教务办公室每天几百页文本","激光打印机 / MFP"],["在家打印彩色照片","喷墨打印机"],["扫描、复印并打印文档","MFP"],["快递包裹的标签","热敏标签打印机"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 在哪里操作？" data-desc="选择 Windows 10/11 中的正确路径。"><script type="application/json">
@@ -997,7 +997,7 @@ pps = int(input())
 tomon = int(input())
 # maslahat: butunga yuqoriga yaxlitlash — (a + b - 1) // b
   </script>
-  <script type="application/json" class="testlar">[{"in":"50\n3\n1\n2","out":"Varaq: 75"},{"in":"37\n2\n2\n2","out":"Varaq: 20"},{"in":"120\n1\n4\n1","out":"Varaq: 30"},{"in":"7\n10\n1\n2","out":"Varaq: 40","nom":"toq sahifa, ikki tomonlama"},{"in":"1\n25\n1\n1","out":"Varaq: 25"},{"in":"30\n1\n4\n2","out":"Varaq: 4"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50\n3\n1\n2","out":"Varaq: 75"},{"in":"37\n2\n2\n2","out":"Varaq: 20"},{"in":"120\n1\n4\n1","out":"Varaq: 30"},{"in":"7\n10\n1\n2","out":"Varaq: 40","nom":"奇数页，双面打印"},{"in":"1\n25\n1\n1","out":"Varaq: 25"},{"in":"30\n1\n4\n2","out":"Varaq: 4"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 c = int(input())
@@ -1014,7 +1014,7 @@ resurs = int(input())
 kunlik = int(input())
 kun_hafta = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1600\n60\n5","out":"Kun: 26\nHafta: 5"},{"in":"3000\n100\n6","out":"Kun: 30\nHafta: 5"},{"in":"1000\n150\n5","out":"Kun: 6\nHafta: 1"},{"in":"700\n200\n5","out":"Kun: 3\nHafta: 0","nom":"bir haftaga ham yetmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1600\n60\n5","out":"Kun: 26\nHafta: 5"},{"in":"3000\n100\n6","out":"Kun: 30\nHafta: 5"},{"in":"1000\n150\n5","out":"Kun: 6\nHafta: 1"},{"in":"700\n200\n5","out":"Kun: 3\nHafta: 0","nom":"连一周都不够"}]</script>
   <script type="text/plain" class="yechim">
 resurs = int(input())
 kunlik = int(input())
@@ -1030,7 +1030,7 @@ print(f"Hafta: {kun // kun_hafta}")
 
   <div class="w-trials" data-title="6. 根据症状诊断" data-desc="在每种情况下预测原因。"><script type="application/json">
   [{"t":"页面上有条纹","task":"<p>激光打印机在每一页的同一位置都留下一条垂直的灰色条纹。</p>","predict":{"q":"最可能的原因？","o":["感光鼓（drum）或墨盒有缺陷/污染","驱动程序过旧","Wi-Fi 信号弱","纸太白"],"a":0},"result":"感光鼓或墨盒","why":"页面上重复出现的缺陷是机械部件（感光鼓、辊）的标志。软件问题不会产生这样一模一样的条纹。","more":"保养和清洁见实验课 19。"},
-   {"t":"出现乱码","task":"<p>新安装的打印机没有打印文档，而是打出许多页看不懂的字符。</p>","predict":{"q":"Sabab?","o":["选错了驱动程序（别的型号或语言）","碳粉用尽","纸张受潮","显示器分辨率低"],"a":0},"result":"驱动程序不匹配","why":"打印机看不懂收到的命令，把它们当作文本打了出来。","more":"请安装厂商专为该型号提供的驱动程序。"},
+   {"t":"出现乱码","task":"<p>新安装的打印机没有打印文档，而是打出许多页看不懂的字符。</p>","predict":{"q":"原因是什么？","o":["选错了驱动程序（别的型号或语言）","碳粉用尽","纸张受潮","显示器分辨率低"],"a":0},"result":"驱动程序不匹配","why":"打印机看不懂收到的命令，把它们当作文本打了出来。","more":"请安装厂商专为该型号提供的驱动程序。"},
    {"t":"不是彩色","task":"<p>喷墨打印机打印的彩色图片只有偏红蓝的色调，没有黄色。</p>","predict":{"q":"你会检查什么？","o":["黄色墨水的余量和清洗喷嘴","Print Spooler","IP 地址","双面模式"],"a":0},"result":"黄色墨盒/喷嘴","why":"缺少某一种颜色，说明这种颜色的墨水用完了，或者它的喷嘴干了。","more":"打印机服务菜单中的“检查喷嘴”页会显示缺少哪种颜色。"}]
   </script></div>
 
@@ -1116,7 +1116,7 @@ print(f"Hafta: {kun // kun_hafta}")
   [{"q":"队列窗口标题写着“Paused”。该怎么办？","o":["在打印机菜单中取消勾选“Pause printing”","卸载驱动","重装计算机","更换纸张"],"a":0,"e":"整台打印机都被暂停了——文档在队列中等待。"},
    {"q":"Windows 测试页打印出来了。这能确认什么？","o":["驱动程序、端口和连接工作正常","墨盒是满的","彩色打印机","Spooler已关闭"],"a":0,"e":"测试页检查的是整条路径——从 Windows 到打印机。"},
    {"q":"如果 Print Spooler 停止了会怎样？","o":["任何程序都无法打印","只是不能彩色打印","打印机运行更快","只有 PDF 打印机能用"],"a":0,"e":"所有打印机（包括虚拟的）都通过 Spooler 工作。"},
-   {"q":"25 页的文档，4 份，双面，每张纸 1 页。需要多少张纸？","o":["52","50","100","26"],"a":0,"e":"⌈25 ÷ 2⌉ = 13 varaq × 4 = 52."},
+   {"q":"25 页的文档，4 份，双面，每张纸 1 页。需要多少张纸？","o":["52","50","100","26"],"a":0,"e":"⌈25 ÷ 2⌉ = 13 张 × 4 = 52。"},
    {"q":"墨盒价格 K 苏姆，寿命 R 页。一页的碳粉成本怎么计算？","o":["K ÷ R","K × R","R ÷ K","K − R"],"a":0,"e":"用墨盒价格除以它能打印的页数，再加上一张纸的价格。"}]
   </script></div>
 </section>
@@ -1370,7 +1370,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

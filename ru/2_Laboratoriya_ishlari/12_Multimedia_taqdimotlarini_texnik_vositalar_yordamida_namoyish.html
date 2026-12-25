@@ -782,7 +782,7 @@ code{color:var(--accent)}
       <button class="btn sm a12-act" type="button">Активировать (клавиатура)</button>
       <button class="btn sm" type="button" data-k="F5">F5</button><button class="btn sm" type="button" data-k="ShiftF5">Shift+F5</button>
       <button class="btn sm" type="button" data-k="ArrowLeft">◀</button><button class="btn sm" type="button" data-k="ArrowRight">▶</button>
-      <button class="btn sm" type="button" data-k="b">Б . В</button><button class="btn sm" type="button" data-k="w">W (показать)</button>
+      <button class="btn sm" type="button" data-k="b">B</button><button class="btn sm" type="button" data-k="w">W</button>
       <input class="inp a12-go" inputmode="numeric" style="width:70px" placeholder="№" aria-label="номер слайда"><button class="btn sm" type="button" data-k="Go">Enter</button>
       <button class="btn sm" type="button" data-k="Escape">Esc</button>
     </div>
@@ -794,7 +794,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-pv'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var SL=[['Современные технические средства','Лабораторная работа 12'],['План','подключение · файл · время'],['Presenter View','два экрана, две задачи'],['Клавиатура','F5, B, raqam+Enter'],['Видео и звук','Звук по HDMI, сжатие'],['Шрифты','размещение в файле'],['Резерв','PDF, флешка, облако'],['Repetitsiya','управление временем'],['Вопросы','спасибо!']];
+    var SL=[['Современные технические средства','Лабораторная работа 12'],['План','подключение · файл · время'],['Presenter View','два экрана, две задачи'],['Клавиатура','F5, B, число+Enter'],['Видео и звук','Звук по HDMI, сжатие'],['Шрифты','размещение в файле'],['Резерв','PDF, флешка, облако'],['Repetitsiya','управление временем'],['Вопросы','спасибо!']];
     var NT=['Поздоровайтесь и назовите тему одним предложением.','3 части: экраны, файл, время.','Win+P → Расширить. Заметки только у меня.','Номер + Enter — самая быстрая навигация.','Звук пусть идёт на проектор по HDMI.','Embed fonts — безопасно на другом компьютере.','PDF — план B.','План времени на каждый слайд.','На время вопросов затемните экран клавишей B.'];
     var M=[['Начните презентацию с начала (F5)',function(e,s){ return e==='start1'; }],
       ['Перейдите вперёд до 3-го слайда (→, N, Space или PgDn)',function(e,s){ return s.show&&s.i===2; }],
@@ -872,7 +872,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-rh'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var P=[[8,'Введение','Представьтесь и назовите тему.'],[15,'Muammo','Почему презентации срываются по техническим причинам?'],[12,'Ekranlar','Расширение и Presenter View.'],[15,'Fayl','Запас: видео, шрифты и PDF.'],[15,'Время','Репетиция и таймер.'],[10,'Итоги','Три правила и благодарность.']];
+    var P=[[8,'Введение','Представьтесь и назовите тему.'],[15,'Muammo','Почему презентации срываются по техническим причинам?'],[12,'Ekranlar','Расширение и Presenter View.'],[15,'Файл','Запас: видео, шрифты и PDF.'],[15,'Время','Репетиция и таймер.'],[10,'Итоги','Три правила и благодарность.']];
     var mode='n', i=-1, t0=0, ts=[], iv=null;
     function fmt(s){ return s.toFixed(1); }
     function show(){ if(i<0||i>=P.length) return; q('.a12-tt').textContent=(i+1)+'. '+P[i][1]+' — план: '+P[i][0]+' s'; q('.a12-ds').textContent=P[i][2]; }
@@ -883,10 +883,10 @@ code{color:var(--accent)}
       P.forEach(function(p,k){ var d=ts[k]-p[0], ok=Math.abs(d)<=tol; if(ok) got++; tot+=ts[k]; plan+=p[0]; h+='<tr><td>'+(k+1)+'. '+p[1]+'</td><td>'+p[0]+'</td><td>'+fmt(ts[k])+'</td><td>'+(d>0?'+':'')+fmt(d)+'</td><td class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</td></tr>'; });
       var tOk=mode==='b'?Math.abs(tot-plan)<=plan*0.03:Math.abs(tot-plan)<=plan*0.10; if(tOk) got++;
       h+='<tr><td><b>Jami</b></td><td><b>'+plan+'</b></td><td><b>'+fmt(tot)+'</b></td><td>'+(tot-plan>0?'+':'')+fmt(tot-plan)+'</td><td class="'+(tOk?'ok':'no')+'">'+(tOk?'✓':'✗')+'</td></tr></tbody></table></div>';
-      h+='<p style="font-weight:600">Natija: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' — босс побеждён! Вы чувствуете время как часы.':' — отлично! Попробуйте режим «Босс».'):' — на красных слайдах подгоните темп под план и попробуйте снова.')+'</p>';
+      h+='<p style="font-weight:600">Результат: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' — босс побеждён! Вы чувствуете время как часы.':' — отлично! Попробуйте режим «Босс».'):' — на красных слайдах подгоните темп под план и попробуйте снова.')+'</p>';
       q('.a12-out').innerHTML=h; q('.a12-tt').textContent='Окончено'; q('.a12-ds').textContent='Проанализируйте таблицу.';
       w.querySelector('.w-score').textContent=got+' / '+(P.length+1);
-      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Boss: repetitsiya':'Таймер репетиции'); }
+      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Босс: репетиция':'Таймер репетиции'); }
     q('.a12-go').addEventListener('click',function(){ reset(); i=0; t0=Date.now(); this.disabled=true; q('.a12-nx').disabled=false; show(); iv=setInterval(tick,100); });
     q('.a12-nx').addEventListener('click',function(){ ts.push((Date.now()-t0)/1000); i++; if(i>=P.length) return finish(); t0=Date.now(); show(); });
     q('.a12-st').addEventListener('click',reset);
@@ -944,7 +944,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="5. Пути в PowerPoint" data-desc="4 вопроса."><script type="application/json">
   [{"q":"Где находится сжатие мультимедиа?","o":["Файл → Сведения → Сжатие мультимедиа","Вставка → Фигуры","Вид → Линейка","Дизайн → Темы"],"a":0,"e":"File → Info → Compress Media."},
    {"q":"Какая команда записывает время каждого слайда?","o":["Слайд-шоу → Настройка времени (Rehearse Timings)","Рецензирование → Орфография","Анимация → Область","Файл → Печать"],"a":0,"e":"Rehearse Timings сохраняет, сколько вы задержались на каждом слайде."},
-   {"q":"Где выбирается монитор для слайд-шоу?","o":["Слайд-шоу → Мониторы → Монитор","Fayl → Hisob","Вставка → Видео","Дизайн → Размер слайда"],"a":0,"e":"Список Monitor в группе Slide Show → Monitors."},
+   {"q":"Где выбирается монитор для слайд-шоу?","o":["Слайд-шоу → Мониторы → Монитор","Файл → Учётная запись","Вставка → Видео","Дизайн → Размер слайда"],"a":0,"e":"Список Monitor в группе Slide Show → Monitors."},
    {"q":"Как создать запасную копию в PDF?","o":["Файл → Экспорт → Создать PDF/XPS","Вставка → Объект","Вид → Образец слайдов","Слайд-шоу → Запись"],"a":0,"e":"File → Export → Create PDF/XPS."}]
   </script></div>
 
@@ -1255,7 +1255,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

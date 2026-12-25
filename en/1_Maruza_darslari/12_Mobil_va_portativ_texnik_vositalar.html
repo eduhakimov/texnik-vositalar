@@ -735,8 +735,8 @@ code{color:var(--accent)}
     var w=document.getElementById('m12-cmp'); if(!w) return;
     var P={
       sm:{n:'Smartphone',scr:6.7,kg:0.2,wh:19,ram:8,sto:256,cpu:3},
-      pl:{n:'Planshet',scr:11,kg:0.5,wh:30,ram:8,sto:128,cpu:3},
-      nb:{n:'Ultrabuk',scr:14,kg:1.3,wh:55,ram:16,sto:512,cpu:4},
+      pl:{n:'Tablet',scr:11,kg:0.5,wh:30,ram:8,sto:128,cpu:3},
+      nb:{n:'Ultrabook',scr:14,kg:1.3,wh:55,ram:16,sto:512,cpu:4},
       wk:{n:'Powerful laptop',scr:16,kg:2.3,wh:80,ram:32,sto:1024,cpu:5},
       sw:{n:'Smartwatch',scr:1.8,kg:0.04,wh:1.2,ram:2,sto:32,cpu:1}
     };
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       w.querySelector('.m12-bars').innerHTML='<div class="m12-row"><span></span><b style="color:#A78BFA">A: '+st[0].n+'</b><b style="color:#FB923C">B: '+st[1].n+'</b></div>'+h;
       var pa=Math.round(ta/tw*100), pb=Math.round(tb/tw*100), r=w.querySelector('.m12-res');
       var win=pa===pb?'Both are equal — an extra criterion (price, ecosystem, warranty) decides.':(pa>pb?'<b>A</b> ('+st[0].n+') is better suited to this task.':'<b>B</b> ('+st[1].n+') is better suited to this task.');
-      r.innerHTML=':ik-kubok: Vaznli baho: A — <b>'+pa+'</b>, B — <b>'+pb+'</b> (out of 100). '+win+'<br><small style="color:var(--muted)">The criteria weights (×) change with the profile: compactness and battery matter for a courier, performance and storage for an editor.</small>';
+      r.innerHTML=':ik-kubok: Weighted score: A — <b>'+pa+'</b>, B — <b>'+pb+'</b> (out of 100). '+win+'<br><small style="color:var(--muted)">The criteria weights (×) change with the profile: compactness and battery matter for a courier, performance and storage for an editor.</small>';
     }
     build(0); build(1);
     w.querySelector('.m12-pr').addEventListener('change',upd);
@@ -1031,15 +1031,15 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 12"><script type="application/json">
   [{"q":"What is an SoC?","o":["A single chip that holds the processor, graphics, AI block and other systems","Battery type","Screen panel","Mobile operator standard"],"a":0,"e":"System on a Chip — a system on a single die."},
-   {"q":"Which unit is used to correctly compare the energy of batteries with different voltages?","o":["Wh (vatt-soat)","mAh","V","Gs"],"a":0,"e":"mAh is only the amount of charge, while Wh is energy."},
+   {"q":"Which unit is used to correctly compare the energy of batteries with different voltages?","o":["Wh (watt-hour)","mAh","V","Gs"],"a":0,"e":"mAh is only the amount of charge, while Wh is energy."},
    {"q":"Roughly how much energy does a 4000 mAh, 3.8 V battery hold?","o":["15,2 Wh","4000 Wh","1,05 Wh","38 Wh"],"a":0,"e":"4000 × 3,8 / 1000 = 15,2 Wh."},
-   {"q":"If a device with a 20 Wh battery draws 2 W on average, roughly how many hours will it run?","o":["10 soat","40 soat","2 hours","22 soat"],"a":0,"e":"20 / 2 = 10 soat."},
-   {"q":"Which type of RAM uses little power in mobile devices?","o":["LPDDR","HDD","UFS","SD karta"],"a":0,"e":"Low Power DDR. UFS is storage."},
+   {"q":"If a device with a 20 Wh battery draws 2 W on average, roughly how many hours will it run?","o":["10 hours","40 hours","2 hours","22 hours"],"a":0,"e":"20 / 2 = 10 hours."},
+   {"q":"Which type of RAM uses little power in mobile devices?","o":["LPDDR","HDD","UFS","SD card"],"a":0,"e":"Low Power DDR. UFS is storage."},
    {"q":"Which technology provides contactless payment over a few centimeters?","o":["NFC","5G","Wi-Fi","GNSS"],"a":0,"e":"Near Field Communication."},
    {"q":"Which standard lets a device and charger negotiate voltage and power over USB-C?","o":["USB Power Delivery","Bluetooth LE","Miracast","eSIM"],"a":0,"e":"USB PD."},
    {"q":"What is a company's system for centralized management of mobile devices called?","o":["MDM","BYOD","OTG","ISP"],"a":0,"e":"BYOD means an employee uses their own device for work; MDM is the management system."},
    {"q":"Which criteria carry the greatest weight when choosing a device for a courier?","o":["Compactness and battery life","Performance and storage","Screen diagonal and graphics","Keyboard quality"],"a":0,"e":"They work outdoors, on the move, all day."},
-   {"q":"Which factor harms a Li-ion battery the most?","o":["High temperature and long periods of full discharge","Leaving Wi-Fi on","Dark mode","Bluetooth naushnik"],"a":0,"e":"Heat and deep discharge cause capacity to fall quickly."}]
+   {"q":"Which factor harms a Li-ion battery the most?","o":["High temperature and long periods of full discharge","Leaving Wi-Fi on","Dark mode","Bluetooth headset"],"a":0,"e":"Heat and deep discharge cause capacity to fall quickly."}]
   </script></div>
 </section>
 
@@ -1069,7 +1069,7 @@ code{color:var(--accent)}
     <li>Compile a list of the peripherals and accessories needed for the chosen device and write 5 security recommendations.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Uzum Market courier","Mobile journalist (report for a news site)","School teacher (presentations and online grading)","Videomontajchi-frilanser","Agronomist (field monitoring)","Ambulance paramedic","Pharmacy chain warehouse worker (barcode)","Tour guide (audio, map, photo)","Real estate agent (photos, contract, client meeting)","Student programmer (writing code, online classes)","Market entrepreneur (QR payment, accounting)","Wedding and event photographer"]
+  ["Uzum Market courier","Mobile journalist (report for a news site)","School teacher (presentations and online grading)","Freelance video editor","Agronomist (field monitoring)","Ambulance paramedic","Pharmacy chain warehouse worker (barcode)","Tour guide (audio, map, photo)","Real estate agent (photos, contract, client meeting)","Student programmer (writing code, online classes)","Market entrepreneur (QR payment, accounting)","Wedding and event photographer"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1290,7 +1290,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

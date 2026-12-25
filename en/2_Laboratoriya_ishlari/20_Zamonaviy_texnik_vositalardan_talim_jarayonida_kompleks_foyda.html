@@ -852,7 +852,7 @@ code{color:var(--accent)}
       var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
       document.getElementById('a20-out').innerHTML=r.map(function(x){return '<div class="a20-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
       var s=document.getElementById('a20-sc'), perfect=!bad&&!warn;
-      s.innerHTML=perfect?':ik-kubok: All items are green — the setup for this room is ready!':'Red: '+bad+', yellow: '+warn+'. Tanlovni yaxshilang.';
+      s.innerHTML=perfect?':ik-kubok: All items are green — the setup for this room is ready!':'Red: '+bad+', yellow: '+warn+'. Improve your choice.';
       s.style.color=perfect?'var(--ok)':(bad?'var(--bad)':'var(--warn)');
       if(perfect){ var k=n.d<=7?'s':(n.d<=12?'m':'l'); won[k]=1; W.querySelectorAll('#a20-rooms span').forEach(function(sp){ sp.classList.toggle('on',!!won[sp.dataset.k]); }); }
       return perfect;
@@ -861,7 +861,7 @@ code{color:var(--accent)}
     document.getElementById('a20-tz').addEventListener('click',function(){
       check(); var n=need(), sel=function(id){ var e=document.getElementById('a20-'+id); return e.options[e.selectedIndex].text; };
       var t='<div class="table-wrap" style="margin-top:10px"><div class="cap">Specification sheet (copy it into your report)</div><table><tbody>'+
-        [['Room','farthest row '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Kontent / gibrid',sel('c')+'; gibrid: '+sel('h')],['The required image','height ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['Sound',sel('mic')+'; '+sel('spk')],['Camera',sel('cam')+'; hujjat kamerasi: '+sel('doc')],['Connection',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+        [['Room','farthest row '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Content / hybrid',sel('c')+'; gibrid: '+sel('h')],['The required image','height ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['Sound',sel('mic')+'; '+sel('spk')],['Camera',sel('cam')+'; document camera: '+sel('doc')],['Connection',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
       document.getElementById('a20-out').insertAdjacentHTML('beforeend',t);
     });
     plan();
@@ -870,7 +870,7 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Duplicate and Presenter View","task":"<p>The teacher chose <b>Duplicate</b> mode in Win+P and pressed F5 with Presenter View enabled in PowerPoint.</p>","predict":{"q":"What will the room see?","o":["Only the slides","Presenter View with notes and next slide","Black screen","Ish stolini"],"a":1},"result":"The room sees Presenter View too — your notes.","why":"In Duplicate mode both screens show the same picture.","more":"For Presenter View: Win+P → Extend."},
+  [{"t":"Duplicate and Presenter View","task":"<p>The teacher chose <b>Duplicate</b> mode in Win+P and pressed F5 with Presenter View enabled in PowerPoint.</p>","predict":{"q":"What will the room see?","o":["Only the slides","Presenter View with notes and next slide","Black screen","The desktop"],"a":1},"result":"The room sees Presenter View too — your notes.","why":"In Duplicate mode both screens show the same picture.","more":"For Presenter View: Win+P → Extend."},
    {"t":"Where is the video sound?","task":"<p>The laptop is connected to the projector by HDMI, and separate powered speakers in the room are connected to the laptop via 3.5 mm. A slide with video is played.</p>","predict":{"q":"Where might the sound come from?","o":["Always from the speakers","From the output device Windows has selected — often HDMI (projector speaker)","Nowhere","From both at once"],"a":1},"result":"The sound is barely audible from the projector’s tiny speaker.","why":"When HDMI is connected, Windows may make it the default output.","more":"Sound icon → switch the output device to the speakers and test before class."},
    {"t":"The panel looks small","task":"<p>A 75″ interactive panel was installed in a 12 m long auditorium. The main content is formulas.</p>","predict":{"q":"The result for students in the back rows?","o":["Perfectly readable","Formulas and small text are unreadable","Only the color changes","No sound is heard"],"a":1},"result":"The back rows cannot read the formulas.","why":"The 6× rule: 12 m / 6 = a 2 m image height is needed (bigger than ~160″). A 75″ panel is ~0.93 m high.","more":"Solution: a projector + big screen, or extra displays in the middle of the room."},
    {"t":"The document camera “disappeared”","task":"<p>The screen is being shared in Zoom. The teacher connected a document camera to the laptop, opened it in the Windows “Camera” app and showed it on the projector screen.</p>","predict":{"q":"Will the online students see the document camera?","o":["Yes, automatically","Only if it is in the shared window or screen, or “Content from 2nd Camera” is chosen in Zoom","Never","Only from a phone"],"a":1},"result":"If Zoom is sharing only the PowerPoint window, they will not see it.","why":"Online participants see only what is shared.","more":"Zoom: Share → Advanced → Content from 2nd Camera, or switch the shared source."}]
@@ -1218,7 +1218,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

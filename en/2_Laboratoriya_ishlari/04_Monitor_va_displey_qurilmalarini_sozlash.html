@@ -779,7 +779,7 @@ code{color:var(--accent)}
         req:{mode:'dup',res:'1024x768',scale:'100'}},
       {nom:'3. Vertical monitor',task:'<b>Customer:</b> a developer has attached an extra 24″ FHD monitor (1920×1080, 75 Hz) to a laptop and rotated it 90° on its stand. Requirements: <b>different</b> windows on the laptop screen and the monitor, the monitor vertical, maximum refresh rate, native resolution.',nat:'1920x1080',res:['1920x1080','1680x1050','1280x1024','1024x768'],hz:[50,60,75],d:24,
         req:{mode:'ext',or:'p',hz:'75',res:'1920x1080'}},
-      {nom:'4. Kechki ish',task:'<b>Customer:</b> a 14″ laptop, native 2880×1800, 90 Hz. They write documents at night. Requirements: native resolution, a workspace of <b>1440×900</b> «logical pixels» (so text reads as on an FHD screen), maximum refresh rate, reduced blue light.',nat:'2880x1800',res:['2880x1800','1920x1200','1680x1050','1440x900'],hz:[60,90],d:14,
+      {nom:'4. Evening work',task:'<b>Customer:</b> a 14″ laptop, native 2880×1800, 90 Hz. They write documents at night. Requirements: native resolution, a workspace of <b>1440×900</b> «logical pixels» (so text reads as on an FHD screen), maximum refresh rate, reduced blue light.',nat:'2880x1800',res:['2880x1800','1920x1200','1680x1050','1440x900'],hz:[60,90],d:14,
         req:{res:'2880x1800',scale:'200',hz:'90',night:true}}
     ];
     var cur=0, done=[false,false,false,false], st=S.map(function(s){ return {mode:'pc',scale:'100',res:s.res[1],or:'l',hz:String(s.hz[0]),night:false}; });
@@ -925,10 +925,10 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-quiz" data-title="2. Which Win+P mode?" data-desc="Choose the mode that fits the situation."><script type="application/json">
-  [{"q":"The speaker wants to see the slide on the projector and the notes on the laptop.","o":["Extension","Takrorlash","PC screen only","Second screen only"],"a":0,"e":"Different content on different screens — Extend."},
-   {"q":"At a shop checkout the customer and the cashier must both see the same receipt.","o":["Takrorlash","Extension","Second screen only","PC screen only"],"a":0,"e":"The same picture on both screens — Duplicate."},
-   {"q":"Working on a large monitor with the laptop lid closed (the laptop screen is not needed).","o":["Second screen only","Takrorlash","Extension","PC screen only"],"a":0,"e":"Second screen only — the picture is only on the external monitor."},
-   {"q":"Unplug the projector and go back to working on the laptop alone.","o":["PC screen only","Takrorlash","Extension","Second screen only"],"a":0,"e":"PC screen only."}]
+  [{"q":"The speaker wants to see the slide on the projector and the notes on the laptop.","o":["Extension","Duplicate","PC screen only","Second screen only"],"a":0,"e":"Different content on different screens — Extend."},
+   {"q":"At a shop checkout the customer and the cashier must both see the same receipt.","o":["Duplicate","Extension","Second screen only","PC screen only"],"a":0,"e":"The same picture on both screens — Duplicate."},
+   {"q":"Working on a large monitor with the laptop lid closed (the laptop screen is not needed).","o":["Second screen only","Duplicate","Extension","PC screen only"],"a":0,"e":"Second screen only — the picture is only on the external monitor."},
+   {"q":"Unplug the projector and go back to working on the laptop alone.","o":["PC screen only","Duplicate","Extension","Second screen only"],"a":0,"e":"PC screen only."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Workspace and aspect ratio" data-desc="Three lines: horizontal pixels, vertical pixels, scale percentage (an integer). Print two lines: «Ish maydoni: W×H» (each is pixels × 100 ÷ scale, integer division //) and «Nisbat: a:b» (reduced by the GCD; use math.gcd). The multiplication sign is «×». (The words «Ish maydoni» and «Nisbat» are printed in Uzbek exactly as written; gloss: workspace, ratio.)" data-stdin="2560\n1440\n125">
@@ -956,7 +956,7 @@ print(f"Nisbat: {w // g}:{h // g}")
   <div class="w-quiz" data-title="5. Windows paths" data-desc="Where is the setting you need?"><script type="application/json">
   [{"q":"Where do you choose the refresh rate in Windows 11?","o":["System → Display → Advanced display","System → Sound","Personalization → Background","Bluetooth & devices → Mouse"],"a":0,"e":"The «Choose a refresh rate» list."},
    {"q":"How do you tell which of several monitors is «1»?","o":["The «Identify» button in the Display window","Win+L","Task Manager","File manager"],"a":0,"e":"A large number appears on each screen."},
-   {"q":"How do you open the ClearType text tuner?","o":["Win+R → cttune","Win+R → dccw","Win+R → devmgmt.msc","Win+R → msinfo32"],"a":0,"e":"cttune — ClearType Text Tuner; dccw — rang kalibrlash."},
+   {"q":"How do you open the ClearType text tuner?","o":["Win+R → cttune","Win+R → dccw","Win+R → devmgmt.msc","Win+R → msinfo32"],"a":0,"e":"cttune is ClearType Text Tuner; dccw is colour calibration."},
    {"q":"A second monitor is connected, but Windows does not see it. Which button in the Display window?","o":["Detect","Identify","Night light","HDR"],"a":0,"e":"Detect searches again for connected displays. Identify shows the numbers."},
    {"q":"Make the screen colour automatically warmer for evening work?","o":["Display → Night light → schedule","Set the scale to 200%","Lower the resolution","Set the orientation to Portrait"],"a":0,"e":"The Night light schedule switches on by the clock or at sunset."}]
   </script></div>
@@ -1029,7 +1029,7 @@ print(f"Nisbat: {w // g}:{h // g}")
     <li>A dead pixel shows on a light background, a stuck pixel on a black background.</li>
   </ol></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The text is small on a 27″ QHD monitor. The right solution?","o":["Keep the resolution at 2560×1440, scale 125%","Ruxsat 1920×1080","Ruxsat 1280×720","Change the orientation"],"a":0,"e":"Native resolution keeps it sharp, scale enlarges the elements."},
+  [{"q":"The text is small on a 27″ QHD monitor. The right solution?","o":["Keep the resolution at 2560×1440, scale 125%","Resolution 1920×1080","Resolution 1280×720","Change the orientation"],"a":0,"e":"Native resolution keeps it sharp, scale enlarges the elements."},
    {"q":"The monitor is 165 Hz, but the list tops out at 60 Hz. What do you check first?","o":["The cable and port type, then the graphics card driver","Night light","The sound settings","The mouse DPI"],"a":0,"e":"Refresh rate is a three-way agreement: monitor, cable/port, graphics card."},
    {"q":"Which technology has no backlight?","o":["OLED","IPS","VA","QLED"],"a":0,"e":"An OLED pixel emits its own light; the others are LCD + backlight."},
    {"q":"A 3840×2160 screen, scale 200%. The workspace?","o":["1920×1080","3840×2160","2560×1440","7680×4320"],"a":0,"e":"3840 ÷ 2 = 1920; 2160 ÷ 2 = 1080."},
@@ -1286,7 +1286,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

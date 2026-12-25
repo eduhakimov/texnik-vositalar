@@ -743,7 +743,7 @@ code{color:var(--accent)}
       <div class="ctrl"><label>高度 <output class="a10-vo">15%</output></label><input type="range" class="a10-v" min="1" max="60" value="15" aria-label="高度"></div>
       <div class="ctrl"><label>词频</label><select class="inp a10-f"><option value="250">250 Hz（低音）</option><option value="440" selected>440 Hz（标准音 A）</option><option value="1000">1000 Hz（测量音）</option><option value="8000">8000 Hz（高音）</option></select></div>
     </div>
-    <div class="a10-hd"><span class="a10-L">标签：</span><span class="a10-R">时间：</span></div>
+    <div class="a10-hd"><span class="a10-L">L</span><span class="a10-R">R</span></div>
     <div class="a10-big">
       <button class="btn sm a10-pl" type="button" data-p="-1">◀ 仅左声道</button>
       <button class="btn sm a10-pl" type="button" data-p="0">两个声道</button>
@@ -776,7 +776,7 @@ code{color:var(--accent)}
     w.querySelectorAll('.a10-pl').forEach(function(b){ b.addEventListener('click',function(){ play(+b.dataset.p); st.textContent=b.dataset.p==='0'?'双声道：声音应听起来在“头部正中”。':(b.dataset.p==='-1'?'仅左声道：只有左耳有声音。':'仅右声道：只有右耳有声音。'); }); });
     w.querySelector('.a10-stop').addEventListener('click',function(){ stop(); st.textContent='已停止。'; });
     function ans(on){ w.querySelectorAll('.a10-ans').forEach(function(b){ b.disabled=!on; }); }
-    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Natija: '+g+' / 6. '+(g===6?'声道连接正确。':(g<=1?'可能是耳机左右戴反了（L/R），或声道接反了！':'请再试一次，把音量稍微调大。'));
+    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='结果： '+g+' / 6. '+(g===6?'声道连接正确。':(g<=1?'可能是耳机左右戴反了（L/R），或声道接反了！':'请再试一次，把音量稍微调大。'));
         w.querySelector('.w-score').textContent=g+' / 6'; if(window.KG&&KG.setScore) KG.setScore('a10-lr',g,6,'左右声道测试'); tst=null; return; }
       tst.cur=Math.random()<.5?-1:1; tst.i++; st.textContent='Signal '+tst.i+' / 6——你从哪一侧听到的？'; play(tst.cur,700); lamp(null); ans(true); }
     w.querySelector('.a10-test').addEventListener('click',function(){ if(!AC) return; tst={i:0,ok:0,cur:0}; next(); });
@@ -829,13 +829,13 @@ code{color:var(--accent)}
     var DIST={10:-26,30:-32,100:-42}, NOISE=-70, sc='dars', CH=[];
     function mk(){ CH = sc==='dars' ? [
         {id:'mic',nm:'麦克风',sub:'nutq',mic:true,dist:100,boost:0,f:0,mute:false},
-        {id:'mus',nm:'Fon musiqasi',sub:'pleyer',src:-8,f:0,mute:false},
+        {id:'mus',nm:'背景音乐',sub:'pleyer',src:-8,f:0,mute:false},
         {id:'sys',nm:'系统声音',sub:'bildirishnomalar',src:-4,f:0,mute:false},
         {id:'mst',nm:'Master',sub:'公共输出',master:true,f:0}]
       : [
         {id:'m1',nm:'麦克风 1',sub:'boshlovchi',mic:true,dist:30,boost:0,f:0,mute:false},
         {id:'m2',nm:'麦克风 2',sub:'mehmon',mic:true,dist:100,boost:0,f:0,mute:false},
-        {id:'mus',nm:'Fon musiqasi',sub:'intro/fon',src:-6,f:0,mute:false},
+        {id:'mus',nm:'背景音乐',sub:'intro/fon',src:-6,f:0,mute:false},
         {id:'sys',nm:'系统声音',sub:'bildirishnomalar',src:-4,f:0,mute:false},
         {id:'mst',nm:'Master',sub:'公共输出',master:true,f:0}];
       var box=w.querySelector('.a10-chs'); box.innerHTML='';
@@ -855,7 +855,7 @@ code{color:var(--accent)}
     function fmt(v){ return v===-Infinity?'−∞':(v>0?'+':'')+v.toFixed(1); }
     function pos(db){ return Math.max(0,Math.min(100,(db+60)/60*100)); }
     function upd(){ CH.forEach(function(c){ var p=c.master?master():peak(c); c.el.querySelector('.a10-fv').textContent=(c.f>0?'+':'')+c.f+' dB'; c.el.querySelector('b').style.left=pos(p)+'%';
-        c.el.querySelector('.a10-pk').textContent='标称峰值： '+fmt(p)+' dBFS'+(p>0?'  KLIPPING!':'');
+        c.el.querySelector('.a10-pk').textContent='标称峰值： '+fmt(p)+' dBFS'+(p>0?'  削波！':'');
         c.el.querySelector('.a10-sn').textContent=c.mic?('SNR: '+(DIST[c.dist]-NOISE)+' dB · 噪声： '+fmt(NOISE+c.boost+c.f)+' dBFS'):''; c.nom=p; });
       crit(false); }
     function get(id){ for(var i=0;i<CH.length;i++) if(CH[i].id===id) return CH[i]; }
@@ -903,7 +903,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="在自己的电脑上试一试"><script type="application/json">
   [{"t":"通过HDMI连接的显示器","task":"<p>用HDMI把电脑接到没有扬声器的显示器上。打开设置 → 系统 → 声音 → 输出列表。</p>","predict":{"q":"列表中会出现什么？","o":["一个以显示器名称命名的新输出设备","什么都不会改变","麦克风列表消失","只有蓝牙设备"],"a":0},"result":"通常会出现一个以显示器名称（或“Digital Audio (HDMI)”）命名的新设备，有时Windows会自动把它设为默认。","why":"HDMI也传输声音。如果显示器没有扬声器，声音就像“消失”了——需要重新选择输出设备。","more":"把耳机插到显示器的3.5 mm输出口，听一听经HDMI传来的声音。"},
    {"t":"Boost +30 dB","task":"<p>在麦克风属性中把Microphone Boost调到最高，在安静房间里录10秒。</p>","predict":{"q":"录音里能听到什么？","o":["明显的背景噪声（嘶嘶声）","完全寂静","声音变快","回声消失"],"a":0},"result":"即使安静时也能听到嘶嘶声、电脑风扇声和房间噪声。","why":"Boost在放大信号的同时，也放大麦克风和放大器自身的噪声。","more":"把Boost调回0或+10 dB，让麦克风靠近一些，比较差别。"},
-   {"t":"Klipping","task":"<p>在Audacity中把输入电平调到最大，对着麦克风大声说话。</p>","predict":{"q":"波形看起来什么样？","o":["波峰被平平地“削掉”，Audacity可能用红色标出","一条很细的线","什么都没录到","波形长度加倍"],"a":0},"result":"波形“贴”在上下边界上；开启View → Show Clipping后，被削掉的部分以红线显示。","why":"数字格式无法记录高于0 dBFS的值——峰值会被削掉。","more":"降低电平后重新录音，使峰值大约在−12…−6 dBFS。"},
+   {"t":"削波","task":"<p>在Audacity中把输入电平调到最大，对着麦克风大声说话。</p>","predict":{"q":"波形看起来什么样？","o":["波峰被平平地“削掉”，Audacity可能用红色标出","一条很细的线","什么都没录到","波形长度加倍"],"a":0},"result":"波形“贴”在上下边界上；开启View → Show Clipping后，被削掉的部分以红线显示。","why":"数字格式无法记录高于0 dBFS的值——峰值会被削掉。","more":"降低电平后重新录音，使峰值大约在−12…−6 dBFS。"},
    {"t":"耳麦与TRRS","task":"<p>把带两个独立插头（绿色和粉色）的电脑耳麦，只用绿色插头接到笔记本唯一的3.5 mm二合一插孔上。</p>","predict":{"q":"什么能工作？","o":["耳机有声，耳麦麦克风不工作","两者都可以","两者都不工作","只有麦克风能用"],"a":0},"result":"能听到声音，但麦克风没有接上。","why":"TRRS插孔中麦克风经第四段触点传输。要把两个插头合成一个TRRS，需要“分线”转接头。","more":"反过来：若把TRRS耳麦只插到电脑的绿色（TRS）插孔，麦克风不工作。"}]
   </script></div>
 </section>
@@ -1260,7 +1260,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

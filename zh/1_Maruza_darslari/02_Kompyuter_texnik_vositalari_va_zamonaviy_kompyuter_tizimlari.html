@@ -660,7 +660,7 @@ code{color:var(--accent)}
    {"t":"永久存储器（ROM / flash）","d":"断电后仍能保存内容的存储器。例如主板上存放UEFI（BIOS）固件的flash芯片。"},
    {"t":"SSD与HDD","d":"存储设备。HDD——旋转的磁盘片和读取磁头；SSD——没有活动部件的闪存，快得多。"},
    {"t":"NVMe","d":"通过PCI Express总线连接SSD的协议。其速度是SATA接口SSD的数倍。"},
-   {"t":"Videoadapter (GPU)","d":"计算图像并输出到显示器的设备。分为集成显卡（在处理器内部）和独立显卡（带自有显存的单独板卡）。"},
+   {"t":"显卡（GPU）","d":"计算图像并输出到显示器的设备。分为集成显卡（在处理器内部）和独立显卡（带自有显存的单独板卡）。"},
    {"t":"主板（motherboard）","d":"安装并连接所有部件的主电路板：CPU插座、内存插槽、PCIe、M.2、各种端口、芯片组。"},
    {"t":"总线（bus）与PCIe","d":"在组件之间传输数据的通路。PCI Express是连接显卡、NVMe SSD和扩展卡的高速总线。"},
    {"t":"电源（PSU）","d":"把插座的交流电转换为各组件所需的直流电压。主要参数是功率（W）和效率。"}
@@ -911,7 +911,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m02-pc'); if(!w) return;
     var Q={
-      cpu:{n:'Protsessor',o:[
+      cpu:{n:'处理器',o:[
         {n:'4核 / 8线程，Socket-A，带集成GPU',c:90,s:2,sk:'A',p:65,ig:1},
         {n:'6核 / 12线程，Socket-A，带集成GPU',c:150,s:3,sk:'A',p:65,ig:1},
         {n:'8核 / 16线程，Socket-B，无集成GPU',c:260,s:4,sk:'B',p:105,ig:0},
@@ -960,7 +960,7 @@ code{color:var(--accent)}
       if(!c.cpu.ig && c.gpu.c===0) E.push('处理器没有集成显卡，也没有选择独立显卡——显示器将没有图像。');
       var pw=c.cpu.p+c.gpu.p+80;
       if(c.psu.v<pw) E.push('电源（'+c.psu.v+' W）低于预估功耗（'+pw+' W）——负载下计算机会关机。');
-      else if(c.psu.v<pw*1.3) W.push('功率余量不足： '+c.psu.v+' W，建议至少 '+Math.ceil(pw*1.3/10)*10+' Vt (≈30 % zaxira).');
+      else if(c.psu.v<pw*1.3) W.push('功率余量不足： '+c.psu.v+' W，建议至少 '+Math.ceil(pw*1.3/10)*10+' W（约 30% 余量）。');
       if(c.ram.s===1) W.push('8 GB且只有1条内存——对现代浏览器和剪辑来说太少，也没有双通道模式。');
       if(c.st.s===1) W.push('用HDD装操作系统——启动和打开程序都很慢。建议用SSD作为系统盘。');
       var cost=0; keys.forEach(function(k){ cost+=c[k].c; });
@@ -998,7 +998,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="先预测，再在配置器中验证"><script type="application/json">
   [{"t":"没有集成显卡的处理器","task":"<p>选择8核处理器（Socket-B）、Socket-B主板、16 GB DDR5，以及“无独立显卡”。</p>","predict":{"q":"配置器会提示什么？","o":["一切正常","显示器没有图像","内存不兼容","超出预算"],"a":1},"result":"错误：显示器没有图像。","why":"这款处理器没有集成GPU。要输出图像，需要独立显卡。"},
-   {"t":"DDR4 内存条装在 DDR5 主板上","task":"<p>选择Socket-A、DDR5主板和16 GB DDR4内存。</p>","predict":{"q":"Natija?","o":["能用，只是更慢","内存条插不进插槽——报错","DDR4会自动变成DDR5","只给出警告"],"a":1},"result":"兼容性错误。","why":"DDR4和DDR5内存条的缺口位置不同——物理上不兼容。"},
+   {"t":"DDR4 内存条装在 DDR5 主板上","task":"<p>选择Socket-A、DDR5主板和16 GB DDR4内存。</p>","predict":{"q":"结果是什么？","o":["能用，只是更慢","内存条插不进插槽——报错","DDR4会自动变成DDR5","只给出警告"],"a":1},"result":"兼容性错误。","why":"DDR4和DDR5内存条的缺口位置不同——物理上不兼容。"},
    {"t":"强大的GPU，弱电源","task":"<p>选择“高端”显卡和400 W电源。</p>","predict":{"q":"会发生什么？","o":["一切正常","功率不足——报错","只是风扇噪音","只是节省了预算"],"a":1},"result":"电源功率小于功耗。","why":"处理器、显卡和其他部件的功耗超过400 W；高负载时系统会关机。"}]
   </script></div>
 </section>
@@ -1008,13 +1008,13 @@ code{color:var(--accent)}
   <p class="lead-p">同样的“内在世界”——处理器、内存、硬盘——装在不同的“外壳”里。建筑师办公室里嗡嗡作响的大机箱、学生肩上的轻薄笔记本电脑、前台那台“只有一块显示器”的计算机，都是计算机，但各自为自己的任务而生。</p>
 
   <div class="grid c3">
-    <div class="feature"><div class="ic">:ik-zavod:</div><h4>Ish stansiyasi</h4><p>用于繁重的专业负载：多核处理器、大容量（常为<b>ECC</b>——带纠错）内存、专业GPU、经过认证的驱动程序、多个硬盘和扩展位。适合3D、CAD、剪辑、科学计算。</p></div>
+    <div class="feature"><div class="ic">:ik-zavod:</div><h4>工作站</h4><p>用于繁重的专业负载：多核处理器、大容量（常为<b>ECC</b>——带纠错）内存、专业GPU、经过认证的驱动程序、多个硬盘和扩展位。适合3D、CAD、剪辑、科学计算。</p></div>
     <div class="feature"><div class="ic">:ik-noutbuk:</div><h4>笔记本电脑</h4><p>一切都在一个机身里：屏幕、键盘、触控板、电池、摄像头。采用移动（节能）处理器，功率和散热受限；内存常常焊死在主板上——升级受限。</p></div>
     <div class="feature"><div class="ic">:ik-kompyuter:</div><h4>一体机（all-in-one）</h4><p>主机在显示器外壳内部：线少、紧凑、好看。但升级和维修都困难，屏幕坏了，整台计算机都得送修。</p></div>
   </div>
 
   <div class="table-wrap"><div class="cap">表2.2 计算机外形规格比较（概括而言）</div>
-  <table><thead><tr><th>评分标准</th><th>Ish stansiyasi</th><th>笔记本电脑</th><th>一体机</th><th>普通台式PC</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>工作站</th><th>笔记本电脑</th><th>一体机</th><th>普通台式PC</th></tr></thead><tbody>
     <tr><td>生产率</td><td>最高，即使长时间负载也稳定</td><td>受功率和散热限制</td><td>中等（常用笔记本电脑的组件）</td><td>选择范围广</td></tr>
     <tr><td>便携性</td><td>否</td><td>高（有电池）</td><td>省空间，但是固定式</td><td>否</td></tr>
     <tr><td>升级（upgrade）</td><td>非常容易，插槽多</td><td>受限（常常只能换SSD）</td><td>困难</td><td>容易</td></tr>
@@ -1035,7 +1035,7 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-match" data-title="使用情境与最合适的计算机"><script type="application/json">
-  [["建筑事务所里的大型BIM模型和渲染","Ish stansiyasi"],["每天上课、在图书馆学习的学生","笔记本电脑（超极本）"],["门诊部前台：桌子狭窄，要求线缆最少","Monoblok"],["信息技术教室：20台便宜、易维修的计算机","普通台式PC"],["商店收银台旁的小型信息查询终端","Mini-PC"]]
+  [["建筑事务所里的大型BIM模型和渲染","工作站"],["每天上课、在图书馆学习的学生","笔记本电脑（超极本）"],["门诊部前台：桌子狭窄，要求线缆最少","一体机"],["信息技术教室：20台便宜、易维修的计算机","普通台式PC"],["商店收银台旁的小型信息查询终端","Mini-PC"]]
   </script></div>
 
   <div class="w-tf" data-title="快速检测：主题 2.3"><script type="application/json">
@@ -1075,7 +1075,7 @@ code{color:var(--accent)}
     <div><span class="e">:ik-hujjat:</span><b>会计</b>4–6 核、16 GB、SSD：再高就是白花钱。</div>
   </div>
   <div class="w-match" data-title="标识与组件"><script type="application/json">
-  [["8C/16T，最高 4.5 GHz","Protsessor"],["32 GB DDR5-5600 (2×16)","内存"],["1 TB，PCIe 4.0 x4，最高 7000 MB/s","NVMe SSD"],["8 GB显存，HDMI + 3×DisplayPort","显卡"],["750 W，80 PLUS Gold","电源"],["ATX，4个DDR5插槽，2个M.2","主板"]]
+  [["8C/16T，最高 4.5 GHz","处理器"],["32 GB DDR5-5600 (2×16)","内存"],["1 TB，PCIe 4.0 x4，最高 7000 MB/s","NVMe SSD"],["8 GB显存，HDMI + 3×DisplayPort","显卡"],["750 W，80 PLUS Gold","电源"],["ATX，4个DDR5插槽，2个M.2","主板"]]
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"内存在断电后仍能保存数据。","a":false,"e":"内存（RAM）依赖供电；长期存储需要SSD/HDD。"},
@@ -1091,13 +1091,13 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="讲座 2 结业测试"><script type="application/json">
   [{"q":"按照冯·诺依曼原理，程序存放在哪里？","o":["与数据一起，存放在同一个存储器中","只在处理器寄存器中","只在显卡上","在单独的机械装置中"],"a":0,"e":"程序和数据存放在共用的存储器中。"},
    {"q":"计算机开机时，最先运行的是哪个程序？","o":["UEFI（BIOS）固件","操作系统","浏览器","Antivirus"],"a":0,"e":"UEFI执行POST并找到操作系统引导程序。"},
-   {"q":"断电后哪种存储器的内容会被清空？","o":["内存（RAM）","NVMe SSD","HDD","UEFI flash-xotirasi"],"a":0,"e":"内存是依赖供电的存储器。"},
+   {"q":"断电后哪种存储器的内容会被清空？","o":["内存（RAM）","NVMe SSD","HDD","UEFI 闪存"],"a":0,"e":"内存是依赖供电的存储器。"},
    {"q":"哪种存储设备通常最快？","o":["NVMe SSD","SATA SSD","HDD","DVD"],"a":0,"e":"NVMe通过PCIe工作，速度远超SATA的上限。"},
    {"q":"标识“8C/16T”是什么意思？","o":["8核和16线程","8 GB和16 GB内存","8 GHz和16 MB缓存","8个USB和16个SATA接口"],"a":0,"e":"C——cores（核心），T——threads（线程）。"},
    {"q":"处理器没有集成显卡，也没有安装独立显卡。结果如何？","o":["显示器没有图像","计算机运行缓慢，但有图像","图像只有黑白两色","什么都不会改变"],"a":0,"e":"没有任何设备来计算和输出图像。"},
    {"q":"处理器105 W，显卡170 W，其余部件80 W。留约30 %余量的话，应选哪款电源？","o":["550 Vt","300 Vt","400 Vt","250 Vt"],"a":0,"e":"355 W × 1.3 ≈ 462 W → 最接近且更大的规格是550 W。"},
-   {"q":"哪种芯片把USB、SATA和网络控制器与处理器连接起来？","o":["芯片组","缓存","Soket","TDP"],"a":0,"e":"芯片组是外围设备的桥梁。"},
-   {"q":"带纠错功能的ECC内存是哪类计算机的标配？","o":["工作站和服务器","Monoblok","Ultrabuk","Planshet"],"a":0,"e":"为了专业系统和24小时全天候系统的可靠性。"},
+   {"q":"哪种芯片把USB、SATA和网络控制器与处理器连接起来？","o":["芯片组","缓存","插槽","TDP"],"a":0,"e":"芯片组是外围设备的桥梁。"},
+   {"q":"带纠错功能的ECC内存是哪类计算机的标配？","o":["工作站和服务器","一体机","超极本","平板电脑"],"a":0,"e":"为了专业系统和24小时全天候系统的可靠性。"},
    {"q":"一体机的主要缺点是什么？","o":["难以升级和维修","需要非常多的线缆","无法连接显示器","只能当服务器用"],"a":0,"e":"所有东西都在屏幕外壳里——更换部件很复杂。"}]
   </script></div>
 </section>
@@ -1348,7 +1348,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

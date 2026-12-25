@@ -743,7 +743,7 @@ code{color:var(--accent)}
       <div class="ctrl"><label>Height <output class="a10-vo">15%</output></label><input type="range" class="a10-v" min="1" max="60" value="15" aria-label="height"></div>
       <div class="ctrl"><label>Frequency</label><select class="inp a10-f"><option value="250">250 Hz (low)</option><option value="440" selected>440 Hz (“A”)</option><option value="1000">1000 Hz (measurement tone)</option><option value="8000">8000 Hz (high)</option></select></div>
     </div>
-    <div class="a10-hd"><span class="a10-L">L is</span><span class="a10-R">R is</span></div>
+    <div class="a10-hd"><span class="a10-L">L</span><span class="a10-R">R</span></div>
     <div class="a10-big">
       <button class="btn sm a10-pl" type="button" data-p="-1">◀ Left only</button>
       <button class="btn sm a10-pl" type="button" data-p="0">Both channels</button>
@@ -776,7 +776,7 @@ code{color:var(--accent)}
     w.querySelectorAll('.a10-pl').forEach(function(b){ b.addEventListener('click',function(){ play(+b.dataset.p); st.textContent=b.dataset.p==='0'?'Both channels: the sound should be heard “in the middle of your head”.':(b.dataset.p==='-1'?'Left channel only: sound only in the left ear.':'Right channel only: sound only in the right ear.'); }); });
     w.querySelector('.a10-stop').addEventListener('click',function(){ stop(); st.textContent='Stopped.'; });
     function ans(on){ w.querySelectorAll('.a10-ans').forEach(function(b){ b.disabled=!on; }); }
-    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Natija: '+g+' / 6. '+(g===6?'The channels are connected correctly.':(g<=1?'Probably the headphones are worn the wrong way round (L/R) or the channels are swapped!':'Try again, turn the volume up a little.'));
+    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Result: '+g+' / 6. '+(g===6?'The channels are connected correctly.':(g<=1?'Probably the headphones are worn the wrong way round (L/R) or the channels are swapped!':'Try again, turn the volume up a little.'));
         w.querySelector('.w-score').textContent=g+' / 6'; if(window.KG&&KG.setScore) KG.setScore('a10-lr',g,6,'Left-right test'); tst=null; return; }
       tst.cur=Math.random()<.5?-1:1; tst.i++; st.textContent='Signal '+tst.i+' / 6 — on which side did you hear it?'; play(tst.cur,700); lamp(null); ans(true); }
     w.querySelector('.a10-test').addEventListener('click',function(){ if(!AC) return; tst={i:0,ok:0,cur:0}; next(); });
@@ -829,13 +829,13 @@ code{color:var(--accent)}
     var DIST={10:-26,30:-32,100:-42}, NOISE=-70, sc='dars', CH=[];
     function mk(){ CH = sc==='dars' ? [
         {id:'mic',nm:'Microphone',sub:'nutq',mic:true,dist:100,boost:0,f:0,mute:false},
-        {id:'mus',nm:'Fon musiqasi',sub:'pleyer',src:-8,f:0,mute:false},
+        {id:'mus',nm:'Background music',sub:'pleyer',src:-8,f:0,mute:false},
         {id:'sys',nm:'System sounds',sub:'bildirishnomalar',src:-4,f:0,mute:false},
         {id:'mst',nm:'Master',sub:'common output',master:true,f:0}]
       : [
         {id:'m1',nm:'Microphone 1',sub:'boshlovchi',mic:true,dist:30,boost:0,f:0,mute:false},
         {id:'m2',nm:'Microphone 2',sub:'mehmon',mic:true,dist:100,boost:0,f:0,mute:false},
-        {id:'mus',nm:'Fon musiqasi',sub:'intro/fon',src:-6,f:0,mute:false},
+        {id:'mus',nm:'Background music',sub:'intro/fon',src:-6,f:0,mute:false},
         {id:'sys',nm:'System sounds',sub:'bildirishnomalar',src:-4,f:0,mute:false},
         {id:'mst',nm:'Master',sub:'common output',master:true,f:0}];
       var box=w.querySelector('.a10-chs'); box.innerHTML='';
@@ -855,7 +855,7 @@ code{color:var(--accent)}
     function fmt(v){ return v===-Infinity?'−∞':(v>0?'+':'')+v.toFixed(1); }
     function pos(db){ return Math.max(0,Math.min(100,(db+60)/60*100)); }
     function upd(){ CH.forEach(function(c){ var p=c.master?master():peak(c); c.el.querySelector('.a10-fv').textContent=(c.f>0?'+':'')+c.f+' dB'; c.el.querySelector('b').style.left=pos(p)+'%';
-        c.el.querySelector('.a10-pk').textContent='Nominal peak: '+fmt(p)+' dBFS'+(p>0?'  KLIPPING!':'');
+        c.el.querySelector('.a10-pk').textContent='Nominal peak: '+fmt(p)+' dBFS'+(p>0?'  CLIPPING!':'');
         c.el.querySelector('.a10-sn').textContent=c.mic?('SNR: '+(DIST[c.dist]-NOISE)+' dB · noise: '+fmt(NOISE+c.boost+c.f)+' dBFS'):''; c.nom=p; });
       crit(false); }
     function get(id){ for(var i=0;i<CH.length;i++) if(CH[i].id===id) return CH[i]; }
@@ -903,7 +903,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Try it on your own computer"><script type="application/json">
   [{"t":"Monitor connected via HDMI","task":"<p>Connect the computer via HDMI to a monitor without speakers. Open the Settings → System → Sound → Output list.</p>","predict":{"q":"What appears in the list?","o":["A new output device with the monitor's name","Nothing changes","The microphone list disappears","Bluetooth devices only"],"a":0},"result":"Usually a new device appears with the monitor's name (or “Digital Audio (HDMI)”), and Windows sometimes makes it the default automatically.","why":"HDMI carries sound too. If the monitor has no speakers, the sound seems “lost” — you have to choose the output again.","more":"Plug headphones into the monitor's 3.5 mm output and listen to the sound arriving over HDMI."},
    {"t":"Boost +30 dB","task":"<p>In the microphone properties set Microphone Boost to the highest value and record 10 seconds in a quiet room.</p>","predict":{"q":"What is heard in the recording?","o":["Noticeable background noise (hiss)","Absolute silence","The voice speeds up","The echo disappears"],"a":0},"result":"Even in silence you hear hiss, the computer fan and room noises.","why":"Boost amplifies the microphone's and amplifier's own noise together with the signal.","more":"Set Boost back to 0 or +10 dB, move the microphone closer and compare."},
-   {"t":"Klipping","task":"<p>In Audacity set the input level to maximum and speak loudly into the microphone.</p>","predict":{"q":"What does the waveform look like?","o":["Its peaks are flatly “cut off”, Audacity may mark them in red","A very thin line","Nothing is recorded","The wave gets twice as long"],"a":0},"result":"The wave “sticks” to the upper and lower limits; with View → Show Clipping on, the clipped places show as red lines.","why":"A value above 0 dBFS cannot be written in digital format — the peaks are cut.","more":"Lower the level, record again and get the peak to about −12…−6 dBFS."},
+   {"t":"Clipping","task":"<p>In Audacity set the input level to maximum and speak loudly into the microphone.</p>","predict":{"q":"What does the waveform look like?","o":["Its peaks are flatly “cut off”, Audacity may mark them in red","A very thin line","Nothing is recorded","The wave gets twice as long"],"a":0},"result":"The wave “sticks” to the upper and lower limits; with View → Show Clipping on, the clipped places show as red lines.","why":"A value above 0 dBFS cannot be written in digital format — the peaks are cut.","more":"Lower the level, record again and get the peak to about −12…−6 dBFS."},
    {"t":"Headset and TRRS","task":"<p>Connect a computer headset with two separate jacks (green and pink) to the laptop's single combined 3.5 mm socket using only the green jack.</p>","predict":{"q":"What works?","o":["The headphones work, the headset microphone does not","Both work","Neither works","Only the microphone works"],"a":0},"result":"Sound is heard, but the microphone is not connected.","why":"In a TRRS socket the microphone comes through the fourth contact. To combine two jacks into one TRRS you need a “splitter” adapter.","more":"The reverse case: if you plug a TRRS headset into only the computer's green (TRS) socket, the microphone will not work."}]
   </script></div>
 </section>
@@ -1260,7 +1260,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

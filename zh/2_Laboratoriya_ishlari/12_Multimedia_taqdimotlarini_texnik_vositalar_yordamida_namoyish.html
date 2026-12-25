@@ -782,7 +782,7 @@ code{color:var(--accent)}
       <button class="btn sm a12-act" type="button">激活（键盘）</button>
       <button class="btn sm" type="button" data-k="F5">F5</button><button class="btn sm" type="button" data-k="ShiftF5">Shift+F5</button>
       <button class="btn sm" type="button" data-k="ArrowLeft">◀</button><button class="btn sm" type="button" data-k="ArrowRight">▶</button>
-      <button class="btn sm" type="button" data-k="b">B 时间</button><button class="btn sm" type="button" data-k="w">在W</button>
+      <button class="btn sm" type="button" data-k="b">B</button><button class="btn sm" type="button" data-k="w">W</button>
       <input class="inp a12-go" inputmode="numeric" style="width:70px" placeholder="№" aria-label="幻灯片编号"><button class="btn sm" type="button" data-k="Go">Enter</button>
       <button class="btn sm" type="button" data-k="Escape">Esc</button>
     </div>
@@ -794,7 +794,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-pv'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var SL=[['现代技术设备','实验课 12'],['计划','连接 · 文件 · 时间'],['Presenter View','两个屏幕，两项任务'],['键盘','F5, B, raqam+Enter'],['视频与声音','HDMI音频、压缩'],['字体','放入文件中'],['备用','PDF、U盘、云端'],['Repetitsiya','时间管理'],['提问','谢谢！']];
+    var SL=[['现代技术设备','实验课 12'],['计划','连接 · 文件 · 时间'],['Presenter View','两个屏幕，两项任务'],['键盘','F5、B、数字+Enter'],['视频与声音','HDMI音频、压缩'],['字体','放入文件中'],['储备','PDF、U盘、云端'],['Repetitsiya','时间管理'],['提问','谢谢！']];
     var NT=['问好，用一句话说明主题。','三个部分：屏幕、文件、时间。','Win+P → 扩展。备注只有我能看到。','数字 + Enter——最快的跳转方式。','让声音经HDMI从投影仪输出。','Embed fonts——在别的电脑上也安全。','PDF 是备用方案。','每张幻灯片都有时间计划。','提问时按B让屏幕变黑。'];
     var M=[['从头开始放映（F5）',function(e,s){ return e==='start1'; }],
       ['向前翻到第3张幻灯片（→、N、Space或PgDn）',function(e,s){ return s.show&&s.i===2; }],
@@ -846,7 +846,7 @@ code{color:var(--accent)}
     <li><div class="st-title">减小媒体体积</div><p><b>文件 → 信息</b>（File → Info）→ <b>压缩媒体</b>（Compress Media）→ 选择质量级别。文件变小，复制到 U 盘更快。</p></li>
     <li><div class="st-title">嵌入字体</div><p><b>文件 → 选项 → 保存</b>（File → Options → Save）→ <b>将字体嵌入文件</b>（Embed fonts in the file）→ “嵌入所有字符”（若要在其他计算机上编辑）。保存。</p></li>
     <li><div class="st-title">检查声音通路</div><p>如果视频声音应从投影仪扬声器输出：设置 → 系统 → 声音 → 输出 → HDMI 设备（实验 10）。如果有音箱，就选它并提前试好音量。</p></li>
-    <li><div class="st-title">备用</div><p><b>文件 → 导出 → 创建 PDF/XPS</b>。把文件和 PDF 保存到 U 盘和云端（如 OneDrive 或 Google Drive）。提前在教室电脑上打开检查。</p></li>
+    <li><div class="st-title">储备</div><p><b>文件 → 导出 → 创建 PDF/XPS</b>。把文件和 PDF 保存到 U 盘和云端（如 OneDrive 或 Google Drive）。提前在教室电脑上打开检查。</p></li>
   </ol>
 
   <h3>:ik-vaqt: 模拟器：彩排计时器</h3>
@@ -872,7 +872,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-rh'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var P=[[8,'开场','介绍自己并说明主题。'],[15,'Muammo','演示为什么会因技术原因出问题？'],[12,'Ekranlar','扩展模式与Presenter View。'],[15,'Fayl','备份：视频、字体和PDF。'],[15,'时间','排练与计时器。'],[10,'小结','三条规则和致谢。']];
+    var P=[[8,'开场','介绍自己并说明主题。'],[15,'Muammo','演示为什么会因技术原因出问题？'],[12,'Ekranlar','扩展模式与Presenter View。'],[15,'文件','备份：视频、字体和PDF。'],[15,'时间','排练与计时器。'],[10,'小结','三条规则和致谢。']];
     var mode='n', i=-1, t0=0, ts=[], iv=null;
     function fmt(s){ return s.toFixed(1); }
     function show(){ if(i<0||i>=P.length) return; q('.a12-tt').textContent=(i+1)+'. '+P[i][1]+' — 计划： '+P[i][0]+' s'; q('.a12-ds').textContent=P[i][2]; }
@@ -883,10 +883,10 @@ code{color:var(--accent)}
       P.forEach(function(p,k){ var d=ts[k]-p[0], ok=Math.abs(d)<=tol; if(ok) got++; tot+=ts[k]; plan+=p[0]; h+='<tr><td>'+(k+1)+'. '+p[1]+'</td><td>'+p[0]+'</td><td>'+fmt(ts[k])+'</td><td>'+(d>0?'+':'')+fmt(d)+'</td><td class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</td></tr>'; });
       var tOk=mode==='b'?Math.abs(tot-plan)<=plan*0.03:Math.abs(tot-plan)<=plan*0.10; if(tOk) got++;
       h+='<tr><td><b>Jami</b></td><td><b>'+plan+'</b></td><td><b>'+fmt(tot)+'</b></td><td>'+(tot-plan>0?'+':'')+fmt(tot-plan)+'</td><td class="'+(tOk?'ok':'no')+'">'+(tOk?'✓':'✗')+'</td></tr></tbody></table></div>';
-      h+='<p style="font-weight:600">Natija: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' ——Boss被击败！你对时间的感觉像钟表一样准。':' ——太好了！试试Boss模式。'):' ——请把标红幻灯片的快慢调整到计划时间，然后再试一次。')+'</p>';
+      h+='<p style="font-weight:600">结果： '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' ——Boss被击败！你对时间的感觉像钟表一样准。':' ——太好了！试试Boss模式。'):' ——请把标红幻灯片的快慢调整到计划时间，然后再试一次。')+'</p>';
       q('.a12-out').innerHTML=h; q('.a12-tt').textContent='结束了'; q('.a12-ds').textContent='请分析表格。';
       w.querySelector('.w-score').textContent=got+' / '+(P.length+1);
-      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Boss: repetitsiya':'排练计时器'); }
+      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'首领关：排练':'排练计时器'); }
     q('.a12-go').addEventListener('click',function(){ reset(); i=0; t0=Date.now(); this.disabled=true; q('.a12-nx').disabled=false; show(); iv=setInterval(tick,100); });
     q('.a12-nx').addEventListener('click',function(){ ts.push((Date.now()-t0)/1000); i++; if(i>=P.length) return finish(); t0=Date.now(); show(); });
     q('.a12-st').addEventListener('click',reset);
@@ -944,7 +944,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="5. PowerPoint 路径" data-desc="4 道题。"><script type="application/json">
   [{"q":"压缩媒体在哪里？","o":["文件 → 信息 → 压缩媒体","插入 → 形状","视图 → 标尺","设计 → 主题"],"a":0,"e":"File → Info → Compress Media。"},
    {"q":"记录每张幻灯片用时的命令是什么？","o":["幻灯片放映 → 排练计时（Rehearse Timings）","审阅 → 拼写检查","动画 → 窗格","文件 → 打印"],"a":0,"e":"Rehearse Timings会保存你在每张幻灯片上停留的时间。"},
-   {"q":"在哪里选择放映用的显示器？","o":["幻灯片放映 → 监视器 → 监视器","Fayl → Hisob","插入 → 视频","设计 → 幻灯片大小"],"a":0,"e":"Slide Show → Monitors组中的Monitor列表。"},
+   {"q":"在哪里选择放映用的显示器？","o":["幻灯片放映 → 监视器 → 监视器","文件 → 账户","插入 → 视频","设计 → 幻灯片大小"],"a":0,"e":"Slide Show → Monitors组中的Monitor列表。"},
    {"q":"如何创建PDF备份？","o":["文件 → 导出 → 创建PDF/XPS","插入 → 对象","视图 → 幻灯片母版","幻灯片放映 → 录制"],"a":0,"e":"File → Export → Create PDF/XPS。"}]
   </script></div>
 
@@ -1255,7 +1255,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

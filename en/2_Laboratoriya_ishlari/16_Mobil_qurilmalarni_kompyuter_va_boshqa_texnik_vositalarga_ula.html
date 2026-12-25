@@ -739,9 +739,9 @@ code{color:var(--accent)}
     var seen={};
     function it(ic,t){ return '<span class="a16-it">:ik-'+ic+':<span>'+t+'</span></span>'; }
     var V={
-      none:['This PC', it('papka','Documents')+it('papka','Yuklanmalar')+it('kompyuter','Mahalliy disk (C:)'), 'The phone is only charging. It does not appear in Explorer. The safest mode for public USB ports.'],
-      mtp:['This PC › Galaxy A54', it('papka','Documents')+it('kompyuter','Mahalliy disk (C:)')+it('telefon','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Download')+it('papka','Pictures')+it('papka','Music')+it('papka','Documents'), 'MTP: all shared folders of the phone storage are visible. You can move and delete files and create folders.'],
-      ptp:['This PC › Galaxy A54 (camera)', it('papka','Documents')+it('kompyuter','Mahalliy disk (C:)')+it('kamera','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Pictures'), 'PTP: the phone appears as a camera — only photo/video folders. Handy with Photos → Import.'],
+      none:['This PC', it('papka','Documents')+it('papka','Yuklanmalar')+it('kompyuter','Local Disk (C:)'), 'The phone is only charging. It does not appear in Explorer. The safest mode for public USB ports.'],
+      mtp:['This PC › Galaxy A54', it('papka','Documents')+it('kompyuter','Local Disk (C:)')+it('telefon','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Download')+it('papka','Pictures')+it('papka','Music')+it('papka','Documents'), 'MTP: all shared folders of the phone storage are visible. You can move and delete files and create folders.'],
+      ptp:['This PC › Galaxy A54 (camera)', it('papka','Documents')+it('kompyuter','Local Disk (C:)')+it('kamera','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Pictures'), 'PTP: the phone appears as a camera — only photo/video folders. Handy with Photos → Import.'],
       teth:['Tarmoq ulanishlari (ncpa.cpl)', it('wifi','Wi‑Fi — disconnected')+it('tarmoq','Ethernet 3 — Remote NDIS based Internet Sharing Device'), 'USB modem: Windows sees a new Ethernet adapter and uses the phone’s mobile Internet. Files are not visible!'],
       midi:['Device Manager › Sound, video and game controllers', it('musiqa','Galaxy A54 (MIDI device)'), 'MIDI: the phone connects as a musical instrument/controller (for music software). Files are not visible.']
     };
@@ -840,7 +840,7 @@ code{color:var(--accent)}
     function render(){
       root.innerHTML='';
       order.forEach(function(si,k){ var s=S[si]; var c=document.createElement('div'); c.className='a16-c'; c.dataset.i=si;
-        c.innerHTML='<p><b>'+(k+1)+'.</b> '+s.t+'</p><select aria-label="ulanish turi"><option value="">— tanlang —</option>'+M.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>';}).join('')+'</select><div class="a16-e"></div>';
+        c.innerHTML='<p><b>'+(k+1)+'.</b> '+s.t+'</p><select aria-label="ulanish turi"><option value="">— select —</option>'+M.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>';}).join('')+'</select><div class="a16-e"></div>';
         root.appendChild(c); });
       document.getElementById('a16-res').innerHTML='';
     }
@@ -862,9 +862,9 @@ code{color:var(--accent)}
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
   [{"t":"Two cables — one phone","task":"<p>The same phone was connected with two different cables in turn. With cable 1 the phone shows up in Explorer; with cable 2 it charges, but the USB menu does not appear at all.</p>","predict":{"q":"What is the cause?","o":["Cable 2 is charge-only (it has no data wires)","The Windows driver is corrupted","The phone storage is full","The port is too fast"],"a":0},"result":"Cable 2 is a “power only” cable.","why":"A USB cable has separate power and data wires. Cheap cables may lack data wires — the phone does not “see” the computer.","more":"Label the cables in your report: “DATA” and “charge only”."},
-   {"t":"USB modem and Wi‑Fi at the same time","task":"<p>The laptop is connected to home Wi‑Fi. A phone is also connected to it in USB modem mode.</p>","predict":{"q":"Which connection will Windows use?","o":["Always only Wi‑Fi","Usually the wired (Ethernet) adapter is preferred — the USB modem","Both stop working","Tasodifiy"],"a":1},"result":"Traffic often starts going through the USB modem and uses up mobile data.","why":"Windows chooses by route metric: wired adapters usually have higher priority.","more":"Turn the USB modem off if not needed, or mark it as a “metered connection”."},
+   {"t":"USB modem and Wi‑Fi at the same time","task":"<p>The laptop is connected to home Wi‑Fi. A phone is also connected to it in USB modem mode.</p>","predict":{"q":"Which connection will Windows use?","o":["Always only Wi‑Fi","Usually the wired (Ethernet) adapter is preferred — the USB modem","Both stop working","Random"],"a":1},"result":"Traffic often starts going through the USB modem and uses up mobile data.","why":"Windows chooses by route metric: wired adapters usually have higher priority.","more":"Turn the USB modem off if not needed, or mark it as a “metered connection”."},
    {"t":"Editing directly from the phone","task":"<p>A student opened a Word document on the phone from Explorer via MTP, edited it and clicked “Save”.</p>","predict":{"q":"What is most likely to happen?","o":["Everything is saved on the phone","The file is saved to a temporary copy or an error appears","The phone switches off","The file turns into a PDF"],"a":1},"result":"The changes may stay in a temporary folder, or you may get a “could not write to file” error.","why":"MTP is not an ordinary disk — it transfers whole files, and many programs cannot edit over it directly.","more":"Rule: copy to the computer first, edit, then copy back."},
-   {"t":"USB‑C → HDMI and a black screen","task":"<p>A student buys a new USB‑C → HDMI adapter and connects the phone to a projector. The projector says “No signal”. The same adapter works on a laptop.</p>","predict":{"q":"Sabab?","o":["The phone does not support video output over USB‑C","Adapter buzuq","The projector is old","The HDMI cable is too long"],"a":0},"result":"The phone does not support DisplayPort Alt Mode.","why":"The adapter working on a laptop proves it is fine. Video output is a feature of the phone’s chipset and port.","more":"Solution: wireless transmission (Cast/Miracast) or showing through a computer."}]
+   {"t":"USB‑C → HDMI and a black screen","task":"<p>A student buys a new USB‑C → HDMI adapter and connects the phone to a projector. The projector says “No signal”. The same adapter works on a laptop.</p>","predict":{"q":"The reason?","o":["The phone does not support video output over USB‑C","Faulty adapter","The projector is old","The HDMI cable is too long"],"a":0},"result":"The phone does not support DisplayPort Alt Mode.","why":"The adapter working on a laptop proves it is fine. Video output is a feature of the phone’s chipset and port.","more":"Solution: wireless transmission (Cast/Miracast) or showing through a computer."}]
   </script></div>
 </section>
 
@@ -879,7 +879,7 @@ code{color:var(--accent)}
   <div class="w-match" data-title="Match them"><script type="application/json">
   [["MTP","Phone storage folders are visible in Explorer"],
    ["PTP","The phone acts like a camera: photos and videos"],
-   ["USB-modem","A new Ethernet adapter appears in Windows"],
+   ["USB tethering","A new Ethernet adapter appears in Windows"],
    ["Wi‑Fi hotspot","Several devices connect with a password"],
    ["Phone Link","SMS and notifications on the computer"],
    ["DisplayPort Alt Mode","Picture to a monitor from the USB‑C port"],
@@ -895,7 +895,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="Connection problems"><script type="application/json">
   [{"q":"The Android is connected and charging but not visible in Explorer. “No data transfer” is selected in the USB menu. What do you do?","o":["I select “File transfer” mode","I delete the driver","I factory-reset the phone","I move the cable to another port and wait"],"a":0,"e":"The mode had data transfer turned off. One tap is enough."},
    {"q":"An iPhone is connected, but “Internal Storage” looks empty in Explorer.","o":["The iPhone was not unlocked and “Trust” was not tapped","The cable is too new","Windows 11 does not support iPhone","Because the photos are HEIC"],"a":0,"e":"A locked or untrusted iPhone does not show its files to the computer."},
-   {"q":"The laptop joined the phone’s hotspot, the Wi‑Fi icon is there, but websites do not open.","o":["Mobile data is off on the phone or the data allowance is used up","The laptop screen is small","Bluetooth yoqilmagan","The hotspot password is too long"],"a":0,"e":"A hotspot is only a “bridge”. The phone itself must have Internet."},
+   {"q":"The laptop joined the phone’s hotspot, the Wi‑Fi icon is there, but websites do not open.","o":["Mobile data is off on the phone or the data allowance is used up","The laptop screen is small","Bluetooth is off","The hotspot password is too long"],"a":0,"e":"A hotspot is only a “bridge”. The phone itself must have Internet."},
    {"q":"Windows will not open photos from an iPhone; the extension is .HEIC.","o":["Install the HEIF extension or set the iPhone to transfer as “Automatic”","Delete the photos","Replacing the cable","Increase the screen resolution"],"a":0,"e":"HEIC is an efficient compression format; Windows opens it with a codec extension, or the iPhone converts it to JPEG."},
    {"q":"The phone screen reached the projector via Miracast, but video lags by 1–2 seconds.","o":["Wireless latency — show the video over a cable or from a computer","Increase the projector brightness","The phone must be restarted","Connect Bluetooth headphones"],"a":0,"e":"Wireless display adds encoding and network delay; a cable is better for dynamic content."}]
   </script></div>
@@ -988,7 +988,7 @@ code{color:var(--accent)}
    {"q":"What appears in Windows when the USB modem is on?","o":["A new Ethernet network adapter","A new C: drive","A new printer","A new monitor"],"a":0,"e":"Usually the “Remote NDIS based Internet Sharing Device” adapter."},
    {"q":"Which app is needed on an Android phone to connect Phone Link?","o":["Link to Windows","Google Drive","Smart Switch","Telegram"],"a":0,"e":"Link to Windows is Phone Link’s partner on the Android side."},
    {"q":"What must the phone support to show its screen on a projector via USB‑C → HDMI?","o":["DisplayPort Alt Mode (video over USB‑C)","NFC","Wi‑Fi 6","5G"],"a":0,"e":"Video output is a separate mode of the USB‑C port."},
-   {"q":"The safest mode when charging a phone from a public USB port?","o":["Charging only (no data transfer)","File transfer","USB-modem","PTP"],"a":0,"e":"With data transfer off, files cannot be accessed through the port."}]
+   {"q":"The safest mode when charging a phone from a public USB port?","o":["Charging only (no data transfer)","File transfer","USB tethering","PTP"],"a":0,"e":"With data transfer off, files cannot be accessed through the port."}]
   </script></div>
 </section>
 
@@ -1230,7 +1230,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

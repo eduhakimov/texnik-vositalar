@@ -659,8 +659,8 @@ code{color:var(--accent)}
    {"t":"设备管理器（Device Manager）","d":"显示Windows中所有设备及其状态和驱动程序的工具。启动方式：devmgmt.msc或Win+X菜单。"},
    {"t":"数字签名驱动程序","d":"经制造商和Microsoft验证并以数字签名确认的驱动程序。未签名的驱动程序可能存在风险。"},
    {"t":"回退驱动程序（Roll Back Driver）","d":"更新后出现问题时，将驱动程序恢复到上一版本的功能。"},
-   {"t":"Konfiguratsiya","d":"根据工作条件调整设备参数：分辨率、频率、默认设备、端口、电源模式等。"},
-   {"t":"Diagnostika","d":"检查设备技术状态并查明故障原因的过程。"},
+   {"t":"配置","d":"根据工作条件调整设备参数：分辨率、频率、默认设备、端口、电源模式等。"},
+   {"t":"诊断","d":"检查设备技术状态并查明故障原因的过程。"},
    {"t":"POST","d":"Power-On Self-Test——计算机开机时BIOS/UEFI执行的初始自检。出现错误时，会通过蜂鸣声（beep）或指示灯提示。"},
    {"t":"S.M.A.R.T.","d":"硬盘和SSD的自我监控系统：错误、重新分配的扇区、通电时长及其他指标。"},
    {"t":"事件查看器（Event Viewer）","d":"按时间记录Windows系统、应用程序和安全事件（错误、警告）的日志。启动方式：eventvwr.msc。"}
@@ -823,8 +823,8 @@ usbhub       USB Hub Driver         Kernel
     var w=document.getElementById('m13-dm'); if(!w) return;
     var A=[['upd','更新驱动程序'],['rb','回退（Roll Back）'],['en','打开设备'],['rs','卸载并重新扫描硬件'],['no','什么都不做']];
     var D0=[
-      {c:'Displey adapterlari',n:'视频适配器（集成）',s:'ok',st:'This device is working properly.\n设备运转正常。',note:'用户投诉：“昨天驱动程序更新后，屏幕闪烁，分辨率降到了1024×768。”',a:'rb',why:'问题从更新后开始——最快最安全的办法是回到之前正常的驱动程序。'},
-      {c:'Tarmoq adapterlari',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\n设备已被禁用。',note:'投诉：“Wi-Fi列表完全出不来。”',a:'en',why:'Code 22——设备只是被禁用了。启用即可。'},
+      {c:'显示适配器',n:'视频适配器（集成）',s:'ok',st:'This device is working properly.\n设备运转正常。',note:'用户投诉：“昨天驱动程序更新后，屏幕闪烁，分辨率降到了1024×768。”',a:'rb',why:'问题从更新后开始——最快最安全的办法是回到之前正常的驱动程序。'},
+      {c:'网络适配器',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\n设备已被禁用。',note:'投诉：“Wi-Fi列表完全出不来。”',a:'en',why:'Code 22——设备只是被禁用了。启用即可。'},
       {c:'其他设备',n:'未知设备',s:'warn',st:'The drivers for this device are not installed. (Code 28)\n未安装该设备的驱动程序。',note:'硬件ID：USB\\VID_xxxx&PID_yyyy——新连接的文档扫描仪。',a:'upd',why:'Code 28——没有驱动程序。需通过硬件ID确定制造商，并安装官方驱动程序。'},
       {c:'Kameralar',n:'USB 网络摄像头',s:'warn',st:'Windows has stopped this device because it has reported problems. (Code 43)\n由于设备报告了问题，Windows已将其停止。',note:'投诉：“摄像头通过USB集线器连接，有时能用。”',a:'rs',why:'Code 43通常是连接或供电问题。关闭设备，直接插到电脑端口上并重新扫描；如果再次出现，请检查线缆或摄像头。'},
       {c:'打印队列',n:'激光打印机（USB）',s:'warn',st:'This device cannot start. (Code 10)\n该设备无法启动。',note:'打印机使用Windows安装的通用驱动程序连接。',a:'upd',why:'遇到Code 10，第一步是安装或更新制造商提供的匹配驱动程序。'},
@@ -1040,7 +1040,7 @@ usbhub       USB Hub Driver         Kernel
     <div><span class="e">:ik-telefon:</span><b>呼叫中心技术支持</b>“您试过关机再开机吗？”这个问题听起来好笑，但它正是“从简单的开始”这一原则。</div>
   </div>
   <div class="w-match" data-title="工具及其用途"><script type="application/json">
-  [["devmgmt.msc","设备和驱动程序的状态"],["eventvwr.msc","系统错误日志"],["mdsched.exe","检查内存（RAM）"],["sfc /scannow","修复系统文件"],["msinfo32","系统的完整报告"],["Multimetr","测量电压和线缆断路"]]
+  [["devmgmt.msc","设备和驱动程序的状态"],["eventvwr.msc","系统错误日志"],["mdsched.exe","检查内存（RAM）"],["sfc /scannow","修复系统文件"],["msinfo32","系统的完整报告"],["万用表","测量电压和线缆断路"]]
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"即使没有驱动程序，操作系统也能识别设备，但无法使用它的全部功能。","a":true,"e":"例如“未知设备”，或受通用驱动程序限制的功能。"},
@@ -1063,7 +1063,7 @@ usbhub       USB Hub Driver         Kernel
    {"q":"诊断方法的第一阶段是什么？","o":["收集信息（症状、时间、之前的更改）","拆开设备","更换部件","重新安装操作系统"],"a":0,"e":"先要有准确的症状和背景。"},
    {"q":"Windows中检查内存（RAM）的内置工具是什么？","o":["mdsched.exe（Windows 内存诊断）","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic。"},
    {"q":"电脑能开机，但显示器没有画面。最先检查什么？","o":["显示器是否开启以及是否选对了输入源","更换显卡","检查处理器","重新安装操作系统"],"a":0,"e":"从简单到复杂。"},
-   {"q":"把可疑线缆换成确定正常的线缆来检验的方法叫什么？","o":["“已知正常部件”替换法","回退","Plug and Play","Hujjatlashtirish"],"a":0,"e":"如果问题随部件转移——就是这个部件的问题。"}]
+   {"q":"把可疑线缆换成确定正常的线缆来检验的方法叫什么？","o":["“已知正常部件”替换法","回退","Plug and Play","编写文档"],"a":0,"e":"如果问题随部件转移——就是这个部件的问题。"}]
   </script></div>
 </section>
 
@@ -1314,7 +1314,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

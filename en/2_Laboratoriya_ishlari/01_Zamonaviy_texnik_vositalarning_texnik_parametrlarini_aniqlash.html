@@ -932,7 +932,7 @@ print(f"Windows: {gib:.1f} GB")
 design = int(input())
 full = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"54000\n45900","out":"Eskirish: 15.0%\nHolat: yaxshi"},{"in":"50000\n40000","out":"Eskirish: 20.0%\nHolat: yaxshi","nom":"chegara 20%"},{"in":"56000\n38000","out":"Eskirish: 32.1%\nHolat: o‘rtacha"},{"in":"45000\n27000","out":"Eskirish: 40.0%\nHolat: o‘rtacha","nom":"chegara 40%"},{"in":"42000\n21000","out":"Eskirish: 50.0%\nHolat: almashtirish tavsiya etiladi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"54000\n45900","out":"Eskirish: 15.0%\nHolat: yaxshi"},{"in":"50000\n40000","out":"Eskirish: 20.0%\nHolat: yaxshi","nom":"20% threshold"},{"in":"56000\n38000","out":"Eskirish: 32.1%\nHolat: o‘rtacha"},{"in":"45000\n27000","out":"Eskirish: 40.0%\nHolat: o‘rtacha","nom":"threshold 40%"},{"in":"42000\n21000","out":"Eskirish: 50.0%\nHolat: almashtirish tavsiya etiladi"}]</script>
   <script type="text/plain" class="yechim">
 design = int(input())
 full = int(input())
@@ -1306,7 +1306,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

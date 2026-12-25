@@ -650,13 +650,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"耳麦（headset）","d":"耳机和麦克风合二为一。麦克风靠近嘴部，因此声音清晰，几乎没有回声。"},
-   {"t":"Aks-sado (echo)","d":"对方的声音从你的扬声器放出，又进入你的麦克风，再传回给对方。解决办法是戴耳机和启用回声消除（AEC）。"},
+   {"t":"回声（echo）","d":"对方的声音从你的扬声器放出，又进入你的麦克风，再传回给对方。解决办法是戴耳机和启用回声消除（AEC）。"},
    {"t":"噪声抑制（noise suppression）","d":"应用用算法降低背景噪声（风扇、键盘、街道）。Zoom、Meet、Teams 都有多个强度级别。"},
    {"t":"逆光（backlight）","d":"光源（窗户）在你身后。摄像头按背景曝光，你的脸变成一个黑色剪影。"},
    {"t":"Upload（上传速度）","d":"数据从电脑传向互联网的速度。你的视频和声音正是通过上传发出去的。"},
    {"t":"延迟与抖动","d":"延迟（latency）是数据包到达所需的时间（ms）。抖动（jitter）是这个时间的波动。抖动大时，声音会变成“机器人腔”。"},
    {"t":"默认通信设备","d":"Windows 中的一个独立角色（Default Communication Device）：通话类应用可能专门使用这个设备。"},
-   {"t":"Test uchrashuv","d":"正式通话前的测试：Zoom 用 zoom.us/test，Meet 用“Check your audio and video”，Teams 用“Make a test call”。"}
+   {"t":"测试会议","d":"正式通话前的测试：Zoom 用 zoom.us/test，Meet 用“Check your audio and video”，Teams 用“Make a test call”。"}
   ]
   </script></div>
 </section>
@@ -738,7 +738,7 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
   <div class="tabs">
     <div class="tab" data-label="Zoom">
       <ol class="steps">
-        <li><div class="st-title">Test uchrashuv</div><p>在浏览器中打开 <code>zoom.us/test</code> → <b>Join</b>。Zoom 会先检查扬声器（能否听到铃声？），再检查麦克风（说话：能否听到自己声音的回放？）。</p></li>
+        <li><div class="st-title">测试会议</div><p>在浏览器中打开 <code>zoom.us/test</code> → <b>Join</b>。Zoom 会先检查扬声器（能否听到铃声？），再检查麦克风（说话：能否听到自己声音的回放？）。</p></li>
         <li><div class="st-title">Settings → Audio</div><p><b>Test Speaker</b>、<b>Test Mic</b>；麦克风选择耳麦。自动调节音量通常保持开启。在宿舍或街道噪声环境中，把背景噪声抑制设为“Auto”或更高级别。如果不演奏音乐，不要开启“Original sound for musicians”模式。</p></li>
         <li><div class="st-title">Settings → Video</div><p>选择摄像头；网络状况好时开启 <b>HD</b>；光线不足时使用弱光补偿（Adjust for low light）。“Mirror my video”只影响你自己看到的画面，别人看到的是正常画面。</p></li>
         <li><div class="st-title">屏幕共享</div><p>在会议中点击 <b>Share Screen</b> → 不要选整个屏幕，<b>只选需要的窗口</b>（例如 PowerPoint）。如果幻灯片带视频或声音，勾选 <b>Share sound</b>。</p></li>
@@ -881,7 +881,7 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
       var mic=v('mic');
       add(mic==='usb'?'ok':'warn', mic==='usb'?12:5, 12, mic==='usb'?'耳麦的麦克风靠近嘴部——声音清晰。':(mic==='cam'?'麦克风在 2 m 外：声音小，有“空房间”感。请选近一点的麦克风。':'内置麦克风会连键盘声和噪声一起收进去。耳麦更好。'));
       var spk=v('spk');
-      if(spk==='lap' && mic!=='usb') add('bad',0,10,'Dinamik + ochiq mikrofon = aks-sado xavfi. Quloqchin ishlating.');
+      if(spk==='lap' && mic!=='usb') add('bad',0,10,'扬声器 + 开着的麦克风 = 有回声风险。请使用耳机。');
       else if(spk==='lap') add('warn',5,10,'虽然有耳麦，声音却从笔记本扬声器出来——把输出也切到耳麦。');
       else if(spk==='bt') add('warn',5,10,'使用蓝牙耳机麦克风时会切到免提模式：音质下降、延迟增大。有线或 USB 更好。');
       else add('ok',10,10,'用耳机——回声回路已切断。');
@@ -897,7 +897,7 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
       var pos=v('pos');
       add(pos==='eye'?'ok':'warn', pos==='eye'?8:3, 8, pos==='eye'?'摄像头与眼睛齐平。':(pos==='low'?'仰拍了——把笔记本垫在几本书上。':'太近了——保持 50–70 cm，让肩膀入镜。'));
       var bg=v('bg');
-      add(bg==='mess'?'warn':'ok', bg==='mess'?2:6, 6, bg==='mess'?'背景杂乱——虚化一下，或选一面干净的墙。':'Fon neytral.');
+      add(bg==='mess'?'warn':'ok', bg==='mess'?2:6, 6, bg==='mess'?'背景杂乱——虚化一下，或选一面干净的墙。':'背景为中性。');
       var net=v('net');
       if(net==='far') add('bad',0,10,'上传 ≈ 0.8 Mbit/s——不够传 HD 视频，声音会中断。请靠近路由器或插网线。');
       else if(net==='hot') add('warn',5,10,'热点能用，但速度不稳定。留作备用方案。');
@@ -927,8 +927,8 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
   [{"t":"点两次“Allow”","task":"<p>在 Chrome 中打开了 Meet，请求麦克风时点了 <b>Allow</b>。但 Windows 11 中“允许应用访问麦克风”是关闭的。</p>","predict":{"q":"Meet 能听到你吗？","o":["能，浏览器授权就够了","不能，还需要 Windows 授权","只有在 Edge 里才能听到","只有插上耳机才行"],"a":1},"result":"Meet 会提示“未找到麦克风或麦克风被屏蔽”。","why":"权限有两层：Windows（系统层）授给浏览器，浏览器再授给网站。任何一层关闭，都没有信号。","more":"检查 <code>ms-settings:privacy-microphone</code> 和地址栏中的网站设置。"},
    {"t":"蓝牙耳机神秘的“音质变差”","task":"<p>一名学生用蓝牙耳机听音乐，音质很好。加入 Teams 通话后，又把这副耳机选作麦克风。</p>","predict":{"q":"会发生什么？","o":["什么都不会改变","音质明显下降","耳机自动关机","视频停止播放"],"a":1},"result":"对方的声音听起来发闷，“像打电话一样”。","why":"麦克风开启时，多数蓝牙耳机会切换到免提配置文件——双向但窄带的通道。","more":"解决办法：选笔记本或 USB 麦克风，蓝牙只用来听（在某些设备上可恢复高音质），或改用有线耳麦。"},
-   {"t":"一个房间里的两台设备","task":"<p>同一房间里的两名同学各用自己的笔记本加入了同一个 Zoom 会议，两人的麦克风和扬声器都开着。</p>","predict":{"q":"Natija?","o":["一切正常","强烈回声和啸叫（feedback）","只有视频卡顿","Zoom 把其中一人移出会议"],"a":1},"result":"啸叫和回声——整个会议都受干扰。","why":"一台笔记本扬声器的声音进入另一台的麦克风，循环放大。","more":"规则：一个房间只用一套音频设备。其他人只开视频，关掉麦克风和扬声器（Zoom 中选“Leave computer audio”）。"},
-   {"t":"虚拟背景“吃掉”人","task":"<p>房间昏暗，摄像头廉价。一名学生在 Zoom 中设了虚拟背景（海景）。</p>","predict":{"q":"看起来会怎样？","o":["Mukammal","手和头发边缘“时隐时现”","背景不显示","声音消失"],"a":1},"result":"人物边缘抖动，手一动身体就“融化”。","why":"抠像算法按光线和对比度区分人与背景。光线不足时，边界就模糊。","more":"先解决光线，再加特效。纯色墙面或“Blur”出错更少。"}]
+   {"t":"一个房间里的两台设备","task":"<p>同一房间里的两名同学各用自己的笔记本加入了同一个 Zoom 会议，两人的麦克风和扬声器都开着。</p>","predict":{"q":"结果是什么？","o":["一切正常","强烈回声和啸叫（feedback）","只有视频卡顿","Zoom 把其中一人移出会议"],"a":1},"result":"啸叫和回声——整个会议都受干扰。","why":"一台笔记本扬声器的声音进入另一台的麦克风，循环放大。","more":"规则：一个房间只用一套音频设备。其他人只开视频，关掉麦克风和扬声器（Zoom 中选“Leave computer audio”）。"},
+   {"t":"虚拟背景“吃掉”人","task":"<p>房间昏暗，摄像头廉价。一名学生在 Zoom 中设了虚拟背景（海景）。</p>","predict":{"q":"看起来会怎样？","o":["极佳","手和头发边缘“时隐时现”","背景不显示","声音消失"],"a":1},"result":"人物边缘抖动，手一动身体就“融化”。","why":"抠像算法按光线和对比度区分人与背景。光线不足时，边界就模糊。","more":"先解决光线，再加特效。纯色墙面或“Blur”出错更少。"}]
   </script></div>
 </section>
 
@@ -1059,10 +1059,10 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
           if(it[1]) need++;
           if(c.checked && it[1]){ ok++; l.className='ok'; }
           else if(c.checked && !it[1]){ wrong++; l.className='bad'; msg.push(':ik-yoq: '+it[0]+' — '+it[2]); }
-          else if(!c.checked && it[1]){ l.className='miss'; msg.push(':ik-ogoh: Yetishmayapti: '+it[0]+' — '+it[2]); } });
+          else if(!c.checked && it[1]){ l.className='miss'; msg.push(':ik-ogoh: 缺少： '+it[0]+' — '+it[2]); } });
         var o=document.getElementById('a15-bo');
-        if(ok===need && !wrong) o.innerHTML='<b style="color:var(--ok)">:ik-kubok: Boss yengildi! '+ok+'/'+need+'。</b> 这套方案基于“一个房间一套音频设备”的规则和备用计划。';
-        else o.innerHTML='<b>Natija: '+ok+'/'+need+' 正确， '+wrong+' 项多余。</b><br>'+msg.join('<br>');
+        if(ok===need && !wrong) o.innerHTML='<b style="color:var(--ok)">:ik-kubok: 首领已击败！ '+ok+'/'+need+'。</b> 这套方案基于“一个房间一套音频设备”的规则和备用计划。';
+        else o.innerHTML='<b>结果： '+ok+'/'+need+' 正确， '+wrong+' 项多余。</b><br>'+msg.join('<br>');
       });
     })();
     </script>
@@ -1318,7 +1318,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
