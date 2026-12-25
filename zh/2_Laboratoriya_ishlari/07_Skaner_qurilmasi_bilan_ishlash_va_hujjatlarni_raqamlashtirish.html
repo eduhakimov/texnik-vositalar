@@ -665,7 +665,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
   <p>扫描文件就是一张普通的数字图像。它的大小取决于三点：<b>像素数量</b>（纸张尺寸 × DPI）、<b>每个像素占用的位数</b>（色彩模式）和<b>压缩方式</b>（格式）。公式如下：</p>
-  <div class="callout def"><span class="ct">基本公式</span><p>宽度（px）= 宽度（mm）÷ 25.4 × DPI；高度（px）= 高度（mm）÷ 25.4 × DPI。<br><b>未压缩大小（字节）= 宽度（px）× 高度（px）× 位数 ÷ 8。</b><br>例如 A4（210×297 mm）、300 dpi、彩色：2480 × 3508 × 24 ÷ 8 ≈ 26.1 MB。DPI 提高一倍，大小变为原来的<b>四</b>倍。</p></div>
+  <div class="callout def"><span class="ct">核心公式</span><p>宽度（px）= 宽度（mm）÷ 25.4 × DPI；高度（px）= 高度（mm）÷ 25.4 × DPI。<br><b>未压缩大小（字节）= 宽度（px）× 高度（px）× 位数 ÷ 8。</b><br>例如 A4（210×297 mm）、300 dpi、彩色：2480 × 3508 × 24 ÷ 8 ≈ 26.1 MB。DPI 提高一倍，大小变为原来的<b>四</b>倍。</p></div>
   <div class="table-wrap"><div class="cap">表 7.1 任务 → 推荐设置（基于实践经验）</div>
   <table><thead><tr><th>任务</th><th>DPI</th><th>颜色模式</th><th>格式</th></tr></thead><tbody>
     <tr><td>在屏幕上阅读文字文档、电子邮件</td><td>150–200</td><td>灰度或黑白</td><td>PDF</td></tr>
@@ -708,7 +708,7 @@ code{color:var(--accent)}
 
   <h3>第 1 步：连接并检查扫描仪</h3>
   <ol class="steps">
-    <li><div class="st-title">连接</div><p>将扫描仪接通电源，并用 USB 线连接到计算机（网络多功能一体机应与计算机处于同一网络）。有些平板扫描仪带有<b>运输锁</b>（固定扫描头的按钮），新设备别忘了解锁。</p></li>
+    <li><div class="st-title">接线</div><p>将扫描仪接通电源，并用 USB 线连接到计算机（网络多功能一体机应与计算机处于同一网络）。有些平板扫描仪带有<b>运输锁</b>（固定扫描头的按钮），新设备别忘了解锁。</p></li>
     <li><div class="st-title">Windows 识别到了吗？</div><p>Windows 11：<span class="menu">设置（Win+I）→ 蓝牙和设备 → 打印机和扫描仪（Printers &amp; scanners）</span>。Windows 10：<span class="menu">设置 → 设备 → 打印机和扫描仪</span>。设备应出现在列表中；多功能一体机通常只显示一个名称。如果没有，请点击<b>添加设备</b>（Add device）按钮，或从厂商网站安装驱动。</p></li>
     <li><div class="st-title">设备管理器</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <span class="menu">设备管理器（Device Manager）</span> → <b>图像设备</b>（Imaging devices）。扫描仪出现在这里且没有黄色感叹号，说明驱动正常。驱动程序的深入操作见实验 17。</p></li>
     <li><div class="st-title">打开扫描仪</div><p>在“打印机和扫描仪”列表中点击设备 → <b>打开扫描仪</b>（Open scanner）。Windows 10 中需先点击<b>管理</b>（Manage）。这会打开 Windows Scan 应用（如未安装，Microsoft Store 会提示安装）。</p></li>

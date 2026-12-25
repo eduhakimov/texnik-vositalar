@@ -778,7 +778,7 @@ code{color:var(--accent)}
         <select id="a20-mic"><option value="none">无（靠提高嗓门讲）</option><option value="lav">无线领夹式（lavalier）</option><option value="desk">桌面麦克风</option><option value="lap">笔记本内置麦克风</option></select>
         <label for="a20-spk">扬声器</label>
         <select id="a20-spk"><option value="lap">笔记本扬声器</option><option value="disp">显示屏/投影仪内置扬声器</option><option value="act">有源音箱（一对）</option><option value="ceil">功放 + 壁挂/吸顶音箱</option></select>
-        <label for="a20-cam">摄像头</label>
+        <label for="a20-cam">摄像机</label>
         <select id="a20-cam"><option value="none">否</option><option value="lap">笔记本摄像头</option><option value="wide">广角 USB 摄像头（全场/教师）</option></select>
         <label for="a20-con">连接</label>
         <select id="a20-con"><option value="vga">仅 VGA 线</option><option value="hdmi">HDMI 线</option><option value="full">HDMI + USB‑C 转接器 + 无线投屏（备用）</option></select>
@@ -861,7 +861,7 @@ code{color:var(--accent)}
     document.getElementById('a20-tz').addEventListener('click',function(){
       check(); var n=need(), sel=function(id){ var e=document.getElementById('a20-'+id); return e.options[e.selectedIndex].text; };
       var t='<div class="table-wrap" style="margin-top:10px"><div class="cap">技术任务表 （复制并附加到报告中）</div><table><tbody>'+
-        [['Xona','最长的行 '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Kontent / gibrid',sel('c')+'; gibrid: '+sel('h')],['Kerakli tasvir','balandlik ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['Ovoz',sel('mic')+'; '+sel('spk')],['摄像头',sel('cam')+'; hujjat kamerasi: '+sel('doc')],['连接',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+        [['Xona','最长的行 '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Kontent / gibrid',sel('c')+'; gibrid: '+sel('h')],['Kerakli tasvir','balandlik ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['Ovoz',sel('mic')+'; '+sel('spk')],['摄像机',sel('cam')+'; hujjat kamerasi: '+sel('doc')],['连接',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
       document.getElementById('a20-out').insertAdjacentHTML('beforeend',t);
     });
     plan();

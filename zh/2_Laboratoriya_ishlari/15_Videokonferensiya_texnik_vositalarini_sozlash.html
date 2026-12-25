@@ -717,7 +717,7 @@ code{color:var(--accent)}
     <li><div class="st-title">连接设备并检查 Windows 是否识别</div><p>把耳麦插到 USB 端口（或 3.5 mm 插孔）。Windows 11：<b>设置（Win+I）→ 系统（System）→ 声音（Sound）</b>。“输出（Output）”和“输入（Input）”列表中应出现新设备。Windows 10 中的路径：<b>Settings → System → Sound</b>。</p></li>
     <li><div class="st-title">选择输入设备并测试</div><p>在“输入”部分选择耳麦的麦克风并点击它 → 把<b>输入音量（Input volume）</b>设为 70–85 左右 → <b>测试麦克风（Test your microphone）</b> → 用平常的声音说话 5 秒。说话时蓝色指示条应达到中间位置，不要冲到“红色区域”。</p></li>
     <li><div class="st-title">检查隐私权限</div><p>Windows 11：<b>设置 → 隐私和安全性（Privacy &amp; security）→ 麦克风</b>：“麦克风访问权限”、“允许应用访问麦克风”和<b>“允许桌面应用访问麦克风”</b>都要开启（Zoom 和 Teams 是桌面应用）。在<b>相机</b>部分也做同样设置。Windows 10：<b>Settings → Privacy → Microphone / Camera</b>。</p></li>
-    <li><div class="st-title">经典窗口：默认设备与通信设备</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mmsys.cpl</code> → <b>录制 （记录）</b> 标签. 右键点击配件麦克风 → <b>设置为默认设备</b> 和第 <b>设置为默认通信设备</b>. <b>联系方式</b> 标签可以在电话打开时调低其他声音，这对于音乐的背景很有用.</p></li>
+    <li><div class="st-title">经典窗口：默认设备与通信设备</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mmsys.cpl</code> → <b>Recording (Запись)</b> 选项卡。右键点击耳麦的麦克风 → <b>Set as Default Device</b> 和 <b>Set as Default Communication Device</b>。<b>Communications</b> 选项卡中可以选择通话时降低其他声音的音量，当后台还在放音乐时很有用。</p></li>
     <li><div class="st-title">试着“听听自己”</div><p>Recording → 麦克风 → <b>Properties → Listen</b> → 暂时勾选“Listen to this device”：你会在耳机里听到自己的声音（音色、噪声、有没有“沙沙声”）。检查完后<b>务必取消勾选</b>。</p></li>
   </ol>
   <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Win+R：快捷命令</span></div><pre>mmsys.cpl                  ← Ovoz (Sound) klassik oynasi
@@ -798,7 +798,7 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
         <select id="a15-mic"><option value="int">笔记本内置麦克风（Microphone Array）</option><option value="cam">网络摄像头麦克风（摄像头在架子上，距离 2 米）</option><option value="usb">USB 耳麦的麦克风</option></select>
         <label for="a15-spk">声音输出</label>
         <select id="a15-spk"><option value="lap">笔记本扬声器（音量大）</option><option value="bt">蓝牙耳机（自带麦克风，handsfree 模式）</option><option value="usb">USB 耳麦的耳机</option><option value="wired">有线耳机（3.5 mm）</option></select>
-        <label for="a15-cam">摄像头</label>
+        <label for="a15-cam">摄像机</label>
         <select id="a15-cam"><option value="lid">内置 HD 摄像头（遮挡盖关闭）</option><option value="int">内置 HD 摄像头（打开）</option><option value="usb">USB 网络摄像头 1080p（放在显示器上方）</option></select>
         <label for="a15-lvl">麦克风输入音量：<b id="a15-lv">35</b></label>
         <input type="range" id="a15-lvl" min="0" max="100" value="35" aria-label="麦克风音量">

@@ -665,9 +665,9 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
   <p>A scan file is just an ordinary digital image. Its size depends on three things: the <b>number of pixels</b> (paper size × DPI), the <b>bits per pixel</b> (colour mode) and the <b>compression method</b> (format). The formula:</p>
-  <div class="callout def"><span class="ct">Main formula</span><p>Width (px) = width (mm) ÷ 25.4 × DPI; Height (px) = height (mm) ÷ 25.4 × DPI.<br><b>Uncompressed size (bytes) = width (px) × height (px) × bits ÷ 8.</b><br>For example, A4 (210×297 mm), 300 dpi, colour: 2480 × 3508 × 24 ÷ 8 ≈ 26.1 MB. If the DPI doubles, the size grows <b>four</b> times.</p></div>
+  <div class="callout def"><span class="ct">The main formula</span><p>Width (px) = width (mm) ÷ 25.4 × DPI; Height (px) = height (mm) ÷ 25.4 × DPI.<br><b>Uncompressed size (bytes) = width (px) × height (px) × bits ÷ 8.</b><br>For example, A4 (210×297 mm), 300 dpi, colour: 2480 × 3508 × 24 ÷ 8 ≈ 26.1 MB. If the DPI doubles, the size grows <b>four</b> times.</p></div>
   <div class="table-wrap"><div class="cap">Table 7.1. Task → recommended settings (based on practical experience)</div>
-  <table><thead><tr><th>Task</th><th>DPI</th><th>Color mode</th><th>Format</th></tr></thead><tbody>
+  <table><thead><tr><th>Task</th><th>DPI</th><th>Colour mode</th><th>Format</th></tr></thead><tbody>
     <tr><td>Reading a text document on screen, e-mail</td><td>150–200</td><td>greyscale or black and white</td><td>PDF</td></tr>
     <tr><td>OCR (text recognition)</td><td>300</td><td>greyscale or black and white</td><td>searchable PDF</td></tr>
     <tr><td>Official document with a stamp, signature and colour letterhead</td><td>200–300</td><td>colour</td><td>PDF or JPEG</td></tr>
@@ -708,7 +708,7 @@ code{color:var(--accent)}
 
   <h3>Stage 1. Connect and check the scanner</h3>
   <ol class="steps">
-    <li><div class="st-title">Connect</div><p>Connect the scanner to the mains and to the computer with a USB cable (a network MFP must be on the same network as the computer). Some flatbed scanners have a <b>transport lock</b> (a button that holds the carriage): do not forget to release it on a new device.</p></li>
+    <li><div class="st-title">Connecting</div><p>Connect the scanner to the mains and to the computer with a USB cable (a network MFP must be on the same network as the computer). Some flatbed scanners have a <b>transport lock</b> (a button that holds the carriage): do not forget to release it on a new device.</p></li>
     <li><div class="st-title">Did Windows recognise it?</div><p>Windows 11: <span class="menu">Settings (Win+I) → Bluetooth and devices → Printers &amp; scanners</span>. Windows 10: <span class="menu">Settings → Devices → Printers and scanners</span>. The device should be in the list; an MFP usually appears under one name. If it is not there, press <b>Add device</b> or install the driver from the manufacturer’s website.</p></li>
     <li><div class="st-title">Device Manager</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <span class="menu">Device Manager</span> → <b>Imaging devices</b>. If the scanner appears here without a yellow exclamation mark, the driver is in place. In-depth work with drivers comes in Lab 17.</p></li>
     <li><div class="st-title">Opening the scanner</div><p>In the Printers and scanners list, click the device → <b>Open scanner</b>. In Windows 10, first press <b>Manage</b>. This opens the Windows Scan app (if it is not installed, the Microsoft Store will offer it).</p></li>
@@ -760,7 +760,7 @@ code{color:var(--accent)}
           <label>Paper / original</label><select data-k="p">
             <option value="210x297">A4 (210×297 mm)</option><option value="148x210">A5 (148×210 mm)</option><option value="100x150">Photo 10×15 cm</option><option value="80x200">Shop receipt (80×200 mm)</option><option value="85.6x54">ID card (85.6×54 mm)</option></select>
           <label>Resolution (DPI)</label><select data-k="d"><option>75</option><option>150</option><option>200</option><option selected>300</option><option>600</option><option>1200</option></select>
-          <label>Color mode</label><select data-k="b"><option value="1">Black and white (1 bit)</option><option value="8">Greyscale (8 bit)</option><option value="24" selected>Colour (24 bit)</option></select>
+          <label>Colour mode</label><select data-k="b"><option value="1">Black and white (1 bit)</option><option value="8">Greyscale (8 bit)</option><option value="24" selected>Colour (24 bit)</option></select>
           <label>Format</label><select data-k="f"><option value="bmp">BMP / TIFF (uncompressed)</option><option value="png">PNG (lossless)</option><option value="jpg">JPEG (medium quality)</option><option value="pdf">PDF (document)</option></select>
         </div>
         <div class="a07-pv"><div class="a07-pg"></div></div>
