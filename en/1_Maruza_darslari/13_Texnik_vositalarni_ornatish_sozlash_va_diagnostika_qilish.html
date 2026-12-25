@@ -642,7 +642,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>put the stages of installing a technical device and preparing it for use in the correct order</li><li>explain the purpose and sources of a driver and the tools for working with drivers in Windows</li><li>read the status icons and error codes in Device Manager and choose the right action</li><li>configure device parameters (resolution, default device, power mode)</li><li>apply the systematic fault-finding method (symptom → hypothesis → test → fix → documentation)</li><li>choose hardware and software diagnostic tools according to their purpose</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The Stages of Installing Technical Devices and Preparing Them for Use Are Studied</li><li>Methods of Installing, Setting Up and Configuring Technical Parameters of Device Drivers Are Reviewed</li><li>The Tools for Identifying and Diagnosing Main Malfunctions in Devices Are Covered</li></ol></div></div><div class="pyto"><p>The golden rule of diagnostics: check the simplest thing first. Is the cable connected? Is there power at the socket? Was the button pressed? Many “complicated faults” are solved by exactly these questions.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>put the stages of installing a technical device and preparing it for use in the correct order</li><li>explain the purpose and sources of a driver and the tools for working with drivers in Windows</li><li>read the status icons and error codes in Device Manager and choose the right action</li><li>configure device parameters (resolution, default device, power mode)</li><li>apply the systematic fault-finding method (symptom → hypothesis → test → fix → documentation)</li><li>choose hardware and software diagnostic tools according to their purpose</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The Stages of Installing Technical Devices and Preparing Them for Use Are Studied</li><li>Methods of Installing, Setting Up and Configuring Technical Parameters of Device Drivers Are Reviewed</li><li>The Tools for Identifying and Diagnosing Main Malfunctions in Devices Are Covered</li></ol></div></div><div class="pyto"><p>The golden rule of diagnostics: check the simplest thing first. Is the cable connected? Is there power at the socket? Was the button pressed? Many “complicated faults” are solved by exactly these questions.</p></div></section>
 <style>
   .m13-svg text{font-family:var(--f-body)}
   .m13-svg .t{fill:var(--text)} .m13-svg .m{fill:var(--muted)}
@@ -749,7 +749,7 @@ code{color:var(--accent)}
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-sozlama: Graphical tools</h4><ul>
       <li><b>Device Manager</b> — <code>devmgmt.msc</code>: status, driver, update, roll back, uninstall</li>
-      <li><b>System Information</b> — <code>msinfo32</code>: a full report on hardware and drivers</li>
+      <li><b>System Information</b> (<code>msinfo32</code>): a full report on hardware and drivers</li>
       <li><b>DirectX Diagnostic Tool</b> — <code>dxdiag</code>: video and audio devices, driver versions</li>
       <li><b>Settings → Bluetooth & devices</b>: printer, camera and mouse parameters</li>
     </ul></div>
@@ -779,7 +779,7 @@ usbhub       USB Hub Driver         Kernel
     <tr><td>down arrow</td><td>The device has been disabled</td><td>“Enable device”</td></tr>
     <tr><td><b>Code 28</b></td><td>The drivers for the device are not installed</td><td>Install a suitable driver</td></tr>
     <tr><td><b>Code 10</b></td><td>The device cannot start</td><td>Update or reinstall the driver, check the hardware</td></tr>
-    <tr><td><b>Code 22</b></td><td>Device is disabled</td><td>Enable it</td></tr>
+    <tr><td><b>Code 22</b></td><td>The device is switched off</td><td>Enable it</td></tr>
     <tr><td><b>Code 43</b></td><td>Windows has stopped the device because it reported problems</td><td>Disable the device and rescan, try another port/cable, check the hardware</td></tr>
     <tr><td>“Unknown device”</td><td>The OS did not recognize the device</td><td>Identify the device by its hardware ID (VEN/DEV or VID/PID) and find a driver</td></tr>
   </tbody></table></div>
@@ -883,14 +883,14 @@ usbhub       USB Hub Driver         Kernel
 
   <div class="w-quiz" data-title="Driver and configuration"><script type="application/json">
   [{"q":"After the graphics card driver was updated, games stopped working. What is done first?","o":["Roll back the driver (Roll Back)","Reinstalling Windows","Videokartani almashtirish","Download another driver from an unknown site"],"a":0,"e":"The problem is linked to the update — the simplest and safest step is to go back to the previous version."},
-   {"q":"What does “Code 28” mean in Device Manager?","o":["Drayver o‘rnatilmagan","Device is disabled","The device is working properly","Disk to‘lgan"],"a":0,"e":"Code 28 — the drivers are not installed."},
+   {"q":"What does “Code 28” mean in Device Manager?","o":["Drayver o‘rnatilmagan","The device is switched off","The device is working properly","Disk to‘lgan"],"a":0,"e":"Code 28 — the drivers are not installed."},
    {"q":"How can you identify the manufacturer of an “Unknown device”?","o":["By its Hardware IDs (VID/PID or VEN/DEV)","By the colour of the device","By restarting the computer","By changing the screen brightness"],"a":0,"e":"VID/VEN in the hardware ID is the manufacturer code."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Diagnostics" data-sub="Topic 13.3">
   <h2>The Tools for Identifying and Diagnosing Main Malfunctions in Devices Are Covered</h2>
-  <p class="lead-p">“The computer doesn’t work” is not a diagnosis, it is a complaint. A specialist’s job is to turn the complaint into a precise <b>symptom</b> and the symptom into a <b>cause</b>. This takes not random actions but a systematic method and the right tools.</p>
+  <p class="lead-p">“The computer is not working” is not a diagnosis, it is a complaint. The specialist’s job is to turn the complaint into a precise <b>symptom</b>, and the symptom into a <b>cause</b>. This calls not for random actions but for a systematic method and the right tools.</p>
 
   <h3>Diagnostic method</h3>
   <div class="grid c3">
@@ -1058,7 +1058,7 @@ usbhub       USB Hub Driver         Kernel
    {"q":"What is the main function of a driver?","o":["To turn OS commands into commands that a specific device understands","To protect the device from electric current","To clean the computer of viruses","Increasing internet speed"],"a":0,"e":"A driver is the interpreter between the OS and the device."},
    {"q":"What is the most reliable source of a driver?","o":["Windows Update or the manufacturer’s official website","Forumdagi arxiv","An unknown “driver pack” program","A file sent by your friend"],"a":0,"e":"Official, signed sources."},
    {"q":"What is the command to start Device Manager?","o":["devmgmt.msc","eventvwr.msc","dxdiag","chkdsk"],"a":0,"e":"Device Manager — devmgmt.msc."},
-   {"q":"What situation does the “Code 43” message indicate?","o":["Windows has stopped the device because it reported a problem","Device is disabled","Drayver o‘rnatilmagan","The device is working properly"],"a":0,"e":"Most often a connection, power or hardware problem."},
+   {"q":"What situation does the “Code 43” message indicate?","o":["Windows has stopped the device because it reported a problem","The device is switched off","Drayver o‘rnatilmagan","The device is working properly"],"a":0,"e":"Most often a connection, power or hardware problem."},
    {"q":"After a driver update the screen started to flicker. What is the first action?","o":["Roll back the driver","Monitorni almashtirish","BIOS’ni yangilash","Diskni formatlash"],"a":0,"e":"The problem is linked to the update."},
    {"q":"What is the first stage of the diagnostic method?","o":["Gathering information (symptom, time, previous changes)","Qurilmani ochish","Qismlarni almashtirish","Reinstalling the OS"],"a":0,"e":"First, a precise symptom and context."},
    {"q":"Which built-in Windows tool checks RAM?","o":["mdsched.exe (Windows xotira diagnostikasi)","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic."},

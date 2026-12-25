@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ztv", "title": "Configuring Monitors and Display Devices", "lead": "The fourth lab is a <b>“screen test drive”</b>. The monitor is out of the box and the cable is in — now it has to be set up properly: native resolution, maximum refresh rate, scaling, orientation, dual-screen modes, night light and colour calibration. In an in-browser mock-up of the Windows 10/11 <span class=\"menu\">Settings → System → Display</span> window you will solve four real situations, hunt for a “dead pixel” and then repeat everything on a real monitor.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain how a monitor's native resolution, refresh rate and pixel density are related", "you can set resolution, scaling, orientation and refresh rate in Windows 10/11 following the exact path", "you can pick the Win+P mode that fits the situation (Duplicate, Extend, Second screen only)", "you can calculate the «workspace» after scaling and justify a suitable scale", "you can use Night light, ClearType and colour calibration (dccw)", "you can find dead and stuck pixels with test images"], "plan": ["Configuring Monitors and Display Devices"], "file": "04_Monitor_va_displey_qurilmalarini_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ztv", "title": "Configuring Monitors and Display Devices", "lead": "The fourth lab is a <b>“screen test drive”</b>. The monitor is out of the box and the cable is in — now it has to be set up properly: native resolution, maximum refresh rate, scaling, orientation, dual-screen modes, night light and colour calibration. In an in-browser mock-up of the Windows 10/11 <span class=\"menu\">Settings → System → Display</span> window you will solve four real situations, hunt for a “dead pixel” and then repeat everything on a real monitor.", "duration": "2 academic hours (80 minutes)", "goals": ["explain how a monitor's native resolution, refresh rate and pixel density are related", "set resolution, scaling, orientation and refresh rate in Windows 10/11 following the exact path", "pick the Win+P mode that fits the situation (Duplicate, Extend, Second screen only)", "calculate the «workspace» after scaling and justify a suitable scale", "use Night light, ClearType and colour calibration (dccw)", "find dead and stuck pixels with test images"], "plan": ["Configuring Monitors and Display Devices"], "file": "04_Monitor_va_displey_qurilmalarini_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -642,7 +642,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain how a monitor's native resolution, refresh rate and pixel density are related</li><li>you can set resolution, scaling, orientation and refresh rate in Windows 10/11 following the exact path</li><li>you can pick the Win+P mode that fits the situation (Duplicate, Extend, Second screen only)</li><li>you can calculate the «workspace» after scaling and justify a suitable scale</li><li>you can use Night light, ClearType and colour calibration (dccw)</li><li>you can find dead and stuck pixels with test images</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Configuring Monitors and Display Devices</li></ol></div></div><div class="pyto"><p>Lab rule: <b>resolution — always «Recommended»</b>. If the text is small, change the <b>scale</b>, not the resolution. Lowering the resolution means blurring the picture.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain how a monitor's native resolution, refresh rate and pixel density are related</li><li>set resolution, scaling, orientation and refresh rate in Windows 10/11 following the exact path</li><li>pick the Win+P mode that fits the situation (Duplicate, Extend, Second screen only)</li><li>calculate the «workspace» after scaling and justify a suitable scale</li><li>use Night light, ClearType and colour calibration (dccw)</li><li>find dead and stuck pixels with test images</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Configuring Monitors and Display Devices</li></ol></div></div><div class="pyto"><p>Lab rule: <b>resolution — always «Recommended»</b>. If the text is small, change the <b>scale</b>, not the resolution. Lowering the resolution means blurring the picture.</p></div></section>
 <div class="hook"><b class="q">Why does a game «lag» and the text look blurry on an expensive 165 Hz monitor?</b><p>A classmate saved up their scholarship and bought a 27-inch QHD gaming monitor. At home it looks «soft», the letters are blurry, and mouse movement feels the same as on the old monitor. Open the settings: resolution 1920×1080, refresh rate 60 Hz, and the cable is an old HDMI instead of the DisplayPort from the box. Three small mistakes — and half the money is wasted. Today we learn to use a monitor at full strength from the very first day.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -664,7 +664,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <p>Monitor quality is determined by three «layers»: the <b>panel</b> (panel type and backlight), the <b>signal</b> (resolution, refresh rate, cable and graphics card capability) and the <b>settings</b> (scale, brightness, colour). The panel cannot be changed after purchase, but the other two are today's job.</p>
+  <p>Three “layers” determine monitor quality: the <b>panel</b> (matrix type and backlight), the <b>signal</b> (resolution, refresh rate, the capabilities of the cable and graphics card) and the <b>settings</b> (scaling, brightness, colour). The panel cannot be changed after purchase, while the other two are our job today.</p>
   <div class="table-wrap"><div class="cap">Table 4.1. Display technologies: a quick comparison</div>
   <table><thead><tr><th>Technology</th><th>How it works</th><th>Strength</th><th>Worth noting</th></tr></thead><tbody>
     <tr><td>LCD (TN)</td><td>liquid crystals pass or block light; lit from behind</td><td>fast response, cheap</td><td>narrow viewing angle, average colour</td></tr>
@@ -711,7 +711,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Open the display settings</div><p>Right-click an empty spot on the desktop → <span class="menu">Display settings</span> or <kbd>Win</kbd>+<kbd>I</kbd> → <span class="menu">System → Display</span>. If there are several screens, numbered rectangles appear in the diagram above; the <b>Identify</b> button shows a large number on each screen.</p></li>
     <li><div class="st-title">Resolution</div><p>In the «Scale &amp; layout» block, under <span class="menu">Display resolution</span> choose the value marked «(Recommended)» in the list. This is the monitor's native resolution.</p></li>
     <li><div class="st-title">Scale</div><p><span class="menu">Scale</span>: 100%, 125%, 150%… Start with the value Windows recommends; if the text is too small or too large, change it by one step. Some old programs may look blurry after scaling — that is normal.</p></li>
-    <li><div class="st-title">Field of study</div><p><span class="menu">Display orientation</span>: Landscape, Portrait, Landscape (flipped), Portrait (flipped). If the monitor stand rotates, you can use it vertically.</p></li>
+    <li><div class="st-title">Area</div><p><span class="menu">Display orientation</span>: Landscape, Portrait, Landscape (flipped), Portrait (flipped). If the monitor stand rotates, you can use it vertically.</p></li>
     <li><div class="st-title">Refresh rate</div><p>Windows 11: <span class="menu">System → Display → Advanced display → Choose a refresh rate</span>. Windows 10: <span class="menu">Display → Advanced display settings → Display adapter properties → Monitor tab</span>. Pick the highest value in the list. The «Display information» block of the same window also shows the current mode and bit depth.</p></li>
     <li><div class="st-title">Second screen</div><p><kbd>Win</kbd>+<kbd>P</kbd> — the quick panel: <b>PC screen only</b>, <b>Duplicate</b>, <b>Extend</b>, <b>Second screen only</b>. For full setup use <span class="menu">Multiple displays</span> in the Display window: drag the screens in the diagram to match their physical arrangement; «Make this my main display». If a screen is not visible — <b>Detect</b>.</p></li>
     <li><div class="st-title">Night light and HDR</div><p><span class="menu">Display → Night light</span>: turn on, Strength, schedule (sunset to sunrise or by the clock). On an HDR-capable monitor — the <span class="menu">Display → HDR</span> item.</p></li>
@@ -753,7 +753,7 @@ code{color:var(--accent)}
     <div class="a04-g">
       <div class="a04-f">
         <h5>Multiple displays (Win+P)</h5>
-        <label>Mode</label><select data-k="mode"><option value="pc">PC screen only</option><option value="dup">Review</option><option value="ext">Extend</option><option value="sec">Second screen only</option></select>
+        <label>Mode</label><select data-k="mode"><option value="pc">PC screen only</option><option value="dup">Review</option><option value="ext">Extension</option><option value="sec">Second screen only</option></select>
         <h5>Scale & layout</h5>
         <label>Scale</label><select data-k="scale"><option>100</option><option>125</option><option>150</option><option>175</option><option>200</option><option>225</option><option>250</option></select>
         <label>Display resolution</label><select data-k="res"></select>
@@ -783,7 +783,7 @@ code{color:var(--accent)}
         req:{res:'2880x1800',scale:'200',hz:'90',night:true}}
     ];
     var cur=0, done=[false,false,false,false], st=S.map(function(s){ return {mode:'pc',scale:'100',res:s.res[1],or:'l',hz:String(s.hz[0]),night:false}; });
-    var NM={mode:'Mode',scale:'Masshtab',res:'Resolution',or:'Field of study',hz:'Chastota',night:'Night light'};
+    var NM={mode:'Mode',scale:'Masshtab',res:'Resolution',or:'Area',hz:'Chastota',night:'Night light'};
     function q(k){ return w.querySelector('[data-k="'+k+'"]'); }
     function load(){
       var s=S[cur], t=st[cur];
@@ -853,7 +853,7 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">:ik-qidiruv: Pixel hunter</h4>
     <div class="a04-cols"></div>
     <canvas width="320" height="180" aria-label="Test screen"></canvas>
-    <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:8px"><span>Type of defect found:</span><select class="a04-type"><option value="">— select —</option><option value="dead">Dead pixel (always black)</option><option value="stuck">Stuck pixel (always red)</option></select><button class="btn sm primary a04-pc" type="button">:ik-tekshir: Answer</button><button class="btn sm a04-full" type="button">:ik-kompyuter: Full screen (real monitor)</button></div>
+    <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:8px"><span>Type of defect found:</span><select class="a04-type"><option value="">— choose —</option><option value="dead">Dead pixel (always black)</option><option value="stuck">Stuck pixel (always red)</option></select><button class="btn sm primary a04-pc" type="button">:ik-tekshir: Answer</button><button class="btn sm a04-full" type="button">:ik-kompyuter: Full screen (real monitor)</button></div>
     <div class="a04-pm">Choose a background colour and look the screen over carefully.</div>
     <div class="a04-fs" title="Click or press Esc — exit"></div>
   </div>
@@ -889,7 +889,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Full-screen test</span><p>In «Full screen» mode every click brings the next colour; after the last one the mode closes. Check the monitor from 30–50 cm with moderate room lighting. Write the location of any defect and the background it appeared on in the report.</p></div>
 
   <div class="hayot">
-    <div><span class="e">:ik-kod:</span><b>Developer</b>A vertical 24″ monitor shows 2–3 times more lines of code at a glance — that is why many people rotate their monitor.</div>
+    <div><span class="e">:ik-kod:</span><b>Programmer</b>A vertical 24″ monitor shows 2–3 times more lines of code at a glance, which is why many people rotate their monitor.</div>
     <div><span class="e">:ik-talaba:</span><b>Lecture hall</b>If the speaker chooses «Extend» instead of «Duplicate», the projector shows the slide while the laptop shows the notes and the next slide.</div>
     <div><span class="e">:ik-oy:</span><b>Late-night prep</b>When you study at night before an exam, Night light makes the screen warmer; many people turn it on automatically on a schedule.</div>
   </div>
@@ -925,10 +925,10 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-quiz" data-title="2. Which Win+P mode?" data-desc="Choose the mode that fits the situation."><script type="application/json">
-  [{"q":"The speaker wants to see the slide on the projector and the notes on the laptop.","o":["Extend","Takrorlash","PC screen only","Second screen only"],"a":0,"e":"Different content on different screens — Extend."},
-   {"q":"At a shop checkout the customer and the cashier must both see the same receipt.","o":["Takrorlash","Extend","Second screen only","PC screen only"],"a":0,"e":"The same picture on both screens — Duplicate."},
-   {"q":"Working on a large monitor with the laptop lid closed (the laptop screen is not needed).","o":["Second screen only","Takrorlash","Extend","PC screen only"],"a":0,"e":"Second screen only — the picture is only on the external monitor."},
-   {"q":"Unplug the projector and go back to working on the laptop alone.","o":["PC screen only","Takrorlash","Extend","Second screen only"],"a":0,"e":"PC screen only."}]
+  [{"q":"The speaker wants to see the slide on the projector and the notes on the laptop.","o":["Extension","Takrorlash","PC screen only","Second screen only"],"a":0,"e":"Different content on different screens — Extend."},
+   {"q":"At a shop checkout the customer and the cashier must both see the same receipt.","o":["Takrorlash","Extension","Second screen only","PC screen only"],"a":0,"e":"The same picture on both screens — Duplicate."},
+   {"q":"Working on a large monitor with the laptop lid closed (the laptop screen is not needed).","o":["Second screen only","Takrorlash","Extension","PC screen only"],"a":0,"e":"Second screen only — the picture is only on the external monitor."},
+   {"q":"Unplug the projector and go back to working on the laptop alone.","o":["PC screen only","Takrorlash","Extension","Second screen only"],"a":0,"e":"PC screen only."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Workspace and aspect ratio" data-desc="Three lines: horizontal pixels, vertical pixels, scale percentage (an integer). Print two lines: «Ish maydoni: W×H» (each is pixels × 100 ÷ scale, integer division //) and «Nisbat: a:b» (reduced by the GCD; use math.gcd). The multiplication sign is «×». (The words «Ish maydoni» and «Nisbat» are printed in Uzbek exactly as written; gloss: workspace, ratio.)" data-stdin="2560\n1440\n125">
@@ -994,11 +994,11 @@ print(f"Nisbat: {w // g}:{h // g}")
         #a04-boss .a04-br{margin-top:10px;white-space:pre-line;font-weight:600}
       </style>
       <div class="a04-bf">
-        <label>Win+P mode</label><select data-b="mode"><option value="">—</option><option value="dup">Review</option><option value="ext">Extend</option><option value="sec">Second screen only</option></select>
+        <label>Win+P mode</label><select data-b="mode"><option value="">—</option><option value="dup">Review</option><option value="ext">Extension</option><option value="sec">Second screen only</option></select>
         <label>Projector resolution</label><select data-b="res"><option value="">—</option><option value="1024">1024×768</option><option value="1920">1920×1080</option><option value="1280">1280×720</option></select>
         <label>Projector position in the diagram</label><select data-b="pos"><option value="">—</option><option value="r">to the right of the laptop</option><option value="l">to the left of the laptop</option><option value="t">above the laptop</option></select>
         <label>Main display</label><select data-b="main"><option value="">—</option><option value="nb">laptop screen</option><option value="pr">projector</option></select>
-        <label>Slide show monitor in the presentation program</label><select data-b="show"><option value="">—</option><option value="pr">projector</option><option value="nb">laptop screen</option><option value="auto">makes no difference</option></select>
+        <label>Slide show monitor in the presentation program</label><select data-b="show"><option value="">—</option><option value="pr">projector</option><option value="nb">laptop screen</option><option value="auto">no difference</option></select>
       </div>
       <div class="row" style="margin-top:10px"><button class="btn sm primary a04-bc" type="button">:ik-tekshir: Check</button></div>
       <div class="a04-br"></div>
@@ -1014,7 +1014,7 @@ print(f"Nisbat: {w // g}:{h // g}")
       });
     })();
     </script>
-    <p style="margin-top:12px"><b>A real task:</b> in the lab, do exactly this setup with a second monitor or projector, turn on presenter view in the presentation program and add screenshots of both screens to the report.</p>
+    <p style="margin-top:12px"><b>Real task:</b> do exactly this setup in the laboratory with a second monitor or projector, turn on presenter view in the presentation program and add screenshots of both screens to your report.</p>
   </div>
 </section>
 
@@ -1083,7 +1083,7 @@ print(f"Nisbat: {w // g}:{h // g}")
     <div><b>Native resolution</b>«Recommended» — the sharpest picture; any other resolution — blur.</div>
     <div><b>Scale is the tool for enlarging</b>Workspace = resolution ÷ scale.</div>
     <div><b>Check the Hz</b>The highest value in Advanced display; the cable and port matter too.</div>
-    <div><b>Win+P</b>Duplicate, Extend, Second screen only — depending on the task.</div>
+    <div><b>Win+P</b>Duplicate, Extend, Second screen only: depending on the task.</div>
     <div><b>Arrangement diagram</b>Match the screens in the diagram to their physical arrangement.</div>
     <div><b>Eyes and colour</b>Night light, ClearType (cttune), calibration (dccw), OSD.</div>
     <div><b>Acceptance test</b>Check dead and stuck pixels with solid-colour backgrounds.</div>

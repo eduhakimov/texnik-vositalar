@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "安装并配置打印机和MFP设备", "lead": "今天工作室来了一台新的<b>多功能一体机（MFP）</b>：打印机、扫描仪和复印机集于一身。你将通过USB和网络（IP地址）把它添加到Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理<b>打印队列</b>（print queue）：在模拟器和实验室电脑上排除“脱机”、“卡纸”、“队列卡住”等情况。", "duration": "2 个学时（80 分钟）", "goals": ["你能区分打印机的类型和 MFP 的组成，以及它们的连接方式（USB、Ethernet、Wi-Fi）", "你能在 Windows 10/11 中自动和手动（按 IP 地址）添加打印机", "你能选择默认打印机，并正确设置“让 Windows 管理我的默认打印机”选项", "你能打印测试页，并调整打印设置（双面、份数、每张纸的页数）", "你能对打印队列中的文档执行暂停、继续、重新启动和取消", "你能重启 Print Spooler 服务并清除卡死的队列", "你能计算用纸量和单页成本"], "plan": ["安装并配置打印机和MFP设备"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "安装并配置打印机和MFP设备", "lead": "今天工作室来了一台新的<b>多功能一体机（MFP）</b>：打印机、扫描仪和复印机集于一身。你将通过USB和网络（IP地址）把它添加到Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理<b>打印队列</b>（print queue）：在模拟器和实验室电脑上排除“脱机”、“卡纸”、“队列卡住”等情况。", "duration": "2 个学时（80 分钟）", "goals": ["区分打印机的类型和 MFP 的组成，以及它们的连接方式（USB、Ethernet、Wi-Fi）", "在 Windows 10/11 中自动和手动（按 IP 地址）添加打印机", "选择默认打印机，并正确设置“让 Windows 管理我的默认打印机”选项", "打印测试页，并调整打印设置（双面、份数、每张纸的页数）", "对打印队列中的文档执行暂停、继续、重新启动和取消", "重启 Print Spooler 服务并清除卡死的队列", "计算用纸量和单页成本"], "plan": ["安装并配置打印机和MFP设备"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -642,7 +642,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能区分打印机的类型和 MFP 的组成，以及它们的连接方式（USB、Ethernet、Wi-Fi）</li><li>你能在 Windows 10/11 中自动和手动（按 IP 地址）添加打印机</li><li>你能选择默认打印机，并正确设置“让 Windows 管理我的默认打印机”选项</li><li>你能打印测试页，并调整打印设置（双面、份数、每张纸的页数）</li><li>你能对打印队列中的文档执行暂停、继续、重新启动和取消</li><li>你能重启 Print Spooler 服务并清除卡死的队列</li><li>你能计算用纸量和单页成本</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>安装并配置打印机和MFP设备</li></ol></div></div><div class="pyto"><p>实验室规则：打印机“不工作”时，先看<b>打印机本身</b>（屏幕提示、纸张、指示灯），再看<b>队列</b>，然后看<b>服务</b>。重装驱动是最后一步。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分打印机的类型和 MFP 的组成，以及它们的连接方式（USB、Ethernet、Wi-Fi）</li><li>在 Windows 10/11 中自动和手动（按 IP 地址）添加打印机</li><li>选择默认打印机，并正确设置“让 Windows 管理我的默认打印机”选项</li><li>打印测试页，并调整打印设置（双面、份数、每张纸的页数）</li><li>对打印队列中的文档执行暂停、继续、重新启动和取消</li><li>重启 Print Spooler 服务并清除卡死的队列</li><li>计算用纸量和单页成本</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>安装并配置打印机和MFP设备</li></ol></div></div><div class="pyto"><p>实验室规则：如果有人说打印机“不工作了”，先看<b>打印机本身</b>（屏幕提示、纸张、指示灯），再看打印<b>队列</b>，然后看<b>服务</b>。重装驱动是最后一步。</p></div></section>
 <div class="hook"><b class="q">为什么教务办公室的打印机不打印“Kurs ishi.pdf”，还让整个队列停了下来？</b><p>交作业的日子。十名学生把文档发到教务办公室的打印机，却什么也打不出来。队列窗口里第一个文档旁写着“错误——卡纸”，其余的显示“排队中”。有人把打印机关了又开，有人一遍遍重发文档——队列越来越长。其实这是一件 2 分钟的事：取出卡住的纸，<b>重新启动</b>第一个文档，队列自己就会继续走。今天你要掌握的就是这项“2 分钟”的本领。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -711,8 +711,8 @@ code{color:var(--accent)}
   <h3>第 1 步. 开箱和首次启动</h3>
   <ol class="steps">
     <li><div class="st-title">取下运输保护</div><p>新打印机里有固定内部部件的橙色或蓝色<b>运输胶带</b>，墨盒上还有保护膜。如果不取下，打印机会提示“卡纸”或“墨盒错误”。盒子里的快速入门指南（Quick Start Guide）会标明有哪些胶带。</p></li>
-    <li><div class="st-title">配置页</div><p>许多打印机可以通过按键组合或菜单打印自己的信息页（Configuration / Network Configuration Page）。页上有：型号、序列号、已打印页数，如果已接入网络，还有<b>IP 地址</b>。这个 IP 之后会用到。</p></li>
-    <li><div class="st-title">通过 USB 连接</div><p>许多厂商建议让驱动安装程序自己提示<b>什么时候</b>插上线缆。Windows 常常自己找到内置驱动：线缆一接上，右下角就会出现“正在设置设备”的提示。</p></li>
+    <li><div class="st-title">配置页</div><p>许多打印机可以通过按键组合或菜单打印自身的信息页（Configuration / Network Configuration Page）。上面有：型号、序列号、已打印页数，如已联网还有 <b>IP 地址</b>。这个 IP 稍后会用到。</p></li>
+    <li><div class="st-title">通过 USB 连接</div><p>许多厂商建议由驱动安装程序提示你<b>何时</b>连接线缆。Windows 常常能自行找到内置驱动：线缆一接上，右下角就会出现“正在设置设备”的提示。</p></li>
   </ol>
 
   <h3>第 2 步. 在 Windows 10/11 中添加打印机</h3>
@@ -1098,7 +1098,7 @@ print(f"Hafta: {kun // kun_hafta}")
       build();
     })();
     </script>
-    <p style="margin-top:12px"><b>实际任务：</b>在 Windows 中<b>删除</b>实验室的打印机（Printers & scanners → 打印机 → Remove），再按 IP 地址重新添加，打印测试页，并用屏幕截图记录整个过程。未经实验员允许，不要删除驱动程序。</p>
+    <p style="margin-top:12px"><b>实战任务：</b>把实验室打印机从 Windows 中<b>删除</b>（打印机和扫描仪 → 打印机 → 删除），再按 IP 地址重新添加，打印测试页，并用截图记录整个过程。未经实验员许可不要删除驱动程序。</p>
   </div>
 </section>
 
@@ -1112,7 +1112,7 @@ print(f"Hafta: {kun // kun_hafta}")
     <li>队列卡死：停止 Spooler → 删除 spool\PRINTERS 里的文件 → 启动。</li>
     <li>纸张数 = 份数 × ⌈⌈页数 ÷ 每张纸的页数⌉ ÷ 面数⌉。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"队列窗口标题写着“Paused”。该怎么办？","o":["在打印机菜单中取消勾选“Pause printing”","Drayverni o‘chirish","重装计算机","Qog‘ozni almashtirish"],"a":0,"e":"整台打印机都被暂停了——文档在队列中等待。"},
    {"q":"Windows 测试页打印出来了。这能确认什么？","o":["驱动程序、端口和连接工作正常","Kartrij to‘la","Printer rangli","Spooler o‘chirilgan"],"a":0,"e":"测试页检查的是整条路径——从 Windows 到打印机。"},
    {"q":"如果 Print Spooler 停止了会怎样？","o":["任何程序都无法打印","只是不能彩色打印","打印机运行更快","只有 PDF 打印机能用"],"a":0,"e":"所有打印机（包括虚拟的）都通过 Spooler 工作。"},
@@ -1153,7 +1153,7 @@ print(f"Hafta: {kun // kun_hafta}")
    "大学机房：供 30 名学生共用的网络 MFP，计费和配额。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>至少 3 台设备，每台至少 7 个参数；注明官方来源</td><td>2</td></tr>
     <tr><td>单页成本和每月费用的计算（注明价格来源和日期）</td><td>1</td></tr>
     <tr><td>符合用户需求的选择和有依据的结论</td><td>1</td></tr>

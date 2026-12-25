@@ -642,7 +642,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>按正确顺序完成安装技术设备并使其投入使用的各个阶段</li><li>说明驱动程序的作用、来源以及Windows中处理驱动程序的工具</li><li>读懂设备管理器中的状态图标和错误代码，并选择合适的措施</li><li>配置设备参数（分辨率、默认设备、电源模式）</li><li>运用系统化的故障查找方法（症状 → 假设 → 测试 → 排除 → 记录）</li><li>按用途选择硬件和软件诊断工具</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>学习安装技术设备并使其做好使用准备的阶段</li><li>探讨设备驱动程序的安装、设置及技术参数配置方法</li><li>介绍识别和诊断设备主要故障的工具</li></ol></div></div><div class="pyto"><p>诊断的黄金法则：先检查最简单的地方。线接好了吗？插座有电吗？按钮按下了吗？许多“复杂故障”恰恰就在这些问题上解决。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>按正确顺序完成安装技术设备并使其投入使用的各个阶段</li><li>说明驱动程序的作用、来源以及Windows中处理驱动程序的工具</li><li>读懂设备管理器中的状态图标和错误代码，并选择合适的措施</li><li>配置设备参数（分辨率、默认设备、电源模式）</li><li>运用系统化的故障查找方法（症状 → 假设 → 测试 → 排除 → 记录）</li><li>按用途选择硬件和软件诊断工具</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>学习安装技术设备并使其做好使用准备的阶段</li><li>探讨设备驱动程序的安装、设置及技术参数配置方法</li><li>介绍识别和诊断设备主要故障的工具</li></ol></div></div><div class="pyto"><p>诊断的黄金法则：先检查最简单的地方。线接好了吗？插座有电吗？按钮按下了吗？许多“复杂故障”恰恰就在这些问题上解决。</p></div></section>
 <style>
   .m13-svg text{font-family:var(--f-body)}
   .m13-svg .t{fill:var(--text)} .m13-svg .m{fill:var(--muted)}
@@ -652,7 +652,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"Drayver (driver)","d":"教操作系统如何与某个具体设备“对话”的专用程序。没有驱动程序，操作系统能识别设备，但无法完全控制它。"},
    {"t":"即插即用（Plug and Play，PnP）","d":"连接设备时，操作系统自动识别设备并找到、安装合适驱动程序的技术。"},
@@ -749,7 +749,7 @@ code{color:var(--accent)}
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-sozlama: 图形工具</h4><ul>
       <li><b>设备管理器</b>——<code>devmgmt.msc</code>：状态、驱动程序、更新、回退、卸载</li>
-      <li><b>系统信息</b>——<code>msinfo32</code>：硬件和驱动程序的完整报告</li>
+      <li><b>系统信息</b>（<code>msinfo32</code>）：关于硬件和驱动程序的完整报告</li>
       <li><b>DirectX诊断工具</b>——<code>dxdiag</code>：视频和音频设备、驱动程序版本</li>
       <li><b>设置 → 蓝牙和其他设备</b>：打印机、摄像头、鼠标参数</li>
     </ul></div>
@@ -779,7 +779,7 @@ usbhub       USB Hub Driver         Kernel
     <tr><td>向下箭头</td><td>设备已被禁用</td><td>“启用设备”</td></tr>
     <tr><td><b>Code 28</b></td><td>未安装该设备的驱动程序</td><td>安装合适的驱动程序</td></tr>
     <tr><td><b>Code 10</b></td><td>设备无法启动</td><td>更新或重新安装驱动程序，检查硬件</td></tr>
-    <tr><td><b>Code 22</b></td><td>设备已禁用</td><td>启用</td></tr>
+    <tr><td><b>Code 22</b></td><td>设备已关闭</td><td>启用</td></tr>
     <tr><td><b>Code 43</b></td><td>因设备报告了问题，Windows已将其停止</td><td>禁用设备后重新扫描，换端口/线缆，检查硬件</td></tr>
     <tr><td>“未知设备”</td><td>操作系统未能识别设备</td><td>通过硬件ID（VEN/DEV或VID/PID）确定设备并找到驱动程序</td></tr>
   </tbody></table></div>
@@ -883,14 +883,14 @@ usbhub       USB Hub Driver         Kernel
 
   <div class="w-quiz" data-title="驱动程序与配置"><script type="application/json">
   [{"q":"显卡驱动程序更新后游戏无法运行。首先做什么？","o":["回退驱动程序（Roll Back）","重新安装 Windows","Videokartani almashtirish","从不明网站下载另一个驱动程序"],"a":0,"e":"问题与更新有关——最简单安全的一步是回到之前的版本。"},
-   {"q":"设备管理器中的“Code 28”表示什么？","o":["Drayver o‘rnatilmagan","设备已禁用","设备运行正常","Disk to‘lgan"],"a":0,"e":"Code 28——驱动程序未安装。"},
+   {"q":"设备管理器中的“Code 28”表示什么？","o":["Drayver o‘rnatilmagan","设备已关闭","设备运行正常","Disk to‘lgan"],"a":0,"e":"Code 28——驱动程序未安装。"},
    {"q":"如何确定“未知设备”的制造商？","o":["通过硬件ID（VID/PID或VEN/DEV）","看设备的颜色","重启电脑","调整屏幕亮度"],"a":0,"e":"硬件ID中的VID/VEN是制造商代码。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="诊断" data-sub="主题 13.3">
   <h2>介绍识别和诊断设备主要故障的工具</h2>
-  <p class="lead-p">“电脑不工作”不是诊断，而是投诉。专业人员的任务是把投诉变成准确的<b>症状</b>，再把症状变成<b>原因</b>。这需要的不是随意的操作，而是系统化的方法和合适的工具。</p>
+  <p class="lead-p">“电脑坏了”不是诊断，而是抱怨。专业人员的任务是把抱怨变成准确的<b>症状</b>，再把症状归结为<b>原因</b>。这靠的不是随意尝试，而是系统的方法和合适的工具。</p>
 
   <h3>诊断方法</h3>
   <div class="grid c3">
@@ -1015,7 +1015,7 @@ usbhub       USB Hub Driver         Kernel
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误做法</th><th>为什么危险</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>使用不明的“驱动更新”程序</td><td>广告、恶意软件、不兼容的驱动程序</td><td>Windows Update或制造商官方网站</td></tr>
+    <tr><td>使用不明的“驱动更新”程序</td><td>广告、恶意软件、不兼容的驱动程序</td><td>Windows Update 或厂商官方网站</td></tr>
     <tr><td>同时更改好几样东西</td><td>你将不知道是哪个更改起了作用</td><td>一步——一次测试</td></tr>
     <tr><td>“随便”更新正常工作设备的驱动程序</td><td>新版本可能带来新问题</td><td>有问题或出于安全原因时再更新，先创建还原点</td></tr>
     <tr><td>带电在机箱内操作</td><td>触电和短路的危险</td><td>关机、拔掉线缆、ESD防护</td></tr>
@@ -1056,9 +1056,9 @@ usbhub       USB Hub Driver         Kernel
   <div class="w-quiz" data-title="讲座 13 结业测试"><script type="application/json">
   [{"q":"使技术设备投入使用的正确准备顺序是哪个？","o":["验收 → 场地 → 连接 → 驱动 → 配置 → 测试 → 文档","驱动 → 验收 → 测试 → 连接","配置 → 验收 → 文档 → 连接","测试 → 驱动 → 场地 → 验收"],"a":0,"e":"每个阶段都建立在前一个阶段之上。"},
    {"q":"驱动程序的主要作用是什么？","o":["把操作系统的命令转换为具体设备能理解的命令","保护设备免受电流伤害","清除电脑中的病毒","提高网速"],"a":0,"e":"驱动程序是操作系统与设备之间的翻译。"},
-   {"q":"驱动程序最可靠的来源是哪个？","o":["Windows Update或制造商官方网站","Forumdagi arxiv","不明的“驱动包”程序","朋友发来的文件"],"a":0,"e":"官方的、有签名的来源。"},
+   {"q":"驱动程序最可靠的来源是哪个？","o":["Windows Update 或厂商官方网站","Forumdagi arxiv","不明的“驱动包”程序","朋友发来的文件"],"a":0,"e":"官方的、有签名的来源。"},
    {"q":"启动设备管理器的命令是什么？","o":["devmgmt.msc","eventvwr.msc","dxdiag","chkdsk"],"a":0,"e":"Device Manager — devmgmt.msc."},
-   {"q":"“Code 43”提示表示什么情况？","o":["因设备报告了问题，Windows将其停止","设备已禁用","Drayver o‘rnatilmagan","设备运行正常"],"a":0,"e":"多半是连接、供电或硬件问题。"},
+   {"q":"“Code 43”提示表示什么情况？","o":["因设备报告了问题，Windows将其停止","设备已关闭","Drayver o‘rnatilmagan","设备运行正常"],"a":0,"e":"多半是连接、供电或硬件问题。"},
    {"q":"驱动程序更新后屏幕开始闪烁。第一步措施是什么？","o":["回退驱动程序","Monitorni almashtirish","BIOS’ni yangilash","Diskni formatlash"],"a":0,"e":"问题与更新有关。"},
    {"q":"诊断方法的第一阶段是什么？","o":["收集信息（症状、时间、之前的更改）","Qurilmani ochish","Qismlarni almashtirish","重新安装操作系统"],"a":0,"e":"先要有准确的症状和背景。"},
    {"q":"Windows中检查内存（RAM）的内置工具是什么？","o":["mdsched.exe (Windows xotira diagnostikasi)","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic。"},
@@ -1096,7 +1096,7 @@ usbhub       USB Hub Driver         Kernel
   ["激光打印机（通过USB和网络）","喷墨多功能一体机（扫描仪 + 打印机）","Multimedia proyektor","Interaktiv panel","USB veb-kamera","笔记本电脑（Wi-Fi和电池问题）","台式电脑（无法开机和过热）","带平板扫描仪的文档数字化工作站","外接显示器（HDMI/DisplayPort）","Bluetooth garnitura","视频会议室系统（摄像头 + 扬声电话）","通过网络连接的IP摄像头"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>安装检查清单完整且顺序合理</td><td>1</td></tr>
     <tr><td>故障表在技术上正确</td><td>2</td></tr>
     <tr><td>诊断树符合“由简到繁”的原则</td><td>1</td></tr>
@@ -1109,7 +1109,7 @@ usbhub       USB Hub Driver         Kernel
   <div class="takeaways">
     <div><b>7个阶段</b>验收、场地、连接、驱动、配置、测试、文档。</div>
     <div><b>ESD</b>机箱内——断电并做好防静电防护。</div>
-    <div><b>驱动程序</b>操作系统与设备之间的翻译；只用官方、有签名的来源。</div>
+    <div><b>驱动程序</b>操作系统与设备之间的翻译；只从官方的、经过签名的来源获取。</div>
     <div><b>Device Manager</b>“!”和代码：28——没有驱动程序，22——已禁用，10——无法启动，43——已停止。</div>
     <div><b>Roll Back</b>更新后出问题时最快的解决办法。</div>
     <div><b>配置</b>分辨率、默认设备、纸张、电源——每种设备都有自己的清单。</div>

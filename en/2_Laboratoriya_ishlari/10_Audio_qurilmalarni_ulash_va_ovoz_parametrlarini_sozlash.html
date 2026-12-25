@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "laboratoriya", "num": 10, "prog": "ztv", "title": "Connecting Audio Devices and Configuring Sound Parameters", "lead": "The speaker is connected — but the sound comes out of the laptop. In Zoom they can't hear you, or your voice “crackles” and breaks up. Today we will connect audio devices properly, choose the <b>output and input</b> devices in Windows, check the left and right channels with a real test signal and set levels without clipping or noise in a <b>mixer simulator</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["You can identify and connect audio connectors (3.5 mm TRS/TRRS, USB, XLR, HDMI, optical, Bluetooth)", "In Windows, you can select a standard input and output device, and adjust the volume and balance", "You can test the left and right channels of your colon with a test signal", "You can set the microphone to the recommended speech range (approximately −12...−6 dBFS)", "You can control the balance of clipping, noise and background music in the mixer", "you can do simple calculations on discretion frequency, resolution and dB"], "plan": ["Connecting Audio Devices and Configuring Sound Parameters"], "file": "10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "laboratoriya", "num": 10, "prog": "ztv", "title": "Connecting Audio Devices and Configuring Sound Parameters", "lead": "The speaker is connected — but the sound comes out of the laptop. In Zoom they can't hear you, or your voice “crackles” and breaks up. Today we will connect audio devices properly, choose the <b>output and input</b> devices in Windows, check the left and right channels with a real test signal and set levels without clipping or noise in a <b>mixer simulator</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish audio connectors (3.5 mm TRS/TRRS, USB, XLR, HDMI, optical, Bluetooth) and connect them correctly", "choose the default output and input devices in Windows and adjust volume and balance", "check the left and right channels of headphones or speakers with a test signal", "bring the microphone level into the range recommended for speech (about −12…−6 dBFS)", "control clipping, noise and the balance of background music in a mixer", "perform simple calculations with sampling rate, bit depth and dB"], "plan": ["Connecting Audio Devices and Configuring Sound Parameters"], "file": "10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can identify and connect audio connectors (3.5 mm TRS/TRRS, USB, XLR, HDMI, optical, Bluetooth)</li><li>In Windows, you can select a standard input and output device, and adjust the volume and balance</li><li>You can test the left and right channels of your colon with a test signal</li><li>You can set the microphone to the recommended speech range (approximately −12...−6 dBFS)</li><li>You can control the balance of clipping, noise and background music in the mixer</li><li>you can do simple calculations on discretion frequency, resolution and dB</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Connecting Audio Devices and Configuring Sound Parameters</li></ol></div></div><div class="pyto"><p>The two rules of voice editing: <b>move the microphone closer</b> (change the distance, not the amplifier) and <b>Do not touch 0 dBFS</b> then the digital audio is cut and no software can recover it.</p></div></section>
-<div class="hook"><b class="q">Why is the sound coming from your laptop instead of a new speaker?</b><p>You bring a new USB stick into the classroom, and it's plugged in, and the light is on... but music still comes out of that laptop's tiny speaker. <b>which device is standard</b> and the <b>floors</b> So today we're going to sort them out.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>distinguish audio connectors (3.5 mm TRS/TRRS, USB, XLR, HDMI, optical, Bluetooth) and connect them correctly</li><li>choose the default output and input devices in Windows and adjust volume and balance</li><li>check the left and right channels of headphones or speakers with a test signal</li><li>bring the microphone level into the range recommended for speech (about −12…−6 dBFS)</li><li>control clipping, noise and the balance of background music in a mixer</li><li>perform simple calculations with sampling rate, bit depth and dB</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Connecting Audio Devices and Configuring Sound Parameters</li></ol></div></div><div class="pyto"><p>Two rules of sound setup: <b>put the microphone closer</b> (change the distance, not the gain) and <b>do not touch 0 dBFS</b>: beyond it digital sound is clipped and no program can restore it.</p></div></section>
+<div class="hook"><b class="q">Why does the sound come from the laptop instead of the new speaker?</b><p>You have brought a new USB speaker to the department, plugged it in, its light is on… yet the music still comes from the laptop’s thin little speaker. Later you record a video lesson: the microphone is very quiet, and when you boost it, “crackling” appears. Both problems have one root: <b>which device is the default</b> in Windows and how the <b>levels</b> are set. Today we put them in order.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -665,45 +665,45 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Work procedure" data-sub="Lab">
   <h2>About the lab work</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Skills in connecting audio devices to a computer, selecting and configuring output and input devices in Windows, checking stereo channels, balancing microphone and background noise levels without clipping and with low noise.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">Windows 10/11 computer, headset (3.5 mm or USB), speakerphone, microphone or set-top box, preferably a USB or XLR microphone and audio interface; Windows Sound Recorder app, free <b>Audacity</b>; test-signal generator and mixer simulator on this page.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Develop the skills of connecting audio devices to a computer, choosing and setting up output and input devices in Windows, checking stereo channels, and balancing microphone and background levels without clipping and with low noise.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">A Windows 10/11 computer, headphones (3.5 mm or USB), a speaker, a microphone or headset, if possible a USB or XLR microphone and audio interface; the Windows Sound Recorder app, the free <b>Audacity</b>; the test signal generator and mixer simulator on this page.</p></div>
   </div>
   <h3>Procedure</h3>
   <ol class="num-list">
-    <li>Identify the audio connectors on computers and devices, draw a connection diagram.</li>
-    <li>Sample task 1: Plug the output device, mark it as standard, run a left-right test.</li>
-    <li>Sample task 2: plug in the microphone, check for permissions, set the input volume and record a 30-second speech.</li>
-    <li>Perform the scenario of Online lesson in a mixer simulator; then repeat it on the actual recording.</li>
-    <li>Perform independent tasks and a Boss level (podcast).</li>
+    <li>Identify the audio connectors on the computer and devices and draw a connection diagram.</li>
+    <li>Worked task 1: connect an output device, set it as default and run the left-right test.</li>
+    <li>Worked task 2: connect a microphone, check the permissions, set the input level and record 30 seconds of speech.</li>
+    <li>Carry out the “Online lesson” scenario in the mixer simulator; then repeat it in a real recording.</li>
+    <li>Do the independent tasks and the Boss level (podcast).</li>
     <li>Submit the report to the lesson post on Discord.</li>
   </ol>
   <h3>Report format</h3>
   <ul class="checklist">
-    <li data-pts="1">Title, purpose of work, used audio devices and connectors schematics</li>
-    <li data-pts="1">Settings of the output device (device standard, balance, format) screenshots</li>
-    <li data-pts="1">Left-to-right test result and microphone settings (entry level, permissions)</li>
-    <li data-pts="1">30-second speech recording: Audacity waveform image, maximum level (dBFS)</li>
-    <li data-pts="1">Results and conclusions from the mixer scenario: which setting affected what</li>
+    <li data-pts="1">Title page, aim of the work, audio devices used and connector diagram</li>
+    <li data-pts="1">Output device settings (default device, balance, format): screenshots</li>
+    <li data-pts="1">Result of the left-right test and microphone settings (input level, permissions)</li>
+    <li data-pts="1">A 30-second speech recording: picture of the waveform in Audacity, maximum level (dBFS)</li>
+    <li data-pts="1">Results of the mixer scenario and conclusion: which setting affected what</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 10.1 Audio connectors and connections</div>
+  <div class="table-wrap"><div class="cap">Table 10.1. Audio connectors and connections</div>
   <table><thead><tr><th>Connector</th><th>Signal</th><th>Where it is found</th><th>Note</th></tr></thead><tbody>
-    <tr><td>3.5 mm, green</td><td>Analog stereo output (line out)</td><td>Computer back panel</td><td>Bathing suit, column</td></tr>
-    <tr><td>3.5 mm, pink</td><td>Analog microphone input</td><td>Computer back / front panel</td><td>Mono, low level signal</td></tr>
-    <tr><td>3.5 mm, blue</td><td>Line in entry</td><td>Computer back panel</td><td>Player, mixer output</td></tr>
-    <tr><td>3.5 mm TRRS (combined)</td><td>Stereo output and microphone</td><td>Laptop or smartphone</td><td>Connects to the tray; requires an adapter for two separate trays</td></tr>
-    <tr><td>USB</td><td>Digital (with the device ' s own sound card)</td><td>The USB microphone, the setup, the speaker</td><td>Become a separate device in Windows</td></tr>
-    <tr><td>HDMI / DisplayPort</td><td>Digital audio with image</td><td>Monitor, television and projector</td><td>Display in the output list with monitor name</td></tr>
-    <tr><td>Optical S/PDIF (TOSLINK) is used</td><td>Digital voice through light</td><td>Home theater, some motherboards</td><td>Insensitive to electrical noise</td></tr>
-    <tr><td>XLR</td><td>Symmetrical analog (microphone)</td><td>Professional microphone, mixer and audio interface</td><td>Noise resistant on long cable; phantom power + 48 V</td></tr>
-    <tr><td>Bluetooth</td><td>Wireless digital (included)</td><td>Bathing suit, column</td><td>There may be a delay; details in lab 14</td></tr>
+    <tr><td>3.5 mm, green</td><td>Analogue stereo output (line out)</td><td>Computer rear panel</td><td>Headphones, speakers</td></tr>
+    <tr><td>3.5 mm, pink</td><td>Analogue microphone input</td><td>Computer rear/front panel</td><td>Mono, low-level signal</td></tr>
+    <tr><td>3.5 mm, blue</td><td>Line input (line in)</td><td>Computer rear panel</td><td>Player, mixer output</td></tr>
+    <tr><td>3.5 mm TRRS (combo)</td><td>Stereo output + microphone</td><td>Laptop, smartphone</td><td>A headset plugs in; a headset with two separate jacks needs an adapter</td></tr>
+    <tr><td>USB</td><td>Digital (with the device’s own sound card)</td><td>USB microphone, headset, speaker</td><td>Appears in Windows as a separate device</td></tr>
+    <tr><td>HDMI / DisplayPort</td><td>Digital sound together with the picture</td><td>Monitor, TV, projector</td><td>Appears in the output list under the monitor’s name</td></tr>
+    <tr><td>Optical S/PDIF (TOSLINK)</td><td>Digital sound carried by light</td><td>Home cinema, some motherboards</td><td>Immune to electrical interference</td></tr>
+    <tr><td>XLR</td><td>Balanced analogue (microphone)</td><td>Professional microphone, mixer, audio interface</td><td>Resists noise even on long cables; +48 V phantom power</td></tr>
+    <tr><td>Bluetooth</td><td>Wireless digital (compressed)</td><td>Headphones, speakers</td><td>There may be latency; details in Lab 14</td></tr>
   </tbody></table></div>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">dB short formula</h4><p style="margin:0">Ratio of amplitudes: <b>dB = 20 · log<sub>10</sub>(A2 / A1)</b>. Amplitude ×2 → approximately + 6 dB; ×10 → + 20 dB; ×0,5 → −6 dB . Practical target for peaks in speech recording: approximately <b>-12...−6 dBFS is</b>, not approaching 0 dBFS.</p></div>
-    <div class="card"><h4 style="margin-top:0">Digital sound</h4><p style="margin:0">The maximum recorded frequency is half of the discretionary frequency (Nayquist frequency): 48 kHz → 24 kHz. Uncompressed PCM current: <b>frequency × grade × channels</b>. 48 kHz, 16 bits, stereo → 1536 kbit/s. This is the same as that of the original.</p></div>
+    <div class="card"><h4 style="margin-top:0">dB: the short formula</h4><p style="margin:0">Amplitude ratio: <b>dB = 20 · log<sub>10</sub>(A₂ / A₁)</b>. Amplitude ×2 → about +6 dB; ×10 → +20 dB; ×0.5 → −6 dB. A practical target for peaks in speech recording: about <b>−12…−6 dBFS</b>, without approaching 0 dBFS.</p></div>
+    <div class="card"><h4 style="margin-top:0">Digital sound</h4><p style="margin:0">The highest recordable frequency is half the sampling rate (the Nyquist frequency): 48 kHz → 24 kHz. Uncompressed PCM stream: <b>rate × bit depth × channels</b>. 48 kHz, 16 bit, stereo → 1536 kbit/s.</p></div>
   </div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"A 3.5 mm slot in the butt microphone input.","a":true,"e":"The traditional color code of computer connectors: green output, pink microphone, blue input with a line."},
@@ -715,19 +715,19 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Connecting and configuring" data-sub="Topic 10.1">
   <h2>Connecting Audio Devices and Configuring Sound Parameters</h2>
-  <p class="lead-p">Previously <b>output</b> (listening), then <b>entry</b> (writing), and at the end of both <b>and balance</b>Do each step on your computer, and then click "Customize".</p>
+  <p class="lead-p">First the <b>output</b> (listening), then the <b>input</b> (recording), and finally the <b>balance</b> of the two. Carry out each step on your own computer and press “I did it”.</p>
 
-  <h3>Sample assignment 1 . Output device and stereo test</h3>
+  <h3>Worked task 1. Output device and stereo test</h3>
   <ol class="steps">
-    <li><div class="st-title">Connect and wait</div><p>Plug in the driver or column (3.5 mm into a green cell; USB into any USB port). The first time that the USB device is plugged in, Windows will install the driver automatically Wait a few seconds.</p></li>
-    <li><div class="st-title">Select standard output</div><p>Windows 11: What is it ? <b>The Settings</b> (<kbd>Win</kbd>+<kbd>I</kbd>) → <b>The system</b> (System) → <b>The Sound</b> (Sound) → <b>Exit the system</b> Select a device in the (Output) section. Faster way: use the speaker icon → next to the audio slider on the taskbar <b>›</b> → device. in Windows 10 also Settings → System → Sound → Choose your output device.</p></li>
-    <li><div class="st-title">Classic window: mmsys.cpl</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mmsys.cpl</code> → <b>Performed</b> (Playback) label. Select the device <b>Set as Standard</b> (Set by default). <b>Features of</b> (Properties) → <b>Lines and lines</b> (Levels) → <b>Balance sheet</b> Check that the left and right channels are the same in Balance. <b>Additional</b> The standard format (e.g., 24 bit, 48000 Hz) and <b>Testing</b> The test button.</p></li>
-    <li><div class="st-title">Height Chain</div><p>The height you hear depends on several things: the height in the app → <b>Sound mixer</b> The app slider in (Volume mixer, Settings → System → Sound → Voice mixer) → total height → the column itself. If there is no sound, check the chain from beginning to end.</p></li>
-    <li><div class="st-title">Left and Right</div><p>Listen to the left and right channels separately with the generator below. Look for L and R symbols on the receiver. In a pair of speakers, the left speaker should be to the left of the listener.</p></li>
+    <li><div class="st-title">Connect and wait</div><p>Connect the headphones or speaker (3.5 mm into the green socket; USB into any USB port). When a USB device is connected for the first time, Windows installs the driver automatically: wait a few seconds.</p></li>
+    <li><div class="st-title">Choose the default output</div><p>Windows 11: <b>Settings</b> (<kbd>Win</kbd>+<kbd>I</kbd>) → <b>System</b> → <b>Sound</b> → choose the device in the <b>Output</b> section. A faster way: the speaker icon on the taskbar → the <b>›</b> next to the volume slider → the device. In Windows 10: Settings → System → Sound → “Choose your output device”.</p></li>
+    <li><div class="st-title">The classic window: mmsys.cpl</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mmsys.cpl</code> → the <b>Playback</b> tab. Select the device and press <b>Set Default</b>. In <b>Properties</b> → <b>Levels</b> → <b>Balance</b> check that the left and right channels are equal. The <b>Advanced</b> tab has the default format (for example, 24 bit, 48000 Hz) and the <b>Test</b> button.</p></li>
+    <li><div class="st-title">The volume chain</div><p>The volume you hear depends on several links: the volume inside the app → the app’s slider in the <b>Volume mixer</b> (Settings → System → Sound → Volume mixer) → the master volume → the speaker’s own control. If there is “no sound”, check the chain from start to end.</p></li>
+    <li><div class="st-title">Left and right</div><p>Listen to the left and right channels separately with the generator below. On headphones look for the “L” and “R” marks. In a speaker pair the left speaker should stand to the listener’s left.</p></li>
   </ol>
 
   <h3>:ik-musiqa: Test signal generator: left, right and hearing test</h3>
-  <p><b>Previously</b> Turn the speaker down, then turn it on. The generator creates a true tone in your browser (Web Audio). In Test mode, the signal will randomly sound on either the left or right channel. Choose which side you want to hear from.</p>
+  <p><b>First</b> turn the headphone volume down, then plug them in. The generator creates a real tone in the browser (Web Audio). In “Test” mode the signal sounds randomly in the left or right channel: mark which side you heard it on.</p>
   <div class="widget" id="a10-lr">
     <style>
       #a10-lr .a10-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
@@ -738,24 +738,24 @@ code{color:var(--accent)}
       #a10-lr .a10-hd span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:800 1.2rem var(--f-display);border:3px solid var(--line-2);color:var(--text-2);transition:.15s}
       #a10-lr .a10-hd span.on{border-color:var(--accent-2);color:var(--accent-2);box-shadow:0 0 18px rgba(251,146,60,.5)}
     </style>
-    <div class="w-head"><span class="w-badge">The Generator</span><span class="w-title">Stereo channel testing</span><span class="w-score"></span></div>
+    <div class="w-head"><span class="w-badge">Generator</span><span class="w-title">Stereo channel test</span><span class="w-score"></span></div>
     <div class="a10-g">
       <div class="ctrl"><label>Height <output class="a10-vo">15%</output></label><input type="range" class="a10-v" min="1" max="60" value="15" aria-label="height"></div>
-      <div class="ctrl"><label>Frequency</label><select class="inp a10-f"><option value="250">250 Hz (low)</option><option value="440" selected>440 Hz ( Lya )</option><option value="1000">1000 Hz (measured tone)</option><option value="8000">8000 Hz (high)</option></select></div>
+      <div class="ctrl"><label>Frequency</label><select class="inp a10-f"><option value="250">250 Hz (low)</option><option value="440" selected>440 Hz (“A”)</option><option value="1000">1000 Hz (measurement tone)</option><option value="8000">8000 Hz (high)</option></select></div>
     </div>
     <div class="a10-hd"><span class="a10-L">L is</span><span class="a10-R">R is</span></div>
     <div class="a10-big">
-      <button class="btn sm a10-pl" type="button" data-p="-1">Left only</button>
-      <button class="btn sm a10-pl" type="button" data-p="0">Both Channels</button>
+      <button class="btn sm a10-pl" type="button" data-p="-1">◀ Left only</button>
+      <button class="btn sm a10-pl" type="button" data-p="0">Both channels</button>
       <button class="btn sm a10-pl" type="button" data-p="1">Right only ▶</button>
       <button class="btn sm a10-stop" type="button">Stop</button>
     </div>
     <div class="a10-big">
       <button class="btn sm primary a10-test" type="button">:ik-musiqa: Test: 6 random signals</button>
       <button class="btn sm a10-ans" type="button" data-a="-1" disabled>I heard it on the left</button>
-      <button class="btn sm a10-ans" type="button" data-a="1" disabled>I heard right</button>
+      <button class="btn sm a10-ans" type="button" data-a="1" disabled>I heard it on the right</button>
     </div>
-    <div class="a10-st">Push the button.</div>
+    <div class="a10-st">Press the button.</div>
   </div>
   <script>
   (function(){
@@ -784,18 +784,18 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Sample assignment 2 . Connecting the microphone and adjusting its volume</h3>
+  <h3>Worked task 2. Connecting the microphone and setting its level</h3>
   <ol class="steps">
-    <li><div class="st-title">Attach and place</div><p>Plug the headset into a TRRS socket or USB microphone into a USB port. <b>10 30 cm</b> In the distance, put a little sideways so that the airflow doesn't go directly into the sound of p and b.</p></li>
-    <li><div class="st-title">Check the permissions</div><p><b>Settings → Privacy and Security</b> Privacy policy &amp; security) → <b>The microphone</b> (Microphone): Make sure that Access microphone and Allow apps to access the microphone are enabled, so that the appropriate app (e.g., Zoom, browser) has permission in the list. Windows 10: Settings → Privacy → Microphone</p></li>
-    <li><div class="st-title">Select an input device</div><p><b>Settings → System → Sound → Sign in</b> (Input): Select a microphone. This page has <b>Entry volume</b> (Input volume) and <b>Test the microphone</b> Test your microphone → Start test: When you're talking, raise the indicator up a little bit from about the middle, but not all the way to the end.</p></li>
-    <li><div class="st-title">Boost carefully</div><p><code>mmsys.cpl</code> → <b>Recorded</b> (Recording) → microphone → Features → <b>Lines and lines</b>: Microphone slider and (if driver supported) Microphone Boost. Boost also amplifies noise: first zoom in the microphone, then add a boost.</p></li>
-    <li><div class="st-title">Record and listen</div><p>Speak for 30 seconds in the Sound Recorder app or on Audacity. In Audacity, your waveform should not be clipping and it shouldn't be too thin. <b>Analyze → Find Clipping</b> topadi; <b>Amplify</b> and the gain value in the effect window represents how many dB below peak 0 dBFS.</p></li>
-    <li><div class="st-title">Chat mode</div><p><code>mmsys.cpl</code> → <b>Contacts</b> (Communications) Note: Windows automatically lowers other sounds during a call (e.g., 80%). When recording video lessons, this may give you an unexpected silence if necessary select Do nothing.</p></li>
+    <li><div class="st-title">Connect and position</div><p>Connect the headset to the TRRS socket or the USB microphone to a USB port. Place the microphone about <b>10–30 cm</b> from your mouth, slightly to the side, so the puff of air on “p” and “b” does not hit it directly.</p></li>
+    <li><div class="st-title">Check the permissions</div><p><b>Settings → Privacy and security</b> (Privacy &amp; security) → <b>Microphone</b>: “Microphone access” and “Let apps access your microphone” must be on, and the app you need (for example, Zoom or the browser) must have permission in the list. Windows 10: Settings → Privacy → Microphone.</p></li>
+    <li><div class="st-title">Choose the input device</div><p><b>Settings → System → Sound → Input</b>: choose the microphone. Its page has <b>Input volume</b> and <b>Test your microphone</b> (→ Start test). While you speak the indicator should rise a little above the middle but not reach the end.</p></li>
+    <li><div class="st-title">Boost: use with care</div><p><code>mmsys.cpl</code> → <b>Recording</b> → microphone → Properties → <b>Levels</b>: the “Microphone” slider and (if the driver supports it) “Microphone Boost”. Boost amplifies noise too: first bring the microphone closer, and only then add boost.</p></li>
+    <li><div class="st-title">Record and listen</div><p>Speak for 30 seconds in the Sound Recorder app or in Audacity. In Audacity the waveform should not be “stuck” to the top (clipping) or be very thin. <b>Analyze → Find Clipping</b> finds clipped spots; the amplification value in the <b>Amplify</b> effect window tells how many dB the peak is below 0 dBFS.</p></li>
+    <li><div class="st-title">Communications mode</div><p><code>mmsys.cpl</code> → the <b>Communications</b> tab: during a call Windows automatically lowers other sounds (for example, by 80%). When recording a video lesson this can produce unexpected “silence”: if needed, choose “Do nothing”.</p></li>
   </ol>
 
   <h3>:ik-oyin: Simulator: mixer and level meters</h3>
-  <p>The script: <b>online course recording</b>. The microphone (speech), background music, and system notifications are all recorded in a single recording. Achieve the following with distance, boost, fader, and Mute. Indicators oscillate vibrant, while checks are calculated at nominal peak levels.</p>
+  <p>Scenario: <b>recording an online lesson</b>. The microphone (speech), background music and system notifications all go into one recording. Meet the requirements below using distance, amplification (Boost), faders and “Mute”. The indicators flicker “live”, but the check is based on nominal peak levels.</p>
   <div class="widget" id="a10-mix">
     <style>
       #a10-mix .a10-sc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -816,10 +816,10 @@ code{color:var(--accent)}
       #a10-mix .a10-scale{display:flex;justify-content:space-between;font:600 .7rem var(--f-mono);color:var(--muted);margin:2px 0 0 160px}
       @media (max-width:640px){#a10-mix .a10-scale{margin-left:0}}
     </style>
-    <div class="w-head"><span class="w-badge">Simulated</span><span class="w-title">Sound mixer</span><span class="w-score"></span></div>
-    <div class="a10-sc seg"><button type="button" class="on" data-s="dars">The online course</button><button type="button" data-s="boss">Boss: Podcast (with two microphones)</button></div>
+    <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">Sound mixer</span><span class="w-score"></span></div>
+    <div class="a10-sc seg"><button type="button" class="on" data-s="dars">Online lesson</button><button type="button" data-s="boss">Boss: podcast (2 microphones)</button></div>
     <div class="a10-chs"></div>
-    <div class="a10-scale"><span>−60</span><span>−40</span><span>−20</span><span>−12</span><span>−6</span><span>0 dBFS is</span></div>
+    <div class="a10-scale"><span>−60</span><span>−40</span><span>−20</span><span>−12</span><span>−6</span><span>0 dBFS</span></div>
     <div class="a10-crit"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a10-chk" type="button">:ik-tekshir: Check</button><span class="a10-res" style="font-weight:600"></span></div>
   </div>
@@ -889,18 +889,18 @@ code{color:var(--accent)}
     mk();
   })();
   </script>
-  <div class="callout tip"><span class="ct">Why is distance more important than the run?</span><p>If you bring the microphone twice as close, the volume of speech increases dramatically, but the room noise stays the same. <b>SNR is improved</b>Boost amplifies both speech and noise equally -- the SNR stays the same, but everything gets higher.</p></div>
+  <div class="callout tip"><span class="ct">Why does distance matter more than boost?</span><p>If you halve the distance to the microphone, the speech level rises noticeably while room noise stays the same: <b>SNR improves</b>. Boost amplifies speech and noise equally: SNR does not change, “everything just gets louder”. In the simulator you will see this in the SNR figure.</p></div>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Output/input device: Settings → System → Sound; classic window <code>mmsys.cpl</code>.</li>
-    <li>If the microphone doesn ' t work Before <b>Confidentiality → Microphone</b> the permissions.</li>
-    <li>The peak speech is approximately −12...−6 dBFS; 0 dBFS clipping.</li>
-    <li>First distance, then boost: SNR only improves with distance.</li>
-    <li>×2 at amplitude ≈ +6 dB; PCM flow = frequency × bit × channel.</li>
+    <li>Output/input device: Settings → System → Sound; classic window: <code>mmsys.cpl</code>.</li>
+    <li>If the microphone does not work, check the <b>Privacy → Microphone</b> permissions first.</li>
+    <li>Speech peaks about −12…−6 dBFS; 0 dBFS is clipping.</li>
+    <li>Distance first, boost second: SNR improves only with distance.</li>
+    <li>×2 amplitude ≈ +6 dB; PCM stream = rate × bits × channels.</li>
   </ol></div>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Try it on your computer"><script type="application/json">
+  <div class="w-trials" data-title="Try it on your own computer"><script type="application/json">
   [{"t":"HDMI connected monitor","task":"<p>Connect the computer to a monitor without a speaker via HDMI.Go to Settings → System → Sound → Output list.</p>","predict":{"q":"What will appear in the list?","o":["New output device with monitor name","Nothing changes","Delete the list of microphones","Bluetooth devices only"],"a":0},"result":"Often a new device comes out with the name monitor (or Digital Audio (HDMI)), and sometimes Windows automatically makes it standard.","why":"HDMI also transmits audio. If the monitor doesn't have a speaker, it will sound like there is no audio on it You need to re-select the output.","more":"Plug a headset into the monitor's 3.5 mm output and listen to the audio coming through HDMI."},
    {"t":"Boost +30 dB","task":"<p>Set Microphone Boost to the maximum value in your microphone settings and record 10 seconds of audio in a quiet room.</p>","predict":{"q":"What's on the tape?","o":["Sensitive background noise (whistling)","Mutlaq jimlik","Ovoz tezlashadi","Aks-sado yo‘qoladi"],"a":0},"result":"There's a lot of screaming and computer fan noise in the room.","why":"The boost signal is amplified by the microphone and amplifier itself.","more":"Turn the amplifier back to 0 or +10 dB, bring the microphone closer and compare the difference."},
    {"t":"Klipping","task":"<p>In Audacity, set the input volume to maximum and speak into the microphone loudly.</p>","predict":{"q":"What does the waveform look like?","o":["The vertices are flat crossed , Audacity can mark them in red","Very thin line","Nothing can be written","The wave length doubles"],"a":0},"result":"To‘lqin yuqori va pastki chegaraga «yopishadi»; View → Show Clipping yoqilsa, qirqilgan joylar qizil chiziq bilan ko‘rinadi.","why":"A value greater than 0 dBFS cannot be written in digital format peaks are cut.","more":"Rewrite down the line and get to a peak of about −12...−6 dBFS."},
@@ -910,18 +910,18 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">Stereo test and mixer the first two tasks.</p>
+  <p class="lead-p">The stereo test and the mixer are the first two assignments. The ones below continue them, from easy to hard.</p>
 
-  <div class="w-match" data-title="3 . Connector → task" data-desc="Adapt each connector or housing to its function."><script type="application/json">
+  <div class="w-match" data-title="3. Connector → task" data-desc="Match each connector or socket with its purpose."><script type="application/json">
   [["3.5 mm green seed","Bathtub or column (stereo output)"],
-   ["3.5 mm purple seed","Analog microphone input"],
+   ["3.5 mm purple seed","Analogue microphone input"],
    ["3.5 mm TRRS slot with","Equipment: speaker + microphone in one jack"],
    ["XLR","Professional microphone with symmetrical signal and phantom power"],
    ["Optik S/PDIF","Digital sound to home cinema via light"],
    ["USB","A microphone or headset with its own sound card"]]
   </script></div>
 
-  <h3>4 , Audio Calculator</h3>
+  <h3>4. Audio calculator</h3>
   <p>Formulas: dB = 20·log<sub>10</sub>(A₂/A₁); Nyquist frequency = f<sub>s</sub> / 2; PCM stream = f<sub>s</sub> × bit × channels; theoretical dynamic range ≈ 6.02 × bit dB. Take 1 MB = 10<sup>6</sup> bytes. A ±2% error is allowed.</p>
   <div class="widget" id="a10-calc">
     <style>
@@ -929,7 +929,7 @@ code{color:var(--accent)}
       @media (max-width:560px){#a10-calc .a10-q{grid-template-columns:1fr 110px 24px}}
       #a10-calc .a10-q input{width:100%} #a10-calc .a10-k{font-weight:700;text-align:center}
     </style>
-    <div class="w-head"><span class="w-badge">Calculation</span><span class="w-title">dB, frequency and volume</span><span class="w-score"></span></div>
+    <div class="w-head"><span class="w-badge">Calculation</span><span class="w-title">dB, frequency and size</span><span class="w-score"></span></div>
     <div class="a10-qs"></div>
     <div class="row"><button class="btn sm primary a10-chk" type="button">:ik-tekshir: Check</button><span class="a10-res" style="font-weight:600"></span></div>
   </div>
@@ -951,11 +951,11 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <div class="w-order" data-title="5 Before a Zoom class" data-desc="Before the video lesson, outline the steps for preparing the audio."><script type="application/json">
+  <div class="w-order" data-title="5. Before a Zoom lesson" data-desc="Put in order the steps for preparing audio before a video lesson."><script type="application/json">
   ["Connect the garniture and place the microphone 1030 cm from the mouth","Privacy → Verify microphone permissions","Settings → Select audio input and output device","Test the microphone and adjust the level","Turn off notifications (Do not disturb mode)","Select and test those devices in Zoom's audio settings"]
   </script></div>
 
-  <div class="w-quiz" data-title="6 . Windows paths" data-desc="The four questions are: where do you find it?"><script type="application/json">
+  <div class="w-quiz" data-title="6. Windows paths" data-desc="4 questions: where is it found?"><script type="application/json">
   [{"q":"The command that opens the classic Sound window?","o":["mmsys.cpl","devmgmt.msc","ncpa.cpl","dxdiag"],"a":0,"e":"Win+R → mmsys.cpl: Ijro, Yozish, Tovushlar, Aloqa yorliqlari."},
    {"q":"Where does the app's individual volume settings go?","o":["The volume mixer","Qurilmalar dispetcheri","Displey sozlamalari","Vazifalar rejalashtiruvchisi"],"a":0,"e":"Sozlamalar → Tizim → Tovush → Ovoz miksheri; har bir ilova uchun alohida slayder va qurilma tanlovi."},
    {"q":"The browser doesn't see the microphone, and the device is running in Settings.","o":["Privacy and security → Microphone permissions and browser site permissions","Drayverni o‘chirish","Kolonkani almashtirish","Ruxsatni 4K qilish"],"a":0,"e":"When application-level permissions are closed, an app cannot access the device even if it is running."},
@@ -964,34 +964,34 @@ code{color:var(--accent)}
 
   <h3>7. On a real computer</h3>
   <ul class="checklist">
-    <li>Replacing the output device (buzzer speaker), I tested each one</li>
-    <li>mmsys.cpl → Execute → I saw the balance and standard formats in Properties</li>
-    <li>I lowered the volume of one app separately in my mixer</li>
-    <li>I checked the microphone permissions and did Microphone Testing</li>
-    <li>I recorded a 30-second speech, measured the peak in Audacity</li>
-    <li>I could hear the difference by adjusting the boost and distance.</li>
+    <li>I switched the output device (speaker ↔ headphones) and ran a test on each</li>
+    <li>I looked at the balance and default format in mmsys.cpl → Playback → Properties</li>
+    <li>I lowered the volume of one app separately in the Volume mixer</li>
+    <li>I checked the microphone permissions and ran “Test your microphone”</li>
+    <li>I recorded 30 seconds of speech and measured the peak level in Audacity</li>
+    <li>I changed boost and distance and heard the difference in noise</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Connected column, but not changed to standard output</td><td>The sound is coming from the old device</td><td>Settings → Sound → Output</td></tr>
-    <tr><td>Microphone permissions closed</td><td>The application does not have a microphone</td><td>Confidentiality → Microphone</td></tr>
-    <tr><td>Raise bass only with Boost</td><td>The noise will also be raised</td><td>Zoom in on the mic first</td></tr>
-    <tr><td>Sath up to 0 dBFS</td><td>Clipping and grinding</td><td>The peak is about −12...−6 dBFS</td></tr>
-    <tr><td>Record notifications without sound</td><td>dzin voices in the recording</td><td>Do not disturb mode / Mute</td></tr>
-    <tr><td>Confusing TRS and TRRS</td><td>Microphone not working</td><td>A compatible jack or adapter</td></tr>
-    <tr><td>Wearing a swimsuit without checking the height</td><td>Dangerous to Hearing</td><td>Lower first, then raise</td></tr>
+    <tr><td>The speaker is connected, but the default output has not been changed</td><td>Sound comes from the old device</td><td>Settings → Sound → Output</td></tr>
+    <tr><td>Microphone permissions are turned off</td><td>The app says there is “no” microphone</td><td>Privacy → Microphone</td></tr>
+    <tr><td>Raising a quiet voice with Boost alone</td><td>The noise rises too</td><td>Bring the microphone closer first</td></tr>
+    <tr><td>The level reaches 0 dBFS</td><td>Clipping, crackling</td><td>Peaks at about −12…−6 dBFS</td></tr>
+    <tr><td>Recording with notification sounds switched on</td><td>“Ding” sounds in the recording</td><td>Do not disturb mode / Mute</td></tr>
+    <tr><td>Confusing TRS and TRRS</td><td>The microphone does not work</td><td>A jack or adapter that fits the socket</td></tr>
+    <tr><td>Putting on headphones without checking the volume</td><td>Dangerous for hearing</td><td>Turn it down first, then raise it</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: Podcast for the department</h3>
-    <p>In the mixer simulator <b>Boss: Podcast (with two mics)</b> Choose a scenario. Host and guest are seated at different distances, background music is loud, no notifications. Meet all five requirements: both voices should be the same pitch (difference ≤ 2 dB), silent, music 1524 dB lower than speech, without master clipping. <span class="xp">+ 50 of XP</span></p>
-    <p><b>Suggestion:</b> First, adjust the SNR of both microphones, then use boost and fader to bring the peaks around −9 dBFS, then turn down the music, and finally check the master.</p>
+    <h3>Boss level: the department podcast</h3>
+    <p>In the mixer simulator choose the <b>“Boss: podcast (2 microphones)”</b> scenario. The host and guest sit at different distances, the background music is loud and notifications are on. Meet all five requirements: both voices equally loud (difference ≤ 2 dB), no noise, music 15–24 dB below the speech, no clipping on the master. <span class="xp">+50 XP</span></p>
+    <p><b>Tip:</b> first correct the distance of both microphones (SNR), then bring the peaks to around −9 dBFS with boost and the faders, then turn down the music, and finally check the master. Write in your report what each step changed.</p>
   </div>
 </section>
 
@@ -1014,20 +1014,20 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>How do you choose the default output device in Windows?</summary><p>Settings → System → Sound → Out or <code>mmsys.cpl</code> → Execute → Device → Set as standard.</p></details>
-    <details class="qa"><summary>If the microphone doesn't work in an app, how do you test it?</summary><p>Connection and device view → Privacy → Microphone permissions → Sound → Entry device and layer → App's own audio settings.</p></details>
-    <details class="qa"><summary>What's the difference between TRS and TRRS jacks?</summary><p>TRS 3 contacts (left, right, common) stereo output; TRRS 4 contacts with an additional microphone contact (setup).</p></details>
-    <details class="qa"><summary>What is dBFS and why is it always negative?</summary><p>A digital surface is a measure of the maximum possible value, 0 dBFS . Any real surface below that is represented by a negative number.</p></details>
-    <details class="qa"><summary>What is clipping, and how can you avoid it?</summary><p>Cutting off the peaks when the signal exceeds its maximum value, lowering the input level and capturing peaks at about −12...−6 dBFS.</p></details>
-    <details class="qa"><summary>Why is zooming in better than boosting?</summary><p>Boosting increases the volume of speech, while room noise is maintained SNR improves. Boost equally boosts signal and noise.</p></details>
-    <details class="qa"><summary>What does the frequency of discretion and discernment affect?</summary><p>Frequency is the highest frequency (half) that can be recorded; resolution is accuracy and dynamic range (each bit ≈ 6 dB).</p></details>
-    <details class="qa"><summary>Why do you need the Communications tag?</summary><p>During a call, Windows controls how much to lower other sounds; when recording a video lesson, it selects Do Nothing to prevent an unexpected drop.</p></details>
+    <details class="qa"><summary>How do you choose the default output device in Windows?</summary><p>Settings → System → Sound → Output, or <code>mmsys.cpl</code> → Playback → device → Set Default. The quick way is the speaker icon on the taskbar.</p></details>
+    <details class="qa"><summary>If the microphone does not work in an app, in what order do you check?</summary><p>Connection and device visibility → Privacy → Microphone permissions → Sound → input device and level → the app’s own audio settings.</p></details>
+    <details class="qa"><summary>What is the difference between TRS and TRRS jacks?</summary><p>TRS has 3 contacts (left, right, ground): stereo output; TRRS has 4 contacts, with an extra microphone contact (headset).</p></details>
+    <details class="qa"><summary>What is dBFS and why is it always negative?</summary><p>A digital level measure in which 0 dBFS is the maximum possible value. Any real level is below it, so it is expressed as a negative number.</p></details>
+    <details class="qa"><summary>What is clipping and how is it avoided?</summary><p>The signal exceeds the maximum value and its peaks are cut off. Lower the input level and keep peaks at about −12…−6 dBFS.</p></details>
+    <details class="qa"><summary>Why is moving the microphone closer better than boost?</summary><p>Moving closer raises the speech level while room noise stays the same, so SNR improves. Boost amplifies signal and noise equally.</p></details>
+    <details class="qa"><summary>What do sampling rate and bit depth affect?</summary><p>The rate sets the highest recordable frequency (half of it); bit depth sets precision and dynamic range (each bit ≈ 6 dB).</p></details>
+    <details class="qa"><summary>What is the “Communications” tab for?</summary><p>It sets how much Windows lowers other sounds during a call; when recording a video lesson choose “Do nothing” to avoid an unexpected drop in volume.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Audio equipment: microphone, acoustic system, sound recorder and study of sound cards</b> (6 hours). Select the appropriate audio package (microphone, tuner or acoustic system, audio interface if necessary) for your task; compile official technical parameters (type, orientation diagram, frequency range, sensitivity, connection, discretization and razryad) for each device into a table. Take a sample recording, measure its peak and analyze the result.</p>
+  <p>Independent work topic from the course syllabus: <b>“Audio equipment: studying microphones, speaker systems, headphones and sound cards”</b> (6 hours). Choose a suitable audio set for the task in your variant (microphone, headphones or speaker system, an audio interface if needed); collect the official technical parameters of each device in a table (type, polar pattern, frequency range, sensitivity, connection, sampling and bit depth). Make one sample recording, measure its peak level and analyse the result.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["A collection of online courses for students (package, low-cost option).",
    "The teacher's video lesson studio (USB microphone, monitor is included).",
@@ -1044,9 +1044,9 @@ code{color:var(--accent)}
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Installations and their official technical parameters</td><td>2</td></tr>
-    <tr><td>Selection is appropriate to the task and justified (connectivity, orientation, quality)</td><td>1</td></tr>
-    <tr><td>Sample writing: peak level measured, no clipping, analysis</td><td>1</td></tr>
+    <tr><td>A table of the devices and their official technical parameters</td><td>2</td></tr>
+    <tr><td>A choice that suits the task and is justified (connection, polar pattern, quality)</td><td>1</td></tr>
+    <tr><td>Sample recording: peak level measured, no clipping, analysis</td><td>1</td></tr>
     <tr><td>Sources and formatting</td><td>1</td></tr>
   </tbody></table></div>
 </section>
@@ -1054,13 +1054,13 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Standard setup</b>Once a new column or sidebar is added, select Exit and Enter in Settings → Sound.</div>
-    <div><b>Allowed permissions</b>The microphone Invisible Privacy → The microphone.</div>
-    <div><b>Connectors</b>The green output, the pink microphone, the TRRS headset, and the XLR professional mic.</div>
-    <div><b>Sight</b>The speech peak is ≈ −12...−6 dBFS; 0 dBFS clipping, not reversible.</div>
-    <div><b>SNR</b>Distance improves the signal/noise ratio, there is no boost.</div>
-    <div><b>Balance sheet</b>Left-right test and balance the first check of a stereo system.</div>
-    <div><b>Numbers</b>≈ + 6 dB at amplitude × 2; f<sub>max is</sub> = f<sub>and s</sub>/2; PCM = f<sub>and s</sub> × bit × channel</div>
+    <div><b>Default device</b>After connecting a new speaker or headset, choose output and input in Settings → Sound.</div>
+    <div><b>Permissions</b>If the microphone is “not visible”: Privacy → Microphone.</div>
+    <div><b>Connectors</b>Green: output; pink: microphone; TRRS: headset; XLR: professional microphone.</div>
+    <div><b>Level</b>Speech peaks ≈ −12…−6 dBFS; 0 dBFS is clipping and cannot be undone.</div>
+    <div><b>SNR</b>Distance improves signal-to-noise; boost does not.</div>
+    <div><b>Balance</b>The left-right test and balance are the first check of a stereo system.</div>
+    <div><b>Numbers</b>×2 amplitude ≈ +6 dB; f<sub>max</sub> = f<sub>s</sub>/2; PCM = f<sub>s</sub> × bits × channels.</div>
   </div>
 </section>
 <section class="final" id="natija">

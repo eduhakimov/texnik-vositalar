@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ztv", "title": "Diagnosing Technical Devices and Identifying Malfunctions", "lead": "“The computer has slowed down”, “it switches itself off”, “there's Internet but sites won't open” — these are not causes but <b>symptoms</b>. Today you will work like a tech doctor: gather symptoms, form a hypothesis and confirm it with Windows' own tools — Reliability Monitor, Event Viewer, Task Manager, memory and disk checks, the battery report. In the “Symptom → cause” game you will solve 10 real cases.", "duration": "2 academic hours (80 minutes)", "goals": ["you can use the 6-step method of troubleshooting (identify → hypothesize → verify → plan → confirm → document)", "can determine when and how a problem started using Reliability Monitor (perfmon /rel) and Event Viewer (eventvwr.msc)", "you can interpret the code of an important event (Kernel-Power 41, Disk 7/153, Application Error 1000, WHEA-Logger)", "You can check memory, disk, system files and battery status with Windows tools", "You can isolate the network problem step by step using ping, ipconfig and nslookup", "You can identify hardware and software failures by their signs , as well as analyze the diagnostic report"], "plan": ["Diagnosing Technical Devices and Identifying Malfunctions"], "file": "18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ztv", "title": "Diagnosing Technical Devices and Identifying Malfunctions", "lead": "“The computer has slowed down”, “it switches itself off”, “there's Internet but sites won't open” — these are not causes but <b>symptoms</b>. Today you will work like a tech doctor: gather symptoms, form a hypothesis and confirm it with Windows' own tools — Reliability Monitor, Event Viewer, Task Manager, memory and disk checks, the battery report. In the “Symptom → cause” game you will solve 10 real cases.", "duration": "2 academic hours (80 minutes)", "goals": ["apply the 6-step troubleshooting method (identify → hypothesis → test → plan → verify → document)", "determine when and how a problem started using Reliability Monitor (perfmon /rel) and Event Viewer (eventvwr.msc)", "interpret important event codes (Kernel-Power 41, Disk 7/153, Application Error 1000, WHEA-Logger)", "check the state of memory, disk, system files and battery with Windows tools", "isolate a network problem step by step using ping, ipconfig and nslookup", "tell hardware faults from software faults by their symptoms and write a diagnostic report"], "plan": ["Diagnosing Technical Devices and Identifying Malfunctions"], "file": "18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can use the 6-step method of troubleshooting (identify → hypothesize → verify → plan → confirm → document)</li><li>can determine when and how a problem started using Reliability Monitor (perfmon /rel) and Event Viewer (eventvwr.msc)</li><li>you can interpret the code of an important event (Kernel-Power 41, Disk 7/153, Application Error 1000, WHEA-Logger)</li><li>You can check memory, disk, system files and battery status with Windows tools</li><li>You can isolate the network problem step by step using ping, ipconfig and nslookup</li><li>You can identify hardware and software failures by their signs , as well as analyze the diagnostic report</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Diagnosing Technical Devices and Identifying Malfunctions</li></ol></div></div><div class="pyto"><p>The most important question: <b>“What changed before the problem?”</b> An update, a new program, a new device, a power cut, moving the computer… Reliability Monitor answers exactly this question day by day :ik-grafik:</p></div></section>
-<div class="hook"><b class="q">The computer shuts down every day at 3:00 a.m.</b><p>The computer in the office restarts automatically every afternoon -- someone says it's a virus, someone suggests reinstalling Windows -- and the technician on duty turns up the Reliability Monitor at 2 minutes: same time each day. <i>Windows not properly deleted</i>, in the journal of events <i>Kernel-Power 41 is</i>And then he looks out the window: it's after noon, and the sun is falling right into that system block, and the fan is full of dust. The cause is overheating. Evidence-based diagnostics converts an estimate to a reliable conclusion.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>apply the 6-step troubleshooting method (identify → hypothesis → test → plan → verify → document)</li><li>determine when and how a problem started using Reliability Monitor (perfmon /rel) and Event Viewer (eventvwr.msc)</li><li>interpret important event codes (Kernel-Power 41, Disk 7/153, Application Error 1000, WHEA-Logger)</li><li>check the state of memory, disk, system files and battery with Windows tools</li><li>isolate a network problem step by step using ping, ipconfig and nslookup</li><li>tell hardware faults from software faults by their symptoms and write a diagnostic report</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Diagnosing Technical Devices and Identifying Malfunctions</li></ol></div></div><div class="pyto"><p>The most important question: <b>“What changed before the problem?”</b> An update, a new program, a new device, a power cut, moving the computer… Reliability Monitor answers exactly this question day by day :ik-grafik:</p></div></section>
+<div class="hook"><b class="q">The computer “dies” every day at about 3 o’clock. Is it ghosts?</b><p>The department computer restarts by itself every afternoon. Someone says it is a virus, someone else suggests reinstalling Windows. But the technician on duty opens Reliability Monitor in 2 minutes: at the same time every day, <i>“Windows was not properly shut down”</i>, and <i>Kernel-Power 41</i> in the Event Log. Then he looks at the window: in the afternoon the sun falls right on the system unit, and the fan is clogged with dust. The cause is overheating. Evidence-based diagnosis turns a “guess” into a reliable conclusion. That is what we learn today.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -663,25 +663,25 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <p>A professional technician detects a malfunction not by accidentally pressing a button. <b>style</b> The most common 6-step model (also read in international IT certification programs):</p>
+  <p>Professional technicians do not solve a fault by “pressing random buttons” but with a <b>method</b>. A widespread 6-step model (international IT certification programmes teach it this way too):</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>Identify the problem</h4><p>Asking the user, re-creating characters, what changed?, finding out if there's a backup.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>The hypothesis</h4><p>List of possible causes: the simplest first and most likely one at the top (cable, power, configuration).</p></div>
-    <div class="feature"><div class="ic">3</div><h4>Testing the hypothesis</h4><p>Gathering evidence: journals, tests, sorting; if rejected the next hypothesis.</p></div>
-    <div class="feature"><div class="ic">4</div><h4>Plan and execute</h4><p>Plan the solution (reserve, allowance, time) and execute.</p></div>
-    <div class="feature"><div class="ic">5</div><h4>Confirmation</h4><p>Check that everything is working and take preventive measures to prevent recurrence.</p></div>
-    <div class="feature"><div class="ic">6</div><h4>Documenting</h4><p>Write the sign, cause, solution and result in a journal next time it'll take 5 minutes.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Identify the problem</h4><p>Question the user, reproduce the symptoms, ask “what changed?”, find out whether there is a backup.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Hypothesis</h4><p>A list of likely causes: the simplest and most probable first (cable, power, setting).</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Testing the hypothesis</h4><p>Gather evidence: logs, tests, isolation. If it is rejected, move to the next hypothesis.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Plan and carry out</h4><p>Plan the solution (backup, permission, time) and carry it out.</p></div>
+    <div class="feature"><div class="ic">5</div><h4>Confirmation</h4><p>Check that everything works and take preventive measures so it does not happen again.</p></div>
+    <div class="feature"><div class="ic">6</div><h4>Documentation</h4><p>Write the symptom, cause, solution and result in a log: next time it takes 5 minutes.</p></div>
   </div>
-  <div class="table-wrap"><div class="cap">Table 18.1 Windows diagnostic tools Which tool to which question</div>
-  <table><thead><tr><th>Question</th><th>Tool</th><th>How to open</th></tr></thead><tbody>
-    <tr><td>When did the problem start, and what had changed before?</td><td>Reliability Monitor</td><td><code>perfmon /rel</code> or Control Panel → Security and maintenance → Maintenance → View history</td></tr>
-    <tr><td>What exactly is the error, and what exactly is the source?</td><td>The journal of events</td><td><code>eventvwr.msc</code> → Windows logs → System / app</td></tr>
-    <tr><td>What's consuming resources right now?</td><td>Dispatcher of tasks and monitor of resources</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>; <code>resmon</code></td></tr>
-    <tr><td>Does the working memory work?</td><td>Diagnostic of memory in Windows</td><td><code>mdsched.exe</code> (checks for reload)</td></tr>
-    <tr><td>Is the disk healthy?</td><td>S.M.A.R.T., from</td><td><code>Get-PhysicalDisk</code>, <code>chkdsk C: /scan</code>, manufacturer or free SMART software</td></tr>
-    <tr><td>Are the system files complete?</td><td>sfc, DISM</td><td><code>sfc /scannow</code>; <code>DISM /Online /Cleanup-Image /RestoreHealth</code></td></tr>
-    <tr><td>How much did the battery run out?</td><td>Battery report</td><td><code>powercfg /batteryreport</code></td></tr>
-    <tr><td>Which loop of the network is broken?</td><td>ipconfig, ping, nslookup and tracert</td><td>Line of commands</td></tr>
+  <div class="table-wrap"><div class="cap">Table 18.1. Windows diagnostic tools: “which tool for which question”</div>
+  <table><thead><tr><th>Question</th><th>Tool</th><th>How to open it</th></tr></thead><tbody>
+    <tr><td>When did the problem begin and what changed before it?</td><td>Reliability Monitor</td><td><code>perfmon /rel</code> or Control Panel → Security and Maintenance → Maintenance → View reliability history</td></tr>
+    <tr><td>Exactly which error, from which source?</td><td>Event Log</td><td><code>eventvwr.msc</code> → Windows Logs → System / Application</td></tr>
+    <tr><td>What is “eating” the resources right now?</td><td>Task Manager, Resource Monitor</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>; <code>resmon</code></td></tr>
+    <tr><td>Is the RAM sound?</td><td>Windows Memory Diagnostic</td><td><code>mdsched.exe</code> (tests on restart)</td></tr>
+    <tr><td>Is the disk healthy?</td><td>S.M.A.R.T., chkdsk</td><td><code>Get-PhysicalDisk</code>, <code>chkdsk C: /scan</code>, the manufacturer’s or free SMART programs</td></tr>
+    <tr><td>Are the system files intact?</td><td>sfc, DISM</td><td><code>sfc /scannow</code>; <code>DISM /Online /Cleanup-Image /RestoreHealth</code></td></tr>
+    <tr><td>How “worn out” is the battery?</td><td>Battery report</td><td><code>powercfg /batteryreport</code></td></tr>
+    <tr><td>Which link of the network is broken?</td><td>ipconfig, ping, nslookup, tracert</td><td>Command Prompt</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"The Kernel-Power 41 event always indicates a power block failure.","a":false,"e":"It just says that the system didn't turn off properly, which could be caused by overheating, power failure, hardware error or forced shutdown with a button."},
@@ -694,75 +694,75 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Lab work" data-sub="Topic 18.1">
   <h2>Diagnosing Technical Devices and Identifying Malfunctions</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Aim of the work</h4><p>Checking the technical condition of computers and peripherals with installed Windows diagnostic tools; identifying a possible cause from signs of failure and confirming it with evidence; documenting the results of diagnostics in the form of standard reports.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-asbob: Equipment and software</h4><p>A Windows 10/11 PC or laptop (with administrator rights), and the Internet. <code>perfmon /rel</code>, <code>eventvwr.msc</code>, Dispatcher of Tasks <code>resmon</code>, <code>mdsched.exe</code>, <code>chkdsk</code>, <code>sfc</code>, <code>DISM</code>, <code>powercfg</code>, <code>ping</code>, <code>ipconfig</code>, <code>nslookup</code>, PowerShell . Optional: free software that displays temperature and SMART readings (from the official website).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Aim of the work</h4><p>Check the technical condition of a computer and peripherals with Windows’ built-in diagnostic tools; determine the likely cause from the symptoms and confirm it with evidence; document the results in a standard report form.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Equipment and software</h4><p>A Windows 10/11 computer or laptop (with administrator rights), Internet. Tools: <code>perfmon /rel</code>, <code>eventvwr.msc</code>, Task Manager, <code>resmon</code>, <code>mdsched.exe</code>, <code>chkdsk</code>, <code>sfc</code>, <code>DISM</code>, <code>powercfg</code>, <code>ping</code>, <code>ipconfig</code>, <code>nslookup</code>, PowerShell. Optional: a free program that shows temperature and SMART readings (from the official site).</p></div>
   </div>
-  <div class="callout warn"><b>Be careful.</b> <code>chkdsk /f</code> and <code>/r</code> The memory test reboots the computer: save all files first.</div>
+  <div class="callout warn"><b>Be careful.</b> <code>chkdsk /f</code> and <code>/r</code> on the system drive require a restart and can take a long time: in the lab, use them only with the teacher’s permission. The memory test restarts the computer: save all your files first.</div>
 
-  <h3>Example assignment 1 Reliability monitor Computer diary</h3>
+  <h3>Worked task 1. Reliability Monitor, the “computer’s diary”</h3>
   <ol class="steps">
-    <li><div class="st-title">Open</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>perfmon /rel</code>. Or type Start → Trustworthiness → View history of trustworthiness</p></li>
-    <li><div class="st-title">Read the graph</div><p>Blue line <b>index of stability</b> (1 through 10). The bottom rows are: application errors, Windows errors, other errors (red X), warnings (yellow), information (blue i updates and installs). <b>Days / weeks</b> replace with</p></li>
-    <li><div class="st-title">Select a Date</div><p>Click the date of the index crash: details below which application has stopped, which update is installed. Double-click the row Open technical details (error module, code).</p></li>
-    <li><div class="st-title">For report</div><p>Bottom of <b>Storing the history of trust</b> XML file. Take a screenshot of the graph for the last 2 weeks and describe the worst day.</p></li>
+    <li><div class="st-title">Open</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>perfmon /rel</code>. Or type “reliability” in Start → “View reliability history”.</p></li>
+    <li><div class="st-title">Read the graph</div><p>The blue line is the <b>stability index</b> (from 1 to 10). The rows below: application failures, Windows failures, miscellaneous failures (red X), warnings (yellow), information (blue “i”: updates and installations). Switch the view by <b>Days / Weeks</b>.</p></li>
+    <li><div class="st-title">Choose a day</div><p>Click the day when the index dropped sharply: the details appear below (which program stopped, which update was installed). Double-click a row to open “Technical details” (faulting module, code).</p></li>
+    <li><div class="st-title">For the report</div><p><b>“Save reliability history”</b> at the bottom gives an XML file. Take a screenshot of the last 2 weeks of the graph and comment on the worst day.</p></li>
   </ol>
 
-  <h3>Sample assignment 2 Search in the log</h3>
+  <h3>Worked task 2. Searching the Event Log</h3>
   <ol class="steps">
-    <li><div class="st-title">Required journal</div><p><code>eventvwr.msc</code> → <b>Windows logs are stored in the System</b> equipment, driver, off/on; <b>Application name</b> program errors</p></li>
-    <li><div class="st-title">Filter</div><p>Right panel <b>Filter the current log</b>: level Critical and Error; time Last 7 days; event ID if needed e.g., <code>41,6008</code>. Filter frequently needed <b>Create a custom view</b> Keep it with you.</p></li>
-    <li><div class="st-title">Read the event</div><p>Text in the general tab; important fields: <b>The source</b>, <b>The event ID</b>This is the time when a random event occurs repeatedly. One random alert Often noise.</p></li>
+    <li><div class="st-title">The log you need</div><p><code>eventvwr.msc</code> → <b>Windows Logs → System (System)</b> for hardware, drivers, shutdowns/startups; <b>Application (Application)</b> for program errors.</p></li>
+    <li><div class="st-title">Filter</div><p><b>Filter Current Log (Filter Current Log)</b> in the right pane: level Critical and Error; time Last 7 days; Event ID if needed, for example <code>41,6008</code>. Save a filter you often need with <b>Create Custom View (Create Custom View)</b>.</p></li>
+    <li><div class="st-title">Read the event</div><p>The text is on the General tab; the important fields are <b>Source (Source)</b>, <b>Event ID (Event ID)</b> and time. If the same event repeats regularly, it is a clue. A single random warning is often just noise.</p></li>
   </ol>
-  <div class="table-wrap"><div class="cap">Table 18.2 - Diagnostic common events</div>
-  <table><thead><tr><th>Source or ID</th><th>Meaning</th><th>Where to look</th></tr></thead><tbody>
-    <tr><td>Kernel-Power 41 is</td><td>System restarted without a proper shutdown</td><td>Heating, power block, electrical network, forced shutdown</td></tr>
-    <tr><td>The event log is</td><td>Previous deletion was unexpected</td><td>Compare when with 41</td></tr>
-    <tr><td>BugCheck 1001 is not supported</td><td>Reloaded after a stop error</td><td>Error code and dump file; driver or memory</td></tr>
-    <tr><td>Disk 7 / Disk 153 is</td><td>Bad block / I/O operation attempted again on disk</td><td>SMART, cable (on the computer), backup instantly</td></tr>
-    <tr><td>WHEA-Logger is</td><td>Message about device error (processor, memory, PCIe)</td><td>Temperature, overclocking, memory and drivers</td></tr>
-    <tr><td>Error 1000 of the application</td><td>Application has stopped unexpectedly</td><td>Name of the bug module: plugin, library, or app itself</td></tr>
+  <div class="table-wrap"><div class="cap">Table 18.2. Events often met in diagnostics</div>
+  <table><thead><tr><th>Source / ID</th><th>Meaning</th><th>Where to look</th></tr></thead><tbody>
+    <tr><td>Kernel-Power 41</td><td>The system restarted without being shut down properly</td><td>Overheating, power supply unit, mains power, forced shutdown</td></tr>
+    <tr><td>EventLog 6008</td><td>The previous shutdown was unexpected</td><td>Compare with event 41 to see when it happened</td></tr>
+    <tr><td>BugCheck 1001</td><td>The computer restarted after a blue screen (stop error)</td><td>Error code and dump file; driver or memory</td></tr>
+    <tr><td>Disk 7 / Disk 153</td><td>A bad block on the disk / an I/O operation was retried</td><td>SMART, cable (in a desktop), backup, urgently</td></tr>
+    <tr><td>WHEA-Logger</td><td>A hardware error report (processor, memory, PCIe)</td><td>Temperature, overclocking, memory, drivers</td></tr>
+    <tr><td>Application Error 1000</td><td>An application stopped unexpectedly</td><td>The name of the “faulting module”: a plug-in, a library or the app itself</td></tr>
   </tbody></table></div>
 
-  <h3>Model assignment 3 . Check the condition of the apparatus</h3>
+  <h3>Worked task 3. Checking the hardware condition</h3>
   <div class="tabs">
     <div class="tab" data-label="Xotira">
       <ol class="steps">
-        <li><div class="st-title">Test</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mdsched.exe</code> → <b>Reload now and troubleshoot</b>. The test lasts a few minutes (F1 can be used to select an extended mode).</p></li>
-        <li><div class="st-title">Result</div><p>When you re-enter, the result will appear on the notification; if not found <code>eventvwr.msc</code> → The system → the source <b>This is the result of MemoryDiagnostics</b>.</p></li>
+        <li><div class="st-title">Test</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mdsched.exe</code> → <b>Restart now and check for problems</b>. The test takes a few minutes (press F1 to choose the extended mode).</p></li>
+        <li><div class="st-title">Result</div><p>After you sign in again, the result appears in a notification; if you cannot find it: <code>eventvwr.msc</code> → System → source <b>MemoryDiagnostics-Results</b>.</p></li>
       </ol>
     </div>
     <div class="tab" data-label="Disk">
       <ol class="steps">
-        <li><div class="st-title">The SMART state</div><p>PowerShell (administrator) is used to: <code>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</code>. If Healthy is not present or if Disk 7/153 is in the journal <b>backup first</b>and then analysis.</p></li>
-        <li><div class="st-title">File system</div><p><code>chkdsk C: /scan</code> Windows checks NTFS for running. If an error is found, a fix will be scheduled at the next reload.</p></li>
-        <li><div class="st-title">Optimization state</div><p>Start → Defragment and optimize disks (<code>dfrgui</code>): disks type (SSD/HDD) and the date of last optimization are displayed.</p></li>
+        <li><div class="st-title">SMART status</div><p>PowerShell (administrator): <code>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</code>. If it is not “Healthy” or the log has Disk 7/153, <b>back up first</b>, then analyse.</p></li>
+        <li><div class="st-title">File system</div><p><code>chkdsk C: /scan</code> checks NTFS while Windows is running. If errors are found, the repair is scheduled for the next restart.</p></li>
+        <li><div class="st-title">Optimisation status</div><p>Start → “Defragment and Optimize Drives” (<code>dfrgui</code>): shows the disk type (SSD/HDD) and the date of the last optimisation.</p></li>
       </ol>
     </div>
     <div class="tab" data-label="Tizim fayllari">
       <ol class="steps">
-        <li><div class="st-title">DISM, followed by sfc</div><p>Command line (administrator): <code>DISM /Online /Cleanup-Image /RestoreHealth</code> (Internet may be required), then <code>sfc /scannow</code>.</p></li>
-        <li><div class="st-title">Read the result</div><p>Windows Resource Protection did not find any integrity violations No breaches; found corrupt files and successfully repaired them Fixed. Screenshot the result of both commands.</p></li>
+        <li><div class="st-title">DISM, then sfc</div><p>Command Prompt (administrator): <code>DISM /Online /Cleanup-Image /RestoreHealth</code> (may need the Internet), then <code>sfc /scannow</code>.</p></li>
+        <li><div class="st-title">Read the result</div><p>“Windows Resource Protection did not find any integrity violations” means there is no damage; “found corrupt files and successfully repaired them” means it was fixed. Take screenshots of the results of both commands.</p></li>
       </ol>
     </div>
     <div class="tab" data-label="Batareya">
       <ol class="steps">
-        <li><div class="st-title">Report</div><p>On the command line: <code>powercfg /batteryreport</code>. The HTML report is saved to the current folder (the path will be written on the screen).</p></li>
-        <li><div class="st-title">Read</div><p><b>Design capacity</b> (factory capacity) and <b>Full charge capacity</b> The ratio is battery health. <b>Battery capacity history</b> The table below shows the dynamics of wear.</p></li>
+        <li><div class="st-title">Report</div><p>In Command Prompt: <code>powercfg /batteryreport</code>. The HTML report is saved to the current folder (the path is shown on the screen).</p></li>
+        <li><div class="st-title">Read</div><p><b>Design capacity</b> (factory capacity) and <b>Full charge capacity</b> (current full charge). Their ratio is the battery’s “health”. The <b>Battery capacity history</b> table shows how it has aged over time.</p></li>
       </ol>
     </div>
   </div>
 
-  <h3>Model assignment 4 Layering the network problem</h3>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd Sites not opening</span></div><pre>C:\&gt; ipconfig                 ← IP manzil bormi? 169.254.x.x bo‘lsa — DHCP dan manzil olinmagan
+  <h3>Worked task 4. Isolating a network problem layer by layer</h3>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd: “websites won’t open”</span></div><pre>C:\&gt; ipconfig                 ← IP manzil bormi? 169.254.x.x bo‘lsa — DHCP dan manzil olinmagan
 C:\&gt; ping 192.168.1.1          ← shlyuz (router) javob beradimi?
 C:\&gt; ping 8.8.8.8              ← Internetgacha IP orqali yetib boramizmi?
 C:\&gt; nslookup google.com       ← DNS nom → IP ni topadimi?
 C:\&gt; ipconfig /flushdns        ← DNS keshini tozalash
 C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pre></div>
-  <p>Logic: <b>bottom to top</b>. No IP address → cable/Wi‐Fi/DHCP; gateway not responding → local network; 8.8.8.8 responds but no names found → <b>DNS</b>; all work, but one site won't open → the site itself or browser.</p>
+  <p>Logic: <b>from the bottom up</b>. No IP address → cable/Wi‑Fi/DHCP; the gateway does not reply → local network; 8.8.8.8 replies but names are not resolved → <b>DNS</b>; everything works and only one site does not open → the site itself or the browser.</p>
 
-  <h3>Lab game: Sign → cause</h3>
-  <p>Here are 10 real-life cases, each with signs and evidence. <b>Possible reason</b> and its <b>means of verification</b> Select Each correct selection will receive 1 point (total of 20). Advice 1 point. <b>16+ points</b>.</p>
+  <h3>Lab game: “Symptom → cause”</h3>
+  <p>10 real cases. Each gives symptoms and evidence. Choose <b>the likely cause</b> and <b>the tool that confirms it</b>. Each correct choice scores 1 point (20 in total). A “Hint” costs 1 point. The goal: <b>16+ points</b>.</p>
   <div class="card" id="a18-g">
     <style>
       #a18-g .a18-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -783,7 +783,7 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
     <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
       <button class="btn sm" type="button" id="a18-hint">:ik-savol: Hint (−1)</button>
       <button class="btn sm primary" type="button" id="a18-ok">:ik-tekshir: Check the answer</button>
-      <button class="btn sm" type="button" id="a18-next">The next state ▶</button>
+      <button class="btn sm" type="button" id="a18-next">Next case ▶</button>
       <button class="btn sm" type="button" id="a18-re">:ik-takror: Again</button>
     </div>
     <div class="a18-sum" id="a18-sum"></div>
@@ -848,18 +848,18 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks: 1 4 pages are checked automatically, 5 7 on your computer.</p>
+  <p class="lead-p">7 tasks: 1–4 are checked automatically on the page, 5–7 are done on your own computer.</p>
 
-  <h3>Task 1: 16+ points in the clinic</h3>
-  <p>In the game Certificate → Reason, score 16 points or more. <span class="xp">+ 15 XP</span></p>
+  <h3>Task 1. 16+ points in the clinic</h3>
+  <p>Score 16 or more in the “Symptom → cause” game without using hints. Add a screenshot of the result to your report. <span class="xp">+15 XP</span></p>
 
-  <h3>Task 2 . The 6-step method</h3>
-  <div class="w-order" data-title="Put the steps in order" data-desc="The exact sequence of the method to eliminate nausea."><script type="application/json">
+  <h3>Task 2. The 6-step method</h3>
+  <div class="w-order" data-title="Put the steps in order" data-desc="The correct sequence of the troubleshooting method."><script type="application/json">
   ["Identify the problem: ask, re-create characters, what has changed?","Hypothesising a likely cause","Testing the hypothesis with evidence","Drafting and implementation of the Solution Plan","Confirmation of full operation and preventive measures","Documenting the sign, cause, solution and outcome"]
   </script></div>
 
-  <h3>Task 3: The tool and its function</h3>
-  <div class="w-match" data-title="Pair with"><script type="application/json">
+  <h3>Task 3. A tool and its purpose</h3>
+  <div class="w-match" data-title="Match them"><script type="application/json">
   [["perfmon /rel","Stability and error history by days"],
    ["eventvwr.msc","Detailed events with source and code"],
    ["mdsched.exe","Checking the memory during a reload"],
@@ -869,73 +869,73 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
    ["nslookup","Checking DNS response by domain name"]]
   </script></div>
 
-  <h3>Task 4: Describe the event</h3>
-  <div class="w-quiz" data-title="Read the journal"><script type="application/json">
+  <h3>Task 4. Interpret the event</h3>
+  <div class="w-quiz" data-title="Reading the log"><script type="application/json">
   [{"q":"The system log has both Kernel-Power 41 and EventLog 6008 at the same time.","o":["The system stopped unexpectedly without shutting down properly","Windows updated successfully","The printer is out of paper","User has entered an incorrect password"],"a":0,"e":"Ikkalasi ham kutilmagan o‘chishni qayd etadi; sabab esa boshqa dalillardan topiladi."},
    {"q":"«Application Error 1000» hodisasida «Faulting module name: nvlddmkm.sys» emas, balki «someplugin.dll» ko‘rsatilgan. Birinchi gipoteza?","o":["This plugin/library is the culprit","Videokarta kuygan","Disk nosoz","Elektr tarmog‘i"],"a":0,"e":"Error module is the most obvious trace. Please uninstall and try again."},
    {"q":"For a week, the stability index was 10, on the 12th it went down to 4, and that day there's an update of the graphics driver in the \"News\" column.","o":["Driver update strong suspect, should be tested backwards","Indeks ahamiyatsiz","Disk almashtirilsin","Get a new monitor"],"a":0,"e":"Vaqt bo‘yicha moslik — kuchli dalil; Roll Back bilan gipotezani tekshirish mumkin."},
    {"q":"The number of disk 153 alerts is increasing day by day.","o":["Back up important data","Defragmenting the disk","Reinstalling Windows","Doing nothing"],"a":0,"e":"A disk failure may be developing data-first."}]
   </script></div>
 
-  <h3>Task 5: Medical examination of your computer</h3>
+  <h3>Task 5. A “medical check-up” of your computer</h3>
   <ul class="checklist">
-    <li data-pts="2">Confidence monitor: analysis of the last 2 weeks and lowest index days</li>
-    <li data-pts="2">Log of events: Critical + Error, 7 days special appearance; table with 3 events (source, ID, meaning)</li>
+    <li data-pts="2">Reliability Monitor: the graph of the last 2 weeks and an analysis of the day with the lowest index</li>
+    <li data-pts="2">Event Log: a “Critical + Error, 7 days” custom view; a table of 3 events (source, ID, meaning)</li>
     <li data-pts="2"><code>Get-PhysicalDisk</code> and <code>chkdsk C: /scan</code> the results</li>
-    <li data-pts="2"><code>DISM … /RestoreHealth</code> and <code>sfc /scannow</code> the results</li>
-    <li data-pts="1">If it ' s a notebook <code>powercfg /batteryreport</code>: design and full capacity, percentage of health</li>
-    <li data-pts="1">Task dispatcher: the 3 processes with the most CPU/memory and unnecessary executable programs</li>
+    <li data-pts="2">Results of <code>DISM … /RestoreHealth</code> and <code>sfc /scannow</code></li>
+    <li data-pts="1">On a laptop, <code>powercfg /batteryreport</code>: design and full charge capacity, health percentage</li>
+    <li data-pts="1">Task Manager: the 3 processes using the most CPU/memory and unneeded startup programs</li>
   </ul>
 
-  <h3>Task 6 - Memory test (with permission of the teacher)</h3>
-  <p><code>mdsched.exe</code> and then run a standardized test with the result in <b>This is the result of MemoryDiagnostics</b> Take it from the event and put it in a report. <span class="xp">+ 10 XP</span></p>
+  <h3>Task 6. Memory test (with the teacher’s permission)</h3>
+  <p>Run the standard test with <code>mdsched.exe</code>, take the result from the <b>MemoryDiagnostics-Results</b> event in the Event Log and add it to your report. <span class="xp">+10 XP</span></p>
 
-  <h3>Task 7. Artificial failure in the couple</h3>
-  <p>Your partner secretly creates a security vulnerability for you: by moving the DNS server to an incorrect location, switching the monitor cable to another access and not changing the input source on the monitor, routing the audio output to another device, putting the printer into Pause, or turning off the USB drive in Device Manager. You're diagnosing in a six-step process, and you write down each step. <span class="xp">+ 20 of XP</span></p>
+  <h3>Task 7. An “artificial fault” in pairs</h3>
+  <p>Your partner secretly creates a harmless fault: changing the DNS server to a wrong address, moving the monitor cable to another input without changing the monitor’s input source, redirecting sound output to another device, pausing the printer or disabling a USB device in Device Manager. You diagnose it by the 6-step method, writing down every step. Then you swap roles. <span class="xp">+20 XP</span></p>
 </section>
 
-<section class="sec" data-toc="Order of performance and reporting" data-sub="Report">
-  <h2>Order of execution and reporting form</h2>
-  <div class="w-order" data-title="Laboratory work sequence" data-desc="Organize the steps of your work in a proper order."><script type="application/json">
+<section class="sec" data-toc="Procedure and report" data-sub="Report">
+  <h2>Procedure and report format</h2>
+  <div class="w-order" data-title="Lab work sequence" data-desc="Put the stages of the work in the correct order."><script type="application/json">
   ["Download basic information about your computer (model, operating system, disk type)","Evaluation of the overall situation with a confidence monitor","Filter critical and error events in the event log","Check memory, disk, system files and battery","Checking the network from bottom to top","Scheduling hypotheses and evidence for the problems found","Compilation of recommendations and diagnostic report"]
   </script></div>
-  <p><b>Reporting</b> the file: <code>Lab18_Familiya_Guruh.pdf</code>. Form of Diagnostic act:</p>
+  <p><b>Report</b> file: <code>Lab18_Familiya_Guruh.pdf</code>. Its form is a “Diagnostics record”:</p>
   <ul class="checklist">
-    <li data-pts="1">Object: computer model, OS version, disk type, date of the scan, and verifier</li>
-    <li data-pts="2">Schedule of tests: means, command, result, norm/deviation</li>
-    <li data-pts="2">Problems found: sign → hypothesis → proof → conclusion (at least 2; if there is no problem 2 cases in the game)</li>
-    <li data-pts="2">Screenshots: Reliability monitor, filtered logs and disk/sfc results</li>
-    <li data-pts="2">Recommendations are urgent, planned and preventive.</li>
-    <li data-pts="1">A record of the couple ' s artificial failure</li>
+    <li data-pts="1">Object: computer model, OS version, disk type, date of inspection, inspector</li>
+    <li data-pts="2">Table of checks: tool, command, result, normal / deviation from normal</li>
+    <li data-pts="2">Problems found: symptom → hypothesis → evidence → conclusion (at least 2; if there are no problems, 2 cases from the game)</li>
+    <li data-pts="2">Screenshots: Reliability Monitor, filtered log, disk/sfc results</li>
+    <li data-pts="2">Recommendations: urgent, planned, preventive</li>
+    <li data-pts="1">Record of the “artificial fault” exercise in pairs</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Deceiving the sign as a cause (sekin means virus)</td><td>Incorrect Treatment</td><td>The hypothesis → the proof → the conclusion</td></tr>
-    <tr><td>Change multiple things at once</td><td>The cause remains unknown</td><td>One change one test</td></tr>
-    <tr><td>Trying to fix disk failures without backup</td><td>Data loss</td><td>Backup first, then chkdsk/swap</td></tr>
-    <tr><td>Panic at every log alert</td><td>Losing time</td><td>Search for recurring events and matching characters</td></tr>
-    <tr><td>Do not check common items (cable, power, input)</td><td>Search by the hour murakkab</td><td>Previously simple and inexpensive checks</td></tr>
-    <tr><td>Do not write the result</td><td>Next time , start from scratch</td><td>Journal: sign, cause, solution and date</td></tr>
-    <tr><td>Immediately reinstall Windows</td><td>Loss of data and time due to hardware</td><td>As a last resort, with the reserve</td></tr>
+    <tr><td>Taking a symptom for the cause (“it’s slow, so it’s a virus”)</td><td>Wrong “treatment”</td><td>Hypothesis → evidence → conclusion</td></tr>
+    <tr><td>Changing many things at once</td><td>The cause remains unknown</td><td>One change, one test</td></tr>
+    <tr><td>Trying to “fix” disk errors without a backup</td><td>Data loss</td><td>Back up first, then chkdsk/replacement</td></tr>
+    <tr><td>Panicking at every warning in the log</td><td>Time is wasted</td><td>Look for recurring events that match the symptoms</td></tr>
+    <tr><td>Not checking the simple things (cable, power, input source)</td><td>Hours of “sophisticated” searching</td><td>Simple and cheap checks first</td></tr>
+    <tr><td>Not writing down the result</td><td>Next time you start from scratch again</td><td>A log: symptom, cause, solution, date</td></tr>
+    <tr><td>Reinstalling Windows straight away</td><td>Loss of data and time, while a hardware cause remains</td><td>Only as a last resort, with a backup</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: Computer of the department 3 complaints</h3>
-    <p>Three complaints about one PC: (1) Loads for 5 minutes on first boot in the morning; (2) periodically shuts down after lunch; (3) Excel gets stuck with large files. Trustworthiness monitor: Installed new antivirus 3 weeks ago, then index 67. Log: 12 Kernel-Power 41 every day; No disk failures. Task dispatcher: 11 programs at launch; 4 GB of RAM, 95% occupancy when Excel is opened. <span class="xp">+ 50 of XP</span></p>
-    <div class="w-match" data-title="Link each complaint to a cause and solution"><script type="application/json">
+    <h3>Boss level: “The department computer: 3 complaints”</h3>
+    <p>Three complaints about one computer: (1) the first start in the morning takes 5 minutes; (2) in the afternoon it sometimes switches off; (3) Excel freezes on large files. Reliability Monitor: a “new antivirus” was installed 3 weeks ago, and since then the index has been 6–7. Log: 1–2 Kernel-Power 41 events every day; no Disk errors. Task Manager: 11 programs at startup; 4 GB of RAM, 95% used when Excel is open. A layer of dust on the fan vents. <span class="xp">+50 XP</span></p>
+    <div class="w-match" data-title="Link each complaint with its cause and solution"><script type="application/json">
     [["Slow loading in the morning","Delete unnecessary startup programs and second antivirus"],
      ["Turn off after midnight (Kernel-Power 41)","Heating: Dust removal and temperature monitoring"],
      ["Excel to be stored in large files","Lack of RAM Increase RAM or optimize performance"],
      ["No disk errors or","Disk replacement is not required at this time"],
      ["Stability index decline 3 weeks earlier","Time-based compatibility: check the installed application for this day"]]
     </script></div>
-    <p style="margin-top:10px"><b>Additional (to the report):</b> For this computer, complete the Diagnostic Record: evidence for each complaint, conclusion, priority and plan recommendations.</p>
+    <p style="margin-top:10px"><b>Extra (for the report):</b> fill in a “Diagnostics record” for this computer: evidence, conclusion, priority and planned recommendations for each complaint.</p>
   </div>
 </section>
 
@@ -953,42 +953,42 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What's the difference between a sign and a cause?</summary><p>A symptom is a condition that has been observed (computer shuts down), a cause is the factor that caused it (exposure to heat). A symptom can have many different causes, so you need evidence.</p></details>
-    <details class="qa"><summary>Count six steps to overcoming a disability.</summary><p>Identifying the problem; hypothesizing; testing the hypothesis; planning and executing; confirming and preventing failures; documenting.</p></details>
-    <details class="qa"><summary>How is the trustworthiness monitor better than a newsletter?</summary><p>A visual graph by date shows errors side-by-side with a stability index and settings quickly answers the question of when and after what, while the journal provides detailed sources and codes.</p></details>
-    <details class="qa"><summary>What does Kernel-Power 41 mean and what doesn't it?</summary><p>It indicates that the system has been restarted without a proper shutdown; it doesn't say why (redundancy, power, hardware, forced shutdown).</p></details>
-    <details class="qa"><summary>What are the signs and symptoms of a disk failure?</summary><p>Slow opening, folding, read errors; disk 7 (bad block), 153 (retry) in the log; SMART state is not Healthy.</p></details>
-    <details class="qa"><summary>In what order do you check for a network problem?</summary><p>ipconfig (if there is an IP address) → ping to the gateway → ping to 8.8.8.8 → nslookup (DNS) → tracert.</p></details>
-    <details class="qa"><summary>What can the safe mode test help us determine?</summary><p>If the problem disappears in safe mode, it's likely that a third-party driver or application is to blame; if it persists you should look towards the hardware or system kernel.</p></details>
-    <details class="qa"><summary>What should be in the diagnostic report?</summary><p>Object data, tests performed and results, problems found (symptom → evidence → conclusion), recommendations and date/inspector.</p></details>
+    <details class="qa"><summary>What is the difference between a symptom and a cause? Give an example.</summary><p>A symptom is what is observed (the computer switches off); the cause is the factor that brought it about (overheating because of dust). One symptom can have different causes, which is why evidence is needed.</p></details>
+    <details class="qa"><summary>List the 6 steps of troubleshooting.</summary><p>Identify the problem; form a hypothesis; test the hypothesis; plan and carry out; verify full operation and take preventive measures; document.</p></details>
+    <details class="qa"><summary>In what way is Reliability Monitor more convenient than the Event Log?</summary><p>It shows a visual graph by day, the stability index, and installations side by side with errors, so it quickly answers “since when and after what”. The log gives detailed sources and codes.</p></details>
+    <details class="qa"><summary>What does a Kernel-Power 41 event tell you and what does it not?</summary><p>It says the system restarted without shutting down properly; by itself it does not say why (overheating, power, hardware, forced shutdown).</p></details>
+    <details class="qa"><summary>What are the symptoms and evidence of a disk fault?</summary><p>Slow opening, freezing, read errors; Disk 7 (bad block) and 153 (retry) in the log; SMART status not “Healthy”. The first step is a backup.</p></details>
+    <details class="qa"><summary>In what order do you check a network problem?</summary><p>ipconfig (is there an IP address) → ping the gateway → ping 8.8.8.8 → nslookup (DNS) → tracert. From the bottom up.</p></details>
+    <details class="qa"><summary>What does testing in safe mode help to find out?</summary><p>If the problem disappears in safe mode, a third-party driver or program is very likely to blame; if it remains, look towards the hardware or the system kernel.</p></details>
+    <details class="qa"><summary>What should a diagnostics report contain?</summary><p>Details of the object, checks performed and their results, problems found (symptom → evidence → conclusion), recommendations, and date/inspector.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Methods of diagnostics and detection of malfunctions in modern technical equipment</b> (8 hours; carried out in conjunction with laboratory work 17 and 18). <b>equipment and system diagnostics</b>. Prepare for your variant of the vehicle: a table of typical failures and their symptoms, diagnostic tools (installed and manufacturer), sign → cause → check → solution tree (block diagram) and a form of the diagnostic act.</p>
+  <p>Independent work topic from the course syllabus: <b>“Methods of diagnosing modern equipment and identifying faults”</b> (8 hours; done together with lab works 17 and 18). This part covers <b>hardware and system diagnostics</b>. For the equipment in your variant, prepare: a table of typical faults and their symptoms, diagnostic tools (built-in and from the manufacturer), a “symptom → cause → check → solution” tree (flowchart) and a diagnostics record form.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Desktop computer: automatically switches off and restarts.","Laptop: battery, overheating and power failure.","HDDs and SSDs: signs of failure, SMART and data retention.","Working memory: blue screens and memory tests.","Laser printer/MFP: paper jamming, blurry printing and offline mode.","The projector: no image, blurry, overheated, the lamp/source is a resource.","Monitor: No signal, lines and wiring cable, port, panel.","Wi-Fi and LAN: there is a connection, no Internet.","Web camera and microphone: there is no image/sound in the videoconference.","Interactive panel: sensor failure, calibration, and communication with the computer.","Smartphone: fast charging, overheating and connection problems.","Computer lab class: Plan to test 15 computers in one day."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The table of defects and signs is complete and technically correct</td><td>1</td></tr>
-    <tr><td>Diagnostic tools and their application</td><td>1</td></tr>
-    <tr><td>Sign → cause → test → solution tree</td><td>2</td></tr>
-    <tr><td>Form of the act, sources and formalisation</td><td>1</td></tr>
+    <tr><td>The table of faults and symptoms is complete and technically correct</td><td>1</td></tr>
+    <tr><td>Diagnostic tools and the order of using them</td><td>1</td></tr>
+    <tr><td>“Symptom → cause → check → solution” tree</td><td>2</td></tr>
+    <tr><td>Record form, sources, presentation of the document</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>The sign ≠ cause</b>The cause is found through hypothesis and evidence.</div>
-    <div><b>Stage 6</b>Determine → hypothesize → verify → plan → confirm → document.</div>
-    <div><b>What has changed?</b>Reliability monitor (perf /rel) trace over time</div>
-    <div><b>Codes of the journal</b>41/6008 unexpected switch, 1001 blue screen, Disk 7/153 disk, 1000 application error.  in a while.</div>
-    <div><b>Device tests</b>This is a list of all the files that are supported by Microsoft Windows.</div>
-    <div><b>Network from bottom to top</b>ipconfig → lock → 8.8.8.8 → nslookup → tracert is the name of a file system.</div>
-    <div><b>One change</b>Change one at a time, and write the result.</div>
+    <div><b>Symptom ≠ cause</b>The cause is found through a hypothesis and evidence.</div>
+    <div><b>6 steps</b>Identify → hypothesis → test → plan → verify → document.</div>
+    <div><b>“What changed?”</b>Reliability Monitor (perfmon /rel): a trail over time.</div>
+    <div><b>Log codes</b>41/6008: unexpected shutdown, 1001: blue screen, Disk 7/153: disk, 1000: application error.</div>
+    <div><b>Hardware tests</b>mdsched, SMART + chkdsk, DISM + sfc, powercfg /batteryreport.</div>
+    <div><b>Network: from the bottom up</b>ipconfig → gateway → 8.8.8.8 → nslookup → tracert.</div>
+    <div><b>One change</b>Change one thing at a time and write down the result.</div>
   </div>
 </section>
 <section class="final" id="natija">

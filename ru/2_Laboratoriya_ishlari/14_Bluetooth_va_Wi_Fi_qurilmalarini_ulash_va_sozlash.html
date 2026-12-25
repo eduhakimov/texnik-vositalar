@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "Подключение и настройка устройств Bluetooth и Wi-Fi", "lead": "Наушники не подключаются, а если и подключатся, звук глухой, «как в телефоне»; а Wi-Fi вечером начинает тормозить. Сегодня в <b>симуляторе сопряжения</b> Bluetooth-устройств в Windows мы подключим мышь, клавиатуру (PIN), телефон (сравнение чисел) и наушники, отклоним чужой запрос, затем проанализируем Wi-Fi с помощью <b>netsh</b> и выберем лучший канал в загруженном эфире.", "duration": "2 академических часа (80 минут)", "goals": ["Теперь вы знаете, как добавить, подключить, отсоединить и удалить устройство Bluetooth в Windows 10/11", "вы можете распознать и использовать методы соединения (Just Works, ввод PIN-кода, сверка номеров)", "Вы можете объяснить разницу между Bluetooth-профилями (A2DP, HFP, HID, AVRCP) и Stereo / Hands-Free в наушнике", "Подключение к сети Wi-Fi позволяет читать свойства через настройки и команды netsh wlan", "Вы можете оценить качество соединения на основе диапазонов 2,4 и 5 ГГц, каналов и уровня сигнала.", "Вы можете диагностировать и устранять основные сбои в беспроводной связи."], "plan": ["Подключение и настройка устройств Bluetooth и Wi-Fi"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "Подключение и настройка устройств Bluetooth и Wi-Fi", "lead": "Наушники не подключаются, а если и подключатся, звук глухой, «как в телефоне»; а Wi-Fi вечером начинает тормозить. Сегодня в <b>симуляторе сопряжения</b> Bluetooth-устройств в Windows мы подключим мышь, клавиатуру (PIN), телефон (сравнение чисел) и наушники, отклоним чужой запрос, затем проанализируем Wi-Fi с помощью <b>netsh</b> и выберем лучший канал в загруженном эфире.", "duration": "2 академических часа (80 минут)", "goals": ["знать способы добавления, подключения, отключения и удаления Bluetooth-устройства в Windows 10/11", "различать способы сопряжения (Just Works, ввод PIN, сравнение чисел) и безопасно их применять", "объяснять профили Bluetooth (A2DP, HFP, HID, AVRCP) и разницу «Stereo / Hands-Free» в наушниках", "подключаться к сети Wi-Fi и читать её свойства через Параметры и команды netsh wlan", "оценивать качество соединения по диапазонам 2,4 и 5 ГГц, каналам и уровню сигнала", "диагностировать и устранять основные неисправности беспроводного соединения"], "plan": ["Подключение и настройка устройств Bluetooth и Wi-Fi"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Современные технические средства и их использование</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>Теперь вы знаете, как добавить, подключить, отсоединить и удалить устройство Bluetooth в Windows 10/11</li><li>вы можете распознать и использовать методы соединения (Just Works, ввод PIN-кода, сверка номеров)</li><li>Вы можете объяснить разницу между Bluetooth-профилями (A2DP, HFP, HID, AVRCP) и Stereo / Hands-Free в наушнике</li><li>Подключение к сети Wi-Fi позволяет читать свойства через настройки и команды netsh wlan</li><li>Вы можете оценить качество соединения на основе диапазонов 2,4 и 5 ГГц, каналов и уровня сигнала.</li><li>Вы можете диагностировать и устранять основные сбои в беспроводной связи.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Подключение и настройка устройств Bluetooth и Wi-Fi</li></ol></div></div><div class="pyto"><p>Если Bluetooth не видит новое устройство, то в 90% случаев оно <b>не в паре</b>Обычно нужно нажать на кнопку в течение нескольких секунд, и лампочка быстро загорает.</p></div></section>
-<div class="hook"><b class="q">Почему музыка в Bluetooth-устройстве при зумировании становится тусклой, как радио?</b><p>Вы слушаете музыку на новом беспроводном наушнике - звук великолепен. Затем вы приближаетесь к микрофону, он включается - и вдруг все звучит как телефонная трубка. <b>профиль</b>У Wi-Fi есть похожие секреты: 100% сигнала рядом с маршрутизатором, но медленный интернет, потому что у 15 соседних сетей есть один режим. <b>канал</b>Вы стоите в очередях.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>знать способы добавления, подключения, отключения и удаления Bluetooth-устройства в Windows 10/11</li><li>различать способы сопряжения (Just Works, ввод PIN, сравнение чисел) и безопасно их применять</li><li>объяснять профили Bluetooth (A2DP, HFP, HID, AVRCP) и разницу «Stereo / Hands-Free» в наушниках</li><li>подключаться к сети Wi-Fi и читать её свойства через Параметры и команды netsh wlan</li><li>оценивать качество соединения по диапазонам 2,4 и 5 ГГц, каналам и уровню сигнала</li><li>диагностировать и устранять основные неисправности беспроводного соединения</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Подключение и настройка устройств Bluetooth и Wi-Fi</li></ol></div></div><div class="pyto"><p>Если в Bluetooth не видно новое устройство, в 90% случаев оно <b>не в режиме сопряжения</b>: просто включённое устройство и устройство в режиме сопряжения — разные вещи. Обычно нужно несколько секунд удерживать кнопку, пока лампочка не начнёт быстро мигать.</p></div></section>
+<div class="hook"><b class="q">Почему в Bluetooth-наушниках во время Zoom музыка становится глухой, «как по радио»?</b><p>Вы слушаете музыку в новых беспроводных наушниках — звук отличный. Зашли в Zoom, включился микрофон — и вдруг всё глухо, как в телефонной трубке. Наушники не сломались: Windows переключил их на другой <b>профиль</b>, потому что двусторонний звук требует другого режима. Похожие «секреты» есть и в Wi-Fi: возле роутера сигнал 100%, а интернет медленный — потому что вы «толкаетесь» в одном <b>канале</b> с 15 соседними сетями.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
@@ -663,51 +663,51 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Порядок работы" data-sub="Лаборатория">
+<section class="sec" data-toc="Порядок работы" data-sub="Лабораторная">
   <h2>О лабораторной работе</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p style="margin:0">Навыки безопасного сопряжения, подключения и управления Bluetooth-устройствами в Windows, определения подключений к сетям Wi-Fi и их параметров (диапазон, канал, сигнал, безопасность), оценки качества беспроводного соединения и устранения неполадок.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Оборудование и программы</h4><p style="margin:0">Ноутбук Windows 10/11 с адаптером Bluetooth и Wi-Fi, устройства Bluetooth (мышь, клавиатура, наушники или колонка), смартфон, маршрутизатор Wi-Fi или точка доступа лаборатории; Настройки, Диспетчер устройств, командная строка<code>netsh wlan</code>), на этой странице пары и симуляторы каналов.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p style="margin:0">Сформировать навыки безопасного сопряжения, подключения и управления Bluetooth-устройствами в Windows, подключения к сетям Wi-Fi и определения их параметров (диапазон, канал, сигнал, безопасность), оценки качества беспроводного соединения и устранения неисправностей.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Оборудование и программы</h4><p style="margin:0">Ноутбук с Windows 10/11 и адаптерами Bluetooth и Wi-Fi, Bluetooth-устройства (мышь, клавиатура, наушники или колонка), смартфон, Wi-Fi роутер или лабораторная точка доступа; Параметры, Диспетчер устройств, командная строка (<code>netsh wlan</code>), симуляторы сопряжения и каналов на этой странице.</p></div>
   </div>
   <h3>Порядок выполнения</h3>
   <ol class="num-list">
-    <li>Найдите адаптеры Bluetooth и Wi-Fi ноутбука в Диспетчере устройств (модель, версия драйвера).</li>
-    <li>Выполните семь миссий в симуляторе спаривания.</li>
-    <li>Типовое задание 1: подключите реальное устройство Bluetooth (накопитель или мышь) и смартфон; сравнить выход Stereo и Hands-Free на накопителе.</li>
-    <li>Примерное задание 2: Подключиться к Wi-Fi, установить настройки и <code>netsh wlan show interfaces</code> Напишите параметры через</li>
-    <li>Выполните 3 раунда в симуляторе канала; независимые задания и Boss level.</li>
+    <li>Определите в Диспетчере устройств адаптеры Bluetooth и Wi-Fi ноутбука (модель, версия драйвера).</li>
+    <li>Выполните 7 миссий в симуляторе сопряжения.</li>
+    <li>Образцовое задание 1: подключите настоящее Bluetooth-устройство (наушники или мышь) и смартфон; сравните на наушниках выходы Stereo и Hands-Free.</li>
+    <li>Образцовое задание 2: подключитесь к Wi-Fi и запишите параметры через Параметры и <code>netsh wlan show interfaces</code>.</li>
+    <li>Пройдите 3 раунда в симуляторе каналов; самостоятельные задания и Boss level.</li>
     <li>Отправьте отчёт в пост урока в Discord.</li>
   </ol>
   <h3>Форма отчёта</h3>
   <ul class="checklist">
-    <li data-pts="1">Название, назначение и данные адаптера Bluetooth и Wi-Fi</li>
-    <li data-pts="1">Список сопряженных устройств (скриншот), поддерживаемый способ соединения</li>
-    <li data-pts="1">Наблюдение за разницами между режимами Stereo и Hands-Free</li>
-    <li data-pts="1">netsh wlan show interfaces результат и объяснение (SSID, диапазон, канал, сигнал, скорость, безопасность)</li>
-    <li data-pts="1">Результаты и заключение раундов отбора канала</li>
+    <li data-pts="1">Титул, цель работы, сведения об адаптерах Bluetooth и Wi-Fi</li>
+    <li data-pts="1">Список сопряжённых устройств (скриншот), использованный способ сопряжения</li>
+    <li data-pts="1">Наушники: наблюдения о разнице режимов Stereo и Hands-Free</li>
+    <li data-pts="1">Результат netsh wlan show interfaces и пояснение (SSID, диапазон, канал, сигнал, скорость, безопасность)</li>
+    <li data-pts="1">Результат раундов выбора канала и вывод</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
   <h2>Теоретическая справка</h2>
-  <div class="table-wrap"><div class="cap">Таблица 14.1 . Bluetooth и Wi-Fi вкратце</div>
+  <div class="table-wrap"><div class="cap">Таблица 14.1. Bluetooth и Wi-Fi вкратце</div>
   <table><thead><tr><th></th><th>Bluetooth</th><th>Wi-Fi</th></tr></thead><tbody>
-    <tr><td>Назначение</td><td>Персональные устройства (периферия, аудио, сенсоры)</td><td>Подключение к локальной сети и интернету</td></tr>
-    <tr><td>Диапазон</td><td>2,4 ГГц</td><td>2,4 ГГц, 5 ГГц, в новом поколении 6 ГГц</td></tr>
-    <tr><td>Рабочее расстояние</td><td>Обычно в пределах комнаты (около 10 м), зависит от класса / версии</td><td>В пределах квартиры или этажа, стены уменьшают</td></tr>
-    <tr><td>Подключение</td><td>Скрещивание (обмен ключами)</td><td>SSID + пароль (WPA2 / WPA3)</td></tr>
-    <tr><td>Противовмешательство</td><td>Частотный скачок (несколько раз в секунду переключает канал)</td><td>Выбор канала, переключение диапазона</td></tr>
-    <tr><td>В Windows</td><td>Настройки → Bluetooth и устройства</td><td>Настройки → Сеть и Интернет → Wi-Fi</td></tr>
+    <tr><td>Назначение</td><td>Личные устройства (периферия, аудио, датчики)</td><td>Подключение к локальной сети и интернету</td></tr>
+    <tr><td>Диапазон</td><td>2,4 ГГц</td><td>2,4 ГГц, 5 ГГц, в новых поколениях 6 ГГц</td></tr>
+    <tr><td>Дальность действия</td><td>Обычно в пределах комнаты (около 10 м), зависит от класса/версии</td><td>В пределах квартиры или этажа, стены уменьшают</td></tr>
+    <tr><td>Подключение</td><td>Сопряжение (обмен ключами)</td><td>SSID + пароль (WPA2/WPA3)</td></tr>
+    <tr><td>Против помех</td><td>Скачки по частоте (меняет канал много раз в секунду)</td><td>Выбор канала, смена диапазона</td></tr>
+    <tr><td>В Windows</td><td>Параметры → Bluetooth и устройства</td><td>Параметры → Сеть и Интернет → Wi-Fi</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">Таблица 14.2 . Поколения Wi-Fi</div>
+  <div class="table-wrap"><div class="cap">Таблица 14.2. Поколения Wi-Fi</div>
   <table><thead><tr><th>Поколение</th><th>Стандарт</th><th>Диапазоны</th></tr></thead><tbody>
-    <tr><td>Wi-Fi 4</td><td>802.11н -</td><td>2,4 и 5 ГГц</td></tr>
+    <tr><td>Wi-Fi 4</td><td>802.11n</td><td>2,4 и 5 ГГц</td></tr>
     <tr><td>Wi-Fi 5</td><td>802.11ac</td><td>5 GHz</td></tr>
-    <tr><td>Wi-Fi 6 / 6E</td><td>802.11ax (включает</td><td>2,4 и 5 ГГц / дополнительные 6 ГГц</td></tr>
-    <tr><td>Wi-Fi 7</td><td>802.11бе</td><td>2,4, 5 и 6 ГГц</td></tr>
+    <tr><td>Wi-Fi 6 / 6E</td><td>802.11ax</td><td>2,4 и 5 ГГц / дополнительно 6 ГГц</td></tr>
+    <tr><td>Wi-Fi 7</td><td>802.11be</td><td>2,4, 5 и 6 ГГц</td></tr>
   </tbody></table></div>
   <figure class="fig">
-    <svg viewBox="0 0 680 170" role="img" aria-label="113 каналов в диапазоне 2,4 ГГц: каналы 1, 6 и 11 не перекрывают друг друга">
+    <svg viewBox="0 0 680 170" role="img" aria-label="Каналы 1–13 в диапазоне 2,4 ГГц: каналы 1, 6 и 11 не перекрываются">
       <g font-family="JetBrains Mono, monospace" font-size="11">
         <path d="M30 140 H650" stroke="#94A3B8"/>
         <g fill="none" stroke-width="2.5">
@@ -720,12 +720,12 @@ code{color:var(--accent)}
           <text x="110" y="158">1</text><text x="140" y="158">2</text><text x="170" y="158">3</text><text x="200" y="158">4</text><text x="230" y="158">5</text><text x="260" y="158">6</text><text x="290" y="158">7</text><text x="320" y="158">8</text><text x="350" y="158">9</text><text x="380" y="158">10</text><text x="410" y="158">11</text><text x="440" y="158">12</text><text x="470" y="158">13</text>
         </g>
         <text x="110" y="50" text-anchor="middle" fill="#34D399">1</text><text x="260" y="50" text-anchor="middle" fill="#60A5FA">6</text><text x="410" y="50" text-anchor="middle" fill="#FB923C">11</text>
-        <text x="170" y="85" text-anchor="middle" fill="#94A3B8">3 1 и 6</text>
-        <text x="560" y="70" fill="#94A3B8">диапазон каналов 5 МГц,</text>
+        <text x="170" y="85" text-anchor="middle" fill="#94A3B8">3 «задевает» и 1, и 6</text>
+        <text x="560" y="70" fill="#94A3B8">шаг между каналами 5 МГц,</text>
         <text x="560" y="86" fill="#94A3B8">ширина ≈ 20 МГц</text>
       </g>
     </svg>
-    <figcaption><b>Рисунок 14.1 .</b> 2,4 ГГц диапазон: центральные каналы находятся в диапазоне 5 МГц, а ширина около 20 МГц соседних каналов перекрывают друг друга. Поэтому практически рекомендуются 1, 6 и 11 каналов.</figcaption>
+    <figcaption><b>Рис. 14.1.</b> Диапазон 2,4 ГГц: центры каналов расположены через 5 МГц, а ширина около 20 МГц — соседние каналы перекрываются. Поэтому на практике рекомендуют каналы 1, 6 и 11.</figcaption>
   </figure>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Когда устройство Bluetooth включено, оно автоматически входит в режим сопряжения.","a":false,"e":"Многие устройства переходят в режим сопряжения самостоятельно (нажатием на кнопку)."},
@@ -737,20 +737,20 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Bluetooth и Wi-Fi" data-sub="Тема 14.1">
   <h2>Подключение и настройка устройств Bluetooth и Wi-Fi</h2>
-  <p class="lead-p">Сначала Bluetooth: <b>включить → парежный режим → добавить → подтвердить → профиль</b>Затем Wi-Fi: <b>подключение → чтение параметров → оценка канала и диапазона</b>.</p>
+  <p class="lead-p">Сначала Bluetooth: <b>включение → режим сопряжения → добавление → подтверждение → профиль</b>. Затем Wi-Fi: <b>подключение → чтение параметров → оценка канала и диапазона</b>.</p>
 
-  <h3>Пример задания 1. подключение устройства Bluetooth (Windows 11 / 10)</h3>
+  <h3>Типовое задание 1. Подключение Bluetooth-устройства (Windows 11 / 10)</h3>
   <ol class="steps">
-    <li><div class="st-title">Включите Bluetooth</div><p><kbd>Win</kbd>+<kbd>A</kbd> (быстрые настройки) → кнопка Bluetooth, или <b>Настройки → Bluetooth и устройства</b> (включает Bluetooth &amp; Windows 10: Settings → Devices → Bluetooth: Не поддерживается. &amp; другие устройства .</p></li>
-    <li><div class="st-title">Перевести устройство в парежный режим</div><p>Нажмите и удержите кнопку  инструкцией (обычно 37 секунд) Светофор начинает быстро угасать. Если пользователь подключен к другому телефону, сначала отсоединитесь от него.</p></li>
-    <li><div class="st-title">Добавить устройство</div><p><b>Добавить устройство</b> (Добавить устройство) → <b>Блютуз</b>Выберите устройство из списка. Если он не отображается: в Windows 11 используйте функцию Bluetooth devices discovery <b>Расширенное</b> Переведите в режим Advanced или увеличьте устройство.</p></li>
-    <li><div class="st-title">Подтвердить</div><p>Для клавиатуры набирать PIN-код с экрана на клавиатуре Enter; для телефона при совпадении 6-значных цифр обоих экранов подключать/соединять; мышь и устройство обычно не подтверждают (Just Works).</p></li>
-    <li><div class="st-title">Профили пользователей</div><p>В списке подключенных аудиоустройств часто появляются два типа: <b>Стерео</b> (Музыка A2DP , высокое качество, без микрофонов) и <b>Без рук</b> (HFP с микрофоном, более низкое качество). Настройки для музыки → Система → Звук → Выход в режиме стерео. При включении микрофона система переходит на режим Hands-Free это естественное ограничение классического Bluetooth (в новых устройствах LE Audio эта разница уменьшается).</p></li>
-    <li><div class="st-title">Управление</div><p>Рядом с устройством <b>…</b> меню: Отключить или <b>Удалить устройство</b> (Remove device) полностью забыть об устройстве. Удаление проблемного устройства и его репарирование - один из самых эффективных методов лечения. Обмен файлами: <kbd>Win</kbd>+<kbd>R</kbd> → <code>fsquirt</code> Мастер передачи файлов Bluetooth</p></li>
+    <li><div class="st-title">Включите Bluetooth</div><p><kbd>Win</kbd>+<kbd>A</kbd> (быстрые настройки) → кнопка Bluetooth или <b>Параметры → Bluetooth и устройства</b> (Bluetooth &amp; devices) → Bluetooth: Вкл. Windows 10: Settings → Devices → Bluetooth &amp; other devices.</p></li>
+    <li><div class="st-title">Переведите устройство в режим сопряжения</div><p>Удерживайте кнопку, как указано в инструкции (обычно 3–7 с), пока индикатор не начнёт быстро мигать. Если наушники уже подключены к другому телефону, сначала отключите их там.</p></li>
+    <li><div class="st-title">Добавьте устройство</div><p><b>Добавить устройство</b> (Add device) → <b>Bluetooth</b>. Выберите устройство в списке. Если его нет: в Windows 11 переключите «Обнаружение устройств Bluetooth» (Bluetooth devices discovery) на <b>Расширенное</b> (Advanced) или поднесите устройство ближе.</p></li>
+    <li><div class="st-title">Подтвердите</div><p>Для клавиатуры наберите на ней PIN-код с экрана и нажмите Enter; для телефона, если 6-значные числа на обоих экранах совпадают, нажмите «Подключить/Связать»; мышь и наушники обычно подключаются без подтверждения (Just Works).</p></li>
+    <li><div class="st-title">Профили гарнитуры</div><p>Подключённая гарнитура в списке звуковых устройств часто видна дважды: <b>Stereo</b> (A2DP — музыка, высокое качество, без микрофона) и <b>Hands-Free</b> (HFP — с микрофоном, качество ниже). Для музыки выберите стереовариант в разделе Параметры → Система → Звук → Вывод. При включении микрофона система переходит на Hands-Free — это естественное ограничение классического Bluetooth (на новых устройствах с LE Audio разница меньше).</p></li>
+    <li><div class="st-title">Управление</div><p>Меню <b>…</b> рядом с устройством: «Отключить» (Disconnect) или <b>Удалить устройство</b> (Remove device) — полностью забыть сопряжение. Удалить проблемное устройство и выполнить сопряжение заново — один из самых действенных способов «лечения». Обмен файлами: <kbd>Win</kbd>+<kbd>R</kbd> → <code>fsquirt</code> (мастер передачи файлов по Bluetooth).</p></li>
   </ol>
 
   <h3>:ik-oyin: Симулятор: сопряжение Bluetooth</h3>
-  <p>Слева Настройки Windows 11, справа Устройства на рабочем столе. <b>нажать и держать</b> Миссии выполняются в любом порядке, результат определяется автоматически.</p>
+  <p>Слева — параметры Windows 11, справа — устройства «на столе». Чтобы включить режим сопряжения, <b>удерживайте</b> кнопку устройства (3 секунды). Миссии выполняются в любом порядке, результат отмечается автоматически.</p>
   <div class="widget" id="a14-bt">
     <style>
       #a14-bt .a14-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
@@ -786,11 +786,11 @@ code{color:var(--accent)}
     <div class="w-head"><span class="w-badge">Симулятор</span><span class="w-title">Bluetooth и устройства</span><span class="w-score"></span></div>
     <div class="a14-g">
       <div class="a14-win">
-        <h5>Настройки › Bluetooth и устройства</h5>
+        <h5>Параметры › Bluetooth и устройства</h5>
         <div class="a14-tg"><span>Bluetooth</span><button type="button" class="a14-sw" aria-label="Включить Bluetooth"></button></div>
         <div class="a14-tg"><span>Устройства</span><button type="button" class="btn sm a14-add">+ Добавить устройство</button></div>
         <div class="a14-dl"></div>
-        <div class="a14-out">Выход звука: <select class="inp a14-so" style="padding:4px 6px;font-size:.82rem"><option value="spk">Динамики ноутбука</option></select></div>
+        <div class="a14-out">Вывод звука: <select class="inp a14-so" style="padding:4px 6px;font-size:.82rem"><option value="spk">Динамики ноутбука</option></select></div>
         <div class="a14-mod"></div>
       </div>
       <div><div class="a14-devs"></div></div>
@@ -858,15 +858,15 @@ code{color:var(--accent)}
     reset(); audio();
   })();
   </script>
-  <div class="callout warn"><span class="ct">Безопасность: отклонить неожиданный запрос</span><p>Запросы на соединение, отправленные в нерабочее время, несовместимые номера, файлы с неизвестных устройств в общественных местах - все это будет отклонено.</p></div>
+  <div class="callout warn"><span class="ct">Безопасность: неожиданный запрос отклоняйте</span><p>Запрос на сопряжение, когда вы ничего не подключаете, несовпадающие числа, файлы с незнакомых устройств в общественном месте — всё это нужно отклонять. Выключать Bluetooth, когда он не нужен, — тоже хорошая привычка.</p></div>
 
-  <h3>Пример задания 2 . Wi-Fi: подключение и чтение параметров</h3>
+  <h3>Типовое задание 2. Wi-Fi: подключение и чтение параметров</h3>
   <ol class="steps">
-    <li><div class="st-title">Подключите</div><p>Значок сети в панели задач или <kbd>Win</kbd>+<kbd>A</kbd> → Wi-Fi → выберите сеть → пароль. Windows 11: <b>Настройки → Сеть и Интернет → Wi-Fi</b>.</p></li>
-    <li><div class="st-title">Свойства</div><p>Сеть подключения на странице Wi-Fi → <b>... свойства</b> либо <b>Спецификации устройства</b> (Hardware properties): SSID, протокол (например, Wi-Fi 6 (802.11ax)), тип безопасности, <b>диапазон сети</b>, <b>канал</b>, скорость соединения, адрес IPv4.</p></li>
-    <li><div class="st-title">netsh</div><p>Выполните следующие команды с командной строки и перенесите результаты в отчет.</p></li>
+    <li><div class="st-title">Подключите</div><p>Значок сети на панели задач или <kbd>Win</kbd>+<kbd>A</kbd> → Wi-Fi → выберите сеть → пароль. Windows 11: <b>Параметры → Сеть и Интернет → Wi-Fi</b>.</p></li>
+    <li><div class="st-title">Свойства</div><p>На странице Wi-Fi: подключённая сеть → <b>Свойства …</b> или <b>Свойства оборудования</b> (Hardware properties): SSID, протокол (например, Wi-Fi 6 (802.11ax)), тип безопасности, <b>диапазон сети</b>, <b>канал</b>, скорость подключения, адрес IPv4.</p></li>
+    <li><div class="st-title">netsh</div><p>Выполните следующие команды в командной строке и скопируйте результат в отчёт.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Командная строка</span></div><pre>C:\&gt; netsh wlan show interfaces
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Command Prompt</span></div><pre>C:\&gt; netsh wlan show interfaces
 
     Name                   : Wi-Fi
     Description            : Intel(R) Wi-Fi 6 AX201 160MHz
@@ -886,10 +886,10 @@ code{color:var(--accent)}
 C:\&gt; netsh wlan show networks mode=bssid     &lt;- atrofdagi tarmoqlar, kanallar, signal
 C:\&gt; netsh wlan show profiles                &lt;- saqlangan tarmoqlar
 C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan standartlar</pre></div>
-  <div class="callout info"><span class="ct">Процент и дБм</span><p>Windows отображает сигнал в процентах. Ориентировочная зависимость: <b>процент ≈ 2 × (dBm + 100)</b>Сигналы, выделяемые в диапазоне от 86% ≈ −57 дБм до 50% ≈ −75 дБм. Для видеозвонков рекомендуется сигнал примерно -67 дБм (≈ 66%) и более.</p></div>
+  <div class="callout info"><span class="ct">Проценты и dBm</span><p>Windows показывает сигнал в процентах. Приблизительная зависимость: <b>проценты ≈ 2 × (dBm + 100)</b>, то есть 86% ≈ −57 dBm, 50% ≈ −75 dBm. Для видеозвонка рекомендуется сигнал около −67 dBm (≈ 66%) и сильнее.</p></div>
 
   <h3>:ik-wifi: Симулятор: выбор канала (3 раунда)</h3>
-  <p>Вы настраиваете маршрутизатор кафедры. В спектре вы видите смежные сети (чем сильнее сигнал, тем выше tepa). На каждом раунде выберите канал с наименьшими помехами для вашего маршрутизатора. Модель упрощена: частичное покрытие хуже, чем разделение одного канала как в практике.</p>
+  <p>Вы настраиваете роутер кафедры. В спектре видны соседние сети (чем сильнее сигнал, тем выше «холм»). В каждом раунде выберите для своего роутера канал с наименьшими помехами. Модель упрощена: частичное перекрытие считается хуже, чем общий канал, — как и на практике.</p>
   <div class="widget" id="a14-ch">
     <style>
       #a14-ch svg{width:100%;height:auto;display:block;background:var(--bg-2);border-radius:12px}
@@ -900,11 +900,11 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
       #a14-ch .a14-sc{font:600 .84rem var(--f-mono);color:var(--text-2)}
     </style>
     <div class="w-head"><span class="w-badge">Симулятор</span><span class="w-title">Спектр 2,4 ГГц: лучший канал</span><span class="w-score"></span></div>
-    <div class="seg a14-rd"><button type="button" class="on" data-r="0">1-й раунд</button><button type="button" data-r="1">2-й раунд</button><button type="button" data-r="2">3-й раунд</button></div>
+    <div class="seg a14-rd"><button type="button" class="on" data-r="0">Раунд 1</button><button type="button" data-r="1">Раунд 2</button><button type="button" data-r="2">Раунд 3</button></div>
     <div class="a14-ctx"></div>
     <svg viewBox="0 0 640 220" aria-label="Спектр Wi-Fi"><g class="a14-sp"></g></svg>
     <div class="a14-pick"></div>
-    <div class="a14-sc">Показатель напряженности:</div>
+    <div class="a14-sc">Уровень помех: —</div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a14-chk" type="button">:ik-tekshir: Проверить раунд</button><span class="a14-res" style="font-weight:600"></span></div>
   </div>
   <script>
@@ -940,15 +940,15 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   </script>
 
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
-    <li>Bluetooth: включение → режим сопряжения (нажатие и поддержание) → присоединение устройства → подтверждение.</li>
-    <li>Поиск клавиатуры PIN; телефон сопоставление номера; если не соответствует аннулирование.</li>
-    <li>Слушатель: Stereo (A2DP) музыка; Hands-Free (HFP) с микрофоном, низкое качество.</li>
-    <li><code>netsh wlan show interfaces</code> SSID, диапазон, канал, сигнал, скорость, безопасность.</li>
-    <li>2,4 ГГц: 1/6/11; при подвижном 5 GHz.</li>
+    <li>Bluetooth: включить → режим сопряжения (удерживать кнопку) → «Добавить устройство» → подтвердить.</li>
+    <li>Клавиатура — ввести PIN; телефон — сравнить числа; если не совпадают — отменить.</li>
+    <li>Гарнитура: Stereo (A2DP) — для музыки; Hands-Free (HFP) — с микрофоном, качество ниже.</li>
+    <li><code>netsh wlan show interfaces</code> — SSID, диапазон, канал, сигнал, скорость, безопасность.</li>
+    <li>2,4 ГГц: 1/6/11; если тесно — 5 ГГц.</li>
   </ol></div>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
-  <div class="w-trials" data-title="Испытать на реальных устройствах"><script type="application/json">
+  <div class="w-trials" data-title="Попробуйте на настоящих устройствах"><script type="application/json">
   [{"t":"Громкоговоритель и микрофон","task":"<p>Играйте музыку на Bluetooth-связке, а затем начинайте запись с микрофона в приложении Windows \"Голосовой рекордер\".</p>","predict":{"q":"Как изменится качество музыки?","o":["Головокружение, как в телефоне","Yaxshilanadi","O‘zgarmaydi","Музыка полностью отключится и не вернется"],"a":0},"result":"Зачастую это приводит к значительному снижению качества.","why":"Когда требуется микрофон, классический Bluetooth-связный переключается на HFP: двусторонний звук с узким диапазоном частот.","more":"Прекратите запись и снова выберите Stereo output. Попробуйте использовать отдельный микрофон (ноутбук или USB) в сочетании с Stereo-выходом громкоговорителя для лучшего звучания при видеозвонке."},
    {"t":"Расстояние и стенка","task":"<p><code>netsh wlan show interfaces</code> Напишите значение Signal на стороне маршрутизатора, а затем за двумя стенами.</p>","predict":{"q":"Как изменится сигнал при 5 ГГц?","o":["Снижается сильнее , чем при 2,4 ГГц","Umuman o‘zgarmaydi","Ko‘tariladi","Только скорость меняется, а не сигнал."],"a":0},"result":"Через стены сигнал частоты 5 ГГц значительно снижается, а скорость соединения падает.","why":"Высокочастотные радиоволны проникают больше в барьеры.","more":"Сравните, подключившись к сети 2,4 ГГц в том же месте."},
    {"t":"Qo‘shni tarmoqlar","task":"<p><code>netsh wlan show networks mode=bssid</code> ni ishga tushiring va har bir tarmoqning kanalini yozing.</p>","predict":{"q":"Какие каналы вы ожидаете наиболее часто на 2,4 ГГц?","o":["1, 6 va 11","Faqat 13","Faqat 3 va 8","Hammasi teng"],"a":0},"result":"Чаще всего скопление появляется около 1, 6, 11 (рутеры автоматически выбирают из них).","why":"Эти три канала не перекрывают друг друга рекомендуемый план.","more":"Сравните результат с раундами в симуляторе канализации."},
@@ -958,9 +958,9 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 
 <section class="sec" data-toc="Самостоятельные задания" data-sub="Практика">
   <h2>Самостоятельные задания</h2>
-  <p class="lead-p">Оба симулятора задания 1 и 2. Продолжительность следующих, легкий → трудный.</p>
+  <p class="lead-p">Два симулятора — это задания 1 и 2. Ниже продолжение, от простого к сложному.</p>
 
-  <div class="w-match" data-title="Профиль Bluetooth → задачи" data-desc="Сопоставьте профиль с тем, что он делает."><script type="application/json">
+  <div class="w-match" data-title="3. Профиль Bluetooth → задача" data-desc="Сопоставьте профиль с задачей, которую он выполняет."><script type="application/json">
   [["A2DP","Передача стерео музыки высокого качества"],
    ["HFP / HSP","Разговор с микрофоном (настройка)"],
    ["HID","Клавиатура, мышь, геймпад"],
@@ -969,29 +969,29 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
    ["BLE","Низкомощные датчики и умные часы"]]
   </script></div>
 
-  <div class="w-quiz" data-title="4. считывать сетевой результат" data-desc="Четыре вопроса по результатам вышеприведенного сетевого интерфейса."><script type="application/json">
+  <div class="w-quiz" data-title="4. Прочитайте результат netsh" data-desc="4 вопроса по результату команды netsh wlan show interfaces, приведённому выше."><script type="application/json">
   [{"q":"На каком диапазоне и канале работает ноутбук?","o":["5 GHz, 36-kanal","2,4 GHz, 6-kanal","6 GHz, 1-kanal","Aniqlab bo‘lmaydi"],"a":0,"e":"Диапазон: 5 ГГц, канал: 36."},
    {"q":"Какое поколение Wi-Fi используется?","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
    {"q":"Сигнал 86% это примерно сколько дБм?","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
    {"q":"Какова сетевая безопасность?","o":["Шифрование WPA2-Personal, CCMP (AES)","Ochiq tarmoq","WEP","Shifrlash yo‘q"],"a":0,"e":"Аутентификация: WPA2-Personal, шифрование: CCMP."}]
   </script></div>
 
-  <div class="w-order" data-title="5 . Не подключается аудиовизуал" data-desc="Определите шаги по устранению неполадок с помощью Bluetooth от простых до сложных."><script type="application/json">
+  <div class="w-order" data-title="5. Наушники не подключаются" data-desc="Расположите шаги по устранению проблемы с Bluetooth-наушниками от простых к сложным."><script type="application/json">
   ["Проверка заряда и включенности насоса","Проверить , включен ли Bluetooth на компьютере","Отключить подключатель от другого (телефонного) соединения","Переключение подключателя в режим сцепления (нажатие и удержание кнопки)","Удалить и добавить старые пары на компьютере","Обновление драйвера адаптера Bluetooth в диспетчере устройств"]
   </script></div>
 
-  <h3>6 . На реальном компьютере</h3>
+  <h3>6. На настоящем компьютере</h3>
   <ul class="checklist">
-    <li>Я записал модель и версию драйвера адаптера Bluetooth и Wi-Fi в диспетчере устройств</li>
-    <li>Я подключил, отсоединил и снова подсоединил Bluetooth.</li>
-    <li>Я сравнил звучание Naushnik Stereo и Hands-Free</li>
-    <li>Отправить файл с телефона на компьютер через fsquirt</li>
-    <li>Я нашел диапазон и каналы из характеристик устройства Wi-Fi</li>
-    <li>я сохранил результаты netsh wlan show interfaces и show networks mode=bssid</li>
-    <li>Я сравнил процент сигнала рядом с роутером и далеко</li>
+    <li>Записал(а) из диспетчера устройств модель и версию драйвера адаптеров Bluetooth и Wi-Fi</li>
+    <li>Выполнил(а) сопряжение Bluetooth-устройства, отключил(а) и снова подключил(а) его</li>
+    <li>Сравнил(а) выходы Stereo и Hands-Free гарнитуры</li>
+    <li>Отправил(а) файл с телефона на компьютер через fsquirt</li>
+    <li>Нашёл(ла) диапазон и канал в свойствах оборудования Wi-Fi</li>
+    <li>Сохранил(а) результаты netsh wlan show interfaces и show networks mode=bssid</li>
+    <li>Сравнил(а) процент сигнала рядом с роутером и вдали от него</li>
   </ul>
 
-  <div class="w-tf" data-title="7 . Безопасность" data-desc="Пять идей."><script type="application/json">
+  <div class="w-tf" data-title="7. Безопасность" data-desc="5 утверждений."><script type="application/json">
   [{"s":"Лучше всего избегать доступа к интернет-банкингу и личным кабинетам на общедоступном Wi-Fi или использовать VPN.","a":true,"e":"В открытой сети трафик передается по радио без шифрования."},
    {"s":"Безопаснее, если Bluetooth будет всегда незаметным и видимым.","a":false,"e":"Kerak bo‘lmaganda o‘chiring; ko‘rinadiganlik faqat juftlash paytida kerak."},
    {"s":"Домашний маршрутизатор должен использовать WPA2 или WPA3 и сложный пароль.","a":true,"e":"Открытая или устаревшая WEP-сеть является открытой дверью для соседей и посторонних."},
@@ -1003,21 +1003,21 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 <section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
-    <tr><td>Устройство не в паре</td><td>Не показано в списке</td><td>Нажимание на кнопку, быстрое сжатие</td></tr>
-    <tr><td>Слушатель подключен к другому телефону</td><td>Не удалось подключиться к компьютеру</td><td>Сначала отключиться</td></tr>
-    <tr><td>Выход без использования рук для музыки</td><td>Богик, монозвук</td><td>Выбрать выход стерео (A2DP)</td></tr>
-    <tr><td>Принять неожиданный запрос на соединение</td><td>Вход на чужое устройство</td><td>Отклонить</td></tr>
-    <tr><td>Оставаться в диапазоне 2,4 ГГц</td><td>Ночная медлительность, перебои</td><td>1/6/11 или 5 ГГц</td></tr>
-    <tr><td>Маршрутизатор в шкафу или под пол</td><td>Сигнал слабый</td><td>Открытое, высокое, центральное место</td></tr>
-    <tr><td>Работа с конфиденциальной информацией в открытой сети</td><td>Данные могут быть открытыми</td><td>Сеть WPA2/WPA3 или VPN</td></tr>
+    <tr><td>Устройство не в режиме сопряжения</td><td>Не появляется в списке</td><td>Удерживать кнопку, быстрое мигание</td></tr>
+    <tr><td>Наушники подключены к другому телефону</td><td>Не могут подключиться к компьютеру</td><td>Сначала отключить от телефона</td></tr>
+    <tr><td>Выход Hands-Free для музыки</td><td>Глухой монозвук</td><td>Выбрать выход Stereo (A2DP)</td></tr>
+    <tr><td>Принять неожиданный запрос на сопряжение</td><td>Доступ чужого устройства</td><td>Отклонить</td></tr>
+    <tr><td>Оставаться в тесном диапазоне 2,4 ГГц</td><td>Вечером медленно и с обрывами</td><td>1/6/11 или 5 ГГц</td></tr>
+    <tr><td>Роутер в шкафу или под полом</td><td>Слабый сигнал</td><td>Открытое высокое место в центре</td></tr>
+    <tr><td>Работать с конфиденциальными данными в открытой сети</td><td>Данные могут быть раскрыты</td><td>Сеть с WPA2/WPA3 или VPN</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Проект">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: диагностика Wi-Fi в кафедре</h3>
-    <p>Кафедра пришла с пятью жалобами. <code>netsh</code> либо <code>ipconfig</code> Выберите наиболее вероятную причину. <span class="xp">+ 50 очко</span></p>
+    <h3>Boss level: диагностика Wi-Fi на кафедре</h3>
+    <p>Сотрудники кафедры пришли с пятью жалобами. К каждой приложен фрагмент вывода <code>netsh</code> или <code>ipconfig</code>. Выберите самую вероятную причину. <span class="xp">+50 XP</span></p>
     <div id="a14-boss">
       <style>
         #a14-boss .a14-c{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
@@ -1067,20 +1067,20 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 <section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Как подключить устройство Bluetooth в Windows 11?</summary><p>Настройки → Bluetooth и устройства → Включение Bluetooth → Подключение устройства → Bluetooth → Выбор устройства в паре → Подтверждение ПИН-кода или номера при необходимости.</p></details>
-    <details class="qa"><summary>В чем разница между соединением и спариванием?</summary><p>Пара одноразовая идентификация и обмен ключами; соединение связь, устанавливаемая между парами устройств каждый раз.</p></details>
-    <details class="qa"><summary>Перечислите способы сопряжения и скажите, на каких устройствах они используются.</summary><p>Just Works (мышь, подключатель), Passkey Entry (клавиатура), Numeric Comparison (телефон, компьютер), Out of Band (например, через NFC).</p></details>
-    <details class="qa"><summary>Почему качество звука падает, когда включен микрофон в Bluetooth-настроении?</summary><p>В классическом Bluetooth используется профиль HFP для двухстороннего звука, который использует кодекс узкой частоты и низкого качества по сравнению с A2DP.</p></details>
-    <details class="qa"><summary>Плюсы и минусы диапазонов 2,4 и 5 ГГц?</summary><p>2,4 ГГц лучше проходит через препятствия, но меньше полосы и каналов; 5 ГГц быстрее, больше каналов, меньше помех, но меньше расстояний.</p></details>
-    <details class="qa"><summary>Какую информацию предоставляет netsh wlan show interfaces?</summary><p>Состояние, SSID, BSSID, тип радио (стандарт), аутентификация и шифрование, диапазон и канал, скорость приема/передачи, процент сигнала, профиль.</p></details>
-    <details class="qa"><summary>Что вы проверяете, когда Wi-Fi работает медленно?</summary><p>Уровень и расстояние сигнала, пропускная способность канала (show networks mode=bssid), диапазон (переход на 5 ГГц), расположение маршрутизатора, IP-адрес (DHCP), драйвер адаптера.</p></details>
-    <details class="qa"><summary>Какие правила безопасности соблюдаются при использовании беспроводных соединений?</summary><p>Отказ от неожиданных запросов на соединение, отключение Bluetooth в неподходящий момент, WPA2/WPA3 и более сильный пароль, VPN или мобильный интернет в открытой сети, удаление ненужных профилей.</p></details>
+    <details class="qa"><summary>Как добавить Bluetooth-устройство в Windows 11?</summary><p>Параметры → Bluetooth и устройства → включить Bluetooth → Добавить устройство → Bluetooth → выбрать устройство в режиме сопряжения → при необходимости подтвердить PIN или число.</p></details>
+    <details class="qa"><summary>Чем сопряжение отличается от подключения?</summary><p>Сопряжение — однократное знакомство и обмен ключами; подключение — связь, которая устанавливается между сопряжёнными устройствами каждый раз.</p></details>
+    <details class="qa"><summary>Перечислите способы сопряжения и назовите устройства, где они применяются.</summary><p>Just Works (мышь, наушники), Passkey Entry (клавиатура), Numeric Comparison (телефон, компьютер), Out of Band (например, через NFC).</p></details>
+    <details class="qa"><summary>Почему при включении микрофона в Bluetooth-гарнитуре качество звука падает?</summary><p>В классическом Bluetooth для двусторонней звуковой связи используется профиль HFP; по сравнению с A2DP у него узкая полоса частот и кодек более низкого качества.</p></details>
+    <details class="qa"><summary>Каковы преимущества и недостатки диапазонов 2,4 и 5 ГГц?</summary><p>2,4 ГГц — дальше действует и лучше проходит через преграды, но перегружен и каналов мало; 5 ГГц — быстрее, каналов много, помех меньше, но радиус действия короче.</p></details>
+    <details class="qa"><summary>Какую информацию даёт netsh wlan show interfaces?</summary><p>Состояние, SSID, BSSID, тип радио (стандарт), проверка подлинности и шифрование, диапазон и канал, скорость приёма/передачи, процент сигнала, профиль.</p></details>
+    <details class="qa"><summary>Что вы проверите, если Wi-Fi работает медленно?</summary><p>Уровень сигнала и расстояние, загруженность канала (show networks mode=bssid), диапазон (перейти на 5 ГГц), расположение роутера, IP-адрес (DHCP), драйвер адаптера.</p></details>
+    <details class="qa"><summary>Какие правила безопасности соблюдают при беспроводных подключениях?</summary><p>Отклонять неожиданные запросы на сопряжение, выключать Bluetooth, когда он не нужен, использовать WPA2/WPA3 и надёжный пароль, в открытой сети — VPN или мобильный интернет, удалять ненужные сетевые профили.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Тема самостоятельного образования в программе предмета: <b>Принцип работы и практическое применение технологий Wi-Fi и Bluetooth</b> (4 часа) Настройте план беспроводного подключения для любого места или задачи: какие устройства будут подключаться через Bluetooth, какие через Wi-Fi, план диапазона и канала, настройки безопасности. <code>netsh wlan show networks mode=bssid</code> Вы можете использовать Google, чтобы изучить окружающую сеть и сделать выбор канала.</p>
+  <p>Тема самостоятельной работы из программы дисциплины: <b>«Принцип работы и практическое применение технологий Wi-Fi и Bluetooth»</b> (4 часа). Составьте план беспроводных подключений для места или задачи из вашего варианта: какие устройства подключаются по Bluetooth, а какие по Wi-Fi, план диапазонов и каналов, настройки безопасности. Хотя бы в одном месте изучите окружающие сети командой <code>netsh wlan show networks mode=bssid</code> и обоснуйте выбор канала.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Студенческий жилой массив: 20 комнат, много смежных сетей.",
    "Офис: 8 сотрудников, сетевой принтер и Bluetooth.",
@@ -1097,8 +1097,8 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
-    <tr><td>Таблица устройств и типов соединений (Bluetooth/Wi-Fi, профиль/диапазон)</td><td>2</td></tr>
-    <tr><td>План канала и диапазона , основанный на результатах сети</td><td>1</td></tr>
+    <tr><td>Таблица устройств и типов подключения (Bluetooth/Wi-Fi, профиль/диапазон)</td><td>2</td></tr>
+    <tr><td>План каналов и диапазонов, обоснованный результатами netsh</td><td>1</td></tr>
     <tr><td>Настройки безопасности (WPA2/WPA3, гостевая сеть, правила Bluetooth)</td><td>1</td></tr>
     <tr><td>Источники и оформление</td><td>1</td></tr>
   </tbody></table></div>
@@ -1107,13 +1107,13 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>Режим соединения</b>Запущенный ≠ готов к паре: нажмите и удержите, чтобы фонарик быстро погас.</div>
-    <div><b>Методы аутентификации</b>Клавиатура ПИН; телефон Сравнение номеров; если не совпадает Отмена.</div>
-    <div><b>Профили</b>A2DP - музыка, HFP - разговор, HID - клавиатура и мышь.</div>
-    <div><b>&amp; amp; Удалить и перепарить</b>Быстрое решение большинства проблем Bluetooth.</div>
-    <div><b>сетевой</b>show interfaces текущее подключение; show networks mode=bssid эфир вокруг.</div>
-    <div><b>Канал и диапазон</b>2,4 ГГц: 1/6/11; при подвижном 5 GHz.</div>
-    <div><b>Безопасность</b>Неожиданный запрос отказ; открытая сеть VPN; маршрутизатор WPA2/WPA3</div>
+    <div><b>Режим сопряжения</b>Включено ≠ готово к сопряжению: удерживайте кнопку, пока индикатор не замигает быстро.</div>
+    <div><b>Способы подтверждения</b>Клавиатура — PIN; телефон — сравнение чисел; не совпадают — отмена.</div>
+    <div><b>Профили</b>A2DP — музыка, HFP — разговор, HID — клавиатура и мышь.</div>
+    <div><b>Удалить и сопрячь заново</b>Быстрое средство от многих проблем с Bluetooth.</div>
+    <div><b>netsh wlan</b>show interfaces — текущее подключение; show networks mode=bssid — эфир вокруг.</div>
+    <div><b>Канал и диапазон</b>2,4 ГГц: 1/6/11; если тесно — 5 ГГц.</div>
+    <div><b>Безопасность</b>Неожиданный запрос — отклонить; открытая сеть — VPN; роутер — WPA2/WPA3.</div>
   </div>
 </section>
 <section class="final" id="natija">

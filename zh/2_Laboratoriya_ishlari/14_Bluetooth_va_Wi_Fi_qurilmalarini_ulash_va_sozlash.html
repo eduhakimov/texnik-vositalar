@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "连接并配置Bluetooth和Wi-Fi设备", "lead": "耳机连不上，连上了声音也像“打电话”一样发闷；Wi-Fi到了晚上还变慢。今天我们在Windows蓝牙设备的<b>配对模拟器</b>中连接鼠标、键盘（PIN）、手机（数字比对）和耳机，拒绝陌生请求，然后用<b>netsh</b>分析Wi-Fi，在拥挤的电波环境中选出最佳信道。", "duration": "2 个学时（80 分钟）", "goals": ["在Windows 10/11中，您可以知道如何添加，连接，断开和关闭蓝牙设备", "您可以识别并使用安全的配对方法 （Just Works，输入PIN，与数字进行比较）", "您可以解释蓝牙配置文件 （A2DP，HFP，HID，AVRCP） 和耳机中的立体/无手声的区别", "通过Wi-Fi网络连接，您可以在设置和netsh wlan命令中查看属性", "您可以根据2.4GHz和5GHz频段，通道以及信号层来评估连接质量.", "您可以诊断和解决无线连接的基本故障"], "plan": ["连接并配置Bluetooth和Wi-Fi设备"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "连接并配置Bluetooth和Wi-Fi设备", "lead": "耳机连不上，连上了声音也像“打电话”一样发闷；Wi-Fi到了晚上还变慢。今天我们在Windows蓝牙设备的<b>配对模拟器</b>中连接鼠标、键盘（PIN）、手机（数字比对）和耳机，拒绝陌生请求，然后用<b>netsh</b>分析Wi-Fi，在拥挤的电波环境中选出最佳信道。", "duration": "2 个学时（80 分钟）", "goals": ["掌握在 Windows 10/11 中添加、连接、断开和删除蓝牙设备的方法", "区分配对方式（Just Works、输入 PIN、数字比对）并安全使用", "解释蓝牙配置文件（A2DP、HFP、HID、AVRCP）以及耳机上“Stereo / Hands-Free”的区别", "连接 Wi-Fi 网络，并通过“设置”和 netsh wlan 命令读取其属性", "根据 2.4 和 5 GHz 频段、信道和信号强度评估连接质量", "诊断并排除无线连接的常见故障"], "plan": ["连接并配置Bluetooth和Wi-Fi设备"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>在Windows 10/11中，您可以知道如何添加，连接，断开和关闭蓝牙设备</li><li>您可以识别并使用安全的配对方法 （Just Works，输入PIN，与数字进行比较）</li><li>您可以解释蓝牙配置文件 （A2DP，HFP，HID，AVRCP） 和耳机中的立体/无手声的区别</li><li>通过Wi-Fi网络连接，您可以在设置和netsh wlan命令中查看属性</li><li>您可以根据2.4GHz和5GHz频段，通道以及信号层来评估连接质量.</li><li>您可以诊断和解决无线连接的基本故障</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>连接并配置Bluetooth和Wi-Fi设备</li></ol></div></div><div class="pyto"><p>如果蓝牙不能看到新设备，那么90%的时间它 <b>不在配对模式</b>打开设备和合模式的设备是不同的.通常只需按下按几秒钟，灯就会快速点亮.</p></div></section>
-<div class="hook"><b class="q">为什么在蓝牙耳机上，音乐会像音一样变得暗淡？</b><p>你在用新的无线耳机听音乐，声音很好. 放大了，麦克风开启了，突然间一切都像一个手机声一样响起. <b>文件标签</b>无线网络也存在类似的情况：在路由器附近，信号是百分之百的，但连接速度很慢，因为它与15个邻近的网络有相同的频率. <b>一个道</b>你会发现自己在做什么.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>掌握在 Windows 10/11 中添加、连接、断开和删除蓝牙设备的方法</li><li>区分配对方式（Just Works、输入 PIN、数字比对）并安全使用</li><li>解释蓝牙配置文件（A2DP、HFP、HID、AVRCP）以及耳机上“Stereo / Hands-Free”的区别</li><li>连接 Wi-Fi 网络，并通过“设置”和 netsh wlan 命令读取其属性</li><li>根据 2.4 和 5 GHz 频段、信道和信号强度评估连接质量</li><li>诊断并排除无线连接的常见故障</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>连接并配置Bluetooth和Wi-Fi设备</li></ol></div></div><div class="pyto"><p>如果蓝牙里看不到新设备，90% 的情况是它<b>没进入配对模式</b>：单纯开机的设备和处于配对模式的设备完全是两回事。通常要按住按键几秒钟，直到指示灯开始快速闪烁。</p></div></section>
+<div class="hook"><b class="q">为什么开 Zoom 时，蓝牙耳机里的音乐变得发闷，“像收音机”？</b><p>你正用新的无线耳机听音乐，音质很棒。进了 Zoom，麦克风一开，突然一切都像电话听筒里那样发闷。耳机没坏：是 Windows 把它切换到了另一种<b>配置文件</b>，因为双向音频需要另一种模式。Wi-Fi 也有类似的“秘密”：在路由器旁信号 100%，网速却很慢，因为你和邻居的 15 个网络在同一个<b>信道</b>里“挤来挤去”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
@@ -663,51 +663,51 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="操作步骤" data-sub="实验室">
+<section class="sec" data-toc="操作步骤" data-sub="实验">
   <h2>关于实验课</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">在Windows中安全配对，连接和管理蓝牙设备，识别Wi-Fi网络及其参数 （频段，通道，信号，安全），评估无线连接质量并解决故障.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">带有蓝牙和Wi-Fi适配器的Windows 10/11笔记本电脑，蓝牙设备 （鼠标，键盘，听筒或耳机），智能手机，Wi-Fi路由器或实验室接入点;设置，设备调度，命令行 （<code>netsh wlan</code>），此页面上的配对和道模拟器.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养以下技能：在 Windows 中安全配对、连接和管理蓝牙设备，连接 Wi-Fi 网络并查明其参数（频段、信道、信号、安全性），评估无线连接质量并排除故障。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">带蓝牙和 Wi-Fi 适配器的 Windows 10/11 笔记本、蓝牙设备（鼠标、键盘、耳机或音箱）、智能手机、Wi-Fi 路由器或实验室接入点；设置、设备管理器、命令提示符（<code>netsh wlan</code>）、本页的配对和信道模拟器。</p></div>
   </div>
   <h3>执行步骤</h3>
   <ol class="num-list">
-    <li>在设备控制器中查找笔记本电脑的蓝牙和Wi-Fi适配器 （型号，驱动程序版本）.</li>
-    <li>在配对模拟器中完成七个任务.</li>
-    <li>模范任务1：连接一个真实的蓝牙设备 （耳机或鼠标） 和智能手机;在耳机上比较立体声和免费输出.</li>
-    <li>模拟任务2：连接Wi-Fi，使用设置和 <code>netsh wlan show interfaces</code> 输入参数</li>
-    <li>在道模拟器中完成3轮;独立任务和Boss level.</li>
+    <li>在设备管理器中查明笔记本的蓝牙和 Wi-Fi 适配器（型号、驱动版本）。</li>
+    <li>在配对模拟器中完成 7 个任务。</li>
+    <li>示范任务 1：连接真实的蓝牙设备（耳机或鼠标）和智能手机；比较耳机的 Stereo 与 Hands-Free 输出。</li>
+    <li>示范任务 2：连接 Wi-Fi，通过“设置”和 <code>netsh wlan show interfaces</code> 记录参数。</li>
+    <li>在信道模拟器中完成 3 轮；再做自主任务和 Boss level。</li>
     <li>请将报告发送到 Discord 上的课程帖子。</li>
   </ol>
   <h3>报告格式</h3>
   <ul class="checklist">
-    <li data-pts="1">标题，使用目的，蓝牙和Wi-Fi适配器信息</li>
-    <li data-pts="1">连接设备列表 （截图），支持的对联方式</li>
-    <li data-pts="1">导演： 立体声和无手监控的区别</li>
-    <li data-pts="1">netsh wlan 显示接口的结果和解释 （SSID，范围，通道，信号，速度，安全）</li>
-    <li data-pts="1">频道选择轮的结果和结论</li>
+    <li data-pts="1">封面、实验目的、蓝牙和 Wi-Fi 适配器信息</li>
+    <li data-pts="1">已配对设备列表（截图）、所用配对方式</li>
+    <li data-pts="1">耳机：Stereo 与 Hands-Free 模式差别的观察记录</li>
+    <li data-pts="1">netsh wlan show interfaces 结果及说明（SSID、频段、信道、信号、速率、安全性）</li>
+    <li data-pts="1">信道选择各轮结果及结论</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="table-wrap"><div class="cap">表14.1 蓝牙和Wi-Fi 的简介</div>
+  <div class="table-wrap"><div class="cap">表 14.1 蓝牙与 Wi-Fi 简要对比</div>
   <table><thead><tr><th></th><th>蓝牙</th><th>Wi-Fi</th></tr></thead><tbody>
-    <tr><td>作用</td><td>个人设备 （外设，音频，传感器）</td><td>连接本地网络和互联网</td></tr>
-    <tr><td>范围</td><td>2.4 GHz 的时间</td><td>2，4 GHz，5 GHz，新一代的6 GHz</td></tr>
-    <tr><td>工作距离</td><td>通常在房间内 （约10米），取决于类别/版本</td><td>在公寓或楼层内，墙壁减少</td></tr>
-    <tr><td>连接</td><td>关键交换</td><td>SSID + 密码 （WPA2 / WPA3）</td></tr>
-    <tr><td>防止干扰</td><td>频率跳转 （每秒换频道的次数）</td><td>选择频道，切换频段</td></tr>
-    <tr><td>在 Windows 中</td><td>设置 → 蓝牙和设备</td><td>设置 → 网络和互联网 → Wi-Fi</td></tr>
+    <tr><td>作用</td><td>个人设备（外设、音频、传感器）</td><td>接入局域网和互联网</td></tr>
+    <tr><td>范围</td><td>2.4 GHz</td><td>2.4 GHz、5 GHz，新一代还有 6 GHz</td></tr>
+    <tr><td>工作距离</td><td>通常在房间范围内（约 10 m），取决于等级/版本</td><td>一套住房或一层楼范围内，墙壁会缩短距离</td></tr>
+    <tr><td>连接</td><td>配对（密钥交换）</td><td>SSID + 密码（WPA2/WPA3）</td></tr>
+    <tr><td>抗干扰</td><td>跳频（每秒多次更换信道）</td><td>选择信道、切换频段</td></tr>
+    <tr><td>Windows 中</td><td>设置 → 蓝牙和设备</td><td>设置 → 网络和 Internet → Wi-Fi</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">表14.2 Wi-Fi 的几代</div>
-  <table><thead><tr><th>代</th><th>默认</th><th>范围：</th></tr></thead><tbody>
-    <tr><td>Wi-Fi 4</td><td>802.11 号</td><td>2.4 和 5 GHz</td></tr>
-    <tr><td>无线网络 5</td><td>802.11ac 的时间</td><td>5 GHz</td></tr>
-    <tr><td>无线网络 6 / 6E</td><td>802.11ax 在线</td><td>2.4 和 5 GHz / 额外的 6 GHz</td></tr>
-    <tr><td>没有Wi-Fi</td><td>802.11be 没有</td><td>2，4，5 和 6 GHz</td></tr>
+  <div class="table-wrap"><div class="cap">表 14.2 Wi-Fi 各代</div>
+  <table><thead><tr><th>代</th><th>默认</th><th>频段</th></tr></thead><tbody>
+    <tr><td>Wi-Fi 4</td><td>802.11n</td><td>2.4 和 5 GHz</td></tr>
+    <tr><td>Wi-Fi 5</td><td>802.11ac</td><td>5 GHz</td></tr>
+    <tr><td>Wi-Fi 6 / 6E</td><td>802.11ax</td><td>2.4 和 5 GHz / 另加 6 GHz</td></tr>
+    <tr><td>Wi-Fi 7</td><td>802.11be</td><td>2.4、5 和 6 GHz</td></tr>
   </tbody></table></div>
   <figure class="fig">
-    <svg viewBox="0 0 680 170" role="img" aria-label="2.4 GHz 频段中的 113 通道： 1，6 和 11 号通道不相互覆盖">
+    <svg viewBox="0 0 680 170" role="img" aria-label="2.4 GHz 频段的 1–13 信道：1、6、11 信道互不重叠">
       <g font-family="JetBrains Mono, monospace" font-size="11">
         <path d="M30 140 H650" stroke="#94A3B8"/>
         <g fill="none" stroke-width="2.5">
@@ -720,12 +720,12 @@ code{color:var(--accent)}
           <text x="110" y="158">1</text><text x="140" y="158">2</text><text x="170" y="158">3</text><text x="200" y="158">4</text><text x="230" y="158">5</text><text x="260" y="158">6</text><text x="290" y="158">7</text><text x="320" y="158">8</text><text x="350" y="158">9</text><text x="380" y="158">10</text><text x="410" y="158">11</text><text x="440" y="158">12</text><text x="470" y="158">13</text>
         </g>
         <text x="110" y="50" text-anchor="middle" fill="#34D399">1</text><text x="260" y="50" text-anchor="middle" fill="#60A5FA">6</text><text x="410" y="50" text-anchor="middle" fill="#FB923C">11</text>
-        <text x="170" y="85" text-anchor="middle" fill="#94A3B8">3  1 和 6 的值</text>
-        <text x="560" y="70" fill="#94A3B8">频道间隔为5 MHz，</text>
-        <text x="560" y="86" fill="#94A3B8">宽度约为 20 MHz</text>
+        <text x="170" y="85" text-anchor="middle" fill="#94A3B8">3 会“碰到”1 和 6</text>
+        <text x="560" y="70" fill="#94A3B8">信道间隔 5 MHz，</text>
+        <text x="560" y="86" fill="#94A3B8">带宽 ≈ 20 MHz</text>
       </g>
     </svg>
-    <figcaption><b>14.1 图</b> 2.4GHz频段：频道中心在5MHz范围内，宽度约为20MHz 邻的频道相互覆盖.因此实际上建议使用1，6和11通道.</figcaption>
+    <figcaption><b>图 14.1</b> 2.4 GHz 频段：信道中心间隔 5 MHz，而带宽约 20 MHz，相邻信道相互重叠。因此实际中推荐使用 1、6、11 信道。</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"当蓝牙设备打开时，它会自动进入配对模式.","a":false,"e":"许多设备可以单独切换到合模式 （按下按）."},
@@ -735,22 +735,22 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="蓝牙和Wi-Fi" data-sub="主题 14.1">
+<section class="sec" data-toc="蓝牙与 Wi-Fi" data-sub="主题 14.1">
   <h2>连接并配置Bluetooth和Wi-Fi设备</h2>
-  <p class="lead-p">首先使用蓝牙： <b>启动 → 对接模式 → 加上 → 验证 → 配置文件</b>接下来是Wi-Fi： <b>连接 → 读取参数 → 评价频道和范围</b>.</p>
+  <p class="lead-p">先是蓝牙：<b>开启 → 配对模式 → 添加 → 确认 → 配置文件</b>。然后是 Wi-Fi：<b>连接 → 读取参数 → 评估信道和频段</b>。</p>
 
-  <h3>示例任务 1. 将蓝牙设备连接起来 （Windows 11 / 10）</h3>
+  <h3>示例任务 1：连接蓝牙设备（Windows 11 / 10）</h3>
   <ol class="steps">
-    <li><div class="st-title">打开蓝牙</div><p><kbd>Win</kbd>+<kbd>A</kbd> （快速设置） → 蓝牙按，或 <b>设置 → 蓝牙和设备</b> （使用蓝牙 &amp; devices） → 蓝牙：没有. Windows 10： 设置 → 设备 → Bluetooth &amp; 其他设备.</p></li>
-    <li><div class="st-title">将设备切换为配对模式</div><p>按下指南，按住 （通常是37秒） 灯会快速点亮.如果用户已连接到其他电话，请先从那里挂断.</p></li>
-    <li><div class="st-title">添加一个设备</div><p><b>添加一个设备</b> （添加设备） → <b>蓝牙使用</b>. 选择在列表中的设备. 如果没有显示： 在Windows 11中使用"发现蓝牙设备" <b>已扩展</b> 将其转换为高级或放大设备.</p></li>
-    <li><div class="st-title">进行验证</div><p>键盘的PIN是在键盘上搜集屏幕上的PIN; 手机的PIN是如果两个屏幕上的6位数字都匹配，就连接/搭配;鼠标和耳机通常没有验证 （Just Works）.</p></li>
-    <li><div class="st-title">用户配置文件</div><p>在连接的音频设备列表中 ，通常会出现两种类型： <b>立体声</b> （A2DP 音乐，高音质，没有麦克风） <b>没有手</b> （HFP 带有麦克风，质量较低）. 在音乐设置 → 系统 → 音频 → 输出时选择立体声. 当启动麦克风时，系统会切换到无手模式这是经典蓝牙的自然限制 （在新的 LE Audio设备中，这种差异减少了）.</p></li>
-    <li><div class="st-title">管理</div><p>在设备旁边 <b>…</b> 菜单： 断开连接或 <b>关闭设备</b> （Remove device） 完全忘记对接. 移除和重新对接有问题的设备是最有效的治疗方法之一. <kbd>Win</kbd>+<kbd>R</kbd> → <code>fsquirt</code> （蓝牙文件传输大师）</p></li>
+    <li><div class="st-title">打开蓝牙</div><p><kbd>Win</kbd>+<kbd>A</kbd>（快速设置）→ 蓝牙按钮，或 <b>设置 → 蓝牙和其他设备</b>（Bluetooth &amp; devices）→ 蓝牙：开。Windows 10：Settings → Devices → Bluetooth &amp; other devices。</p></li>
+    <li><div class="st-title">让设备进入配对模式</div><p>按照说明书按住按钮（通常 3–7 秒），直到指示灯开始快速闪烁。如果耳机已经连接到另一部手机，请先在那部手机上断开。</p></li>
+    <li><div class="st-title">添加设备</div><p><b>添加设备</b>（Add device）→ <b>蓝牙</b>。从列表中选择设备。如果看不到设备：在 Windows 11 中把“蓝牙设备发现”（Bluetooth devices discovery）改为<b>高级</b>（Advanced），或把设备靠近一些。</p></li>
+    <li><div class="st-title">确认</div><p>键盘：在键盘上输入屏幕显示的 PIN 码后按 Enter；手机：两块屏幕上的 6 位数字一致时点“连接/配对”；鼠标和耳机通常无需确认（Just Works）。</p></li>
+    <li><div class="st-title">耳机的配置文件</div><p>已连接的耳机在声音设备列表中常常出现两次：<b>Stereo</b>（A2DP：用于音乐，音质高，不带麦克风）和 <b>Hands-Free</b>（HFP：带麦克风，音质较低）。听音乐时，请在“设置 → 系统 → 声音 → 输出”中选择立体声选项。麦克风一开启，系统就切换到 Hands-Free，这是经典蓝牙固有的限制（较新的 LE Audio 设备上差别会小一些）。</p></li>
+    <li><div class="st-title">管理</div><p>设备旁边的 <b>…</b> 菜单：“断开连接”（Disconnect）或<b>删除设备</b>（Remove device），即彻底忘记配对。把有问题的设备删除后重新配对，是最有效的“治疗”方法之一。传输文件：<kbd>Win</kbd>+<kbd>R</kbd> → <code>fsquirt</code>（蓝牙文件传送向导）。</p></li>
   </ol>
 
   <h3>:ik-oyin: 模拟器：蓝牙配对</h3>
-  <p>左边是 Windows 11 设置，右边是桌面设备. 点击设备按以启动对接模式 <b>按住使用</b> 任务可以随意执行，结果会自动确定.</p>
+  <p>左侧是 Windows 11 的设置，右侧是“桌上”的设备。要进入配对模式，请<b>按住</b>设备按钮（3 秒）。任务可按任意顺序完成，结果会自动标记。</p>
   <div class="widget" id="a14-bt">
     <style>
       #a14-bt .a14-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
@@ -783,12 +783,12 @@ code{color:var(--accent)}
       #a14-bt .a14-ms div.ok{border-color:var(--ok)} #a14-bt .a14-ms div.bad{border-color:var(--bad)}
       #a14-bt .a14-out{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.84rem}
     </style>
-    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">蓝牙和设备</span><span class="w-score"></span></div>
+    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">蓝牙和其他设备</span><span class="w-score"></span></div>
     <div class="a14-g">
       <div class="a14-win">
-        <h5>设置 › Bluetooth 和设备</h5>
-        <div class="a14-tg"><span>Bluetooth</span><button type="button" class="a14-sw" aria-label="启动蓝牙"></button></div>
-        <div class="a14-tg"><span>设置方式</span><button type="button" class="btn sm a14-add">+ 添加设备</button></div>
+        <h5>设置 › 蓝牙和其他设备</h5>
+        <div class="a14-tg"><span>Bluetooth</span><button type="button" class="a14-sw" aria-label="开启蓝牙"></button></div>
+        <div class="a14-tg"><span>设备</span><button type="button" class="btn sm a14-add">+ 添加设备</button></div>
         <div class="a14-dl"></div>
         <div class="a14-out">声音输出： <select class="inp a14-so" style="padding:4px 6px;font-size:.82rem"><option value="spk">笔记本扬声器</option></select></div>
         <div class="a14-mod"></div>
@@ -858,15 +858,15 @@ code{color:var(--accent)}
     reset(); audio();
   })();
   </script>
-  <div class="callout warn"><span class="ct">安全性： 拒绝意外请求</span><p>如果您没有接收到任何消息，那么会被拒绝的配对请求，不匹配的电话号码和来自未知设备的公共文件. 当您不使用蓝牙时关闭它也是一个很好的习惯.</p></div>
+  <div class="callout warn"><span class="ct">安全：意外的请求一律拒绝</span><p>在你没有连接任何设备时弹出的配对请求、不一致的数字、公共场所中陌生设备发来的文件，全部都要拒绝。不用蓝牙时把它关掉也是个好习惯。</p></div>
 
-  <h3>示例任务 2 ， Wi-Fi：连接并读取设置</h3>
+  <h3>示例任务 2：Wi-Fi 的连接与参数读取</h3>
   <ol class="steps">
-    <li><div class="st-title">请连接</div><p>在任务面板中的网络标记或 <kbd>Win</kbd>+<kbd>A</kbd> → Wi-Fi → 选择网络 → 密码. Windows 11： <b>设置 → 网络和互联网 → Wi-Fi</b>.</p></li>
-    <li><div class="st-title">特性</div><p>在Wi-Fi页面上连接网络 → <b>... 的属性</b> 或根据 <b>设备特性</b> 硬件属性：SSID，协议 （例如Wi-Fi 6 （802.11ax）），安全类型 <b>网络范围</b>, <b>一个道</b>连接速度，IPv4地址.</p></li>
-    <li><div class="st-title">netsh</div><p>从命令行执行下面的命令，并将结果转移到报告中.</p></li>
+    <li><div class="st-title">请连接</div><p>任务栏上的网络图标，或 <kbd>Win</kbd>+<kbd>A</kbd> → Wi-Fi → 选择网络 → 输入密码。Windows 11：<b>设置 → 网络和 Internet → Wi-Fi</b>。</p></li>
+    <li><div class="st-title">特性</div><p>在 Wi-Fi 页面中，已连接的网络 → <b>… 属性</b>或<b>硬件属性</b>（Hardware properties）：SSID、协议（例如 Wi-Fi 6 (802.11ax)）、安全类型、<b>网络频带</b>、<b>信道</b>、连接速度、IPv4 地址。</p></li>
+    <li><div class="st-title">netsh</div><p>在命令提示符中运行以下命令，并把结果复制到报告中。</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>命令提示符</span></div><pre>C:\&gt; netsh wlan show interfaces
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Command Prompt</span></div><pre>C:\&gt; netsh wlan show interfaces
 
     Name                   : Wi-Fi
     Description            : Intel(R) Wi-Fi 6 AX201 160MHz
@@ -886,10 +886,10 @@ code{color:var(--accent)}
 C:\&gt; netsh wlan show networks mode=bssid     &lt;- atrofdagi tarmoqlar, kanallar, signal
 C:\&gt; netsh wlan show profiles                &lt;- saqlangan tarmoqlar
 C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan standartlar</pre></div>
-  <div class="callout info"><span class="ct">百分比和dBm</span><p>Windows 将信号显示为百分比. 概率关系： <b>百分比 ≈ 2 × （dBm + 100）</b>对于视频通话来说，建议的信号强度大约为-67 dBm （≈66%） 或更高.</p></div>
+  <div class="callout info"><span class="ct">百分比与 dBm</span><p>Windows 以百分比显示信号强度。大致关系为：<b>百分比 ≈ 2 × (dBm + 100)</b>，即 86% ≈ −57 dBm，50% ≈ −75 dBm。视频通话建议信号约为 −67 dBm（≈ 66%）或更强。</p></div>
 
-  <h3>:ik-wifi: 模拟器：选择信道（3轮）</h3>
-  <p>你正在调整一个路由器. 频谱中可以看到相邻的网络 （信号越强，tepa就越高）. 在每个回合中，为你的路由器选择最少干扰的通道. 这个模型简化了：部分覆盖比共享一条通道更糟糕 - 就像实践中的那样.</p>
+  <h3>:ik-wifi: 模拟器：选择信道（3 轮）</h3>
+  <p>你正在配置教研室的路由器。频谱图中可以看到邻近的网络（信号越强，“山峰”越高）。每一轮请为你的路由器选择干扰最小的信道。模型经过简化：部分重叠被认为比共用同一信道更糟，和实际情况一样。</p>
   <div class="widget" id="a14-ch">
     <style>
       #a14-ch svg{width:100%;height:auto;display:block;background:var(--bg-2);border-radius:12px}
@@ -899,12 +899,12 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
       #a14-ch .a14-pick button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.2)}
       #a14-ch .a14-sc{font:600 .84rem var(--f-mono);color:var(--text-2)}
     </style>
-    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">2.4GHz频谱：最佳通道</span><span class="w-score"></span></div>
-    <div class="seg a14-rd"><button type="button" class="on" data-r="0">第1轮</button><button type="button" data-r="1">第二轮</button><button type="button" data-r="2">第三轮</button></div>
+    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">2.4 GHz 频谱：最佳信道</span><span class="w-score"></span></div>
+    <div class="seg a14-rd"><button type="button" class="on" data-r="0">第 1 轮</button><button type="button" data-r="1">第 2 轮</button><button type="button" data-r="2">第 3 轮</button></div>
     <div class="a14-ctx"></div>
-    <svg viewBox="0 0 640 220" aria-label="无线网络频谱"><g class="a14-sp"></g></svg>
+    <svg viewBox="0 0 640 220" aria-label="Wi-Fi 频谱"><g class="a14-sp"></g></svg>
     <div class="a14-pick"></div>
-    <div class="a14-sc">危险性指标：</div>
+    <div class="a14-sc">干扰指数：—</div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a14-chk" type="button">:ik-tekshir: 检查本轮</button><span class="a14-res" style="font-weight:600"></span></div>
   </div>
   <script>
@@ -940,15 +940,15 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   </script>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>蓝牙：启动 → 对接模式 （按住按） → 连接设备 → 验证.</li>
-    <li>搜索键盘PIN;查询电话号码;如果不匹配，则取消.</li>
-    <li>音箱：立体声 （A2DP） 音乐;无人机 （HFP） 麦克风，低质量.</li>
-    <li><code>netsh wlan show interfaces</code> SSID，频段，通道，信号，速度和安全性.</li>
-    <li>2.4 GHz： 1/6/11; 如果是带，则为5GHz.</li>
+    <li>蓝牙：开启 → 配对模式（按住按钮）→ 添加设备 → 确认。</li>
+    <li>键盘：输入 PIN；手机：核对数字；不一致就取消。</li>
+    <li>耳机：Stereo（A2DP）用于音乐；Hands-Free（HFP）带麦克风，音质较低。</li>
+    <li><code>netsh wlan show interfaces</code>：SSID、频段、信道、信号、速率、安全性。</li>
+    <li>2.4 GHz：1/6/11；拥挤时改用 5 GHz。</li>
   </ol></div>
 
   <h3>测试：先预测，再验证</h3>
-  <div class="w-trials" data-title="在真实设备上测试"><script type="application/json">
+  <div class="w-trials" data-title="在真实设备上试一试"><script type="application/json">
   [{"t":"扬声器和麦克风","task":"<p>在蓝牙耳机上播放音乐，然后在 Windows 语音记录器应用程序中从耳机麦克风开始录制.</p>","predict":{"q":"音乐的质量会发生什么变化？","o":["子就像电话里的那样","Yaxshilanadi","O‘zgarmaydi","音乐将完全关闭并不会返回"],"a":0},"result":"质量通常会下降.","why":"当需要麦克风时，传统的蓝牙耳机会转换为HFP：双向但频率范围狭窄的声音.","more":"暂停录制并重新选择立体声输出.尝试单独的麦克风 （笔记本电脑或USB） 和音箱的立体声输出组合，以获得更好的视频通话声音."},
    {"t":"距离和墙","task":"<p><code>netsh wlan show interfaces</code> 在路由器旁边，然后在两面墙后面写下信号的值.</p>","predict":{"q":"在5GHz时，信号的变化是什么？","o":["比2.4GHz下降得更大","Umuman o‘zgarmaydi","Ko‘tariladi","只有速度变化，而不是信号."],"a":0},"result":"通过墙壁传输的5GHz信号会显著减弱，连接速度也会下降.","why":"高频无线电波在障碍物中更容易消失.","more":"在同一位置连接到2.4GHz网络并进行比较."},
    {"t":"Qo‘shni tarmoqlar","task":"<p><code>netsh wlan show networks mode=bssid</code> ni ishga tushiring va har bir tarmoqning kanalini yozing.</p>","predict":{"q":"在2.4 GHz，你希望看到哪些频道？","o":["1, 6 va 11","Faqat 13","Faqat 3 va 8","Hammasi teng"],"a":0},"result":"通常会在 1，6，11 周围聚集 （路由器自动选择这些）.","why":"这三种道是不重叠的.","more":"通过模拟道的轮回，比较结果."},
@@ -958,9 +958,9 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">两个模拟器任务1和2.下面的过程，容易 → 难.</p>
+  <p class="lead-p">两个模拟器是任务 1 和任务 2。下面是后续任务，由易到难。</p>
 
-  <div class="w-match" data-title="3 ， 蓝牙配置文件 → 任务" data-desc="根据个人资料所执行的任务来定位它."><script type="application/json">
+  <div class="w-match" data-title="3. 蓝牙配置文件 → 用途" data-desc="把每个配置文件与它完成的任务配对。"><script type="application/json">
   [["A2DP","高音质立体声音乐传输"],
    ["HFP / HSP","用麦克风说话 （附带）"],
    ["HID","键盘，鼠标和游戏板"],
@@ -969,29 +969,29 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
    ["BLE","低功耗传感器和智能手表"]]
   </script></div>
 
-  <div class="w-quiz" data-title="4. 读取网页结果" data-desc="上面是四个关于网页界面的问题."><script type="application/json">
+  <div class="w-quiz" data-title="4. 读懂 netsh 的输出" data-desc="根据上面 netsh wlan show interfaces 的输出回答 4 个问题。"><script type="application/json">
   [{"q":"笔记本电脑在哪个频段和频道上工作？","o":["5 GHz, 36-kanal","2,4 GHz, 6-kanal","6 GHz, 1-kanal","Aniqlab bo‘lmaydi"],"a":0,"e":"频段为5 GHz，通道为36."},
    {"q":"您使用的是哪一代Wi-Fi？","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
    {"q":"信号的86%大约是多少dBm？","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
    {"q":"网络安全如何？","o":["使用 WPA2 个人，CCMP （AES） 加密","Ochiq tarmoq","WEP","Shifrlash yo‘q"],"a":0,"e":"验证：WPA2-个人，加密：CCMP."}]
   </script></div>
 
-  <div class="w-order" data-title="5 ， 无线连接" data-desc="从简单到复杂，请按此顺序对蓝牙耳机问题进行解决."><script type="application/json">
+  <div class="w-order" data-title="5. 耳机连不上" data-desc="把排除蓝牙耳机故障的步骤按从简单到复杂的顺序排列。"><script type="application/json">
   ["检查水是否充电和打开","检查电脑是否启用了蓝牙","切断其他 （电话） 连接","调整连接方式 （按住按）","在计算机上删除旧对并重新添加","在设备管理器中更新蓝牙适配器驱动程序"]
   </script></div>
 
-  <h3>6. 在真实计算机上</h3>
+  <h3>6. 真实计算机操作</h3>
   <ul class="checklist">
-    <li>我在设备控制器中输入了蓝牙和Wi-Fi适配器的模型和驱动程序版本</li>
-    <li>我已经将蓝牙设备配对，解开并重新连接.</li>
-    <li>我比较了纳什尼克的立体声和手动音响</li>
-    <li>我通过 fsquirt 从手机发送文件到电脑</li>
-    <li>在 Wi-Fi 设备特性中找到频道和频段</li>
-    <li>已经保存了netsh wlan show interfaces和show networks mode=bssid的结果</li>
-    <li>我比较了路由器旁边和远端的信号率</li>
+    <li>我在设备管理器中记下了蓝牙和 Wi-Fi 适配器的型号与驱动版本</li>
+    <li>我对一个蓝牙设备进行了配对、断开和重新连接</li>
+    <li>我比较了耳机的 Stereo 和 Hands-Free 两种输出</li>
+    <li>我通过 fsquirt 从手机向电脑发送了文件</li>
+    <li>我在 Wi-Fi 硬件属性中找到了频段和信道</li>
+    <li>我保存了 netsh wlan show interfaces 和 show networks mode=bssid 的结果</li>
+    <li>我比较了路由器旁和远处的信号百分比</li>
   </ul>
 
-  <div class="w-tf" data-title="7. 安全性" data-desc="五个想法."><script type="application/json">
+  <div class="w-tf" data-title="7. 安全" data-desc="5 个说法。"><script type="application/json">
   [{"s":"避免在公共Wi-Fi （开放网络） 上访问互联网银行和私人柜台，或者使用VPN.","a":true,"e":"开放网络中的通信是无线电传输的，没有加密."},
    {"s":"让蓝牙始终隐蔽和可见更安全.","a":false,"e":"Kerak bo‘lmaganda o‘chiring; ko‘rinadiganlik faqat juftlash paytida kerak."},
    {"s":"家庭路由器必须使用WPA2或WPA3以及复杂的密码.","a":true,"e":"开放或过时的WEP网络对邻居和陌生人来说是一个门."},
@@ -1003,21 +1003,21 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>设备不在配对模式</td><td>不能在列表中显示</td><td>按住，快速移除</td></tr>
-    <tr><td>听众已连接到另一个电话</td><td>无法与计算机连接</td><td>首先连接电话</td></tr>
-    <tr><td>音乐可以免提下载</td><td>音，单声</td><td>选择立体 （A2DP） 出口</td></tr>
-    <tr><td>接受意想不到的配对请求</td><td>访问陌生设备</td><td>拒绝</td></tr>
-    <tr><td>在 2.4 GHz 波段内保持</td><td>晚上的缓慢，停机</td><td>1/6/11 或 5 GHz</td></tr>
-    <tr><td>路由器在柜子里或地板下</td><td>信号很弱</td><td>开放，高的中心位置</td></tr>
-    <tr><td>在开放网络上处理隐私数据</td><td>数据可能是公开的</td><td>WPA2/WPA3 网络或VPN</td></tr>
+    <tr><td>设备没有进入配对模式</td><td>列表中看不到</td><td>按住按钮，指示灯快闪</td></tr>
+    <tr><td>耳机已连接到另一部手机</td><td>无法与电脑连接</td><td>先从手机上断开</td></tr>
+    <tr><td>听音乐用 Hands-Free 输出</td><td>声音发闷、单声道</td><td>选择 Stereo（A2DP）输出</td></tr>
+    <tr><td>接受意外的配对请求</td><td>陌生设备获得访问权限</td><td>拒绝</td></tr>
+    <tr><td>一直停留在拥挤的 2.4 GHz</td><td>晚上网速慢、经常掉线</td><td>1/6/11 或 5 GHz</td></tr>
+    <tr><td>路由器放在柜子里或地板下</td><td>信号弱</td><td>开阔、较高的中心位置</td></tr>
+    <tr><td>在开放网络上处理机密信息</td><td>数据可能泄露</td><td>使用 WPA2/WPA3 网络或 VPN</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>管理层： Wi-Fi诊断</h3>
-    <p>每个人都有五个问题. <code>netsh</code> 或根据 <code>ipconfig</code> 选择最可能的原因. <span class="xp">+ 50 XP 的时间</span></p>
+    <h3>Boss level：教研室 Wi-Fi 诊断</h3>
+    <p>教研室工作人员提出了五个问题。每个问题都附有一段 <code>netsh</code> 或 <code>ipconfig</code> 的输出。请选出最可能的原因。<span class="xp">+50 XP</span></p>
     <div id="a14-boss">
       <style>
         #a14-boss .a14-c{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
@@ -1055,7 +1055,7 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
     <div><span class="e">:ik-uy:</span><b>家里的路由器</b>晚上网速变慢时，先检查信道和频段，之后再给运营商打电话。</div>
     <div><span class="e">:ik-qalqon:</span><b>咖啡馆和机场</b>在开放Wi-Fi环境下，银行应用只应通过移动数据或VPN使用。</div>
   </div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"蓝牙键盘通常是如何配对的？","o":["在键盘上搜集屏幕PIN并点击Enter","Raqamni solishtirish","QR kod","没有密码，总是自动"],"a":0,"e":"对于具有键盘的设备来说，Passkey Entry 是一种自然的方式."},
    {"q":"在蓝牙耳机上，音乐的输出是什么？","o":["Stereo (A2DP)","Hands-Free (HFP)","笔记本扬声器","HDMI"],"a":0,"e":"立体声是高质量的，只有输出."},
    {"q":"2.4GHz的频道没有覆盖？","o":["1, 6, 11","1, 2, 3","5, 10, 13","Barchasi qoplanmaydi"],"a":0,"e":"频道范围为5 MHz，宽度约为20 MHz."},
@@ -1067,20 +1067,20 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>如何在 Windows 11 中连接蓝牙设备？</summary><p>设置 → Bluetooth 和设备 → 启动蓝牙 → 连接设备 → 选择蓝牙 → 在配对模式中的设备 → 如有需要，确认 PIN 或号码.</p></details>
-    <details class="qa"><summary>配对和连接有什么区别？</summary><p>配对是指一次性识别和密钥交换;连接是指每次都能在被配对的设备之间建立联系.</p></details>
-    <details class="qa"><summary>给我列出它们的配对方式，并告诉我在哪些设备上使用.</summary><p>只是工作 （鼠标，用户），密钥入口 （键盘），数字比较 （电话，计算机），带外 （例如NFC）.</p></details>
-    <details class="qa"><summary>为什么在蓝牙耳机上，当麦克风打开时声音会变得低调？</summary><p>传统蓝牙使用HFP配置文件进行双向音频，它使用比A2DP更窄的频率和低质量的编解码器.</p></details>
-    <details class="qa"><summary>2.4GHz和5GHz的优缺点是什么</summary><p>2.4 GHz 更快，频道多，干扰少，但距离较短;2.4 GHz 更远，能越过障碍物，但是带宽和通道较少.</p></details>
-    <details class="qa"><summary>netsh wlan 显示接口提供了什么信息？</summary><p>状态，SSID，BSSID，无线电类型 （标准），身份验证和加密，频段和通道，接收/传输速率，信号百分比，配置文件.</p></details>
-    <details class="qa"><summary>如果Wi-Fi速度慢，你会检查什么？</summary><p>信号级别和距离，频道宽度 （show networks mode=bssid），范围 （5 GHz转换），路由器位置，IP地址 （DHCP），适配器驱动程序.</p></details>
-    <details class="qa"><summary>无线连接有哪些安全措施？</summary><p>拒绝意外的配对请求，在不需要的时候关闭蓝牙，WPA2/WPA3和强密码，开放网络中的VPN或移动互联网，忘记不必要的网络配置文件.</p></details>
+    <details class="qa"><summary>在 Windows 11 中如何添加蓝牙设备？</summary><p>设置 → 蓝牙和其他设备 → 开启蓝牙 → 添加设备 → 蓝牙 → 选择处于配对模式的设备 → 如有需要，确认 PIN 或数字。</p></details>
+    <details class="qa"><summary>配对和连接有什么区别？</summary><p>配对是一次性的相互识别和密钥交换；连接是已配对设备之间每次建立的通信。</p></details>
+    <details class="qa"><summary>列举配对方式，并说明它们用于哪些设备。</summary><p>Just Works（鼠标、耳机）、Passkey Entry（键盘）、Numeric Comparison（手机、电脑）、Out of Band（例如通过 NFC）。</p></details>
+    <details class="qa"><summary>为什么蓝牙耳机开启麦克风后音质会下降？</summary><p>经典蓝牙使用 HFP 配置文件进行双向语音传输，与 A2DP 相比，它的频带较窄，编解码器音质较低。</p></details>
+    <details class="qa"><summary>2.4 GHz 和 5 GHz 频段各有什么优缺点？</summary><p>2.4 GHz：覆盖距离更远，穿透障碍物更好，但拥挤且信道少；5 GHz：速度更快、信道多、干扰少，但覆盖距离较短。</p></details>
+    <details class="qa"><summary>netsh wlan show interfaces 能给出哪些信息？</summary><p>状态、SSID、BSSID、无线电类型（标准）、身份验证与加密、频段和信道、接收/传输速率、信号百分比、配置文件。</p></details>
+    <details class="qa"><summary>如果 Wi-Fi 很慢，你会检查什么？</summary><p>信号强度与距离、信道拥挤程度（show networks mode=bssid）、频段（改用 5 GHz）、路由器位置、IP 地址（DHCP）、适配器驱动。</p></details>
+    <details class="qa"><summary>使用无线连接时要遵守哪些安全规则？</summary><p>拒绝意外的配对请求，不需要时关闭蓝牙，使用 WPA2/WPA3 和强密码，在开放网络上使用 VPN 或移动数据，忘记不需要的网络配置文件。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>Wi-Fi和蓝牙技术的运行原理和实际应用</b> （4小时）. 设置您选择的位置或任务无线连接计划：哪些设备可以通过蓝牙，哪些可以通过Wi-Fi连接，范围和通道计划，安全设置. 至少在一个地方 <code>netsh wlan show networks mode=bssid</code> 根据您选择的频道，可以使用网络分析来确定道.</p>
+  <p>课程大纲中的自主学习题目：<b>“Wi-Fi 和蓝牙技术的工作原理与实际应用”</b>（4 学时）。针对你所在变体中的场所或任务制定无线连接方案：哪些设备用蓝牙、哪些用 Wi-Fi 连接，频段和信道规划，安全设置。至少在一个地点用 <code>netsh wlan show networks mode=bssid</code> 查看周围的网络，并说明你选择信道的理由。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["学生宿舍楼层：20个房间，许多邻居.",
    "办公室：有8名员工，一个网络打印机和蓝牙设备.",
@@ -1096,10 +1096,10 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
    "游戏俱乐部：需要较低的延迟，无线板."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>设备和连接类型表 （蓝牙/ Wi-Fi，配置文件/范围）</td><td>2</td></tr>
-    <tr><td>基于网络结果的频道和范围计划</td><td>1</td></tr>
-    <tr><td>安全设置 （WPA2/WPA3，客户网络，蓝牙规则）</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>设备与连接类型表（蓝牙/Wi-Fi，配置文件/频段）</td><td>2</td></tr>
+    <tr><td>以 netsh 结果为依据的信道与频段规划</td><td>1</td></tr>
+    <tr><td>安全设置（WPA2/WPA3、访客网络、蓝牙使用规则）</td><td>1</td></tr>
     <tr><td>来源与格式规范</td><td>1</td></tr>
   </tbody></table></div>
 </section>
@@ -1107,13 +1107,13 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>配对模式</b>已定≠准备对接：按下按，让手提灯快速消灭.</div>
-    <div><b>验证方法</b>键盘PIN;电话数字进行比较;如果不匹配，则取消.</div>
-    <div><b>配置文件</b>A2DP 提供音乐，HFP 提供语音，HID 提供键盘和鼠标.</div>
-    <div><b>删除并重新配对</b>对于许多蓝牙问题，它很快就能解决.</div>
-    <div><b>网联网络</b>show interfaces 当前连接;show networks mode=bssid 周围的广播.</div>
-    <div><b>频道和范围</b>2.4 GHz： 1/6/11; 如果是带，则为5GHz.</div>
-    <div><b>安全性</b>不期望的请求 拒绝;开放网络 VPN;路由器 WPA2/WPA3</div>
+    <div><b>配对模式</b>开机 ≠ 可以配对：按住按钮，直到指示灯快速闪烁。</div>
+    <div><b>确认方式</b>键盘：PIN；手机：核对数字；不一致就取消。</div>
+    <div><b>配置文件</b>A2DP：音乐；HFP：通话；HID：键盘和鼠标。</div>
+    <div><b>删除后重新配对</b>很多蓝牙问题的快速解决办法。</div>
+    <div><b>netsh wlan</b>show interfaces：当前连接；show networks mode=bssid：周围的无线环境。</div>
+    <div><b>信道与频段</b>2.4 GHz：1/6/11；拥挤时改用 5 GHz。</div>
+    <div><b>安全</b>意外请求：拒绝；开放网络：VPN；路由器：WPA2/WPA3。</div>
   </div>
 </section>
 <section class="final" id="natija">

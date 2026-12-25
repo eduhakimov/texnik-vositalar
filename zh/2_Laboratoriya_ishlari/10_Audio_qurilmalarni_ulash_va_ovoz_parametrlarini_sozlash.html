@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "laboratoriya", "num": 10, "prog": "ztv", "title": "连接音频设备并配置声音参数", "lead": "音箱接好了——声音却从笔记本里出来。Zoom里别人听不到你，或者你的声音“刺啦刺啦”、断断续续。今天我们正确连接音频设备，在Windows中选择<b>输出和输入</b>设备，用真实测试信号检查左右声道，并在<b>调音台模拟器</b>中把电平调到不削波、无噪声。", "duration": "2 个学时（80 分钟）", "goals": ["您可以识别并正确连接音频插件 （3.5mm TRS/TRRS，USB，XLR，HDMI，光学，蓝牙）", "在Windows中，您可以选择标准输出设备并调整音量和平衡", "您可以使用测试信号来检查左侧和右侧的管道", "将麦克风音量调到建议的演讲范围 （大约为-12...-6 dBFS）", "您可以在混合器中控制剪辑，声音和背景音乐的平衡.", "您可以做一些简单的分辨率，频率和dB计算."], "plan": ["连接音频设备并配置声音参数"], "file": "10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "laboratoriya", "num": 10, "prog": "ztv", "title": "连接音频设备并配置声音参数", "lead": "音箱接好了——声音却从笔记本里出来。Zoom里别人听不到你，或者你的声音“刺啦刺啦”、断断续续。今天我们正确连接音频设备，在Windows中选择<b>输出和输入</b>设备，用真实测试信号检查左右声道，并在<b>调音台模拟器</b>中把电平调到不削波、无噪声。", "duration": "2 个学时（80 分钟）", "goals": ["区分音频接口（3.5 mm TRS/TRRS、USB、XLR、HDMI、光纤、蓝牙）并正确连接", "在 Windows 中选择默认输出和输入设备，调节音量和平衡", "用测试信号检查耳机或音箱的左右声道", "把麦克风电平调到语音的推荐范围（约 −12…−6 dBFS）", "在调音台中控制削波、噪声和背景音乐的平衡", "进行采样率、位深和 dB 的简单计算"], "plan": ["连接音频设备并配置声音参数"], "file": "10_Audio_qurilmalarni_ulash_va_ovoz_parametrlarini_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以识别并正确连接音频插件 （3.5mm TRS/TRRS，USB，XLR，HDMI，光学，蓝牙）</li><li>在Windows中，您可以选择标准输出设备并调整音量和平衡</li><li>您可以使用测试信号来检查左侧和右侧的管道</li><li>将麦克风音量调到建议的演讲范围 （大约为-12...-6 dBFS）</li><li>您可以在混合器中控制剪辑，声音和背景音乐的平衡.</li><li>您可以做一些简单的分辨率，频率和dB计算.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>连接音频设备并配置声音参数</li></ol></div></div><div class="pyto"><p>调整声音的两个规则是： <b>将麦克风放得更近</b> （改变距离，而不是放大器） <b>在 0 dBFS 之前</b> 任何软件都无法重建数字声音.</p></div></section>
-<div class="hook"><b class="q">为什么声音从笔记本电脑里发出而不是新耳机？</b><p>你带来了一个新的USB插座，它开着了，灯亮了......音乐仍然从笔记本电脑的小扬声器里传出. 然后你录制一个视频课程：麦克风音量太低了，如果放大的话会发出"". 这两种问题的根源是相同的：Windows <b>哪个设备是标准的</b> 标题： <b>层面</b> 今天我们将把它们整理一下.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分音频接口（3.5 mm TRS/TRRS、USB、XLR、HDMI、光纤、蓝牙）并正确连接</li><li>在 Windows 中选择默认输出和输入设备，调节音量和平衡</li><li>用测试信号检查耳机或音箱的左右声道</li><li>把麦克风电平调到语音的推荐范围（约 −12…−6 dBFS）</li><li>在调音台中控制削波、噪声和背景音乐的平衡</li><li>进行采样率、位深和 dB 的简单计算</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>连接音频设备并配置声音参数</li></ol></div></div><div class="pyto"><p>调音的两条规则：<b>把麦克风放近一些</b>（改距离，而不是改增益），以及<b>不要碰到 0 dBFS</b>：超过它数字声音就会被削掉，任何软件都无法恢复。</p></div></section>
+<div class="hook"><b class="q">为什么声音是从笔记本而不是新音箱里出来？</b><p>你给教研室带来一台新 USB 音箱，接上了，指示灯也亮了……音乐却仍从笔记本单薄的扬声器里出来。之后录视频课，麦克风声音很小，一放大又出现“破音”。两个问题根源相同：Windows 中<b>哪个设备是默认设备</b>，以及<b>电平</b>是怎么设的。今天我们就把它们理顺。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
@@ -662,48 +662,48 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="操作步骤" data-sub="实验室">
+<section class="sec" data-toc="操作步骤" data-sub="实验">
   <h2>关于实验课</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养与计算机连接音频设备，在Windows中选择和设置输出和输入设备，检查立体声频道，平衡麦克风和背景声音水平，无剪辑和低噪音.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">Windows 10/11 电脑，耳机 （3.5mm 或 USB），扬声器，麦克风或带，可选的USB或XLR麦克风和音频接口;免费的Windows"声音录制器"应用程序 <b>在 Audacity</b>在本页面的测试信号生成器和混合模拟器.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养以下技能：把音频设备连接到计算机，在 Windows 中选择并设置输出和输入设备，检查立体声声道，在无削波、低噪声的条件下平衡麦克风与背景声的电平。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">Windows 10/11 计算机、耳机（3.5 mm 或 USB）、音箱、麦克风或耳麦，条件允许时配 USB 或 XLR 麦克风和音频接口；Windows“录音机”（Sound Recorder）应用、免费的 <b>Audacity</b>；本页的测试信号发生器和调音台模拟器。</p></div>
   </div>
   <h3>执行步骤</h3>
   <ol class="num-list">
-    <li>确定电脑和设备的音频接口，并绘制连接图.</li>
-    <li>模拟任务1：连接输出设备，标记为标准，进行左右测试.</li>
-    <li>典型任务2：接上麦克风，检查许可证，设置输入声量并录制30秒的演讲.</li>
-    <li>在混音模拟器上执行"线上课程";然后在实录中重复.</li>
-    <li>完成独立任务和主管级别 （播客）.</li>
+    <li>识别计算机和设备上的音频接口，画出连接示意图。</li>
+    <li>示范任务 1：连接输出设备，设为默认设备，做左右声道测试。</li>
+    <li>示范任务 2：连接麦克风，检查权限，调节输入电平，录制 30 秒语音。</li>
+    <li>在调音台模拟器中完成“在线课堂”场景；然后在真实录音中重做。</li>
+    <li>完成自主任务和 Boss level（播客）。</li>
     <li>请将报告发送到 Discord 上的课程帖子。</li>
   </ol>
   <h3>报告格式</h3>
   <ul class="checklist">
-    <li data-pts="1">标题，工作目的，使用的音频设备和连接器图</li>
-    <li data-pts="1">输出设备设置 （标准设备，平衡，格式） 截图</li>
-    <li data-pts="1">左向右测试结果和麦克风设置 （输入层，权限）</li>
-    <li data-pts="1">30 秒语音录制：在 Audacity 中的波形图像，最大水平 （dBFS）</li>
-    <li data-pts="1">混合方案的结果和结论：哪个设置影响了什么</li>
+    <li data-pts="1">封面、实验目的、所用音频设备和接口示意图</li>
+    <li data-pts="1">输出设备设置（默认设备、平衡、格式）：截图</li>
+    <li data-pts="1">左右声道测试结果和麦克风设置（输入电平、权限）</li>
+    <li data-pts="1">30 秒语音录音：Audacity 中的波形图、最大电平（dBFS）</li>
+    <li data-pts="1">调音台场景结果与结论：哪项设置影响了什么</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="table-wrap"><div class="cap">表10.1 音频连接器和连接</div>
-  <table><thead><tr><th>接口</th><th>信号</th><th>常见于何处</th><th>提示</th></tr></thead><tbody>
-    <tr><td>3.5 毫米，绿色</td><td>模拟立体声输出 （line out）</td><td>计算机的后台</td><td>浴衣，一个圆柱</td></tr>
-    <tr><td>3.5 毫米，粉色</td><td>模拟麦克风输入</td><td>计算机前/后面板</td><td>一个单一的低频信号</td></tr>
-    <tr><td>3.5 毫米，蓝色</td><td>在线输入</td><td>计算机的后台</td><td>播放器，混合机的输出</td></tr>
-    <tr><td>3.5 毫米TRRS （组合）</td><td>立体声输出 + 麦克风</td><td>笔记本，智能手机</td><td>连接套件;需要两个独立的套件适配器</td></tr>
-    <tr><td>USB</td><td>数字 （使用设备自带的声音卡）</td><td>USB 麦克风，套装，讲座</td><td>在 Windows 中成为单独的设备</td></tr>
-    <tr><td>HDMI / DisplayPort</td><td>数字声音与图像</td><td>显示器，电视机，投影仪</td><td>在输出列表中以显示器名称显示</td></tr>
-    <tr><td>光学 S/PDIF （TOSLINK） 文件</td><td>数字语音通过光</td><td>家庭影院，一些母片</td><td>无电噪声感应</td></tr>
-    <tr><td>XLR</td><td>对称的模拟 （麦克风）</td><td>专业的麦克风，混音器和音频接口</td><td>在长线电缆上也耐噪声;幻影功率为 + 48 V</td></tr>
-    <tr><td>蓝牙</td><td>无线数字 （已加载）</td><td>浴衣，一个圆柱</td><td>可能会有延迟; 详情在实验室14</td></tr>
+  <div class="table-wrap"><div class="cap">表 10.1 音频接口与连接方式</div>
+  <table><thead><tr><th>接口</th><th>信号</th><th>常见于何处</th><th>备注</th></tr></thead><tbody>
+    <tr><td>3.5 mm，绿色</td><td>模拟立体声输出（line out）</td><td>计算机后面板</td><td>耳机、音箱</td></tr>
+    <tr><td>3.5 mm，粉色</td><td>模拟麦克风输入</td><td>计算机后/前面板</td><td>单声道、低电平信号</td></tr>
+    <tr><td>3.5 mm，蓝色</td><td>线路输入（line in）</td><td>计算机后面板</td><td>播放器、调音台输出</td></tr>
+    <tr><td>3.5 mm TRRS（复合接口）</td><td>立体声输出 + 麦克风</td><td>笔记本、智能手机</td><td>可插耳麦；双插头耳麦需要转接头</td></tr>
+    <tr><td>USB</td><td>数字（使用设备自带声卡）</td><td>USB 麦克风、耳麦、音箱</td><td>在 Windows 中显示为独立设备</td></tr>
+    <tr><td>HDMI / DisplayPort</td><td>数字音频与图像一同传输</td><td>显示器、电视、投影仪</td><td>在输出列表中以显示器名称出现</td></tr>
+    <tr><td>光纤 S/PDIF（TOSLINK）</td><td>用光传输的数字音频</td><td>家庭影院、部分主板</td><td>不受电磁干扰影响</td></tr>
+    <tr><td>XLR</td><td>平衡式模拟（麦克风）</td><td>专业麦克风、调音台、音频接口</td><td>长线缆下仍抗噪；+48 V 幻象供电</td></tr>
+    <tr><td>蓝牙</td><td>无线数字（压缩）</td><td>耳机、音箱</td><td>可能有延迟；详见实验 14</td></tr>
   </tbody></table></div>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">dB  的简式</h4><p style="margin:0">幅度的比例： <b>dB = 20 · 记录<sub>10</sub>(A2 / A1)</b>. 振幅 ×2 → 大约 + 6 dB; ×10 → + 20 dB; ×0，5 → −6 dB . 在语音记录中 ，高峰值的实际目标：大约 <b>-12...−6 dBFS 在</b>避免接近0 dBFS.</p></div>
-    <div class="card"><h4 style="margin-top:0">数字声音</h4><p style="margin:0">最高可录制的频率  分离频率的一半 （奈奎斯特频率）： 48 kHz → 24 kHz . 不被压缩的PCM流： <b>频率 × 分级 × 通道</b>48kHz，16位的立体声 → 1536 kbit/s.</p></div>
+    <div class="card"><h4 style="margin-top:0">dB：简明公式</h4><p style="margin:0">幅度比：<b>dB = 20 · log<sub>10</sub>(A₂ / A₁)</b>。幅度 ×2 → 约 +6 dB；×10 → +20 dB；×0.5 → −6 dB。语音录音峰值的实用目标：约 <b>−12…−6 dBFS</b>，不要接近 0 dBFS。</p></div>
+    <div class="card"><h4 style="margin-top:0">数字声音</h4><p style="margin:0">可录制的最高频率是采样率的一半（奈奎斯特频率）：48 kHz → 24 kHz。未压缩 PCM 数据率：<b>采样率 × 位深 × 声道数</b>。48 kHz、16 位、立体声 → 1536 kbit/s。</p></div>
   </div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"3.5毫米的插孔麦克风.","a":true,"e":"电脑连接器的传统颜色编码：绿色输出，粉红色麦克风，蓝色带入."},
@@ -715,19 +715,19 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="连接与配置" data-sub="主题 10.1">
   <h2>连接音频设备并配置声音参数</h2>
-  <p class="lead-p">在此之前 <b>输出时间</b> （听证），然后 <b>输入</b> （写），最后是两者的 <b>它们的</b>在您的计算机上执行每个步骤，然后点击"消费".</p>
+  <p class="lead-p">先做<b>输出</b>（听），再做<b>输入</b>（录），最后调两者的<b>平衡</b>。每一步都在自己的电脑上完成，然后点击“我做完了”。</p>
 
-  <h3>样本任务 1.输出设备和立体测试</h3>
+  <h3>示范任务 1：输出设备与立体声测试</h3>
   <ol class="steps">
-    <li><div class="st-title">连接并等待</div><p>连接插头或 （3.5mm 到绿色存储器; USB 到任意的 USB 端口）. 当 USB 设备第一次连接时，Windows 将自动安装驱动程序.  等待几秒钟.</p></li>
-    <li><div class="st-title">选择标准输出</div><p>在Windows 11： <b>设置：</b> (<kbd>Win</kbd>+<kbd>I</kbd>) → <b>系统</b> （系统） → <b>音频的使用</b> （声音） → <b>退出</b> 在 （输出） 部分选择设备.最快的方法是：在任务板上的扬声器标记 → 在音频滑块旁边 <b>›</b> → 设备. 在Windows 10中，设置 → 系统 → 声音 → 选择您的输出设备.</p></li>
-    <li><div class="st-title">经典的窗口： mmsys.cpl</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mmsys.cpl</code> → <b>执行</b> （播放） 标签. 选择设备 <b>标记为标准</b> （默认设置） <b>特性：</b> （属性） → <b>时间</b> （层次） → <b>余额宝</b> 检查左和右道是否相同. <b>更多的</b> 在 （Advanced） 标签中，标准格式 （例如24位，48，000Hz） 和 <b>测试</b> 测试按</p></li>
-    <li><div class="st-title">音量链</div><p>听到的高度取决于几个关节：应用中的高度 → <b>音频混合器</b> 在 （音量混合器，设置 → 系统 → 声音 → 语音混合器） 中的应用程序滑块 → 总高度 → 列表本身的调节器. 如果没有声，请从头到尾检查链条.</p></li>
-    <li><div class="st-title">左和右</div><p>用下面的发电机单独听到左和右通道.请注意音箱上的L和R符号.在对立声段中，左侧直角应相对于听者的左边位置.</p></li>
+    <li><div class="st-title">连接并等待</div><p>连接耳机或音箱（3.5 mm 插绿色插孔；USB 插任意 USB 端口）。USB 设备首次连接时 Windows 会自动安装驱动，等几秒即可。</p></li>
+    <li><div class="st-title">选择默认输出</div><p>Windows 11：<b>设置</b>（<kbd>Win</kbd>+<kbd>I</kbd>）→ <b>系统</b>（System）→ <b>声音</b>（Sound）→ 在<b>输出</b>（Output）部分选择设备。更快的方法：任务栏扬声器图标 → 音量滑块旁的 <b>›</b> → 设备。Windows 10：Settings → System → Sound → “Choose your output device”。</p></li>
+    <li><div class="st-title">经典窗口：mmsys.cpl</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mmsys.cpl</code> → <b>播放</b>（Playback）选项卡。选中设备后点击<b>设为默认值</b>（Set Default）。在<b>属性</b>（Properties）→ <b>级别</b>（Levels）→ <b>平衡</b>（Balance）中检查左右声道是否一致。<b>高级</b>（Advanced）选项卡中有默认格式（如 24 位、48000 Hz）和<b>测试</b>（Test）按钮。</p></li>
+    <li><div class="st-title">音量链路</div><p>你听到的音量取决于几个环节：应用内音量 → <b>音量合成器</b>（Volume mixer，设置 → 系统 → 声音 → 音量合成器）中该应用的滑块 → 总音量 → 音箱自身的旋钮。如果“没有声音”，请从头到尾检查这条链路。</p></li>
+    <li><div class="st-title">左与右</div><p>用下面的发生器分别试听左右声道。耳机上看“L”和“R”标记。成对音箱中左音箱应位于听者左侧。</p></li>
   </ol>
 
   <h3>:ik-musiqa: 测试信号发生器：左声道、右声道和听力测试</h3>
-  <p><b>在此之前</b> 调低音量，然后开启. 在浏览器中生成真实声音 （Web Audio）. 测试模式下，信号会随机在左或右频道播放选择您听到的方向.</p>
+  <p><b>先</b>把耳机音量调低，再插上。发生器在浏览器中生成真实的纯音（Web Audio）。在“测试”模式下，信号随机在左声道或右声道响起，请标记你从哪一侧听到。</p>
   <div class="widget" id="a10-lr">
     <style>
       #a10-lr .a10-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
@@ -738,24 +738,24 @@ code{color:var(--accent)}
       #a10-lr .a10-hd span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:800 1.2rem var(--f-display);border:3px solid var(--line-2);color:var(--text-2);transition:.15s}
       #a10-lr .a10-hd span.on{border-color:var(--accent-2);color:var(--accent-2);box-shadow:0 0 18px rgba(251,146,60,.5)}
     </style>
-    <div class="w-head"><span class="w-badge">发电机</span><span class="w-title">立体频道测试</span><span class="w-score"></span></div>
+    <div class="w-head"><span class="w-badge">发生器</span><span class="w-title">立体声声道测试</span><span class="w-score"></span></div>
     <div class="a10-g">
       <div class="ctrl"><label>高度 <output class="a10-vo">15%</output></label><input type="range" class="a10-v" min="1" max="60" value="15" aria-label="高度"></div>
-      <div class="ctrl"><label>频数</label><select class="inp a10-f"><option value="250">250 Hz （低） 在</option><option value="440" selected>440 赫兹 （Lya）</option><option value="1000">1000 Hz （测量音）</option><option value="8000">8000 赫兹 （高）</option></select></div>
+      <div class="ctrl"><label>词频</label><select class="inp a10-f"><option value="250">250 Hz（低音）</option><option value="440" selected>440 Hz（标准音 A）</option><option value="1000">1000 Hz（测量音）</option><option value="8000">8000 Hz（高音）</option></select></div>
     </div>
     <div class="a10-hd"><span class="a10-L">标签：</span><span class="a10-R">时间：</span></div>
     <div class="a10-big">
-      <button class="btn sm a10-pl" type="button" data-p="-1">只有左边</button>
-      <button class="btn sm a10-pl" type="button" data-p="0">两个频道</button>
-      <button class="btn sm a10-pl" type="button" data-p="1">只有右侧 ▶</button>
+      <button class="btn sm a10-pl" type="button" data-p="-1">◀ 仅左声道</button>
+      <button class="btn sm a10-pl" type="button" data-p="0">两个声道</button>
+      <button class="btn sm a10-pl" type="button" data-p="1">仅右声道 ▶</button>
       <button class="btn sm a10-stop" type="button">停止</button>
     </div>
     <div class="a10-big">
       <button class="btn sm primary a10-test" type="button">:ik-musiqa: 测试：6个随机信号</button>
-      <button class="btn sm a10-ans" type="button" data-a="-1" disabled>听到左边</button>
-      <button class="btn sm a10-ans" type="button" data-a="1" disabled>听到了</button>
+      <button class="btn sm a10-ans" type="button" data-a="-1" disabled>我在左边听到</button>
+      <button class="btn sm a10-ans" type="button" data-a="1" disabled>我在右边听到</button>
     </div>
-    <div class="a10-st">点击一个按.</div>
+    <div class="a10-st">请点击按钮。</div>
   </div>
   <script>
   (function(){
@@ -784,18 +784,18 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>范例任务 2 ， 连接麦克风并调整音量</h3>
+  <h3>示范任务 2：连接麦克风并调节电平</h3>
   <ol class="steps">
-    <li><div class="st-title">连接并安装</div><p>将设备连接到 TRRS 插座或将 USB 麦克风连接到 USB 端口. <b>1030 公分</b> 在距离，稍微侧面放置 p，以免在b的声音中直接受到空气冲击.</p></li>
-    <li><div class="st-title">检查权限</div><p><b>设置 → 隐私与安全</b> （隐私权 &amp; 没有安全性 <b>麦克风：</b> （麦克风）： 设置"访问麦克风"和"允许应用程序访问麦克风"，并确保该应用程序 （例如，Zoom，浏览器） 在列表中具有权限. Windows 10： 设置 → 隐私 → 麦克风</p></li>
-    <li><div class="st-title">选择一个登录设备</div><p><b>设置 → 系统 → 音频 → 入口</b> （输入）： 选择麦克风. 这里有 <b>输入声音的音量</b> （输入量） 和 <b>测试麦克风</b> （Test your microphone → Start test） 试着把麦克风点到中间的位置，但不要让它一直向上.</p></li>
-    <li><div class="st-title">提升 （Boost）  用心</div><p><code>mmsys.cpl</code> → <b>记录</b> （录音） → 麦克风 → 特点 → <b>时间</b>： 麦克风滑块和 （如果驱动器支持） 麦克风提升. 提升还可以放大声音：首先将麦克风放大，然后加上提升.</p></li>
-    <li><div class="st-title">录制并听取</div><p>在音频录制器应用程序或Audacity中发声 30 秒.在Audacity中，你不应该让你的波形变得太薄或者很粗. <b>分析 → 查找</b> topadi; <b>扩展</b> 效果窗口的放大值表示 0 dBFS 的峰值低于多少dB.</p></li>
-    <li><div class="st-title">交互模式</div><p><code>mmsys.cpl</code> → <b>联系人</b> （通讯） 标签：在电话中，Windows会自动降低其他声音的音量 （比如80%）.录制视频课程时，这可能带来意想不到的默.如果需要的话，选择"无所作为".</p></li>
+    <li><div class="st-title">连接并摆放</div><p>把耳麦插入 TRRS 插孔，或把 USB 麦克风插入 USB 端口。麦克风距嘴约 <b>10–30 cm</b>，稍偏一侧，避免发“p”“b”音时气流直接冲击。</p></li>
+    <li><div class="st-title">检查权限</div><p><b>设置 → 隐私和安全性</b>（Privacy &amp; security）→ <b>麦克风</b>（Microphone）：“麦克风访问权限”和“允许应用访问你的麦克风”应处于开启状态，所需应用（如 Zoom、浏览器）在列表中有权限。Windows 10：Settings → Privacy → Microphone。</p></li>
+    <li><div class="st-title">选择输入设备</div><p><b>设置 → 系统 → 声音 → 输入</b>（Input）：选择麦克风。其页面上有<b>输入音量</b>（Input volume）和<b>测试麦克风</b>（Test your microphone → Start test）。说话时指示条应略高于中间，但不要顶到头。</p></li>
+    <li><div class="st-title">增益（Boost）：谨慎使用</div><p><code>mmsys.cpl</code> → <b>录制</b>（Recording）→ 麦克风 → 属性 → <b>级别</b>：“Microphone”滑块和（驱动支持时的）“Microphone Boost”。Boost 也会放大噪声：先把麦克风放近，再考虑加增益。</p></li>
+    <li><div class="st-title">录音并回放</div><p>在“录音机”（Sound Recorder）应用或 Audacity 中说话 30 秒。Audacity 中波形不应“贴”到顶部（削波），也不应过细。<b>Analyze → Find Clipping</b> 可找出削波位置；<b>Amplify</b> 效果窗口中的放大值表示峰值比 0 dBFS 低多少 dB。</p></li>
+    <li><div class="st-title">通信模式</div><p><code>mmsys.cpl</code> → <b>通信</b>（Communications）选项卡：通话时 Windows 会自动降低其他声音（例如降低 80%）。录视频课时可能造成意外“静音”，必要时选择“不执行任何操作”（Do nothing）。</p></li>
   </ol>
 
   <h3>:ik-oyin: 模拟器：调音台与电平指示器</h3>
-  <p>脚本： <b>在线课本</b>. 麦克风 （语音），背景音乐和系统通知都会在一个记录中. 用距离，放大 （Boost），光灯和Mute来实现以下要求. 指标振动为活力，检查是按额定峰值计算的.</p>
+  <p>场景：<b>录制在线课</b>。麦克风（语音）、背景音乐和系统通知都进入同一路录音。请利用距离、增益（Boost）、推子和“Mute”满足下列要求。指示条会“实时”跳动，但评判依据是标称峰值电平。</p>
   <div class="widget" id="a10-mix">
     <style>
       #a10-mix .a10-sc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -816,10 +816,10 @@ code{color:var(--accent)}
       #a10-mix .a10-scale{display:flex;justify-content:space-between;font:600 .7rem var(--f-mono);color:var(--muted);margin:2px 0 0 160px}
       @media (max-width:640px){#a10-mix .a10-scale{margin-left:0}}
     </style>
-    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">音频混合器</span><span class="w-score"></span></div>
-    <div class="a10-sc seg"><button type="button" class="on" data-s="dars">在线课程</button><button type="button" data-s="boss">主持人： 播客 （2个麦克风）</button></div>
+    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">调音台</span><span class="w-score"></span></div>
+    <div class="a10-sc seg"><button type="button" class="on" data-s="dars">在线课堂</button><button type="button" data-s="boss">终极挑战：播客（2 个麦克风）</button></div>
     <div class="a10-chs"></div>
-    <div class="a10-scale"><span>−60</span><span>−40</span><span>−20</span><span>−12</span><span>−6</span><span>0 dBFS 没有</span></div>
+    <div class="a10-scale"><span>−60</span><span>−40</span><span>−20</span><span>−12</span><span>−6</span><span>0 dBFS</span></div>
     <div class="a10-crit"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a10-chk" type="button">:ik-tekshir: 检查</button><span class="a10-res" style="font-weight:600"></span></div>
   </div>
@@ -889,18 +889,18 @@ code{color:var(--accent)}
     mk();
   })();
   </script>
-  <div class="callout tip"><span class="ct">为什么距离比跑步更重要？</span><p>如果把麦克风拉近两倍，声音会大大提高，而房间里的噪音却保持不变. <b>提高SNR</b>放大音量会使声音和噪声都变得更强. SNR不会改变，只是"一切都会变得更高". 在模拟器上可以看到SNR的数值.</p></div>
+  <div class="callout tip"><span class="ct">为什么距离比增益更重要？</span><p>把麦克风距离缩短一半，语音电平明显提高，而房间噪声不变：<b>信噪比（SNR）改善</b>。增益则把语音和噪声同样放大，SNR 不变，只是“什么都更响了”。在模拟器中可从 SNR 数值看出这一点。</p></div>
 
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>输出设备： 设置 → 系统 → 声音; 经典窗口 <code>mmsys.cpl</code>.</li>
-    <li>如果麦克风不工作 <b>隐私 → 麦克风</b> 您的权限</li>
-    <li>演讲的高峰值大约为-12...-6 dBFS; 0 dBFS是片.</li>
-    <li>只有距离才能提高SNR.</li>
-    <li>≈ +6 dB ×2的幅度;PCM流量 =频率 ×比特 ×通道.</li>
+    <li>输出/输入设备：设置 → 系统 → 声音；经典窗口为 <code>mmsys.cpl</code>。</li>
+    <li>麦克风不工作时，先查<b>隐私 → 麦克风</b>权限。</li>
+    <li>语音峰值约 −12…−6 dBFS；0 dBFS 即削波。</li>
+    <li>先调距离，再加增益：只有距离能改善 SNR。</li>
+    <li>幅度 ×2 ≈ +6 dB；PCM 数据率 = 采样率 × 位数 × 声道数。</li>
   </ol></div>
 
   <h3>测试：先预测，再验证</h3>
-  <div class="w-trials" data-title="在您的计算机上试用"><script type="application/json">
+  <div class="w-trials" data-title="在自己的电脑上试一试"><script type="application/json">
   [{"t":"连接到 HDMI 的显示器","task":"<p>通过HDMI连接您的计算机到无音箱显示器.请进入\"设置\" → \"系统\" → \"声音\" → \"输出\".</p>","predict":{"q":"列表中会出现什么？","o":["新的输出设备名为监视器","什么都不会改变","删除麦克风列表","只有蓝牙设备"],"a":0},"result":"经常会出现一个新的设备，名为显示器 （或\"数字音频 （HDMI） \"），有时Windows将其自动标准化.","why":"HDMI还可以传输声音.如果显示器没有扬声器，它会听起来像是失去了声音需要重新选择输出.","more":"接入监视器的3.5毫米输出端，试着听到HDMI传来的声音."},
    {"t":"Boost +30 dB","task":"<p>在麦克风设置中，将Microphone Boost设置为最大值，在安静的房间里录制10秒.</p>","predict":{"q":"录音带上有什么声音？","o":["感觉到的背景噪音 （声）","Mutlaq jimlik","Ovoz tezlashadi","Aks-sado yo‘qoladi"],"a":0},"result":"房间里还能听到声，电脑风扇和房间里的噪音.","why":"放大信号还会增加麦克风和扩音器本身的噪声.","more":"放大到0或+10dB，然后将麦克风拉近并比较差异."},
    {"t":"Klipping","task":"<p>在Audacity中，将输入音量设置为最大的音量，然后在麦克风里发出声音.</p>","predict":{"q":"波的形状是什么样子？","o":["顶点是平的，Audacity可以用红色标记它们","非常薄的线","没有记录","波长增加了一倍"],"a":0},"result":"To‘lqin yuqori va pastki chegaraga «yopishadi»; View → Show Clipping yoqilsa, qirqilgan joylar qizil chiziq bilan ko‘rinadi.","why":"不能将超过0 dBFS的值写成数字格式，会被切断.","more":"再写下来，使得峰值在-12...-6 dBFS左右."},
@@ -910,9 +910,9 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">音测试和混音是前两项任务. 下面的过程，容易 → 难.</p>
+  <p class="lead-p">立体声测试和调音台是前两道题。下面是后续题目，由易到难。</p>
 
-  <div class="w-match" data-title="3 ， 连接器 → 任务" data-desc="让每个连接器或盒子都适合它们的用途."><script type="application/json">
+  <div class="w-match" data-title="3. 接口 → 用途" data-desc="将每种接头或插孔与其用途配对。"><script type="application/json">
   [["3.5 毫米绿地","音箱或声音盒 （立体声输出）"],
    ["3.5 毫米的粉色","模拟麦克风输入"],
    ["3.5 毫米TRRS插座","配件： 助听器 + 麦克风在一个杰克"],
@@ -929,7 +929,7 @@ code{color:var(--accent)}
       @media (max-width:560px){#a10-calc .a10-q{grid-template-columns:1fr 110px 24px}}
       #a10-calc .a10-q input{width:100%} #a10-calc .a10-k{font-weight:700;text-align:center}
     </style>
-    <div class="w-head"><span class="w-badge">进行计算</span><span class="w-title">dB，频率和体积</span><span class="w-score"></span></div>
+    <div class="w-head"><span class="w-badge">计算</span><span class="w-title">dB、频率与大小</span><span class="w-score"></span></div>
     <div class="a10-qs"></div>
     <div class="row"><button class="btn sm primary a10-chk" type="button">:ik-tekshir: 检查</button><span class="a10-res" style="font-weight:600"></span></div>
   </div>
@@ -951,11 +951,11 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <div class="w-order" data-title="5. 在Zoom课程之前" data-desc="在视频课程开始之前，请先做好音频的准备."><script type="application/json">
+  <div class="w-order" data-title="5. Zoom 上课之前" data-desc="将视频课前的音频准备步骤排序。"><script type="application/json">
   ["连接套件并将麦克风放置在口腔1030厘米处","隐私 → 检查麦克风权限","设置 → 在声音中选择输出设备","通过测试麦克风调整面积","关闭通知 （暂停模式）","在 Zoom 的音频设置中选择并测试这些设备"]
   </script></div>
 
-  <div class="w-quiz" data-title="6 ， 设置一个Windows路径" data-desc="四个问题：在哪里？"><script type="application/json">
+  <div class="w-quiz" data-title="6. Windows 路径" data-desc="4 道题：到哪里找？"><script type="application/json">
   [{"q":"打开经典的\"音频\"窗口的命令？","o":["mmsys.cpl","devmgmt.msc","ncpa.cpl","dxdiag"],"a":0,"e":"Win+R → mmsys.cpl: Ijro, Yozish, Tovushlar, Aloqa yorliqlari."},
    {"q":"哪里可以设置应用程序的特定音量？","o":["音量混合器","Qurilmalar dispetcheri","Displey sozlamalari","Vazifalar rejalashtiruvchisi"],"a":0,"e":"Sozlamalar → Tizim → Tovush → Ovoz miksheri; har bir ilova uchun alohida slayder va qurilma tanlovi."},
    {"q":"浏览器无法识别麦克风，设备在设置中运行. 第一个检查？","o":["隐私与安全 → 麦克风权限和浏览器站点权限","Drayverni o‘chirish","Kolonkani almashtirish","Ruxsatni 4K qilish"],"a":0,"e":"当应用程序级别的权限被关闭时，即使设备在运行，应用程序也无法访问它."},
@@ -964,34 +964,34 @@ code{color:var(--accent)}
 
   <h3>7. 在真实计算机上</h3>
   <ul class="checklist">
-    <li>替换了输出设备 （喇） 并对每一个进行测试</li>
-    <li>在 mmsys.cpl → 执行 → 特征中看到平衡和标准格式</li>
-    <li>在音频混合器中单独调低一个应用程序的声音</li>
-    <li>我检查了麦克风的权限 ，并完成了"麦克风测试".</li>
-    <li>我记录了30秒的演讲，用Audacity测量了它的高峰值.</li>
-    <li>通过调整放量和距离，我听到了差异.</li>
+    <li>我切换了输出设备（扬声器 ↔ 耳机）并分别做了测试</li>
+    <li>我在 mmsys.cpl → 播放 → 属性中查看了平衡和默认格式</li>
+    <li>我在音量合成器中单独调低了某个应用的音量</li>
+    <li>我检查了麦克风权限并做了“测试麦克风”</li>
+    <li>我录制了 30 秒语音，并在 Audacity 中测量了峰值电平</li>
+    <li>我改变增益和距离，听出了噪声差别</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>连接了列，但没有更改标准输出</td><td>声音来自旧设备</td><td>设置 → 音频 → 出口</td></tr>
-    <tr><td>关闭麦克风权限</td><td>应用程序没有麦克风</td><td>隐私 → 麦克风</td></tr>
-    <tr><td>只有使用 Boost 来提升低音</td><td>噪音也会增加</td><td>首先放大麦克风</td></tr>
-    <tr><td>速度达到0 dBFS</td><td>剪辑，结</td><td>峰值大约为-12...-6 dBFS</td></tr>
-    <tr><td>在没有音响的情况下录制通知</td><td>在录音中使用语声</td><td>无干扰模式 / 默认</td></tr>
-    <tr><td>混TRS和TRRS</td><td>麦克风无法使用</td><td>适合家电或插件</td></tr>
-    <tr><td>在不检查高度的情况下佩戴卫衣</td><td>听力危险</td><td>首先降低，然后升高</td></tr>
+    <tr><td>音箱接好了，但默认输出没有改</td><td>声音仍从旧设备出来</td><td>设置 → 声音 → 输出</td></tr>
+    <tr><td>麦克风权限被关闭</td><td>应用里“没有”麦克风</td><td>隐私 → 麦克风</td></tr>
+    <tr><td>只靠 Boost 提高过小的音量</td><td>噪声也跟着放大</td><td>先把麦克风靠近</td></tr>
+    <tr><td>电平顶到 0 dBFS</td><td>削波、破音</td><td>峰值约 −12…−6 dBFS</td></tr>
+    <tr><td>开着通知声音录音</td><td>录音中出现“叮”声</td><td>勿扰模式 / Mute</td></tr>
+    <tr><td>混淆 TRS 与 TRRS</td><td>麦克风不工作</td><td>使用与插孔匹配的插头或转接头</td></tr>
+    <tr><td>不检查音量就戴上耳机</td><td>损害听力</td><td>先调小，再慢慢调大</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主管级别： 科室播客</h3>
-    <p>在混合模拟器上 <b>Boss：播客 （2个麦克风）</b> 选择场景. 主持人和嘉宾坐在不同距离，背景音乐很响，没有通知. 满足所有五个要求：两种声音的音量相同 （差异≤2dB），无噪声，音乐低于语音1524dB，不含主剪辑. <span class="xp">+ 50 XP 的时间</span></p>
-    <p><b>建议：</b> 首先调整两台麦克风的距离 （SNR），然后通过放大和声使峰值达到 -9 dBFS，然后降低音量，最后检查主播. 在报告中记录每个步骤改变了什么.</p>
+    <h3>终极关卡：教研室播客</h3>
+    <p>在调音台模拟器中选择<b>“终极挑战：播客（2 个麦克风）”</b>场景。主持人和嘉宾的距离不同，背景音乐很响，通知开着。满足全部五项要求：两人声音响度一致（差值 ≤ 2 dB）、无噪声、音乐比语音低 15–24 dB、主输出不削波。<span class="xp">+50 XP</span></p>
+    <p><b>提示：</b>先调好两个麦克风的距离（SNR），再用增益和推子把峰值调到 −9 dBFS 左右，然后降低音乐音量，最后检查主输出。在报告中写明每一步改变了什么。</p>
   </div>
 </section>
 
@@ -1002,7 +1002,7 @@ code{color:var(--accent)}
     <div><span class="e">:ik-odamlar:</span><b>各类活动</b>在大学礼堂里，调音师分别调节每一路麦克风声道——就像在模拟器中一样。</div>
     <div><span class="e">:ik-chat:</span><b>线上交流</b>Zoom/Teams里“听不到你说话”的问题，大多是因为选错了输入设备。</div>
   </div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在演讲写作中，高峰值的实际目标是什么？","o":["Taxminan −12…−6 dBFS","0 dBFS","+6 dBFS","−50 dBFS"],"a":0,"e":"这样可以节省剪辑的时间，并且比噪音高得多."},
    {"q":"麦克风低音，还有背景噪声.第一步？","o":["将麦克风靠近嘴边","放大到 + 30 dB","调整到 + 6 dB","增加分离频率"],"a":0,"e":"距离可以提高SNR，而增强也会增加噪音."},
    {"q":"在 44.1 kHz 的分辨率中，最多能记录的频率是多少？","o":["22,05 kHz","44,1 kHz","88,2 kHz","11 kHz"],"a":0,"e":"奈奎斯特的频率是分辨率的一半."},
@@ -1014,20 +1014,20 @@ code{color:var(--accent)}
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>如何在 Windows 中选择默认的输出设备？</summary><p>设置 → 系统 → 音频 → 出口或 <code>mmsys.cpl</code> → 执行 → 设备 → 设置为标准.快速方法 任务板上的扬声器标志</p></details>
-    <details class="qa"><summary>如果麦克风在应用程序中不工作，您如何检查？</summary><p>连接和设备视觉 → 隐私 → 麦克风权限 → 声音 → 入口设备和层次 → 该应用程序的自有音频设置.</p></details>
-    <details class="qa"><summary>什么是TRS和TRRS的区别？</summary><p>TRS  3 接口 （左，右，通用） 立体声输出;TRRS  4 接口，附带额外的麦克风接口 （套件）.</p></details>
-    <details class="qa"><summary>什么是dBFS，为什么它总是负值？</summary><p>数字面尺度，0 dBFS 是最大的值.任何实际面都低于它，因此被表示为负数.</p></details>
-    <details class="qa"><summary>剪辑是什么，我们如何避免这种情况？</summary><p>切断信号高于最大值的峰值.降低输入量，在约-12...−6 dBFS捕获峰值.</p></details>
-    <details class="qa"><summary>为什么将麦克风放得更靠近，而不是提升？</summary><p>放大音量会提高语音的声音，而室内噪声不会变化 - SNR会得到改善.</p></details>
-    <details class="qa"><summary>什么影响着我们的审慎度和清醒度？</summary><p>频率是最高可记录的频率 （等于一半）;分辨率为精度和动态范围 （每位≈ 6 dB）.</p></details>
-    <details class="qa"><summary>为什么需要通讯标签？</summary><p>在通话中，Windows 会设置其它声音的低音值;在录制视频课程时，选择"无动于衷"，以避免意外的低音.</p></details>
+    <details class="qa"><summary>在 Windows 中如何选择默认输出设备？</summary><p>设置 → 系统 → 声音 → 输出，或 <code>mmsys.cpl</code> → 播放 → 设备 → 设为默认值。快捷方式是任务栏上的扬声器图标。</p></details>
+    <details class="qa"><summary>麦克风在应用里不工作时，按什么顺序检查？</summary><p>连接与设备是否可见 → 隐私 → 麦克风权限 → 声音 → 输入设备和电平 → 应用自身的音频设置。</p></details>
+    <details class="qa"><summary>TRS 和 TRRS 插头有什么区别？</summary><p>TRS 有 3 个触点（左、右、公共地）：立体声输出；TRRS 有 4 个触点，多一个麦克风触点（耳麦）。</p></details>
+    <details class="qa"><summary>什么是 dBFS？为什么它总是负值？</summary><p>数字电平的度量单位，0 dBFS 是可能的最大值。任何实际电平都低于它，所以用负数表示。</p></details>
+    <details class="qa"><summary>什么是削波？如何避免？</summary><p>信号超过最大值，波峰被削平。应降低输入电平，把峰值控制在约 −12…−6 dBFS。</p></details>
+    <details class="qa"><summary>为什么把麦克风靠近比加增益好？</summary><p>靠近后语音电平升高，房间噪声不变，SNR 改善。增益则同样放大信号和噪声。</p></details>
+    <details class="qa"><summary>采样率和位深影响什么？</summary><p>采样率决定可录制的最高频率（其一半）；位深决定精度和动态范围（每位 ≈ 6 dB）。</p></details>
+    <details class="qa"><summary>“通信”（Communications）选项卡有什么用？</summary><p>它设定通话时 Windows 将其他声音降低多少；录视频课时选“不执行任何操作”，避免音量意外降低。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>音频设备：麦克风，声系统，听觉器和声音卡的学习</b> （6小时）. 选择适合您的任务的音频套件 （麦克风，助听器或声系统;如果需要的话，则提供一个音频接口）;将每个设备的官方技术参数 （类型，定向图，频率范围，灵敏度，连接，分辨和雷射） 记录在表中. 做一个样本记录，测量它的顶点并分析结果.</p>
+  <p>课程大纲中的自主学习课题：<b>“音频技术设备：麦克风、音响系统、耳机和声卡的研究”</b>（6 学时）。为你题号中的任务挑选合适的音频套装（麦克风、耳机或音响系统，必要时配音频接口）；把每台设备的官方技术参数（类型、指向性图、频率范围、灵敏度、连接方式、采样率与位深）整理成表。录制一段样本，测量峰值电平并分析结果。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["一套学生在线课程 （包装，廉价）.",
    "教师的视频学习工作室 （USB麦克风，显示器助听）.",
@@ -1043,10 +1043,10 @@ code{color:var(--accent)}
    "电台工作室学生俱乐部 （混音机，3个麦克风，监控扬声器）."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>设备及其官方技术参数表</td><td>2</td></tr>
-    <tr><td>选择是符合任务的和有根据的 （目标，方向，质量）</td><td>1</td></tr>
-    <tr><td>标题：高峰层测量，没有剪辑，分析</td><td>1</td></tr>
+    <tr><td>选择符合任务且有依据（连接方式、指向性、质量）</td><td>1</td></tr>
+    <tr><td>样本录音：已测峰值电平、无削波、有分析</td><td>1</td></tr>
     <tr><td>来源与格式规范</td><td>1</td></tr>
   </tbody></table></div>
 </section>
@@ -1054,13 +1054,13 @@ code{color:var(--accent)}
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>标准安装</b>连接一个新的标签框或组件后，请在设置 → 声音中选择退出和返回.</div>
-    <div><b>权限：</b>麦克风 不可见  隐私 → 麦克风</div>
-    <div><b>连接器</b>绿色的音，粉红色的麦克风，TRRS套装，XLR专业麦克风.</div>
-    <div><b>页面</b>语音高峰值≈−12...−6 dBFS; 0 dBFS是断，无法回收.</div>
-    <div><b>SNR</b>距离可以提高信号/噪声，没有增强.</div>
-    <div><b>余额宝</b>左向右测试和平衡是对立体声系统的第一次检查.</div>
-    <div><b>数字表示</b>≈ +6 dB × 2 的幅度;<sub>最多的</sub> = f 的值<sub>在</sub>/ 2; PCM = f<sub>在</sub> × 位 × 通道</div>
+    <div><b>默认设备</b>接上新音箱或耳麦后，在“设置 → 声音”中选择输出和输入。</div>
+    <div><b>权限</b>麦克风“看不到”时：隐私 → 麦克风。</div>
+    <div><b>接口</b>绿色为输出，粉色为麦克风，TRRS 为耳麦，XLR 为专业麦克风。</div>
+    <div><b>电平</b>语音峰值 ≈ −12…−6 dBFS；0 dBFS 即削波，无法挽回。</div>
+    <div><b>SNR</b>距离能改善信噪比，增益不能。</div>
+    <div><b>平衡</b>左右测试和平衡是立体声系统的第一项检查。</div>
+    <div><b>数字要点</b>幅度 ×2 ≈ +6 dB；f<sub>max</sub> = f<sub>s</sub>/2；PCM = f<sub>s</sub> × 位数 × 声道数。</div>
   </div>
 </section>
 <section class="final" id="natija">

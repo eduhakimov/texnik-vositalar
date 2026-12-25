@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "Connecting and Configuring Bluetooth and Wi-Fi Devices", "lead": "The headphones won't connect, and even when they do the sound is as dull as “on the phone”; and Wi-Fi slows down in the evening. Today in the Windows Bluetooth <b>pairing simulator</b> we will connect a mouse, a keyboard (PIN), a phone (number comparison) and headphones, reject a stranger's request, then analyse Wi-Fi with <b>netsh</b> and pick the best channel in crowded airwaves.", "duration": "2 academic hours (80 minutes)", "goals": ["Learn how to add, connect, disconnect and remove Bluetooth devices in Windows 10/11", "You can recognize and safely use the matching methods (Just Works, PIN entry, number comparison)", "Can you explain the difference between Bluetooth profiles (A2DP, HFP, HID, AVRCP) and stereo/hands-free in a headset?", "When connected to a Wi-Fi network, you can read its properties through Settings and netsh wlan commands", "You can evaluate the quality of a connection based on 2.4 and 5 GHz bands, channels, and signal levels.", "You'll be able to diagnose and fix major wireless failures"], "plan": ["Connecting and Configuring Bluetooth and Wi-Fi Devices"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "Connecting and Configuring Bluetooth and Wi-Fi Devices", "lead": "The headphones won't connect, and even when they do the sound is as dull as “on the phone”; and Wi-Fi slows down in the evening. Today in the Windows Bluetooth <b>pairing simulator</b> we will connect a mouse, a keyboard (PIN), a phone (number comparison) and headphones, reject a stranger's request, then analyse Wi-Fi with <b>netsh</b> and pick the best channel in crowded airwaves.", "duration": "2 academic hours (80 minutes)", "goals": ["know the ways to add, connect, disconnect and remove a Bluetooth device in Windows 10/11", "tell pairing methods apart (Just Works, PIN entry, number comparison) and use them safely", "explain Bluetooth profiles (A2DP, HFP, HID, AVRCP) and the difference between “Stereo / Hands-Free” on headphones", "connect to a Wi-Fi network and read its properties through Settings and netsh wlan commands", "assess connection quality by the 2.4 and 5 GHz bands, channels and signal level", "diagnose and fix the main faults of a wireless connection"], "plan": ["Connecting and Configuring Bluetooth and Wi-Fi Devices"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Learn how to add, connect, disconnect and remove Bluetooth devices in Windows 10/11</li><li>You can recognize and safely use the matching methods (Just Works, PIN entry, number comparison)</li><li>Can you explain the difference between Bluetooth profiles (A2DP, HFP, HID, AVRCP) and stereo/hands-free in a headset?</li><li>When connected to a Wi-Fi network, you can read its properties through Settings and netsh wlan commands</li><li>You can evaluate the quality of a connection based on 2.4 and 5 GHz bands, channels, and signal levels.</li><li>You'll be able to diagnose and fix major wireless failures</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Connecting and Configuring Bluetooth and Wi-Fi Devices</li></ol></div></div><div class="pyto"><p>If Bluetooth doesn't see the new device, it will be disabled 90% of the time <b>not in pairing mode</b>A normal power-on device and a paired-mode device are two different things. You usually have to hold the button down for a few seconds, then the light goes off quickly.</p></div></section>
-<div class="hook"><b class="q">Why does the music on a Bluetooth headset go as soft as the radio when you zoom in?</b><p>You're listening to music on your new wireless speaker -- it sounds great. You zoom in, the microphone goes on -- and all of a sudden everything is buzzing like a phone ringing. <b>the profile</b>The same thing happens with Wi-Fi: the signal is 100% near the router, but it's slow because there are 15 networks next to each other that have a single connection. <b>channel</b>And you're standing in a row.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>know the ways to add, connect, disconnect and remove a Bluetooth device in Windows 10/11</li><li>tell pairing methods apart (Just Works, PIN entry, number comparison) and use them safely</li><li>explain Bluetooth profiles (A2DP, HFP, HID, AVRCP) and the difference between “Stereo / Hands-Free” on headphones</li><li>connect to a Wi-Fi network and read its properties through Settings and netsh wlan commands</li><li>assess connection quality by the 2.4 and 5 GHz bands, channels and signal level</li><li>diagnose and fix the main faults of a wireless connection</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Connecting and Configuring Bluetooth and Wi-Fi Devices</li></ol></div></div><div class="pyto"><p>If a new device does not show up in Bluetooth, 90% of the time it is <b>not in pairing mode</b>: a device that is simply switched on and one in pairing mode are two different things. Usually you need to hold a button for a few seconds until the light starts blinking fast.</p></div></section>
+<div class="hook"><b class="q">Why does music on Bluetooth headphones turn muffled, “like a radio”, during Zoom?</b><p>You are listening to music on new wireless headphones: the sound is great. You join Zoom, the microphone turns on, and suddenly everything is as muffled as a telephone receiver. The headphones are not broken: Windows switched them to another <b>profile</b>, because two-way audio needs a different mode. Wi-Fi has similar “secrets”: next to the router the signal is 100% but the Internet is slow, because you are “jostling” on the same <b>channel</b> with 15 neighbouring networks.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -666,48 +666,48 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Work procedure" data-sub="Lab">
   <h2>About the lab work</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Gain skills in securely pairing, connecting and managing Bluetooth devices on Windows, connecting to Wi-Fi networks and determining their parameters (bandwidth, channel, signal, security), assessing the quality of wireless connections, and troubleshooting.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">Windows 10/11 laptop with Bluetooth and Wi-Fi adapter, Bluetooth devices (mouse, keyboard, earpiece or speaker), smartphone, Wi-Fi router or lab access point; Settings, Device dispatcher, command line<code>netsh wlan</code>), the matching and channel simulators on this page.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Develop the skills of safely pairing, connecting and managing Bluetooth devices in Windows, connecting to Wi-Fi networks and finding their parameters (band, channel, signal, security), assessing wireless connection quality and fixing faults.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">A Windows 10/11 laptop with Bluetooth and Wi-Fi adapters, Bluetooth devices (mouse, keyboard, headphones or speaker), a smartphone, a Wi-Fi router or lab access point; Settings, Device Manager, the command prompt (<code>netsh wlan</code>), the pairing and channel simulators on this page.</p></div>
   </div>
   <h3>Procedure</h3>
   <ol class="num-list">
-    <li>Locate the laptop's Bluetooth and Wi-Fi adapters in the Device Manager (model, driver version).</li>
-    <li>Complete seven missions in the mating simulator.</li>
-    <li>Sample task 1: Connect a real Bluetooth device (headset or mouse) and smartphone; compare Stereo and Hands-Free outputs on the headset.</li>
-    <li>Example Task 2: Connect to Wi-Fi, Setup and <code>netsh wlan show interfaces</code> Write the parameters through</li>
-    <li>Complete 3 rounds in the channel simulator; independent quests and Boss level.</li>
+    <li>Identify the laptop’s Bluetooth and Wi-Fi adapters in Device Manager (model, driver version).</li>
+    <li>Complete 7 missions in the pairing simulator.</li>
+    <li>Worked task 1: connect a real Bluetooth device (headphones or mouse) and a smartphone; compare the Stereo and Hands-Free outputs of the headphones.</li>
+    <li>Worked task 2: connect to Wi-Fi and record the parameters through Settings and <code>netsh wlan show interfaces</code>.</li>
+    <li>Complete 3 rounds in the channel simulator; then the independent tasks and the Boss level.</li>
     <li>Submit the report to the lesson post on Discord.</li>
   </ol>
   <h3>Report format</h3>
   <ul class="checklist">
-    <li data-pts="1">Title, purpose and data of Bluetooth and Wi-Fi adapters</li>
-    <li data-pts="1">List of paired devices (screenshot), supported pairing mode</li>
-    <li data-pts="1">Navigator: Monitoring the difference between Stereo and Hands-Free</li>
-    <li data-pts="1">netsh wlan show the result and explanation of interfaces (SSID, range, channel, signal, speed, security)</li>
-    <li data-pts="1">Results and conclusions of the channel selection rounds</li>
+    <li data-pts="1">Title page, aim of the work, information about the Bluetooth and Wi-Fi adapters</li>
+    <li data-pts="1">List of paired devices (screenshot), pairing method used</li>
+    <li data-pts="1">Headphones: observations on the difference between Stereo and Hands-Free modes</li>
+    <li data-pts="1">netsh wlan show interfaces result with explanation (SSID, band, channel, signal, speed, security)</li>
+    <li data-pts="1">Results of the channel selection rounds and conclusion</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 14.1: Bluetooth and Wi-Fi in short</div>
+  <div class="table-wrap"><div class="cap">Table 14.1. Bluetooth and Wi-Fi in brief</div>
   <table><thead><tr><th></th><th>Bluetooth</th><th>Wi-Fi</th></tr></thead><tbody>
-    <tr><td>Purpose</td><td>Personal devices (periphery, audio and sensors)</td><td>Local network and internet connection</td></tr>
-    <tr><td>Range</td><td>2.4 GHz</td><td>2,4 GHz, 5 GHz and 6 GHz in the new generation</td></tr>
-    <tr><td>Working distance</td><td>Usually within a room (about 10 m), depending on class/version</td><td>Within the apartment or floor, walls reduce</td></tr>
-    <tr><td>Connection</td><td>Pairing (key exchange)</td><td>SSID + password (WPA2 or WPA3)</td></tr>
-    <tr><td>Anti-interference is</td><td>Frequency hopping (changes channel many times per second)</td><td>Select a channel, change the band</td></tr>
+    <tr><td>Purpose</td><td>Personal devices (peripherals, audio, sensors)</td><td>Connecting to a local network and the Internet</td></tr>
+    <tr><td>Range</td><td>2.4 GHz</td><td>2.4 GHz, 5 GHz, 6 GHz in newer generations</td></tr>
+    <tr><td>Working range</td><td>Usually within a room (about 10 m), depending on class/version</td><td>Within a flat or floor; walls reduce it</td></tr>
+    <tr><td>Connection</td><td>Pairing (key exchange)</td><td>SSID + password (WPA2/WPA3)</td></tr>
+    <tr><td>Against interference</td><td>Frequency hopping (changes channel many times a second)</td><td>Choosing the channel, changing the band</td></tr>
     <tr><td>In Windows</td><td>Settings → Bluetooth and devices</td><td>Settings → Network and Internet → Wi-Fi</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">Table 14.2 Wi-Fi generations are</div>
-  <table><thead><tr><th>Generation</th><th>Standard</th><th>Ranges</th></tr></thead><tbody>
-    <tr><td>Wi-Fi 4</td><td>802.11n is</td><td>2.4 and 5 GHz</td></tr>
-    <tr><td>Wi-Fi 5 is</td><td>This is 802.11ac</td><td>5 GHz</td></tr>
-    <tr><td>Wi-Fi is 6 / 6E</td><td>802.11ax is</td><td>2.4 and 5 GHz / additional 6 GHz</td></tr>
-    <tr><td>The Wi-Fi 7</td><td>802.11be is</td><td>2,4, 5 and 6 GHz</td></tr>
+  <div class="table-wrap"><div class="cap">Table 14.2. Wi-Fi generations</div>
+  <table><thead><tr><th>Generation</th><th>Standard</th><th>Frequency bands</th></tr></thead><tbody>
+    <tr><td>Wi-Fi 4</td><td>802.11n</td><td>2.4 and 5 GHz</td></tr>
+    <tr><td>Wi-Fi 5</td><td>802.11ac</td><td>5 GHz</td></tr>
+    <tr><td>Wi-Fi 6 / 6E</td><td>802.11ax</td><td>2.4 and 5 GHz / additionally 6 GHz</td></tr>
+    <tr><td>Wi-Fi 7</td><td>802.11be</td><td>2.4, 5 and 6 GHz</td></tr>
   </tbody></table></div>
   <figure class="fig">
-    <svg viewBox="0 0 680 170" role="img" aria-label="113 channels in the 2.4 GHz band: Channels 1, 6 and 11 do not overlap">
+    <svg viewBox="0 0 680 170" role="img" aria-label="Channels 1–13 in the 2.4 GHz band: channels 1, 6 and 11 do not overlap">
       <g font-family="JetBrains Mono, monospace" font-size="11">
         <path d="M30 140 H650" stroke="#94A3B8"/>
         <g fill="none" stroke-width="2.5">
@@ -720,12 +720,12 @@ code{color:var(--accent)}
           <text x="110" y="158">1</text><text x="140" y="158">2</text><text x="170" y="158">3</text><text x="200" y="158">4</text><text x="230" y="158">5</text><text x="260" y="158">6</text><text x="290" y="158">7</text><text x="320" y="158">8</text><text x="350" y="158">9</text><text x="380" y="158">10</text><text x="410" y="158">11</text><text x="440" y="158">12</text><text x="470" y="158">13</text>
         </g>
         <text x="110" y="50" text-anchor="middle" fill="#34D399">1</text><text x="260" y="50" text-anchor="middle" fill="#60A5FA">6</text><text x="410" y="50" text-anchor="middle" fill="#FB923C">11</text>
-        <text x="170" y="85" text-anchor="middle" fill="#94A3B8">3 Goes to 1 and 6</text>
-        <text x="560" y="70" fill="#94A3B8">a channel spacing of 5 MHz,</text>
-        <text x="560" y="86" fill="#94A3B8">bandwidth ≈ 20 MHz</text>
+        <text x="170" y="85" text-anchor="middle" fill="#94A3B8">3 “touches” both 1 and 6</text>
+        <text x="560" y="70" fill="#94A3B8">channel spacing 5 MHz,</text>
+        <text x="560" y="86" fill="#94A3B8">width ≈ 20 MHz</text>
       </g>
     </svg>
-    <figcaption><b>Figure 14.1 is shown below.</b> 2.4 GHz band: channels center at 5 MHz, and the width is about 20 MHz so that adjacent channels overlap.</figcaption>
+    <figcaption><b>Figure 14.1.</b> The 2.4 GHz band: channel centres are 5 MHz apart while the width is about 20 MHz, so neighbouring channels overlap. That is why channels 1, 6 and 11 are recommended in practice.</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"When a Bluetooth device is on, it automatically goes into pairing mode.","a":false,"e":"Many devices switch to the pairing mode separately (by pressing and holding a button)."},
@@ -735,22 +735,22 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Bluetooth and Wifi" data-sub="Topic 14.1">
+<section class="sec" data-toc="Bluetooth and Wi-Fi" data-sub="Topic 14.1">
   <h2>Connecting and Configuring Bluetooth and Wi-Fi Devices</h2>
-  <p class="lead-p">Bluetooth first: <b>turn on → pairing mode → add → verify → profile</b>. Then Wi-Fi: <b>connection → read parameters → channel and band evaluation</b>.</p>
+  <p class="lead-p">First Bluetooth: <b>turn on → pairing mode → add → confirm → profile</b>. Then Wi-Fi: <b>connect → read the parameters → assess the channel and band</b>.</p>
 
-  <h3>Example task 1 . Connecting a Bluetooth device (Windows 11 / 10)</h3>
+  <h3>Worked task 1. Connecting a Bluetooth device (Windows 11 / 10)</h3>
   <ol class="steps">
-    <li><div class="st-title">Turn on Bluetooth</div><p><kbd>Win</kbd>+<kbd>A</kbd> (quick settings) → Bluetooth button, or <b>Settings → Bluetooth and devices</b> (Bluetooth is &amp; Windows 10: Settings → Devices → Bluetooth is not installed &amp; other devices.</p></li>
-    <li><div class="st-title">Switch the device to pairing mode</div><p>Press and hold the button according to the manual (usually 37 seconds) The light will start flashing rapidly. If you have connected your caller to another phone, first disconnect from there.</p></li>
-    <li><div class="st-title">Add a device</div><p><b>Add a device</b> (Add device) → <b>The Bluetooth</b>Select a device from the list. If it doesn't appear: Use Bluetooth devices discovery in Windows 11 <b>Extended</b> Go to Advanced or zoom in on the device.</p></li>
-    <li><div class="st-title">Confirm</div><p>For keyboard Enter the PIN code on screen by picking it up on your keyboard; for phone Connect/Pair if both 6-digit numbers on the screen match; mouse and mouse stick are usually unverified (Just Works).</p></li>
-    <li><div class="st-title">Profiles of users</div><p>The list of connected speaker audio devices usually shows two types: <b>The Stereo</b> (A2DP music, high quality, without microphone) and <b>Hands- Free</b> (HFP with microphone, lower quality). Select Music Settings → System → Sound → Stereo on output. When the microphone is turned on, the system switches to Hands-Free which is a natural limitation of classic Bluetooth (in newer LE Audio devices this difference decreases).</p></li>
-    <li><div class="st-title">Manage it</div><p>Next to the device <b>…</b> menu: Disconnect or <b>Delete the device</b> (Remove device) Forgetting about the pairing. Removing and re-pairing a problematic device is one of the most effective ways to heal. File sharing: <kbd>Win</kbd>+<kbd>R</kbd> → <code>fsquirt</code> (Bluetooth file transfer wizard) This is the</p></li>
+    <li><div class="st-title">Turn on Bluetooth</div><p><kbd>Win</kbd>+<kbd>A</kbd> (Quick settings) → the Bluetooth button, or <b>Settings → Bluetooth and devices</b> (Bluetooth &amp; devices) → Bluetooth: On. Windows 10: Settings → Devices → Bluetooth &amp; other devices.</p></li>
+    <li><div class="st-title">Put the device into pairing mode</div><p>Following the manual, press and hold the button (often for 3–7 s) until the light starts blinking rapidly. If the headset is already connected to another phone, disconnect it there first.</p></li>
+    <li><div class="st-title">Add the device</div><p><b>Add device</b> (Add device) → <b>Bluetooth</b>. Select the device from the list. If it does not appear: in Windows 11, set “Bluetooth devices discovery” (Bluetooth devices discovery) to <b>Advanced</b> (Advanced) or move the device closer.</p></li>
+    <li><div class="st-title">Confirm</div><p>For a keyboard, type the PIN shown on the screen and press Enter; for a phone, if the 6-digit numbers on both screens match, choose “Connect/Pair”; mice and headsets usually need no confirmation (Just Works).</p></li>
+    <li><div class="st-title">Headset profiles</div><p>A connected headset often appears twice in the list of sound devices: <b>Stereo</b> (A2DP: music, high quality, no microphone) and <b>Hands-Free</b> (HFP: with microphone, lower quality). For music, choose the stereo option under Settings → System → Sound → Output. When the microphone is switched on, the system moves to Hands-Free. This is a natural limitation of classic Bluetooth (the difference is smaller on newer LE Audio devices).</p></li>
+    <li><div class="st-title">Management</div><p>The <b>…</b> menu next to the device: Disconnect (Disconnect) or <b>Remove device</b> (Remove device), which forgets the pairing completely. Removing a troublesome device and pairing it again is one of the most effective “cures”. File transfer: <kbd>Win</kbd>+<kbd>R</kbd> → <code>fsquirt</code> (the Bluetooth File Transfer wizard).</p></li>
   </ol>
 
   <h3>:ik-oyin: Simulator: Bluetooth pairing</h3>
-  <p>On the left Windows 11 settings, on the right Desktop devices. <b>press and hold</b> (3 seconds) Missions are executed in any order, with the result being automatically determined.</p>
+  <p>On the left are the Windows 11 settings, on the right are the devices “on the desk”. To enter pairing mode, <b>press and hold</b> the device button (3 seconds). The missions can be done in any order, and the result is marked automatically.</p>
   <div class="widget" id="a14-bt">
     <style>
       #a14-bt .a14-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
@@ -783,12 +783,12 @@ code{color:var(--accent)}
       #a14-bt .a14-ms div.ok{border-color:var(--ok)} #a14-bt .a14-ms div.bad{border-color:var(--bad)}
       #a14-bt .a14-out{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.84rem}
     </style>
-    <div class="w-head"><span class="w-badge">Simulated</span><span class="w-title">Bluetooth and devices</span><span class="w-score"></span></div>
+    <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">Bluetooth and devices</span><span class="w-score"></span></div>
     <div class="a14-g">
       <div class="a14-win">
         <h5>Settings › Bluetooth and devices</h5>
-        <div class="a14-tg"><span>Bluetooth</span><button type="button" class="a14-sw" aria-label="Turn on the Bluetooth"></button></div>
-        <div class="a14-tg"><span>Other devices</span><button type="button" class="btn sm a14-add">+ Add a device</button></div>
+        <div class="a14-tg"><span>Bluetooth</span><button type="button" class="a14-sw" aria-label="Turn on Bluetooth"></button></div>
+        <div class="a14-tg"><span>Devices</span><button type="button" class="btn sm a14-add">+ Add device</button></div>
         <div class="a14-dl"></div>
         <div class="a14-out">Sound output: <select class="inp a14-so" style="padding:4px 6px;font-size:.82rem"><option value="spk">Laptop speakers</option></select></div>
         <div class="a14-mod"></div>
@@ -858,15 +858,15 @@ code{color:var(--accent)}
     reset(); audio();
   })();
   </script>
-  <div class="callout warn"><span class="ct">Security: reject the unexpected request</span><p>Pairing requests that come in when you're not using anything, mismatched numbers, files from unknown devices in a public place -- all of these will be rejected.</p></div>
+  <div class="callout warn"><span class="ct">Security: reject any unexpected request</span><p>A pairing request that appears while you are not connecting anything, numbers that do not match, files from unknown devices in a public place: reject them all. Turning Bluetooth off when you are not using it is also a good habit.</p></div>
 
-  <h3>Example task 2 Wi-Fi: read connection and settings</h3>
+  <h3>Worked task 2. Wi-Fi: connecting and reading the parameters</h3>
   <ol class="steps">
-    <li><div class="st-title">Connect</div><p>A network icon in the taskbar or <kbd>Win</kbd>+<kbd>A</kbd> The Wi-Fi network is the one you want to use. <b>Settings → Network and Internet → Wi-Fi</b>.</p></li>
-    <li><div class="st-title">Properties</div><p>Connected network on the Wi-Fi page → <b>... features</b> or <b>Equipment specifications</b> (Hardware properties): SSID, protocol (such as Wi-Fi 6 (802.11ax)), type of security, and the name of the network. <b>network range</b>, <b>channel</b>, connection speed, IPv4 address.</p></li>
-    <li><div class="st-title">netsh</div><p>Run the following commands from the command line and move the result to a report.</p></li>
+    <li><div class="st-title">Connect</div><p>The network icon on the taskbar or <kbd>Win</kbd>+<kbd>A</kbd> → Wi-Fi → choose the network → password. Windows 11: <b>Settings → Network and internet → Wi-Fi</b>.</p></li>
+    <li><div class="st-title">Properties</div><p>On the Wi-Fi page, the connected network → <b>… properties</b> or <b>Hardware properties</b> (Hardware properties): SSID, protocol (for example, Wi-Fi 6 (802.11ax)), security type, <b>network band</b>, <b>channel</b>, link speed, IPv4 address.</p></li>
+    <li><div class="st-title">netsh</div><p>Run the following commands at the command prompt and copy the output into your report.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>The Command Prompt</span></div><pre>C:\&gt; netsh wlan show interfaces
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Command Prompt</span></div><pre>C:\&gt; netsh wlan show interfaces
 
     Name                   : Wi-Fi
     Description            : Intel(R) Wi-Fi 6 AX201 160MHz
@@ -886,10 +886,10 @@ code{color:var(--accent)}
 C:\&gt; netsh wlan show networks mode=bssid     &lt;- atrofdagi tarmoqlar, kanallar, signal
 C:\&gt; netsh wlan show profiles                &lt;- saqlangan tarmoqlar
 C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan standartlar</pre></div>
-  <div class="callout info"><span class="ct">Percent and dBm</span><p>Windows displays the signal as a percentage. <b>percent ≈ 2 × (dBm + 100)</b>, which is 86% ≈ −57 dBm, 50% ≈ −75 dBm. A signal of about −67 dBm (≈ 66%) or stronger is recommended for video calls.</p></div>
+  <div class="callout info"><span class="ct">Percent and dBm</span><p>Windows shows the signal as a percentage. Approximate relationship: <b>percent ≈ 2 × (dBm + 100)</b>, that is, 86% ≈ −57 dBm and 50% ≈ −75 dBm. For a video call, a signal of about −67 dBm (≈ 66%) or stronger is recommended.</p></div>
 
-  <h3>:ik-wifi: Simulator: selecting the channel (3 rounds)</h3>
-  <p>You're configuring a router in the department. You can see adjacent networks on the spectrum (the stronger the signal, the higher tepa). In each round, select the channel with the least interference for your router. The model is simplified: partial overlap is considered worse than sharing one channel as in practice.</p>
+  <h3>:ik-wifi: Simulator: choosing a channel (3 rounds)</h3>
+  <p>You are setting up the department router. The spectrum shows the neighbouring networks (the stronger the signal, the taller the “hill”). In each round, choose the channel with the least interference for your router. The model is simplified: partial overlap counts as even worse than sharing one channel, just as in practice.</p>
   <div class="widget" id="a14-ch">
     <style>
       #a14-ch svg{width:100%;height:auto;display:block;background:var(--bg-2);border-radius:12px}
@@ -899,12 +899,12 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
       #a14-ch .a14-pick button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.2)}
       #a14-ch .a14-sc{font:600 .84rem var(--f-mono);color:var(--text-2)}
     </style>
-    <div class="w-head"><span class="w-badge">Simulated</span><span class="w-title">2.4 GHz spectrum: the best channel</span><span class="w-score"></span></div>
-    <div class="seg a14-rd"><button type="button" class="on" data-r="0">1st round</button><button type="button" data-r="1">2nd round</button><button type="button" data-r="2">3rd round</button></div>
+    <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">2.4 GHz spectrum: the best channel</span><span class="w-score"></span></div>
+    <div class="seg a14-rd"><button type="button" class="on" data-r="0">Round 1</button><button type="button" data-r="1">Round 2</button><button type="button" data-r="2">Round 3</button></div>
     <div class="a14-ctx"></div>
-    <svg viewBox="0 0 640 220" aria-label="The Wi-Fi spectrum"><g class="a14-sp"></g></svg>
+    <svg viewBox="0 0 640 220" aria-label="Wi-Fi spectrum"><g class="a14-sp"></g></svg>
     <div class="a14-pick"></div>
-    <div class="a14-sc">The critical index is:</div>
+    <div class="a14-sc">Interference level: —</div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a14-chk" type="button">:ik-tekshir: Check the round</button><span class="a14-res" style="font-weight:600"></span></div>
   </div>
   <script>
@@ -940,15 +940,15 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   </script>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Bluetooth: start → pairing mode (press and hold) → connect device → confirm.</li>
-    <li>Search for keyboard PIN; compare phone number ; if not matched, reject.</li>
-    <li>Audio: Stereo (A2DP) music; Hands-Free (HFP) with microphone, low quality.</li>
-    <li><code>netsh wlan show interfaces</code> SSID, bandwidth, channel, signal, speed and security.</li>
-    <li>2.4 GHz: 1/6/11; if the band is 5 GHz.</li>
+    <li>Bluetooth: turn on → pairing mode (press and hold the button) → Add device → confirm.</li>
+    <li>Keyboard: type the PIN; phone: compare the numbers; if they do not match, cancel.</li>
+    <li>Headset: Stereo (A2DP) is for music; Hands-Free (HFP) has a microphone but lower quality.</li>
+    <li><code>netsh wlan show interfaces</code>: SSID, band, channel, signal, speed, security.</li>
+    <li>2.4 GHz: 1/6/11; if it is crowded, use 5 GHz.</li>
   </ol></div>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Test on real devices"><script type="application/json">
+  <div class="w-trials" data-title="Try it on real devices"><script type="application/json">
   [{"t":"Speaker and microphone","task":"<p>Play music on your Bluetooth headset, then start recording from the headset microphone in Windows Voice Recorder app.</p>","predict":{"q":"How does the quality of music change?","o":["The neck is like a phone.","Yaxshilanadi","O‘zgarmaydi","Music will turn off permanently and won ' t return"],"a":0},"result":"Often the quality drops dramatically.","why":"When a microphone is needed, the classic Bluetooth headset switches to an HFP profile: two-way but narrow frequency range audio.","more":"Pause the recording and select Stereo output again. Try using a separate microphone (laptop or USB) and speaker's combination of Stereo output for better sound in video calls."},
    {"t":"Distance and Wall","task":"<p><code>netsh wlan show interfaces</code> Write the value of Signal on the side of the router, then behind two walls.</p>","predict":{"q":"How does the signal change at 5 GHz?","o":["Decreases more strongly than 2.4 GHz","Umuman o‘zgarmaydi","Ko‘tariladi","Only the velocity changes, not the signal."],"a":0},"result":"Through the walls, the 5 GHz signal is significantly slowed down, and so are connection speeds.","why":"High-frequency radio waves dissipate more easily in obstacles.","more":"Connect to a 2.4 GHz network in the same location and compare."},
    {"t":"Qo‘shni tarmoqlar","task":"<p><code>netsh wlan show networks mode=bssid</code> ni ishga tushiring va har bir tarmoqning kanalini yozing.</p>","predict":{"q":"What channels do you expect to see the most at 2.4 GHz?","o":["1, 6 va 11","Faqat 13","Faqat 3 va 8","Hammasi teng"],"a":0},"result":"The most frequently seen clusters are around 1, 6, 11 (which routers automatically pick from).","why":"These three channels don't overlap the recommended plan.","more":"Compare this result to the rounds in a channel simulator."},
@@ -958,9 +958,9 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">Both simulators Task 1 and 2. The following is the sequence, easy → hard.</p>
+  <p class="lead-p">The two simulators are tasks 1 and 2. The following tasks continue from them, from easy to hard.</p>
 
-  <div class="w-match" data-title="3 . Bluetooth profile → task of the user" data-desc="Match the profile to the task it performs."><script type="application/json">
+  <div class="w-match" data-title="3. Bluetooth profile → purpose" data-desc="Match each profile with the task it performs."><script type="application/json">
   [["A2DP","High quality stereo music streaming"],
    ["HFP / HSP","Speaking with a microphone (set)"],
    ["HID","Keyboard, mouse and gamepad"],
@@ -969,29 +969,29 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
    ["BLE","Low-power sensors and smart watches"]]
   </script></div>
 
-  <div class="w-quiz" data-title="4. read the net result" data-desc="Four questions on the netsh wlan show interfaces result above."><script type="application/json">
+  <div class="w-quiz" data-title="4. Read the netsh output" data-desc="4 questions about the netsh wlan show interfaces output above."><script type="application/json">
   [{"q":"What bandwidth and channel does the laptop use?","o":["5 GHz, 36-kanal","2,4 GHz, 6-kanal","6 GHz, 1-kanal","Aniqlab bo‘lmaydi"],"a":0,"e":"The band is 5 GHz, channel 36."},
    {"q":"What generation of Wi-Fi are you using?","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
    {"q":"The signal is 86% -- how many dBm?","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
    {"q":"How is network security?","o":["WPA2-Personal and CCMP (AES) encryption","Ochiq tarmoq","WEP","Shifrlash yo‘q"],"a":0,"e":"Authentication: WPA2-Personal, Cipher: CCMP."}]
   </script></div>
 
-  <div class="w-order" data-title="5 . The router is not connecting" data-desc="Follow the steps for troubleshooting Bluetooth headset problems from simple to complex."><script type="application/json">
+  <div class="w-order" data-title="5. The headset won’t connect" data-desc="Put the steps for troubleshooting a Bluetooth headset in order from the simplest to the most complex."><script type="application/json">
   ["Check the charge and ignition of the washing machine","Verify that Bluetooth is enabled on the computer","Disconnect the speaker from another (telephone) connection","Switching the washer to pairing mode (press and hold)","Remove and re-add old pairs on the computer","Update the Bluetooth adapter driver in the device manager"]
   </script></div>
 
-  <h3>6 . On a real computer</h3>
+  <h3>6. On a real computer</h3>
   <ul class="checklist">
-    <li>I entered the Bluetooth and Wi-Fi adapter model and driver version in the device manager</li>
-    <li>I paired, disconnected and reconnected a Bluetooth device.</li>
-    <li>I compared Naushnik ' s Stereo and Hands-Free performances</li>
-    <li>I sent a file from my phone to the computer via fsquirt</li>
-    <li>I found the range and channel from Wi-Fi device specifications</li>
-    <li>I saved the results of netsh wlan show interfaces and show networks mode=bssid</li>
-    <li>Comparing the signal percentage near and far from the router</li>
+    <li>I wrote down the model and driver version of the Bluetooth and Wi-Fi adapters from Device Manager</li>
+    <li>I paired a Bluetooth device, disconnected it and connected it again</li>
+    <li>I compared the headset’s Stereo and Hands-Free outputs</li>
+    <li>I sent a file from a phone to the computer via fsquirt</li>
+    <li>I found the band and channel in the Wi-Fi hardware properties</li>
+    <li>I saved the output of netsh wlan show interfaces and show networks mode=bssid</li>
+    <li>I compared the signal percentage next to the router and far from it</li>
   </ul>
 
-  <div class="w-tf" data-title="7 . Security" data-desc="I have five ideas."><script type="application/json">
+  <div class="w-tf" data-title="7. Security" data-desc="5 statements."><script type="application/json">
   [{"s":"Avoid accessing internet banking and personal cabinets on public Wi-Fi, or use a VPN.","a":true,"e":"On an open network, traffic is transmitted over the radio unencrypted."},
    {"s":"It's safer to have Bluetooth always hidden and visible.","a":false,"e":"Kerak bo‘lmaganda o‘chiring; ko‘rinadiganlik faqat juftlash paytida kerak."},
    {"s":"A home router should use WPA2 or WPA3 and a complex password.","a":true,"e":"An open or outdated WEP network is an open door for neighbors and strangers."},
@@ -1003,21 +1003,21 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>The device is not in pairing mode</td><td>Doesn ' t appear in the list</td><td>Press and hold the button, swipe away</td></tr>
-    <tr><td>The speaker is connected to another phone</td><td>Cannot connect to PC</td><td>Disconnect from the phone first</td></tr>
-    <tr><td>Hands-free access for music</td><td>Boogeyman with mono sound</td><td>Select the Stereo (A2DP) output</td></tr>
-    <tr><td>Accept unexpected pairing request</td><td>Log in to a foreign device</td><td>Reject</td></tr>
-    <tr><td>Stay in the 2.4 GHz band</td><td>Slow down, breaks in the night</td><td>1/6/11 or 5 GHz</td></tr>
-    <tr><td>Router inside the cabinet or under the floor</td><td>Signal is weak</td><td>Open, high, central location</td></tr>
-    <tr><td>Work with confidential information on an open network</td><td>Data may be public</td><td>WPA2/WPA3 network or VPN</td></tr>
+    <tr><td>The device is not in pairing mode</td><td>It does not appear in the list</td><td>Press and hold the button, rapid blinking</td></tr>
+    <tr><td>The headset is connected to another phone</td><td>Cannot connect to the computer</td><td>Disconnect it from the phone first</td></tr>
+    <tr><td>Hands-Free output for music</td><td>Muffled mono sound</td><td>Choose the Stereo (A2DP) output</td></tr>
+    <tr><td>Accepting an unexpected pairing request</td><td>Access for a stranger’s device</td><td>Reject</td></tr>
+    <tr><td>Staying on a crowded 2.4 GHz band</td><td>Slowness and dropouts in the evening</td><td>1/6/11 or 5 GHz</td></tr>
+    <tr><td>Router inside a cabinet or under the floor</td><td>Weak signal</td><td>An open, high, central spot</td></tr>
+    <tr><td>Handling confidential data on an open network</td><td>The data may be exposed</td><td>A WPA2/WPA3 network or a VPN</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: Wi-Fi diagnostics in the department</h3>
-    <p>The department came in with five complaints, each of which was about the same as the other. <code>netsh</code> or <code>ipconfig</code> Here's the most likely cause. <span class="xp">+ 50 of XP</span></p>
+    <h3>Boss level: diagnosing the department Wi-Fi</h3>
+    <p>The department staff have come with five complaints. Each one includes a fragment of <code>netsh</code> or <code>ipconfig</code> output. Choose the most likely cause. <span class="xp">+50 XP</span></p>
     <div id="a14-boss">
       <style>
         #a14-boss .a14-c{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
@@ -1067,20 +1067,20 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>How to connect a Bluetooth device in Windows 11?</summary><p>Settings → Bluetooth and devices → Turn on Bluetooth → Connect device → Bluetooth → Select a device in pairing mode → Verify PIN or number if needed.</p></details>
-    <details class="qa"><summary>What's the difference between pairing and connecting?</summary><p>Pairing one-time authentication and key exchange; connection a connection established between paired devices each time.</p></details>
-    <details class="qa"><summary>List the pairing methods and tell me on which devices they are used.</summary><p>Just Works (mouse, mouse), Passkey Entry (keyboard), Numeric Comparison (phone, computer), Out of Band (such as through NFC).</p></details>
-    <details class="qa"><summary>Why does the sound quality go down when you turn on a Bluetooth headset?</summary><p>Classical Bluetooth uses an HFP profile for two-way audio, which uses a narrower frequency and lower quality codec than A2DP.</p></details>
-    <details class="qa"><summary>What are the advantages and disadvantages of 2.4 GHz and 5 GHz?</summary><p>2.4 GHz is faster, has more channels and less interference, but the distance is shorter.</p></details>
-    <details class="qa"><summary>What information does netsh wlan show interfaces provide?</summary><p>State, SSID, BSSID, radio type (standard), authentication and encryption, bandwidth and channel, rate of reception/transmission, percentage of the signal, profile.</p></details>
-    <details class="qa"><summary>If your Wi-Fi is slow, what do you check?</summary><p>Signal level and distance, channel bandwidth (show networks mode=bssid), range (move to 5 GHz), router location, IP address (DHCP), adapter driver.</p></details>
-    <details class="qa"><summary>What are the safety precautions for wireless connections?</summary><p>Rejecting unexpected pairing requests, turning off Bluetooth when you don't need it, WPA2/WPA3 and strong passwords, VPN or mobile internet on an open network, forgetting unnecessary network profiles.</p></details>
+    <details class="qa"><summary>How do you add a Bluetooth device in Windows 11?</summary><p>Settings → Bluetooth and devices → turn on Bluetooth → Add device → Bluetooth → select the device in pairing mode → confirm the PIN or number if required.</p></details>
+    <details class="qa"><summary>What is the difference between pairing and connecting?</summary><p>Pairing is a one-time introduction and exchange of keys; a connection is the link set up each time between paired devices.</p></details>
+    <details class="qa"><summary>List the pairing methods and say which devices use them.</summary><p>Just Works (mouse, headset), Passkey Entry (keyboard), Numeric Comparison (phone, computer), Out of Band (for example, via NFC).</p></details>
+    <details class="qa"><summary>Why does the sound quality drop when the microphone is turned on in a Bluetooth headset?</summary><p>Classic Bluetooth uses the HFP profile for two-way audio; compared with A2DP, it uses a narrower frequency range and a lower-quality codec.</p></details>
+    <details class="qa"><summary>What are the advantages and disadvantages of the 2.4 and 5 GHz bands?</summary><p>2.4 GHz has a longer range and passes through obstacles better, but it is crowded and has few channels; 5 GHz is faster, has many channels and less interference, but a shorter range.</p></details>
+    <details class="qa"><summary>What information does netsh wlan show interfaces give?</summary><p>State, SSID, BSSID, radio type (standard), authentication and encryption, band and channel, receive/transmit rate, signal percentage, profile.</p></details>
+    <details class="qa"><summary>What would you check if Wi-Fi is slow?</summary><p>Signal level and distance, channel congestion (show networks mode=bssid), band (switch to 5 GHz), router placement, IP address (DHCP), adapter driver.</p></details>
+    <details class="qa"><summary>What security rules are followed for wireless connections?</summary><p>Reject unexpected pairing requests, turn Bluetooth off when it is not needed, use WPA2/WPA3 and a strong password, use a VPN or mobile internet on open networks, forget unneeded network profiles.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Working principle and practical application of Wi-Fi and Bluetooth technologies</b> Set up a wireless plan for your location or task: which devices will connect via Bluetooth, which through Wi-Fi, bandwidth and channel plans, security settings. <code>netsh wlan show networks mode=bssid</code> You can also use the Internet to study your surrounding networks and base your channel selection on that.</p>
+  <p>Independent work topic from the course syllabus: <b>“Operating principles and practical use of Wi-Fi and Bluetooth technologies”</b> (4 hours). Draw up a wireless connection plan for the place or task in your variant: which devices connect via Bluetooth and which via Wi-Fi, a band and channel plan, security settings. In at least one place, study the surrounding networks with <code>netsh wlan show networks mode=bssid</code> and justify your choice of channel.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["The student housing attic: 20 rooms, lots of adjoining networks.",
    "Department office: 8 staff, a network printer and Bluetooth connectivity.",
@@ -1097,9 +1097,9 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Table of devices and types of connections (Bluetooth/Wi-Fi, profile/range)</td><td>2</td></tr>
-    <tr><td>Channel and band plan based on net results</td><td>1</td></tr>
-    <tr><td>Security settings (WPA2/WPA3, guest network, Bluetooth policies)</td><td>1</td></tr>
+    <tr><td>Table of devices and connection types (Bluetooth/Wi-Fi, profile/band)</td><td>2</td></tr>
+    <tr><td>Channel and band plan justified by netsh results</td><td>1</td></tr>
+    <tr><td>Security settings (WPA2/WPA3, guest network, Bluetooth rules)</td><td>1</td></tr>
     <tr><td>Sources and formatting</td><td>1</td></tr>
   </tbody></table></div>
 </section>
@@ -1107,13 +1107,13 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Pairing mode</b>Ready for mating: press and hold the button to quickly dim the light.</div>
-    <div><b>Authentication methods</b>Keyboard PIN; phone number match; if not matched void.</div>
-    <div><b>The Profiles</b>A2DP is music, HFP is talking, HID is keyboard and mouse.</div>
-    <div><b>Remove and Repair</b>A quick fix for many Bluetooth problems.</div>
-    <div><b>netsh wlan</b>show interfaces current connection; show networks mode=bssid surrounding air.</div>
-    <div><b>Channel and band</b>2.4 GHz: 1/6/11; if the band is 5 GHz.</div>
-    <div><b>Security and Safety</b>Unexpected request rejected; open network VPN; router WPA2/WPA3</div>
+    <div><b>Pairing mode</b>Switched on ≠ ready to pair: press and hold the button until the light blinks rapidly.</div>
+    <div><b>Confirmation methods</b>Keyboard: PIN; phone: compare the numbers; if they do not match, cancel.</div>
+    <div><b>Profiles</b>A2DP: music, HFP: talking, HID: keyboard and mouse.</div>
+    <div><b>Remove and pair again</b>A quick cure for many Bluetooth problems.</div>
+    <div><b>netsh wlan</b>show interfaces: the current connection; show networks mode=bssid: the surrounding airwaves.</div>
+    <div><b>Channel and band</b>2.4 GHz: 1/6/11; if it is crowded, use 5 GHz.</div>
+    <div><b>Security</b>Unexpected request: reject; open network: VPN; router: WPA2/WPA3.</div>
   </div>
 </section>
 <section class="final" id="natija">

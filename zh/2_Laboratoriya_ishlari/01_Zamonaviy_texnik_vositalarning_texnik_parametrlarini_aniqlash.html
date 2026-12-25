@@ -642,7 +642,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">01</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>解释什么是技术参数和计量单位，以及它们如何影响设备的性能</li><li>按准确路径在 Windows 10/11 中找到处理器、RAM、硬盘、显示屏和电池的参数</li><li>从商店商品页或包装盒里的规格中挑出所需数字，填写设备规格书</li><li>在 GB 与 GiB、mAh 与 Wh、英寸与厘米、像素与 PPI 之间进行换算</li><li>根据电池报告计算损耗程度，评估设备状态</li><li>识别广告中错误或具有误导性的参数</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>确定现代技术设备的技术参数</li></ol></div></div><div class="pyto"><p>实验室规则：<b>每个数字都要有单位</b>。“16”说明不了任何问题；“16 GB RAM”、“16 个核心”或“16 ms”则是完全不同的东西。如果你在报告里写了不带单位的数字，就算作错误。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释什么是技术参数和计量单位，以及它们如何影响设备的性能</li><li>按准确路径在 Windows 10/11 中找到处理器、RAM、硬盘、显示屏和电池的参数</li><li>从商店商品页或包装盒里的规格中挑出所需数字，填写设备规格书</li><li>在 GB 与 GiB、mAh 与 Wh、英寸与厘米、像素与 PPI 之间进行换算</li><li>根据电池报告计算损耗程度，评估设备状态</li><li>识别广告中错误或具有误导性的参数</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>确定现代技术设备的技术参数</li></ol></div></div><div class="pyto"><p>实验室规则：<b>每个数字都要有单位</b>。“16”说明不了任何问题；“16 GB RAM”、“16 个核心”或“16 ms”则是完全不同的东西。如果你在报告里写了不带单位的数字，就算作错误。</p></div></section>
 <div class="hook"><b class="q">为什么新的 512 GB SSD 在 Windows 里只显示 476 GB？</b><p>你的朋友在 Uzum 上买了一台笔记本电脑，商品页写着“512 GB SSD、16 GB RAM、144 Hz 屏幕”。回家打开一看——硬盘是 476 GB，屏幕运行在 60 Hz，还显示“Installed RAM 16.0 GB (15.7 GB usable)”。“我被骗了！”他说。其实没有人骗他：这些都是因为不会看技术参数而产生的“误会”。今天你要亲自检验它们，并且能在一分钟内解释清楚原因。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -666,7 +666,7 @@ code{color:var(--accent)}
   <h2>理论提示</h2>
   <p>任何技术设备的参数都可以分为几组。在实验课上，我们要找出每组的主要参数，并记下<b>从哪里</b>可以获得它们。</p>
   <div class="table-wrap"><div class="cap">表 1.1. 主要参数、单位及查找位置</div>
-  <table><thead><tr><th>组</th><th>参数</th><th>单位</th><th>在 Windows 10/11 中的位置</th></tr></thead><tbody>
+  <table><thead><tr><th>类别</th><th>参数</th><th>单位</th><th>在 Windows 10/11 中的位置</th></tr></thead><tbody>
     <tr><td>计算</td><td>处理器型号、核心/线程、频率、缓存</td><td>GHz, MB</td><td><span class="menu">Task Manager → Performance → CPU</span></td></tr>
     <tr><td>内存</td><td>RAM 容量、速度、插槽、规格形态</td><td>GB, MT/s</td><td><span class="menu">Task Manager → Performance → Memory</span></td></tr>
     <tr><td>保存</td><td>硬盘类型（SSD/HDD）、容量、可用空间</td><td>GB, TB</td><td><span class="menu">Settings → System → Storage</span></td></tr>
@@ -710,8 +710,8 @@ code{color:var(--accent)}
   <h3>阶段 1. 从 Windows 读取电脑的规格书</h3>
   <ol class="steps">
     <li><div class="st-title">总体信息：“About”窗口</div><p><kbd>Win</kbd>+<kbd>I</kbd> → <span class="menu">System → About</span>。从“Device specifications”区块记下：<b>Device name</b>、<b>Processor</b>、<b>Installed RAM</b>、<b>System type</b>（64 位操作系统，基于 x64 的处理器）。从“Windows specifications”区块记下：<b>Edition</b>（Home/Pro）、<b>Version</b>（例如 23H2）、<b>OS build</b>。每个区块都有“Copy”按钮——可以把文本直接粘贴到报告中。</p></li>
-    <li><div class="st-title">处理器：Task Manager</div><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → <span class="menu">Performance → CPU</span>。从下方表格中读取：<b>Base speed</b>、<b>Cores</b>、<b>Logical processors</b>（即线程数）、<b>L1/L2/L3 cache</b>、<b>Virtualization</b>（Enabled/Disabled）。右上角写着处理器的完整名称。</p></li>
-    <li><div class="st-title">内存</div><p>在同一窗口的<span class="menu">Memory</span>中：右上方是总容量（例如 16.0 GB），下方是<b>Speed</b>（MT/s）、<b>Slots used</b>（Slots used: 2 of 2）、<b>Form factor</b>（SODIMM——笔记本电脑，DIMM——台式电脑）、<b>Hardware reserved</b>。</p></li>
+    <li><div class="st-title">处理器：Task Manager</div><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → <span class="menu">性能（Performance）→ CPU</span>。在下方表格中查看：<b>基准速度</b>（Base speed）、<b>内核</b>（Cores）、<b>逻辑处理器</b>（Logical processors，即线程数）、<b>L1/L2/L3 缓存</b>、<b>虚拟化</b>（Enabled/Disabled）。右上角写着处理器的完整名称。</p></li>
+    <li><div class="st-title">内存</div><p>在同一窗口的<span class="menu">内存（Memory）</span>中：右上方是总容量（例如 16.0 GB），下方是<b>速度</b>（Speed，MT/s）、<b>已使用的插槽</b>（Slots used: 2 of 2）、<b>外形规格</b>（SODIMM 为笔记本，DIMM 为台式机）、<b>为硬件保留的内存</b>（Hardware reserved）。</p></li>
     <li><div class="st-title">硬盘和显示适配器</div><p>在<span class="menu">Disk 0 (C:)</span>部分：<b>Capacity</b>和<b>Type</b>（SSD 或 HDD）。在<span class="menu">GPU</span>部分：适配器名称、<b>Dedicated GPU memory</b>——独立显卡有几 GB，集成（integrated）显卡则很少，或者是“共享”（Shared）内存。</p></li>
     <li><div class="st-title">硬盘和分区</div><p><span class="menu">Settings → System → Storage → Advanced storage settings → Disks &amp; volumes</span>。在这里可以看到硬盘型号、总容量和分区（C:、恢复分区）。</p></li>
     <li><div class="st-title">显示器</div><p><span class="menu">Settings → System → Display → Advanced display</span>。在“Display information”区块中：<b>Desktop mode</b>（例如 1920×1080，60 Hz）、<b>Active signal mode</b>、<b>Bit depth</b>、<b>Color format</b>。顶部还有“Choose a refresh rate”列表——暂时不要改动它，那是实验课4的内容。</p></li>
@@ -722,7 +722,7 @@ code{color:var(--accent)}
 
 Name                         NumberOfCores NumberOfLogicalProcessors MaxClockSpeed
 ----                         ------------- ------------------------- -------------
-(处理器名称)                             8                        12          2000
+(protsessor nomi)                        8                        12          2000
 
 PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object Capacity, Speed, DeviceLocator
 PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre></div>
@@ -1034,7 +1034,7 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
       w.querySelector('.a01-br').addEventListener('click',function(){ sel=[]; w.classList.remove('shown'); ol.querySelectorAll('li').forEach(function(li){ li.className=''; }); w.querySelector('.a01-r').textContent=''; });
     })();
     </script>
-    <p style="margin-top:12px"><b>实际任务：</b>为你自己的笔记本电脑或家用电脑编制一份完整的规格卡（按第 6 题的顺序），并与网店中同一型号的商品页进行比较。找出至少一处差异或含糊之处，并解释原因。</p>
+    <p style="margin-top:12px"><b>实战任务：</b>为你自己的笔记本或家用电脑制作一张完整的“护照卡”（按任务 6 中的顺序），并与网店中同一型号的商品页面进行比较。至少找出一处差异或含糊之处，并解释原因。</p>
   </div>
 </section>
 
@@ -1048,7 +1048,7 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
     <li>Wh = mAh × V ÷ 1000；电池损耗 = (Design − Full) ÷ Design。</li>
     <li>PPI = √(W² + H²) ÷ 对角线。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"Task Manager 中显示“Cores: 6, Logical processors: 12”。这表示什么？","o":["6 个核心，每个核心运行 2 个线程","12 yadro","6 ta protsessor","12 GHz chastota"],"a":0,"e":"每个核心运行两个线程（SMT / Hyper-Threading）——共 12 个逻辑处理器。"},
    {"q":"哪条命令会生成笔记本电池的 HTML 报告？","o":["powercfg /batteryreport","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"Hisobot joriy papkada battery-report.html nomi bilan saqlanadi."},
    {"q":"两个充电宝：10 000 mAh（3.7 V）和 37 Wh。哪个储存的能量更多？","o":["两者相等——37 Wh","10 000 mAh li","37 Wh li","Solishtirib bo‘lmaydi"],"a":0,"e":"10 000 × 3,7 ÷ 1000 = 37 Wh."},
@@ -1089,7 +1089,7 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
    "Wi-Fi 路由器：Wi-Fi 5、Wi-Fi 6 和 Wi-Fi 6E/7 型号——标准、频段、接口、理论速率。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>至少 3 台设备，每台至少 6 个参数；注明来源（官方网站）</td><td>2</td></tr>
     <tr><td>所有数值都用正确的单位，并统一换算成同一单位（Wh、PPI、GiB 等）</td><td>1</td></tr>
     <tr><td>世代间变化的分析和结论（哪款设备适合谁）</td><td>1</td></tr>
@@ -1103,7 +1103,7 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
     <div><b>数值 + 单位</b>每个参数都带单位书写；报告中没有单位的数字算作错误。</div>
     <div><b>三个来源</b>About 窗口——总体，Task Manager——详细，Advanced display——屏幕。</div>
     <div><b>核心 ≠ 线程</b>Cores 与 Logical processors 的区别是最容易混淆的一对。</div>
-    <div><b>GB 与 GiB</b>硬盘“缩水”是计算方式不同，不是欺骗。</div>
+    <div><b>GB 与 GiB</b>硬盘容量“缩水”是计算方法不同造成的，并非欺骗。</div>
     <div><b>Wh——公平的度量</b>用 Wh 比较电池；根据 powercfg 报告计算损耗。</div>
     <div><b>PPI 与 Hz</b>屏幕质量由分辨率、对角线和刷新率共同决定。</div>
     <div><b>别轻信商品页——要核实</b>把重要数字与官方规格书和设备本身对照。</div>

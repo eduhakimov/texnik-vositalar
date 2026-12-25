@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ztv", "title": "Working with HDMI, VGA, DisplayPort and USB Interfaces", "lead": "“The monitor is 144 Hz, but Windows gives no more than 60 Hz”, “the USB-C adapter shows no picture”, “the external SSD is slow” — the cause is often the <b>interface</b>. Today we will recognise HDMI, VGA, DisplayPort and USB connectors by shape, calculate versions and <b>bandwidth</b>, pick the right adapter direction and check in Windows which mode the connection is actually running in.", "duration": "2 academic hours (80 minutes)", "goals": ["You can recognize VGA, DVI, HDMI, DisplayPort, USB-A/B/C connectors by their appearance", "You can compare the bandwidth and capabilities of different interface versions (audio, permission, frequency, power)", "you can approximate the desired transmittance in terms of permittivity, frequency and color depth", "You can choose the cable or adapter (taking into account its orientation) that matches the source and receiver ports", "In Windows, you can check the data of Active Signal Mode, display and USB devices", "Can you explain the difference between a USB-C connector and the protocols inside it (USB, DP Alt Mode, Thunderbolt, Power Delivery)"], "plan": ["Working with HDMI, VGA, DisplayPort and USB Interfaces"], "file": "13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ztv", "title": "Working with HDMI, VGA, DisplayPort and USB interfaces", "lead": "“The monitor is 144 Hz, but Windows gives no more than 60 Hz”, “the USB-C adapter shows no picture”, “the external SSD is slow” — the cause is often the <b>interface</b>. Today we will recognise HDMI, VGA, DisplayPort and USB connectors by shape, calculate versions and <b>bandwidth</b>, pick the right adapter direction and check in Windows which mode the connection is actually running in.", "duration": "2 academic hours (80 minutes)", "goals": ["recognise VGA, DVI, HDMI, DisplayPort and USB-A/B/C connectors by their appearance", "compare the bandwidth and capabilities (audio, resolution, refresh rate, power) of interface versions", "roughly calculate the required bandwidth from resolution, refresh rate and colour depth", "choose the cable or adapter that suits the source and sink ports (taking direction into account)", "check in Windows the active signal mode, display and USB device information", "explain the difference between the USB-C connector and the protocols inside it (USB, DP Alt Mode, Thunderbolt, Power Delivery)"], "plan": ["Working with HDMI, VGA, DisplayPort and USB interfaces"], "file": "13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -632,7 +632,7 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">Lab work · Modern technical devices</span>
-  <h1>Working with HDMI, VGA, DisplayPort and USB Interfaces</h1>
+  <h1>Working with HDMI, VGA, DisplayPort and USB interfaces</h1>
   <p class="lead">“The monitor is 144 Hz, but Windows gives no more than 60 Hz”, “the USB-C adapter shows no picture”, “the external SSD is slow” — the cause is often the <b>interface</b>. Today we will recognise HDMI, VGA, DisplayPort and USB connectors by shape, calculate versions and <b>bandwidth</b>, pick the right adapter direction and check in Windows which mode the connection is actually running in.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lab work 13</b></span>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can recognize VGA, DVI, HDMI, DisplayPort, USB-A/B/C connectors by their appearance</li><li>You can compare the bandwidth and capabilities of different interface versions (audio, permission, frequency, power)</li><li>you can approximate the desired transmittance in terms of permittivity, frequency and color depth</li><li>You can choose the cable or adapter (taking into account its orientation) that matches the source and receiver ports</li><li>In Windows, you can check the data of Active Signal Mode, display and USB devices</li><li>Can you explain the difference between a USB-C connector and the protocols inside it (USB, DP Alt Mode, Thunderbolt, Power Delivery)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Working with HDMI, VGA, DisplayPort and USB Interfaces</li></ol></div></div><div class="pyto"><p>USB-C this is just <b>connector shape</b>It may or may not have USB 2.0, 40 Gbit/s Thunderbolt, images and 100 W of power.</p></div></section>
-<div class="hook"><b class="q">Why do two cables that look the same, one gives 4K@60, and the other doesn't?</b><p>One student bought a new 144 Hz monitor, connecting it with an old HDMI cable instead of the box Windows only offers 60 Hz. Another connected the adapter to the laptop's USB-C port and saw No Signal on the monitor. A third got 40 MB/s from a 1000 MB/s external SSD. In all three cases, the connector fell right down but the one inside <b>protocol and permeability</b> Today, we're going to learn how to pick them out by numbers instead of eyes.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>recognise VGA, DVI, HDMI, DisplayPort and USB-A/B/C connectors by their appearance</li><li>compare the bandwidth and capabilities (audio, resolution, refresh rate, power) of interface versions</li><li>roughly calculate the required bandwidth from resolution, refresh rate and colour depth</li><li>choose the cable or adapter that suits the source and sink ports (taking direction into account)</li><li>check in Windows the active signal mode, display and USB device information</li><li>explain the difference between the USB-C connector and the protocols inside it (USB, DP Alt Mode, Thunderbolt, Power Delivery)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Working with HDMI, VGA, DisplayPort and USB interfaces</li></ol></div></div><div class="pyto"><p>USB-C is only a <b>connector shape</b>. Inside it there may be USB 2.0, 40 Gbit/s Thunderbolt, video and 100 W of power, or there may not. Look at the symbols beside the port and at the device’s data sheet.</p></div></section>
+<div class="hook"><b class="q">Why does one of two identical-looking cables give 4K@60 and the other not?</b><p>A student bought a new 144 Hz monitor and connected it with an old HDMI cable instead of the one in the box: Windows offers only 60 Hz. Another plugged an adapter into a laptop’s USB-C port and sees “No Signal” on the monitor. A third gets 40 MB/s from an external SSD rated at 1000 MB/s. In all three cases the connector “fitted”, but the <b>protocol and bandwidth</b> inside were not enough. Today we learn to choose them by numbers, not by eye.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -665,51 +665,51 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Work procedure" data-sub="Lab">
   <h2>About the lab work</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Learn the connectors, versions and capabilities of HDMI, VGA, DisplayPort and USB interfaces, calculate the required conductivity, select a suitable cable and adapter, and verify the actual mode of connection to Windows tools.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">Windows 10/11 computer or laptop, monitor or projector, HDMI, VGA, DP cables (available), USB-C adapter or hub, USB flash drive/output disk; Settings, Device dispatcher, and other information about the device. <code>dxdiag</code>, PowerShell; port finder, cable selection and bandwidth calculator on this page.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Develop the skills of studying the connectors, versions and capabilities of HDMI, VGA, DisplayPort and USB interfaces, calculating the required bandwidth, choosing a suitable cable and adapter, and checking the actual connection mode with Windows tools.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">A Windows 10/11 computer or laptop, a monitor or projector, HDMI, VGA and DP cables (those available), a USB-C adapter or hub, a USB flash drive/external disk; Settings, Device Manager, <code>dxdiag</code>, PowerShell; the port identifier, cable selector and bandwidth calculator on this page.</p></div>
   </div>
   <h3>Procedure</h3>
   <ol class="num-list">
-    <li>Examine the ports on your lab's computer, monitor and projector and write them down (port type, number, characters).</li>
-    <li>Identify 8 connectors in the port detector simulator.</li>
-    <li>Example task 1: Connect the monitor and check that Windows is in active signal mode.</li>
-    <li>Calculate the transmittance for your monitor and lab monitors in a conductivity calculator.</li>
-    <li>Sample task 2: Connect USB devices to different ports and test speed and detection.</li>
-    <li>Perform cable selection scenarios, independent tasks and the Boss level; submit a report.</li>
+    <li>Inspect the ports of the lab computer, monitor and projector and record them in a table (port type, number, symbols).</li>
+    <li>Identify 8 connectors in the port identifier simulator.</li>
+    <li>Worked task 1: connect a monitor and check the active signal mode in Windows.</li>
+    <li>In the bandwidth calculator, do the calculation for your own monitor and the lab monitors.</li>
+    <li>Worked task 2: connect USB devices to different ports and check their speed and detection.</li>
+    <li>Do the cable selection scenarios, the independent tasks and the Boss level; send your report.</li>
   </ol>
   <h3>Report format</h3>
   <ul class="checklist">
-    <li data-pts="1">Title, purpose of work, table of ports for laboratory devices (with picture)</li>
-    <li data-pts="1">Active mode data from advanced display / dxdiag (allowed, Hz, bit depth)</li>
-    <li data-pts="1">Transmittance calculation and corresponding interface for at least 3 modes</li>
-    <li data-pts="1">USB experience: device, port type, detected speed or copying rate</li>
-    <li data-pts="1">Answers and justification for cable selection scenarios, conclusion</li>
+    <li data-pts="1">Title page, aim of the work, table of the ports on the lab equipment (with pictures)</li>
+    <li data-pts="1">Active mode data from Advanced display / dxdiag (resolution, Hz, bit depth)</li>
+    <li data-pts="1">Bandwidth calculation for at least 3 modes and a suitable interface</li>
+    <li data-pts="1">USB experiment: device, port type, detected speed or copy speed</li>
+    <li data-pts="1">Answers to the cable selection scenarios with justification, conclusion</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 13.1 Graphical interfaces (estimated useful data rate )</div>
-  <table><thead><tr><th>Interface</th><th>Signal</th><th>The Voice</th><th>The data rate</th><th>Typical capability</th></tr></thead><tbody>
-    <tr><td>VGA</td><td>Analog</td><td>No</td><td>(analog)</td><td>Up to Full HD; long or poor quality cable blur, arvoh image</td></tr>
+  <div class="table-wrap"><div class="cap">Table 13.1. Video interfaces (effective data rate, approximate)</div>
+  <table><thead><tr><th>Interface</th><th>Signal</th><th>Sound</th><th>Data rate</th><th>Typical capability</th></tr></thead><tbody>
+    <tr><td>VGA</td><td>Analog</td><td>No</td><td>— (analog)</td><td>Comfortable up to Full HD; with a long or poor cable, blur and “ghost” images</td></tr>
     <tr><td>DVI-D single / dual link</td><td>Digital</td><td>Usually none</td><td>≈ 3.96 / 7.92 Gbit/s</td><td>1920×1200@60 / 2560×1600@60</td></tr>
-    <tr><td>HDMI 1.4</td><td>Digital</td><td>Yes</td><td>≈ 8.16 Gbit/s</td><td>1080p@ 120 and 4K@ 30</td></tr>
-    <tr><td>HDMI 2.0</td><td>Digital</td><td>Yes</td><td>≈ 14.4 Gbit/s</td><td>4K@ 60 (8 bits)</td></tr>
-    <tr><td>HDMI 2.1</td><td>Digital</td><td>Yes (eARC)</td><td>≈ 42.6 Gbit/s</td><td>4K@120, 8K@60 (with heating)</td></tr>
-    <tr><td>DisplayPort 1.2 is not supported</td><td>Digital</td><td>Yes</td><td>≈ 17.28 Gbit/s</td><td>4K@60, MST</td></tr>
-    <tr><td>DisplayPort 1.4</td><td>Digital</td><td>Yes</td><td>≈ 25.92 Gbit/s</td><td>4K@120, DSC compression is</td></tr>
-    <tr><td>DisplayPort 2.1 is</td><td>Digital</td><td>Yes</td><td>≈ up to 77.4 Gbit/s</td><td>8K and high-frequency 4K</td></tr>
+    <tr><td>HDMI 1.4</td><td>Digital</td><td>Yes</td><td>≈ 8.16 Gbit/s</td><td>1080p@120, 4K@30</td></tr>
+    <tr><td>HDMI 2.0</td><td>Digital</td><td>Yes</td><td>≈ 14.4 Gbit/s</td><td>4K@60 (8 bit)</td></tr>
+    <tr><td>HDMI 2.1</td><td>Digital</td><td>Yes (eARC)</td><td>≈ 42.6 Gbit/s</td><td>4K@120, 8K@60 (with compression)</td></tr>
+    <tr><td>DisplayPort 1.2</td><td>Digital</td><td>Yes</td><td>≈ 17.28 Gbit/s</td><td>4K@60, MST</td></tr>
+    <tr><td>DisplayPort 1.4</td><td>Digital</td><td>Yes</td><td>≈ 25.92 Gbit/s</td><td>4K@120, DSC compression</td></tr>
+    <tr><td>DisplayPort 2.1</td><td>Digital</td><td>Yes</td><td>up to ≈ 77.4 Gbit/s</td><td>8K and high-refresh-rate 4K</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">Table 13.2 USB generators and connectors</div>
-  <table><thead><tr><th>Avlod (official name)</th><th>Speed</th><th>Connectors</th><th>Note</th></tr></thead><tbody>
-    <tr><td>USB 2.0 (Hi-Speed)</td><td>480 Mbit/s</td><td>A, B, Mini-B, Micro-B and C</td><td>Mouse, keyboard and printer</td></tr>
-    <tr><td>USB 3.2 Gen 1 (formerly known as USB 3.0)</td><td>5 Gbit/s</td><td>A (mostly blue), Micro-B wide, C</td><td>The flash drive, an external HDD</td></tr>
+  <div class="table-wrap"><div class="cap">Table 13.2. USB generations and connectors</div>
+  <table><thead><tr><th>Generation (official name)</th><th>Speed</th><th>Connectors</th><th>Note</th></tr></thead><tbody>
+    <tr><td>USB 2.0 (Hi-Speed)</td><td>480 Mbit/s</td><td>A, B, Mini-B, Micro-B, C</td><td>Mouse, keyboard, printer</td></tr>
+    <tr><td>USB 3.2 Gen 1 (formerly USB 3.0)</td><td>5 Gbit/s</td><td>A (often blue), wide Micro-B, C</td><td>Flash drive, external HDD</td></tr>
     <tr><td>USB 3.2 Gen 2</td><td>10 Gbit/s</td><td>A, C</td><td>External SSD</td></tr>
     <tr><td>USB 3.2 Gen 2×2</td><td>20 Gbit/s</td><td>Only C</td><td>Fast external SSD</td></tr>
-    <tr><td>USB4 / Thunderbolt 3 and 4</td><td>Up to 40 Gbit/s</td><td>Only C</td><td>Image, docks and external video card</td></tr>
-    <tr><td>USB4 v2 / Thunderbolt 5</td><td>Up to 80 Gbit/s</td><td>Only C</td><td>Latest devices</td></tr>
+    <tr><td>USB4 / Thunderbolt 3, 4</td><td>up to 40 Gbit/s</td><td>Only C</td><td>Video, docking stations, external graphics card</td></tr>
+    <tr><td>USB4 v2 / Thunderbolt 5</td><td>up to 80 Gbit/s</td><td>Only C</td><td>The newest devices</td></tr>
   </tbody></table></div>
-  <div class="callout def"><span class="ct">Required conductivity approximate formula</span><p><b>B ≈ width × height × frequency × bit/pixel × k</b>, where bit/pixel = 3 × (bits for each channel): 8 bits → 24, 10 bits → 30; <b>k ≈ 1.1</b> The reserve for inter-service intervals (blanking) between staff (the exact value depends on the team standard). For example, 1920×1080@60, 8 bits: 1920·1080·60·24·1.1 ≈ 3.28 Gbit/s.</p></div>
+  <div class="callout def"><span class="ct">Required bandwidth: an approximate formula</span><p><b>B ≈ width × height × refresh rate × bits/pixel × k</b>, where bits/pixel = 3 × (bits per channel): 8 bit → 24, 10 bit → 30; <b>k ≈ 1.1</b> is a margin for the service intervals between frames (blanking) (the exact value depends on the timing standard). For example, 1920×1080@60, 8 bit: 1920·1080·60·24·1.1 ≈ 3.28 Gbit/s.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"Any port with a USB-C connector can output images.","a":false,"e":"Ports that only support DP Alt Mode or image over Thunderbolt/USB4. See the DP or lightning symbol next to the port and manual."},
    {"s":"There's no sound on the VGA.","a":true,"e":"VGA faqat analog tasvir signali; ovoz uchun alohida 3,5 mm kabel kerak."},
@@ -718,12 +718,12 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Working with Interfaces" data-sub="Topic 13.1">
-  <h2>Working with HDMI, VGA, DisplayPort and USB Interfaces</h2>
-  <p class="lead-p">First of all , you need to <b>we know by sight</b>, then the connection <b>current mode</b> Check in Windows, at the end <b>with digits</b> We choose a cable and an adapter.</p>
+<section class="sec" data-toc="Working with interfaces" data-sub="Topic 13.1">
+  <h2>Working with HDMI, VGA, DisplayPort and USB interfaces</h2>
+  <p class="lead-p">First we <b>recognise connectors by eye</b>, then check the <b>actual mode</b> of the connection in Windows, and finally choose a cable and adapter <b>by numbers</b>.</p>
 
   <h3>:ik-qidiruv: Simulator: port identifier</h3>
-  <p>Select the name of the connector in each drawing (as seen from home) and select <b>Checking out</b> The drawings are simplified, but the shape symbols angles, contact lines, symmetry is real.</p>
+  <p>Choose the name of the connector in each drawing (as seen looking into the socket) and press <b>Check</b>. The drawings are simplified, but the shape cues (bevelled corners, rows of contacts, symmetry) are as in reality.</p>
   <div class="widget" id="a13-ports">
     <style>
       #a13-ports .a13-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
@@ -733,7 +733,7 @@ code{color:var(--accent)}
       #a13-ports select{width:100%;margin-top:6px;font-size:.84rem;padding:6px}
       #a13-ports .a13-c small{display:block;margin-top:4px;color:var(--text-2);font-size:.76rem;min-height:1.2em}
     </style>
-    <div class="w-head"><span class="w-badge">Simulated</span><span class="w-title">Identify 8 connectors</span><span class="w-score"></span></div>
+    <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">Identify 8 connectors</span><span class="w-score"></span></div>
     <div class="a13-g"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a13-chk" type="button">:ik-tekshir: Check</button><span class="a13-res" style="font-weight:600"></span></div>
   </div>
@@ -765,12 +765,12 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Sample assignment 1 . Check the actual mode of monitor connection</h3>
+  <h3>Worked task 1. Checking the actual mode of a monitor connection</h3>
   <ol class="steps">
-    <li><div class="st-title">Select a Port</div><p>Select the most common interface (usually DP or HDMI 2.x) on your computer and monitor . On a PC with a discrete video card , select Monitor <b>video card</b> It connects to a port, not the motherboard.</p></li>
-    <li><div class="st-title">Advanced display is</div><p><b>Settings → System → Display → Additional display settings</b> (Advanced display) <b>Display data is displayed</b> which video adapter it's connected to, desktop mode, <b>active signal mode</b> (such as 2560×1440, 143.9 Hz), <b>bit depth</b>, color format. Choose a refresh rate The frequencies listed in the list</p></li>
-    <li><div class="st-title">dxdiag</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code> → <b>Displayed</b> tag: video card, memory, monitor name and current mode. Save the text file to your report with Save All Information</p></li>
-    <li><div class="st-title">PowerShell</div><p>The following command launches the video adapter and current mode.</p></li>
+    <li><div class="st-title">Choose the port</div><p>Choose the most capable interface shared by the computer and the monitor (usually DP or HDMI 2.x). On a computer with a discrete graphics card, connect the monitor to the <b>graphics card</b> port, not the motherboard port.</p></li>
+    <li><div class="st-title">Advanced display</div><p><b>Settings → System → Display → Advanced display</b>. In the <b>Display information</b> section: which video adapter it is connected to, the desktop mode, the <b>active signal mode</b> (for example, 2560×1440, 143.9 Hz), the <b>bit depth</b> and colour format. Available refresh rates are in the “Choose a refresh rate” list.</p></li>
+    <li><div class="st-title">dxdiag</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code> → the <b>Display</b> tab: graphics card, its memory, monitor name and current mode. Use “Save All Information” to save a text file for your report.</p></li>
+    <li><div class="st-title">PowerShell</div><p>The following command prints the video adapter and the current mode.</p></li>
   </ol>
   <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Windows PowerShell</span></div><pre>PS C:\&gt; Get-CimInstance Win32_VideoController | Select-Object Name, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate
 
@@ -779,10 +779,10 @@ Name                         CurrentHorizontalResolution CurrentVerticalResoluti
 NVIDIA GeForce ...                                  2560                      1440                144
 
 PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, FriendlyName</pre></div>
-  <div class="callout warn"><span class="ct">Monitor is 144 Hz, Windows is 60 Hz</span><p>Checking procedure: 1) Frequency list on the Advanced display; 2) Cable type (HDMI High Speed may not be enough) or switch to DP cable; 3) Access mode in the monitor menu (e.g., HDMI version or DP 1.2/1.4 setting); 4) Video card driver.</p></div>
+  <div class="callout warn"><span class="ct">“The monitor is 144 Hz but Windows shows 60 Hz”</span><p>Check order: 1) the refresh rate list in Advanced display; 2) the cable category (HDMI High Speed may not be enough) or switch to a DP cable; 3) the input mode in the monitor menu (for example, the HDMI version or DP 1.2/1.4 setting); 4) the graphics driver. Often the solution is the DP cable that came with the monitor.</p></div>
 
   <h3>:ik-kalkulyator: Bandwidth calculator</h3>
-  <p>Select mode Calculator calculates the desired speed and displays it as Enough/Border/Not Enough for each interface. Boundary means that the result depends on the exact timing standard and compression (DSC).</p>
+  <p>Choose a mode: the calculator computes the required rate and shows “enough / borderline / not enough” for each interface. “Borderline” means the result depends on the exact timing standard and compression (DSC).</p>
   <div class="widget" id="a13-bw">
     <style>
       #a13-bw .a13-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -794,11 +794,11 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
       #a13-bw .a13-bar b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text)}
       #a13-bw .y{color:var(--ok);font-weight:700} #a13-bw .c{color:var(--warn);font-weight:700} #a13-bw .n{color:var(--bad);font-weight:700}
     </style>
-    <div class="w-head"><span class="w-badge">Calculator is</span><span class="w-title">Which interface does it use?</span><span class="w-score"></span></div>
+    <div class="w-head"><span class="w-badge">Calculator</span><span class="w-title">Which interface can “handle” it?</span><span class="w-score"></span></div>
     <div class="a13-in">
       <div class="ctrl"><label>Resolution</label><select class="inp a13-r"><option value="1920x1080">1920×1080</option><option value="2560x1440">2560×1440</option><option value="3440x1440">3440×1440</option><option value="3840x2160">3840×2160</option><option value="7680x4320">7680×4320</option></select></div>
-      <div class="ctrl"><label>Frequency, Hz</label><select class="inp a13-h"><option>30</option><option selected>60</option><option>75</option><option>120</option><option>144</option><option>165</option><option>240</option></select></div>
-      <div class="ctrl"><label>Color Depth</label><select class="inp a13-b"><option value="24">8 bits (24 bits/pixel)</option><option value="30">10 bits (30 bytes / pixel)</option></select></div>
+      <div class="ctrl"><label>Refresh rate, Hz</label><select class="inp a13-h"><option>30</option><option selected>60</option><option>75</option><option>120</option><option>144</option><option>165</option><option>240</option></select></div>
+      <div class="ctrl"><label>Colour depth</label><select class="inp a13-b"><option value="24">8 bit (24 bits/pixel)</option><option value="30">10 bit (30 bits/pixel)</option></select></div>
     </div>
     <div class="a13-big">0 Gbit/s</div>
     <div class="a13-list"></div>
@@ -815,24 +815,24 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   })();
   </script>
 
-  <h3>USB: port, speed and detection</h3>
+  <h3>Worked task 2. USB: port, speed and detection</h3>
   <ol class="steps">
-    <li><div class="st-title">Classify the ports</div><p>Count the number of USB ports on your computer: color (black/white often 2.0, blue often 3.x), SS, SS10, lightning (Thunderbolt), battery (charging port) symbols. Write the result in a table.</p></li>
-    <li><div class="st-title">Dispatcher of facilities</div><p><kbd>Win</kbd>+<kbd>X</kbd> → Device controller is installed → <b>Appearance → Devices by Connection</b> (View → Devices by connection). Plug in the flash drive and see which host controller it appears under (e.g., USB 3.x eXtensible Host Controller)</p></li>
-    <li><div class="st-title">Measure the Speed</div><p>Copy the same large file (e.g., 12 GB video) to a flash drive connected first to USB 2.0, then to USB 3.x. Download the speed graph (MB/s) in the Windows copy window. Note: The flash drive's own speed may also be a limitation.</p></li>
-    <li><div class="st-title">Safe release</div><p>The Safely Remove Hardware sign in the taskbar → device. Removing files before they are finished writing can cause corruption.</p></li>
+    <li><div class="st-title">Classify the ports</div><p>Count the USB ports on the computer: colour (black/white is often 2.0, blue often 3.x), the “SS”, “SS10”, lightning (Thunderbolt) and battery (charging port) symbols. Record the result in a table.</p></li>
+    <li><div class="st-title">Device Manager</div><p><kbd>Win</kbd>+<kbd>X</kbd> → Device Manager → <b>View → Devices by connection</b>. Plug in a flash drive and watch which host controller it appears under (for example, “USB 3.x eXtensible Host Controller”).</p></li>
+    <li><div class="st-title">Measure the speed</div><p>Copy the same large file (for example, a 1–2 GB video) to a flash drive connected first to a USB 2.0 port and then to a USB 3.x port. Note the speed graph (MB/s) in the Windows copy window. Note: the flash drive’s own speed may also be a limit.</p></li>
+    <li><div class="st-title">Safe removal</div><p>The “Safely Remove Hardware” icon on the taskbar → the device. Pulling it out before writing finishes can corrupt files.</p></li>
   </ol>
 
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>HDMI lower two-cornered slope; DP one-cornered slop; VGA 15 socket, screw.</li>
-    <li>B ≈ width × height × Hz × bit/pixel × 1.1</li>
-    <li>HDMI 2.0 is 14.4; DP 1.4 is 25.9; and HDMI 2.1 is 42.6 Gbit/s.</li>
-    <li>USB-C form; can be anything from USB 2.0 to Thunderbolt on the inside.</li>
-    <li>The direction of the converter is source → receiver (HDMI → VGA ≠ VGA → HDMI).</li>
+    <li>HDMI: both bottom corners bevelled; DP: one corner bevelled; VGA: 15 contacts, screws.</li>
+    <li>B ≈ width × height × Hz × bits/pixel × 1.1.</li>
+    <li>HDMI 2.0 ≈ 14.4; DP 1.4 ≈ 25.9; HDMI 2.1 ≈ 42.6 Gbit/s.</li>
+    <li>USB-C is a shape; inside there may be anything from USB 2.0 to Thunderbolt.</li>
+    <li>Converter direction: source → sink (HDMI → VGA ≠ VGA → HDMI).</li>
   </ol></div>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Test it on a real machine"><script type="application/json">
+  <div class="w-trials" data-title="Try it on real equipment"><script type="application/json">
   [{"t":"Full HD over VGA","task":"<p>Connect the monitor over VGA at 1920×1080 and compare the fine text to an HDMI connection.</p>","predict":{"q":"What's the difference?","o":["On VGA, text may be slightly grayed out with number on the edges","Farq yo‘q","VGA tiniqroq","On VGA , colors are inverted"],"a":0},"result":"An analog signal is renumbered on a digital matrix so that the text appears smoother if its phase and synchrony are not clear.","why":"VGA analog; kabel sifati va uzunligi signalga ta’sir qiladi. Monitor menyusidagi «Auto Adjust» buni qisman tuzatadi.","more":"Run Auto Adjust (or Clock/Phase) from the monitor menu and compare again."},
    {"t":"USB 3 fleshka USB 2.0 portda","task":"<p>Tez fleshkani avval ko‘k (USB 3.x), keyin qora (USB 2.0) portga ulab, bir xil faylni nusxalang.</p>","predict":{"q":"How does the copying speed change?","o":["USB 2.0 portda sezilarli sekinroq (odatda 40 MB/s atrofidan oshmaydi)","Bir xil","USB 2.0 tezroq","Fleshka ishlamaydi"],"a":0},"result":"USB 2.0 da tezlik nazariy 480 Mbit/s bilan cheklanadi, amalda odatda o‘nlab MB/s.","why":"The connection works on the lowest common denominator of both sides.","more":"On some PCs, Windows also sends a message that says device may run faster."},
    {"t":"Old HDMI cable and 4K@ 60","task":"<p>Connect the 4K@60 monitor to an older (High Speed) HDMI cable, then a Premium High Speed or DP cable and compare the frequency on the Advanced display.</p>","predict":{"q":"What can happen to an old cable?","o":["30 Hz drop, fading or image breaking","Always runs at 4K@ 60","The sound is gone, the image is great","Permission increases to 8K"],"a":0},"result":"If the cable is not transmitting at a steady rate, the system will either choose low mode or lose signal.","why":"4K@60 (8 bit) ≈ 13 Gbit/s kerak; High Speed kabel 10,2 Gbit/s uchun sertifikatlangan.","more":"Look at the certificate label on the cable box."},
@@ -842,9 +842,9 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">Port detector Task 1.Duration of the following, easy → hard.</p>
+  <p class="lead-p">The port identifier is task 1. The ones below continue it, from easy to hard.</p>
 
-  <div class="w-match" data-title="2nd generation of USB → speed" data-desc="Adjust the official name to the nominal rate."><script type="application/json">
+  <div class="w-match" data-title="2. USB generation → speed" data-desc="Match each official name with its nominal speed."><script type="application/json">
   [["USB 2.0","480 Mbit/s"],
    ["USB 3.2 Gen 1","5 Gbit/s"],
    ["USB 3.2 Gen 2","10 Gbit/s"],
@@ -853,8 +853,8 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
    ["USB4 v2 / Thunderbolt 5","80 Gbit/s"]]
   </script></div>
 
-  <h3>3 Select cable and adapter: 6 scenarios</h3>
-  <p>Choose the best solution for each situation. In some scenarios, there may be more than one answer that is correct it's enough to choose just one.</p>
+  <h3>3. Choosing cables and adapters: 6 scenarios</h3>
+  <p>Choose the most suitable solution in each situation. In some scenarios several answers may be right; choosing one is enough.</p>
   <div class="widget" id="a13-cab">
     <style>
       #a13-cab .a13-s{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
@@ -864,7 +864,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
       #a13-cab .a13-s select{width:100%}
       #a13-cab .a13-s small{display:block;margin-top:6px;color:var(--text-2)}
     </style>
-    <div class="w-head"><span class="w-badge">Scenarios are</span><span class="w-title">Which cable or adapter?</span><span class="w-score"></span></div>
+    <div class="w-head"><span class="w-badge">Scenarios</span><span class="w-title">Which cable or adapter?</span><span class="w-score"></span></div>
     <div class="a13-ss"></div>
     <div class="row"><button class="btn sm primary a13-chk" type="button">:ik-tekshir: Check</button><span class="a13-res" style="font-weight:600"></span></div>
   </div>
@@ -889,20 +889,20 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   })();
   </script>
 
-  <h3>4. Calculate the conductivity</h3>
-  <p>Formula: B = width × height × Hz × bit/pixel × 1.1 (for the conversion to Gbit/s 10<sup>9</sup> Enter the answer to within 2 cells, allowing for ±2%.</p>
+  <h3>4. Calculate the bandwidth</h3>
+  <p>Formula: B = width × height × Hz × bits/pixel × 1.1 (to convert to Gbit/s divide by 10<sup>9</sup>). Enter the answer to 2 decimal places, ±2% allowed.</p>
   <div class="widget" id="a13-q">
     <style>
       #a13-q .a13-x{display:grid;grid-template-columns:minmax(0,1fr) 130px 28px;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;font-size:.92rem}
       @media (max-width:560px){#a13-q .a13-x{grid-template-columns:1fr 110px 24px}}
       #a13-q input,#a13-q select{width:100%} #a13-q .a13-k{font-weight:700;text-align:center}
     </style>
-    <div class="w-head"><span class="w-badge">Calculation</span><span class="w-title">Gbit/s and compatible interface</span><span class="w-score"></span></div>
-    <div class="a13-x"><span>a) 2560×1440, 120 Hz, 8 bits How many Gbit/s are there?</span><input class="inp" inputmode="decimal" aria-label="answer a"><span class="a13-k"></span></div>
-    <div class="a13-x"><span>b) What is the most cost-effective interface for a (a) regime?</span><select class="inp" aria-label="answer b"><option value="">—</option><option value="h14">HDMI 1.4</option><option value="h20">HDMI 2.0</option><option value="dp14">DP is 1.4</option><option value="dvi">DVI single</option></select><span class="a13-k"></span></div>
-    <div class="a13-x"><span>c) 3840×2160, 60 Hz, 10 bits How many Gbit/s are there?</span><input class="inp" inputmode="decimal" aria-label="answer c"><span class="a13-k"></span></div>
-    <div class="a13-x"><span>d) Does the mode c support HDMI 2.0?</span><select class="inp" aria-label="answer d"><option value="">—</option><option value="ha">Yes</option><option value="yoq">No Requires DP 1.4 or HDMI 2.1</option></select><span class="a13-k"></span></div>
-    <div class="a13-x"><span>e) What is the theoretical minimum number of seconds it would take to transfer a 4 GB (32 Gbit) file on USB 3.2 Gen 1?</span><input class="inp" inputmode="decimal" aria-label="answer e"><span class="a13-k"></span></div>
+    <div class="w-head"><span class="w-badge">Calculation</span><span class="w-title">Gbit/s and a suitable interface</span><span class="w-score"></span></div>
+    <div class="a13-x"><span>a) 2560×1440, 120 Hz, 8 bit: how many Gbit/s?</span><input class="inp" inputmode="decimal" aria-label="answer a"><span class="a13-k"></span></div>
+    <div class="a13-x"><span>b) The “cheapest” sufficient interface for mode (a)?</span><select class="inp" aria-label="answer b"><option value="">—</option><option value="h14">HDMI 1.4</option><option value="h20">HDMI 2.0</option><option value="dp14">DP 1.4</option><option value="dvi">DVI single</option></select><span class="a13-k"></span></div>
+    <div class="a13-x"><span>c) 3840×2160, 60 Hz, 10 bit: how many Gbit/s?</span><input class="inp" inputmode="decimal" aria-label="answer c"><span class="a13-k"></span></div>
+    <div class="a13-x"><span>d) Does mode (c) fit into HDMI 2.0?</span><select class="inp" aria-label="answer d"><option value="">—</option><option value="ha">Yes</option><option value="yoq">No: DP 1.4 or HDMI 2.1 is needed</option></select><span class="a13-k"></span></div>
+    <div class="a13-x"><span>e) In theory, what is the minimum number of seconds to transfer a 4 GB (32 Gbit) file over USB 3.2 Gen 1?</span><input class="inp" inputmode="decimal" aria-label="answer e"><span class="a13-k"></span></div>
     <div class="row"><button class="btn sm primary a13-chk" type="button">:ik-tekshir: Check</button><span class="a13-res" style="font-weight:600"></span></div>
   </div>
   <script>
@@ -918,24 +918,24 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   })();
   </script>
 
-  <div class="w-quiz" data-title="5 . Windows tools" data-desc="There are four questions."><script type="application/json">
+  <div class="w-quiz" data-title="5. Windows tools" data-desc="4 questions."><script type="application/json">
   [{"q":"Where do I see the actual bandwidth, frequency and bit depth of a monitor?","o":["Settings → System → Display → Additional display settings","Settings → Customization → Themes","Control panel → Fonts","Task Manager → Starting"],"a":0,"e":"Advanced display → Display information: active signal mode, bit depth and color format."},
    {"q":"How do you see which host controller the USB device is connected to?","o":["Device Manager → Appearance → Devices by Connection","dxdiag → Sound","ipconfig","Disk Cleanup"],"a":0,"e":"Devices by connection displays the device in a tree view below the controller and hub."},
    {"q":"Which tool stores a text report about the graphics card and current mode?","o":["dxdiag (Save All Information)","notepad","mspaint","calc"],"a":0,"e":"The DirectX diagnostic tool saves all the data to .txt."},
    {"q":"List of currently connected USB devices in PowerShell:","o":["Get-PnpDevice -PresentOnly -Class USB","Get-Process","Get-Date","Get-ChildItem C:\\"],"a":0,"e":"Get-PnpDevice lists Plug and Play devices by class."}]
   </script></div>
 
-  <h3>6 . On a real computer</h3>
+  <h3>6. On a real computer</h3>
   <ul class="checklist">
-    <li>I have written all the video and USB ports on my computer and monitor in a table</li>
-    <li>I downloaded the active signal mode and bit depth from Advanced Display</li>
-    <li>I have saved the dxdiag report</li>
-    <li>I tested the flash drive on USB 2.0 and USB 3.x ports, and recorded speeds.</li>
-    <li>Find which controller the flash drive is under in Devices by connection</li>
-    <li>I read the directions and capabilities of available adapters (e.g., 4K@60) on the label</li>
+    <li>I listed all video and USB ports of the computer and monitor in a table</li>
+    <li>I copied the active signal mode and bit depth from Advanced display</li>
+    <li>I saved the dxdiag report</li>
+    <li>I tested a flash drive in USB 2.0 and USB 3.x ports and recorded the speeds</li>
+    <li>In Devices by connection I found which controller the flash drive is under</li>
+    <li>I read the direction and capability (for example, 4K@60) of the available adapters from their labels</li>
   </ul>
 
-  <div class="w-tf" data-title="7 . Cables and adapters" data-desc="I have five ideas."><script type="application/json">
+  <div class="w-tf" data-title="7. Cables and adapters" data-desc="5 statements."><script type="application/json">
   [{"s":"A simple passive adapter (if there is a DP++ port) will often be enough to connect an HDMI monitor from the DisplayPort output .","a":true,"e":"Dual-mode (DP++) port HDMI signalini o‘zi chiqara oladi; teskari yo‘nalish (HDMI → DP) uchun esa faol konverter kerak."},
    {"s":"The more expensive an HDMI cable is, the brighter the colors.","a":false,"e":"The digital signal either arrives or it arrives by mistake. Certificate for the desired speed (High Speed, Premium, Ultra)."},
    {"s":"An active or optical cable, or an HDBaseT extender is used for HDMI over very long distances.","a":true,"e":"Passiv mis kabelda signal masofa bilan susayadi; uzun liniyalarda kuchaytirish yoki boshqa uzatish usuli kerak."},
@@ -947,21 +947,21 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Connect the monitor to the motherboard port (discrete video card is available)</td><td>No image or video card not used</td><td>Connect to a video card port</td></tr>
-    <tr><td>High frequency with old HDMI cable</td><td>60 Hz or 30 Hz, miltilisation</td><td>DP or certified HDMI cable</td></tr>
-    <tr><td>Confusing the Converter Direction</td><td>No Signal</td><td>Source → receiver-oriented converter</td></tr>
-    <tr><td>Waiting for an image from any USB-C port</td><td>Adapter not working</td><td>Port marked with DP Alt Mode / Thunderbolt</td></tr>
-    <tr><td>Connect the fast SSD to a USB 2.0 port</td><td>Speed is tens of times lower</td><td>Maximum common generation port</td></tr>
-    <tr><td>Wet the flash drive without safely removing it</td><td>Files may be corrupted</td><td>Safely Remove Hardware</td></tr>
-    <tr><td>Do not turn VGA screws</td><td>Color distortion and breakage</td><td>Manually tightening screws</td></tr>
+    <tr><td>Connecting the monitor to a motherboard port (there is a discrete graphics card)</td><td>No picture, or the graphics card is not used</td><td>Connect to the graphics card port</td></tr>
+    <tr><td>High refresh rate with an old HDMI cable</td><td>60 Hz or 30 Hz, flickering</td><td>DP or a certified HDMI cable</td></tr>
+    <tr><td>Getting the converter direction wrong</td><td>“No Signal”</td><td>A converter matching the source → sink direction</td></tr>
+    <tr><td>Expecting video from any USB-C port</td><td>The adapter does not work</td><td>A port marked DP Alt Mode / Thunderbolt</td></tr>
+    <tr><td>Plugging a fast SSD into a USB 2.0 port</td><td>Speed is tens of times lower</td><td>A port of the highest shared generation</td></tr>
+    <tr><td>Pulling out a flash drive without safe removal</td><td>Files may be corrupted</td><td>Safely Remove Hardware</td></tr>
+    <tr><td>Not tightening the VGA screws</td><td>Colour distortion, dropouts</td><td>Tighten the screws by hand</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: box for the conference room</h3>
-    <p>The hall has a projector suspended from the ceiling: only <b>HDMI</b>, distance from the department <b>12 m and</b>The speakers come with three types of laptops: (1) HDMI output; (2) USB-C only (DP Alt Mode is available); (3) older, VGA only. <b>the minimum</b> Select the set Don't take anything extra. <span class="xp">+ 50 of XP</span></p>
+    <h3>Boss level: a “connection box” for the conference hall</h3>
+    <p>The hall has a ceiling-mounted projector whose only input is <b>HDMI</b>; the distance from the lectern is <b>12 m</b>. Speakers arrive with three kinds of laptops: (1) with HDMI output; (2) USB-C only (with DP Alt Mode); (3) old, with VGA output only. Choose the <b>minimal</b> set that covers every case, with nothing extra. <span class="xp">+50 XP</span></p>
     <div id="a13-boss">
       <style>
         #a13-boss label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);margin-bottom:6px;font-size:.92rem;cursor:pointer}
@@ -1003,20 +1003,20 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>How do you tell the difference between VGA, HDMI and DisplayPort connectors by their appearance?</summary><p>VGA 15-contact, 3-row trapezoid with screws; HDMI lower two-cornered slant flat connector; DP only one corner slant, often with a lock cord.</p></details>
-    <details class="qa"><summary>What's the difference between analog and digital image interfaces?</summary><p>An analog (VGA) signal is sensitive to continuous voltage, noise and cable quality; a digital (HDMI, DP) signal in the form of bits either fully arrives or fails.</p></details>
-    <details class="qa"><summary>How is the required permeability calculated?</summary><p>The approximate width × height × frequency × bit/pixel × 1.1 (blanking reserve) is 1080p60 8 bits ≈ 3.3 Gbit/s.</p></details>
-    <details class="qa"><summary>How are HDMI versions and cable categories related?</summary><p>HDMI 1.4 High Speed (10.2 Gbit/s), HDMI 2.0 Premium High Speed (18 Gbit/s), and HDMI 2.1 Ultra High Speed (48 Gbit/s) cables are supported at full capacity.</p></details>
-    <details class="qa"><summary>How are USB-C, USB4, Thunderbolt and DP Alt Mode related?</summary><p>USB-C is a connector that can run the USB (2.0 ... USB4), Thunderbolt, DP Alt Mode (image) and Power Delivery (power) protocols depending on which port and cable it supports.</p></details>
-    <details class="qa"><summary>Why is direction important when choosing an adapter?</summary><p>A converter converts one type of signal to another (e.g., digital → analog); the opposite direction requires different electronics.</p></details>
-    <details class="qa"><summary>How do you know the actual mode of a monitor connection in Windows?</summary><p>Settings → System → Display → Additional settings for the display (active signal mode, Hz, bit depth), dxdiag → Display, PowerShell: Win32_VideoController is also available.</p></details>
-    <details class="qa"><summary>What do you check if the USB drive is slow?</summary><p>Port generation (color/sign), cable type, controller in Devices by connection, device's own speed, whether it is connected through the hub.</p></details>
+    <details class="qa"><summary>How do you tell VGA, HDMI and DisplayPort connectors apart by appearance?</summary><p>VGA: a 15-pin, 3-row trapezoid with screws; HDMI: a flat connector with both bottom corners bevelled; DP: only one corner bevelled, often with a locking latch.</p></details>
+    <details class="qa"><summary>What is the difference between analog and digital video interfaces?</summary><p>An analog (VGA) signal is a continuous voltage, sensitive to noise and cable quality; a digital (HDMI, DP) signal is bits: it either arrives intact or breaks up with errors.</p></details>
+    <details class="qa"><summary>How is the required bandwidth calculated?</summary><p>Roughly width × height × refresh rate × bits/pixel × 1.1 (blanking margin). For example, 1080p60 8 bit ≈ 3.3 Gbit/s.</p></details>
+    <details class="qa"><summary>How are HDMI versions and cable categories related?</summary><p>HDMI 1.4 works at full capability with High Speed cables (10.2 Gbit/s), HDMI 2.0 with Premium High Speed (18 Gbit/s), HDMI 2.1 with Ultra High Speed (48 Gbit/s).</p></details>
+    <details class="qa"><summary>How are USB-C, USB4, Thunderbolt and DP Alt Mode related?</summary><p>USB-C is a connector. It can carry USB (2.0 … USB4), Thunderbolt, DP Alt Mode (video) and Power Delivery (power) protocols, depending on which ones the port and cable support.</p></details>
+    <details class="qa"><summary>Why does direction matter when choosing an adapter?</summary><p>A converter turns one kind of signal into another (for example, digital → analog). The reverse direction needs different electronics.</p></details>
+    <details class="qa"><summary>Where do you find the actual mode of a monitor connection in Windows?</summary><p>Settings → System → Display → Advanced display (active signal mode, Hz, bit depth), dxdiag → Display, PowerShell: Win32_VideoController.</p></details>
+    <details class="qa"><summary>If a USB device is slow, what do you check?</summary><p>Port generation (colour/symbol), cable type, the controller in Devices by connection, the device’s own speed, and whether it is connected through a hub.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Comparison of HDMI, DisplayPort, USB, USB-C and Thunderbolt interfaces with each other</b> (6 hours) Draw a comparison table based on the official interface specifications (conductivity, maximum modes, volume, power, cable categories, recommendations for maximum lengths), calculate the required conductivity and draw a connection scheme for your situation.</p>
+  <p>Independent work topic from the course syllabus: <b>“A comparative study of HDMI, DisplayPort, USB, USB-C and Thunderbolt interfaces”</b> (6 hours). For the situation in your variant, draw up a comparison table based on the official specifications of the interfaces (bandwidth, maximum modes, sound, power, cable categories, maximum length recommendations), calculate the required bandwidth and draw a connection diagram.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["The player: 2560×1440@165 Hz monitor and a modern video card.",
    "Video editor: two 4K@60 10 bit monitors on one laptop.",
@@ -1033,9 +1033,9 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Comparative table of interfaces (based on official specifications)</td><td>2</td></tr>
-    <tr><td>Permeability calculation and interface selection correct</td><td>1</td></tr>
-    <tr><td>Connection schematics and list of cables/adapters</td><td>1</td></tr>
+    <tr><td>Comparison table of the interfaces (based on official specifications)</td><td>2</td></tr>
+    <tr><td>Bandwidth calculation and interface choice are correct</td><td>1</td></tr>
+    <tr><td>Connection diagram and list of cables/adapters</td><td>1</td></tr>
     <tr><td>Sources and formatting</td><td>1</td></tr>
   </tbody></table></div>
 </section>
@@ -1043,13 +1043,13 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Knowledge of form</b>VGA 15 sockets and a screw; HDMI two slopes; DP one slope; USB-C oval.</div>
-    <div><b>Numbers</b>B ≈ width × height × Hz × bit/pixel × 1.1 then compare to the interface capacity.</div>
-    <div><b>Version and cable</b>Make sure both the port version and cable type match the speed you want.</div>
-    <div><b>USB-C is</b>Form ≠ option: DP Alt Mode, USB4/Thunderbolt, PD characters and from the passport.</div>
-    <div><b>Direction</b>The converter is selected based on the source → receiver side.</div>
-    <div><b>Checks and balances</b>Advanced display, dxdiag, Devices by connection shows the current mode.</div>
-    <div><b>Lowest joint</b>The connection speed is the slowest part of the chain.</div>
+    <div><b>Recognising by shape</b>VGA: 15 contacts and screws; HDMI: two bevelled corners; DP: one bevelled corner; USB-C: oval.</div>
+    <div><b>Numbers</b>B ≈ width × height × Hz × bits/pixel × 1.1, then compare with the interface capacity.</div>
+    <div><b>Version and cable</b>Both the port version and the cable category must match the required speed.</div>
+    <div><b>USB-C</b>Shape ≠ capability: check DP Alt Mode, USB4/Thunderbolt and PD by the symbols and data sheet.</div>
+    <div><b>Direction</b>A converter is chosen by its source → sink direction.</div>
+    <div><b>Check</b>Advanced display, dxdiag and Devices by connection show the actual mode.</div>
+    <div><b>Weakest link</b>The connection speed equals the slowest part of the chain.</div>
   </div>
 </section>
 <section class="final" id="natija">

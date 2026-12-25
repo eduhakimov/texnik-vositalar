@@ -642,7 +642,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">01</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain what a technical parameter and a unit of measurement are, and how they affect a device’s capabilities</li><li>find the processor, RAM, disk, display and battery parameters in Windows 10/11 by following the exact path</li><li>pick the needed numbers out of a store listing or the spec in the box and fill in a device datasheet</li><li>convert between GB and GiB, mAh and Wh, inches and centimeters, pixels and PPI</li><li>calculate the wear level from the battery report and assess the device’s condition</li><li>spot incorrect or misleading parameters in advertisements</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Determining the Technical Parameters of Modern Technical Devices</li></ol></div></div><div class="pyto"><p>Lab rule: <b>every number must have a unit</b>. “16” says nothing; “16 GB RAM”, “16 cores” or “16 ms” are completely different things. If you write a number without a unit in your report, it counts as a mistake.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain what a technical parameter and a unit of measurement are, and how they affect a device’s capabilities</li><li>find the processor, RAM, disk, display and battery parameters in Windows 10/11 by following the exact path</li><li>pick the needed numbers out of a store listing or the spec in the box and fill in a device datasheet</li><li>convert between GB and GiB, mAh and Wh, inches and centimeters, pixels and PPI</li><li>calculate the wear level from the battery report and assess the device’s condition</li><li>spot incorrect or misleading parameters in advertisements</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Determining the Technical Parameters of Modern Technical Devices</li></ol></div></div><div class="pyto"><p>Lab rule: <b>every number must have a unit</b>. “16” says nothing; “16 GB RAM”, “16 cores” or “16 ms” are completely different things. If you write a number without a unit in your report, it counts as a mistake.</p></div></section>
 <div class="hook"><b class="q">Why does a new 512 GB SSD show only 476 GB in Windows?</b><p>Your friend bought a laptop on Uzum: the listing says “512 GB SSD, 16 GB RAM, 144 Hz display”. At home he opens it up — the disk is 476 GB, the screen runs at 60 Hz, and it says “Installed RAM 16.0 GB (15.7 GB usable)”. “I’ve been cheated!” he says. In fact nobody cheated him: all of these are “misunderstandings” that come from not knowing how to read technical parameters. Today you will check them yourself and be able to explain the cause in a minute.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -710,8 +710,8 @@ code{color:var(--accent)}
   <h3>Stage 1. Read the computer’s datasheet from Windows</h3>
   <ol class="steps">
     <li><div class="st-title">General information: the “About” window</div><p><kbd>Win</kbd>+<kbd>I</kbd> → <span class="menu">System → About</span>. From the “Device specifications” block, write down: <b>Device name</b>, <b>Processor</b>, <b>Installed RAM</b>, <b>System type</b> (64-bit operating system, x64-based processor). From the “Windows specifications” block: <b>Edition</b> (Home/Pro), <b>Version</b> (for example, 23H2), <b>OS build</b>. Every block has a “Copy” button — you can paste the text straight into your report.</p></li>
-    <li><div class="st-title">Processor: Task Manager</div><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → <span class="menu">Performance → CPU</span>. From the table at the bottom: <b>Base speed</b>, <b>Cores</b>, <b>Logical processors</b> (this is the number of threads), <b>L1/L2/L3 cache</b>, <b>Virtualization</b> (Enabled/Disabled). The full name of the processor is written in the top right corner.</p></li>
-    <li><div class="st-title">RAM</div><p>In the same window, <span class="menu">Memory</span>: the total size at top right (for example, 16.0 GB), and below: <b>Speed</b> (MT/s), <b>Slots used</b> (Slots used: 2 of 2), <b>Form factor</b> (SODIMM — laptop, DIMM — desktop), <b>Hardware reserved</b>.</p></li>
+    <li><div class="st-title">Processor: Task Manager</div><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → <span class="menu">Performance → CPU</span>. From the table below: <b>Base speed</b>, <b>Cores</b>, <b>Logical processors</b> (this is the number of threads), <b>L1/L2/L3 cache</b>, <b>Virtualization</b> (Enabled/Disabled). The full name of the processor is written in the top right corner.</p></li>
+    <li><div class="st-title">RAM</div><p>In the same window, <span class="menu">Memory</span>: the total capacity is at the top right (for example, 16.0 GB); below are <b>Speed</b> (MT/s), <b>Slots used</b> (2 of 2), <b>Form factor</b> (SODIMM for a laptop, DIMM for a desktop) and <b>Hardware reserved</b>.</p></li>
     <li><div class="st-title">Disk and video adapter</div><p>In the <span class="menu">Disk 0 (C:)</span> section: <b>Capacity</b> and <b>Type</b> (SSD or HDD). In the <span class="menu">GPU</span> section: the adapter name, <b>Dedicated GPU memory</b> — several GB on a discrete graphics card, very little or “Shared” memory on integrated graphics.</p></li>
     <li><div class="st-title">Disks and partitions</div><p><span class="menu">Settings → System → Storage → Advanced storage settings → Disks &amp; volumes</span>. Here you can see the disk model, total size and partitions (C:, recovery partition).</p></li>
     <li><div class="st-title">Display</div><p><span class="menu">Settings → System → Display → Advanced display</span>. In the “Display information” block: <b>Desktop mode</b> (for example, 1920×1080, 60 Hz), <b>Active signal mode</b>, <b>Bit depth</b>, <b>Color format</b>. At the top there is also a “Choose a refresh rate” list — don’t change it for now, that is in lab work 4.</p></li>
@@ -722,7 +722,7 @@ code{color:var(--accent)}
 
 Name                         NumberOfCores NumberOfLogicalProcessors MaxClockSpeed
 ----                         ------------- ------------------------- -------------
-(processor name)                         8                        12          2000
+(protsessor nomi)                        8                        12          2000
 
 PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object Capacity, Speed, DeviceLocator
 PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre></div>
@@ -1034,7 +1034,7 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
       w.querySelector('.a01-br').addEventListener('click',function(){ sel=[]; w.classList.remove('shown'); ol.querySelectorAll('li').forEach(function(li){ li.className=''; }); w.querySelector('.a01-r').textContent=''; });
     })();
     </script>
-    <p style="margin-top:12px"><b>Real task:</b> build a full datasheet card for your own laptop or home computer (in the order from task 6) and compare it with the listing of the same model in an online store. Find at least one difference or ambiguity and explain its cause.</p>
+    <p style="margin-top:12px"><b>Real task:</b> compile a full passport card for your own laptop or home computer (in the order given in task 6) and compare it with the listing of exactly the same model in an online store. Find at least one difference or ambiguity and explain the reason.</p>
   </div>
 </section>
 
@@ -1103,7 +1103,7 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
     <div><b>Number + unit</b>Every parameter is written with its unit; a number without a unit counts as a mistake in the report.</div>
     <div><b>Three sources</b>The About window — general, Task Manager — detailed, Advanced display — screen.</div>
     <div><b>Core ≠ thread</b>The difference between Cores and Logical processors is the most commonly confused pair.</div>
-    <div><b>GB and GiB</b>The disk “shrinking” is a difference in how it is counted, not a deception.</div>
+    <div><b>GB and GiB</b>A “shrinking” drive is a difference in the way of counting, not a fraud.</div>
     <div><b>Wh — the fair measure</b>Compare batteries in Wh; calculate wear from the powercfg report.</div>
     <div><b>PPI and Hz</b>Screen quality is determined by resolution, diagonal and refresh rate together.</div>
     <div><b>Don’t trust the listing — check</b>Compare important numbers against the official datasheet and the device itself.</div>

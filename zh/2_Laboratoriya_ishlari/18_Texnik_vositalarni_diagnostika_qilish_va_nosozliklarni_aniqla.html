@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ztv", "title": "诊断技术设备并识别故障", "lead": "“电脑变慢了”、“自己关机”、“有网但网页打不开”——这些不是原因，而是<b>症状</b>。今天你将像技术医生一样工作：收集症状、提出假设，并用Windows自带工具加以证实——可靠性监视器、事件查看器、任务管理器、内存和磁盘检查、电池报告。在“症状 → 原因”游戏中解决10个真实案例。", "duration": "2 个学时（80 分钟）", "goals": ["您可以使用六步的故障排除方法 （发现 → 假设 → 检查 → 计划 → 验证 → 文档）", "能通过可靠性监视器（perfmon /rel）和事件查看器（eventvwr.msc）判断问题从何时、因何开始", "您可以解读重要的事件代码 （Kernel-Power 41，磁盘7/153，应用程序错误1000，WHEA-Logger）", "您可以使用Windows工具检查内存，磁盘，系统文件和电池状态", "您可以使用ping，ipconfig和nslookup逐步解决网络问题", "根据设备和软件故障的症状识别并编写诊断报告"], "plan": ["诊断技术设备并识别故障"], "file": "18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ztv", "title": "诊断技术设备并识别故障", "lead": "“电脑变慢了”、“自己关机”、“有网但网页打不开”——这些不是原因，而是<b>症状</b>。今天你将像技术医生一样工作：收集症状、提出假设，并用Windows自带工具加以证实——可靠性监视器、事件查看器、任务管理器、内存和磁盘检查、电池报告。在“症状 → 原因”游戏中解决10个真实案例。", "duration": "2 个学时（80 分钟）", "goals": ["运用六步排障法（确认问题 → 假设 → 检验 → 计划 → 验证 → 记录）", "通过可靠性监视器（perfmon /rel）和事件查看器（eventvwr.msc）判断问题从何时、因何开始", "解读重要事件代码（Kernel-Power 41、Disk 7/153、Application Error 1000、WHEA-Logger）", "用 Windows 工具检查内存、磁盘、系统文件和电池的状态", "用 ping、ipconfig 和 nslookup 逐步定位网络问题", "根据症状区分硬件故障和软件故障，并撰写诊断报告"], "plan": ["诊断技术设备并识别故障"], "file": "18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以使用六步的故障排除方法 （发现 → 假设 → 检查 → 计划 → 验证 → 文档）</li><li>能通过可靠性监视器（perfmon /rel）和事件查看器（eventvwr.msc）判断问题从何时、因何开始</li><li>您可以解读重要的事件代码 （Kernel-Power 41，磁盘7/153，应用程序错误1000，WHEA-Logger）</li><li>您可以使用Windows工具检查内存，磁盘，系统文件和电池状态</li><li>您可以使用ping，ipconfig和nslookup逐步解决网络问题</li><li>根据设备和软件故障的症状识别并编写诊断报告</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>诊断技术设备并识别故障</li></ol></div></div><div class="pyto"><p>最重要的问题是：<b>“出问题之前改变了什么？”</b>更新、新程序、新设备、停电、搬动电脑……可靠性监视器正是逐日回答这个问题 :ik-grafik:</p></div></section>
-<div class="hook"><b class="q">每天凌晨3点电脑都会关掉.</b><p>每天下午，这个办公室的电脑会自动重新启动.有人说它是病毒，有人建议我们重装Windows. 技术人员在两分钟内打开可靠性监控器：每天同一时间 <i>Windows无法正确删除</i>， 报道称 <i>核心- 电源 41</i>然后他看着窗户：下午，太阳落在了系统区块上，风扇里充满了灰尘.原因是热量过高.基于证据的诊断将"预测"转变为可靠的结论.今天我们将学习这一点.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>运用六步排障法（确认问题 → 假设 → 检验 → 计划 → 验证 → 记录）</li><li>通过可靠性监视器（perfmon /rel）和事件查看器（eventvwr.msc）判断问题从何时、因何开始</li><li>解读重要事件代码（Kernel-Power 41、Disk 7/153、Application Error 1000、WHEA-Logger）</li><li>用 Windows 工具检查内存、磁盘、系统文件和电池的状态</li><li>用 ping、ipconfig 和 nslookup 逐步定位网络问题</li><li>根据症状区分硬件故障和软件故障，并撰写诊断报告</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>诊断技术设备并识别故障</li></ol></div></div><div class="pyto"><p>最重要的问题是：<b>“出问题之前改变了什么？”</b>更新、新程序、新设备、停电、搬动电脑……可靠性监视器正是逐日回答这个问题 :ik-grafik:</p></div></section>
+<div class="hook"><b class="q">电脑每天下午 3 点左右就“挂掉”。闹鬼了吗？</b><p>教研室的电脑每天下午都会自己重启。有人说是病毒，有人建议重装 Windows。值班技术员只用 2 分钟就打开了可靠性监视程序：每天同一时间都记录着<i>“Windows 没有正常关闭”</i>，事件日志中是 <i>Kernel-Power 41</i>。接着他看向窗户：下午阳光正好照在主机上，风扇里积满灰尘。原因是过热。基于证据的诊断能把“猜测”变成可靠的结论。今天我们就学这个。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Belgi (simptom)","d":"用户所看到或听到的情况：缓慢，沉，蓝屏幕，噪音."},
    {"t":"假设 （可能的原因）","d":"解释症状的假设，诊断证据可以证明或否定."},
@@ -663,25 +663,25 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>专业的技术人员发现故障并非是因为"偶然按". <b>模式</b> 广泛使用的六步模型 （在国际IT认证程序中也这样读）：</p>
+  <p>专业技术员排除故障靠的不是“乱按一通”，而是<b>方法</b>。下面是广泛使用的六步模型（国际 IT 认证课程也这样教）：</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>找出问题</h4><p>询问用户是否有备份，重现字符，查看"什么改变了？"</p></div>
-    <div class="feature"><div class="ic">2</div><h4>假设</h4><p>可能的原因列表：首先最简单，然后可能是上面 （电缆，电源，设置）.</p></div>
-    <div class="feature"><div class="ic">3</div><h4>假设检验</h4><p>收集证据：日志，测试，分离.如果被拒绝，那就是下一个假设.</p></div>
-    <div class="feature"><div class="ic">4</div><h4>规划和执行</h4><p>规划解决方案 （储备，权限，时间） 并执行.</p></div>
-    <div class="feature"><div class="ic">5</div><h4>确认</h4><p>检查所有是否有效，并采取预防措施以避免重复.</p></div>
-    <div class="feature"><div class="ic">6</div><h4>文件化</h4><p>标志，原因，解决方案和结果在日记中记录下来.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>找出问题</h4><p>询问用户、复现症状、问“改动过什么？”、了解是否有备份。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>假设</h4><p>列出可能原因：先考虑最简单、概率最高的（线缆、电源、设置）。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>检验假设</h4><p>收集证据：日志、测试、隔离。假设被否定就换下一个。</p></div>
+    <div class="feature"><div class="ic">4</div><h4>计划与实施</h4><p>规划解决方案（备份、授权、时间）并实施。</p></div>
+    <div class="feature"><div class="ic">5</div><h4>确认</h4><p>检查一切是否正常，并采取预防措施避免再次发生。</p></div>
+    <div class="feature"><div class="ic">6</div><h4>记录归档</h4><p>把症状、原因、解决办法和结果记入日志：下次 5 分钟就能解决。</p></div>
   </div>
-  <div class="table-wrap"><div class="cap">表18.1 . Windows诊断工具  哪个工具对哪一个问题</div>
-  <table><thead><tr><th>问题</th><th>工具</th><th>如何打开</th></tr></thead><tbody>
-    <tr><td>问题是什么时候开始的？</td><td>可靠性监视器</td><td><code>perfmon /rel</code> 或 控制面板 → 安全与服务 → 技术服务 → 查看可靠性历史记录</td></tr>
-    <tr><td>什么是错误，哪个来源？</td><td>活动日志</td><td><code>eventvwr.msc</code> → Windows日志 → 系统 / 应用程序</td></tr>
-    <tr><td>现在是什么消耗资源的呢？</td><td>任务调度员，资源监控员</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>; <code>resmon</code></td></tr>
-    <tr><td>工作记忆可以吗？</td><td>在Windows内存中检查</td><td><code>mdsched.exe</code> （检查重新加载）</td></tr>
-    <tr><td>磁盘是没有问题的吗？</td><td>标签： 中文</td><td><code>Get-PhysicalDisk</code>, <code>chkdsk C: /scan</code>制造商或免费的SMART应用程序</td></tr>
-    <tr><td>系统文件是否完整？</td><td>这里是 sfc，DISM</td><td><code>sfc /scannow</code>; <code>DISM /Online /Cleanup-Image /RestoreHealth</code></td></tr>
-    <tr><td>电池耗尽了多少时间？</td><td>电池报告</td><td><code>powercfg /batteryreport</code></td></tr>
-    <tr><td>网络的哪一个环断了？</td><td>ipconfig， ping， nslookup， tracert 在线查看</td><td>命令行</td></tr>
+  <div class="table-wrap"><div class="cap">表 18.1 Windows 诊断工具：“什么问题用什么工具”</div>
+  <table><thead><tr><th>问题</th><th>工具</th><th>打开方式</th></tr></thead><tbody>
+    <tr><td>问题什么时候开始的？之前改动过什么？</td><td>可靠性监视器</td><td><code>perfmon /rel</code> 或 控制面板 → 安全和维护 → 维护 → 查看可靠性历史记录</td></tr>
+    <tr><td>具体是什么错误、来自哪个来源？</td><td>事件日志</td><td><code>eventvwr.msc</code> → Windows 日志 → 系统 / 应用程序</td></tr>
+    <tr><td>现在是什么在“吃”资源？</td><td>任务管理器、资源监视器</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>; <code>resmon</code></td></tr>
+    <tr><td>内存是否正常？</td><td>Windows 内存诊断</td><td><code>mdsched.exe</code>（重启时检测）</td></tr>
+    <tr><td>磁盘是否健康？</td><td>S.M.A.R.T.、chkdsk</td><td><code>Get-PhysicalDisk</code>、<code>chkdsk C: /scan</code>、制造商或免费的 SMART 软件</td></tr>
+    <tr><td>系统文件是否完好？</td><td>sfc、DISM</td><td><code>sfc /scannow</code>; <code>DISM /Online /Cleanup-Image /RestoreHealth</code></td></tr>
+    <tr><td>电池“老化”到什么程度？</td><td>电池报告</td><td><code>powercfg /batteryreport</code></td></tr>
+    <tr><td>网络的哪个环节断了？</td><td>ipconfig、ping、nslookup、tracert</td><td>命令提示符</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"Kernel-Power 41 事件总是表示电源组件故障.","a":false,"e":"它只会说系统无法正确关机，原因可能是过热，电源故障，硬件错误或按被迫关闭."},
@@ -694,75 +694,75 @@ code{color:var(--accent)}
 <section class="sec" data-toc="实验课" data-sub="主题 18.1">
   <h2>诊断技术设备并识别故障</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-maqsad: 实验目的</h4><p>使用安装的 Windows 诊断工具检查计算机和外围设备的技术状况;从故障迹象中确定可能的原因并以证据证明其;在标准报告形式记录诊断结果.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-asbob: 设备与软件</h4><p>有Windows 10/11的计算机或笔记本电脑 （有管理员权限），互联网. 设备： <code>perfmon /rel</code>, <code>eventvwr.msc</code>，任务调度员， <code>resmon</code>, <code>mdsched.exe</code>, <code>chkdsk</code>, <code>sfc</code>, <code>DISM</code>, <code>powercfg</code>, <code>ping</code>, <code>ipconfig</code>, <code>nslookup</code>，PowerShell . 任选：免费的温度和SMART显示器 （可以从官方网站获取）.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: 实验目的</h4><p>用 Windows 内置诊断工具检查电脑及外围设备的技术状态；根据故障表现判断可能原因并用证据证实；按标准报告格式记录诊断结果。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: 设备与软件</h4><p>装有 Windows 10/11 的电脑或笔记本（需管理员权限）、互联网。工具：<code>perfmon /rel</code>、<code>eventvwr.msc</code>、任务管理器、<code>resmon</code>、<code>mdsched.exe</code>、<code>chkdsk</code>、<code>sfc</code>、<code>DISM</code>、<code>powercfg</code>、<code>ping</code>、<code>ipconfig</code>、<code>nslookup</code>、PowerShell。可选：显示温度和 SMART 数据的免费软件（从官网下载）。</p></div>
   </div>
-  <div class="callout warn"><b>你必须小心.</b> <code>chkdsk /f</code> 和第 <code>/r</code> 需要在系统磁盘上重新加载，可能会花费很长时间. 在实验室里只有老师的许可才能使用. 存储测试重启计算机：先保存所有文件.</div>
+  <div class="callout warn"><b>请小心。</b>在系统盘上执行 <code>chkdsk /f</code> 和 <code>/r</code> 需要重启，且可能耗时很长；在实验室中须经教师允许。内存测试会重启电脑：请先保存所有文件。</div>
 
-  <h3>样本任务 1. 可靠性监控器 计算机日记</h3>
+  <h3>示例任务 1：可靠性监视程序，“电脑的日记”</h3>
   <ol class="steps">
-    <li><div class="st-title">请打开</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>perfmon /rel</code>. 或者打入开始 → 可信度 → 查看可信度历史.</p></li>
-    <li><div class="st-title">读图</div><p>蓝色线 <b>稳定性指数</b> （1至10）. 下一行是应用程序错误，Windows错误，其他错误 （红色X），警告 （黄色），信息 （蓝色i） 更新和安装）. <b>日 / 周</b> 取代一个字母</p></li>
-    <li><div class="st-title">选择一个日期</div><p>点击索引的截止日期：详情在下方 哪个应用程序被停机，安装了什么更新.双击该行 打开技术细节 （错误模块，代码）.</p></li>
-    <li><div class="st-title">对于报告</div><p>下面的 <b>保存可靠历史记录</b> 一个XML文件.请截图过去两周的时间表，并描述最糟糕的一天.</p></li>
+    <li><div class="st-title">请打开</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>perfmon /rel</code>。或在 Start 中输入“可靠性”→“查看可靠性历史记录”。</p></li>
+    <li><div class="st-title">读图</div><p>蓝线是<b>稳定性指数</b>（1 到 10）。下面各行是：应用程序故障、Windows 故障、其他故障（红色 X）、警告（黄色）、信息（蓝色“i”：更新和安装）。可按<b>天 / 周</b>切换视图。</p></li>
+    <li><div class="st-title">选择日期</div><p>点击指数急剧下降的那一天：下方显示详情，即哪个程序停止工作、安装了哪个更新。双击某一行打开“技术详细信息”（出错模块、代码）。</p></li>
+    <li><div class="st-title">用于报告</div><p>底部的<b>“保存可靠性历史记录”</b>会生成 XML 文件。截取最近 2 周的图表，并说明最差的那一天。</p></li>
   </ol>
 
-  <h3>范例任务2 . 在事件日记中搜索</h3>
+  <h3>示例任务 2：在事件日志中查找</h3>
   <ol class="steps">
-    <li><div class="st-title">需要的日志</div><p><code>eventvwr.msc</code> → <b>Windows日志 → 系统</b> 设备，驱动器，关闭/燃烧; <b>应用程序</b> 应用程序错误</p></li>
-    <li><div class="st-title">筛选器</div><p>在右侧面板中 <b>过当前日志</b>： 级别 关键和错误;时间 最近7天; Event ID  如需， <code>41,6008</code>. 常用的过器 <b>创建自定义视图</b> 现在就把它放在</p></li>
-    <li><div class="st-title">阅读事件</div><p>标签中的文本;重要字段： <b>源码 在线</b>, <b>事件代码 （事件ID）</b>时间.如果一个事件经常发生，那么就是这个标记. 一个随机的警报往往是噪音.</p></li>
+    <li><div class="st-title">需要查看的日志</div><p><code>eventvwr.msc</code> → <b>Windows 日志 → 系统（System）</b>：硬件、驱动、关机/开机；<b>应用程序（Application）</b>：程序错误。</p></li>
+    <li><div class="st-title">过滤器</div><p>在右侧面板中点击<b>筛选当前日志（Filter Current Log）</b>：级别选“关键”和“错误”；时间选近 7 天；需要时填事件 ID，例如 <code>41,6008</code>。常用的筛选器可用<b>创建自定义视图（Create Custom View）</b>保存。</p></li>
+    <li><div class="st-title">阅读事件</div><p>“常规”选项卡中是文字说明；重要字段有：<b>来源（Source）</b>、<b>事件 ID（Event ID）</b>、时间。同一事件规律性重复就是线索。单独一条偶然的警告往往只是噪声。</p></li>
   </ol>
-  <div class="table-wrap"><div class="cap">表18.2 诊断常见事件</div>
-  <table><thead><tr><th>来源 / ID</th><th>含义</th><th>在哪里查看</th></tr></thead><tbody>
-    <tr><td>核心- 电源 41</td><td>系统未被正常关闭而重新启动</td><td>供热，电源组，电网，强制关闭</td></tr>
-    <tr><td>事件记录 6008</td><td>上一个删除未预期</td><td>发生在何时 ？ 与 41</td></tr>
-    <tr><td>错误检查 1001</td><td>在蓝屏 （停止错误） 之后重新加载</td><td>错误代码和垃圾文件;驱动程序或内存</td></tr>
-    <tr><td>驱动器 7 / 153</td><td>磁盘上错误的封锁/输出操作再次尝试</td><td>SMART，有线 （在计算机上），备份 立即</td></tr>
-    <tr><td>在WHE-Logger中</td><td>设备错误消息 （处理器，内存，PCIe）</td><td>温度，超时，内存和驱动器</td></tr>
-    <tr><td>应用程序错误 1000</td><td>应用程序意外停止</td><td>错误模块名称：插件，库，应用程序本身</td></tr>
+  <div class="table-wrap"><div class="cap">表 18.2 诊断中常见的事件</div>
+  <table><thead><tr><th>来源 / ID</th><th>含义</th><th>应查看哪里</th></tr></thead><tbody>
+    <tr><td>Kernel-Power 41</td><td>系统未正常关机就重新启动了</td><td>过热、电源、电网、强制关机</td></tr>
+    <tr><td>EventLog 6008</td><td>上一次关机是意外的</td><td>与 41 号事件对照，确定发生时间</td></tr>
+    <tr><td>BugCheck 1001</td><td>蓝屏（停止错误）后重新启动</td><td>错误代码和转储文件；驱动或内存</td></tr>
+    <tr><td>Disk 7 / Disk 153</td><td>磁盘上有坏块 / 输入输出操作被重试</td><td>SMART、线缆（台式机）、备份：须立即处理</td></tr>
+    <tr><td>WHEA-Logger</td><td>硬件错误报告（处理器、内存、PCIe）</td><td>温度、超频、内存、驱动</td></tr>
+    <tr><td>Application Error 1000</td><td>应用程序意外停止</td><td>“出错模块”名称：插件、库或应用本身</td></tr>
   </tbody></table></div>
 
-  <h3>模范任务3 . 检查设备的状态</h3>
+  <h3>示例任务 3：检查硬件状态</h3>
   <div class="tabs">
     <div class="tab" data-label="Xotira">
       <ol class="steps">
-        <li><div class="st-title">测试</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mdsched.exe</code> → <b>现在重新下载并检查问题</b>. 测试持续几分钟 （可以选择F1扩展模式）.</p></li>
-        <li><div class="st-title">结果</div><p>返回后，结果会显示在通知表上;如果没有找到 <code>eventvwr.msc</code> → 系统 → 来源 <b>在 MemoryDiagnostics-Results</b>.</p></li>
+        <li><div class="st-title">测试</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>mdsched.exe</code> → <b>立即重新启动并检查问题</b>。测试持续几分钟（按 F1 可选择扩展模式）。</p></li>
+        <li><div class="st-title">结果</div><p>重新登录后结果会以通知形式显示；找不到时：<code>eventvwr.msc</code> → 系统 → 来源 <b>MemoryDiagnostics-Results</b>。</p></li>
       </ol>
     </div>
     <div class="tab" data-label="Disk">
       <ol class="steps">
-        <li><div class="st-title">SMART 状态</div><p>在 PowerShell （管理员）： <code>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</code>. 如果没有Healthy ，或者存储磁盘7/153 <b>首先备份</b>然后是分析.</p></li>
-        <li><div class="st-title">文件系统</div><p><code>chkdsk C: /scan</code> Windows 将检查是否 NTFS 正在运行. 如果发现错误，将会在下一次重载时安排修复.</p></li>
-        <li><div class="st-title">优化状态</div><p>启动 → 驱动器对冲和优化 （<code>dfrgui</code>）：显示磁盘类型 （SSD/HDD） 和最后一次优化日期.</p></li>
+        <li><div class="st-title">SMART 状态</div><p>PowerShell（管理员）：<code>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</code>。如果不是“Healthy”或日志中有 Disk 7/153，要<b>先备份</b>，再分析。</p></li>
+        <li><div class="st-title">文件系统</div><p><code>chkdsk C: /scan</code> 在 Windows 运行时检查 NTFS。如果发现错误，修复会安排在下次重启时进行。</p></li>
+        <li><div class="st-title">优化状态</div><p>Start →“碎片整理和优化驱动器”（<code>dfrgui</code>）：可查看磁盘类型（SSD/HDD）和上次优化日期。</p></li>
       </ol>
     </div>
     <div class="tab" data-label="Tizim fayllari">
       <ol class="steps">
-        <li><div class="st-title">DISM，然后是 sfc</div><p>命令行 （管理员）： <code>DISM /Online /Cleanup-Image /RestoreHealth</code> （可能需要互联网），然后 <code>sfc /scannow</code>.</p></li>
-        <li><div class="st-title">读取结果</div><p>Windows资源保护没有发现任何完整性违规情况; found corrupt files and successfully repaired them. 这两个命令的结果截图：</p></li>
+        <li><div class="st-title">先 DISM，后 sfc</div><p>命令提示符（管理员）：先执行 <code>DISM /Online /Cleanup-Image /RestoreHealth</code>（可能需要联网），再执行 <code>sfc /scannow</code>。</p></li>
+        <li><div class="st-title">读取结果</div><p>“Windows Resource Protection did not find any integrity violations”表示没有损坏；“found corrupt files and successfully repaired them”表示已修复。请截取两条命令的结果。</p></li>
       </ol>
     </div>
     <div class="tab" data-label="Batareya">
       <ol class="steps">
-        <li><div class="st-title">报告</div><p>在命令行中： <code>powercfg /batteryreport</code>. HTML 报告将存储到当前文件 （路径在屏幕上显示）.</p></li>
-        <li><div class="st-title">请阅读</div><p><b>设计容量</b> （工厂容量） 和 <b>全充电容量</b> 它们的比率是电池健康. <b>电池容量历史</b> 图表显示了磨损的动态.</p></li>
+        <li><div class="st-title">报告</div><p>在命令提示符中执行 <code>powercfg /batteryreport</code>。HTML 报告保存在当前文件夹（路径会显示在屏幕上）。</p></li>
+        <li><div class="st-title">请阅读</div><p><b>Design capacity</b>（出厂容量）和 <b>Full charge capacity</b>（当前满电容量）。二者之比就是电池的“健康度”。<b>Battery capacity history</b> 表显示电池老化过程。</p></li>
       </ol>
     </div>
   </div>
 
-  <h3>范例任务 4. 分层网络问题</h3>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd  不能打开网站</span></div><pre>C:\&gt; ipconfig                 ← IP manzil bormi? 169.254.x.x bo‘lsa — DHCP dan manzil olinmagan
+  <h3>示例任务 4：逐层定位网络问题</h3>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd：“网站打不开”</span></div><pre>C:\&gt; ipconfig                 ← IP manzil bormi? 169.254.x.x bo‘lsa — DHCP dan manzil olinmagan
 C:\&gt; ping 192.168.1.1          ← shlyuz (router) javob beradimi?
 C:\&gt; ping 8.8.8.8              ← Internetgacha IP orqali yetib boramizmi?
 C:\&gt; nslookup google.com       ← DNS nom → IP ni topadimi?
 C:\&gt; ipconfig /flushdns        ← DNS keshini tozalash
 C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pre></div>
-  <p>逻辑： <b>从下到上</b>. 没有IP地址 → 有线/Wi‐Fi/DHCP; 网关不响应 → 局域网; 8.8.8.8可以，但无法找到名称 → <b>DNS</b>; 只有一个站点无法打开，所有网站都能打开 → 站点本身或浏览器.</p>
+  <p>思路：<b>自下而上</b>。没有 IP 地址 → 网线/Wi‑Fi/DHCP；网关无响应 → 局域网；8.8.8.8 有响应但域名解析不了 → <b>DNS</b>；一切正常只有一个网站打不开 → 网站本身或浏览器。</p>
 
-  <h3>实验室游戏： 标志 → 原因</h3>
-  <p>这里有10个真实情况，每一个都包含了证据和迹象. <b>可能的原因</b> 通过 <b>通过</b> 选择. 每个正确的选择 1 分 （共 20 分）. 建议 1 分.目标： <b>16分以上</b>.</p>
+  <h3>实验小游戏：“症状 → 原因”</h3>
+  <p>10 个真实案例。每个都给出症状和证据。请选出<b>可能的原因</b>和<b>用于证实它的工具</b>。每选对一项得 1 分（共 20 分）。使用“提示”扣 1 分。目标：<b>16 分以上</b>。</p>
   <div class="card" id="a18-g">
     <style>
       #a18-g .a18-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -783,7 +783,7 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
     <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
       <button class="btn sm" type="button" id="a18-hint">:ik-savol: 提示（−1）</button>
       <button class="btn sm primary" type="button" id="a18-ok">:ik-tekshir: 检查答案</button>
-      <button class="btn sm" type="button" id="a18-next">下一个状态 ▶</button>
+      <button class="btn sm" type="button" id="a18-next">下一个案例 ▶</button>
       <button class="btn sm" type="button" id="a18-re">:ik-takror: 重来</button>
     </div>
     <div class="a18-sum" id="a18-sum"></div>
@@ -848,18 +848,18 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">七个任务：一页自动检查四，五页在您的计算机上.</p>
+  <p class="lead-p">7 个任务：1–4 在页面上自动检查，5–7 在你自己的电脑上完成。</p>
 
-  <h3>第1个任务：在诊所16+分</h3>
-  <p>在"证据 → 原因"游戏中获得16分或以上的建议. 请将结果截图添加到报告中. <span class="xp">+ 15 个XP</span></p>
+  <h3>任务 1：在诊所中得 16 分以上</h3>
+  <p>在“症状 → 原因”游戏中不用提示得到 16 分及以上。把结果截图放进报告。<span class="xp">+15 XP</span></p>
 
-  <h3>任务2 . 6阶段的方法</h3>
-  <div class="w-order" data-title="请排列步骤" data-desc="这是一个正确的顺序来消除不良."><script type="application/json">
+  <h3>任务 2：六步法</h3>
+  <div class="w-order" data-title="请排列步骤" data-desc="排障方法的正确顺序。"><script type="application/json">
   ["找出问题：问，重现符号，什么改变了？","假设可能的原因","通过证据验证假设","制定和实施解决方案计划","检查和预防措施","记录标志，原因，解决方案和结果"]
   </script></div>
 
-  <h3>任务3 . 工具及其功能</h3>
-  <div class="w-match" data-title="进行对照"><script type="application/json">
+  <h3>任务 3：工具与用途</h3>
+  <div class="w-match" data-title="配对"><script type="application/json">
   [["perfmon /rel","日常性和错误历史"],
    ["eventvwr.msc","源代码的详细事件"],
    ["mdsched.exe","在重载时检查工作内存"],
@@ -869,79 +869,79 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
    ["nslookup","检查域名 DNS 响应"]]
   </script></div>
 
-  <h3>第4个任务：解释事件</h3>
-  <div class="w-quiz" data-title="阅读期刊"><script type="application/json">
+  <h3>任务 4：解读事件</h3>
+  <div class="w-quiz" data-title="阅读日志"><script type="application/json">
   [{"q":"系统日志同时显示了Kernel-Power 41和EventLog 6008. 这表明什么？","o":["系统意外停机而不是直接关闭","成功更新Windows","打印机没有纸张","用户输入错误的密码"],"a":0,"e":"Ikkalasi ham kutilmagan o‘chishni qayd etadi; sabab esa boshqa dalillardan topiladi."},
    {"q":"«Application Error 1000» hodisasida «Faulting module name: nvlddmkm.sys» emas, balki «someplugin.dll» ko‘rsatilgan. Birinchi gipoteza?","o":["这个插件/库是原因","Videokarta kuygan","Disk nosoz","Elektr tarmog‘i"],"a":0,"e":"错误模块是最明显的痕迹. 请关闭插件并重新尝试."},
    {"q":"一个星期的稳定性指数是10，12日下降到4，那天，图形驱动程序更新在\"新闻\"行.","o":["驱动程序更新强烈的嫌疑人，需要退回测试","Indeks ahamiyatsiz","Disk almashtirilsin","获取一个新的显示器"],"a":0,"e":"Vaqt bo‘yicha moslik — kuchli dalil; Roll Back bilan gipotezani tekshirish mumkin."},
    {"q":"磁盘153警告日益增加.","o":["备份重要数据","磁盘碎片整理","重新安装 Windows","什么都不做"],"a":0,"e":"磁盘可能正在发生故障."}]
   </script></div>
 
-  <h3>第五任务：医疗检查您的计算机</h3>
+  <h3>任务 5：给你的电脑做“体检”</h3>
   <ul class="checklist">
-    <li data-pts="2">可信度监控：分析过去2周的图表和最低指数日</li>
-    <li data-pts="2">事件日志： 7天的特殊版本; 3个事件表 （来源，ID，含义）</li>
+    <li data-pts="2">可靠性监视程序：最近 2 周的图表及指数最低那天的分析</li>
+    <li data-pts="2">事件日志：“关键 + 错误，7 天”自定义视图；3 个事件的表格（来源、ID、含义）</li>
     <li data-pts="2"><code>Get-PhysicalDisk</code> 和第 <code>chkdsk C: /scan</code> 的结果</li>
-    <li data-pts="2"><code>DISM … /RestoreHealth</code> 和第 <code>sfc /scannow</code> 的结果</li>
-    <li data-pts="1">如果是笔记本电脑 <code>powercfg /batteryreport</code>： 设计和容量，健康百分比</li>
-    <li data-pts="1">任务控制器：最多的3个CPU/内存流程和不必要的运行程序</li>
+    <li data-pts="2"><code>DISM … /RestoreHealth</code> 和 <code>sfc /scannow</code> 的结果</li>
+    <li data-pts="1">如果是笔记本：<code>powercfg /batteryreport</code> 的设计容量、满充容量和健康百分比</li>
+    <li data-pts="1">任务管理器：占用 CPU/内存最多的 3 个进程，以及不需要的开机启动程序</li>
   </ul>
 
-  <h3>第6课 . 记忆测试 （教师允许）</h3>
-  <p><code>mdsched.exe</code> 进行标准测试，结果在"事件杂志" <b>在 MemoryDiagnostics-Results</b> 接下来我们将会从事件中获取数据，并把它输入到报告中. <span class="xp">+ 10 个XP</span></p>
+  <h3>任务 6：内存测试（经教师允许）</h3>
+  <p>用 <code>mdsched.exe</code> 做标准测试，从事件日志的 <b>MemoryDiagnostics-Results</b> 事件中取得结果并写入报告。<span class="xp">+10 XP</span></p>
 
-  <h3>第7个任务. 人为失败</h3>
-  <p>您的合作伙伴可能会在隐蔽的情况下创建安全故障：将DNS服务器转移到错误的位置，将显示器电缆切换为另一个输入并未更改显示器的输入源，将音频发送至其他设备，将打印机置于"暂停"，或在设备控制器中关闭USB设备. 你用六步的诊断方法，记录每一个阶段. <span class="xp">+ 20 个 XP</span></p>
+  <h3>任务 7：两人一组制造“人为故障”</h3>
+  <p>你的搭档瞒着你制造一个无害故障：把 DNS 服务器改成错误地址、把显示器线缆换到另一个输入口而不更改显示器的输入源、把声音输出指向别的设备、把打印机设为“暂停”，或在设备管理器中禁用某个 USB 设备。你按六步法诊断，并记录每一步。然后互换角色。<span class="xp">+20 XP</span></p>
 </section>
 
-<section class="sec" data-toc="执行程序和报告" data-sub="报告">
-  <h2>执行步骤与报告格式</h2>
-  <div class="w-order" data-title="实验室工作顺序" data-desc="让工作按顺序进行."><script type="application/json">
+<section class="sec" data-toc="实验步骤与报告" data-sub="报告">
+  <h2>实验步骤与报告格式</h2>
+  <div class="w-order" data-title="实验步骤" data-desc="把实验阶段按正确顺序排列。"><script type="application/json">
   ["下载计算机的基本信息 （型号，OT，磁盘类型）","通过可靠性监控评估总体情况","在事件日志中过关键和错误事件","检查内存，磁盘，系统文件和电池","从底部向上检查网络","为发现的问题表格化假设和证据","编制建议和诊断报告"]
   </script></div>
-  <p><b>报告内容</b> 文件： <code>Lab18_Familiya_Guruh.pdf</code>. 形式：  诊断证件</p>
+  <p><b>报告</b>文件：<code>Lab18_Familiya_Guruh.pdf</code>。形式为“诊断记录单”：</p>
   <ul class="checklist">
-    <li data-pts="1">对象：计算机型号，OT版本，磁盘类型，检查日期，检查器</li>
-    <li data-pts="2">检查时间表：工具，命令，结果，规范/偏差</li>
-    <li data-pts="2">发现的问题：标志 → 假设 → 证据 → 结论 （至少2个;如果没有问题 ，则游戏中的2个情况）</li>
-    <li data-pts="2">截图：可靠性监控，过日志，磁盘/sfc结果</li>
-    <li data-pts="2">建议：应急，有计划，预防</li>
-    <li data-pts="1">一对夫妇的"人工故障记录"</li>
+    <li data-pts="1">对象：电脑型号、操作系统版本、磁盘类型、检查日期、检查人</li>
+    <li data-pts="2">检查表：工具、命令、结果、正常 / 偏离正常</li>
+    <li data-pts="2">发现的问题：症状 → 假设 → 证据 → 结论（至少 2 个；如无问题，用游戏中的 2 个案例）</li>
+    <li data-pts="2">截图：可靠性监视程序、筛选后的日志、磁盘/sfc 结果</li>
+    <li data-pts="2">建议：紧急的、计划内的、预防性的</li>
+    <li data-pts="1">两人“人为故障”练习记录</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>错误地认为是病因 （sekin 意味着病毒）</td><td>错误的治疗</td><td>假设 → 证据 → 结论</td></tr>
-    <tr><td>同时更改多个项</td><td>原因仍未知</td><td>一个更改 一个测试</td></tr>
-    <tr><td>在磁盘故障时尝试在没有备份的情况下进行修复</td><td>数据丢失</td><td>首先备份，然后 chkdsk/替换</td></tr>
-    <tr><td>每一次日志提醒都会让人感到恐慌</td><td>失去了时间</td><td>查找重复的事件和符合符号</td></tr>
-    <tr><td>不检查任何简单的东西 （电缆，电源，输入源）</td><td>每小时搜索</td><td>之前的简单廉价检查</td></tr>
-    <tr><td>不写结果</td><td>下次重新开始</td><td>日期：标志，原因，解决方案，日期</td></tr>
-    <tr><td>立即重新安装 Windows</td><td>数据和时间的损失， 硬件造成</td><td>作为最后的手段，</td></tr>
+    <tr><td>把症状当原因（“慢，所以是病毒”）</td><td>“治”错了地方</td><td>假设 → 证据 → 结论</td></tr>
+    <tr><td>同时改动很多东西</td><td>原因仍不清楚</td><td>一次改动，一次测试</td></tr>
+    <tr><td>不做备份就去“修”磁盘错误</td><td>数据丢失</td><td>先备份，再 chkdsk 或更换</td></tr>
+    <tr><td>一看到日志警告就慌</td><td>浪费时间</td><td>查找重复出现且与症状相符的事件</td></tr>
+    <tr><td>不检查简单的东西（线缆、电源、输入源）</td><td>几个小时的“高深”排查</td><td>先做简单、低成本的检查</td></tr>
+    <tr><td>不记录结果</td><td>下次又要从头开始</td><td>日志：症状、原因、解决办法、日期</td></tr>
+    <tr><td>直接重装 Windows</td><td>丢数据、费时间，硬件原因依旧存在</td><td>仅作为最后手段，且先备份</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主管级别： 办公室电脑  3个投诉</h3>
-    <p>一台电脑有三个问题： （1） 早上第一次启动时会充电5分钟; （2） 下午偶尔会关闭; （3） Excel会被困在大文件中. 可靠性监控：3周前安装了新的杀毒软件，此后的索引为67. 日志：每天12个Kernel-Power 41;没有磁盘错误. 任务调度器：运行时有11个应用程序，4GB的RAM，在打开Excel的时候占用95%.风扇孔里有一层灰尘. <span class="xp">+ 50 XP 的时间</span></p>
-    <div class="w-match" data-title="将每个投诉与原因和解决方案联系起来"><script type="application/json">
+    <h3>Boss level：“教研室电脑的三个投诉”</h3>
+    <p>关于一台电脑的三个投诉：(1) 早上第一次开机要 5 分钟；(2) 下午不时自动关机；(3) Excel 处理大文件时卡死。可靠性监视程序：3 周前安装了“新杀毒软件”，之后指数为 6–7。日志：每天 1–2 条 Kernel-Power 41；没有 Disk 错误。任务管理器：开机启动 11 个程序；内存 4 GB，打开 Excel 时占用 95%。风扇通风孔积了一层灰。<span class="xp">+50 XP</span></p>
+    <div class="w-match" data-title="把每个投诉与原因和解决办法对应起来"><script type="application/json">
     [["清晨缓慢加载","在启动时删除不需要的程序和二次杀毒软件"],
      ["在中午关闭 （Kernel-Power 41）","采暖：除尘和温度监测"],
      ["在Excel中大文件的固化","缺少RAM 增加 RAM 或优化工作流程"],
      ["没有磁盘错误","暂时不需要更换磁盘"],
      ["稳定性指数3周前下降","时间一致性：检查当天安装的应用"]]
     </script></div>
-    <p style="margin-top:10px"><b>附加 （报告）：</b> 填写这个计算机的"诊断表"：每个投诉的证据，结论，优先级和计划建议.</p>
+    <p style="margin-top:10px"><b>附加内容（写入报告）：</b>为这台电脑填写“诊断记录单”：每个投诉的证据、结论、优先处理建议和计划性建议。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"开启可靠性监控的命令？","o":["perfmon /rel","eventvwr","mdsched","msinfo"],"a":0,"e":"perfmon /rel 稳定性指数和错误记录."},
    {"q":"诊断的第一步是什么？","o":["查找问题： 请求并重现符号","重新安装 Windows","更新所有驱动程序","Diskni formatlash"],"a":0,"e":"没有问题，就不可能有正确的假设."},
    {"q":"ping 8.8.8.8 ishlaydi, ping google.com — «could not find host». Muammo qayerda?","o":["DNS","无线网络适配器","Kabel","Router quvvati"],"a":0,"e":"有IP连接，没有名称解决方案."},
@@ -953,42 +953,42 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>标志和原因有什么不同？举一个例子.</summary><p>标志是观察到的情况 （电脑关机），原因引发的因素 （由于雾气而升温）.一个标志可能有多种原因，因此需要证据.</p></details>
-    <details class="qa"><summary>这六个步骤可以帮助你消除不适.</summary><p>确定问题;假设;验证假设;计划和执行;确认和预防完全运行;记录.</p></details>
-    <details class="qa"><summary>可信度监测器有什么比"事件日报"更好？</summary><p>视觉图表按日期显示错误，并列出稳定性指数和安装. 它快速回答了"何时以及之后的问题"，而杂志提供了详细的来源和代码.</p></details>
-    <details class="qa"><summary>核心动力41事件意味着什么，不意味着什么？</summary><p>它表示系统没有直接关闭而重新启动;它不说明原因 （电热，功率，设备，强制关机）.</p></details>
-    <details class="qa"><summary>磁盘故障的症状和证据有哪些？</summary><p>缓慢打开，错误加载和读取;存储盘7 （坏块），153 （重试）;SMART状态不是健康.第一步是备份.</p></details>
-    <details class="qa"><summary>如何检查网络问题？</summary><p>ipconfig （有没有IP地址） → ping to the gateway → ping to 8.8.8.8 → nslookup （DNS） → tracert. 从下到上</p></details>
-    <details class="qa"><summary>安全模式测试可以帮助我们发现什么？</summary><p>如果问题在安全模式中消失，那么第三方驱动程序或应用程序很可能是故障;如果仍然存在，则应该寻找硬件或系统内核.</p></details>
-    <details class="qa"><summary>诊断报告中应该包含什么？</summary><p>实体数据，检查和结果，发现问题 （标志 → 证据 → 结论），建议和日期/检查人员.</p></details>
+    <details class="qa"><summary>症状和原因有什么区别？请举例。</summary><p>症状是观察到的现象（电脑自动关机），原因是引发它的因素（积灰导致过热）。同一症状可能由不同原因引起，所以需要证据。</p></details>
+    <details class="qa"><summary>列举排除故障的六个步骤。</summary><p>确认问题；提出假设；检验假设；计划并实施；确认完全恢复正常并做好预防；记录归档。</p></details>
+    <details class="qa"><summary>可靠性监视程序比事件日志方便在哪里？</summary><p>它按天显示直观的图表和稳定性指数，并把安装记录与错误并排呈现，能快速回答“从何时起、在什么之后”。日志则提供详细的来源和代码。</p></details>
+    <details class="qa"><summary>Kernel-Power 41 事件说明了什么，又没有说明什么？</summary><p>它表明系统未正常关机就重启了；但它本身不说明原因（过热、供电、硬件、强制关机）。</p></details>
+    <details class="qa"><summary>磁盘故障有哪些症状和证据？</summary><p>打开缓慢、卡死、读取错误；日志中出现 Disk 7（bad block）、153（重试）；SMART 状态不是“Healthy”。首要措施是备份。</p></details>
+    <details class="qa"><summary>你按什么顺序排查网络问题？</summary><p>ipconfig（有没有 IP 地址）→ ping 网关 → ping 8.8.8.8 → nslookup（DNS）→ tracert。自下而上。</p></details>
+    <details class="qa"><summary>在安全模式下测试有助于查明什么？</summary><p>如果问题在安全模式下消失，很可能是第三方驱动或软件造成的；如果依然存在，就应从硬件或系统内核方面查找。</p></details>
+    <details class="qa"><summary>诊断报告应包含哪些内容？</summary><p>对象信息、所做检查及结果、发现的问题（症状 → 证据 → 结论）、建议、日期和检查人。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>现代技术工具诊断和故障检测方法</b> （8小时;与第17和18期实验室工作一起进行）. <b>设备和系统诊断</b>. 为您的车型：典型故障表及其症状，诊断工具 （安装和制造商），症狀 → 原因 → 检查 → 解决方案树 （块图） 和诊断记录表格.</p>
+  <p>课程大纲中的自主学习题目：<b>“现代技术设备的诊断与故障识别方法”</b>（8 学时；与第 17、18 次实验课一起完成）。本部分为<b>硬件与系统诊断</b>。针对你所在变体中的技术设备，准备：典型故障及其症状表、诊断工具（系统内置和制造商提供的）、“症状 → 原因 → 检查 → 解决”树状图（流程图）和诊断记录单样式。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["桌面电脑：自动关闭并重新启动.","笔记本电脑：电池故障，加热和电源问题.","硬盘和SSD：故障标志，智能化和数据存储.","工作记忆：蓝屏和记忆测试.","激光打印机/MFP：纸张缩，暗印刷，离线状态.","投影机：没有图像，无光线，有热通道，灯/源资源.","监视器：没有信号，线条，连接有线，端口，面板.","Wi-Fi 和局部网络：有连接，没有互联网.","网络摄像头和麦克风：视频会议没有图片/声音.","互动面板：传感器故障，校准和与计算机的连接.","智能手机：快速放电，过热，连接问题.","实验室计算机课：计划在一天内检查15台电脑."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>缺陷和标志表完整且技术正确</td><td>1</td></tr>
-    <tr><td>诊断工具和使用程序</td><td>1</td></tr>
-    <tr><td>标志 →原因 →检查 →解决方案树</td><td>2</td></tr>
-    <tr><td>行为形式，来源，办理</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>故障与症状表完整且技术上正确</td><td>1</td></tr>
+    <tr><td>诊断工具及使用顺序</td><td>1</td></tr>
+    <tr><td>“症状 → 原因 → 检查 → 解决”树状图</td><td>2</td></tr>
+    <tr><td>记录单样式、来源、文档格式</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>标志≠原因</b>通过假设和证据来找出原因.</div>
-    <div><b>第六阶段</b>确定 → 假设 → 验证 → 计划 → 确认 → 记录.</div>
-    <div><b>什么改变了？</b>可靠性监控器 （perfmon /rel） 时间的痕迹.</div>
-    <div><b>期刊代码</b>41/6008 意外的转换， 1001 蓝屏幕， 7/153 磁盘， 1000 应用程序错误.</div>
-    <div><b>设备测试</b>mdsched，SMART+chkdsk，DISM+sfc，powercfg/batteryreport. 这是一个非常简单的方法</div>
-    <div><b>网从下到上</b>ipconfig → 门 → 8.8.8.8 → nslookup → tracert. 这是一个非常简单的方法</div>
-    <div><b>一个更改</b>每次只要改变一个，然后记录下结果.</div>
+    <div><b>症状 ≠ 原因</b>原因要通过假设和证据来找。</div>
+    <div><b>六个步骤</b>确认问题 → 假设 → 检验 → 计划 → 验证 → 记录。</div>
+    <div><b>“改动过什么？”</b>可靠性监视程序（perfmon /rel）提供按时间排列的线索。</div>
+    <div><b>日志代码</b>41/6008：意外关机；1001：蓝屏；Disk 7/153：磁盘；1000：应用程序错误。</div>
+    <div><b>硬件测试</b>mdsched、SMART + chkdsk、DISM + sfc、powercfg /batteryreport。</div>
+    <div><b>网络排查自下而上</b>ipconfig → 网关 → 8.8.8.8 → nslookup → tracert。</div>
+    <div><b>一次一改</b>每次只改一项，并记录结果。</div>
   </div>
 </section>
 <section class="final" id="natija">

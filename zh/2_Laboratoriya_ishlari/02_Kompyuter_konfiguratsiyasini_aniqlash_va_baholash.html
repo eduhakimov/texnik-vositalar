@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "laboratoriya", "num": 2, "prog": "ztv", "title": "确定并评估计算机配置", "lead": "在实验课1中你读取了设备的个别参数。今天是一次<b>完整的诊断“试驾”</b>：用Windows内置工具<code>msinfo32</code>、<code>dxdiag</code>、<code>systeminfo</code>和<code>tpm.msc</code>查明电脑配置，将报告导出为文件，再把配置与具体任务（办公、编程、视频剪辑、3D）的要求进行比较，找出<b>瓶颈</b>（bottleneck），选出最有用的升级方案。", "duration": "2 个学时（80 分钟）", "goals": ["能打开msinfo32、dxdiag、systeminfo和tpm.msc并从中找到所需信息", "你能导出系统报告（.txt）并附在实验报告中", "你能解释BIOS模式、Secure Boot、TPM和系统类型等“隐藏”参数", "你能区分显示适配器的专用显存和共享显存", "你能根据Task Manager中的负载找出配置的瓶颈", "你能将配置与任务要求对比，并给出有依据的升级建议"], "plan": ["确定并评估计算机配置"], "file": "02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "laboratoriya", "num": 2, "prog": "ztv", "title": "确定并评估计算机配置", "lead": "在实验课1中你读取了设备的个别参数。今天是一次<b>完整的诊断“试驾”</b>：用Windows内置工具<code>msinfo32</code>、<code>dxdiag</code>、<code>systeminfo</code>和<code>tpm.msc</code>查明电脑配置，将报告导出为文件，再把配置与具体任务（办公、编程、视频剪辑、3D）的要求进行比较，找出<b>瓶颈</b>（bottleneck），选出最有用的升级方案。", "duration": "2 个学时（80 分钟）", "goals": ["打开msinfo32、dxdiag、systeminfo和tpm.msc并从中找到所需信息", "导出系统报告（.txt）并附在实验报告中", "解释BIOS模式、Secure Boot、TPM和系统类型等“隐藏”参数", "区分显示适配器的专用显存和共享显存", "根据Task Manager中的负载找出配置的瓶颈", "将配置与任务要求对比，并给出有依据的升级建议"], "plan": ["确定并评估计算机配置"], "file": "02_Kompyuter_konfiguratsiyasini_aniqlash_va_baholash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -642,7 +642,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能打开msinfo32、dxdiag、systeminfo和tpm.msc并从中找到所需信息</li><li>你能导出系统报告（.txt）并附在实验报告中</li><li>你能解释BIOS模式、Secure Boot、TPM和系统类型等“隐藏”参数</li><li>你能区分显示适配器的专用显存和共享显存</li><li>你能根据Task Manager中的负载找出配置的瓶颈</li><li>你能将配置与任务要求对比，并给出有依据的升级建议</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>确定并评估计算机配置</li></ol></div></div><div class="pyto"><p>评估的黄金法则：<b>世上没有“好电脑”，只有适合某项具体任务的好电脑</b>。适合办公的机器，在4K剪辑时会“喘不过气”。所以请始终先写下<b>任务</b>，再对比数字。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>打开msinfo32、dxdiag、systeminfo和tpm.msc并从中找到所需信息</li><li>导出系统报告（.txt）并附在实验报告中</li><li>解释BIOS模式、Secure Boot、TPM和系统类型等“隐藏”参数</li><li>区分显示适配器的专用显存和共享显存</li><li>根据Task Manager中的负载找出配置的瓶颈</li><li>将配置与任务要求对比，并给出有依据的升级建议</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>确定并评估计算机配置</li></ol></div></div><div class="pyto"><p>评估的黄金法则：<b>世上没有“好电脑”，只有适合某项具体任务的好电脑</b>。适合办公的机器，在4K剪辑时会“喘不过气”。所以请始终先写下<b>任务</b>，再对比数字。</p></div></section>
 <div class="hook"><b class="q">电脑很慢：需要换新处理器，还是别的？</b><p>设计工作室的熟人抱怨：“在Premiere里导出视频要一个小时，打开Chrome要一分钟。换个新处理器行不行？”你打开Task Manager：处理器占用18%，而磁盘是100%。在这里换新处理器就是白白浪费钱——罪魁祸首是老旧的HDD。今天你就要成为这样的“诊断师”：完整记录配置，并用证据说明是哪个部件拖住了系统。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -666,7 +666,7 @@ code{color:var(--accent)}
   <h2>理论提示</h2>
   <p>仅靠一种工具不足以确定配置：每种工具都从自己的“角度”观察。下表是今天实验课的“工具箱”。</p>
   <div class="table-wrap"><div class="cap">表2.1. Windows诊断工具</div>
-  <table><thead><tr><th>工具</th><th>如何打开</th><th>显示什么</th><th>导出</th></tr></thead><tbody>
+  <table><thead><tr><th>工具</th><th>打开方式</th><th>显示内容</th><th>导出</th></tr></thead><tbody>
     <tr><td>System Information</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>msinfo32</code></td><td>操作系统、制造商、型号、处理器（核心/线程）、BIOS版本和模式、Secure Boot、内存、各部件</td><td><span class="menu">File → Export</span> (.txt)</td></tr>
     <tr><td>DirectX诊断工具</td><td><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code></td><td>DirectX版本、显示适配器、VRAM、当前显示模式、驱动程序、声音和输入设备</td><td>“Save All Information…” (DxDiag.txt)</td></tr>
     <tr><td>systeminfo</td><td>cmd → <code>systeminfo</code></td><td>操作系统安装日期、上次启动时间、内存、已安装的更新、网卡</td><td><code>systeminfo &gt; tizim.txt</code></td></tr>
@@ -1081,7 +1081,7 @@ else:
     <li>评估 = 配置 ↔ 任务要求；要区分最低和推荐水平。</li>
     <li>升级从瓶颈开始，并重新测量结果。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"哪个工具显示显示适配器的专用显存（Dedicated Memory）？","o":["dxdiag","systeminfo","tpm.msc","ncpa.cpl"],"a":0,"e":"Display选项卡中分别列出Display、Dedicated和Shared Memory。"},
    {"q":"如何把msinfo32报告保存到文件？","o":["Fayl → Eksport","Ctrl+P","Save All Information","systeminfo /save"],"a":0,"e":"«Save All Information» — dxdiag tugmasi; msinfo32 da Fayl → Eksport."},
    {"q":"“Secure Boot State: Unsupported”表示什么？","o":["系统处于Legacy模式，或不支持UEFI Secure Boot","Secure Boot已启用","Antivirus yo‘q","TPM 2.0 bor"],"a":0,"e":"Unsupported — joriy rejimda Secure Boot mavjud emas; ko‘pincha BIOS Mode: Legacy bilan birga uchraydi."},
@@ -1122,7 +1122,7 @@ else:
    "大学图书馆：电子目录、扫描工作站和供读者使用的10台电脑。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>任务场景和要求（附来源）写得清晰明确</td><td>1</td></tr>
     <tr><td>两套备选配置，每套都包含所有主要部件</td><td>1</td></tr>
     <tr><td>部件×要求的对比表、水平划分和瓶颈分析</td><td>2</td></tr>

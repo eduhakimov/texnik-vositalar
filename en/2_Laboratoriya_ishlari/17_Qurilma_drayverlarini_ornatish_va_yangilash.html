@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ztv", "title": "Installing and Updating Device Drivers", "lead": "A new printer is connected — it doesn't print. Windows was updated — Wi‑Fi disappeared. In most such cases the “culprit” is the <b>driver</b>. Today you will work with Device Manager, the optional drivers in Windows Update and <code>pnputil</code>: you will learn to identify an unknown device by its Hardware ID and to install, update, roll back and remove a driver, and in the simulator you will “cure” 6 devices with the yellow mark.", "duration": "2 academic hours (80 minutes)", "goals": ["Open the Device Manager and you'll see a yellow triangle, a down arrow, and \"Other Devices\".", "You can determine the cause of failure by error codes (Code 10, 22, 28, 43, 52)", "You can find the manufacturer of an unknown device by its hardware ID (VEN/DEV, VID/PID)", "you can install the driver automatically, through optional Windows Update updates and via a developer package", "After a problematic update , you can roll back the driver and completely erase it and reinstall it", "you can create a restore point before making changes and check the result with pnputil and PowerShell"], "plan": ["Installing and Updating Device Drivers"], "file": "17_Qurilma_drayverlarini_ornatish_va_yangilash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ztv", "title": "Installing and updating device drivers", "lead": "A new printer is connected — it doesn't print. Windows was updated — Wi‑Fi disappeared. In most such cases the “culprit” is the <b>driver</b>. Today you will work with Device Manager, the optional drivers in Windows Update and <code>pnputil</code>: you will learn to identify an unknown device by its Hardware ID and to install, update, roll back and remove a driver, and in the simulator you will “cure” 6 devices with the yellow mark.", "duration": "2 academic hours (80 minutes)", "goals": ["open Device Manager and read the yellow triangle, down arrow and “Other devices” signs", "determine the cause of a fault from error codes (Code 10, 22, 28, 43, 52)", "find the manufacturer of an unknown device from its Hardware ID (VEN/DEV, VID/PID)", "install a driver automatically, via Windows Update optional updates and from the manufacturer’s package", "roll back a driver after a faulty update and completely remove and reinstall it", "create a restore point before a change and check the result with pnputil and PowerShell"], "plan": ["Installing and updating device drivers"], "file": "17_Qurilma_drayverlarini_ornatish_va_yangilash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>Modern Technical Devices and Their Use</span></a>
@@ -632,7 +632,7 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">Lab work · Modern technical devices</span>
-  <h1>Installing and Updating Device Drivers</h1>
+  <h1>Installing and updating device drivers</h1>
   <p class="lead">A new printer is connected — it doesn't print. Windows was updated — Wi‑Fi disappeared. In most such cases the “culprit” is the <b>driver</b>. Today you will work with Device Manager, the optional drivers in Windows Update and <code>pnputil</code>: you will learn to identify an unknown device by its Hardware ID and to install, update, roll back and remove a driver, and in the simulator you will “cure” 6 devices with the yellow mark.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lab work 17</b></span>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">17</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Open the Device Manager and you'll see a yellow triangle, a down arrow, and "Other Devices".</li><li>You can determine the cause of failure by error codes (Code 10, 22, 28, 43, 52)</li><li>You can find the manufacturer of an unknown device by its hardware ID (VEN/DEV, VID/PID)</li><li>you can install the driver automatically, through optional Windows Update updates and via a developer package</li><li>After a problematic update , you can roll back the driver and completely erase it and reinstall it</li><li>you can create a restore point before making changes and check the result with pnputil and PowerShell</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Installing and Updating Device Drivers</li></ol></div></div><div class="pyto"><p>The golden rule of working with drivers: <b>restore point first, change second</b>. Get drivers only from official sources: Windows Update or the website of the computer or device manufacturer. Unknown “Driver Booster”-style programs are a source of danger :ik-qalqon:</p></div></section>
-<div class="hook"><b class="q">Why is the Wi-Fi that worked last night not working today?</b><p>Last night, the laptop installed updates and restarted. In the morning, there is no Wi-Fi icon in the taskbar, and a yellow triangle next to the adapter on Device Manager: <i>This device cannot be started. (Code 10)</i>No need to panic and reinstall Windows: see the driver tab <b>Go back to the previous driver</b> So today we're going to learn which character and what code uses dori.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>open Device Manager and read the yellow triangle, down arrow and “Other devices” signs</li><li>determine the cause of a fault from error codes (Code 10, 22, 28, 43, 52)</li><li>find the manufacturer of an unknown device from its Hardware ID (VEN/DEV, VID/PID)</li><li>install a driver automatically, via Windows Update optional updates and from the manufacturer’s package</li><li>roll back a driver after a faulty update and completely remove and reinstall it</li><li>create a restore point before a change and check the result with pnputil and PowerShell</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Installing and updating device drivers</li></ol></div></div><div class="pyto"><p>The golden rule of working with drivers: <b>restore point first, change second</b>. Get drivers only from official sources: Windows Update or the website of the computer or device manufacturer. Unknown “Driver Booster”-style programs are a source of danger :ik-qalqon:</p></div></section>
+<div class="hook"><b class="q">Why is the Wi‑Fi that worked yesterday “gone” today?</b><p>In the evening the laptop installed updates and restarted. In the morning there is no Wi‑Fi icon on the taskbar, and Device Manager shows a yellow triangle next to the adapter: <i>“This device cannot start. (Code 10)”</i>. There is no need to panic and reinstall Windows: the Driver tab has a <b>“Roll Back Driver”</b> button, a 30-second job. Today we learn which “medicine” goes with which sign and code.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -663,21 +663,21 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <p>We've talked about drivers and configuration in this talk, but today we're going to learn how to read them visually.</p>
+  <p>In the lecture (topic 13) we talked about drivers and configuration. Today we learn to read them “with our own eyes”. The signs in Device Manager:</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">!</div><h4>Yellow Triangle</h4><p>The device is problematic: driver missing, failed to start or faulty. error code appears in the Properties → General tab.</p></div>
-    <div class="feature"><div class="ic">↓</div><h4>Downward arrow</h4><p>The device is manually turned off (Code 22). This isn't a malfunction someone has turned it off.</p></div>
-    <div class="feature"><div class="ic">?</div><h4>Other devices</h4><p>Windows recognizes the device but cannot find a compatible driver: Unknown Device, PCI ... Controller (usually Code 28).</p></div>
+    <div class="feature"><div class="ic">!</div><h4>Yellow triangle</h4><p>The device has a problem: no driver, failed to start or an error. The error code is written on the Properties → “General” tab.</p></div>
+    <div class="feature"><div class="ic">↓</div><h4>Down arrow</h4><p>The device was disabled by hand (Code 22). This is not a fault: someone turned it off.</p></div>
+    <div class="feature"><div class="ic">?</div><h4>Other devices</h4><p>Windows recognises the device but found no suitable driver: “Unknown device”, “PCI … Controller” (often Code 28).</p></div>
   </div>
-  <div class="table-wrap"><div class="cap">Table 17.1: Most common error codes</div>
-  <table><thead><tr><th>Code</th><th>Windows news (short)</th><th>Probable cause</th><th>The first measure</th></tr></thead><tbody>
-    <tr><td>1</td><td>The device is not properly configured</td><td>Driver is missing or incorrect</td><td>Updating the driver</td></tr>
-    <tr><td>10</td><td>Cannot start the device</td><td>Incompatible or corrupt driver, often after an update</td><td>Roll Back or manufacturer driver</td></tr>
-    <tr><td>22</td><td>Device is disabled</td><td>Manually deleted</td><td>Activate the device</td></tr>
-    <tr><td>28</td><td>No drivers installed</td><td>Windows does not find a compatible driver</td><td>Hardware ID → manufacturer driver or optional updates</td></tr>
-    <tr><td>43</td><td>Installation stopped because it reported a problem</td><td>Mostly hardware: cable, port, power; sometimes driver</td><td>Different port/cable, then reinstall</td></tr>
-    <tr><td>45</td><td>The device is not currently connected</td><td>Previously connected, now not (arvoh device)</td><td>View → Show hidden devices; delete unnecessary ones</td></tr>
-    <tr><td>52</td><td>Cannot verify digital signature</td><td>Unsigned or modified driver</td><td>Delete the driver and install an officially signed version</td></tr>
+  <div class="table-wrap"><div class="cap">Table 17.1. The most common error codes</div>
+  <table><thead><tr><th>Code</th><th>Windows message (short)</th><th>Probable cause</th><th>First step</th></tr></thead><tbody>
+    <tr><td>1</td><td>The device is not configured correctly</td><td>Driver missing or wrong</td><td>Update the driver</td></tr>
+    <tr><td>10</td><td>The device cannot start</td><td>An incompatible or corrupted driver, often after an update</td><td>Roll Back or the manufacturer’s driver</td></tr>
+    <tr><td>22</td><td>The device is switched off</td><td>Disabled by hand</td><td>“Enable device”</td></tr>
+    <tr><td>28</td><td>Drivers are not installed</td><td>Windows found no suitable driver</td><td>Hardware ID → the manufacturer’s driver or optional updates</td></tr>
+    <tr><td>43</td><td>Stopped because the device reported a problem</td><td>Often hardware: cable, port, power; sometimes the driver</td><td>Another port/cable, then reinstall</td></tr>
+    <tr><td>45</td><td>The device is not currently connected</td><td>Connected before but not now (a “ghost” device)</td><td>View → Show hidden devices; remove the unnecessary ones</td></tr>
+    <tr><td>52</td><td>Cannot verify the digital signature</td><td>An unsigned or modified driver</td><td>Remove the driver and install the official signed version</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"A downward-scrolling device is necessarily a faulty device.","a":false,"e":"The arrow indicates that the device has been manually disabled (Code 22). Sign in is enough."},
@@ -688,64 +688,64 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Lab work" data-sub="Topic 17.1">
-  <h2>Installing and Updating Device Drivers</h2>
+  <h2>Installing and updating device drivers</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Aim of the work</h4><p>Analyze the state of devices in Windows; identify suitable drivers for unknown and problematic devices, form installation, update, reverse and delete skills from official sources; perform and document changes securely (with a restore point).</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-asbob: Equipment and software</h4><p>A computer with Windows 10/11 (with administrator privileges; on a lab computer with teacher permission); USB devices (such as flash drive, mouse, web camera or printer); Internet.<code>devmgmt.msc</code>), Windows Update, System Protection, PowerShell / Command Line (administrator) is also available.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-maqsad: Aim of the work</h4><p>Analyse the state of devices in Windows; find the right driver for unknown and faulty devices and build the skills of installing from an official source, updating, rolling back and removing; carry out changes safely (with a restore point) and document them.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Equipment and software</h4><p>A Windows 10/11 computer (with administrator rights; on a lab computer, with the teacher’s permission); USB devices (flash drive, mouse, webcam or printer); Internet. Tools: Device Manager (<code>devmgmt.msc</code>), Windows Update, System Protection, PowerShell / Command Prompt (administrator).</p></div>
   </div>
-  <div class="callout warn"><b>Be careful.</b> Do not unplug the network adapter or disk controller driver on a real computer Internet and system load may be disconnected. Experiment with USB devices (flash drive, mouse, camera). Prepare complicated scenarios in the simulator below.</div>
+  <div class="callout warn"><b>Be careful.</b> On a real computer, do not remove the driver of the network adapter or disk controller: you may lose the Internet or the system may fail to boot. Experiment with USB devices (flash drive, mouse, camera). Practise the complex cases in the simulator below.</div>
 
-  <h3>Sample assignment 1 . Safety reserve: point of recovery</h3>
+  <h3>Worked task 1. A safety backup: the restore point</h3>
   <ol class="steps">
-    <li><div class="st-title">Open the system protection</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>SystemPropertiesProtection</code> (or Start → Create a restore point). Protect the system disk (C:) in the list of Protection settings <b>Recorded</b> be; if open <b>Configure → Enable system protection</b>.</p></li>
-    <li><div class="st-title">Create a point</div><p><b>Creating the file</b> → name: <code>Lab17 - drayverlardan oldin</code> → ready in a few seconds. If the driver is causing problems, this window will display <b>Restore the system</b> And then you go back through it.</p></li>
+    <li><div class="st-title">Open System Protection</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>SystemPropertiesProtection</code> (or Start → “Create a restore point”). In the “Protection Settings” list, protection for the system drive (C:) should be <b>On</b>; if it is off, <b>Configure → Turn on system protection</b>.</p></li>
+    <li><div class="st-title">Create a point</div><p><b>Create (Create)</b> → name: <code>Lab17 - drayverlardan oldin</code> → ready in a few seconds. If a driver causes trouble, you can go back using <b>System Restore</b> in this window.</p></li>
   </ol>
 
-  <h3>Example task 2 Read the equipment dispatcher</h3>
+  <h3>Worked task 2. Reading Device Manager</h3>
   <ol class="steps">
-    <li><div class="st-title">Open</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <b>Device Manager is installed</b> or <code>devmgmt.msc</code>If there is a problem device, its category will be automatically opened.</p></li>
-    <li><div class="st-title">Hidden devices</div><p><b>View → Show hidden devices</b>: devices marked in bold previously connected, not present (Code 45).</p></li>
-    <li><div class="st-title">Properties window</div><p>Double-click the device. <b>The General</b> status and error code; <b>The driver</b> provider, date, version, owner of the digital signature and buttons (Connect, Back, Delete, Remove); <b>Details (Details)</b> → From the list of Proprietary <b>Hardware IDs of the device</b>.</p></li>
-    <li><div class="st-title">Read the hardware ID</div><p><code>PCI\VEN_10EC&amp;DEV_8168</code> VEN_10EC (Realtek), DEV_8168 (a family of gigabit Ethernet controllers from Realtek) <code>USB\VID_046D&amp;PID_…</code> VID_046D (Logitech). Once you know the manufacturer, install a driver <b>from the company or laptop manufacturer</b> You look for it.</p></li>
+    <li><div class="st-title">Open</div><p><kbd>Win</kbd>+<kbd>X</kbd> → <b>Device Manager (Device Manager)</b> or <code>devmgmt.msc</code>. If there is a faulty device, its category is already expanded.</p></li>
+    <li><div class="st-title">Hidden devices</div><p><b>View (View) → Show hidden devices (Show hidden devices)</b>: devices with faded icons were connected before but are not present now (Code 45). The “ghosts” of old flash drives, phones and printers are here.</p></li>
+    <li><div class="st-title">The Properties window</div><p>Double-click the device. <b>General</b>: status and error code; <b>Driver</b>: provider, date, version, digital signer and buttons (Update, Roll Back, Disable, Uninstall); <b>Details (Details)</b> → from the “Property” list, <b>Hardware Ids (Hardware Ids)</b>.</p></li>
+    <li><div class="st-title">“Read” the Hardware ID</div><p><code>PCI\VEN_10EC&amp;DEV_8168</code>: VEN_10EC (Realtek), DEV_8168 (Realtek’s family of gigabit Ethernet controllers). <code>USB\VID_046D&amp;PID_…</code>: VID_046D (Logitech). Once you know the manufacturer, look for the driver <b>on that company’s website or the laptop maker’s</b>.</p></li>
   </ol>
-  <div class="table-wrap"><div class="cap">Table 17.2: Commonly used manufacturer codes (VEN PCI, VID USB)</div>
+  <div class="table-wrap"><div class="cap">Table 17.2. Common manufacturer codes (VEN for PCI, VID for USB)</div>
   <table><thead><tr><th>Code</th><th>Manufacturer</th><th>Where it is found</th></tr></thead><tbody>
-    <tr><td>VEN_8086</td><td>Intel</td><td>Chipset, Wi-Fi, Bluetooth and integrated graphics</td></tr>
+    <tr><td>VEN_8086</td><td>Intel</td><td>Chipset, Wi‑Fi, Bluetooth, integrated graphics</td></tr>
     <tr><td>VEN_10DE</td><td>NVIDIA</td><td>Discrete graphics card</td></tr>
-    <tr><td>VEN_1002</td><td>AMD (AT) is</td><td>A video card, integrated graphics</td></tr>
-    <tr><td>VEN_10EC</td><td>This is Realtek</td><td>Network card, card reader, audio</td></tr>
-    <tr><td>VID_046D</td><td>Logitech is</td><td>Mouse, keyboard and webcam</td></tr>
+    <tr><td>VEN_1002</td><td>AMD (ATI)</td><td>Graphics card, integrated graphics</td></tr>
+    <tr><td>VEN_10EC</td><td>Realtek</td><td>Network card, card reader, audio</td></tr>
+    <tr><td>VID_046D</td><td>Logitech</td><td>Mouse, keyboard, webcam</td></tr>
   </tbody></table></div>
 
-  <h3>Model assignment 3 Three ways to install and update a driver</h3>
+  <h3>Worked task 3. Three ways to install and update a driver</h3>
   <div class="tabs">
     <div class="tab" data-label="1. Windows Update">
       <ol class="steps">
-        <li><div class="st-title">Optional drivers</div><p>Windows 11: What is it ? <b>Windows updates . Settings → Windows Update → Advanced options → Optional updates → Driver updates</b>Windows 10 does not support: <b>Settings → Update &amp; Security → Windows Update → View optional updates → Updates for drivers from the current version</b>.</p></li>
-        <li><div class="st-title">Select and Install</div><p>Only <b>related to your problem device</b> select a driver. Do not install all of it: replacing an existing device's driver without cause can create a new problem.</p></li>
+        <li><div class="st-title">Optional drivers</div><p>Windows 11: <b>Settings → Windows Update → Advanced options (Advanced options) → Optional updates (Optional updates) → Driver updates</b>. Windows 10: <b>Settings → Update &amp; Security → Windows Update → View optional updates → Driver updates</b>.</p></li>
+        <li><div class="st-title">Install selectively</div><p>Tick only the driver <b>that concerns your problem device</b>. There is no need to “Install all”: replacing the driver of a working device for no reason may cause a new problem.</p></li>
       </ol>
     </div>
     <div class="tab" data-label="2. Ishlab chiqaruvchi paketi">
       <ol class="steps">
-        <li><div class="st-title">Official source</div><p>If it's a laptop its manufacturer's Support/Drivers page (by model or serial number). For video cards the official software/page of NVIDIA, AMD or Intel. For printers the printer manufacturer's site.</p></li>
-        <li><div class="st-title">Install</div><p>Package name <code>.exe</code> If it's not, then run it. <code>.inf</code> If there are files: Device dispatcher → device → <b>Update driver → Browse my computer for drivers</b> Select the → folder, with Add partial folders.</p></li>
+        <li><div class="st-title">Official source</div><p>For a laptop, its manufacturer’s “Support/Drivers” page (by model or serial number). For a graphics card, the official program/page of NVIDIA, AMD or Intel. For printers, the printer maker’s website.</p></li>
+        <li><div class="st-title">Install</div><p>If the package is an <code>.exe</code>, run it. If there are only <code>.inf</code> files: Device Manager → device → <b>Update driver → Browse my computer for drivers (Browse my computer)</b> → point to the folder, with “Include subfolders” ticked.</p></li>
       </ol>
     </div>
     <div class="tab" data-label="3. Qurilmalar dispetcheri">
       <ol class="steps">
-        <li><div class="st-title">Automatically Search</div><p>Device → right button → <b>Updating drivers → Automatically searching for drivers</b>Windows checks the local Driver Store; if it says Best drivers installed, this is only <i>on the computer</i> I'm the best of all time.</p></li>
-        <li><div class="st-title">Select from List</div><p><b>Browse my computer → Select from the list of available drivers on your computer</b>: if there are multiple versions, you can manually select the one that you want (e.g., an older, stable version).</p></li>
+        <li><div class="st-title">Search automatically</div><p>Device → right-click → <b>Update driver → Search automatically for drivers</b>. Windows checks the local Driver Store; if it says “The best drivers are already installed”, it only means the best <i>among those on the computer</i>.</p></li>
+        <li><div class="st-title">Choose from the list</div><p><b>Browse my computer → Let me pick from a list of available drivers on my computer</b>: if there are several versions, you can pick the one you need by hand (for example, an older, stable version).</p></li>
       </ol>
     </div>
   </div>
 
-  <h3>Model assignment 4 - Back and reposition</h3>
+  <h3>Worked task 4. Rolling back and reinstalling</h3>
   <ol class="steps">
-    <li><div class="st-title">Roll Back</div><p>If the problem started after an update: Properties → <b>Driver → Back to previous driver</b> → Select reason → Yes. The device will restart with an older version.</p></li>
-    <li><div class="st-title">Cleanly Reset</div><p>If the driver is corrupt: right button → <b>Uninstall the device</b> → if needed <b>Attempt to remove this device driver</b> symbol → from menu <b>Action → Scan for hardware changes</b>. Windows will find the device again and install a driver.</p></li>
-    <li><div class="st-title">Stop automatic replacement (if needed)</div><p>Windows Update will install the following bad version again: <b>System Properties → Hardware → Settings for installing the hardware</b> This is a temporary measure, wait for the manufacturer to fix it.</p></li>
+    <li><div class="st-title">Roll Back</div><p>If the problem began after an update: Properties → <b>Driver → Roll Back Driver</b> → choose a reason → Yes. The device restarts with the previous version.</p></li>
+    <li><div class="st-title">Clean reinstall</div><p>If the driver is corrupted: right-click → <b>Uninstall device (Uninstall device)</b> → if needed, tick <b>“Attempt to remove the driver for this device”</b> → from the menu, <b>Action → Scan for hardware changes (Scan for hardware changes)</b>. Windows finds the device again and installs a driver.</p></li>
+    <li><div class="st-title">Stopping automatic replacement (if needed)</div><p>If Windows Update keeps installing the “bad” version, you can restrict automatic driver downloads through <b>System Properties → Hardware (Hardware) → Device Installation Settings</b>. This is a temporary measure: wait for the version the manufacturer has fixed.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Audit of drivers with PowerShell Administrator</span></div><pre>PS&gt; Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK' |
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell (Administrator): driver audit</span></div><pre>PS&gt; Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK' |
       Select-Object Status, Class, FriendlyName, InstanceId
 # muammoli qurilmalar ro‘yxati
 
@@ -754,8 +754,8 @@ PS&gt; pnputil /enum-drivers                   # Driver Store’dagi oemNN.inf p
 PS&gt; pnputil /add-driver C:\Drivers\*.inf /subdirs /install
 PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div>
 
-  <h3>Laboratory simulator: Dispatcher of facilities Clinic</h3>
-  <p>On this computer <b>6 problems</b> Select a device, read its specifications (state, driver, hardware ID, comment) and perform the appropriate action. <b>6/6 corrected, errors ≤ 2</b>.</p>
+  <h3>Lab simulator: “Device Manager clinic”</h3>
+  <p>This computer has <b>6 problems</b> (one of them is “hidden”, with no yellow sign). Select a device, read its properties (status, driver, Hardware ID, note) and perform the right action. Unnecessary actions on working devices count as mistakes. The goal: <b>6/6 fixed, mistakes ≤ 2</b>.</p>
   <div class="card" id="a17-dm">
     <style>
       #a17-dm .a17-g{display:grid;grid-template-columns:minmax(230px,.9fr) 1.3fr;gap:14px}
@@ -781,7 +781,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
       <div>
         <div class="a17-p" id="a17-p">Select a device on the left.</div>
         <div class="a17-st" id="a17-st"></div>
-        <div class="a17-log" id="a17-log">The journal:</div>
+        <div class="a17-log" id="a17-log">Log:</div>
         <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="a17-rs">:ik-takror: Again</button></div>
       </div>
     </div>
@@ -866,13 +866,13 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks: 1 4 pages are checked automatically, 5 7 on your computer.</p>
+  <p class="lead-p">7 tasks: 1–4 are checked automatically on the page, 5–7 are done on your own computer.</p>
 
-  <h3>Task 1: Close the clinic</h3>
-  <p>Fix 6/6 devices in the simulator with ≤ 2 errors. Write a row of signal → code → cause → action for each device in the report. <span class="xp">+ 15 XP</span></p>
+  <h3>Task 1. Close the clinic</h3>
+  <p>Fix 6/6 devices in the simulator with ≤ 2 mistakes. For each device, write a “sign → code → cause → action” line in your report. <span class="xp">+15 XP</span></p>
 
-  <h3>Task 2: Code → measure</h3>
-  <div class="w-match" data-title="Pair the error code with first-pass"><script type="application/json">
+  <h3>Task 2. Code → remedy</h3>
+  <div class="w-match" data-title="Match the error code with the first step"><script type="application/json">
   [["Code 22","Qurilmani yoqish"],
    ["Code 28","Finding and installing a driver by Hardware ID"],
    ["Code 10 (after the update)","Go back to the previous driver"],
@@ -881,71 +881,71 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
    ["Code 45","Show hidden devices and delete unnecessary arvoh"]]
   </script></div>
 
-  <h3>Task 3 - How to find a driver for an unknown device</h3>
-  <div class="w-order" data-title="Sort the Steps" data-desc="Other devices have a Code 28 device."><script type="application/json">
+  <h3>Task 3. The order of finding a driver for an unknown device</h3>
+  <div class="w-order" data-title="Put the steps in order" data-desc="There is a Code 28 device under “Other devices”."><script type="application/json">
   ["Create a restore point","Device specifications → Details → Device IDs","Identify the manufacturer from VEN/VID code","Checking optional drivers for windows update","If not found Download the driver from your computer or device manufacturer ' s site","Install the driver and check device status","Logging the result"]
   </script></div>
 
-  <h3>Task 4: Hardware ID detector is</h3>
-  <div class="w-quiz" data-title="Read the ID"><script type="application/json">
+  <h3>Task 4. Hardware ID detective</h3>
+  <div class="w-quiz" data-title="Read the identifier"><script type="application/json">
   [{"q":"<code>PCI\\VEN_10DE&amp;DEV_…</code> — bu qurilma qaysi ishlab chiqaruvchiniki?","o":["NVIDIA","Intel","Realtek","Logitech"],"a":0,"e":"10DE is the NVIDIA PCI manufacturer code."},
    {"q":"<code>USB\\VID_046D&amp;PID_…</code> qurilma qaysi kompaniyaniki?","o":["Logitech","AMD","Intel","Microsoft"],"a":0,"e":"VID_046D — Logitech."},
    {"q":"The hardware ID <code>DEV_</code> or <code>PID_</code> What does this chapter mean?","o":["Model of the installation (product code)","Drayver versiyasi","Seriya raqami","Date of manufacture"],"a":0,"e":"VEN/VID the company, DEV/PID its specific product."},
    {"q":"Qurilma <code>PCI\\VEN_10EC</code> bilan boshlanadi va «Boshqa qurilmalar»da. Drayverni qayerdan qidirish to‘g‘riroq?","o":["Notebook or official page of Realtek","From optional forum link","Torrent saytidan","No driver needed"],"a":0,"e":"10EC Realtek. On a laptop, the first page of the laptop manufacturer is preferred it was tested for this particular model."}]
   </script></div>
 
-  <h3>Task 5: Audit your own computer</h3>
+  <h3>Task 5. Audit your own computer</h3>
   <ul class="checklist">
-    <li data-pts="2">Restore point created (screenshot with name and date)</li>
-    <li data-pts="2">Device dispatcher: screenshot showing all categories, including hidden devices</li>
-    <li data-pts="2">PowerShell is used to <code>Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK'</code> result (even if it is empty)</li>
-    <li data-pts="2">Table for 3 devices: name, hardware ID, manufacturer (as per VEN/VID), driver version and date</li>
-    <li data-pts="2">Windows Update → Screenshot of the Optional Updates page and a summary of which are required</li>
+    <li data-pts="2">A restore point was created (screenshot with its name and date)</li>
+    <li data-pts="2">Device Manager: screenshot with all categories and hidden devices shown</li>
+    <li data-pts="2">PowerShell: the output of <code>Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK'</code> (even if it is empty)</li>
+    <li data-pts="2">A table for 3 devices: name, Hardware ID, manufacturer (by VEN/VID), driver version and date</li>
+    <li data-pts="2">Screenshot of the Windows Update → Optional updates page and a conclusion on which of them are needed</li>
   </ul>
 
-  <h3>Task 6: Complete the cycle with a USB device</h3>
-  <p>For a USB device (such as a flash drive, mouse or webcam): Properties → Screenshot the driver tab → <b>Delete the device</b> (Watch for a downward arrow to appear) → <b>Read and write</b> → <b>Delete the file</b> → <b>Scan for device changes</b>After each step, write down the state of your device. <span class="xp">+ 15 XP</span></p>
+  <h3>Task 6. A full cycle with a USB device</h3>
+  <p>For a USB device (flash drive, mouse or webcam): Properties → take a screenshot of the Driver tab → <b>Disable the device</b> (watch the down arrow appear) → <b>Enable</b> → <b>Uninstall</b> → <b>Scan for hardware changes</b>. Write down the device status after each step. <span class="xp">+15 XP</span></p>
 
-  <h3>Task 7: Printer or webcam driver (if equipped)</h3>
-  <p>Find a driver for your printer or webcam from the manufacturer's website that matches the model (write down the page link), install it, and compare the version of the driver before and after installation. Note the functional differences between a universal (Microsoft) driver and the manufacturer's driver (e.g., double-sided printing, scanner buttons, camera settings).</p>
+  <h3>Task 7. Printer or webcam driver (if equipment is available)</h3>
+  <p>For a printer or webcam in the lab, find the driver for that model on the manufacturer’s website (write the page link), install it and compare the driver version before and after installation. Note the functional difference between the universal (Microsoft) driver and the manufacturer’s driver (for example, two-sided printing, scanner buttons, camera settings).</p>
 </section>
 
-<section class="sec" data-toc="Order of performance and reporting" data-sub="Report">
-  <h2>Order of execution and reporting form</h2>
-  <div class="w-order" data-title="Laboratory work sequence" data-desc="Organize the steps of your work in a proper order."><script type="application/json">
+<section class="sec" data-toc="Procedure and report" data-sub="Report">
+  <h2>Procedure and report format</h2>
+  <div class="w-order" data-title="Lab work sequence" data-desc="Put the stages of the work in the correct order."><script type="application/json">
   ["Create a restore point","Analyzing the condition of installations in an installation dispatcher","Download error codes and hardware IDs of problem devices","Select the appropriate driver from official source","Install, update or reverse the driver","Re-examination of the condition and function of the device","Incorporation of results in the journal and report"]
   </script></div>
-  <p><b>Reporting</b> the file: <code>Lab17_Familiya_Guruh.pdf</code>. The composition:</p>
+  <p><b>Report</b> file: <code>Lab17_Familiya_Guruh.pdf</code>. Contents:</p>
   <ul class="checklist">
-    <li data-pts="1">Title, computer and OT information (Windows edition or version: <code>winver</code>)</li>
-    <li data-pts="2">The table of device status: name, category, state/code, hardware ID, driver version and date</li>
-    <li data-pts="2">Simulator log: sign → code → cause → effect for 6 states</li>
-    <li data-pts="2">Screenshots of actions performed on the real computer (restore point, driver tab, optional updates, PowerShell)</li>
-    <li data-pts="2">List of driver sources (official links) and security guidelines</li>
-    <li data-pts="1">Summary: Algorithm for solving the driver problem (in your own words, 5×7 steps)</li>
+    <li data-pts="1">Title page, computer and OS details (Windows edition and version: <code>winver</code>)</li>
+    <li data-pts="2">Device status table: name, category, status/code, Hardware ID, driver version and date</li>
+    <li data-pts="2">Simulator log: “sign → code → cause → action” for the 6 cases</li>
+    <li data-pts="2">Screenshots of actions done on a real computer (restore point, driver tab, optional updates, PowerShell)</li>
+    <li data-pts="2">List of driver sources (official links) and safety rules</li>
+    <li data-pts="1">Conclusion: an algorithm for solving a driver problem (in your own words, 5–7 steps)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Replacing drivers without a restore point</td><td>It's hard to go back if there is a problem</td><td>Primary Restore Point</td></tr>
-    <tr><td>Download drivers from unknown sites or applications driver-package</td><td>Malware, unsigned driver (Code 52), instability</td><td>Windows Update, PC/device manufacturer is not included</td></tr>
-    <tr><td>Relying on the Best drivers installed record</td><td>Working with an outdated driver</td><td>Optional updates and checking the manufacturer site</td></tr>
-    <tr><td>Simply Delete the affected device (Disable)</td><td>The sign disappears, but the problem remains</td><td>Resolve by code cause</td></tr>
-    <tr><td>Test with driver only in Code 43</td><td>Losing time</td><td>Check the port, cable, power first</td></tr>
-    <tr><td>Install a driver for another model on the notebook</td><td>Functions not working or blue screen</td><td>Search by exact model/serial number</td></tr>
-    <tr><td>Replace multiple drivers at once</td><td>Unknown which change caused the problem</td><td>Change by one and check each time</td></tr>
+    <tr><td>Replacing a driver without a restore point</td><td>If something goes wrong, it is hard to go back</td><td>A restore point first</td></tr>
+    <tr><td>Getting drivers from unknown sites or “driver pack” programs</td><td>Malware, unsigned drivers (Code 52), instability</td><td>Windows Update, the computer/device manufacturer</td></tr>
+    <tr><td>Trusting the message “The best driver is already installed”</td><td>Working with an outdated driver</td><td>Check optional updates and the manufacturer’s website</td></tr>
+    <tr><td>Simply “disabling” (Disable) a faulty device</td><td>The sign disappears, the problem remains</td><td>Resolve the cause according to the code</td></tr>
+    <tr><td>Fighting Code 43 with drivers only</td><td>Time is wasted</td><td>Check the port, cable and power first</td></tr>
+    <tr><td>Installing a driver meant for another model on a laptop</td><td>Features do not work, or a blue screen</td><td>Search by the exact model/serial number</td></tr>
+    <tr><td>Replacing many drivers at once</td><td>It is unknown which change caused the problem</td><td>Change one at a time and check after each</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: after resetting the computer class</h3>
-    <p>Windows 11 has been reinstalled on 12 identical computers in the department's lab, each with: a video card Microsoft Basic Display Adapter, 2 Code 28 devices on Other Devices and a printer that does not print bidirectionally with universal drivers. <span class="xp">+ 50 of XP</span></p>
-    <p><b>Assignment:</b> Create a driver installation plan for the 12 computers in the correct sequence of steps Secure and fast, without having to download from the Internet separately on each computer.</p>
-    <div class="w-order" data-title="12 computers one plan"><script type="application/json">
+    <h3>Boss level: a computer classroom after reinstallation</h3>
+    <p>Windows 11 was reinstalled on 12 identical computers in the department lab. On each: the graphics card shows as “Microsoft Basic Display Adapter”, there are 2 Code 28 devices under “Other devices”, and the printer with the universal driver does not print on both sides. There is Internet, but it is slow. <span class="xp">+50 XP</span></p>
+    <p><b>Task:</b> draw up a driver installation plan for 12 computers. Put the steps in the correct order, safely and quickly, without downloading from the Internet separately for each computer.</p>
+    <div class="w-order" data-title="12 computers, one plan"><script type="application/json">
     ["Identifies all required devices on a single computer by hardware IDs","Download the driver package for your PC model from the official page once","Place the package in a network folder or flash drive and check file integrity","Creating a restore point on the first PC, installing and testing drivers","Install tested drivers on the rest of your computers with pnputil /add-driver ... /install","Check each computer for problematic devices with Get-PnpDevice","Record the result in an inventory journal"]
     </script></div>
   </div>
@@ -957,7 +957,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
   [{"q":"A quick way to open the Device Manager?","o":["Win+X → Qurilmalar dispetcheri yoki devmgmt.msc","Ctrl+Alt+Del → Locking","Win+L","Win+D"],"a":0,"e":"Win+X menyusi yoki Win+R oynasiga devmgmt.msc."},
    {"q":"Wi-Fi failed to work with Code 10 after Windows update. Solution 1?","o":["Go back to the previous driver","Reinstalling Windows","Delete the device","Routerni almashtirish"],"a":0,"e":"Roll Back is the fastest and safest solution if the problem started after an update."},
    {"q":"Where are the optional driver updates in Windows 11?","o":["Windows Update → Additional settings → Optional updates are not included","Control panel → Fonts","Task Manager → Starting","Explorer → Ko‘rinish"],"a":0,"e":"Driver updates are manually selected in this section."},
-   {"q":"What does Code 52 mean?","o":["Unable to verify driver digital signature","Device is disabled","Qurilma ulanmagan","The driver is too recent"],"a":0,"e":"Unsigned or modified driver package."},
+   {"q":"What does Code 52 mean?","o":["Unable to verify driver digital signature","The device is switched off","Qurilma ulanmagan","The driver is too recent"],"a":0,"e":"Unsigned or modified driver package."},
    {"q":"A command to list the installed driver packages in Driver Store?","o":["pnputil /enum-drivers","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"pnputil /enum-drivers — oemNN.inf paketlarini ko‘rsatadi."}]
   </script></div>
 </section>
@@ -965,42 +965,42 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is a driver, and what files does it contain?</summary><p>An application between an operating system and a device. A package typically consists of .inf (installation information), .sys (the driver itself) and .cat (digital signature catalog).</p></details>
-    <details class="qa"><summary>What's the difference between a yellow triangle and a down arrow in device control?</summary><p>Yellow triangle problem (there is an error code); down arrow device manually disabled (Code 22).</p></details>
-    <details class="qa"><summary>Where does the hardware ID appear and how is it read?</summary><p>This is the manufacturer code of VEN/VID , DEV/PID product code; e.g., VEN_8086 Intel.</p></details>
-    <details class="qa"><summary>What are the official sources for installing a driver?</summary><p>Windows Update (including optional updates), the support page of the computer manufacturer, the official website and applications of the component manufacturer (NVIDIA, AMD, Intel, printer maker).</p></details>
-    <details class="qa"><summary>When does Return to previous driver work and when doesn't it?</summary><p>The button is not active if the device was first installed or the old package has been deleted.</p></details>
-    <details class="qa"><summary>Why check the device first for a Code 43 error?</summary><p>This code indicates that the device itself has reported a problem; it is often caused by a lack of cable, port or power on the USB.</p></details>
-    <details class="qa"><summary>How do I cleanly reinstall the driver?</summary><p>Remove the device (with attempt to remove driver if necessary) → Action → Scan for device changes or reinstall manufacturer drivers.</p></details>
-    <details class="qa"><summary>What are pnputil and Get-PnpDevice used for?</summary><p>List, add, install and delete pnputil driver packages; filter Get-PnpDevice devices and their status in PowerShell (such as a list of problematic devices).</p></details>
+    <details class="qa"><summary>What is a driver and what files does it consist of?</summary><p>A program between the operating system and a device. A package usually consists of .inf (installation information), .sys (the driver itself) and .cat (digital signature catalogue) files.</p></details>
+    <details class="qa"><summary>How do the yellow triangle and the down arrow in Device Manager differ?</summary><p>A yellow triangle means a problem (there is an error code); a down arrow means the device was disabled by hand (Code 22).</p></details>
+    <details class="qa"><summary>Where is the Hardware ID shown and how is it read?</summary><p>Properties → Details → Hardware Ids. VEN/VID is the manufacturer code, DEV/PID the product code; for example, VEN_8086 is Intel.</p></details>
+    <details class="qa"><summary>What official sources are there for installing a driver?</summary><p>Windows Update (including optional updates), the computer maker’s support page, and the official site and programs of the component maker (NVIDIA, AMD, Intel, the printer maker).</p></details>
+    <details class="qa"><summary>When does “Roll Back Driver” work and when does it not?</summary><p>It works if the driver was updated and the old package was kept. If the device was installed for the first time or the old package was deleted, the button is inactive.</p></details>
+    <details class="qa"><summary>Why should the hardware be checked first with a Code 43 error?</summary><p>This code means the device itself reported a problem; with USB the cause is often the cable, the port or insufficient power.</p></details>
+    <details class="qa"><summary>How is a clean reinstall of a driver done?</summary><p>Uninstall the device (ticking “attempt to remove the driver” if needed) → Action → Scan for hardware changes, or reinstall the manufacturer’s driver.</p></details>
+    <details class="qa"><summary>What are pnputil and Get-PnpDevice used for?</summary><p>pnputil lists, adds, installs and deletes driver packages; Get-PnpDevice shows and filters devices and their status in PowerShell (for example, a list of faulty devices).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Methods of diagnostics and detection of malfunctions in modern technical equipment</b> (8 hours; carried out in conjunction with laboratory work 17 and 18). <b>driver-related malfunctions</b>. Prepare the following for your device: driver sources, installation methods, characteristic error codes and symbols, diagnostic and repair algorithm (block diagram).</p>
+  <p>Independent work topic from the course syllabus: <b>“Methods of diagnosing modern equipment and identifying faults”</b> (8 hours; done together with lab works 17 and 18). This part covers <b>driver-related faults</b>. For the device in your variant, prepare: driver sources, installation methods, typical error codes and signs, and a diagnosis and repair algorithm (flowchart).</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Laser printer (USB and network connection) driver and print queue issues.","Cleanly reinstall and back up the discrete video card driver.","Problems after the laptop Wi-Fi adapter is updated.","The difference between the USB webcam universal (UVC) driver and manufacturer software.","Audio (Realtek or other) Sound loss and driver-related causes.","Bluetooth adapter pairing and driver issues.","MFP (printer + scanner) The driver for the scanner part and TWAIN/WIA.","The graphics tablet pressure sensitivity and driver settings.","USB-Ethernet or USB-C dock driver and power issues.","External USB drive Diagnostic of the cases Code 43 and Code 10.","Interactive panel or sensor screen Sensor driver and calibration.","Mass installation plan of drivers (pnputil) for laboratory computers (10+ units)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
     <tr><td>Driver sources and installation methods are correct, with official links</td><td>1</td></tr>
-    <tr><td>Table of typical failures and error codes</td><td>1</td></tr>
-    <tr><td>Algorithm of diagnosis and correction (block-scheme)</td><td>2</td></tr>
-    <tr><td>Security measures (recovery point, signature), and the</td><td>1</td></tr>
+    <tr><td>Table of typical faults and error codes</td><td>1</td></tr>
+    <tr><td>Diagnosis and repair algorithm (flowchart)</td><td>2</td></tr>
+    <tr><td>Safety measures (restore point, signature), presentation of the document</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Primary Restore Point</b>Before any driver changes are made, SystemPropertiesProtection → Create.</div>
-    <div><b>Read the label</b>Yellow ! problem, ↓ turned off, Other devices No driver.</div>
-    <div><b>Code Indicator of the path</b>10 → rewind/new driver, 22 → start up, 28 → find the driver, 43 → hardware, 52 → signed driver.</div>
-    <div><b>Hardware name</b>VEN/VID who made it, DEV/PID which model.</div>
-    <div><b>Official sources</b>Windows Update (optional updates) and the manufacturer's site; there is no fast driver software.</div>
-    <div><b>Roll back and reset</b>return if the update is broken; remove and scan if there's driver confusion.</div>
-    <div><b>Line of command</b>pnputil and Get-PnpDevice for auditing and public installation.</div>
+    <div><b>A restore point first</b>Before any driver change: SystemPropertiesProtection → Create.</div>
+    <div><b>Read the sign</b>Yellow “!” is a problem, “↓” is disabled, “Other devices” means no driver.</div>
+    <div><b>The code is a signpost</b>10 → roll back/new driver, 22 → enable, 28 → find a driver, 43 → hardware, 52 → signed driver.</div>
+    <div><b>Hardware ID</b>VEN/VID: who made it; DEV/PID: which model.</div>
+    <div><b>Official sources</b>Windows Update (optional updates) and the manufacturer’s website; no “quick driver” programs.</div>
+    <div><b>Roll Back and reinstalling</b>If an update broke it, roll back; if the driver is messed up, uninstall and scan.</div>
+    <div><b>Command line</b>pnputil and Get-PnpDevice are for auditing and bulk installation.</div>
   </div>
 </section>
 <section class="final" id="natija">
