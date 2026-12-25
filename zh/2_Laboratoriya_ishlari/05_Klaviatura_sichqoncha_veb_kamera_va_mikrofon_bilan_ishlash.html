@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "laboratoriya", "num": 5, "prog": "ztv", "title": "使用键盘、鼠标、网络摄像头和麦克风", "lead": "今天在工作室里是<b>“输入设备试驾”</b>。你将检查键盘每个按键是否发出信号，通过DPI和Windows设置计算并调整鼠标灵敏度，沿着整条链路让网络摄像头和麦克风工作起来——从Windows 10/11的<b>隐私</b>（Privacy）设置到浏览器权限。全部先在浏览器模拟器中完成，再在实验室电脑上操作。", "duration": "2 个学时（80 分钟）", "goals": ["掌握添加、切换键盘布局并逐键测试键盘的技能", "计算鼠标 DPI 值和 Windows 指针速度如何影响光标移动", "在 Windows 10/11 中设置鼠标按键、指针速度、滚动和“提高指针精确度”参数", "说明网络摄像头和麦克风工作所需的权限链（设备 → Windows → 浏览器/应用）", "逐步查找并排除“看不到摄像头”“别人听不到我”之类的故障", "在 Windows 中测试麦克风灵敏度并正确调整音量级别"], "plan": ["使用键盘、鼠标、网络摄像头和麦克风"], "file": "05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "laboratoriya", "num": 5, "prog": "ztv", "title": "使用键盘、鼠标、网络摄像头和麦克风", "lead": "今天在工作室里是<b>“输入设备试驾”</b>。你将检查键盘每个按键是否发出信号，通过DPI和Windows设置计算并调整鼠标灵敏度，沿着整条链路让网络摄像头和麦克风工作起来——从Windows 10/11的<b>隐私</b>（Privacy）设置到浏览器权限。全部先在浏览器模拟器中完成，再在实验室电脑上操作。", "duration": "2课时（80分钟）", "goals": ["掌握添加、切换键盘布局并逐键测试键盘的技能", "计算鼠标 DPI 值和 Windows 指针速度如何影响光标移动", "在 Windows 10/11 中设置鼠标按键、指针速度、滚动和“提高指针精确度”参数", "说明网络摄像头和麦克风工作所需的权限链（设备 → Windows → 浏览器/应用）", "逐步查找并排除“看不到摄像头”“别人听不到我”之类的故障", "在 Windows 中测试麦克风灵敏度并正确调整音量级别"], "plan": ["使用键盘、鼠标、网络摄像头和麦克风"], "file": "05_Klaviatura_sichqoncha_veb_kamera_va_mikrofon_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
    {"t":"键盘布局（keyboard layout / раскладка）","d":"规定物理按键对应哪些字符的对照表：US、俄语、乌兹别克语（拉丁/西里尔）。一块物理键盘可以有多种布局。"},
-   {"t":"Skan-kod va belgi (event.code / event.key)","d":"扫描码是按键的物理位置（例如 KeyQ），字符是按布局输出的字母（q 或 й）。布局改变时，字符会变，扫描码不变。"},
+   {"t":"扫描码与字符（event.code / event.key）","d":"扫描码是按键的物理位置（例如 KeyQ），字符是按布局输出的字母（q 或 й）。布局改变时，字符会变，扫描码不变。"},
    {"t":"Rollover 与 ghosting","d":"Rollover 是可同时被正确记录的按键数量（6KRO、NKRO）。Ghosting 是同时按下多个键时，有些键“丢失”或出现多余信号。"},
    {"t":"DPI / CPI","d":"鼠标传感器每移动 1 英寸发送的计数（点）数。800 DPI 即每英寸 800 个计数。"},
    {"t":"指针速度（pointer speed）","d":"Windows 设置：传感器传来的计数如何乘成屏幕像素。在中间值时倍数等于 1。"},
    {"t":"提高指针精确度（Enhance pointer precision）","d":"Windows 中的鼠标加速：移动越快，光标走得越远。办公时方便，设计和游戏中动作则难以预测。"},
-   {"t":"Veb-kamera (webcam)","d":"通过 USB 连接到计算机或内置于笔记本的摄像机。主要参数：分辨率（720p、1080p）、帧率（fps）、视角、自动对焦。"},
-   {"t":"麦克风灵敏度与电平（input level）","d":"Mikrofon ovozni qanchalik kuchli signalga aylantirishi. Windows’da 0–100 oralig‘ida sozlanadi; juda past bo‘lsa — eshitilmaysiz, juda yuqori bo‘lsa — ovoz «yoriladi» va shovqin ko‘payadi."},
-   {"t":"Ruxsat (permission)","d":"Operatsion tizim yoki brauzer ilovaga kamera/mikrofondan foydalanishga beradigan huquq. Windows’da: Sozlamalar → Maxfiylik va xavfsizlik; brauzerda — manzil qatoridagi qulf belgisi."}
+   {"t":"网络摄像头（webcam）","d":"通过 USB 连接到计算机或内置于笔记本的摄像机。主要参数：分辨率（720p、1080p）、帧率（fps）、视角、自动对焦。"},
+   {"t":"麦克风灵敏度与电平（input level）","d":"麦克风把声音转换成信号的强度。在Windows中可在0–100之间调节；太低别人听不到你，太高声音会“破音”、噪声增多。"},
+   {"t":"Ruxsat (permission)","d":"操作系统或浏览器授予应用使用摄像头／麦克风的权限。Windows中：设置 → 隐私和安全性；浏览器中：地址栏里的锁形图标。"}
   ]
   </script></div>
 </section>
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       seen[e.code]=true; if(/^Key|^Digit/.test(e.code)) held[e.code]=true;
       var n=cnt(); if(n>max) max=n;
       if(map[e.code]) map[e.code].className=map[e.code].className.replace(/ seen| down/g,'')+' seen down';
-      q('.a05-key').textContent=e.key===' '?'(probel)':e.key; q('.a05-code').textContent=e.code||'—'; q('.a05-now').textContent=n; q('.a05-max').textContent=max;
+      q('.a05-key').textContent=e.key===' '?'（空格）':e.key; q('.a05-code').textContent=e.code||'—'; q('.a05-now').textContent=n; q('.a05-max').textContent=max;
       T.forEach(function(t,i){ if(!done[i]&&t[1](e)) done[i]=true; }); mark();
     });
     area.addEventListener('keyup',function(e){ held[e.code]=false; if(map[e.code]) map[e.code].className=map[e.code].className.replace(' down',''); q('.a05-now').textContent=cnt(); });
@@ -838,27 +838,27 @@ code{color:var(--accent)}
     var w=document.getElementById('a05-dpi'); if(!w) return;
     var M=[0,1/32,1/16,1/8,2/8,3/8,4/8,5/8,6/8,7/8,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5];
     var T=[
-      {nom:'1. Ofis PK',txt:'显示器宽 2560 像素。用户希望把鼠标移动 7–9 cm 横跨屏幕。为避免像素“跳跃”，指针速度保持为 10，提高指针精确度保持关闭。',px:2560,lo:7,hi:9,dpi:null,needSp:10},
+      {nom:'1. 办公电脑',txt:'显示器宽 2560 像素。用户希望把鼠标移动 7–9 cm 横跨屏幕。为避免像素“跳跃”，指针速度保持为 10，提高指针精确度保持关闭。',px:2560,lo:7,hi:9,dpi:null,needSp:10},
       {nom:'2. 4K dizayner',txt:'显示器宽 3840 像素（4K）。设计师希望移动 7.5–9.5 cm 横跨屏幕，速度 10，加速关闭（像素精度很重要）。',px:3840,lo:7.5,hi:9.5,dpi:null,needSp:10},
-      {nom:'3. Eski sichqoncha',txt:'Sichqoncha faqat 400 DPI (o‘zgarmaydi). Monitor 1920 piksel. Ekranni 7–9 sm da kesib o‘tish kerak. Endi Windows tezligini o‘zgartirishga to‘g‘ri keladi; aniqlikni oshirish o‘chiq.',px:1920,lo:7,hi:9,dpi:400,needSp:null}
+      {nom:'3. 旧鼠标',txt:'鼠标固定为400 DPI。显示器宽1920像素。要在7–9厘米内扫过整个屏幕。现在只能调整Windows指针速度；“提高指针精确度”已关闭。',px:1920,lo:7,hi:9,dpi:400,needSp:null}
     ];
     var cur=0, ok=[false,false,false];
     function g(k){ return w.querySelector('[data-k="'+k+'"]'); }
     function f(x){ return x.toFixed(1).replace('.',','); }
     function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; T.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
-    function load(){ var t=T[cur]; tabs(); w.querySelector('.a05-task').innerHTML='<b>Topshiriq:</b> '+t.txt; var d=g('dpi'); if(t.dpi){ d.value=String(t.dpi); d.disabled=true; } else d.disabled=false; w.querySelector('.a05-msg').textContent=ok[cur]?'此任务已完成 ✓':'请设置并检查。'; upd(); }
+    function load(){ var t=T[cur]; tabs(); w.querySelector('.a05-task').innerHTML='<b>任务：</b> '+t.txt; var d=g('dpi'); if(t.dpi){ d.value=String(t.dpi); d.disabled=true; } else d.disabled=false; w.querySelector('.a05-msg').textContent=ok[cur]?'此任务已完成 ✓':'请设置并检查。'; upd(); }
     function cm(){ var t=T[cur], m=M[+g('sp').value]; return t.px/(+g('dpi').value*m)*2.54; }
     function upd(){ var sp=+g('sp').value, m=M[sp]; w.querySelector('.a05-sv').textContent=sp; w.querySelector('.a05-mv').textContent=String(+m.toFixed(4)).replace('.',','); w.querySelector('.a05-px').textContent=T[cur].px;
       var c=cm(); w.querySelector('.a05-bar').style.width=Math.min(100,c/15*100)+'%';
-      w.querySelector('.a05-out').textContent='1 sm siljish → '+Math.round(+g('dpi').value/2.54*m)+' px · 整个屏幕 → '+f(c)+' sm'+(g('acc').value==='1'?' (tezlanish tufayli o‘zgaruvchan!)':''); }
+      w.querySelector('.a05-out').textContent='移动1厘米 → '+Math.round(+g('dpi').value/2.54*m)+' px · 整个屏幕 → '+f(c)+' sm'+(g('acc').value==='1'?' （因加速而不固定！）':''); }
     w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
     w.querySelector('.a05-dc').addEventListener('click',function(){
       var t=T[cur], c=cm(), sp=+g('sp').value, e=[];
       if(g('acc').value!=='0') e.push('提高指针精确度（加速）必须关闭');
-      if(t.needSp&&sp!==t.needSp) e.push('ko‘rsatkich tezligi '+t.needSp+' 必须为——请更改 DPI');
-      if(c<t.lo-1e-9||c>t.hi+1e-9) e.push('siljish '+f(c)+' sm — talab '+String(t.lo).replace('.',',')+'–'+String(t.hi).replace('.',',')+' sm');
+      if(t.needSp&&sp!==t.needSp) e.push('指针速度 '+t.needSp+' 必须为——请更改 DPI');
+      if(c<t.lo-1e-9||c>t.hi+1e-9) e.push('移动 '+f(c)+' cm — 要求 '+String(t.lo).replace('.',',')+'–'+String(t.hi).replace('.',',')+' sm');
       var msg=w.querySelector('.a05-msg');
-      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: To‘g‘ri! '+f(c)+' sm. '+(ok.every(Boolean)?'三个任务全部完成——你就是鼠标“调校师”。':'进入下一个任务。'); }
+      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: 正确！ '+f(c)+' sm. '+(ok.every(Boolean)?'三个任务全部完成——你就是鼠标“调校师”。':'进入下一个任务。'); }
       else msg.innerHTML=':ik-xato: '+e.join('; ')+'.';
     });
     load();
@@ -959,7 +959,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a05-perm'); if(!w) return;
     var S=[
-      {nom:'1. Meet brauzerda',app:'browser',cam:'usb',mic:'usb',txt:'一名学生在 Chrome 中加入了 Google Meet。桌上连接了 USB 网络摄像头和 USB 耳机（笔记本盖子合上——不使用内置摄像头和麦克风）。投诉：“摄像头是黑的，别人也听不到我。”',
+      {nom:'1. 在浏览器中打开 Meet',app:'browser',cam:'usb',mic:'usb',txt:'一名学生在 Chrome 中加入了 Google Meet。桌上连接了 USB 网络摄像头和 USB 耳机（笔记本盖子合上——不使用内置摄像头和麦克风）。投诉：“摄像头是黑的，别人也听不到我。”',
        st:{shut:false,hwmic:true,cA:true,cS:true,cD:false,mA:true,mS:true,mD:true,bC:'block',bM:'ask',sC:'int',sM:'arr'}},
       {nom:'2. Zoom 桌面应用',app:'desktop',cam:'int',mic:'arr',txt:'笔记本上安装的 Zoom 程序（桌面应用），没有外接设备——只有内置摄像头和麦克风阵列。投诉：“有画面，但没有我的声音。”此场景不涉及浏览器。',
        st:{shut:true,hwmic:false,cA:true,cS:true,cD:true,mA:true,mS:true,mD:false,bC:'ask',bM:'ask',sC:'int',sM:'mix'}},
@@ -973,10 +973,10 @@ code{color:var(--accent)}
     function camOK(s){ return v('shut')&&v('cA')&&(s.app==='store'?v('cS'):v('cD'))&&(s.app==='browser'?v('bC')==='allow':true)&&v('sC')===s.cam; }
     function micOK(s){ return v('hwmic')&&v('mA')&&(s.app==='store'?v('mS'):v('mD'))&&(s.app==='browser'?v('bM')==='allow':true)&&v('sM')===s.mic; }
     function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; S.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
-    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Ssenariy:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'此场景已解决 ✓':'Nosozlikni toping.'; upd(); }
+    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Ssenariy:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'此场景已解决 ✓':'请找出故障。'; upd(); }
     function upd(){ var s=S[cur], c=camOK(s), m=micOK(s); var cam=w.querySelector('.a05-cam'); cam.className='a05-cam'+(c?' on':'');
-      w.querySelector('.a05-ct').textContent=!v('shut')?'遮挡盖已关闭——画面全黑':'Tasvir yo‘q';
-      w.querySelector('.a05-st').innerHTML=(c?':ik-ok: Kamera ishlayapti':':ik-xato: Kamera ishlamayapti')+'<br>'+(m?':ik-ok: Mikrofon ishlayapti':':ik-xato: Mikrofon ishlamayapti'); }
+      w.querySelector('.a05-ct').textContent=!v('shut')?'遮挡盖已关闭——画面全黑':'没有图像';
+      w.querySelector('.a05-st').innerHTML=(c?':ik-ok: 摄像头工作正常':':ik-xato: 摄像头无法工作')+'<br>'+(m?':ik-ok: 麦克风工作正常':':ik-xato: 麦克风无法工作'); }
     keys.forEach(function(k){ el(k).addEventListener('change',upd); });
     setInterval(function(){ var lv=w.querySelector('.a05-lv'); if(!lv) return; lv.style.width=micOK(S[cur])?(25+Math.random()*55)+'%':'0'; },180);
     w.querySelector('.a05-pc').addEventListener('click',function(){
@@ -985,7 +985,7 @@ code{color:var(--accent)}
       if(!micOK(s)) e.push('麦克风尚未工作');
       if(s.app!=='browser'&&(v('bC')==='allow'||v('bM')==='allow')) e.push('此场景无需允许浏览器——保持“询问”状态');
       if(s.app==='store'&&(v('cD')||v('mD'))) e.push('此场景不需要桌面应用权限——出于隐私请保持关闭');
-      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: Ssenariy hal qilindi! '+(ok.every(Boolean)?'三个场景全部完成——你已达到“技术支持”水平。':'进入下一个场景。'); }
+      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: 场景问题已解决！ '+(ok.every(Boolean)?'三个场景全部完成——你已达到“技术支持”水平。':'进入下一个场景。'); }
       else msg.innerHTML=':ik-xato: '+e.join('; ')+'.';
     });
     w.querySelector('.a05-pr').addEventListener('click',load);
@@ -1014,7 +1014,7 @@ code{color:var(--accent)}
     w.querySelector('.a05-go').addEventListener('click',function(){
       stop();
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='此浏览器或页面无法访问麦克风（需要安全连接——https 或 localhost）。'; return; }
-      msg.textContent='Ruxsat so‘ralmoqda…';
+      msg.textContent='正在请求权限……';
       try{
         navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
           stream=s; var AC=window.AudioContext||window.webkitAudioContext; if(!AC){ msg.textContent='不支持音频分析。'; return; }
@@ -1022,7 +1022,7 @@ code{color:var(--accent)}
           var buf=new Uint8Array(an.fftSize), peak=0;
           var tr=s.getAudioTracks()[0]; msg.innerHTML=':ik-ok: Ulandi: '+(tr&&tr.label?tr.label:'mikrofon')+'. Gapiring!';
           (function loop(){ an.getByteTimeDomainData(buf); var m=0; for(var i=0;i<buf.length;i++){ var d=Math.abs(buf[i]-128); if(d>m) m=d; } var p=Math.min(100,m/128*140); peak=Math.max(p,peak*0.97); bar.style.width=peak+'%'; raf=requestAnimationFrame(loop); })();
-        }).catch(function(e){ msg.innerHTML=':ik-ogoh: Mikrofon olinmadi ('+(e&&e.name?e.name:'xato')+'）。请检查：设备是否已连接，Windows 麦克风权限和浏览器中的网站权限是否已开启。'; });
+        }).catch(function(e){ msg.innerHTML=':ik-ogoh: 无法获取麦克风（'+(e&&e.name?e.name:'xato')+'）。请检查：设备是否已连接，Windows 麦克风权限和浏览器中的网站权限是否已开启。'; });
       }catch(e){ msg.textContent='无法访问麦克风。'; }
     });
   })();
@@ -1036,9 +1036,9 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"Tartib almashdi","task":"<p>一名学生想在密码框里输入“qwerty”，却不小心按了 <kbd>Alt</kbd>+<kbd>Shift</kbd>，布局切换成了俄语。</p>","predict":{"q":"输入框里会输入什么？","o":["qwerty","йцукен","QWERTY","Hech narsa"],"a":1},"result":"йцукен","why":"物理按键相同（KeyQ、KeyW……），但在俄语布局下它们对应的是 й、ц、у、к、е、н。","more":"密码框不显示字符——登录前请看任务栏上的 ENG/РУС 字样。"},
-   {"t":"连按五次 Shift","task":"<p>游戏时，学生连续按了 5 次 <kbd>Shift</kbd>。</p>","predict":{"q":"可能会发生什么？","o":["Hech narsa","出现启用“Sticky keys”的提示","Kompyuter o‘chadi","Tartib almashadi"],"a":1},"result":"Sticky keys（粘滞键）窗口","why":"这是辅助功能：用于单手按 Ctrl、Shift、Alt 组合键。","more":"如果不需要：Settings → Accessibility → Keyboard → 关闭 Sticky keys 开关。"},
-   {"t":"光标太慢","task":"<p>连接了一台新的 4K 显示器。鼠标 800 DPI，Windows 速度 10。之前是 1920 像素的显示器。</p>","predict":{"q":"横跨屏幕所需的移动距离会怎样变化？","o":["O‘zgarmaydi","2 barobar oshadi","2 barobar kamayadi","4 barobar oshadi"],"a":1},"result":"增加到 2 倍（从约 6.1 cm 增加到约 12.2 cm）","why":"宽度从 1920 变为 3840 像素，而 1 英寸仍然给出 800 像素。3840 ÷ 800 × 2.54 ≈ 12.2 cm。","more":"解决办法：把 DPI 提高到 1600（速度保持 10）。"},
+  [{"t":"键盘布局切换了","task":"<p>一名学生想在密码框里输入“qwerty”，却不小心按了 <kbd>Alt</kbd>+<kbd>Shift</kbd>，布局切换成了俄语。</p>","predict":{"q":"输入框里会输入什么？","o":["qwerty","йцукен","QWERTY","什么都没有"],"a":1},"result":"йцукен","why":"物理按键相同（KeyQ、KeyW……），但在俄语布局下它们对应的是 й、ц、у、к、е、н。","more":"密码框不显示字符——登录前请看任务栏上的 ENG/РУС 字样。"},
+   {"t":"连按五次 Shift","task":"<p>游戏时，学生连续按了 5 次 <kbd>Shift</kbd>。</p>","predict":{"q":"可能会发生什么？","o":["什么都没有","出现启用“Sticky keys”的提示","电脑关机","键盘布局切换"],"a":1},"result":"Sticky keys（粘滞键）窗口","why":"这是辅助功能：用于单手按 Ctrl、Shift、Alt 组合键。","more":"如果不需要：Settings → Accessibility → Keyboard → 关闭 Sticky keys 开关。"},
+   {"t":"光标太慢","task":"<p>连接了一台新的 4K 显示器。鼠标 800 DPI，Windows 速度 10。之前是 1920 像素的显示器。</p>","predict":{"q":"横跨屏幕所需的移动距离会怎样变化？","o":["保持不变","增加到2倍","减小到1/2","增加到4倍"],"a":1},"result":"增加到 2 倍（从约 6.1 cm 增加到约 12.2 cm）","why":"宽度从 1920 变为 3840 像素，而 1 英寸仍然给出 800 像素。3840 ÷ 800 × 2.54 ≈ 12.2 cm。","more":"解决办法：把 DPI 提高到 1600（速度保持 10）。"},
    {"t":"有摄像头，应用却看不到","task":"<p>Camera 应用里有画面。但浏览器中的网站提示“未找到摄像头”。</p>","predict":{"q":"你最先检查哪里？","o":["重装驱动程序","浏览器中的网站权限和 Windows 中的桌面应用权限","把摄像头插到另一个 USB 接口","重新安装 Windows"],"a":1},"result":"权限：网站 + 桌面应用","why":"如果 Camera 应用能正常工作，说明设备和驱动没问题。问题出在后面的环节：桌面应用权限，或网站的“阻止”状态。","more":"还有一种可能：摄像头被其他程序占用（例如 Camera 应用本身）——请关闭它。"}]
   </script></div>
 
@@ -1061,15 +1061,15 @@ code{color:var(--accent)}
   <p class="lead-p">7 道由易到难的题目，全部自动检查。上面的三个模拟器（键盘测试器、灵敏度实验室、权限链）也计入成绩。</p>
 
   <div class="w-match" data-title="1. 任务及其在 Windows 中的位置" data-desc="把每项任务与 Windows 10/11 中正确的设置位置对应起来。"><script type="application/json">
-  [["添加键盘布局","Time & language → Language & region"],["为左撇子交换按键","Bluetooth & devices → Mouse"],["关闭加速（Enhance pointer precision）","Additional mouse settings → Pointer Options"],["调整摄像头亮度（Windows 11）","Bluetooth & devices → Cameras"],["Mikrofonni sinash","System → Sound → Input"],["关闭应用对麦克风的访问","Privacy & security → Microphone"],["关闭粘滞键","Accessibility → Keyboard"]]
+  [["添加键盘布局","Time & language → Language & region"],["为左撇子交换按键","Bluetooth & devices → Mouse"],["关闭加速（Enhance pointer precision）","Additional mouse settings → Pointer Options"],["调整摄像头亮度（Windows 11）","Bluetooth & devices → Cameras"],["测试麦克风","System → Sound → Input"],["关闭应用对麦克风的访问","Privacy & security → Microphone"],["关闭粘滞键","Accessibility → Keyboard"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 键盘和鼠标" data-desc="5 道实际情境题。"><script type="application/json">
-  [{"q":"键盘完全不能用了，但鼠标可以用。你如何输入密码？","o":["通过屏幕键盘（On-Screen Keyboard）","没有办法","用鼠标右键","BIOS orqali"],"a":0,"e":"在登录界面也可以通过“辅助功能”图标打开屏幕键盘。"},
+  [{"q":"键盘完全不能用了，但鼠标可以用。你如何输入密码？","o":["通过屏幕键盘（On-Screen Keyboard）","没有办法","用鼠标右键","通过 BIOS"],"a":0,"e":"在登录界面也可以通过“辅助功能”图标打开屏幕键盘。"},
    {"q":"哪个 Windows 组合键会弹出布局列表？","o":["Win + Space","Win + L","Ctrl + Alt + Del","Win + D"],"a":0,"e":"Win + L 是锁定，Win + D 是显示桌面。"},
    {"q":"鼠标 1600 DPI，Windows 速度 10。把它移动 4 cm。光标移动多少像素？","o":["≈ 2520","1600","6400","≈ 630"],"a":0,"e":"4 sm ≈ 1,575 dyuym; 1600 × 1,575 ≈ 2520 piksel."},
-   {"q":"对平面设计师来说，“提高指针精确度”建议保持什么状态？","o":["关闭——使动作始终一致","开启——为了更快地工作","Farqi yo‘q","只在触摸板上开启"],"a":0,"e":"Tezlanish kursor yo‘lini tezlikka bog‘laydi; aniq ishda bu xalaqit beradi."},
-   {"q":"键盘上同时按下 4 个键时，只记录了 3 个。这种现象叫什么？","o":["Ghosting / rollover 限制","Debounce","Input lag","Tartib almashuvi"],"a":0,"e":"由于薄膜键盘的矩阵结构，某些组合会“丢失”。"}]
+   {"q":"对平面设计师来说，“提高指针精确度”建议保持什么状态？","o":["关闭——使动作始终一致","开启——为了更快地工作","没有区别","只在触摸板上开启"],"a":0,"e":"加速功能让光标移动距离取决于移动速度；做精细工作时这会造成干扰。"},
+   {"q":"键盘上同时按下 4 个键时，只记录了 3 个。这种现象叫什么？","o":["Ghosting / rollover 限制","Debounce","Input lag","键盘布局切换"],"a":0,"e":"由于薄膜键盘的矩阵结构，某些组合会“丢失”。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. 横跨屏幕的距离" data-desc="三行：屏幕宽度（像素）、鼠标 DPI、Windows 指针倍数（小数，例如 1.0）。以“Siljish: X sm”[移动距离：X cm] 的形式输出完全横跨屏幕需要把鼠标移动多少 cm，精确到一位小数（1 英寸 = 2.54 cm）。" data-stdin="1920\n800\n1.0">
@@ -1113,13 +1113,13 @@ else:
   </script></div>
 
   <div class="w-trials" data-title="6. 诊断场景" data-desc="根据每个迹象预测故障原因。"><script type="application/json">
-  [{"t":"Indikator jim","task":"<p>Sound → Input → “Test your microphone”：说话时指示条完全不动。所选设备是“Stereo Mix”。</p>","predict":{"q":"Sabab?","o":["选择的不是麦克风，而是录制计算机输出声音的虚拟设备","麦克风烧坏了","Internet yo‘q","Kamera o‘chiq"],"a":0},"result":"选错了设备","why":"Stereo Mix “录制”的是送往扬声器的声音，而不是你的声音。","more":"请从列表中选择耳机或麦克风阵列。"},
-   {"t":"Qora kvadrat","task":"<p>Camera 应用打开了，摄像头指示灯不亮，画面位置是黑色背景和一个被划了斜线的摄像头图标。</p>","predict":{"q":"最快的检查方法是什么？","o":["物理遮挡盖或键盘上的摄像头开关（F 键）","Windows’ni yangilash","Monitorni almashtirish","重新连接鼠标"],"a":0},"result":"遮挡盖或硬件开关","why":"许多笔记本有从电路上关闭摄像头的按键或滑块——此时系统可能根本看不到摄像头。","more":"之后再检查 Windows Privacy → Camera 权限。"},
-   {"t":"Ovoz «yoriladi»","task":"<p>同学能听到你，但你的声音沙哑、“破音”。输入音量为 100，耳机离嘴很近。</p>","predict":{"q":"该怎么做？","o":["降低输入音量并把麦克风稍微移远","进一步提高输入音量","Kamerani o‘chirish","调换排列"],"a":0},"result":"Darajani pasaytirish","why":"信号超过上限而被“削波”（clipping）。通常 60–80 左右的电平和 2–3 指宽的距离就足够了。","more":"这个主题将在实验课 10（音频设备）中更深入地学习。"}]
+  [{"t":"指示条无反应","task":"<p>Sound → Input → “Test your microphone”：说话时指示条完全不动。所选设备是“Stereo Mix”。</p>","predict":{"q":"Sabab?","o":["选择的不是麦克风，而是录制计算机输出声音的虚拟设备","麦克风烧坏了","无 Internet","摄像头已关闭"],"a":0},"result":"选错了设备","why":"Stereo Mix “录制”的是送往扬声器的声音，而不是你的声音。","more":"请从列表中选择耳机或麦克风阵列。"},
+   {"t":"黑色方块","task":"<p>Camera 应用打开了，摄像头指示灯不亮，画面位置是黑色背景和一个被划了斜线的摄像头图标。</p>","predict":{"q":"最快的检查方法是什么？","o":["物理遮挡盖或键盘上的摄像头开关（F 键）","更新Windows","更换显示器","重新连接鼠标"],"a":0},"result":"遮挡盖或硬件开关","why":"许多笔记本有从电路上关闭摄像头的按键或滑块——此时系统可能根本看不到摄像头。","more":"之后再检查 Windows Privacy → Camera 权限。"},
+   {"t":"声音破音","task":"<p>同学能听到你，但你的声音沙哑、“破音”。输入音量为 100，耳机离嘴很近。</p>","predict":{"q":"该怎么做？","o":["降低输入音量并把麦克风稍微移远","进一步提高输入音量","关闭摄像头","调换排列"],"a":0},"result":"降低音量级别","why":"信号超过上限而被“削波”（clipping）。通常 60–80 左右的电平和 2–3 指宽的距离就足够了。","more":"这个主题将在实验课 10（音频设备）中更深入地学习。"}]
   </script></div>
 
   <div class="w-quiz" data-title="7. 摄像头和麦克风权限" data-desc="关于权限链的 4 道题。"><script type="application/json">
-  [{"q":"对于通过 Chrome 打开的视频课，Windows 中哪个开关很重要？","o":["Let desktop apps access your camera","只有 Microsoft Store 应用列表","Location 权限","Bildirishnomalar"],"a":0,"e":"浏览器属于 Win32 桌面应用。"},
+  [{"q":"对于通过 Chrome 打开的视频课，Windows 中哪个开关很重要？","o":["Let desktop apps access your camera","只有 Microsoft Store 应用列表","Location 权限","通知"],"a":0,"e":"浏览器属于 Win32 桌面应用。"},
    {"q":"对某网站点过一次“阻止”。下次会怎样？","o":["网站不会再询问——必须通过锁形图标手动更改权限","每次都会重新询问","Windows 自动授予权限","必须重装浏览器"],"a":0,"e":"浏览器会记住你的决定。"},
    {"q":"“Camera access”关闭时会怎样？","o":["没有任何应用和浏览器能使用摄像头","只有浏览器不能使用","只有 Store 应用不能使用","摄像头只显示黑白画面"],"a":0,"e":"这是整个设备的总开关。"},
    {"q":"从隐私角度看，哪种做法最正确？","o":["只给需要的应用授权，其余保持关闭","对所有应用授权","始终把所有权限都关闭","只禁用驱动程序"],"a":0,"e":"最小权限原则：应用只获得其工作所需的权限。"}]
@@ -1163,21 +1163,21 @@ else:
     (function(){
       var w=document.getElementById('a05-boss'); if(!w) return;
       var Q=[
-        ['“我在键盘上找不到 @ 符号——按 Shift+2 出来的是双引号。”',['检查布局：俄语布局下 Shift+2 输出双引号','Klaviaturani almashtirish','重装驱动程序'],0,'Rus tartibida Shift+2 — qo‘shtirnoq; ingliz (US) tartibida — @.'],
+        ['“我在键盘上找不到 @ 符号——按 Shift+2 出来的是双引号。”',['检查布局：俄语布局下 Shift+2 输出双引号','更换键盘','重装驱动程序'],0,'在俄语布局中Shift+2是引号；在英语（US）布局中是@。'],
         ['“鼠标左键打开菜单，右键却是选择。”',['重新连接鼠标','把主鼠标按钮改回“Left”','把速度设为 10'],1,'有人为左撇子交换了按键：Bluetooth & devices → Mouse → Primary button。'],
         ['“光标慢速移动时很精准，快速移动时就飞出去了，玩游戏时瞄不准目标。”',['把 DPI 提高到 3200','关闭 Enhance pointer precision（加速）','更换鼠标垫'],1,'这是加速的迹象：光标轨迹变得与速度有关了。'],
         ['“在 Edge 的在线测试里摄像头不工作，但在 Camera 应用里可以。”',['更新摄像头驱动','检查网站的摄像头权限和桌面应用权限','更换 USB 接口'],1,'Camera 应用能工作——说明设备和驱动没问题，问题出在浏览器/桌面应用权限上。'],
-        ['“在 Telegram 通话里别人能听到我，但声音很远还有噪声。”',['在 Sound → Input 中选择耳机麦克风','Kamerani o‘chirish','清除浏览器缓存'],0,'Ehtimol noutbukning ichki mikrofon massivi tanlangan; garnitura mikrofoni og‘izga yaqin va shovqinni kamroq oladi.'],
-        ['“键盘什么也打不出来，但鼠标能用。明天就要交了！”',['买一台新电脑','Kabelni boshqa USB portga ulab, Qurilmalar dispetcherini tekshirish; vaqtincha ekran klaviaturasi','重新设置 BIOS'],1,'先从最简单的做起：接口/线缆和设备识别。为了不耽误工作——用 Win+Ctrl+O 打开屏幕键盘。']
+        ['“在 Telegram 通话里别人能听到我，但声音很远还有噪声。”',['在 Sound → Input 中选择耳机麦克风','关闭摄像头','清除浏览器缓存'],0,'很可能选中了笔记本内置麦克风阵列；耳麦的麦克风离嘴近，拾取的噪声更少。'],
+        ['“键盘什么也打不出来，但鼠标能用。明天就要交了！”',['买一台新电脑','把线插到另一个USB口并检查设备管理器；临时使用屏幕键盘','重新设置 BIOS'],1,'先从最简单的做起：接口/线缆和设备识别。为了不耽误工作——用 Win+Ctrl+O 打开屏幕键盘。']
       ];
       var list=w.querySelector('.a05-list');
-      Q.forEach(function(q,i){ var d=document.createElement('div'); d.className='a05-q'; var p=document.createElement('p'); p.innerHTML='<b>'+(i+1)+'.</b> '+q[0]; var s=document.createElement('select'); s.setAttribute('aria-label','Murojaat '+(i+1));
+      Q.forEach(function(q,i){ var d=document.createElement('div'); d.className='a05-q'; var p=document.createElement('p'); p.innerHTML='<b>'+(i+1)+'.</b> '+q[0]; var s=document.createElement('select'); s.setAttribute('aria-label','工单 '+(i+1));
         var o0=document.createElement('option'); o0.value='-1'; o0.textContent='——请选择第一步——'; s.appendChild(o0);
         q[1].forEach(function(t,k){ var o=document.createElement('option'); o.value=k; o.textContent=t; s.appendChild(o); });
         var e=document.createElement('div'); e.className='a05-e'; e.textContent=q[3]; d.appendChild(p); d.appendChild(s); d.appendChild(e); list.appendChild(d); });
       w.querySelector('.a05-bc').addEventListener('click',function(){ var qs=list.querySelectorAll('.a05-q'), ok=0; w.classList.add('shown');
         Q.forEach(function(q,i){ var v=+qs[i].querySelector('select').value; qs[i].className='a05-q '+(v===q[2]?'good':'bad'); if(v===q[2]) ok++; });
-        w.querySelector('.a05-r').innerHTML=ok===Q.length?':ik-kubok: 6 / 6 — siz fakultetning eng yaxshi navbatchisisiz! +50 XP':':ik-ogoh: '+ok+' / '+Q.length+'. Izohlarni o‘qing va qaytadan urinib ko‘ring.'; });
+        w.querySelector('.a05-r').innerHTML=ok===Q.length?':ik-kubok: 6 / 6——你是全院最棒的值班员！+50 XP':':ik-ogoh: '+ok+' / '+Q.length+'。请阅读解释后再试一次。'; });
       w.querySelector('.a05-br').addEventListener('click',function(){ w.classList.remove('shown'); list.querySelectorAll('.a05-q').forEach(function(d){ d.className='a05-q'; d.querySelector('select').value='-1'; }); w.querySelector('.a05-r').textContent=''; });
     })();
     </script>
@@ -1196,11 +1196,11 @@ else:
     <li>麦克风测试：System → Sound → Input → 设备 → “Test your microphone”。</li>
   </ol></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在 Windows 11 中哪里可以调整摄像头的亮度和对比度？","o":["Settings → Bluetooth & devices → Cameras","Settings → Personalization → Background","Control Panel → Fonts","Vazifalar dispetcheri"],"a":0,"e":"选中摄像头后会出现预览和图像设置。"},
+  [{"q":"在 Windows 11 中哪里可以调整摄像头的亮度和对比度？","o":["Settings → Bluetooth & devices → Cameras","Settings → Personalization → Background","Control Panel → Fonts","任务管理器"],"a":0,"e":"选中摄像头后会出现预览和图像设置。"},
    {"q":"指针速度滑块在 10，鼠标 800 DPI。移动一英寸时，光标移动多少像素？","o":["800","400","1600","2032"],"a":0,"e":"倍数为 1——每个计数就是一个像素。"},
    {"q":"哪个开关控制从 Store 安装的应用的摄像头权限？","o":["Let apps access your camera（列表中的该应用）","桌面应用权限","浏览器中的网站权限","Bluetooth"],"a":0,"e":"Store 应用会在列表中分别显示。"},
    {"q":"怎样最快看出麦克风在工作？","o":["在 Sound → Input 中说话时指示条是否移动","通过调高屏幕亮度","用键盘测试器","通过修改设备名称"],"a":0,"e":"如果指示条没反应——信号没有到达操作系统。"},
-   {"q":"两台宽度不同的显示器：1920 和 3840 像素。为保持相同的移动手感，应如何改变 DPI？","o":["2 barobar oshirasiz","2 barobar kamaytirasiz","O‘zgartirmaysiz","4 barobar oshirasiz"],"a":0,"e":"像素多了 2 倍——DPI 也应提高到 2 倍（或调整倍数）。"}]
+   {"q":"两台宽度不同的显示器：1920 和 3840 像素。为保持相同的移动手感，应如何改变 DPI？","o":["增加到2倍","减小到1/2","保持不变","增加到4倍"],"a":0,"e":"像素多了 2 倍——DPI 也应提高到 2 倍（或调整倍数）。"}]
   </script></div>
 </section>
 
@@ -1430,7 +1430,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1444,7 +1444,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1465,7 +1465,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1576,7 +1576,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

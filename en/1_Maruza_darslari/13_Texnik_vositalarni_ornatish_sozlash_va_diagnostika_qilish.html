@@ -654,16 +654,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Drayver (driver)","d":"A special program that teaches the operating system how to “talk” to a particular device. Without a driver the OS recognizes the device but cannot fully control it."},
+   {"t":"Driver","d":"A special program that teaches the operating system how to “talk” to a particular device. Without a driver the OS recognizes the device but cannot fully control it."},
    {"t":"Plug and Play (PnP)","d":"A technology by which the OS automatically detects a connected device and finds and installs a suitable driver."},
-   {"t":"Device Manager","d":"Windows’dagi barcha qurilmalar, ularning holati va drayverlari ko‘rsatiladigan vosita. Ishga tushirish: devmgmt.msc yoki Win+X menyusi."},
+   {"t":"Device Manager","d":"A tool that shows all devices in Windows, their status and drivers. Launch: devmgmt.msc or the Win+X menu."},
    {"t":"Digitally signed driver","d":"A driver verified by the manufacturer and Microsoft and confirmed with a digital signature. Unsigned drivers can be dangerous."},
    {"t":"Roll Back Driver","d":"A function that returns a driver to its previous version when a problem appears after an update."},
    {"t":"Konfiguratsiya","d":"Adjusting device parameters to working conditions: resolution, frequency, default device, port, power mode and more."},
    {"t":"Diagnostika","d":"The process of checking a device’s technical condition and finding the cause of a fault."},
    {"t":"POST","d":"Power-On Self-Test — the initial self-check that BIOS/UEFI performs when the computer is switched on. If there is an error, it signals by a beep or an indicator."},
    {"t":"S.M.A.R.T.","d":"A self-monitoring system of hard disks and SSDs: errors, reallocated sectors, power-on hours and other indicators."},
-   {"t":"Event Viewer","d":"Windows tizim, ilova va xavfsizlik hodisalarini (xatolar, ogohlantirishlar) vaqt bo‘yicha yozib boruvchi jurnal. Ishga tushirish: eventvwr.msc."}
+   {"t":"Event Viewer","d":"A log that records Windows system, application and security events (errors, warnings) over time. Launch: eventvwr.msc."}
   ]
   </script></div>
 </section>
@@ -710,7 +710,7 @@ code{color:var(--accent)}
 
   <div class="w-tf" data-title="Quick check: Topic 13.1"><script type="application/json">
   [{"s":"It is recommended to keep the device’s packaging until the warranty period ends.","a":true,"e":"The factory packaging protects the device when it is returned under warranty or transported."},
-   {"s":"It is not necessary to remove the transport locks before starting the printer.","a":false,"e":"Fiksatorlar mexanizmni bloklaydi; ularni qoldirib yoqish qurilmani shikastlashi mumkin."},
+   {"s":"It is not necessary to remove the transport locks before starting the printer.","a":false,"e":"The latches lock the mechanism; switching on with them left in place can damage the device."},
    {"s":"The documentation stage makes later diagnostics and servicing easier.","a":true,"e":"It becomes clear when, and which settings and drivers were installed."},
    {"s":"Static electricity is dangerous only in winter and only with a noticeable “zap”.","a":false,"e":"Even low discharges you cannot feel can damage a sensitive microchip."}]
   </script></div>
@@ -821,15 +821,15 @@ usbhub       USB Hub Driver         Kernel
   <script>
   (function(){
     var w=document.getElementById('m13-dm'); if(!w) return;
-    var A=[['upd','Drayverni yangilash'],['rb','Roll Back'],['en','Qurilmani yoqish'],['rs','Uninstall and rescan for hardware'],['no','Doing nothing']];
+    var A=[['upd','Update the driver'],['rb','Roll Back'],['en','Switch the device on'],['rs','Uninstall and rescan for hardware'],['no','Doing nothing']];
     var D0=[
-      {c:'Displey adapterlari',n:'Video adapter (integrated)',s:'ok',st:'This device is working properly.\nQurilma to‘g‘ri ishlayapti.',note:'User complaint: “After the driver was updated yesterday the screen flickers and the resolution dropped to 1024×768.”',a:'rb',why:'The problem started after the update — the quickest and safest fix is to go back to the previously working driver.'},
-      {c:'Tarmoq adapterlari',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\nQurilma o‘chirilgan.',note:'Complaint: “The Wi-Fi list doesn’t show up at all.”',a:'en',why:'Code 22 — the device has simply been disabled. Enabling it is enough.'},
-      {c:'Boshqa qurilmalar',n:'Noma’lum qurilma',s:'warn',st:'The drivers for this device are not installed. (Code 28)\nQurilma uchun drayverlar o‘rnatilmagan.',note:'Uskuna ID: USB\\VID_xxxx&PID_yyyy — yangi ulangan hujjat skaneri.',a:'upd',why:'Code 28 — there is no driver. Identify the manufacturer by the hardware ID and install the official driver.'},
-      {c:'Kameralar',n:'USB veb-kamera',s:'warn',st:'Windows has stopped this device because it has reported problems. (Code 43)\nQurilma muammo haqida xabar bergani uchun Windows uni to‘xtatdi.',note:'Complaint: “The camera is connected through a USB hub and works only sometimes.”',a:'rs',why:'Code 43 ko‘pincha ulanish yoki quvvat muammosi. Qurilmani o‘chirib, to‘g‘ridan-to‘g‘ri kompyuter portiga ulang va qayta skanerlang; takrorlansa — kabel yoki kamerani tekshiring.'},
-      {c:'Print queues',n:'Laser printer (USB)',s:'warn',st:'This device cannot start. (Code 10)\nQurilmani ishga tushirib bo‘lmaydi.',note:'The printer is connected with the generic driver installed by Windows.',a:'upd',why:'For Code 10 the first step is to install or update the manufacturer’s matching driver.'},
-      {c:'Klaviaturalar',n:'HID klaviatura',s:'ok',st:'This device is working properly.\nQurilma to‘g‘ri ishlayapti.',note:'Shikoyat yo‘q.',a:'no',why:'Do not touch a working device — “improving” it sometimes causes problems.'},
-      {c:'Disk qurilmalari',n:'NVMe SSD 512 GB',s:'ok',st:'This device is working properly.\nQurilma to‘g‘ri ishlayapti.',note:'Shikoyat yo‘q. S.M.A.R.T. holati: yaxshi.',a:'no',why:'No problem — nothing needs to be done.'}
+      {c:'Displey adapterlari',n:'Video adapter (integrated)',s:'ok',st:'This device is working properly.\nThe device is working correctly.',note:'User complaint: “After the driver was updated yesterday the screen flickers and the resolution dropped to 1024×768.”',a:'rb',why:'The problem started after the update — the quickest and safest fix is to go back to the previously working driver.'},
+      {c:'Tarmoq adapterlari',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\nThe device is turned off.',note:'Complaint: “The Wi-Fi list doesn’t show up at all.”',a:'en',why:'Code 22 — the device has simply been disabled. Enabling it is enough.'},
+      {c:'Other devices',n:'Unknown device',s:'warn',st:'The drivers for this device are not installed. (Code 28)\nDrivers for the device are not installed.',note:'Hardware ID: USB\\VID_xxxx&PID_yyyy — a newly connected document scanner.',a:'upd',why:'Code 28 — there is no driver. Identify the manufacturer by the hardware ID and install the official driver.'},
+      {c:'Kameralar',n:'USB webcam',s:'warn',st:'Windows has stopped this device because it has reported problems. (Code 43)\nWindows stopped the device because it reported a problem.',note:'Complaint: “The camera is connected through a USB hub and works only sometimes.”',a:'rs',why:'Code 43 is often a connection or power problem. Turn the device off, plug it directly into a computer port and rescan; if it recurs, check the cable or the camera.'},
+      {c:'Print queues',n:'Laser printer (USB)',s:'warn',st:'This device cannot start. (Code 10)\nThe device cannot be started.',note:'The printer is connected with the generic driver installed by Windows.',a:'upd',why:'For Code 10 the first step is to install or update the manufacturer’s matching driver.'},
+      {c:'Klaviaturalar',n:'HID keyboard',s:'ok',st:'This device is working properly.\nThe device is working correctly.',note:'No complaints.',a:'no',why:'Do not touch a working device — “improving” it sometimes causes problems.'},
+      {c:'Disk drives',n:'NVMe SSD 512 GB',s:'ok',st:'This device is working properly.\nThe device is working correctly.',note:'No complaints. S.M.A.R.T. status: good.',a:'no',why:'No problem — nothing needs to be done.'}
     ];
     var D, sel=-1, ok=0, err=0;
     function reset(){ D=D0.map(function(d){ var x={}; for(var k in d) x[k]=d[k]; x.done=false; return x; }); sel=-1; ok=0; err=0; draw(); w.querySelector('.m13-prop').innerHTML='<p style="color:var(--muted)">Choose a device from the list on the left.</p>'; fb('Problem devices are marked with a yellow “!” or an arrow. Some problems have no icon — read the user’s complaint!'); }
@@ -840,12 +840,12 @@ usbhub       USB Hub Driver         Kernel
       t.innerHTML=h;
       [].forEach.call(t.querySelectorAll('.m13-dev'),function(b){ b.addEventListener('click',function(){ sel=+b.dataset.i; draw(); prop(); }); });
       var tot=D.length, dn=D.filter(function(d){return d.done;}).length;
-      w.querySelector('.m13-sc').textContent='hal qilindi: '+dn+'/'+tot+' · xato: '+err;
+      w.querySelector('.m13-sc').textContent='solved: '+dn+'/'+tot+' · error: '+err;
     }
     function prop(){
       var d=D[sel], p=w.querySelector('.m13-prop');
-      var h='<b>'+d.n+'</b> — Xususiyatlar<div class="m13-st">Qurilma holati:\n'+d.st+'</div><p style="margin:.3rem 0">'+d.note+'</p>';
-      if(d.done) h+='<p style="color:var(--ok)">:ik-ok: Bu qurilma bilan ish yakunlangan.</p>';
+      var h='<b>'+d.n+'</b> — Properties<div class="m13-st">Device status:\n'+d.st+'</div><p style="margin:.3rem 0">'+d.note+'</p>';
+      if(d.done) h+='<p style="color:var(--ok)">:ik-ok: Work on this device is finished.</p>';
       else { h+='<div class="m13-acts">'; A.forEach(function(a){ h+='<button type="button" class="btn sm" data-a="'+a[0]+'">'+a[1]+'</button>'; }); h+='</div>'; }
       p.innerHTML=h;
       [].forEach.call(p.querySelectorAll('[data-a]'),function(b){ b.addEventListener('click',function(){ act(b.dataset.a); }); });
@@ -854,15 +854,15 @@ usbhub       USB Hub Driver         Kernel
     function act(a){
       var d=D[sel];
       if(a===d.a){
-        d.done=true; if(d.s!=='ok'||d.a==='rb'){ d.s='ok'; d.st='This device is working properly.\nQurilma to‘g‘ri ishlayapti.'; }
-        fb(':ik-ok: <b>To‘g‘ri!</b> '+d.why);
+        d.done=true; if(d.s!=='ok'||d.a==='rb'){ d.s='ok'; d.st='This device is working properly.\nThe device is working correctly.'; }
+        fb(':ik-ok: <b>Correct!</b> '+d.why);
       } else {
         err++;
         var m={upd:'Updating the driver does not help here, or is unnecessary.',rb:'Roll back only makes sense for a problem that appeared after an update.',en:'The device is not disabled — enabling it changes nothing.',rs:'Uninstalling the device does not solve the root cause in this case.',no:'There is a problem — it cannot be ignored.'};
-        fb(':ik-xato: <b>Bu harakat mos emas.</b> '+m[a]+' Re-read the status code and the complaint.');
+        fb(':ik-xato: <b>This action is not suitable.</b> '+m[a]+' Re-read the status code and the complaint.');
       }
       draw(); prop();
-      if(D.every(function(x){return x.done;})) fb(':ik-kubok: <b>Barcha qurilmalar tartibda!</b> Xatolar soni: '+err+'. '+(err===0?'Perfect diagnostics! <span class="xp">+30 XP</span>':'Try going through once more without a mistake.'));
+      if(D.every(function(x){return x.done;})) fb(':ik-kubok: <b>All devices are in order!</b> Number of errors: '+err+'. '+(err===0?'Perfect diagnostics! <span class="xp">+30 XP</span>':'Try going through once more without a mistake.'));
     }
     w.querySelector('.m13-reset').addEventListener('click',reset);
     reset();
@@ -882,8 +882,8 @@ usbhub       USB Hub Driver         Kernel
   </tbody></table></div>
 
   <div class="w-quiz" data-title="Driver and configuration"><script type="application/json">
-  [{"q":"After the graphics card driver was updated, games stopped working. What is done first?","o":["Roll back the driver (Roll Back)","Reinstalling Windows","Videokartani almashtirish","Download another driver from an unknown site"],"a":0,"e":"The problem is linked to the update — the simplest and safest step is to go back to the previous version."},
-   {"q":"What does “Code 28” mean in Device Manager?","o":["Drayver o‘rnatilmagan","The device is switched off","The device is working properly","Disk to‘lgan"],"a":0,"e":"Code 28 — the drivers are not installed."},
+  [{"q":"After the graphics card driver was updated, games stopped working. What is done first?","o":["Roll back the driver (Roll Back)","Reinstalling Windows","Replace the graphics card","Download another driver from an unknown site"],"a":0,"e":"The problem is linked to the update — the simplest and safest step is to go back to the previous version."},
+   {"q":"What does “Code 28” mean in Device Manager?","o":["The driver is not installed","The device is switched off","The device is working properly","The disk is full"],"a":0,"e":"Code 28 — the drivers are not installed."},
    {"q":"How can you identify the manufacturer of an “Unknown device”?","o":["By its Hardware IDs (VID/PID or VEN/DEV)","By the colour of the device","By restarting the computer","By changing the screen brightness"],"a":0,"e":"VID/VEN in the hardware ID is the manufacturer code."}]
   </script></div>
 </section>
@@ -958,15 +958,15 @@ usbhub       USB Hub Driver         Kernel
       L_vd_pw:{l:'Check the monitor’s power cable and button. Sometimes the monitor stays in sleep mode — press any key.'},
       L_vd_in:{l:'The input source is wrong. Select exactly the connected port in the monitor menu or turn on automatic search.'},
       L_vd_port:{l:'On a computer with a discrete graphics card the picture usually comes out only from its ports. Plug the cable into the graphics card.'},
-      L_vd_cab:{l:'Aybdor — eski kabel yoki monitor. Uni almashtiring; kabelni hujjatda «nosoz» deb belgilang.'},
-      L_vd_gpu:{l:'Ehtimoliy sabab — videokarta yoki drayver. Boshqa chiqishni sinab ko‘ring, xavfsiz rejimda drayverni qayta o‘rnating; davom etsa — videokartani ustaxonada tekshirtiring.'},
+      L_vd_cab:{l:'The culprit is an old cable or monitor. Replace it; mark the cable in the records as “faulty”.'},
+      L_vd_gpu:{l:'The probable cause is the graphics card or driver. Try another output, reinstall the driver in safe mode; if it persists, have the graphics card checked at a repair shop.'},
       pr:{t:'The printer does not print',r:'pr1'},
       pr1:{q:'Does the printer display or indicators show an error (paper, toner, jam)?',y:'L_pr_err',n:'pr2'},
       pr2:{q:'Are documents “stuck” in the print queue on the computer?',y:'L_pr_q',n:'pr3'},
       pr3:{q:'Does the printer print a test page from its own controls?',y:'pr4',n:'L_pr_hw'},
       pr4:{q:'Is exactly this printer the default on the computer, and is it “online”?',y:'L_pr_drv',n:'L_pr_def'},
       L_pr_err:{l:'The printer is telling you the cause itself: load paper, remove the jammed sheet following the manual, replace the cartridge or toner.'},
-      L_pr_q:{l:'Navbatni tozalang: barcha hujjatlarni bekor qiling; kerak bo‘lsa «Chop etish navbati» (Print Spooler) xizmatini qayta ishga tushiring.'},
+      L_pr_q:{l:'Clear the queue: cancel all documents; if necessary, restart the Print Spooler service.'},
       L_pr_hw:{l:'The problem is in the printer itself (mechanism, cartridge, board). Contact a service centre.'},
       L_pr_def:{l:'The document is going to another (for example, virtual PDF) printer, or the printer is “offline”. Select the right printer as default and check the connection (USB/network).'},
       L_pr_drv:{l:'The printer and the connection are fine — probably the driver. Reinstall the manufacturer’s official driver and print a test page from the computer.'},
@@ -975,8 +975,8 @@ usbhub       USB Hub Driver         Kernel
       us2:{q:'Does the device work on another computer?',y:'us3',n:'L_us_dev'},
       us3:{q:'Does it appear in Device Manager with a yellow “!” or as an “Unknown device”?',y:'L_us_drv',n:'L_us_pwr'},
       L_us_port:{l:'The original port or USB hub is faulty or does not supply enough power. Replace the hub with a model with its own power adapter, or mark the port in the documentation.'},
-      L_us_dev:{l:'Qurilmaning o‘zi yoki kabeli nosoz. Kabelni almashtirib ko‘ring; davom etsa — qurilma ta’mirga.'},
-      L_us_drv:{l:'Drayver muammosi. Holat kodini o‘qing: Code 28 — drayver o‘rnating; Code 43 — qurilmani o‘chirib qayta skanerlang.'},
+      L_us_dev:{l:'The device itself or its cable is faulty. Try replacing the cable; if it persists, send the device for repair.'},
+      L_us_drv:{l:'A driver problem. Read the status code: Code 28 — install the driver; Code 43 — turn the device off and rescan.'},
       L_us_pwr:{l:'The system does not see the device at all: check the USB controller drivers, the USB settings in BIOS/UEFI, or the power-saving mode.'}
     };
     var syms=['pw','vd','pr','us'], log=[];
@@ -984,11 +984,11 @@ usbhub       USB Hub Driver         Kernel
     syms.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=T[k].t; b.dataset.k=k; b.addEventListener('click',function(){ [].forEach.call(sb.children,function(x){x.classList.remove('on');}); b.classList.add('on'); log=['Alomat: '+T[k].t]; show(T[k].r); }); sb.appendChild(b); });
     function show(id){
       var n=T[id], box=w.querySelector('.m13-node');
-      if(n.l){ box.className='m13-node leaf'; box.innerHTML='<div class="m13-q">:ik-yechim: Xulosa</div><p style="margin:0">'+n.l+'</p><div class="row" style="margin-top:10px"><button type="button" class="btn sm m13-again">:ik-takror: Boshqa alomat</button></div>'; log.push('Xulosa: '+n.l);
+      if(n.l){ box.className='m13-node leaf'; box.innerHTML='<div class="m13-q">:ik-yechim: Conclusion</div><p style="margin:0">'+n.l+'</p><div class="row" style="margin-top:10px"><button type="button" class="btn sm m13-again">:ik-takror: Another symptom</button></div>'; log.push('Xulosa: '+n.l);
         box.querySelector('.m13-again').addEventListener('click',function(){ box.className='m13-node'; box.innerHTML='<p style="margin:0;color:var(--muted)">Choose a symptom above.</p>'; log=[]; w.querySelector('.m13-log').textContent=''; [].forEach.call(sb.children,function(x){x.classList.remove('on');}); }); }
-      else { box.className='m13-node'; box.innerHTML='<div class="m13-q">:ik-savol: '+n.q+'</div><div class="row"><button type="button" class="btn sm primary" data-g="y">Ha</button><button type="button" class="btn sm" data-g="n">Yo‘q</button></div>';
-        [].forEach.call(box.querySelectorAll('[data-g]'),function(b){ b.addEventListener('click',function(){ var g=b.dataset.g; log.push((log.length)+'. '+n.q+' → '+(g==='y'?'Ha':'Yo‘q')); show(g==='y'?n.y:n.n); }); }); }
-      w.querySelector('.m13-log').textContent=log.length?'Diagnostika jurnali:\n'+log.join('\n'):'';
+      else { box.className='m13-node'; box.innerHTML='<div class="m13-q">:ik-savol: '+n.q+'</div><div class="row"><button type="button" class="btn sm primary" data-g="y">Yes</button><button type="button" class="btn sm" data-g="n">No</button></div>';
+        [].forEach.call(box.querySelectorAll('[data-g]'),function(b){ b.addEventListener('click',function(){ var g=b.dataset.g; log.push((log.length)+'. '+n.q+' → '+(g==='y'?'Ha':'No')); show(g==='y'?n.y:n.n); }); }); }
+      w.querySelector('.m13-log').textContent=log.length?'Diagnostics log:\n'+log.join('\n'):'';
     }
   })();
   </script>
@@ -1044,7 +1044,7 @@ usbhub       USB Hub Driver         Kernel
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"Even without a driver the OS can recognize a device, but cannot use all of its capabilities.","a":true,"e":"For example, an “Unknown device” or functions limited by a generic driver."},
-   {"s":"Code 22 means no driver was found for the device.","a":false,"e":"Code 22 — qurilma o‘chirilgan; drayver yo‘qligi — Code 28."},
+   {"s":"Code 22 means no driver was found for the device.","a":false,"e":"Code 22 means the device is disabled; a missing driver is Code 28."},
    {"s":"VID or VEN in the hardware ID indicates the manufacturer code.","a":true,"e":"PID/DEV is the device model code."},
    {"s":"Dust on the fan and heatsink can cause a computer to shut down by itself.","a":true,"e":"Overheat protection switches the system off."},
    {"s":"Changing as many things as possible at once during diagnostics gives faster results.","a":false,"e":"To know which change had an effect, change things one at a time."}]
@@ -1056,14 +1056,14 @@ usbhub       USB Hub Driver         Kernel
   <div class="w-quiz" data-title="Final test for Lecture 13"><script type="application/json">
   [{"q":"What is the correct order for preparing a technical device for use?","o":["Receive → place → connect → driver → configure → test → document","Driver → receive → test → connect","Configure → receive → document → connect","Test → driver → place → receive"],"a":0,"e":"Each stage builds on the previous one."},
    {"q":"What is the main function of a driver?","o":["To turn OS commands into commands that a specific device understands","To protect the device from electric current","To clean the computer of viruses","Increasing internet speed"],"a":0,"e":"A driver is the interpreter between the OS and the device."},
-   {"q":"What is the most reliable source of a driver?","o":["Windows Update or the manufacturer’s official website","Forumdagi arxiv","An unknown “driver pack” program","A file sent by your friend"],"a":0,"e":"Official, signed sources."},
+   {"q":"What is the most reliable source of a driver?","o":["Windows Update or the manufacturer’s official website","An archive on a forum","An unknown “driver pack” program","A file sent by your friend"],"a":0,"e":"Official, signed sources."},
    {"q":"What is the command to start Device Manager?","o":["devmgmt.msc","eventvwr.msc","dxdiag","chkdsk"],"a":0,"e":"Device Manager — devmgmt.msc."},
-   {"q":"What situation does the “Code 43” message indicate?","o":["Windows has stopped the device because it reported a problem","The device is switched off","Drayver o‘rnatilmagan","The device is working properly"],"a":0,"e":"Most often a connection, power or hardware problem."},
-   {"q":"After a driver update the screen started to flicker. What is the first action?","o":["Roll back the driver","Monitorni almashtirish","BIOS’ni yangilash","Diskni formatlash"],"a":0,"e":"The problem is linked to the update."},
-   {"q":"What is the first stage of the diagnostic method?","o":["Gathering information (symptom, time, previous changes)","Qurilmani ochish","Qismlarni almashtirish","Reinstalling the OS"],"a":0,"e":"First, a precise symptom and context."},
-   {"q":"Which built-in Windows tool checks RAM?","o":["mdsched.exe (Windows xotira diagnostikasi)","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic."},
-   {"q":"The computer turns on but there is no picture on the monitor. What is checked first?","o":["That the monitor is on and the correct input source is selected","Videokartani almashtirish","Protsessorni tekshirish","Reinstalling the OS"],"a":0,"e":"Oddiydan murakkabga."},
-   {"q":"What is the method of testing by replacing a suspect cable with a known working one called?","o":["The “known good part” replacement method","Orqaga qaytarish","Plug and Play","Hujjatlashtirish"],"a":0,"e":"If the problem moves with the part, that part is to blame."}]
+   {"q":"What situation does the “Code 43” message indicate?","o":["Windows has stopped the device because it reported a problem","The device is switched off","The driver is not installed","The device is working properly"],"a":0,"e":"Most often a connection, power or hardware problem."},
+   {"q":"After a driver update the screen started to flicker. What is the first action?","o":["Roll back the driver","Replace the monitor","Update the BIOS","Formatting a disk"],"a":0,"e":"The problem is linked to the update."},
+   {"q":"What is the first stage of the diagnostic method?","o":["Gathering information (symptom, time, previous changes)","Open up the device","Replace parts","Reinstalling the OS"],"a":0,"e":"First, a precise symptom and context."},
+   {"q":"Which built-in Windows tool checks RAM?","o":["mdsched.exe (Windows Memory Diagnostic)","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic."},
+   {"q":"The computer turns on but there is no picture on the monitor. What is checked first?","o":["That the monitor is on and the correct input source is selected","Replace the graphics card","Check the processor","Reinstalling the OS"],"a":0,"e":"From simple to complex."},
+   {"q":"What is the method of testing by replacing a suspect cable with a known working one called?","o":["The “known good part” replacement method","Roll back","Plug and Play","Hujjatlashtirish"],"a":0,"e":"If the problem moves with the part, that part is to blame."}]
   </script></div>
 </section>
 
@@ -1093,7 +1093,7 @@ usbhub       USB Hub Driver         Kernel
     <li>On your own computer open <code>devmgmt.msc</code>, <code>msinfo32</code> and <code>perfmon /rel</code> and analyse the status; write a one-page report with screenshots.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Laser printer (via USB and network)","Inkjet MFP (scanner + printer)","Multimedia proyektor","Interaktiv panel","USB veb-kamera","Laptop (Wi-Fi and battery problems)","Desktop computer (won’t turn on and overheating)","Document digitization station with a flatbed scanner","External monitor (HDMI/DisplayPort)","Bluetooth garnitura","Videoconference room system (camera + speakerphone)","IP camera connected over the network"]
+  ["Laser printer (via USB and network)","Inkjet MFP (scanner + printer)","Multimedia projector","Interactive panel","USB webcam","Laptop (Wi-Fi and battery problems)","Desktop computer (won’t turn on and overheating)","Document digitization station with a flatbed scanner","External monitor (HDMI/DisplayPort)","Bluetooth headset","Videoconference room system (camera + speakerphone)","IP camera connected over the network"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1437,7 +1437,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -652,7 +652,7 @@ code{color:var(--accent)}
    {"t":"Native resolution","d":"The real number of pixels on the panel. Only at this resolution does every image pixel match exactly one screen pixel — the picture is at its sharpest."},
    {"t":"Scale","d":"The percentage by which text, icons and windows are enlarged (100%, 125%, 150%…). It does not change the resolution, only the size of the elements."},
    {"t":"Refresh rate","d":"How many times per second the screen redraws the image (Hz). The highest value supported by the monitor, cable and graphics card together is chosen."},
-   {"t":"Yo‘nalish (orientation)","d":"Landscape is horizontal, portrait is vertical. A vertical monitor is handy for code, documents and reading feeds."},
+   {"t":"Orientation","d":"Landscape is horizontal, portrait is vertical. A vertical monitor is handy for code, documents and reading feeds."},
    {"t":"Multi-display modes (Win+P)","d":"PC screen only, Duplicate, Extend, Second screen only."},
    {"t":"Night light","d":"A Windows feature that makes the screen colour warmer (more yellowish) in the evening, reducing blue light."},
    {"t":"Panel type (IPS, VA, TN, OLED)","d":"The technology of the display panel: it affects viewing angle, contrast, colour and response time."},
@@ -680,7 +680,7 @@ code{color:var(--accent)}
   [{"s":"If the text looks small, the right way is to lower the resolution.","a":false,"e":"Lowering the resolution blurs the picture. Stay at native resolution and increase the scale."},
    {"s":"An «LED monitor» usually means an LCD monitor with LED backlight.","a":true,"e":"A screen where every pixel lights itself is OLED. The «LED» label refers to the backlight."},
    {"s":"In Duplicate mode you can open different windows on two screens.","a":false,"e":"In Duplicate both screens show the same picture. For different windows use Extend."},
-   {"s":"The black of an OLED screen is deeper than that of an LCD.","a":true,"e":"OLED da qora piksel umuman yorug‘lik chiqarmaydi; LCD da orqa yoritish biroz o‘tib turadi."}]
+   {"s":"The black of an OLED screen is deeper than that of an LCD.","a":true,"e":"On OLED a black pixel emits no light at all; on LCD some backlight leaks through."}]
   </script></div>
 </section>
 
@@ -773,28 +773,28 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a04-disp'); if(!w) return;
     var S=[
-      {nom:'1. O‘yin monitori',task:'<b>Customer:</b> a 27″ QHD monitor (native 2560×1440, 165 Hz on the spec sheet), connected with DisplayPort, the user sits about 70 cm from the screen. Requirements: the sharpest picture, maximum smoothness, slightly larger text (125%), ordinary horizontal orientation.',nat:'2560x1440',res:['2560x1440','1920x1080','1600x900','1280x720'],hz:[60,100,120,144,165],d:27,
+      {nom:'1. Gaming monitor',task:'<b>Customer:</b> a 27″ QHD monitor (native 2560×1440, 165 Hz on the spec sheet), connected with DisplayPort, the user sits about 70 cm from the screen. Requirements: the sharpest picture, maximum smoothness, slightly larger text (125%), ordinary horizontal orientation.',nat:'2560x1440',res:['2560x1440','1920x1080','1600x900','1280x720'],hz:[60,100,120,144,165],d:27,
         req:{res:'2560x1440',hz:'165',scale:'125',or:'l'}},
-      {nom:'2. Proyektor',task:'<b>Customer:</b> a teacher has connected a laptop to the lecture-hall projector (native 1024×768). Requirements: the <b>same</b> picture on both the projector and the laptop, a sharp resolution for the projector. Scale — 100%.',nat:'1024x768',res:['1920x1080','1366x768','1280x800','1024x768'],hz:[60],d:80,
+      {nom:'2. Projector',task:'<b>Customer:</b> a teacher has connected a laptop to the lecture-hall projector (native 1024×768). Requirements: the <b>same</b> picture on both the projector and the laptop, a sharp resolution for the projector. Scale — 100%.',nat:'1024x768',res:['1920x1080','1366x768','1280x800','1024x768'],hz:[60],d:80,
         req:{mode:'dup',res:'1024x768',scale:'100'}},
-      {nom:'3. Vertikal monitor',task:'<b>Customer:</b> a developer has attached an extra 24″ FHD monitor (1920×1080, 75 Hz) to a laptop and rotated it 90° on its stand. Requirements: <b>different</b> windows on the laptop screen and the monitor, the monitor vertical, maximum refresh rate, native resolution.',nat:'1920x1080',res:['1920x1080','1680x1050','1280x1024','1024x768'],hz:[50,60,75],d:24,
+      {nom:'3. Vertical monitor',task:'<b>Customer:</b> a developer has attached an extra 24″ FHD monitor (1920×1080, 75 Hz) to a laptop and rotated it 90° on its stand. Requirements: <b>different</b> windows on the laptop screen and the monitor, the monitor vertical, maximum refresh rate, native resolution.',nat:'1920x1080',res:['1920x1080','1680x1050','1280x1024','1024x768'],hz:[50,60,75],d:24,
         req:{mode:'ext',or:'p',hz:'75',res:'1920x1080'}},
       {nom:'4. Kechki ish',task:'<b>Customer:</b> a 14″ laptop, native 2880×1800, 90 Hz. They write documents at night. Requirements: native resolution, a workspace of <b>1440×900</b> «logical pixels» (so text reads as on an FHD screen), maximum refresh rate, reduced blue light.',nat:'2880x1800',res:['2880x1800','1920x1200','1680x1050','1440x900'],hz:[60,90],d:14,
         req:{res:'2880x1800',scale:'200',hz:'90',night:true}}
     ];
     var cur=0, done=[false,false,false,false], st=S.map(function(s){ return {mode:'pc',scale:'100',res:s.res[1],or:'l',hz:String(s.hz[0]),night:false}; });
-    var NM={mode:'Mode',scale:'Masshtab',res:'Resolution',or:'Area',hz:'Chastota',night:'Night light'};
+    var NM={mode:'Mode',scale:'Scale',res:'Resolution',or:'Orientation',hz:'Refresh rate',night:'Night light'};
     function q(k){ return w.querySelector('[data-k="'+k+'"]'); }
     function load(){
       var s=S[cur], t=st[cur];
       w.querySelector('.a04-task').innerHTML=s.task;
-      q('res').innerHTML=s.res.map(function(r){ return '<option value="'+r+'">'+r.replace('x','×')+(r===s.nat?' (Tavsiya etiladi)':'')+'</option>'; }).join('');
+      q('res').innerHTML=s.res.map(function(r){ return '<option value="'+r+'">'+r.replace('x','×')+(r===s.nat?' (Recommended)':'')+'</option>'; }).join('');
       q('hz').innerHTML=s.hz.map(function(h){ return '<option>'+h+'</option>'; }).join('');
       q('mode').value=t.mode; q('scale').value=t.scale; q('res').value=t.res; q('or').value=t.or; q('hz').value=t.hz; q('night').checked=t.night;
       tabs(); draw();
     }
     function tabs(){ var b=w.querySelector('.a04-tabs'); b.innerHTML='';
-      S.forEach(function(s,i){ var e=document.createElement('button'); e.type='button'; e.textContent=s.nom; e.className=(i===cur?'on':'')+(done[i]?' ok':''); e.addEventListener('click',function(){ cur=i; load(); w.querySelector('.a04-msg').textContent=done[i]?'This order is done ✓':'Sozlamalarni o‘zgartiring.'; }); b.appendChild(e); }); }
+      S.forEach(function(s,i){ var e=document.createElement('button'); e.type='button'; e.textContent=s.nom; e.className=(i===cur?'on':'')+(done[i]?' ok':''); e.addEventListener('click',function(){ cur=i; load(); w.querySelector('.a04-msg').textContent=done[i]?'This order is done ✓':'Change the settings.'; }); b.appendChild(e); }); }
     function read(){ var t=st[cur]; t.mode=q('mode').value; t.scale=q('scale').value; t.res=q('res').value; t.or=q('or').value; t.hz=q('hz').value; t.night=q('night').checked; }
     function draw(){
       read(); var s=S[cur], t=st[cur], r=t.res.split('x'), W=+r[0], H=+r[1], sc=+t.scale/100, port=t.or==='p';
@@ -806,16 +806,16 @@ code{color:var(--accent)}
       var h=''; for(var i=0;i<n;i++) h+='<span class="a04-win" style="font-size:'+fs.toFixed(1)+'px">Oyna '+(i+1)+'</span>';
       scr.innerHTML='<div style="font:600 '+fs.toFixed(1)+'px var(--f-body)">Ish stoli</div>'+h;
       w.querySelector('.a04-night').style.display=t.night?'block':'none';
-      var md={pc:'faqat noutbuk',dup:'same on both screens',ext:'two screens — different windows',sec:'external screen only'}[t.mode];
-      w.querySelector('.a04-info').textContent=(nat?'tiniq':'BLURRY: resolution is not native')+' · ish maydoni '+effW+'×'+effH+' · '+t.hz+' Hz · '+md;
+      var md={pc:'laptop only',dup:'same on both screens',ext:'two screens — different windows',sec:'external screen only'}[t.mode];
+      w.querySelector('.a04-info').textContent=(nat?'tiniq':'BLURRY: resolution is not native')+' · work area '+effW+'×'+effH+' · '+t.hz+' Hz · '+md;
     }
     ['mode','scale','res','or','hz','night'].forEach(function(k){ q(k).addEventListener('change',draw); q(k).addEventListener('input',draw); });
     w.querySelector('.a04-chk').addEventListener('click',function(){
       read(); var s=S[cur], t=st[cur], bad=[];
       Object.keys(s.req).forEach(function(k){ if(String(t[k])!==String(s.req[k])) bad.push(NM[k]); });
       var m=w.querySelector('.a04-msg');
-      if(!bad.length){ done[cur]=true; tabs(); m.innerHTML=':ik-ok: Buyurtma bajarildi! '+(done.every(Boolean)?'':'Keyingisini tanlang.'); }
-      else m.innerHTML=':ik-xato: Mijoz rozi emas. Qayta ko‘ring: '+bad.join(', ')+'.'+(bad.indexOf('Masshtab')>=0&&cur===3?' Maslahat: 2880 ÷ masshtab = 1440.':'');
+      if(!bad.length){ done[cur]=true; tabs(); m.innerHTML=':ik-ok: Order completed! '+(done.every(Boolean)?'':'Choose the next one.'); }
+      else m.innerHTML=':ik-xato: The client is not satisfied. Check again: '+bad.join(', ')+'.'+(bad.indexOf('Scale')>=0&&cur===3?' Hint: 2880 ÷ scale = 1440.':'');
       if(done.every(Boolean)) w.querySelector('.a04-badge').style.display='block';
     });
     load();
@@ -861,7 +861,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a04-px'); if(!w) return;
     var cv=w.querySelector('canvas'), cx=cv.getContext('2d'), msg=w.querySelector('.a04-pm'), fs=w.querySelector('.a04-fs');
-    var C=[['#ffffff','Oq'],['#000000','Qora'],['#ff0000','Qizil'],['#00ff00','Yashil'],['#0000ff','Ko‘k'],['#808080','Kulrang']];
+    var C=[['#ffffff','Oq'],['#000000','Black'],['#ff0000','Red'],['#00ff00','Green'],['#0000ff','Blue'],['#808080','Gray']];
     var col=0, D=[{x:57+Math.floor(Math.random()*90),y:30+Math.floor(Math.random()*120),t:'dead',f:false},{x:180+Math.floor(Math.random()*110),y:30+Math.floor(Math.random()*120),t:'stuck',f:false}], pick=-1;
     function draw(){ cx.fillStyle=C[col][0]; cx.fillRect(0,0,320,180);
       D.forEach(function(d){ cx.fillStyle=d.t==='dead'?'#000':'#ff0000'; cx.fillRect(d.x,d.y,2,2); if(d.f){ cx.strokeStyle=col===1?'#fff':'#000'; cx.lineWidth=1; cx.strokeRect(d.x-5,d.y-5,12,12); } }); }
@@ -869,13 +869,13 @@ code{color:var(--accent)}
     C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.style.background=c[0]; b.title=c[1]; b.setAttribute('aria-label',c[1]+' fon'); b.addEventListener('click',function(){ col=i; draw(); }); bx.appendChild(b); });
     cv.addEventListener('click',function(e){ var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)*320/r.width, y=(e.clientY-r.top)*180/r.height; pick=-1;
       D.forEach(function(d,i){ if(Math.abs(x-d.x-1)<=9&&Math.abs(y-d.y-1)<=9) pick=i; });
-      if(pick<0) msg.innerHTML=':ik-xato: Bu yerda nuqson yo‘q. Boshqa fon rangini sinab ko‘ring.';
-      else msg.innerHTML=':ik-qidiruv: Nuqson topildi! Endi uning turini tanlab, «Javob» ni bosing.'; });
+      if(pick<0) msg.innerHTML=':ik-xato: There is no defect here. Try another background color.';
+      else msg.innerHTML=':ik-qidiruv: Defect found! Now choose its type and press “Answer”.'; });
     w.querySelector('.a04-pc').addEventListener('click',function(){
       if(pick<0){ msg.textContent='First click the defect on the screen.'; return; }
       var v=w.querySelector('.a04-type').value, d=D[pick];
-      if(v===d.t){ d.f=true; draw(); msg.innerHTML=':ik-ok: To‘g‘ri — '+(d.t==='dead'?'dead pixel: a black dot on a light background.':'stuck pixel: a red dot glowing on a black background.')+(D[0].f&&D[1].f?' Both defects found! Write them in the acceptance report.':' There is one more defect.'); pick=-1; }
-      else msg.innerHTML=':ik-xato: Turi noto‘g‘ri. U qaysi fonda ko‘rindi — shunga e’tibor bering.'; });
+      if(v===d.t){ d.f=true; draw(); msg.innerHTML=':ik-ok: Correct — '+(d.t==='dead'?'dead pixel: a black dot on a light background.':'stuck pixel: a red dot glowing on a black background.')+(D[0].f&&D[1].f?' Both defects found! Write them in the acceptance report.':' There is one more defect.'); pick=-1; }
+      else msg.innerHTML=':ik-xato: Wrong type. Pay attention to which background it showed up on.'; });
     var fc=0;
     function fsShow(){ fs.style.background=C[fc][0]; }
     w.querySelector('.a04-full').addEventListener('click',function(){ fc=0; fsShow(); fs.style.display='block';
@@ -896,10 +896,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Ruxsatni pasaytirish","task":"<p>On a 27″ QHD monitor the text looked small, so the student lowered the resolution from 2560×1440 to 1920×1080.</p>","predict":{"q":"What will the result be?","o":["The text is large and sharp","The text is large but blurry","Nothing changes","Monitor o‘chadi"],"a":1},"result":"The text gets bigger but blurry","why":"1920 pixels get «stretched» over 2560 physical pixels — a non-integer ratio requires interpolation.","more":"The right solution: 2560×1440 + 125% scale."},
-   {"t":"HDMI and 165 Hz","task":"<p>The monitor spec sheet says: «165Hz (DP), 144Hz (HDMI)». The cable is HDMI. What will the maximum value in the list be?</p>","predict":{"q":"Expected maximum Hz?","o":["165","144 (or lower)","240","30"],"a":1},"result":"144 Hz gacha","why":"HDMI orqali monitor 144 Hz dan ko‘p qabul qilmaydi; eski kabel yoki port bo‘lsa — undan ham kam.","more":"Use a DisplayPort cable for 165 Hz."},
-   {"t":"Duplicate and different resolutions","task":"<p>A laptop (1920×1080) is connected to a projector (native 1024×768) in «Duplicate» mode.</p>","predict":{"q":"Which resolution does Windows choose?","o":["A common resolution suitable for both","Each its own native resolution","Faqat 4K","Ruxsat o‘zgarmaydi"],"a":0},"result":"A common (usually smaller) resolution","why":"In Duplicate the same picture is sent to both screens, so a resolution both support is chosen. The laptop screen may look slightly blurry.","more":"Working with projectors — in Lab work 8."},
-   {"t":"Masshtab hisobi","task":"<p>3840×2160 (4K) monitor, masshtab 150%.</p>","predict":{"q":"What is the workspace?","o":["3840×2160","2560×1440","1920×1080","5760×3240"],"a":1},"result":"2560×1440","why":"3840 ÷ 1,5 = 2560; 2160 ÷ 1,5 = 1440.","more":"Windows are laid out as on a QHD screen, but drawn with 4K sharpness."}]
+  [{"t":"Lower the resolution","task":"<p>On a 27″ QHD monitor the text looked small, so the student lowered the resolution from 2560×1440 to 1920×1080.</p>","predict":{"q":"What will the result be?","o":["The text is large and sharp","The text is large but blurry","Nothing changes","The monitor turns off"],"a":1},"result":"The text gets bigger but blurry","why":"1920 pixels get «stretched» over 2560 physical pixels — a non-integer ratio requires interpolation.","more":"The right solution: 2560×1440 + 125% scale."},
+   {"t":"HDMI and 165 Hz","task":"<p>The monitor spec sheet says: «165Hz (DP), 144Hz (HDMI)». The cable is HDMI. What will the maximum value in the list be?</p>","predict":{"q":"Expected maximum Hz?","o":["165","144 (or lower)","240","30"],"a":1},"result":"Up to 144 Hz","why":"Over HDMI the monitor does not accept more than 144 Hz; with an old cable or port, even less.","more":"Use a DisplayPort cable for 165 Hz."},
+   {"t":"Duplicate and different resolutions","task":"<p>A laptop (1920×1080) is connected to a projector (native 1024×768) in «Duplicate» mode.</p>","predict":{"q":"Which resolution does Windows choose?","o":["A common resolution suitable for both","Each its own native resolution","4K only","The resolution does not change"],"a":0},"result":"A common (usually smaller) resolution","why":"In Duplicate the same picture is sent to both screens, so a resolution both support is chosen. The laptop screen may look slightly blurry.","more":"Working with projectors — in Lab work 8."},
+   {"t":"Scaling calculation","task":"<p>3840×2160 (4K) monitor, scale 150%.</p>","predict":{"q":"What is the workspace?","o":["3840×2160","2560×1440","1920×1080","5760×3240"],"a":1},"result":"2560×1440","why":"3840 ÷ 1,5 = 2560; 2160 ÷ 1,5 = 1440.","more":"Windows are laid out as on a QHD screen, but drawn with 4K sharpness."}]
   </script></div>
 
   <h3>Report format</h3>
@@ -954,17 +954,17 @@ print(f"Nisbat: {w // g}:{h // g}")
   </script></div>
 
   <div class="w-quiz" data-title="5. Windows paths" data-desc="Where is the setting you need?"><script type="application/json">
-  [{"q":"Where do you choose the refresh rate in Windows 11?","o":["System → Display → Advanced display","Tizim → Ovoz","Shaxsiylashtirish → Fon","Bluetooth & devices → Mouse"],"a":0,"e":"The «Choose a refresh rate» list."},
-   {"q":"How do you tell which of several monitors is «1»?","o":["The «Identify» button in the Display window","Win+L","Vazifalar dispetcheri","Fayl boshqaruvchisi"],"a":0,"e":"A large number appears on each screen."},
+  [{"q":"Where do you choose the refresh rate in Windows 11?","o":["System → Display → Advanced display","System → Sound","Personalization → Background","Bluetooth & devices → Mouse"],"a":0,"e":"The «Choose a refresh rate» list."},
+   {"q":"How do you tell which of several monitors is «1»?","o":["The «Identify» button in the Display window","Win+L","Task Manager","File manager"],"a":0,"e":"A large number appears on each screen."},
    {"q":"How do you open the ClearType text tuner?","o":["Win+R → cttune","Win+R → dccw","Win+R → devmgmt.msc","Win+R → msinfo32"],"a":0,"e":"cttune — ClearType Text Tuner; dccw — rang kalibrlash."},
-   {"q":"A second monitor is connected, but Windows does not see it. Which button in the Display window?","o":["Aniqlash (Detect)","Aniqlash (Identify)","Night light","HDR"],"a":0,"e":"Detect searches again for connected displays. Identify shows the numbers."},
-   {"q":"Make the screen colour automatically warmer for evening work?","o":["Display → Night light → schedule","Masshtabni 200% qilish","Ruxsatni pasaytirish","Set the orientation to Portrait"],"a":0,"e":"The Night light schedule switches on by the clock or at sunset."}]
+   {"q":"A second monitor is connected, but Windows does not see it. Which button in the Display window?","o":["Detect","Identify","Night light","HDR"],"a":0,"e":"Detect searches again for connected displays. Identify shows the numbers."},
+   {"q":"Make the screen colour automatically warmer for evening work?","o":["Display → Night light → schedule","Set the scale to 200%","Lower the resolution","Set the orientation to Portrait"],"a":0,"e":"The Night light schedule switches on by the clock or at sunset."}]
   </script></div>
 
   <div class="w-trials" data-title="6. Studio problems" data-desc="Find the cause of each complaint."><script type="application/json">
-  [{"t":"«The monitor says no signal»","task":"<p>The computer is running, the monitor is on, the screen says «No signal». The cable is plugged into DisplayPort, and the input source in the monitor menu is HDMI1.</p>","predict":{"q":"What should be done?","o":["Change the input source to DisplayPort in the OSD","Ruxsatni oshirish","Turn off Night light","Reinstalling Windows"],"a":0},"result":"Fix the Input source","why":"The monitor is waiting for a signal from another socket. Many monitors search automatically, but this function may be switched off.","more":"Also, on a desktop computer, check that the cable is plugged into the graphics card."},
-   {"t":"Everything is «big and blurry»","task":"<p>Freshly installed Windows: the resolution list has only 1024×768 and 800×600.</p>","predict":{"q":"Most likely cause?","o":["The graphics card driver is not installed (the basic display adapter is running)","Monitor buzilgan","The cable is too long","Masshtab 100%"],"a":0},"result":"Drayver yo‘q","why":"Without a driver Windows works with a simplified «basic display adapter» and may not offer high resolutions.","more":"Working with drivers — in Lab work 17."},
-   {"t":"The mouse crosses the «wrong edge»","task":"<p>Extend mode. The monitor is to the left of the laptop on the desk, but the mouse moves onto it from the right edge.</p>","predict":{"q":"What should be done?","o":["Drag the monitor to the left of the laptop in the diagram in the Display window","Moving the monitor to the right on the desk is mandatory","Switch to Duplicate mode","Masshtabni o‘zgartirish"],"a":0},"result":"Adjust the arrangement in the diagram","why":"Windows does not know the physical arrangement of the screens — you show it in the diagram.","more":"Don't forget «Apply»."}]
+  [{"t":"«The monitor says no signal»","task":"<p>The computer is running, the monitor is on, the screen says «No signal». The cable is plugged into DisplayPort, and the input source in the monitor menu is HDMI1.</p>","predict":{"q":"What should be done?","o":["Change the input source to DisplayPort in the OSD","Raising the resolution","Turn off Night light","Reinstalling Windows"],"a":0},"result":"Fix the Input source","why":"The monitor is waiting for a signal from another socket. Many monitors search automatically, but this function may be switched off.","more":"Also, on a desktop computer, check that the cable is plugged into the graphics card."},
+   {"t":"Everything is «big and blurry»","task":"<p>Freshly installed Windows: the resolution list has only 1024×768 and 800×600.</p>","predict":{"q":"Most likely cause?","o":["The graphics card driver is not installed (the basic display adapter is running)","The monitor is faulty","The cable is too long","Scale 100%"],"a":0},"result":"No driver","why":"Without a driver Windows works with a simplified «basic display adapter» and may not offer high resolutions.","more":"Working with drivers — in Lab work 17."},
+   {"t":"The mouse crosses the «wrong edge»","task":"<p>Extend mode. The monitor is to the left of the laptop on the desk, but the mouse moves onto it from the right edge.</p>","predict":{"q":"What should be done?","o":["Drag the monitor to the left of the laptop in the diagram in the Display window","Moving the monitor to the right on the desk is mandatory","Switch to Duplicate mode","Change the scale"],"a":0},"result":"Adjust the arrangement in the diagram","why":"Windows does not know the physical arrangement of the screens — you show it in the diagram.","more":"Don't forget «Apply»."}]
   </script></div>
 </section>
 
@@ -1010,7 +1010,7 @@ print(f"Nisbat: {w // g}:{h // g}")
       w.querySelector('.a04-bc').addEventListener('click',function(){
         var ok=0, out=[];
         Object.keys(R).forEach(function(k){ var v=w.querySelector('[data-b="'+k+'"]').value; if(v===R[k][0]){ ok++; out.push('✓ '+R[k][1]); } else out.push('✗ '+R[k][1]); });
-        w.querySelector('.a04-br').innerHTML=(ok===5?':ik-kubok: 5 / 5 — konferensiya tayyor! +50 XP\n':':ik-ogoh: '+ok+' / 5. Izohlarni o‘qing:\n')+out.join('\n');
+        w.querySelector('.a04-br').innerHTML=(ok===5?':ik-kubok: 5 / 5 — the conference is ready! +50 XP\n':':ik-ogoh: '+ok+' / 5. Read the notes:\n')+out.join('\n');
       });
     })();
     </script>
@@ -1029,11 +1029,11 @@ print(f"Nisbat: {w // g}:{h // g}")
     <li>A dead pixel shows on a light background, a stuck pixel on a black background.</li>
   </ol></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The text is small on a 27″ QHD monitor. The right solution?","o":["Keep the resolution at 2560×1440, scale 125%","Ruxsat 1920×1080","Ruxsat 1280×720","Yo‘nalishni o‘zgartirish"],"a":0,"e":"Native resolution keeps it sharp, scale enlarges the elements."},
-   {"q":"The monitor is 165 Hz, but the list tops out at 60 Hz. What do you check first?","o":["The cable and port type, then the graphics card driver","Tungi yorug‘likni","Ovoz sozlamalarini","The mouse DPI"],"a":0,"e":"Refresh rate is a three-way agreement: monitor, cable/port, graphics card."},
-   {"q":"Which technology has no backlight?","o":["OLED","IPS","VA","QLED"],"a":0,"e":"OLED pikseli o‘zi yorug‘lik chiqaradi; qolganlari LCD + orqa yoritish."},
+  [{"q":"The text is small on a 27″ QHD monitor. The right solution?","o":["Keep the resolution at 2560×1440, scale 125%","Ruxsat 1920×1080","Ruxsat 1280×720","Change the orientation"],"a":0,"e":"Native resolution keeps it sharp, scale enlarges the elements."},
+   {"q":"The monitor is 165 Hz, but the list tops out at 60 Hz. What do you check first?","o":["The cable and port type, then the graphics card driver","Night light","The sound settings","The mouse DPI"],"a":0,"e":"Refresh rate is a three-way agreement: monitor, cable/port, graphics card."},
+   {"q":"Which technology has no backlight?","o":["OLED","IPS","VA","QLED"],"a":0,"e":"An OLED pixel emits its own light; the others are LCD + backlight."},
    {"q":"A 3840×2160 screen, scale 200%. The workspace?","o":["1920×1080","3840×2160","2560×1440","7680×4320"],"a":0,"e":"3840 ÷ 2 = 1920; 2160 ÷ 2 = 1080."},
-   {"q":"On which background do you see a stuck red pixel best?","o":["Qora","Oq","Qizil","Sariq"],"a":0,"e":"A coloured dot glowing on a black background is clearly visible."}]
+   {"q":"On which background do you see a stuck red pixel best?","o":["Black","Oq","Red","Yellow"],"a":0,"e":"A coloured dot glowing on a black background is clearly visible."}]
   </script></div>
 </section>
 
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

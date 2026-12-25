@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"The output device (Output / Playback)","d":"The audio device: a speaker, an earpiece, an HDMI monitor or projector, and a Bluetooth speaker."},
-   {"t":"Input / Recording device","d":"The sound recorder: built-in microphone, USB microphone, a built-in mic, and linear input."},
-   {"t":"TRS / TRRS of 3.5 mm","d":"Mini-check. TRS 3 connector (stereo output), TRRS 4 connector (stereo + microphone, on a headset phone or laptop) is the most common type of check."},
-   {"t":"XLR and phantom power","d":"A 3-contact symmetrical connector for professional microphones, a condenser mixer or audio interface for the microphone provides +48 V phantom power."},
-   {"t":"dBFS","d":"The dimension of the digital plane is 0 dBFS maximum possible value. All real planes are negative: −6, −12, −40 dBFS..."},
-   {"t":"Klipping (clipping)","d":"Signal exceeds 0 dBFS and peaks are . Heard is noise, distortion. After recording cannot be corrected."},
-   {"t":"Sample rate","d":"The number of samples that can be taken per second is 44.1 kHz (music, CD), 48 kHz (video)."},
-   {"t":"Resolution (bit depth)","d":"The accuracy of each sample is 16 or 24 bits, and each bit adds about 6 dB to the theoretical dynamic range."},
-   {"t":"Signal to noise ratio (SNR)","d":"The difference between the useful signal and background noise levels (dB) increases the SNR when a microphone is brought closer, while an amplifier does not."}
+   {"t":"Output device (Output / Playback)","d":"A device that plays sound: speaker, headphones, monitor or projector via HDMI, Bluetooth speaker."},
+   {"t":"Input device (Input / Recording)","d":"A device that records sound: built-in microphone, USB microphone, headset microphone, line input."},
+   {"t":"3.5 mm TRS / TRRS","d":"Mini-jack. TRS — 3 contacts (stereo output), TRRS — 4 contacts (stereo + microphone, in phones and laptops with headsets)."},
+   {"t":"XLR and phantom power","d":"The 3-pin balanced connector of professional microphones. For a condenser microphone a mixer or audio interface supplies +48 V phantom power."},
+   {"t":"dBFS","d":"The digital level scale: 0 dBFS is the maximum possible value. All real levels are negative: −6, −12, −40 dBFS…"},
+   {"t":"Clipping","d":"The signal exceeds 0 dBFS and its peaks are “cut off”. It sounds like crackling and distortion. It cannot be fixed after recording."},
+   {"t":"Sampling rate (sample rate)","d":"The number of samples taken per second: 44.1 kHz (music, CD), 48 kHz (video). The highest recordable frequency is half of it."},
+   {"t":"Bit depth (bit depth)","d":"The precision of each sample: 16 or 24 bits. Each bit adds about 6 dB to the theoretical dynamic range."},
+   {"t":"Signal-to-noise ratio (SNR)","d":"The difference between the levels of the useful signal and background noise (dB). Moving the microphone closer raises SNR; an amplifier does not."}
   ]
   </script></div>
 </section>
@@ -706,10 +706,10 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0">Digital sound</h4><p style="margin:0">The highest recordable frequency is half the sampling rate (the Nyquist frequency): 48 kHz → 24 kHz. Uncompressed PCM stream: <b>rate × bit depth × channels</b>. 48 kHz, 16 bit, stereo → 1536 kbit/s.</p></div>
   </div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"A 3.5 mm slot in the butt microphone input.","a":true,"e":"The traditional color code of computer connectors: green output, pink microphone, blue input with a line."},
-   {"s":"The level of −3 dBFS is lower (smaller) than −12 dBFS .","a":false,"e":"The closer to zero, the higher: −3 dBFS is 9 dB higher than −12 dBFS."},
-   {"s":"A recording that has been clipped can then be fully edited by lowering the volume in the application.","a":false,"e":"Broken peaks are missing information. Lowering doesn't remove the distortion, it just makes it quieter."},
-   {"s":"The HDMI cable also transmits audio.","a":true,"e":"Therefore, a monitor or projector with an HDMI connection will appear in the list of output devices."}]
+  [{"s":"The pink 3.5 mm socket is the microphone input.","a":true,"e":"The traditional color code of computer jacks: green — output, pink — microphone, blue — line input."},
+   {"s":"A level of −3 dBFS is quieter than −12 dBFS.","a":false,"e":"The closer to 0, the louder: −3 dBFS is 9 dB louder than −12 dBFS."},
+   {"s":"A clipped recording can later be fully fixed in software by lowering the volume.","a":false,"e":"The data of the cut peaks is lost. Lowering the level does not remove the distortion, it only makes it quieter."},
+   {"s":"An HDMI cable carries sound too.","a":true,"e":"That is why a monitor or projector connected by HDMI appears in the list of output devices."}]
   </script></div>
 </section>
 
@@ -762,7 +762,7 @@ code{color:var(--accent)}
     var w=document.getElementById('a10-lr'); if(!w) return;
     var AC=window.AudioContext||window.webkitAudioContext, ac=null, osc=null, gn=null, pn=null, st=w.querySelector('.a10-st');
     var tst=null;
-    if(!AC){ st.textContent='This browser doesn\'t support Web Audio Please try a different browser.'; }
+    if(!AC){ st.textContent='This browser does not support Web Audio — do the test in another browser.'; }
     function vol(){ return +w.querySelector('.a10-v').value/100; }
     function lamp(p){ w.querySelector('.a10-L').classList.toggle('on',p!==null&&p<=0); w.querySelector('.a10-R').classList.toggle('on',p!==null&&p>=0); }
     function stop(){ if(osc){ try{ gn.gain.setTargetAtTime(0,ac.currentTime,0.02); osc.stop(ac.currentTime+0.1); }catch(e){} osc=null; } lamp(null); }
@@ -773,12 +773,12 @@ code{color:var(--accent)}
       gn.gain.setTargetAtTime(vol(),ac.currentTime,0.02); osc.start(); lamp(p);
       if(dur){ var o=osc; setTimeout(function(){ if(osc===o) stop(); },dur); } }
     w.querySelector('.a10-v').addEventListener('input',function(){ w.querySelector('.a10-vo').textContent=this.value+'%'; if(gn&&osc) gn.gain.setTargetAtTime(vol(),ac.currentTime,0.02); });
-    w.querySelectorAll('.a10-pl').forEach(function(b){ b.addEventListener('click',function(){ play(+b.dataset.p); st.textContent=b.dataset.p==='0'?'Both channels: the voice should be heard in head center.':(b.dataset.p==='-1'?'Left channel only: the sound is in the left ear only.':'Right channel only: the sound is in the right ear only.'); }); });
-    w.querySelector('.a10-stop').addEventListener('click',function(){ stop(); st.textContent='To‘xtatildi.'; });
+    w.querySelectorAll('.a10-pl').forEach(function(b){ b.addEventListener('click',function(){ play(+b.dataset.p); st.textContent=b.dataset.p==='0'?'Both channels: the sound should be heard “in the middle of your head”.':(b.dataset.p==='-1'?'Left channel only: sound only in the left ear.':'Right channel only: sound only in the right ear.'); }); });
+    w.querySelector('.a10-stop').addEventListener('click',function(){ stop(); st.textContent='Stopped.'; });
     function ans(on){ w.querySelectorAll('.a10-ans').forEach(function(b){ b.disabled=!on; }); }
-    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Natija: '+g+' / 6. '+(g===6?'The channels are connected correctly.':(g<=1?'Maybe the hose was reversed (L/R) or the ducts were switched!':'Try it again, a little louder.'));
-        w.querySelector('.w-score').textContent=g+' / 6'; if(window.KG&&KG.setScore) KG.setScore('a10-lr',g,6,'Chap-o‘ng testi'); tst=null; return; }
-      tst.cur=Math.random()<.5?-1:1; tst.i++; st.textContent='Signal '+tst.i+' / 6 — qaysi tomonda eshitdingiz?'; play(tst.cur,700); lamp(null); ans(true); }
+    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Natija: '+g+' / 6. '+(g===6?'The channels are connected correctly.':(g<=1?'Probably the headphones are worn the wrong way round (L/R) or the channels are swapped!':'Try again, turn the volume up a little.'));
+        w.querySelector('.w-score').textContent=g+' / 6'; if(window.KG&&KG.setScore) KG.setScore('a10-lr',g,6,'Left-right test'); tst=null; return; }
+      tst.cur=Math.random()<.5?-1:1; tst.i++; st.textContent='Signal '+tst.i+' / 6 — on which side did you hear it?'; play(tst.cur,700); lamp(null); ans(true); }
     w.querySelector('.a10-test').addEventListener('click',function(){ if(!AC) return; tst={i:0,ok:0,cur:0}; next(); });
     w.querySelectorAll('.a10-ans').forEach(function(b){ b.addEventListener('click',function(){ if(!tst) return; ans(false); if(+b.dataset.a===tst.cur) tst.ok++; setTimeout(next,350); }); });
   })();
@@ -828,20 +828,20 @@ code{color:var(--accent)}
     var w=document.getElementById('a10-mix'); if(!w) return;
     var DIST={10:-26,30:-32,100:-42}, NOISE=-70, sc='dars', CH=[];
     function mk(){ CH = sc==='dars' ? [
-        {id:'mic',nm:'Mikrofon',sub:'nutq',mic:true,dist:100,boost:0,f:0,mute:false},
+        {id:'mic',nm:'Microphone',sub:'nutq',mic:true,dist:100,boost:0,f:0,mute:false},
         {id:'mus',nm:'Fon musiqasi',sub:'pleyer',src:-8,f:0,mute:false},
-        {id:'sys',nm:'Tizim ovozlari',sub:'bildirishnomalar',src:-4,f:0,mute:false},
-        {id:'mst',nm:'Master',sub:'umumiy chiqish',master:true,f:0}]
+        {id:'sys',nm:'System sounds',sub:'bildirishnomalar',src:-4,f:0,mute:false},
+        {id:'mst',nm:'Master',sub:'common output',master:true,f:0}]
       : [
-        {id:'m1',nm:'Mikrofon 1',sub:'boshlovchi',mic:true,dist:30,boost:0,f:0,mute:false},
-        {id:'m2',nm:'Mikrofon 2',sub:'mehmon',mic:true,dist:100,boost:0,f:0,mute:false},
+        {id:'m1',nm:'Microphone 1',sub:'boshlovchi',mic:true,dist:30,boost:0,f:0,mute:false},
+        {id:'m2',nm:'Microphone 2',sub:'mehmon',mic:true,dist:100,boost:0,f:0,mute:false},
         {id:'mus',nm:'Fon musiqasi',sub:'intro/fon',src:-6,f:0,mute:false},
-        {id:'sys',nm:'Tizim ovozlari',sub:'bildirishnomalar',src:-4,f:0,mute:false},
-        {id:'mst',nm:'Master',sub:'umumiy chiqish',master:true,f:0}];
+        {id:'sys',nm:'System sounds',sub:'bildirishnomalar',src:-4,f:0,mute:false},
+        {id:'mst',nm:'Master',sub:'common output',master:true,f:0}];
       var box=w.querySelector('.a10-chs'); box.innerHTML='';
       CH.forEach(function(c,i){ var d=document.createElement('div'); d.className='a10-ch';
         var h='<div class="a10-nm">'+c.nm+'<small>'+c.sub+'</small></div><div><div class="a10-ct">';
-        if(c.mic) h+='<label>Distance from <select class="inp" data-k="dist"><option value="10">10 cm or more</option><option value="30">30 cm and above</option><option value="100">1 m or</option></select></label><label>Boosted <select class="inp" data-k="boost"><option value="0">0 dB is</option><option value="10">+ 10 dB is</option><option value="20">+ 20 dB is</option><option value="30">+ 30 dB</option></select></label>';
+        if(c.mic) h+='<label>Distance <select class="inp" data-k="dist"><option value="10">10 cm</option><option value="30">30 cm</option><option value="100">1 m</option></select></label><label>Boost <select class="inp" data-k="boost"><option value="0">0 dB</option><option value="10">+10 dB</option><option value="20">+20 dB</option><option value="30">+30 dB</option></select></label>';
         h+='<input type="range" data-k="f" min="-40" max="'+(c.master?6:12)+'" value="0" aria-label="'+c.nm+' fader"><span class="a10-fv">0 dB</span>';
         if(!c.master) h+='<label><input type="checkbox" data-k="mute"> Mute</label>';
         h+='</div><div class="a10-m"><i></i><b></b></div><div class="a10-rd"><span class="a10-pk"></span><span class="a10-sn"></span></div></div>';
@@ -855,30 +855,30 @@ code{color:var(--accent)}
     function fmt(v){ return v===-Infinity?'−∞':(v>0?'+':'')+v.toFixed(1); }
     function pos(db){ return Math.max(0,Math.min(100,(db+60)/60*100)); }
     function upd(){ CH.forEach(function(c){ var p=c.master?master():peak(c); c.el.querySelector('.a10-fv').textContent=(c.f>0?'+':'')+c.f+' dB'; c.el.querySelector('b').style.left=pos(p)+'%';
-        c.el.querySelector('.a10-pk').textContent='Nominal cho‘qqi: '+fmt(p)+' dBFS'+(p>0?'  KLIPPING!':'');
-        c.el.querySelector('.a10-sn').textContent=c.mic?('SNR: '+(DIST[c.dist]-NOISE)+' dB · shovqin: '+fmt(NOISE+c.boost+c.f)+' dBFS'):''; c.nom=p; });
+        c.el.querySelector('.a10-pk').textContent='Nominal peak: '+fmt(p)+' dBFS'+(p>0?'  KLIPPING!':'');
+        c.el.querySelector('.a10-sn').textContent=c.mic?('SNR: '+(DIST[c.dist]-NOISE)+' dB · noise: '+fmt(NOISE+c.boost+c.f)+' dBFS'):''; c.nom=p; });
       crit(false); }
     function get(id){ for(var i=0;i<CH.length;i++) if(CH[i].id===id) return CH[i]; }
     function rules(){ var m=master(), sys=get('sys'), mus=get('mus'), R=[];
       if(sc==='dars'){ var mic=get('mic'), mp=peak(mic), mu=peak(mus);
-        R.push([mp>=-12&&mp<=-6,'Speech peaks in the range of −12...−6 dBFS']);
-        R.push([!mic.mute&&DIST[mic.dist]-NOISE>=35,'Signal to noise ratio ≥ 35 dB (microphone close enough)']);
-        R.push([!mus.mute&&mu<=mp-15&&mu>=mp-30,'There is background music, but it\'s 1530 dB lower than speech.']);
-        R.push([sys.mute,'System notifications are not being recorded (Mute)']);
+        R.push([mp>=-12&&mp<=-6,'Speech peak within −12…−6 dBFS']);
+        R.push([!mic.mute&&DIST[mic.dist]-NOISE>=35,'Signal-to-noise ratio ≥ 35 dB (microphone close enough)']);
+        R.push([!mus.mute&&mu<=mp-15&&mu>=mp-30,'Background music is audible but 15–30 dB below the speech']);
+        R.push([sys.mute,'System notifications do not get into the recording (Mute)']);
         R.push([m<=-1,'No clipping on the master output (≤ −1 dBFS)']);
       } else { var a=get('m1'), b=get('m2'), pa=peak(a), pb=peak(b), mu2=peak(mus), avg=(pa+pb)/2;
-        R.push([pa>=-12&&pa<=-6&&pb>=-12&&pb<=-6,'Both speech peaks are between −12...−6 dBFS']);
-        R.push([Math.abs(pa-pb)<=2,'Difference between two microphone levels ≤ 2 dB']);
+        R.push([pa>=-12&&pa<=-6&&pb>=-12&&pb<=-6,'Both speech peaks within −12…−6 dBFS']);
+        R.push([Math.abs(pa-pb)<=2,'Level difference between the two microphones ≤ 2 dB']);
         R.push([!a.mute&&!b.mute&&DIST[a.dist]-NOISE>=35&&DIST[b.dist]-NOISE>=35,'SNR ≥ 35 dB on both microphones']);
-        R.push([!mus.mute&&mu2<=avg-15&&mu2>=avg-24,'Background music 1524 dB lower than speech']);
-        R.push([sys.mute&&m<=-1,'System sounds are off and master ≤ −1 dBFS']); }
+        R.push([!mus.mute&&mu2<=avg-15&&mu2>=avg-24,'Background music 15–24 dB below the speech']);
+        R.push([sys.mute&&m<=-1,'System sounds off and master ≤ −1 dBFS']); }
       return R; }
     function crit(mark){ var R=rules(); w.querySelector('.a10-crit').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':(mark?'no':''))+'">'+(r[0]?'✓ ':'○ ')+r[1]+'</div>'; }).join(''); return R; }
     w.querySelectorAll('.a10-sc button').forEach(function(b){ b.addEventListener('click',function(){ sc=b.dataset.s; w.querySelectorAll('.a10-sc button').forEach(function(x){ x.classList.toggle('on',x===b); }); w.querySelector('.a10-res').textContent=''; mk(); }); });
     w.querySelector('.a10-chk').addEventListener('click',function(){ var R=crit(true), got=R.filter(function(r){return r[0];}).length;
-      w.querySelector('.a10-res').textContent=got+' / '+R.length+(got===R.length?(sc==='boss'?' Podcast ready to go!':' Now try the Boss scenario.'):'');
+      w.querySelector('.a10-res').textContent=got+' / '+R.length+(got===R.length?(sc==='boss'?' — the podcast is ready to air! Boss defeated.':' — an excellent recording! Now try the Boss scenario.'):'');
       w.querySelector('.w-score').textContent=got+' / '+R.length;
-      if(window.KG&&KG.setScore) KG.setScore(sc==='boss'?'a10-boss':'a10-mix',got,R.length,sc==='boss'?'Boss: podcast mixer':'Mix: an online course'); });
+      if(window.KG&&KG.setScore) KG.setScore(sc==='boss'?'a10-boss':'a10-mix',got,R.length,sc==='boss'?'Boss: podcast mixer':'Mixer: online lesson'); });
     var t=0; setInterval(function(){ if(!CH.length) return; t++; var live={};
       CH.forEach(function(c){ if(c.master) return; var p=c.nom, v;
         if(p===-Infinity) v=-Infinity; else if(c.mic) v=(Math.random()<.18?NOISE+(c.boost||0)+c.f:p-Math.random()*9);
@@ -901,10 +901,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on your own computer"><script type="application/json">
-  [{"t":"HDMI connected monitor","task":"<p>Connect the computer to a monitor without a speaker via HDMI.Go to Settings → System → Sound → Output list.</p>","predict":{"q":"What will appear in the list?","o":["New output device with monitor name","Nothing changes","Delete the list of microphones","Bluetooth devices only"],"a":0},"result":"Often a new device comes out with the name monitor (or Digital Audio (HDMI)), and sometimes Windows automatically makes it standard.","why":"HDMI also transmits audio. If the monitor doesn't have a speaker, it will sound like there is no audio on it You need to re-select the output.","more":"Plug a headset into the monitor's 3.5 mm output and listen to the audio coming through HDMI."},
-   {"t":"Boost +30 dB","task":"<p>Set Microphone Boost to the maximum value in your microphone settings and record 10 seconds of audio in a quiet room.</p>","predict":{"q":"What's on the tape?","o":["Sensitive background noise (whistling)","Mutlaq jimlik","Ovoz tezlashadi","Aks-sado yo‘qoladi"],"a":0},"result":"There's a lot of screaming and computer fan noise in the room.","why":"The boost signal is amplified by the microphone and amplifier itself.","more":"Turn the amplifier back to 0 or +10 dB, bring the microphone closer and compare the difference."},
-   {"t":"Klipping","task":"<p>In Audacity, set the input volume to maximum and speak into the microphone loudly.</p>","predict":{"q":"What does the waveform look like?","o":["The vertices are flat crossed , Audacity can mark them in red","Very thin line","Nothing can be written","The wave length doubles"],"a":0},"result":"To‘lqin yuqori va pastki chegaraga «yopishadi»; View → Show Clipping yoqilsa, qirqilgan joylar qizil chiziq bilan ko‘rinadi.","why":"A value greater than 0 dBFS cannot be written in digital format peaks are cut.","more":"Rewrite down the line and get to a peak of about −12...−6 dBFS."},
-   {"t":"Garnish and TRRS","task":"<p>Plug the two separate jacketed (green and pink) computer cases into a single combined 3.5 mm slot of the laptop with only the green jack.</p>","predict":{"q":"Nima ishlaydi?","o":["The speaker works, but there's no setup microphone","Both work","None of them work","Only the microphone works"],"a":0},"result":"You can hear it, but you don't have a microphone.","why":"The TRRS receiver has a microphone that comes through the fourth connector.","more":"The opposite scenario: if you plug the TRRS into a computer's only green TRS slot, the microphone won't work."}]
+  [{"t":"Monitor connected via HDMI","task":"<p>Connect the computer via HDMI to a monitor without speakers. Open the Settings → System → Sound → Output list.</p>","predict":{"q":"What appears in the list?","o":["A new output device with the monitor's name","Nothing changes","The microphone list disappears","Bluetooth devices only"],"a":0},"result":"Usually a new device appears with the monitor's name (or “Digital Audio (HDMI)”), and Windows sometimes makes it the default automatically.","why":"HDMI carries sound too. If the monitor has no speakers, the sound seems “lost” — you have to choose the output again.","more":"Plug headphones into the monitor's 3.5 mm output and listen to the sound arriving over HDMI."},
+   {"t":"Boost +30 dB","task":"<p>In the microphone properties set Microphone Boost to the highest value and record 10 seconds in a quiet room.</p>","predict":{"q":"What is heard in the recording?","o":["Noticeable background noise (hiss)","Absolute silence","The voice speeds up","The echo disappears"],"a":0},"result":"Even in silence you hear hiss, the computer fan and room noises.","why":"Boost amplifies the microphone's and amplifier's own noise together with the signal.","more":"Set Boost back to 0 or +10 dB, move the microphone closer and compare."},
+   {"t":"Klipping","task":"<p>In Audacity set the input level to maximum and speak loudly into the microphone.</p>","predict":{"q":"What does the waveform look like?","o":["Its peaks are flatly “cut off”, Audacity may mark them in red","A very thin line","Nothing is recorded","The wave gets twice as long"],"a":0},"result":"The wave “sticks” to the upper and lower limits; with View → Show Clipping on, the clipped places show as red lines.","why":"A value above 0 dBFS cannot be written in digital format — the peaks are cut.","more":"Lower the level, record again and get the peak to about −12…−6 dBFS."},
+   {"t":"Headset and TRRS","task":"<p>Connect a computer headset with two separate jacks (green and pink) to the laptop's single combined 3.5 mm socket using only the green jack.</p>","predict":{"q":"What works?","o":["The headphones work, the headset microphone does not","Both work","Neither works","Only the microphone works"],"a":0},"result":"Sound is heard, but the microphone is not connected.","why":"In a TRRS socket the microphone comes through the fourth contact. To combine two jacks into one TRRS you need a “splitter” adapter.","more":"The reverse case: if you plug a TRRS headset into only the computer's green (TRS) socket, the microphone will not work."}]
   </script></div>
 </section>
 
@@ -913,11 +913,11 @@ code{color:var(--accent)}
   <p class="lead-p">The stereo test and the mixer are the first two assignments. The ones below continue them, from easy to hard.</p>
 
   <div class="w-match" data-title="3. Connector → task" data-desc="Match each connector or socket with its purpose."><script type="application/json">
-  [["3.5 mm green seed","Bathtub or column (stereo output)"],
-   ["3.5 mm purple seed","Analogue microphone input"],
-   ["3.5 mm TRRS slot with","Equipment: speaker + microphone in one jack"],
-   ["XLR","Professional microphone with symmetrical signal and phantom power"],
-   ["Optik S/PDIF","Digital sound to home cinema via light"],
+  [["3.5 mm green socket","Headphones or speakers (stereo output)"],
+   ["3.5 mm pink socket","Analogue microphone input"],
+   ["3.5 mm TRRS socket","Headset: headphones + microphone on one jack"],
+   ["XLR","Professional microphone, balanced signal, phantom power"],
+   ["Optical S/PDIF","Digital sound to a home theater by light"],
    ["USB","A microphone or headset with its own sound card"]]
   </script></div>
 
@@ -936,30 +936,30 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a10-calc'); if(!w) return;
-    var Q=[['a) The amplitude doubled. how many dB did the sound increase?',6.02,'dB'],
-      ['b) The volume increased by +20 dB.',10,'marta'],
-      ['c) Discretion frequency is 48 kHz. What\'s the maximum recorded frequency?',24,'kHz'],
-      ['d) 48 kHz, 16 bits, how many kbit/s is the stereo PCM stream?',1536,'kbit/s'],
-      ['e) How many megabytes per minute is a 44.1 kHz, 16-bit stereo WAV file?',10.584,'MB'],
-      ['f) What is the approximate theoretical dynamic range of a 24-bit recording?',144.5,'dB']];
+    var Q=[['a) The amplitude doubled. By how many dB did the level rise?',6.02,'dB'],
+      ['b) The level rose by +20 dB. How many times did the amplitude increase?',10,'marta'],
+      ['c) The sampling rate is 48 kHz. What is the highest recordable frequency in kHz?',24,'kHz'],
+      ['d) What is the bitrate of a 48 kHz, 16-bit, stereo PCM stream in kbit/s?',1536,'kbit/s'],
+      ['e) How many MB per minute is a 44.1 kHz, 16-bit, stereo WAV file?',10.584,'MB'],
+      ['f) About what is the theoretical dynamic range of a 24-bit recording in dB?',144.5,'dB']];
     var box=w.querySelector('.a10-qs');
-    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a10-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="javob"><span class="a10-k"></span>'; box.appendChild(d); });
+    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a10-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="answer"><span class="a10-k"></span>'; box.appendChild(d); });
     w.querySelector('.a10-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a10-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')), ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=0.02*Q[i][1]+0.05; var k=d.querySelector('.a10-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a10-res').textContent=got+' / '+Q.length+(got===Q.length?' — zo‘r!':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
-      if(window.KG&&KG.setScore) KG.setScore('a10-calc',got,Q.length,'Audio kalkulyator'); });
+      w.querySelector('.a10-res').textContent=got+' / '+Q.length+(got===Q.length?' — great!':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
+      if(window.KG&&KG.setScore) KG.setScore('a10-calc',got,Q.length,'Audio calculator'); });
   })();
   </script>
 
   <div class="w-order" data-title="5. Before a Zoom lesson" data-desc="Put in order the steps for preparing audio before a video lesson."><script type="application/json">
-  ["Connect the garniture and place the microphone 1030 cm from the mouth","Privacy → Verify microphone permissions","Settings → Select audio input and output device","Test the microphone and adjust the level","Turn off notifications (Do not disturb mode)","Select and test those devices in Zoom's audio settings"]
+  ["Connect the headset and place the microphone 10–30 cm from the mouth","Check Privacy → Microphone permissions","Choose input and output devices in Settings → Sound","Set the level with “Test your microphone”","Turn off notifications (Do not disturb mode)","Choose the same devices in Zoom's audio settings and test"]
   </script></div>
 
   <div class="w-quiz" data-title="6. Windows paths" data-desc="4 questions: where is it found?"><script type="application/json">
-  [{"q":"The command that opens the classic Sound window?","o":["mmsys.cpl","devmgmt.msc","ncpa.cpl","dxdiag"],"a":0,"e":"Win+R → mmsys.cpl: Ijro, Yozish, Tovushlar, Aloqa yorliqlari."},
-   {"q":"Where does the app's individual volume settings go?","o":["The volume mixer","Qurilmalar dispetcheri","Displey sozlamalari","Vazifalar rejalashtiruvchisi"],"a":0,"e":"Sozlamalar → Tizim → Tovush → Ovoz miksheri; har bir ilova uchun alohida slayder va qurilma tanlovi."},
-   {"q":"The browser doesn't see the microphone, and the device is running in Settings.","o":["Privacy and security → Microphone permissions and browser site permissions","Drayverni o‘chirish","Kolonkani almashtirish","Ruxsatni 4K qilish"],"a":0,"e":"When application-level permissions are closed, an app cannot access the device even if it is running."},
-   {"q":"The left column is higher than the right.","o":["mmsys.cpl → Ijro → Xususiyatlar → Sathlar → Balans","Aloqa yorlig‘ida","Maxfiylik sozlamalarida","Proyektor menyusida"],"a":0,"e":"The balance button allows you to adjust the left and right channels separately."}]
+  [{"q":"Which command opens the classic “Sound” window?","o":["mmsys.cpl","devmgmt.msc","ncpa.cpl","dxdiag"],"a":0,"e":"Win+R → mmsys.cpl: Playback, Recording, Sounds, Communications tabs."},
+   {"q":"Where is the individual volume of apps set?","o":["Volume mixer","Device Manager","Display settings","Task Scheduler"],"a":0,"e":"Settings → System → Sound → Volume mixer; a separate slider and device choice for each app."},
+   {"q":"The browser does not see the microphone, yet the device works in Settings. The first check?","o":["Privacy and security → Microphone permissions and the browser's site permission","Uninstall the driver","Replace the speaker","Set the resolution to 4K"],"a":0,"e":"If app-level permission is closed, the app cannot reach the device even though the device works."},
+   {"q":"The left speaker is louder than the right. Where is it fixed?","o":["mmsys.cpl → Playback → Properties → Levels → Balance","On the Communications tab","In privacy settings","In the projector menu"],"a":0,"e":"The Balance button lets you set the left and right channels separately."}]
   </script></div>
 
   <h3>7. On a real computer</h3>
@@ -1003,11 +1003,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-chat:</span><b>Online communication</b>Most “we can't hear you” problems in Zoom/Teams come from the wrong input device being selected.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"A practical target for the peak level in speech recording?","o":["Taxminan −12…−6 dBFS","0 dBFS","+6 dBFS","−50 dBFS"],"a":0,"e":"It's a lot slower than the clipping, and much louder than the noise."},
-   {"q":"The microphone is low, and there's background noise.","o":["Bring the microphone closer to your mouth","Boost to + 30 dB","Turn the master to + 6 dB","Increase discrete frequency"],"a":0,"e":"Distance improves the SNR, and boost also increases noise."},
-   {"q":"What is the maximum frequency that can be recorded in 44.1 kHz discrete?","o":["22,05 kHz","44,1 kHz","88,2 kHz","11 kHz"],"a":0,"e":"The Nyquist frequency is half the discretization frequency."},
-   {"q":"Which connector has symmetrical signal and phantom power?","o":["XLR","3,5 mm TRS","Optik S/PDIF","USB-A"],"a":0,"e":"XLR is a professional microphone connector."},
-   {"q":"If the amplitude decreases by a factor of 2, what happens to the level?","o":["Taxminan −6 dB","−2 dB","−20 dB","+6 dB"],"a":0,"e":"20·log10(0,5) ≈ −6,02 dB."}]
+  [{"q":"A practical target for the peak level in speech recording?","o":["About −12…−6 dBFS","0 dBFS","+6 dBFS","−50 dBFS"],"a":0,"e":"This leaves headroom against clipping and is well above the noise."},
+   {"q":"The microphone sounds quiet and there is background noise. The first step?","o":["Move the microphone closer to the mouth","Set Boost to +30 dB","Set Master to +6 dB","Raise the sampling rate"],"a":0,"e":"Distance improves SNR, while boost amplifies noise too."},
+   {"q":"The highest frequency recorded at 44.1 kHz sampling?","o":["22,05 kHz","44,1 kHz","88,2 kHz","11 kHz"],"a":0,"e":"The Nyquist frequency is half the sampling rate."},
+   {"q":"Which connector works with a balanced signal and phantom power?","o":["XLR","3,5 mm TRS","Optical S/PDIF","USB-A"],"a":0,"e":"XLR is the connector of professional microphones."},
+   {"q":"If the amplitude halves, how does the level change?","o":["About −6 dB","−2 dB","−20 dB","+6 dB"],"a":0,"e":"20·log10(0,5) ≈ −6,02 dB."}]
   </script></div>
 </section>
 
@@ -1029,18 +1029,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Audio equipment: studying microphones, speaker systems, headphones and sound cards”</b> (6 hours). Choose a suitable audio set for the task in your variant (microphone, headphones or speaker system, an audio interface if needed); collect the official technical parameters of each device in a table (type, polar pattern, frequency range, sensitivity, connection, sampling and bit depth). Make one sample recording, measure its peak level and analyse the result.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["A collection of online courses for students (package, low-cost option).",
-   "The teacher's video lesson studio (USB microphone, monitor is included).",
-   "Podcast studio for two people (2 XLR microphones, audio interface).",
-   "University meeting room (table microphones and speakers).",
-   "Outdoor event (wireless microphone, portable acoustic)",
-   "Language learning laboratory (15 garnishes for students).",
-   "A home recording studio for a music performer (condenser microphone, phantom power).",
-   "Operator of the call center (noise suppressing garnish).",
-   "Telegram/YouTube blogger: mobile recording (microphone for the smartphone) is also available.",
-   "Cinema hall or home theater (multi-channel acoustic system, optical/HDMI connection).",
-   "Remote exam controller (well heard, reliable garnish).",
-   "Radio-studio student club (mixer, 3 microphones, speakers of the monitor)."]
+  ["An online-lesson kit for a student (headset, budget option).",
+   "A teacher's video-lesson studio (USB microphone, monitor headphones).",
+   "A two-person podcast studio (2 XLR microphones, an audio interface).",
+   "A university conference hall (table microphones and speakers).",
+   "An open-air event (wireless microphone, portable sound system).",
+   "A language-learning lab (15 headsets for students).",
+   "A home recording studio for a musician (condenser microphone, phantom power).",
+   "A call-center operator (noise-cancelling headset).",
+   "A Telegram/YouTube blogger: mobile recording (a microphone for a smartphone).",
+   "A cinema hall or home theater (multichannel speaker system, optical/HDMI connection).",
+   "A remote exam proctor (a reliable headset with good audibility).",
+   "A student radio club (mixer, 3 microphones, monitor speakers)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1383,7 +1383,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

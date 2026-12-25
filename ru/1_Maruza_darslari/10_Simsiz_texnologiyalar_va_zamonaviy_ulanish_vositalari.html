@@ -650,12 +650,12 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, затем нажмите на карточку и проверьте.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Radioto‘lqin","d":"Elektromagnit to‘lqin; simsiz aloqada ma’lumot uning amplitudasi, chastotasi yoki fazasini o‘zgartirib (modulyatsiya) uzatiladi."},
-   {"t":"Частотный диапазон (band)","d":"Texnologiyaga ajratilgan chastotalar oralig‘i: Wi-Fi uchun 2,4; 5 va 6 GHz, NFC uchun 13,56 MHz."},
-   {"t":"Kanal (channel)","d":"Конкретная «полоса» внутри диапазона. Если соседние роутеры работают на одном и том же или перекрывающихся каналах, они мешают друг другу."},
+   {"t":"Радиоволна","d":"Электромагнитная волна; в беспроводной связи данные передаются изменением (модуляцией) её амплитуды, частоты или фазы."},
+   {"t":"Частотный диапазон (band)","d":"Диапазон частот, выделенный для технологии: 2,4; 5 и 6 ГГц для Wi-Fi, 13,56 МГц для NFC."},
+   {"t":"Канал (channel)","d":"Конкретная «полоса» внутри диапазона. Если соседние роутеры работают на одном и том же или перекрывающихся каналах, они мешают друг другу."},
    {"t":"dBm","d":"Логарифмическая единица мощности сигнала (относительно 1 мВт). При приёме Wi-Fi −50 дБм — отлично, −70 дБм — средне, −85 дБм — почти обрыв."},
    {"t":"SSID","d":"Название Wi-Fi сети — то, что вы видите в списке на телефоне."},
-   {"t":"WPA2 / WPA3","d":"Wi-Fi tarmog‘ini shifrlash va himoyalash standartlari. WEP va ochiq tarmoqlar xavfli; WPA3 — eng yangisi."},
+   {"t":"WPA2 / WPA3","d":"Стандарты шифрования и защиты сети Wi-Fi. WEP и открытые сети опасны; WPA3 — самый новый."},
    {"t":"Juftlash (pairing)","d":"Два Bluetooth-устройства «знакомятся» и обмениваются ключами шифрования. Следующие подключения происходят автоматически."},
    {"t":"BLE (Bluetooth Low Energy)","d":"Режим Bluetooth с очень низким энергопотреблением: фитнес-браслеты, датчики, маяки (beacon)."},
    {"t":"NFC","d":"Near Field Communication — связь на расстоянии нескольких сантиметров (13,56 МГц): бесконтактная оплата, карты доступа, быстрое сопряжение."},
@@ -700,8 +700,8 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Таблица 10.3. Сравнение беспроводных технологий (типичные, ориентировочные значения)</div>
   <table><thead><tr><th>Технология</th><th>Частота</th><th>Типичная дальность</th><th>Скорость</th><th>Применение</th></tr></thead><tbody>
     <tr><td>Wi-Fi</td><td>2,4 / 5 / 6 GHz</td><td>комната–квартира (десятки метров)</td><td>сотни Мбит/с – Гбит/с</td><td>Интернет, стриминг, беспроводные принтер и проектор</td></tr>
-    <tr><td>Bluetooth классический</td><td>2,4 GHz</td><td>обычно ≈ 10 м</td><td>несколько Мбит/с</td><td>наушники, колонка, клавиатура</td></tr>
-    <tr><td>BLE</td><td>2,4 GHz</td><td>десятки метров</td><td>малый</td><td>умные часы, датчик, маяк</td></tr>
+    <tr><td>Bluetooth классический</td><td>2,4 ГГц</td><td>обычно ≈ 10 м</td><td>несколько Мбит/с</td><td>наушники, колонка, клавиатура</td></tr>
+    <tr><td>BLE</td><td>2,4 ГГц</td><td>десятки метров</td><td>малый</td><td>умные часы, датчик, маяк</td></tr>
     <tr><td>NFC</td><td>13,56 MHz</td><td>несколько см</td><td>очень низкая</td><td>оплата, карта доступа, быстрое сопряжение</td></tr>
     <tr><td>Infraqizil (IR)</td><td>невидимый свет</td><td>несколько метров в пределах прямой видимости</td><td>очень низкая</td><td>пульт ТВ, кондиционера, проектора</td></tr>
     <tr><td>RFID</td><td>разные (LF, HF, UHF)</td><td>от см до метров</td><td>малый</td><td>склад, библиотека, пропуск</td></tr>
@@ -745,7 +745,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-rng'); if(!w) return;
     var T={w24:{n:'Wi-Fi 2,4 GHz',p:20,l1:40,i:0,s:-85},w5:{n:'Wi-Fi 5 GHz',p:20,l1:46.4,i:1,s:-82},w6:{n:'Wi-Fi 6 GHz',p:20,l1:48,i:2,s:-82},bt:{n:'Bluetooth',p:4,l1:40,i:0,s:-88}};
-    var WL=[[2,3,4],[3,4,5],[7,12,14],[12,20,24]], MN=['shisha/yog‘och','gipsokarton','g‘isht','beton'];
+    var WL=[[2,3,4],[3,4,5],[7,12,14],[12,20,24]], MN=['стекло/дерево','gipsokarton','кирпич','beton'];
     var sv=w.querySelector('svg'), D=w.querySelector('.m10-d'), N=w.querySelector('.m10-n'), M=w.querySelector('.m10-m'), S=w.querySelector('.m10-t');
     function dist(){var v=+D.value;return Math.round(Math.pow(10,-1.5+v/100*3.28)*1000)/1000;} // ≈ 3 sm … 60 m
     function bars(r,th){var q=r>=-55?4:r>=-65?3:r>=-72?2:r>=th?1:0;return q;}
@@ -755,18 +755,18 @@ code{color:var(--accent)}
       w.querySelector('.m10-nv').textContent=n;
       if(k==='nfc'){
         var ok=d<=0.04;
-        w.querySelector('.m10-o').innerHTML='<div class="m10-c">Masofa<b>'+(d<1?(d*100).toFixed(1)+' sm':d.toFixed(1)+' m')+'</b></div><div class="m10-c">Holat<b>'+(ok?'ulanadi':'ulanmaydi')+'</b></div>';
-        w.querySelector('.m10-v').innerHTML=ok?':ik-ok: NFC ishlaydi: telefon terminalga deyarli tegib turibdi. Qisqa masofa — xavfsizlik afzalligi.':':ik-xato: NFC faqat bir necha santimetrda ishlaydi (induktiv bog‘lanish). Slayderni eng chapga suring — 4 sm dan yaqin.';
+        w.querySelector('.m10-o').innerHTML='<div class="m10-c">Расстояние<b>'+(d<1?(d*100).toFixed(1)+' sm':d.toFixed(1)+' m')+'</b></div><div class="m10-c">Holat<b>'+(ok?'ulanadi':'ulanmaydi')+'</b></div>';
+        w.querySelector('.m10-v').innerHTML=ok?':ik-ok: NFC работает: телефон почти касается терминала. Малая дальность — преимущество для безопасности.':':ik-xato: NFC работает только на расстоянии нескольких сантиметров (индуктивная связь). Сдвиньте ползунок до упора влево — ближе 4 см.';
         draw(d,n,null,ok?4:0); return;
       }
       var t=T[k], wl=WL[m][t.i]*n, pl=t.l1+(d>1?30*Math.log10(d):20*Math.log10(Math.max(d,0.05))); r=t.p-pl-wl;
       q=bars(r,t.s);
-      txt=['ulanish yo‘q','zaif — uzilishlar','средний — видео иногда останавливается','yaxshi','a’lo'][q];
-      sp=k==='bt'?['—','audio uziladi','звук нестабилен','audio barqaror','audio barqaror'][q]:['—','только текстовые сообщения','veb, musiqa','HD-видео, видеозвонки','4K, katta fayllar'][q];
-      w.querySelector('.m10-o').innerHTML='<div class="m10-c">Qabul quvvati<b>'+r.toFixed(0)+' дБм</b></div><div class="m10-c">Потери на трассе<b>'+pl.toFixed(0)+' dB</b></div><div class="m10-c">Devorlar ('+MN[m]+')<b>'+wl+' dB</b></div><div class="m10-c">Sifat<b>'+txt+'</b></div><div class="m10-c">Nimaga yetadi<b>'+sp+'</b></div>';
+      txt=['нет связи','слабо — обрывы','средний — видео иногда останавливается','yaxshi','отлично'][q];
+      sp=k==='bt'?['—','звук прерывается','звук нестабилен','стабильное аудио','стабильное аудио'][q]:['—','только текстовые сообщения','веб, музыка','HD-видео, видеозвонки','4K, большие файлы'][q];
+      w.querySelector('.m10-o').innerHTML='<div class="m10-c">Мощность приёма<b>'+r.toFixed(0)+' дБм</b></div><div class="m10-c">Потери на трассе<b>'+pl.toFixed(0)+' дБ</b></div><div class="m10-c">Стены ('+MN[m]+')<b>'+wl+' дБ</b></div><div class="m10-c">Качество<b>'+txt+'</b></div><div class="m10-c">Для чего хватит<b>'+sp+'</b></div>';
       var adv='';
-      if(k==='w5'||k==='w6'){var r24=20-(40+(d>1?30*Math.log10(d):0))-WL[m][0]*n;if(q<=1&&bars(r24,-85)>q) adv=' :ik-info: Shu joyda 2,4 GHz signali kuchliroq bo‘lardi (≈ '+r24.toFixed(0)+' дБм) — для дальних комнат используйте 2,4 ГГц или mesh-модуль.';}
-      if(k==='w24'&&q>=3) adv=' :ik-info: Signal kuchli — bu masofada 5 GHz ham ishlashi mumkin va u odatda tezroq, xalaqit kamroq.';
+      if(k==='w5'||k==='w6'){var r24=20-(40+(d>1?30*Math.log10(d):0))-WL[m][0]*n;if(q<=1&&bars(r24,-85)>q) adv=' :ik-info: В этом месте сигнал 2,4 ГГц был бы сильнее (≈ '+r24.toFixed(0)+' дБм) — для дальних комнат используйте 2,4 ГГц или mesh-модуль.';}
+      if(k==='w24'&&q>=3) adv=' :ik-info: Сигнал сильный — на таком расстоянии может работать и 5 ГГц, а он обычно быстрее и с меньшими помехами.';
       w.querySelector('.m10-v').innerHTML=(q>=3?':ik-ok: ':q>=1?':ik-ogoh: ':':ik-xato: ')+t.n+': '+txt+'.'+adv;
       draw(d,n,m,q);
     }
@@ -787,8 +787,8 @@ code{color:var(--accent)}
   <p>Эксперименты: (1) Сравните Wi-Fi 2,4 и 5 ГГц при одинаковом расстоянии и двух кирпичных стенах. (2) Выберите Bluetooth и посмотрите, что произойдёт, когда вы с наушниками перейдёте в соседнюю комнату. (3) Выберите NFC — убедитесь, что он не работает даже на 5 см. Модель <b>приблизительная</b>: реальный результат зависит от антенн, мебели, людей и соседних сетей; точное значение можно измерить приложением Wi-Fi-анализатора.</p>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 10.1"><script type="application/json">
-  [{"s":"Wi-Fi 5 ГГц проходит через стены лучше, чем 2,4 ГГц.","a":false,"e":"Yuqori chastota to‘siqlarda kuchliroq so‘nadi; afzalligi — kengroq kanallar va kamroq xalaqit."},
-   {"s":"Bluetooth и Wi-Fi 2,4 ГГц работают в одном частотном диапазоне.","a":true,"e":"Ikkalasi ham 2,4 GHz ISM diapazonida; Bluetooth chastotani sakrash bilan xalaqitni kamaytiradi."},
+  [{"s":"Wi-Fi 5 ГГц проходит через стены лучше, чем 2,4 ГГц.","a":false,"e":"Высокая частота сильнее затухает в преградах; преимущество — более широкие каналы и меньше помех."},
+   {"s":"Bluetooth и Wi-Fi 2,4 ГГц работают в одном частотном диапазоне.","a":true,"e":"Оба работают в ISM-диапазоне 2,4 ГГц; Bluetooth снижает помехи за счёт скачков по частоте."},
    {"s":"NFC работает на расстоянии 10 метров.","a":false,"e":"NFC — несколько сантиметров."},
    {"s":"Сигнал −50 дБм сильнее сигнала −80 дБм.","a":true,"e":"Чем ближе значение дБм к нулю (чем меньше модуль отрицательного числа), тем сильнее сигнал."}]
   </script></div>
@@ -830,8 +830,8 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m10-ch'); if(!w) return;
-    var cols=['#7C3AED','#EA580C','#059669'], names=['1-qavat AP','2-qavat AP','Точка доступа актового зала'], ch=[3,4,9], box=w.querySelector('.m10-sel'), sv=w.querySelector('svg');
-    box.innerHTML=names.map(function(n,i){var o='';for(var c=1;c<=13;c++)o+='<option value="'+c+'"'+(c===ch[i]?' selected':'')+'>'+c+'-kanal ('+(2407+5*c)+' MHz)</option>';return '<label><span style="color:'+cols[i]+';font-weight:700">■</span> '+n+'<select data-i="'+i+'">'+o+'</select></label>';}).join('');
+    var cols=['#7C3AED','#EA580C','#059669'], names=['AP на 1-м этаже','AP на 2-м этаже','Точка доступа актового зала'], ch=[3,4,9], box=w.querySelector('.m10-sel'), sv=w.querySelector('svg');
+    box.innerHTML=names.map(function(n,i){var o='';for(var c=1;c<=13;c++)o+='<option value="'+c+'"'+(c===ch[i]?' selected':'')+'>'+c+'-й канал ('+(2407+5*c)+' MHz)</option>';return '<label><span style="color:'+cols[i]+';font-weight:700">■</span> '+n+'<select data-i="'+i+'">'+o+'</select></label>';}).join('');
     function x(f){return 20+(f-2397)/(2487-2397)*600;}
     function over(a,b){return Math.abs(a-b)<5;}
     function draw(){
@@ -842,8 +842,8 @@ code{color:var(--accent)}
     }
     box.querySelectorAll('select').forEach(function(s){s.addEventListener('change',function(){ch[+s.getAttribute('data-i')]=+s.value;draw();w.querySelector('.m10-r').textContent='';});});
     w.querySelector('.m10-chk').addEventListener('click',function(){
-      var bad=[];for(var i=0;i<3;i++)for(var j=i+1;j<3;j++)if(over(ch[i],ch[j]))bad.push(names[i]+' ↔ '+names[j]+' ('+ch[i]+' va '+ch[j]+(ch[i]===ch[j]?': bir kanal — navbat bilan gaplashadi':': ustma-ust — o‘zaro xalaqit')+')');
-      w.querySelector('.m10-r').innerHTML=bad.length?':ik-xato: Qoplanish bor: '+bad.join('; ')+'. Kanallar orasidagi farq kamida 5 bo‘lishi kerak.':':ik-ok: A’lo! Kanallar bir-birini qoplamaydi — har bir AP o‘z «yo‘lagida». Bu klassik 1–6–11 g‘oyasi.';
+      var bad=[];for(var i=0;i<3;i++)for(var j=i+1;j<3;j++)if(over(ch[i],ch[j]))bad.push(names[i]+' ↔ '+names[j]+' ('+ch[i]+' va '+ch[j]+(ch[i]===ch[j]?': один канал — говорят по очереди':': перекрытие — мешают друг другу')+')');
+      w.querySelector('.m10-r').innerHTML=bad.length?':ik-xato: Есть перекрытие: '+bad.join('; ')+'. Разница между каналами должна быть не менее 5.':':ik-ok: Отлично! Каналы не перекрываются — каждая точка доступа на своей «полосе». Это классическая идея 1–6–11.';
     });
     w.querySelector('.m10-auto').addEventListener('click',function(){ch=[1,6,11];box.querySelectorAll('select').forEach(function(s,i){s.value=ch[i];});draw();w.querySelector('.m10-r').textContent='Пример: 1, 6, 11. (1, 6, 13 тоже подходит.)';});
     draw();
@@ -865,9 +865,9 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-trials" data-title="Предскажите: проблемы беспроводной связи"><script type="application/json">
-  [{"t":"Mikroto‘lqinli pech","task":"<p>Пока на кухне работает микроволновка, видео по Wi-Fi 2,4 ГГц на ноутбуке «зависает».</p>","predict":{"q":"Nima sabab?","o":["Печь использует интернет-трафик","Печь тоже излучает около 2,4 ГГц и создаёт помехи","Роутер перегрелся","Битрейт видео вырос"],"a":1},"result":"Когда печь выключили или ноутбук подключили к 5 ГГц, проблема исчезла.","why":"Mikroto‘lqinli pech, ko‘plab Bluetooth va boshqa qurilmalar bilan bir xil diapazonda ishlaydi; ekranlash mukammal emas."},
-   {"t":"Сильный сигнал, низкая скорость","task":"<p>Значок Wi-Fi на телефоне полный, но в многоэтажном доме вечером Интернет очень медленный.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Сигнал слишком сильный","Помехи от множества соседних сетей на том же или перекрывающемся канале (или скорость провайдера)","Telefon eski","Parol uzun"],"a":1},"result":"Wi-Fi analizator kanal 6 da 15 ta tarmoqni ko‘rsatdi; 5 GHz ga o‘tilgach, tezlik oshdi.","why":"Значок показывает только уровень сигнала, а не помехи и загруженность канала."},
-   {"t":"Наушники и видеозвонок","task":"<p>В Bluetooth-наушниках музыка звучит отлично, но когда на занятии в Zoom включили микрофон, звук стал «как в телефоне».</p>","predict":{"q":"Nima bo‘ldi?","o":["Naushnik buzildi","Устройство переключилось с профиля A2DP на HFP","Internet sekinlashdi","Zoom сжал звук"],"a":1},"result":"После отдельного выбора микрофона компьютера наушники остались на A2DP, и звук восстановился.","why":"HFP — двусторонний, но узкополосный профиль."},
+  [{"t":"Микроволновая печь","task":"<p>Пока на кухне работает микроволновка, видео по Wi-Fi 2,4 ГГц на ноутбуке «зависает».</p>","predict":{"q":"В чём причина?","o":["Печь использует интернет-трафик","Печь тоже излучает около 2,4 ГГц и создаёт помехи","Роутер перегрелся","Битрейт видео вырос"],"a":1},"result":"Когда печь выключили или ноутбук подключили к 5 ГГц, проблема исчезла.","why":"Микроволновая печь работает в том же диапазоне, что и многие Bluetooth- и другие устройства; экранирование не идеально."},
+   {"t":"Сильный сигнал, низкая скорость","task":"<p>Значок Wi-Fi на телефоне полный, но в многоэтажном доме вечером Интернет очень медленный.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Сигнал слишком сильный","Помехи от множества соседних сетей на том же или перекрывающемся канале (или скорость провайдера)","Telefon eski","Пароль длинный"],"a":1},"result":"Wi-Fi-анализатор показал 15 сетей на 6-м канале; после перехода на 5 ГГц скорость выросла.","why":"Значок показывает только уровень сигнала, а не помехи и загруженность канала."},
+   {"t":"Наушники и видеозвонок","task":"<p>В Bluetooth-наушниках музыка звучит отлично, но когда на занятии в Zoom включили микрофон, звук стал «как в телефоне».</p>","predict":{"q":"Что произошло?","o":["Naushnik buzildi","Устройство переключилось с профиля A2DP на HFP","Internet sekinlashdi","Zoom сжал звук"],"a":1},"result":"После отдельного выбора микрофона компьютера наушники остались на A2DP, и звук восстановился.","why":"HFP — двусторонний, но узкополосный профиль."},
    {"t":"Ochiq Wi-Fi","task":"<p>В кафе, в сети «Free_WiFi» без пароля, вы хотите зайти в банковское приложение.</p>","predict":{"q":"Какое решение самое безопасное?","o":["Ничего не делать — есть HTTPS","Использовать мобильный Интернет (4G/5G) или надёжный VPN","Если название Wi-Fi выглядит официально — можно спокойно","Включить Bluetooth"],"a":1},"result":"Финансовые операции выполнены через мобильный Интернет.","why":"В открытой сети трафик может быть не зашифрован, есть риск поддельной точки доступа (evil twin)."}]
   </script></div>
 </section>
@@ -932,7 +932,7 @@ code{color:var(--accent)}
     <li>Безопасность: WPA2/WPA3, пароль администратора, WPS выключен, IoT — в отдельной сети, никаких банков в открытом Wi-Fi.</li>
   </ol></div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"WEP — современный и безопасный способ защиты Wi-Fi.","a":false,"e":"WEP eskirgan va oson buziladi; WPA2/WPA3 ishlating."},
+  [{"s":"WEP — современный и безопасный способ защиты Wi-Fi.","a":false,"e":"WEP устарел и легко взламывается; используйте WPA2/WPA3."},
    {"s":"В mesh-системе устройство при переходе из комнаты в комнату автоматически подключается к ближайшему модулю.","a":true,"e":"Все модули образуют единую сеть."},
    {"s":"Профиль Bluetooth HID используется для беспроводных клавиатур и мышей.","a":true,"e":"HID — Human Interface Device."},
    {"s":"Для работы Wi-Fi Direct обязательно нужен роутер.","a":false,"e":"Wi-Fi Direct соединяет два устройства напрямую, без роутера."},
@@ -943,16 +943,16 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 10"><script type="application/json">
-  [{"q":"На каком семействе стандартов IEEE основан Wi-Fi?","o":["802.11","802.3","802.15.4","1394"],"a":0,"e":"802.3 — simli Ethernet; 802.15.4 — Zigbee kabi kam quvvatli tarmoqlar asosi."},
-   {"q":"Какой диапазон Wi-Fi обычно лучше всего проходит через стены и достаёт дальше всего?","o":["2,4 GHz","5 GHz","6 GHz","Все одинаковы"],"a":0,"e":"Низкая частота затухает меньше."},
+  [{"q":"На каком семействе стандартов IEEE основан Wi-Fi?","o":["802.11","802.3","802.15.4","1394"],"a":0,"e":"802.3 — проводной Ethernet; 802.15.4 — основа сетей с низким энергопотреблением, например Zigbee."},
+   {"q":"Какой диапазон Wi-Fi обычно лучше всего проходит через стены и достаёт дальше всего?","o":["2,4 ГГц","5 GHz","6 GHz","Все одинаковы"],"a":0,"e":"Низкая частота затухает меньше."},
    {"q":"Какая классическая тройка непересекающихся каналов в диапазоне 2,4 ГГц?","o":["1, 6, 11","1, 2, 3","4, 8, 12","2, 7, 9"],"a":0,"e":"Между каналами должна быть разница не менее 5."},
-   {"q":"На каком расстоянии обычно работает NFC?","o":["Несколько сантиметров","10 metr","100 metr","1 kilometr"],"a":0,"e":"Поэтому он удобен и безопасен для оплаты."},
+   {"q":"На каком расстоянии обычно работает NFC?","o":["Несколько сантиметров","10 метров","100 метров","1 kilometr"],"a":0,"e":"Поэтому он удобен и безопасен для оплаты."},
    {"q":"По какому профилю в Bluetooth-наушники передаётся стереомузыка высокого качества?","o":["A2DP","HID","HFP","AVRCP"],"a":0,"e":"HFP — голосовая связь, AVRCP — управление, HID — устройства ввода."},
-   {"q":"Какой выбор лучше всего подходит для защиты Wi-Fi сети?","o":["WPA3 (или WPA2/WPA3) и надёжный пароль","WEP","Открытая сеть, но со скрытым SSID","WPS PIN"],"a":0,"e":"WEP va WPS PIN zaif; yashirin SSID himoya emas."},
+   {"q":"Какой выбор лучше всего подходит для защиты Wi-Fi сети?","o":["WPA3 (или WPA2/WPA3) и надёжный пароль","WEP","Открытая сеть, но со скрытым SSID","WPS PIN"],"a":0,"e":"WEP и WPS PIN слабые; скрытый SSID — не защита."},
    {"q":"Какой уровень сигнала лучше всего для Wi-Fi?","o":["−45 dBm","−70 dBm","−85 dBm","−95 dBm"],"a":0,"e":"Ближе к нулю — сильнее."},
    {"q":"Какая технология соединяет два устройства напрямую по Wi-Fi без роутера?","o":["Wi-Fi Direct","Mesh","WPS","NFC"],"a":0,"e":"Например, печать с телефона прямо на принтер."},
-   {"q":"Какое главное новшество характерно для поколения Wi-Fi 6?","o":["OFDMA — деление канала между многими пользователями одновременно","Faqat 2,4 GHz","Simli ulanish","Infraqizil nur"],"a":0,"e":"Повышает эффективность в людной среде."},
-   {"q":"К какой сети рекомендуется подключать устройства умного дома?","o":["К отдельной гостевой/IoT-сети","К основной сети, со стандартным паролем","Ochiq Wi-Fi’ga","К сети, защищённой только WEP"],"a":0,"e":"Взломанное IoT-устройство не должно добраться до основных компьютеров."}]
+   {"q":"Какое главное новшество характерно для поколения Wi-Fi 6?","o":["OFDMA — деление канала между многими пользователями одновременно","Только 2,4 ГГц","Проводное подключение","Infraqizil nur"],"a":0,"e":"Повышает эффективность в людной среде."},
+   {"q":"К какой сети рекомендуется подключать устройства умного дома?","o":["К отдельной гостевой/IoT-сети","К основной сети, со стандартным паролем","К открытому Wi-Fi","К сети, защищённой только WEP"],"a":0,"e":"Взломанное IoT-устройство не должно добраться до основных компьютеров."}]
   </script></div>
 </section>
 
@@ -1325,7 +1325,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

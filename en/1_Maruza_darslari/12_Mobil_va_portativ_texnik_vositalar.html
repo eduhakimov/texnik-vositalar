@@ -659,7 +659,7 @@ code{color:var(--accent)}
    {"t":"NPU","d":"Neural Processing Unit — a special block that efficiently performs artificial intelligence tasks (face recognition, photo processing, voice recognition)."},
    {"t":"LPDDR","d":"Low Power DDR — a low-power type of RAM for mobile devices."},
    {"t":"UFS / eMMC","d":"Storage (flash) standards in smartphones and tablets. UFS is faster; eMMC is found in cheaper devices."},
-   {"t":"mAh and Wh","d":"mAh — zaryad miqdori (milliamper-soat), Wh — energiya (vatt-soat). Wh = mAh × kuchlanish (V) / 1000. Turli kuchlanishli qurilmalarni faqat Wh bo‘yicha to‘g‘ri solishtirish mumkin."},
+   {"t":"mAh and Wh","d":"mAh is the amount of charge (milliamp-hours), Wh is energy (watt-hours). Wh = mAh × voltage (V) / 1000. Devices with different voltages can be compared correctly only by Wh."},
    {"t":"Li-ion / Li-polymer battery","d":"The rechargeable batteries of modern portable devices. Their capacity slowly decreases with time and charge cycles."},
    {"t":"USB Power Delivery (USB PD)","d":"The fast-charging standard over USB-C: the device and the charger negotiate voltage and power with each other."},
    {"t":"NFC","d":"Near Field Communication — wireless communication over a few centimeters: contactless payment, quick device pairing, electronic keys."},
@@ -737,14 +737,14 @@ code{color:var(--accent)}
       sm:{n:'Smartphone',scr:6.7,kg:0.2,wh:19,ram:8,sto:256,cpu:3},
       pl:{n:'Planshet',scr:11,kg:0.5,wh:30,ram:8,sto:128,cpu:3},
       nb:{n:'Ultrabuk',scr:14,kg:1.3,wh:55,ram:16,sto:512,cpu:4},
-      wk:{n:'Kuchli noutbuk',scr:16,kg:2.3,wh:80,ram:32,sto:1024,cpu:5},
-      sw:{n:'Aqlli soat',scr:1.8,kg:0.04,wh:1.2,ram:2,sto:32,cpu:1}
+      wk:{n:'Powerful laptop',scr:16,kg:2.3,wh:80,ram:32,sto:1024,cpu:5},
+      sw:{n:'Smartwatch',scr:1.8,kg:0.04,wh:1.2,ram:2,sto:32,cpu:1}
     };
-    var F=[['scr','Ekran, dyuym',1.5,17,0.1],['kg','Og‘irlik, kg',0.03,3,0.01],['wh','Batareya, Wh',1,100,1],['ram','RAM, GB',1,64,1],['sto','Storage, GB',16,2048,16],['cpu','Unumdorlik sinfi (1–5)',1,5,1]];
+    var F=[['scr','Screen, inches',1.5,17,0.1],['kg','Weight, kg',0.03,3,0.01],['wh','Battery, Wh',1,100,1],['ram','RAM, GB',1,64,1],['sto','Storage, GB',16,2048,16],['cpu','Performance class (1–5)',1,5,1]];
     var W={kur:{port:5,bat:5,scr:1,perf:1,sto:1},tal:{port:3,bat:3,scr:3,perf:2,sto:2},mon:{port:1,bat:2,scr:4,perf:5,sto:5},uqt:{port:2,bat:3,scr:4,perf:3,sto:2}};
     var st=[JSON.parse(JSON.stringify(P.sm)),JSON.parse(JSON.stringify(P.nb))], pre=['sm','nb'];
     function build(d){
-      var box=w.querySelector('.m12-dev[data-d="'+d+'"]'), h='<b>'+(d?'B':'A')+'-qurilma</b><select class="m12-ps">';
+      var box=w.querySelector('.m12-dev[data-d="'+d+'"]'), h='<b>'+(d?'B':'A')+'— device</b><select class="m12-ps">';
       Object.keys(P).forEach(function(k){ h+='<option value="'+k+'"'+(k===pre[d]?' selected':'')+'>'+P[k].n+'</option>'; });
       h+='</select>';
       F.forEach(function(f){ h+='<label><span>'+f[1]+'</span><b class="v" data-v="'+f[0]+'"></b></label><input type="range" data-f="'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" aria-label="'+f[1]+'">'; });
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       w.querySelector('.m12-bars').innerHTML='<div class="m12-row"><span></span><b style="color:#A78BFA">A: '+st[0].n+'</b><b style="color:#FB923C">B: '+st[1].n+'</b></div>'+h;
       var pa=Math.round(ta/tw*100), pb=Math.round(tb/tw*100), r=w.querySelector('.m12-res');
       var win=pa===pb?'Both are equal — an extra criterion (price, ecosystem, warranty) decides.':(pa>pb?'<b>A</b> ('+st[0].n+') is better suited to this task.':'<b>B</b> ('+st[1].n+') is better suited to this task.');
-      r.innerHTML=':ik-kubok: Vaznli baho: A — <b>'+pa+'</b>, B — <b>'+pb+'</b> (100 dan). '+win+'<br><small style="color:var(--muted)">The criteria weights (×) change with the profile: compactness and battery matter for a courier, performance and storage for an editor.</small>';
+      r.innerHTML=':ik-kubok: Vaznli baho: A — <b>'+pa+'</b>, B — <b>'+pb+'</b> (out of 100). '+win+'<br><small style="color:var(--muted)">The criteria weights (×) change with the profile: compactness and battery matter for a courier, performance and storage for an editor.</small>';
     }
     build(0); build(1);
     w.querySelector('.m12-pr').addEventListener('change',upd);
@@ -787,9 +787,9 @@ code{color:var(--accent)}
 
   <div class="w-tf" data-title="Quick check: Topic 12.1"><script type="application/json">
   [{"s":"The e-ink screen of an e-book reader usually lasts for weeks because it uses almost no energy when the image does not change.","a":true,"e":"E-ink draws power only when the page changes."},
-   {"s":"An IP68 rating means the device can be used in water at any depth and for any length of time.","a":false,"e":"Suvga chidamlilik sharoitlari (chuqurlik, vaqt) ishlab chiqaruvchi tomonidan belgilanadi; bu cheksiz kafolat emas."},
+   {"s":"An IP68 rating means the device can be used in water at any depth and for any length of time.","a":false,"e":"The conditions of water resistance (depth, time) are set by the manufacturer; it is not an unlimited guarantee."},
    {"s":"A convertible (2-in-1) combines the capabilities of a laptop and a tablet.","a":true,"e":"The touchscreen rotates or detaches."},
-   {"s":"A smartwatch usually performs all its functions fully without a smartphone.","a":false,"e":"Ko‘p modellar sozlash, bildirishnoma va ma’lumotlarni sinxronlash uchun smartfonga bog‘liq; ba’zilarida alohida SIM/eSIM bor, lekin bu hamma uchun emas."}]
+   {"s":"A smartwatch usually performs all its functions fully without a smartphone.","a":false,"e":"Many models depend on a smartphone for setup, notifications and data sync; some have their own SIM/eSIM, but not all."}]
   </script></div>
 </section>
 
@@ -903,15 +903,15 @@ code{color:var(--accent)}
       act=Math.min(act,24); e+=(24-act)*d.idle;
       var days=e>0?real/e:0;
       var avgW=act>0?(e-(24-act)*d.idle)/act:0, onH=avgW>0?real/avgW:0;
-      var msg='<p>:ik-tez: Nominal energiya: <b>'+f1(wh)+' Wh</b>'+(hl<1?', holati '+Math.round(hl*100)+'%, so the real value ≈ <b>'+f1(real)+' Wh</b>':'')+'.</p>';
-      msg+='<p>:ik-vaqt: Tanlangan aralash rejimda ekran yoniq holatda taxminan <b>'+f1(onH)+' hours</b> (average draw ≈ '+f1(avgW)+' W).</p>';
-      msg+='<p>:ik-kalendar: Kunlik sarf ≈ '+f1(e)+' Wh → one charge lasts about <b>'+f1(days)+' days</b>. '+(days<1?'<span style="color:var(--bad)">It won\'t last until the end of the day — you need a power bank or a power-saving mode.</span>':'')+'</p>';
-      if(hl<0.8) msg+='<p>:ik-ogoh: Sig‘im 80% dan past — ko‘p ishlab chiqaruvchilar bunday holatda batareyani almashtirishni tavsiya qiladi.</p>';
+      var msg='<p>:ik-tez: Rated energy: <b>'+f1(wh)+' Wh</b>'+(hl<1?', status '+Math.round(hl*100)+'%, so the real value ≈ <b>'+f1(real)+' Wh</b>':'')+'.</p>';
+      msg+='<p>:ik-vaqt: In the selected mixed mode, with the screen on, about <b>'+f1(onH)+' hours</b> (average draw ≈ '+f1(avgW)+' W).</p>';
+      msg+='<p>:ik-kalendar: Daily consumption ≈ '+f1(e)+' Wh → one charge lasts about <b>'+f1(days)+' days</b>. '+(days<1?'<span style="color:var(--bad)">It won\'t last until the end of the day — you need a power bank or a power-saving mode.</span>':'')+'</p>';
+      if(hl<0.8) msg+='<p>:ik-ogoh: Capacity is below 80% — many manufacturers recommend replacing the battery in this case.</p>';
       q('.m12-box').innerHTML=msg;
       var pb=+q('.m12-pb').value, ef=+q('.m12-ef').value/100; q('.m12-pbv').textContent=pb; q('.m12-efv').textContent=Math.round(ef*100);
       var pwh=pb*3.7/1000, out=pwh*ef, n=real>0?out/real:0;
       var air=pwh<=100?':ik-ok: '+f1(pwh)+' Wh — under common airline rules, a power bank up to 100 Wh may be carried in carry-on baggage (carry-on only, not checked baggage).':':ik-ogoh: '+f1(pwh)+' Wh — above 100 Wh. Many airlines require permission for 100–160 Wh, and anything above 160 Wh is prohibited. Ask the airline for the exact rule.';
-      q('.m12-pbo').innerHTML='<p>:ik-quti: Power bank ichidagi energiya ≈ <b>'+f1(pwh)+' Wh</b>, what reaches the device ≈ <b>'+f1(out)+' Wh</b>. This will fully charge the selected device about <b>'+f1(n)+' times</b>.</p><p>'+air+'</p>';
+      q('.m12-pbo').innerHTML='<p>:ik-quti: Energy inside the power bank ≈ <b>'+f1(pwh)+' Wh</b>, what reaches the device ≈ <b>'+f1(out)+' Wh</b>. This will fully charge the selected device about <b>'+f1(n)+' times</b> fully.</p><p>'+air+'</p>';
     }
     q('.m12-dv').addEventListener('change',preset);
     [].forEach.call(w.querySelectorAll('input,select.m12-k'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
@@ -985,8 +985,8 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-quiz" data-title="Which device fits?"><script type="application/json">
-  [{"q":"Which device suits an agronomist who works with maps in the field (dust, sun)?","o":["A rugged tablet (with an IP rating) with GNSS","A powerful gaming laptop","Elektron kitob","Stol kompyuteri"],"a":0,"e":"You need a large screen, dust and water protection and location detection."},
-   {"q":"Which extra accessory is the most useful for a mobile journalist shooting a report?","o":["A wearable or wireless microphone","Ikkinchi SIM-karta","Rangli g‘ilof","A screen protector film"],"a":0,"e":"Ovoz sifati reportajda hal qiluvchi; ichki mikrofon atrof shovqinini ham yozadi."},
+  [{"q":"Which device suits an agronomist who works with maps in the field (dust, sun)?","o":["A rugged tablet (with an IP rating) with GNSS","A powerful gaming laptop","E-book reader","Desktop computer"],"a":0,"e":"You need a large screen, dust and water protection and location detection."},
+   {"q":"Which extra accessory is the most useful for a mobile journalist shooting a report?","o":["A wearable or wireless microphone","A second SIM card","Colored case","A screen protector film"],"a":0,"e":"Sound quality is decisive in a report; the built-in microphone also records surrounding noise."},
    {"q":"Which system lets a company remotely lock employees' smartphones and wipe data?","o":["MDM","NFC","OTG","GNSS"],"a":0,"e":"Mobile Device Management."}]
   </script></div>
 </section>
@@ -1030,15 +1030,15 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 12"><script type="application/json">
-  [{"q":"SoC nima?","o":["A single chip that holds the processor, graphics, AI block and other systems","Batareya turi","Ekran matritsasi","Mobile operator standard"],"a":0,"e":"System on a Chip — a system on a single die."},
+  [{"q":"What is an SoC?","o":["A single chip that holds the processor, graphics, AI block and other systems","Battery type","Screen panel","Mobile operator standard"],"a":0,"e":"System on a Chip — a system on a single die."},
    {"q":"Which unit is used to correctly compare the energy of batteries with different voltages?","o":["Wh (vatt-soat)","mAh","V","Gs"],"a":0,"e":"mAh is only the amount of charge, while Wh is energy."},
    {"q":"Roughly how much energy does a 4000 mAh, 3.8 V battery hold?","o":["15,2 Wh","4000 Wh","1,05 Wh","38 Wh"],"a":0,"e":"4000 × 3,8 / 1000 = 15,2 Wh."},
-   {"q":"If a device with a 20 Wh battery draws 2 W on average, roughly how many hours will it run?","o":["10 soat","40 soat","2 soat","22 soat"],"a":0,"e":"20 / 2 = 10 soat."},
+   {"q":"If a device with a 20 Wh battery draws 2 W on average, roughly how many hours will it run?","o":["10 soat","40 soat","2 hours","22 soat"],"a":0,"e":"20 / 2 = 10 soat."},
    {"q":"Which type of RAM uses little power in mobile devices?","o":["LPDDR","HDD","UFS","SD karta"],"a":0,"e":"Low Power DDR. UFS is storage."},
    {"q":"Which technology provides contactless payment over a few centimeters?","o":["NFC","5G","Wi-Fi","GNSS"],"a":0,"e":"Near Field Communication."},
    {"q":"Which standard lets a device and charger negotiate voltage and power over USB-C?","o":["USB Power Delivery","Bluetooth LE","Miracast","eSIM"],"a":0,"e":"USB PD."},
-   {"q":"What is a company's system for centralized management of mobile devices called?","o":["MDM","BYOD","OTG","ISP"],"a":0,"e":"BYOD — xodimning o‘z qurilmasini ishda ishlatishi; MDM esa boshqaruv tizimi."},
-   {"q":"Which criteria carry the greatest weight when choosing a device for a courier?","o":["Compactness and battery life","Performance and storage","Screen diagonal and graphics","Klaviatura sifati"],"a":0,"e":"They work outdoors, on the move, all day."},
+   {"q":"What is a company's system for centralized management of mobile devices called?","o":["MDM","BYOD","OTG","ISP"],"a":0,"e":"BYOD means an employee uses their own device for work; MDM is the management system."},
+   {"q":"Which criteria carry the greatest weight when choosing a device for a courier?","o":["Compactness and battery life","Performance and storage","Screen diagonal and graphics","Keyboard quality"],"a":0,"e":"They work outdoors, on the move, all day."},
    {"q":"Which factor harms a Li-ion battery the most?","o":["High temperature and long periods of full discharge","Leaving Wi-Fi on","Dark mode","Bluetooth naushnik"],"a":0,"e":"Heat and deep discharge cause capacity to fall quickly."}]
   </script></div>
 </section>
@@ -1413,7 +1413,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

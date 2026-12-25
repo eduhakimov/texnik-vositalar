@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ztv", "title": "数字图像和视频处理工具", "lead": "你的手机摄像头有“4K 60”模式，可Instagram照样会压缩视频；设计师说“请发CMYK的”，而打印机打出的颜色比屏幕上暗淡。本课你将学习数字图像和视频的“DNA”——像素、颜色模型、分辨率、fps、码率、编解码器和容器，自己动手调色，在浏览器中试验真实的JPEG压缩，并计算录视频需要的存储卡容量。", "duration": "2 个学时（80 分钟）", "goals": ["解释位图和矢量图、像素、分辨率、PPI/DPI、色深等概念", "说明RGB和CMYK颜色模型的区别，并把颜色从一种模型转换到另一种", "根据任务选择图像格式（JPEG、PNG、WebP、HEIC、RAW、SVG）和视频格式（MP4、MKV、MOV、WebM；H.264、H.265、AV1）", "根据分辨率、fps和比特率计算视频大小、存储卡容量和所需的写入速度", "选择用于创建、编辑、存储和展示图像与视频的技术工具", "找出影响数字内容质量的因素，并防止质量损失"], "plan": ["学习数字图像和视频的主要概念、格式和技术参数", "探讨用于创建、编辑、存储和演示图像与视频的技术设备", "分析影响数字内容质量的因素"], "file": "09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ztv", "title": "数字图像和视频处理工具", "lead": "你的手机摄像头有“4K 60”模式，可Instagram照样会压缩视频；设计师说“请发CMYK的”，而打印机打出的颜色比屏幕上暗淡。本课你将学习数字图像和视频的“DNA”——像素、颜色模型、分辨率、fps、码率、编解码器和容器，自己动手调色，在浏览器中试验真实的JPEG压缩，并计算录视频需要的存储卡容量。", "duration": "2课时（80分钟）", "goals": ["解释位图和矢量图、像素、分辨率、PPI/DPI、色深等概念", "说明RGB和CMYK颜色模型的区别，并把颜色从一种模型转换到另一种", "根据任务选择图像格式（JPEG、PNG、WebP、HEIC、RAW、SVG）和视频格式（MP4、MKV、MOV、WebM；H.264、H.265、AV1）", "根据分辨率、fps和比特率计算视频大小、存储卡容量和所需的写入速度", "选择用于创建、编辑、存储和展示图像与视频的技术工具", "找出影响数字内容质量的因素，并防止质量损失"], "plan": ["学习数字图像和视频的主要概念、格式和技术参数", "探讨用于创建、编辑、存储和演示图像与视频的技术设备", "分析影响数字内容质量的因素"], "file": "09_Raqamli_tasvir_va_videoni_qayta_ishlash_vositalari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想一下这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Piksel (pixel)","d":"位图中最小的元素——一个彩色点。来自“picture element”这几个词。"},
+   {"t":"像素（pixel）","d":"位图中最小的元素——一个彩色点。来自“picture element”这几个词。"},
    {"t":"Ruxsat (resolution)","d":"图像中的像素数（宽 × 高），例如1920×1080。在打印中——每英寸的点数（DPI）。"},
-   {"t":"PPI / DPI","d":"PPI — ekran yoki rasm faylidagi bir dyuymdagi piksellar; DPI — printer bir dyuymga qo‘yadigan bo‘yoq nuqtalari."},
-   {"t":"色深（bit depth）","d":"Bitta piksel rangiga ajratilgan bitlar soni. 24 bit (har kanalga 8 bit) — 16,7 mln rang; 10 bit/kanal — HDR video."},
+   {"t":"PPI / DPI","d":"PPI——屏幕或图像文件中每英寸的像素数；DPI——打印机每英寸打出的墨点数。"},
+   {"t":"色深（bit depth）","d":"分配给一个像素颜色的位数。24位（每通道8位）——1670万种颜色；每通道10位——HDR视频。"},
    {"t":"RGB","d":"通过叠加红、绿、蓝光来形成颜色的加色模型。屏幕、相机、投影仪。"},
    {"t":"CMYK","d":"通过青（cyan）、品红（magenta）、黄（yellow）和黑（key）墨水做减法来形成颜色的减色模型。印刷。"},
    {"t":"Bitreyt (bitrate)","d":"每秒视频或音频所占的数据量：Mbit/s、kbit/s。决定质量和大小。"},
-   {"t":"Kodek (codec)","d":"Videoni siquvchi/ochuvchi algoritm: H.264 (AVC), H.265 (HEVC), VP9, AV1."},
+   {"t":"编解码器（codec）","d":"视频压缩/解压算法：H.264（AVC）、H.265（HEVC）、VP9、AV1。"},
    {"t":"Konteyner","d":"把视频、音频、字幕流和元数据保存在同一个文件中的格式：MP4、MKV、MOV、WebM。"},
    {"t":"Artefakt","d":"压缩或处理后出现的失真：“小方块”（blocking）、色阶断层（banding）、边缘的“噪点”。"}
   ]
@@ -734,7 +734,7 @@ code{color:var(--accent)}
     function show(){
       var c=rgb2cmyk(v.r,v.g,v.b), h=hex([v.r,v.g,v.b]);
       w.querySelector('.m09-me').style.background=h;
-      w.querySelector('.m09-o').textContent='RGB  = ('+v.r+', '+v.g+', '+v.b+')\nHEX  = '+h+'\nCMYK ≈ ('+c.join('%, ')+'%)\nYorqinlik (Y) ≈ '+Math.round(0.299*v.r+0.587*v.g+0.114*v.b)+' / 255';
+      w.querySelector('.m09-o').textContent='RGB  = ('+v.r+', '+v.g+', '+v.b+')\nHEX  = '+h+'\nCMYK ≈ ('+c.join('%, ')+'%)\n亮度（Y）≈ '+Math.round(0.299*v.r+0.587*v.g+0.114*v.b)+' / 255';
       w.querySelector('.m09-cr').setAttribute('fill','rgb('+v.r+',0,0)');w.querySelector('.m09-cg').setAttribute('fill','rgb(0,'+v.g+',0)');w.querySelector('.m09-cb').setAttribute('fill','rgb(0,0,'+v.b+')');
     }
     function newT(){var P=[[255,140,0],[0,128,128],[255,215,0],[128,0,128],[70,130,180],[220,20,60],[46,139,87],[255,105,180],[139,69,19],[0,191,255]];tgt=P[Math.floor(Math.random()*P.length)];w.querySelector('.m09-tg').style.background=hex(tgt);w.querySelector('.m09-res').textContent='';}
@@ -742,8 +742,8 @@ code{color:var(--accent)}
     w.querySelector('.m09-new').addEventListener('click',newT);
     w.querySelector('.m09-chk').addEventListener('click',function(){
       var d=Math.sqrt(Math.pow(v.r-tgt[0],2)+Math.pow(v.g-tgt[1],2)+Math.pow(v.b-tgt[2],2)), r=w.querySelector('.m09-res');
-      if(d<40) r.innerHTML=':ik-ok: Topdingiz! Farq ≈ '+Math.round(d)+'. Nishon: RGB('+tgt.join(', ')+') = CMYK('+rgb2cmyk(tgt[0],tgt[1],tgt[2]).join('%, ')+'%)';
-      else{var hint=['R','G','B'].map(function(n,i){var x=[v.r,v.g,v.b][i]-tgt[i];return Math.abs(x)<25?n+' ✓':(x>0?n+' ↓':n+' ↑');}).join('  ');r.innerHTML=':ik-ogoh: Hali uzoq (farq ≈ '+Math.round(d)+', kerak &lt; 40). Maslahat: '+hint;}
+      if(d<40) r.innerHTML=':ik-ok: 猜对了！差值 ≈ '+Math.round(d)+'. Nishon: RGB('+tgt.join(', ')+') = CMYK('+rgb2cmyk(tgt[0],tgt[1],tgt[2]).join('%, ')+'%)';
+      else{var hint=['R','G','B'].map(function(n,i){var x=[v.r,v.g,v.b][i]-tgt[i];return Math.abs(x)<25?n+' ✓':(x>0?n+' ↓':n+' ↑');}).join('  ');r.innerHTML=':ik-ogoh: 还差得远（差值 ≈ '+Math.round(d)+'，需要 &lt; 40）。建议： '+hint;}
     });
     newT(); build();
   })();
@@ -862,8 +862,8 @@ code{color:var(--accent)}
       var r=g('.m09-r').split('x'), fps=+g('.m09-fps'), cd=+g('.m09-cd'), bpp=+g('.m09-q')*cd, t=Math.max(1,+g('.m09-t')||1)*60, sd=+g('.m09-sd'), up=Math.max(1,+g('.m09-up')||1);
       var br=r[0]*r[1]*fps*bpp, Mbps=br/1e6, MBs=br/8/1e6, size=br*t/8, GB=size/1e9, cardMin=sd*1e9*0.93/(br/8)/60, upMin=br*t/(up*1e6)/60;
       var cls=MBs<=6?'V6':MBs<=10?'V10':MBs<=30?'V30':MBs<=60?'V60':'V90';
-      w.querySelector('.m09-k').innerHTML='<div class="m09-c">Bitreyt<b>'+Mbps.toFixed(1)+' Mbit/s</b></div><div class="m09-c">写入速度<b>'+MBs.toFixed(2)+' MB/s</b></div><div class="m09-c">文件大小<b>'+(GB<1?(size/1e6).toFixed(0)+' MB':GB.toFixed(2)+' GB')+'</b></div><div class="m09-c">Kartaga sig‘adi<b>≈ '+(cardMin>=120?(cardMin/60).toFixed(1)+' soat':Math.round(cardMin)+' daq')+'</b></div><div class="m09-c">存储卡等级（至少）<b>'+cls+'</b></div><div class="m09-c">Yuklash vaqti<b>≈ '+(upMin>=60?(upMin/60).toFixed(1)+' soat':Math.max(1,Math.round(upMin))+' daq')+'</b></div>';
-      w.querySelector('.m09-n').innerHTML=':ik-info: Hisob: '+r[0]+' × '+r[1]+' × '+fps+' × '+bpp.toFixed(3)+' bpp ≈ '+Mbps.toFixed(1)+' Mbit/s. Kartaning ≈ 7% i fayl tizimiga ketadi deb olindi. Karta sinfi — zaxirasiz minimal; amalda bir pog‘ona yuqorisini oling. Natijalar <b>taxminiy</b>: haqiqiy bitreyt sahna murakkabligi va kamera sozlamalariga bog‘liq.';
+      w.querySelector('.m09-k').innerHTML='<div class="m09-c">Bitreyt<b>'+Mbps.toFixed(1)+' Mbit/s</b></div><div class="m09-c">写入速度<b>'+MBs.toFixed(2)+' MB/s</b></div><div class="m09-c">文件大小<b>'+(GB<1?(size/1e6).toFixed(0)+' MB':GB.toFixed(2)+' GB')+'</b></div><div class="m09-c">存储卡可容纳<b>≈ '+(cardMin>=120?(cardMin/60).toFixed(1)+' soat':Math.round(cardMin)+' daq')+'</b></div><div class="m09-c">存储卡等级（至少）<b>'+cls+'</b></div><div class="m09-c">上传时间<b>≈ '+(upMin>=60?(upMin/60).toFixed(1)+' soat':Math.max(1,Math.round(upMin))+' daq')+'</b></div>';
+      w.querySelector('.m09-n').innerHTML=':ik-info: Hisob: '+r[0]+' × '+r[1]+' × '+fps+' × '+bpp.toFixed(3)+' bpp ≈ '+Mbps.toFixed(1)+' Mbit/s。假定存储卡约7%被文件系统占用。存储卡等级是不留余量的最低要求；实际使用应选高一档。结果为<b>估算值</b>：实际码率取决于场景复杂度和相机设置。';
     }
     w.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
     calc();
@@ -963,7 +963,7 @@ code{color:var(--accent)}
       try{png=A.toDataURL('image/png');jpg=A.toDataURL('image/jpeg',q);}catch(e){}
       if(jpg){img.src=jpg;}
       var colors=Math.pow(Math.pow(2,bits),3);
-      out.textContent='Samarali ruxsat: '+Math.ceil(320/p)+' × '+Math.ceil(200/p)+' piksel\nRanglar soni: (2^'+bits+')³ = '+colors.toLocaleString('ru-RU')+'\nXom (24 bit) hajm: '+(raw/1024).toFixed(1)+' KB\n'+(png?'PNG (yo‘qotishsiz): '+kb(png)+' KB\nJPEG '+Math.round(q*100)+'%: '+kb(jpg)+' KB  → '+(raw/((jpg.length-jpg.indexOf(',')-1)*3/4)).toFixed(0)+' marta kichik':'浏览器没有应用压缩。');
+      out.textContent='Samarali ruxsat: '+Math.ceil(320/p)+' × '+Math.ceil(200/p)+' 像素\n颜色数量：(2^'+bits+')³ = '+colors.toLocaleString('ru-RU')+'\nXom (24 bit) hajm: '+(raw/1024).toFixed(1)+' KB\n'+(png?'PNG（无损）： '+kb(png)+' KB\nJPEG '+Math.round(q*100)+'%: '+kb(jpg)+' KB  → '+(raw/((jpg.length-jpg.indexOf(',')-1)*3/4)).toFixed(0)+' 倍（更小）':'浏览器没有应用压缩。');
     }
     [P,B,Q].forEach(function(e){e.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,40);});});
     run();
@@ -973,9 +973,9 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="预测：质量难题"><script type="application/json">
   [{"t":"压缩两次","task":"<p>一位学生剪辑后导出了1080p视频，随后为了“缩小”又在另一个程序中重新导出，最后上传到Instagram。</p>","predict":{"q":"关于质量，哪种说法正确？","o":["每次导出质量都会提高","每次有损编码都会累积伪影——结果最差","质量不变，只有大小变化","Instagram会恢复原始质量"],"a":1},"result":"压缩了三次的视频变得“模糊”，还有小方块。","why":"平台也会重新编码。应该从剪辑软件只导出一次，参数接近平台的建议。"},
-   {"t":"4K telefonda","task":"<p>你在6英寸手机屏幕上并排观看一段4K视频和一段1080p视频。</p>","predict":{"q":"差别有多明显？","o":["非常大——始终如此","往往几乎看不出来：屏幕小，比特率和光线影响更大","4K umuman ko‘rinmaydi","1080p yaxshiroq"],"a":1},"result":"大多数观众没有察觉差别，但4K文件要大好几倍。","why":"分辨率的优势体现在大屏幕、裁剪（crop）和剪辑中。"},
-   {"t":"JPEG格式的标志","task":"<p>设计师把白底红色标志存成JPEG 70%，放到了网站上。</p>","predict":{"q":"Nima ko‘rinadi?","o":["边缘完美清晰","字母周围有“噪点”（伪影），没有透明背景","颜色变成黑白","文件比PNG更大且更清晰"],"a":1},"result":"边缘有污点，背景去不掉。","why":"JPEG不适合锐利的边界和纯色。标志应该用SVG或PNG。"},
-   {"t":"Qorong‘i xona","task":"<p>晚上在昏暗的灯光下用智能手机录制视频，相机处于自动模式。</p>","predict":{"q":"相机会怎么做，结果如何？","o":["提高ISO——出现“颗粒”和模糊的细节","什么都不改变","自动把分辨率提高到8K","把比特率降到零"],"a":0},"result":"视频有噪点，压缩之后细节“漂浮”了。","why":"噪点很难压缩——比特率都花在噪点上了。最便宜的办法是增加光线。"}]
+   {"t":"4K telefonda","task":"<p>你在6英寸手机屏幕上并排观看一段4K视频和一段1080p视频。</p>","predict":{"q":"差别有多明显？","o":["非常大——始终如此","往往几乎看不出来：屏幕小，比特率和光线影响更大","4K完全看不到","1080p 更好"],"a":1},"result":"大多数观众没有察觉差别，但4K文件要大好几倍。","why":"分辨率的优势体现在大屏幕、裁剪（crop）和剪辑中。"},
+   {"t":"JPEG格式的标志","task":"<p>设计师把白底红色标志存成JPEG 70%，放到了网站上。</p>","predict":{"q":"能看到什么？","o":["边缘完美清晰","字母周围有“噪点”（伪影），没有透明背景","颜色变成黑白","文件比PNG更大且更清晰"],"a":1},"result":"边缘有污点，背景去不掉。","why":"JPEG不适合锐利的边界和纯色。标志应该用SVG或PNG。"},
+   {"t":"昏暗房间","task":"<p>晚上在昏暗的灯光下用智能手机录制视频，相机处于自动模式。</p>","predict":{"q":"相机会怎么做，结果如何？","o":["提高ISO——出现“颗粒”和模糊的细节","什么都不改变","自动把分辨率提高到8K","把比特率降到零"],"a":0},"result":"视频有噪点，压缩之后细节“漂浮”了。","why":"噪点很难压缩——比特率都花在噪点上了。最便宜的办法是增加光线。"}]
   </script></div>
 </section>
 
@@ -1010,23 +1010,23 @@ code{color:var(--accent)}
    {"s":"CMYK中的字母K代表“蓝色”（blue）。","a":false,"e":"K是key，即黑色（主版）墨水。"},
    {"s":"对于标志和截图，PNG是比JPEG更好的选择。","a":true,"e":"无损，并保留锐利边缘和透明度。"},
    {"s":"从1080p升到4K，像素数增加一倍。","a":false,"e":"宽和高都翻倍——像素变为4倍。"},
-   {"s":"H.265 odatda xuddi shu sifatni H.264 dan kichikroq bitreytda beradi.","a":true,"e":"但编码更复杂，旧设备可能不支持。"}]
+   {"s":"H.265通常能以比H.264更低的码率提供相同的画质。","a":true,"e":"但编码更复杂，旧设备可能不支持。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 9 结业测试"><script type="application/json">
-  [{"q":"位图中最小的元素叫什么？","o":["Piksel","Vektor","Kadr","编解码器"],"a":0,"e":"Picture element——像素。"},
+  [{"q":"位图中最小的元素叫什么？","o":["像素","Vektor","页框","编解码器"],"a":0,"e":"Picture element——像素。"},
    {"q":"哪种格式适合让标志在任何尺寸下都保持清晰？","o":["SVG","JPEG","GIF","BMP"],"a":0,"e":"SVG——矢量格式。"},
    {"q":"每通道8 bit的RGB图像可以有多少种颜色？","o":["≈ 16,7 mln","256","65 536","≈ 1,07 mlrd"],"a":0,"e":"256³ = 16 777 216."},
    {"q":"印刷（印刷业）的主要颜色模型是哪个？","o":["CMYK","RGB","HSV","YUV"],"a":0,"e":"墨水减去光线——减色模型。"},
-   {"q":"宽3000像素的图像按300 PPI打印，宽度是多少英寸？","o":["10 dyuym","3 dyuym","30 dyuym","100 dyuym"],"a":0,"e":"3000 / 300 = 10 dyuym ≈ 25,4 sm."},
-   {"q":"MP4 nima?","o":["Konteyner formati","Video kodek","Rang modeli","存储卡等级"],"a":0,"e":"Ichida H.264/H.265/AV1 va AAC oqimlari bo‘ladi."},
+   {"q":"宽3000像素的图像按300 PPI打印，宽度是多少英寸？","o":["10 英寸","3 英寸","30 英寸","100 英寸"],"a":0,"e":"3000 / 300 = 10 dyuym ≈ 25,4 sm."},
+   {"q":"MP4是什么？","o":["封装格式","视频编解码器","色彩模型","存储卡等级"],"a":0,"e":"里面包含H.264/H.265/AV1和AAC数据流。"},
    {"q":"比特率为10 Mbit/s的8分钟视频大约占多大空间？","o":["≈ 600 MB","≈ 80 MB","≈ 6 GB","≈ 10 MB"],"a":0,"e":"10 × 480 s / 8 = 600 MB."},
-   {"q":"视频编解码器中的I帧是什么？","o":["不依赖其他帧的完整帧","保存与前一帧差异的帧","Ovoz kadri","Subtitr kadri"],"a":0,"e":"P帧和B帧保存差异。"},
-   {"q":"天空渐变中出现色阶断层（banding）的主要原因是什么？","o":["色深不足或压缩过强","Yuqori fps","Katta sensor","Vektor format"],"a":0,"e":"电平少——平滑的过渡断成了色阶。"},
-   {"q":"存储卡上的V30标记表示什么？","o":["保证至少30 MB/s的写入速度","30 GB sig‘im","30 fps cheklovi","30年的使用寿命"],"a":0,"e":"视频速度等级。"}]
+   {"q":"视频编解码器中的I帧是什么？","o":["不依赖其他帧的完整帧","保存与前一帧差异的帧","音频帧","Subtitr kadri"],"a":0,"e":"P帧和B帧保存差异。"},
+   {"q":"天空渐变中出现色阶断层（banding）的主要原因是什么？","o":["色深不足或压缩过强","Yuqori fps","大尺寸传感器","Vektor format"],"a":0,"e":"电平少——平滑的过渡断成了色阶。"},
+   {"q":"存储卡上的V30标记表示什么？","o":["保证至少30 MB/s的写入速度","30 GB容量","30 fps cheklovi","30年的使用寿命"],"a":0,"e":"视频速度等级。"}]
   </script></div>
 </section>
 
@@ -1055,7 +1055,7 @@ code{color:var(--accent)}
     <li>用你自己的手机，以2种不同模式（例如1080p30和4K30，或H.264和HEVC）各录制同一场景30秒，比较文件大小和画面效果。把结论发送到Discord上的课程帖子里。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["录制大学讲座并上传到LMS（90分钟的课程）。","婚礼和活动视频（6小时录制，4K）。","教师在线课程用的网络摄像头。","录制足球比赛（快速运动，50/60 fps）。","Instagram Reels uchun mahsulot sharhlari (9:16).","以慢动作（slow motion）录制科学实验。","电竞直播用的人脸摄像头。","博物馆展品的高质量数字化（照片 + 视频）。","面向社区（mahalla）新闻的移动报道。","用无人机拍摄城市全景视频。","公司视频采访（2台摄像机，室内）。","视频会议用的会议室摄像头。"]
+  ["录制大学讲座并上传到LMS（90分钟的课程）。","婚礼和活动视频（6小时录制，4K）。","教师在线课程用的网络摄像头。","录制足球比赛（快速运动，50/60 fps）。","用于Instagram Reels的产品测评（9:16）。","以慢动作（slow motion）录制科学实验。","电竞直播用的人脸摄像头。","博物馆展品的高质量数字化（照片 + 视频）。","面向社区（mahalla）新闻的移动报道。","用无人机拍摄城市全景视频。","公司视频采访（2台摄像机，室内）。","视频会议用的会议室摄像头。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1253,7 +1253,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1267,7 +1267,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1399,7 +1399,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

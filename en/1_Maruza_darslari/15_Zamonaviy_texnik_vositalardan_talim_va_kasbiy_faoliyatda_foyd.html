@@ -660,10 +660,10 @@ code{color:var(--accent)}
    {"t":"Blended learning","d":"A planned combination of traditional classroom teaching and online learning."},
    {"t":"Flipped classroom","d":"Students study the theory at home from a video or a text, and class time is spent on practice and discussion."},
    {"t":"SAMR modeli","d":"How deeply technology affects learning: Substitution, Augmentation, Modification, Redefinition."},
-   {"t":"Talablar tahlili","d":"Finding out what the task requires: users, room, content type, constraints, budget — the first step of any selection."},
+   {"t":"Requirements analysis","d":"Finding out what the task requires: users, room, content type, constraints, budget — the first step of any selection."},
    {"t":"Weighted decision matrix","d":"A method of comparing alternatives: score each one against the criteria, multiply by the importance weight of each criterion, and compare the total scores."},
    {"t":"Total cost of ownership (TCO)","d":"Total Cost of Ownership — purchase price + installation + training + consumables + electricity + maintenance + disposal."},
-   {"t":"Moslik (compatibility)","d":"The ability of devices and software to work together in terms of interfaces, standards and OS."}
+   {"t":"Compatibility","d":"The ability of devices and software to work together in terms of interfaces, standards and OS."}
   ]
   </script></div>
 </section>
@@ -690,7 +690,7 @@ code{color:var(--accent)}
   <div class="callout note"><span class="ct">Important</span><p>Technology does not improve the quality of education by itself. Text slides read aloud from a projector are just a more expensive copy of what is written on the blackboard. The result comes from the combination of <b>a pedagogical goal + a suitable tool + a prepared user</b>.</p></div>
 
   <div class="w-match" data-title="Area and technical device"><script type="application/json">
-  [["Gibrid ma’ruza","PTZ camera, ceiling microphones, interactive panel"],["A district administration's meeting with its districts","Video selector and hall system"],["Buxgalteriya hujjatlari","MFP and electronic document management"],["Supermarket kassasi","POS terminal and barcode scanner"],["Telemeditsina","Video call and medical monitoring devices"],["Mobil reportaj","Smartphone, gimbal and wearable microphone"]]
+  [["Hybrid lecture","PTZ camera, ceiling microphones, interactive panel"],["A district administration's meeting with its districts","Video selector and hall system"],["Accounting documents","MFP and electronic document management"],["Supermarket kassasi","POS terminal and barcode scanner"],["Telemeditsina","Video call and medical monitoring devices"],["Mobil reportaj","Smartphone, gimbal and wearable microphone"]]
   </script></div>
 </section>
 
@@ -723,9 +723,9 @@ code{color:var(--accent)}
   <p>The bottom two steps (S, A) make old work more convenient; the top two steps (M, R) create activity that would be impossible without technology. Not every lesson has to reach level R — what matters is that the tool fits the goal.</p>
 
   <div class="w-quiz" data-title="Identify the SAMR level"><script type="application/json">
-  [{"q":"A teacher turned the paper lecture text into a Word file and sent it on Telegram. What is the SAMR level?","o":["Almashtirish (S)","Kengaytirish (A)","O‘zgartirish (M)","Qayta yaratish (R)"],"a":0,"e":"The task did not change; paper was simply replaced by a digital copy."},
-   {"q":"An online test immediately shows the student their mistake and an explanation of the correct answer. What is the SAMR level?","o":["Kengaytirish (A)","Almashtirish (S)","Qayta yaratish (R)","Hech qaysi"],"a":0,"e":"The task is the same (a test), but there is a functional improvement — instant feedback."},
-   {"q":"Students work on a project together with a partner group abroad over videoconference and defend the result in an online broadcast. What is the SAMR level?","o":["Qayta yaratish (R)","Almashtirish (S)","Kengaytirish (A)","O‘zgartirish (M)"],"a":0,"e":"A new activity that would be impossible without technology."}]
+  [{"q":"A teacher turned the paper lecture text into a Word file and sent it on Telegram. What is the SAMR level?","o":["Substitution (S)","Augmentation (A)","Modification (M)","Redefinition (R)"],"a":0,"e":"The task did not change; paper was simply replaced by a digital copy."},
+   {"q":"An online test immediately shows the student their mistake and an explanation of the correct answer. What is the SAMR level?","o":["Augmentation (A)","Substitution (S)","Redefinition (R)","None of them"],"a":0,"e":"The task is the same (a test), but there is a functional improvement — instant feedback."},
+   {"q":"Students work on a project together with a partner group abroad over videoconference and defend the result in an online broadcast. What is the SAMR level?","o":["Redefinition (R)","Substitution (S)","Augmentation (A)","Modification (M)"],"a":0,"e":"A new activity that would be impossible without technology."}]
   </script></div>
 
   <h3>Learning models and technology</h3>
@@ -737,7 +737,7 @@ code{color:var(--accent)}
 
   <div class="w-tf" data-title="Quick check: Topic 15.2"><script type="application/json">
   [{"s":"The upper steps of the SAMR model imply activity that cannot be done without technology.","a":true,"e":"Modification and Redefinition are the transformation levels."},
-   {"s":"Reading text slides aloud from a projector is full use of multimedia capabilities.","a":false,"e":"Bu faqat almashtirish darajasi; video, vizualizatsiya, interaktivlik ishlatilmagan."},
+   {"s":"Reading text slides aloud from a projector is full use of multimedia capabilities.","a":false,"e":"This is only the substitution level; video, visualization and interactivity are not used."},
    {"s":"In the BYOD approach, strong Wi-Fi and security rules are important requirements.","a":true,"e":"Many different devices connect to the network at the same time."}]
   </script></div>
 </section>
@@ -802,18 +802,18 @@ code{color:var(--accent)}
       var dmax=Math.max(2,L-1), dmin=Math.max(1,Math.min(2.5,L*0.15));
       var h=dmax/k, wImg=h*16/9, diag=Math.sqrt(h*h+wImg*wImg), inch=diag/0.0254;
       var area=L*Wd, out=[];
-      out.push(':ik-olcham: Eng uzoq o‘rindiq ≈ <b>'+f1(dmax)+' m</b> → image height at least <b>'+f1(h)+' m</b>, eni ≈ '+f1(wImg)+' m, diagonal ≈ <b>'+Math.round(inch)+' dyuym</b> (16:9).');
-      if(inch<=86) out.push(':ik-kompyuter: Bu o‘lcham interaktiv panel yoki katta displey bilan qoplanadi (keng tarqalgan o‘lchamlar taxminan 65–86 dyuym). Afzalligi: yorug‘ xonada ham yaxshi ko‘rinadi, sensor bilan yozish mumkin.');
-      else if(inch<=110) out.push(':ik-kompyuter: Chegaraviy o‘lcham: juda katta panel yoki proyektor + ekran. Yozish kerak bo‘lsa — markazda panel va yon tomonda qo‘shimcha displey (takroriy ekran) yechimi ko‘rib chiqiladi.');
-      else out.push(':ik-kompyuter: Bunday tasvir uchun <b>proyektor + ekran</b> mos. Oraliq qatorlar uchun shiftga osilgan qo‘shimcha (takroriy) displeylar ham foydali.');
-      if(inch>86){ var lm=Math.round(h*wImg*lux/100)*100; out.push(':ik-quyosh: Ekran maydoni ≈ '+f1(h*wImg)+' m² × tanlangan yoritilganlik ≈ <b>'+lm+' lumens</b> — about that bright a projector (approximate). In a bright room you need a brighter model or an ambient-light-rejecting screen.'); }
-      if(k===4 && dmax/6*1.5<h) out.push(':ik-info: Batafsil matn uchun ekran sezilarli kattalashdi. Kod va jadvallarni katta shriftda ko‘rsatish yoki talabalarga ekranni o‘z qurilmasiga uzatish ham yechim.');
+      out.push(':ik-olcham: Farthest seat ≈ <b>'+f1(dmax)+' m</b> → image height at least <b>'+f1(h)+' m</b>, eni ≈ '+f1(wImg)+' m, diagonal ≈ <b>'+Math.round(inch)+' inches</b> (16:9).');
+      if(inch<=86) out.push(':ik-kompyuter: This size is covered by an interactive panel or large display (common sizes are about 65–86 inches). Advantage: clearly visible even in a bright room, and you can write by touch.');
+      else if(inch<=110) out.push(':ik-kompyuter: Borderline size: a very large panel or projector + screen. If writing is needed, consider a panel in the center plus an extra display (duplicate screen) on the side.');
+      else out.push(':ik-kompyuter: For a picture of this size a <b>projector + screen</b> is suitable. Extra ceiling-mounted (repeater) displays for the middle rows also help.');
+      if(inch>86){ var lm=Math.round(h*wImg*lux/100)*100; out.push(':ik-quyosh: Screen area ≈ '+f1(h*wImg)+' m² × chosen illuminance ≈ <b>'+lm+' lumens</b> — about that bright a projector (approximate). In a bright room you need a brighter model or an ambient-light-rejecting screen.'); }
+      if(k===4 && dmax/6*1.5<h) out.push(':ik-info: For detailed text the screen grew noticeably. Showing code and tables in a large font or streaming the screen to students\' devices are also solutions.');
       if(area>60||N>40) out.push(':ik-mikrofon: Xona '+Math.round(area)+' m², '+N+' students — a <b>sound reinforcement system</b> is recommended: a wireless (wearable) microphone for the teacher and speakers distributed around the room.');
-      else out.push(':ik-karnay: Kichik xona: video ovozi uchun panel yoki proyektorning kolonkasi yetmasa, ikki faol kolonka yetarli.');
+      else out.push(':ik-karnay: Small room: if the panel or projector speaker is not enough for video sound, two active speakers will do.');
       var dev=Math.ceil(N*1.5), ap=Math.max(1,Math.ceil(dev/30));
-      out.push(':ik-wifi: Talabalar qurilmalari ≈ '+dev+' (about 1.5 per person). Roughly <b>'+ap+' Wi-Fi access points</b> (at 25–40 active devices each) and a wired connection at the teacher\'s desk.');
-      if(hy) out.push(':ik-kamera: Gibrid: <b>PTZ yoki keng burchakli kamera</b> (o‘qituvchi va doskani olish), shift/stol mikrofonlari yoki AEC li spikerfon, masofadagilar uchun orqa devorda qo‘shimcha ekran.');
-      out.push(':ik-vilka: O‘qituvchi stoli: HDMI va USB-C kabellari (zaxira bilan), simsiz ekran uzatish, UPS, rozetkalar; barcha qurilmalar bitta joydan yoqiladi.');
+      out.push(':ik-wifi: Students\' devices ≈ '+dev+' (about 1.5 per person). Roughly <b>'+ap+' Wi-Fi access points</b> (at 25–40 active devices each) and a wired connection at the teacher\'s desk.');
+      if(hy) out.push(':ik-kamera: Hybrid: <b>a PTZ or wide-angle camera</b> (to capture the teacher and the board), ceiling/table microphones or a speakerphone with AEC, and an extra screen on the back wall for remote participants.');
+      out.push(':ik-vilka: Teacher\'s desk: HDMI and USB-C cables (with spares), wireless screen sharing, a UPS, power sockets; all devices are switched on from one place.');
       w.querySelector('.m15-out').innerHTML=out.map(function(s){return '<li>'+s+'</li>';}).join('');
       var S=Math.min(260/Wd,180/L), ox=(300-Wd*S)/2, oy=20, g=w.querySelector('.m15-room'), sw=Math.min(Wd*S*0.9,wImg*S), rows='';
       var rws=Math.max(1,Math.floor((L-dmin-0.5)/0.9));
@@ -822,7 +822,7 @@ code{color:var(--accent)}
         '<rect x="'+(150-sw/2)+'" y="'+(oy-4)+'" width="'+sw+'" height="6" rx="2" fill="#FB923C"/>'+rows+
         '<line x1="150" y1="'+(oy+4)+'" x2="150" y2="'+(oy+dmax*S)+'" stroke="#34D399" stroke-width="2" stroke-dasharray="4 3"/>'+
         '<text x="156" y="'+(oy+dmax*S/2)+'" font-size="11" style="fill:var(--text)">'+f1(dmax)+' m</text>'+
-        '<text x="150" y="'+(oy+L*S+14)+'" font-size="10" text-anchor="middle" style="fill:var(--muted)">'+f1(Wd)+' × '+f1(L)+' m · ekran eni '+f1(wImg)+' m</text>';
+        '<text x="150" y="'+(oy+L*S+14)+'" font-size="10" text-anchor="middle" style="fill:var(--muted)">'+f1(Wd)+' × '+f1(L)+' m · screen width '+f1(wImg)+' m</text>';
     }
     [].forEach.call(w.querySelectorAll('input,select'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
     upd();
@@ -854,7 +854,7 @@ code{color:var(--accent)}
     var C=[['Image size (back rows)',4,[5,3,2]],['Visibility in a bright room',3,[2,5,4]],['Writing and interactivity',3,[2,5,3]],['Cost of ownership (TCO, cheaper — higher score)',4,[3,2,4]],['Ease of maintenance',2,[2,4,4]],['Integration with videoconferencing',2,[3,5,3]]];
     var tb=w.querySelector('.m15-b');
     C.forEach(function(c,i){
-      var tr=document.createElement('tr'), h='<td>'+c[0]+'</td><td><input type="range" min="0" max="5" value="'+c[1]+'" data-w="'+i+'" aria-label="og‘irlik"> <b class="m15-wv'+i+'">'+c[1]+'</b></td>';
+      var tr=document.createElement('tr'), h='<td>'+c[0]+'</td><td><input type="range" min="0" max="5" value="'+c[1]+'" data-w="'+i+'" aria-label="weight"> <b class="m15-wv'+i+'">'+c[1]+'</b></td>';
       for(var j=0;j<3;j++){ h+='<td><select data-c="'+i+'" data-j="'+j+'" aria-label="baho">'; for(var s=1;s<=5;s++) h+='<option'+(s===c[2][j]?' selected':'')+'>'+s+'</option>'; h+='</select></td>'; }
       tr.innerHTML=h; tb.appendChild(tr);
     });
@@ -865,7 +865,7 @@ code{color:var(--accent)}
         for(var j=0;j<3;j++) T[j]+=wt*(+w.querySelector('[data-c="'+i+'"][data-j="'+j+'"]').value); });
       var best=Math.max(T[0],T[1],T[2]), bi=T.indexOf(best), tie=T.filter(function(x){return x===best;}).length>1;
       for(var j=0;j<3;j++){ var td=w.querySelector('.m15-t'+j); td.textContent=T[j]+(mx?' ('+Math.round(T[j]/mx*100)+'%)':''); td.className='m15-t'+j+(T[j]===best&&best>0?' win':''); }
-      w.querySelector('.m15-r').innerHTML=mx===0?'Give a weight to at least one criterion.':(tie?':ik-tarozi: Bir nechta yechim teng — qo‘shimcha mezon qo‘shing yoki pilot sinov o‘tkazing.':':ik-kubok: Joriy og‘irliklarda yetakchi: <b>'+N[bi]+'</b>. Og‘irliklarni o‘zgartirib ko‘ring: masalan, xona juda katta bo‘lsa yoki byudjet cheklangan bo‘lsa, qaror qanday o‘zgaradi?');
+      w.querySelector('.m15-r').innerHTML=mx===0?'Give a weight to at least one criterion.':(tie?':ik-tarozi: Several solutions are tied — add another criterion or run a pilot test.':':ik-kubok: Leader with the current weights: <b>'+N[bi]+'</b>. Try changing the weights: for example, how does the decision change if the room is very large or the budget is limited?');
     }
     [].forEach.call(w.querySelectorAll('input,select'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
     upd();
@@ -933,15 +933,15 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 15"><script type="application/json">
-  [{"q":"What is a set of technical devices?","o":["A collection of devices serving one goal, matched to each other and working as a single system","Devices bought from one shop","A list of the most expensive devices","Faqat kompyuterlar"],"a":0,"e":"The key features are compatibility and a single goal."},
-   {"q":"What does level \"A\" mean in the SAMR model?","o":["Augmentation — the task is the same, but there is a functional improvement","Almashtirish","Qayta yaratish","Avtomatlashtirish"],"a":0,"e":"Augmentation."},
+  [{"q":"What is a set of technical devices?","o":["A collection of devices serving one goal, matched to each other and working as a single system","Devices bought from one shop","A list of the most expensive devices","Computers only"],"a":0,"e":"The key features are compatibility and a single goal."},
+   {"q":"What does level \"A\" mean in the SAMR model?","o":["Augmentation — the task is the same, but there is a functional improvement","Substitution","Redefinition","Avtomatlashtirish"],"a":0,"e":"Augmentation."},
    {"q":"The approach in which students work in class with their own devices?","o":["BYOD","LMS","TCO","MCU"],"a":0,"e":"Bring Your Own Device."},
-   {"q":"The first step in choosing technical devices?","o":["Defining the task and the users","Finding the cheapest model","Drawing up the purchase contract","Pilot sinov"],"a":0,"e":"Without requirements there are neither criteria nor a choice."},
-   {"q":"How is the total score calculated in a weighted decision matrix?","o":["Σ (criterion weight × alternative score)","The highest of the scores","Narxning teskarisi","Mezonlar soni"],"a":0,"e":"Each criterion's score is multiplied by its importance."},
-   {"q":"What is NOT included in TCO?","o":["A competitor's advertising budget","Sarf materiallari","Elektr energiyasi","Xizmat ko‘rsatish"],"a":0,"e":"TCO is your own ownership costs."},
+   {"q":"The first step in choosing technical devices?","o":["Defining the task and the users","Finding the cheapest model","Drawing up the purchase contract","Pilot test"],"a":0,"e":"Without requirements there are neither criteria nor a choice."},
+   {"q":"How is the total score calculated in a weighted decision matrix?","o":["Σ (criterion weight × alternative score)","The highest of the scores","The inverse of price","The number of criteria"],"a":0,"e":"Each criterion's score is multiplied by its importance."},
+   {"q":"What is NOT included in TCO?","o":["A competitor's advertising budget","Sarf materiallari","Electric power","Maintenance service"],"a":0,"e":"TCO is your own ownership costs."},
    {"q":"The farthest seat is 9 m away. For detailed text (4× rule), the image height is about?","o":["2,25 m","1,5 m","4,5 m","0,9 m"],"a":0,"e":"9 / 4 = 2,25 m."},
-   {"q":"Which tools must definitely be added to the set for a hybrid lesson in a large lecture hall?","o":["Camera, room microphones and a screen for remote participants","Faqat proyektor","Faqat Wi-Fi","Faqat printer"],"a":0,"e":"Both sides must be able to see and hear each other."},
-   {"q":"An example of the \"backup plan\" principle in integrated use?","o":["An HDMI cable and a local file alongside wireless casting","Two identical remotes","Buying a more expensive model","Kafolatni uzaytirish"],"a":0,"e":"The lesson continues even if the main method fails."},
+   {"q":"Which tools must definitely be added to the set for a hybrid lesson in a large lecture hall?","o":["Camera, room microphones and a screen for remote participants","Projector only","Wi-Fi only","Printer only"],"a":0,"e":"Both sides must be able to see and hear each other."},
+   {"q":"An example of the \"backup plan\" principle in integrated use?","o":["An HDMI cable and a local file alongside wireless casting","Two identical remotes","Buying a more expensive model","Extending the warranty"],"a":0,"e":"The lesson continues even if the main method fails."},
    {"q":"Why is training users important when rolling out a set?","o":["Equipment goes unused when users do not know it","It is not a legal requirement, so it is not important","Only for the warranty","To save electricity"],"a":0,"e":"The benefit of technology depends on the user's skills."}]
   </script></div>
 </section>
@@ -1317,7 +1317,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

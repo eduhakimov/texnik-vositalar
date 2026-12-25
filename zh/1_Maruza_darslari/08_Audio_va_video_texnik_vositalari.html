@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/08_Audio_va_video_texnik_vositalari.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "ztv", "title": "音频和视频技术设备", "lead": "你发一条语音消息——麦克风把空气振动变成电信号，声卡再把它变成数字。朋友戴着耳机听——数字又变回振动。视频也一样：光——传感器——数字——屏幕。本课你将把音频和视频设备从盒子里拿出来，在模拟器中看清它们内部“数字化”的奥秘：采样、量化、混叠、削波——全部亲眼（愿意的话也亲耳）检验。", "duration": "2 个学时（80 分钟）", "goals": ["说明麦克风、扬声器、耳机、声卡、摄像机和视频采集卡的功能及主要参数", "根据具体情况选择麦克风类型（动圈式、电容式）和指向性图形", "解释把模拟信号转换为数字信号的各个阶段（采样、量化、编码）以及奈奎斯特定理", "根据采样率、位深和声道数计算音频文件的大小和比特率", "解释数字视频的主要参数（分辨率、fps、曝光、白平衡）及其对画质的影响", "正确连接音视频设备，并调整音量（gain）和画面质量"], "plan": ["学习麦克风、音箱、耳机、声卡、摄像机及其他音视频设备的任务", "介绍处理数字音频和视频信号的主要原则", "探讨连接设备以及配置声音和图像质量的问题"], "file": "08_Audio_va_video_texnik_vositalari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "ztv", "title": "音频和视频技术设备", "lead": "你发一条语音消息——麦克风把空气振动变成电信号，声卡再把它变成数字。朋友戴着耳机听——数字又变回振动。视频也一样：光——传感器——数字——屏幕。本课你将把音频和视频设备从盒子里拿出来，在模拟器中看清它们内部“数字化”的奥秘：采样、量化、混叠、削波——全部亲眼（愿意的话也亲耳）检验。", "duration": "2课时（80分钟）", "goals": ["说明麦克风、扬声器、耳机、声卡、摄像机和视频采集卡的功能及主要参数", "根据具体情况选择麦克风类型（动圈式、电容式）和指向性图形", "解释把模拟信号转换为数字信号的各个阶段（采样、量化、编码）以及奈奎斯特定理", "根据采样率、位深和声道数计算音频文件的大小和比特率", "解释数字视频的主要参数（分辨率、fps、曝光、白平衡）及其对画质的影响", "正确连接音视频设备，并调整音量（gain）和画面质量"], "plan": ["学习麦克风、音箱、耳机、声卡、摄像机及其他音视频设备的任务", "介绍处理数字音频和视频信号的主要原则", "探讨连接设备以及配置声音和图像质量的问题"], "file": "08_Audio_va_video_texnik_vositalari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -653,11 +653,11 @@ code{color:var(--accent)}
    {"t":"ADC / DAC","d":"模数转换器（把信号变成数字）和数模转换器（把数字变回信号）。声卡的核心。"},
    {"t":"采样率（sample rate）","d":"每秒对信号测量多少次：44.1 kHz（CD）、48 kHz（视频）、96 kHz（录音棚）。"},
    {"t":"位深（bit depth）","d":"每次测量用多少位记录：16 bit——65,536个电平，24 bit——1670万个电平。它决定动态范围。"},
-   {"t":"Naykvist chastotasi","d":"采样率的一半。要无失真地录制信号，信号中的最高频率必须低于这个值。"},
+   {"t":"奈奎斯特频率","d":"采样率的一半。要无失真地录制信号，信号中的最高频率必须低于这个值。"},
    {"t":"Aliasing","d":"高于奈奎斯特频率的信号被错误地录成一个较低的“假”频率。"},
    {"t":"dBFS","d":"数字信号电平：0 dBFS——可能的最大值。超过它就是削波。"},
-   {"t":"Kliping (clipping)","d":"信号超出允许的范围，峰值被“削掉”。声音沙哑、失真。"},
-   {"t":"Fantom quvvat (+48 V)","d":"通过XLR线给电容麦克风供电的直流电压。由音频接口或调音台提供。"},
+   {"t":"削波（clipping）","d":"信号超出允许的范围，峰值被“削掉”。声音沙哑、失真。"},
+   {"t":"幻象电源（+48 V）","d":"通过XLR线给电容麦克风供电的直流电压。由音频接口或调音台提供。"},
    {"t":"指向性图形（polar pattern）","d":"麦克风对来自不同方向的声音的灵敏度：圆形（omni）、心形（cardioid）、8字形（figure-8）。"},
    {"t":"白平衡（white balance）","d":"摄像机适应光线颜色：调节色温（开尔文），使白色物体看起来是白色。"}
   ]
@@ -718,7 +718,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m08-pol'); if(!w) return;
-    var P={omni:['Aylana (omni)',1,0,'Barcha tomondan bir xil. Davra suhbati, xona atmosferasi; lekin shovqinni ham yozadi.'],card:['Kardioid',0.5,0.5,'录制正前方，几乎听不到后方（180°时为零）。人声、播客、舞台——最常用。'],sup:['Superkardioid',0.37,0.63,'Torroq, yon shovqinni kamroq oladi; orqada kichik «quloqcha» bor. Sahna, kino (pushka mikrofonlar).'],fig8:['Sakkizsimon (figure-8)',0,1,'前后相等，两侧（90°）静音。双人采访、录音棚技巧。']};
+    var P={omni:['全向（omni）',1,0,'各个方向灵敏度相同。适合圆桌交谈、录环境氛围；但也会录下噪声。'],card:['Kardioid',0.5,0.5,'录制正前方，几乎听不到后方（180°时为零）。人声、播客、舞台——最常用。'],sup:['Superkardioid',0.37,0.63,'指向更窄，拾取的侧向噪声更少；背后有一个小旁瓣。用于舞台、电影（枪式麦克风）。'],fig8:['Sakkizsimon (figure-8)',0,1,'前后相等，两侧（90°）静音。双人采访、录音棚技巧。']};
     var cur='card', svg=w.querySelector('svg'), A=w.querySelector('.m08-a'), bb=w.querySelector('.m08-b');
     Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=P[k][0];b.setAttribute('data-k',k);b.addEventListener('click',function(){cur=k;draw();});bb.appendChild(b);});
     function draw(){
@@ -733,7 +733,7 @@ code{color:var(--accent)}
         '<line x1="0" y1="0" x2="'+sx.toFixed(1)+'" y2="'+sy.toFixed(1)+'" stroke="#FB923C" stroke-width="2" stroke-dasharray="4 4"/><circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="9" fill="#FB923C"/>';
       var r=Math.abs(p[1]+p[2]*Math.cos(t)), db=r>0.001?20*Math.log10(r):-60;
       w.querySelector('.m08-av').textContent=a;
-      w.querySelector('.m08-o').textContent=p[0]+'\nBurchak '+a+'° da sezgirlik: '+(r*100).toFixed(0)+'% ('+(db<=-40?'≈ jim':db.toFixed(1)+' dB')+')\n'+p[3];
+      w.querySelector('.m08-o').textContent=p[0]+'\nBurchak '+a+'°方向的灵敏度： '+(r*100).toFixed(0)+'% ('+(db<=-40?'≈ jim':db.toFixed(1)+' dB')+')\n'+p[3];
     }
     A.addEventListener('input',draw); draw();
   })();
@@ -760,7 +760,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="设备及其用途"><script type="application/json">
-  [["Audio interfeys","连接XLR麦克风，提供幻象电源和ADC"],["Sabvufer","发出低频（低音）声音"],["Dinamik mikrofon","在嘈杂的舞台上录制人声"],["Petlichka","别在讲师衣服上的小麦克风"],["视频采集卡","通过USB把HDMI信号送入电脑"],["Hujjat-kamera","把桌上的书显示到屏幕上"]]
+  [["音频接口","连接XLR麦克风，提供幻象电源和ADC"],["Sabvufer","发出低频（低音）声音"],["动圈麦克风","在嘈杂的舞台上录制人声"],["Petlichka","别在讲师衣服上的小麦克风"],["视频采集卡","通过USB把HDMI信号送入电脑"],["实物展台","把桌上的书显示到屏幕上"]]
   </script></div>
 </section>
 
@@ -823,18 +823,18 @@ code{color:var(--accent)}
         if(i===0)cx.moveTo(X,Y); else {cx.lineTo(X,py);cx.lineTo(X,Y);} px=X;py=Y;}
       cx.lineTo(Wd,py);cx.stroke();
       for(var j=0;j<=n;j++){var t3=j/fs, r3=amp*Math.sin(2*Math.PI*f*t3), X3=t3/win*Wd;cx.fillStyle='#FB923C';cx.beginPath();cx.arc(X3,mid-Math.max(-1.25,Math.min(1.25,r3))*sc,3.5,0,7);cx.fill();}
-      cx.fillStyle='rgba(130,124,158,.9)';cx.font='12px sans-serif';cx.fillText('2 ms oyna · '+n+' ta namuna',8,Ht-8);
+      cx.fillStyle='rgba(130,124,158,.9)';cx.font='12px sans-serif';cx.fillText('2 ms 窗口 · '+n+' 个采样',8,Ht-8);
       var ny=fs/2, msg='', al=Math.abs(f-Math.round(f/fs)*fs);
-      if(f>=ny) msg=':ik-ogoh: ALIASING! '+f+' Hz > Naykvist ('+ny+' Hz). Yozuvda u '+Math.round(al)+' Hz。';
-      else if(f>ny*0.8) msg=':ik-info: Naykvist chegarasiga yaqin: har davrga 2–3 ta namuna, filtrlash qiyinlashadi.';
-      else msg=':ik-ok: Teorema bajarilgan: har davrga ≈ '+(fs/f).toFixed(1)+' ta namuna.';
+      if(f>=ny) msg=':ik-ogoh: ALIASING! '+f+' Hz > Naykvist ('+ny+' Hz）。在录音中它 '+Math.round(al)+' Hz。';
+      else if(f>ny*0.8) msg=':ik-info: 接近奈奎斯特极限：每个周期只有2–3个采样，滤波变得困难。';
+      else msg=':ik-ok: 满足定理：每个周期 ≈ '+(fs/f).toFixed(1)+' 个采样。';
       var pk=gdb; var peak=(20*Math.log10(amp)).toFixed(1);
-      out.textContent='Naykvist chastotasi = '+fs+' / 2 = '+ny+' Hz\nKvantlash darajalari = 2^'+bits+' = '+Math.pow(2,bits)+'; nazariy SNR ≈ '+(6.02*bits+1.76).toFixed(1)+' dB\nCho‘qqi darajasi ≈ '+peak+' dBFS'+(clip?'  → 削波：峰值被削掉了！':'')+'\n';
-      out.innerHTML=out.innerHTML+msg+(clip?'<br>:ik-xato: Gain ni pasaytiring: nutq yozuvida cho‘qqilar taxminan −12…−6 dBFS atrofida bo‘lsa, zaxira yetarli.':'');
+      out.textContent='Naykvist chastotasi = '+fs+' / 2 = '+ny+' Hz\nKvantlash darajalari = 2^'+bits+' = '+Math.pow(2,bits)+'; nazariy SNR ≈ '+(6.02*bits+1.76).toFixed(1)+' dB\n峰值电平 ≈ '+peak+' dBFS'+(clip?'  → 削波：峰值被削掉了！':'')+'\n';
+      out.innerHTML=out.innerHTML+msg+(clip?'<br>:ik-xato: 请降低增益：录制语音时，峰值在 −12…−6 dBFS 左右就有足够的余量。':'');
     }
     [FR,FS,BD,G].forEach(function(e){e.addEventListener('input',draw);e.addEventListener('change',draw);});
     w.querySelector('.m08-play').addEventListener('click',function(){
-      if(busy) return; var C=window.AudioContext||window.webkitAudioContext; if(!C){out.textContent+='\nBrauzeringiz Web Audio ni qo‘llamaydi.';return;}
+      if(busy) return; var C=window.AudioContext||window.webkitAudioContext; if(!C){out.textContent+='\n您的浏览器不支持Web Audio。';return;}
       try{ if(!ac) ac=new C(); if(ac.state==='suspended') ac.resume(); }catch(e){return;}
       var f=Math.min(freq(),ac.sampleRate/2-100), fs=+FS.value, bits=+BD.value, amp=Math.pow(10,(+G.value)/20), sr=ac.sampleRate, N=Math.floor(sr*1.5), buf=ac.createBuffer(1,N,sr), d=buf.getChannelData(0), hold=0, nextT=0;
       for(var i=0;i<N;i++){var t=i/sr; if(t>=nextT){hold=q(amp*Math.sin(2*Math.PI*freq()*nextT),bits);nextT+=1/fs;} var env=Math.min(1,t/0.03,(1.5-t)/0.05); d[i]=hold*0.18*env;}
@@ -881,7 +881,7 @@ code{color:var(--accent)}
       var pcm=fs*b*c, rows=[['WAV (PCM)',pcm],['FLAC (≈55%)',pcm*0.55],['MP3 320 kbit/s',320000],['AAC 256 kbit/s',256000],['MP3 128 kbit/s',128000],['Opus 32 kbit/s（语音）',32000]];
       var mx=pcm;
       w.querySelector('.m08-rows').innerHTML=rows.map(function(r){var sz=r[1]*t/8;return '<div class="m08-r"><span>'+r[0]+'</span><div class="m08-t"><i style="width:'+Math.max(0.6,Math.min(100,r[1]/mx*100))+'%"></i></div><b>'+fm(sz)+'</b></div>';}).join('');
-      w.querySelector('.m08-sum').textContent='PCM bitreyt = '+fs+' × '+b+' × '+c+' = '+pcm.toLocaleString('ru-RU')+' bit/s ≈ '+(pcm/1000).toFixed(0)+' kbit/s\nHajm = bitreyt × '+t.toFixed(0)+' s / 8 = '+fm(pcm*t/8)+'\nMP3 320 ga nisbatan WAV ≈ '+(pcm/320000).toFixed(1)+' barobar katta.\nFLAC hajmi — taxminiy: musiqaga qarab o‘zgaradi.';
+      w.querySelector('.m08-sum').textContent='PCM bitreyt = '+fs+' × '+b+' × '+c+' = '+pcm.toLocaleString('ru-RU')+' bit/s ≈ '+(pcm/1000).toFixed(0)+' kbit/s\nHajm = bitreyt × '+t.toFixed(0)+' s / 8 = '+fm(pcm*t/8)+'\nWAV 相对于 MP3 320 ≈ '+(pcm/320000).toFixed(1)+' 倍。\nFLAC大小为估算值：随音乐内容而变化。';
     }
     w.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
     calc();
@@ -949,10 +949,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">三点布光</span><p>经典的视频布光：<b>主光</b>（key light）——从30–45°角照向脸部；<b>补光</b>（fill）——来自对侧，较弱，柔化阴影；<b>背光</b>（back light）——把人与背景分开。在家面向窗户坐着，是最便宜的“主光”。</p></div>
 
   <div class="w-trials" data-title="预测：录音中的问题"><script type="application/json">
-  [{"t":"G‘o‘ng‘illash","task":"<p>Noutbuk zaryadlovchiga ulangan, tashqi kolonkada doimiy past «g‘o‘ng» ovoz eshitiladi; zaryadlovchi uzilsa — yo‘qoladi.</p>","predict":{"q":"最可能的原因？","o":["Kolonka buzilgan","接地环路（ground loop）：设备通过不同的接地点形成了电流回路","采样率低","Bluetooth xalaqiti"],"a":1},"result":"把所有设备接到同一个排插上，或安装接地环路隔离器（ground loop isolator），问题就消失了。","why":"50 Hz的电网频率及其谐波“泄漏”进了音频线路。"},
-   {"t":"Chiyillash","task":"<p>教室里打开了麦克风，扬声器在大厅里，讲师走到了扬声器旁边。</p>","predict":{"q":"Nima bo‘ladi?","o":["Ovoz tiniqlashadi","声反馈：响亮的啸叫","什么都不会改变","麦克风会关闭"],"a":1},"result":"响亮的啸叫（feedback）。","why":"扬声器的声音回到麦克风，再次被放大——回路闭合。把扬声器放在麦克风前方，并让心形麦克风的背面朝向扬声器。"},
-   {"t":"Sariq yuz","task":"<p>摄像机的白平衡锁定在“日光”，而房间用暖色的白炽灯照明。</p>","predict":{"q":"视频里的色彩会怎样？","o":["Juda ko‘k","偏黄橙色调","Oq-qora","To‘g‘ri"],"a":1},"result":"Tasvir sariqroq chiqdi; oq balansi ≈ 3000 K ga o‘rnatilgach, oq devor oq bo‘ldi.","why":"摄像机把光线当成了日光，没有校正它的暖色。"},
-   {"t":"Garnitura mikrofoni","task":"<p>把4触点（TRRS）的手机耳麦插到了电脑上只用于耳机的3触点（TRS）插孔。</p>","predict":{"q":"Nima ishlaydi?","o":["Hammasi ishlaydi","耳机能用，麦克风不能用（或者声音怪异）","什么都不能用，电脑还会坏","只有麦克风能用"],"a":1},"result":"能听，没有麦克风。","why":"TRS插孔没有麦克风触点。需要分线转接头（TRRS → 2 × TRS）或USB耳麦。"}]
+  [{"t":"嗡嗡声","task":"<p>笔记本接着充电器时，外接音箱里一直有低沉的嗡嗡声；拔掉充电器就消失了。</p>","predict":{"q":"最可能的原因？","o":["音箱坏了","接地环路（ground loop）：设备通过不同的接地点形成了电流回路","采样率低","Bluetooth xalaqiti"],"a":1},"result":"把所有设备接到同一个排插上，或安装接地环路隔离器（ground loop isolator），问题就消失了。","why":"50 Hz的电网频率及其谐波“泄漏”进了音频线路。"},
+   {"t":"Chiyillash","task":"<p>教室里打开了麦克风，扬声器在大厅里，讲师走到了扬声器旁边。</p>","predict":{"q":"会发生什么？","o":["声音变得更清晰","声反馈：响亮的啸叫","什么都不会改变","麦克风会关闭"],"a":1},"result":"响亮的啸叫（feedback）。","why":"扬声器的声音回到麦克风，再次被放大——回路闭合。把扬声器放在麦克风前方，并让心形麦克风的背面朝向扬声器。"},
+   {"t":"人脸偏黄","task":"<p>摄像机的白平衡锁定在“日光”，而房间用暖色的白炽灯照明。</p>","predict":{"q":"视频里的色彩会怎样？","o":["太蓝","偏黄橙色调","黑白","正确"],"a":1},"result":"画面偏黄；把白平衡设为 ≈ 3000 K 后，白墙变回了白色。","why":"摄像机把光线当成了日光，没有校正它的暖色。"},
+   {"t":"耳麦话筒","task":"<p>把4触点（TRRS）的手机耳麦插到了电脑上只用于耳机的3触点（TRS）插孔。</p>","predict":{"q":"什么能工作？","o":["一切正常","耳机能用，麦克风不能用（或者声音怪异）","什么都不能用，电脑还会坏","只有麦克风能用"],"a":1},"result":"能听，没有麦克风。","why":"TRS插孔没有麦克风触点。需要分线转接头（TRRS → 2 × TRS）或USB耳麦。"}]
   </script></div>
 </section>
 
@@ -983,26 +983,26 @@ code{color:var(--accent)}
     <div><span class="e">:ik-video:</span><b>课程作业视频</b>好声音用领夹麦克风，好画面要面向窗户并锁定白平衡。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"动圈麦克风要工作，必须有幻象电源。","a":false,"e":"Dinamik mikrofon o‘zi tok hosil qiladi; fantom quvvat kondensator mikrofonlarga kerak."},
+  [{"s":"动圈麦克风要工作，必须有幻象电源。","a":false,"e":"动圈麦克风自己产生电流；幻象电源是电容麦克风才需要的。"},
    {"s":"心形麦克风几乎不录从后方（180°）传来的声音。","a":true,"e":"r(180°) = 0,5 − 0,5 = 0."},
    {"s":"单声道48 kHz / 24 bit音频的比特率是1152 kbit/s。","a":true,"e":"48 000 × 24 × 1 = 1 152 000 bit/s."},
-   {"s":"XLR是平衡连接，在长线缆上抗噪。","a":true,"e":"Ikki signal simi qarama-qarshi fazada; xalaqit ayirishda yo‘qoladi."},
-   {"s":"对于25 fps的视频，把快门设为1/1000 s最能自然地表现运动。","a":false,"e":"Juda qisqa zatvorda harakat «uzuq-uzuq» ko‘rinadi; odatda 1/50 s tanlanadi."}]
+   {"s":"XLR是平衡连接，在长线缆上抗噪。","a":true,"e":"两根信号线相位相反；相减后干扰被消除。"},
+   {"s":"对于25 fps的视频，把快门设为1/1000 s最能自然地表现运动。","a":false,"e":"快门过短时运动看起来“一顿一顿”的；通常选择1/50秒。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 8 结业测试"><script type="application/json">
-  [{"q":"ADC起什么作用？","o":["把模拟信号转换为数字形式","把数字信号转换为模拟","Ovozni kuchaytiradi","Videoni siqadi"],"a":0,"e":"Analog-to-Digital Converter."},
-   {"q":"根据奈奎斯特定理，要录制最高20 kHz的声音，采样率应是多少？","o":["大于40 kHz","大于10 kHz","等于20 kHz","Ahamiyati yo‘q"],"a":0,"e":"f_d > 2 × 20 kHz; shuning uchun 44,1 va 48 kHz."},
-   {"q":"Aliasing nima?","o":["高于奈奎斯特的频率被录成一个假的低频","信号峰值被削掉","Ovozning aks-sadosi","Faylning siqilishi"],"a":0,"e":"峰值被削掉——是削波。"},
+  [{"q":"ADC起什么作用？","o":["把模拟信号转换为数字形式","把数字信号转换为模拟","放大声音","压缩视频"],"a":0,"e":"Analog-to-Digital Converter."},
+   {"q":"根据奈奎斯特定理，要录制最高20 kHz的声音，采样率应是多少？","o":["大于40 kHz","大于10 kHz","等于20 kHz","无关紧要"],"a":0,"e":"f_d > 2 × 20 kHz；所以采用44.1和48 kHz。"},
+   {"q":"什么是混叠（aliasing）？","o":["高于奈奎斯特的频率被录成一个假的低频","信号峰值被削掉","声音的回声","文件的压缩"],"a":0,"e":"峰值被削掉——是削波。"},
    {"q":"16 bit音频有多少个量化电平？","o":["65 536","16","256","1024"],"a":0,"e":"2^16 = 65 536."},
    {"q":"立体声、48 kHz、16 bit的PCM音频比特率是多少？","o":["1536 kbit/s","768 kbit/s","128 kbit/s","3072 kbit/s"],"a":0,"e":"48 000 × 16 × 2 = 1 536 000 bit/s."},
-   {"q":"哪种麦克风需要幻象电源（+48 V）？","o":["Kondensator (XLR)","Dinamik","任何USB麦克风","Hech qaysi"],"a":0,"e":"USB电容麦克风从USB获取电力。"},
+   {"q":"哪种麦克风需要幻象电源（+48 V）？","o":["Kondensator (XLR)","Dinamik","任何USB麦克风","都不是"],"a":0,"e":"USB电容麦克风从USB获取电力。"},
    {"q":"在嘈杂的舞台上录人声，哪个选择最合适？","o":["心形动圈麦克风","圆形（omni）电容麦克风","8字形铝带麦克风","笔记本的内置麦克风"],"a":0,"e":"对后方和侧面噪音收录少，坚固。"},
-   {"q":"录制语音时，建议峰值大约在什么电平？","o":["−12…−6 dBFS","高于0 dBFS","−60 dBFS","Aniq +6 dBFS"],"a":0,"e":"为避免削波留有余量。"},
-   {"q":"日光的色温大约是多少？","o":["5500–6500 K","1000 K","2700 K","20 000 K"],"a":0,"e":"Cho‘g‘lanma lampa ≈ 2700–3200 K."},
+   {"q":"录制语音时，建议峰值大约在什么电平？","o":["−12…−6 dBFS","高于0 dBFS","−60 dBFS","正好 +6 dBFS"],"a":0,"e":"为避免削波留有余量。"},
+   {"q":"日光的色温大约是多少？","o":["5500–6500 K","1000 K","2700 K","20 000 K"],"a":0,"e":"白炽灯 ≈ 2700–3200 K。"},
    {"q":"哪种接口能用光把电视声音以数字方式传到回音壁？","o":["光纤S/PDIF（Toslink）","XLR","3,5 mm TRS","VGA"],"a":0,"e":"光纤线缆不受电气干扰影响。"}]
   </script></div>
 </section>
@@ -1032,7 +1032,7 @@ code{color:var(--accent)}
     <li>在Audacity或其他编辑器中录制30秒语音：峰值应在−12…−6 dBFS；降低噪音，并比较WAV和MP3的大小。把结果和截图发送到Discord上的课程帖子里。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["双人播客录音棚（小房间，街道嘈杂）。","大型讲堂的扩声系统（150个座位）。","录制视频课程的教师的家庭工作区。","电竞主播：游戏声音 + 解说 + 聊天。","大学广播电台的播音室。","露天活动：讲话和音乐（300人）。","语言学习中心：用于听力理解课的教室。","吉他手和歌手的家庭录音棚。","用于线上会议的办公室会议室（10人）。","音乐学校教室：钢琴录音。","移动记者：可连接智能手机的音频套装。","Uy kinoteatri: 5.1 akustik tizim."]
+  ["双人播客录音棚（小房间，街道嘈杂）。","大型讲堂的扩声系统（150个座位）。","录制视频课程的教师的家庭工作区。","电竞主播：游戏声音 + 解说 + 聊天。","大学广播电台的播音室。","露天活动：讲话和音乐（300人）。","语言学习中心：用于听力理解课的教室。","吉他手和歌手的家庭录音棚。","用于线上会议的办公室会议室（10人）。","音乐学校教室：钢琴录音。","移动记者：可连接智能手机的音频套装。","家庭影院：5.1 音响系统。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1230,7 +1230,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1244,7 +1244,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1376,7 +1376,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

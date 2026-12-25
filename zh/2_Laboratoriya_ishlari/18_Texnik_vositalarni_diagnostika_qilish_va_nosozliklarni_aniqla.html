@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ztv", "title": "诊断技术设备并识别故障", "lead": "“电脑变慢了”、“自己关机”、“有网但网页打不开”——这些不是原因，而是<b>症状</b>。今天你将像技术医生一样工作：收集症状、提出假设，并用Windows自带工具加以证实——可靠性监视器、事件查看器、任务管理器、内存和磁盘检查、电池报告。在“症状 → 原因”游戏中解决10个真实案例。", "duration": "2 个学时（80 分钟）", "goals": ["运用六步排障法（确认问题 → 假设 → 检验 → 计划 → 验证 → 记录）", "通过可靠性监视器（perfmon /rel）和事件查看器（eventvwr.msc）判断问题从何时、因何开始", "解读重要事件代码（Kernel-Power 41、Disk 7/153、Application Error 1000、WHEA-Logger）", "用 Windows 工具检查内存、磁盘、系统文件和电池的状态", "用 ping、ipconfig 和 nslookup 逐步定位网络问题", "根据症状区分硬件故障和软件故障，并撰写诊断报告"], "plan": ["诊断技术设备并识别故障"], "file": "18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ztv", "title": "诊断技术设备并识别故障", "lead": "“电脑变慢了”、“自己关机”、“有网但网页打不开”——这些不是原因，而是<b>症状</b>。今天你将像技术医生一样工作：收集症状、提出假设，并用Windows自带工具加以证实——可靠性监视器、事件查看器、任务管理器、内存和磁盘检查、电池报告。在“症状 → 原因”游戏中解决10个真实案例。", "duration": "2课时（80分钟）", "goals": ["运用六步排障法（确认问题 → 假设 → 检验 → 计划 → 验证 → 记录）", "通过可靠性监视器（perfmon /rel）和事件查看器（eventvwr.msc）判断问题从何时、因何开始", "解读重要事件代码（Kernel-Power 41、Disk 7/153、Application Error 1000、WHEA-Logger）", "用 Windows 工具检查内存、磁盘、系统文件和电池的状态", "用 ping、ipconfig 和 nslookup 逐步定位网络问题", "根据症状区分硬件故障和软件故障，并撰写诊断报告"], "plan": ["诊断技术设备并识别故障"], "file": "18_Texnik_vositalarni_diagnostika_qilish_va_nosozliklarni_aniqla.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Belgi (simptom)","d":"用户所看到或听到的情况：缓慢，沉，蓝屏幕，噪音."},
-   {"t":"假设 （可能的原因）","d":"解释症状的假设，诊断证据可以证明或否定."},
-   {"t":"可靠性监视器","d":"Windows 工具 （perfmon /rel）：稳定性指数以日为单位 （110），应用程序错误，Windows 错误，更新和安装."},
-   {"t":"事件浏览器","d":"eventvwr.msc: tizim, ilovalar va xavfsizlik hodisalari. Har bir hodisaning manbai (Source), kodi (Event ID) va darajasi bor."},
-   {"t":"Kernel-Power 41","d":"系统重新启动而没有被关闭，它无法解释原因：电源问题，设备加热或结."},
-   {"t":"S.M.A.R.T.","d":"磁盘的自我监测系统：重新分隔的部门，错误，温度和老化."},
-   {"t":"sfc 和 DISM","d":"sfc /scannow — buzilgan tizim fayllarini tekshirib tiklaydi; DISM /RestoreHealth — sfc foydalanadigan tizim tasvirini tuzatadi."},
-   {"t":"分离方式 （隔离）","d":"简单地说，问题在于：换个电缆，换一个端口，换一台计算机，换安全模式."}
+   {"t":"Belgi (simptom)","d":"用户看到或听到的现象：缓慢、卡死、蓝屏、噪音。症状不等于原因。"},
+   {"t":"假设（可能原因）","d":"解释症状的推测。诊断就是用证据证实或排除它。"},
+   {"t":"可靠性监视器","d":"Windows 工具（perfmon /rel）：按天显示稳定性指数（1–10）、应用错误、Windows 错误、更新和安装记录。"},
+   {"t":"事件查看器（Event Viewer）","d":"eventvwr.msc：系统、应用和安全事件。每个事件都有来源（Source）、编号（Event ID）和级别。"},
+   {"t":"Kernel-Power 41","d":"表示系统未正常关机就重新启动了。它不说明原因：可能是电源、过热、硬件或死机。"},
+   {"t":"S.M.A.R.T.","d":"磁盘自监测系统：重映射扇区、错误、温度、磨损。磁盘的“病历”。"},
+   {"t":"sfc 与 DISM","d":"sfc /scannow 检查并修复损坏的系统文件；DISM /RestoreHealth 修复 sfc 所用的系统映像。"},
+   {"t":"隔离法","d":"把问题缩小到某一部分：换线、换接口、换电脑、安全模式。一次只改一样。"}
   ]
   </script></div>
 </section>
@@ -684,10 +684,10 @@ code{color:var(--accent)}
     <tr><td>网络的哪个环节断了？</td><td>ipconfig、ping、nslookup、tracert</td><td>命令提示符</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"Kernel-Power 41 事件总是表示电源组件故障.","a":false,"e":"它只会说系统无法正确关机，原因可能是过热，电源故障，硬件错误或按被迫关闭."},
-   {"s":"在诊断中，你只需要一次改变一件事.","a":true,"e":"否则，你就不知道哪些更改是有帮助的 （或破坏的）."},
-   {"s":"可靠性监控显示问题发生的日期和当天安装的更新.","a":true,"e":"图表底部的每日细节显示错误和设置在\"新闻\"行."},
-   {"s":"如果出现问题，第一步是重新安装 Windows.","a":false,"e":"这只不过是最后的办法，因为可能会损失大量时间和数据，而原因却很难理解."}]
+  [{"s":"Kernel-Power 41 事件一定表示电源故障。","a":false,"e":"它只说明系统没有正常关机。原因可能是过热、电源、硬件故障或按电源键强制关机。"},
+   {"s":"诊断时应一次只改变一样东西。","a":true,"e":"否则你无法知道是哪项改动起了作用（或搞坏了）。"},
+   {"s":"可靠性监视器能显示问题开始的日期和当天安装的更新。","a":true,"e":"图表下方的每日详情中可看到错误，安装记录在“信息”行。"},
+   {"s":"出现问题时，第一步是重装 Windows。","a":false,"e":"这是最后的手段：很可能损失时间和数据，原因却仍然不明。"}]
   </script></div>
 </section>
 
@@ -791,18 +791,18 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
   <script>
   (function(){
     var W=document.getElementById('a18-g'); if(!W) return;
-    var T=['温度监测 + 体检 （通风机，尘埃）','S.M.A.R.T. holati + chkdsk','Windows xotira diagnostikasi (mdsched.exe)','powercfg /batteryreport','可靠性监控 + 事件日志 （应用程序）','DISM + sfc /scannow 进行检查','ping / nslookup / ipconfig 在线存储','视觉检查，分离电缆和端口','任务管理器 （进程，启动） + 防病毒'];
+    var T=['温度监测 + 实物检查（风扇、灰尘）','S.M.A.R.T. 状态 + chkdsk','Windows 内存诊断（mdsched.exe）','powercfg /batteryreport','可靠性监视器 + 事件查看器（Application）','DISM + sfc /scannow','ping / nslookup / ipconfig','目视检查线缆和接口，逐一隔离','任务管理器（进程、启动）+ 杀毒软件'];
     var C=[
-      {h:'午餐后自动重新启动',s:'电脑每20到30分钟就会关闭或重新启动，因为它在工作时非常热.',e:'System | Kernel-Power | ID 41 | Critical\nThe system has rebooted without cleanly shutting down first.\n(har kuni 14:00–16:00 oralig‘ida, 9 marta)',c:['感兴趣的 （，风扇）','已过期的Windows许可','Brauzer kengaytmasi','DNS 服务器不工作'],a:0,t:0,hint:'风机和热量是最重要的证据. 41只是说它没有关上.',why:'Yuklama ostida o‘chish + baland ventilyator + issiq korpus = termik himoya. Harorat dasturi va chang tozalash bilan tasdiqlanadi.'},
-      {h:'文件打开缓慢，浏览器固化',s:'一个月来，文件的打开速度很慢，有时会出现"无法读取文件"错误. 磁盘活动频率通常为100%. 电脑6年，硬盘',e:'System | Disk | ID 7 | Error\nThe device, \\Device\\Harddisk0\\DR0, has a bad block.\nSystem | Disk | ID 153 | Warning\nThe IO operation at logical block address … was retried.',c:['开始磁盘故障','Klaviatura drayveri','Monitor kabeli','屏幕清晰度较低'],a:0,t:1,hint:'事件源 磁盘.一个坏块是什么？',why:'磁盘7和153有坏块，重试. 立即备份，然后进行SMART分析并更换.'},
-      {h:'不同的蓝屏',s:'昨天安装了8GB的额外存储模块. 从那以后，随机显示蓝屏：MEMORY_MANAGEMENT，有时是其他代码.',e:'System | BugCheck | ID 1001 | Error\nThe computer has rebooted from a bugcheck.\nThe bugcheck was: 0x0000001a (…)',c:['新的内存模块有故障或不兼容','Printer drayveri','Router sozlamalari','Sichqoncha batareyasi'],a:0,t:2,hint:'什么改变了？昨晚安装了什么？',why:'O‘zgarish + xotira bilan bog‘liq ko‘k ekranlar. mdsched.exe bilan sinang; yangi modulni olib, xato yo‘qolishini ham tekshiring (ajratish).'},
-      {h:'笔记本电脑无法存储',s:'三年后的笔记本电脑在40分钟内将其从100%关闭.当它是新手时，它运行了大约5个小时.',e:'powercfg /batteryreport\nDESIGN CAPACITY        52 000 mWh\nFULL CHARGE CAPACITY   19 800 mWh',c:['电池过时 （耗电）','屏幕太亮了','Wi-Fi 驱动器','Windows yangilanmagan'],a:0,t:3,hint:'两个容器彼此分开.',why:'19，800 / 52，000 ≈38%.电池已经损失了大部分容量，需要更换.'},
-      {h:'Word 每天关闭',s:'只有Word （而不是其他程序） 在运行时会突然关闭. 这个问题发生在一周前安装翻译插件后.',e:'Application | Application Error | ID 1000 | Error\nFaulting application name: WINWORD.EXE\nFaulting module name: translatorAddin.dll',c:['插件故障','操作内存故障','Quvvat bloki','Monitor drayveri'],a:0,t:4,hint:'查看"失误模块"的一行.',why:'错误模块 插件DLL. 在安全模式 （Ctrl键打开） 中测试 Word，然后删除或更新插件.'},
-      {h:'停电后的情况',s:'在工作中发生了停电. 自那以后，设置窗口无法打开，一些系统应用程序也会出现错误. 磁盘SMART状态：健康.',e:'sfc /verifyonly\nWindows Resource Protection found integrity violations.',c:['系统文件受损','Klaviatura nosoz','网速低','Kamera o‘chirilgan'],a:0,t:5,hint:'磁盘是正常的，但是系统文件检查显示了什么？',why:'意外的切换导致了系统文件损坏. DISM /RestoreHealth，然后 sfc /scannow 将修复. UPS 在未来保护.'},
-      {h:'有Wi-Fi，但无法访问网站',s:'Wi-Fi信号充满了. Telegram 正在运行，但浏览器表示"没有找到服务器".',e:'C:\\> ping 8.8.8.8\nReply from 8.8.8.8: bytes=32 time=38ms TTL=115\nC:\\> nslookup google.com\n*** Request to … timed-out',c:['DNS muammosi','Wi-Fi 适配器已故障','Monitor kabeli','Protsessor qizigan'],a:0,t:6,hint:'列1显示了IP上是否有互联网.',why:'通过IP到达互联网，但无法找到名字. ipconfig /flushdns，检查或更换DNS服务器'},
-      {h:'显示器没有信号，但电脑在工作.',s:'Tozalashdan keyin kompyuter yonadi, ventilyatorlar aylanadi, lekin monitor «No signal». Kompyuterda diskret videokarta bor; kabel onaplata panelidagi HDMI portiga ulangan.',e:'(jurnal yo‘q — tasvir umuman chiqmayapti)',c:['连接电缆的端口不正确 （视频卡而不是主板）','Windows virus','Batareya eskirgan','DNS muammosi'],a:0,t:7,hint:'如果是显卡，图像从哪个端口传输？',why:'当你安装一个独立的视频卡时，图像通常会从它的端口中出来.把电缆连接到视频卡的端口是10秒的解决方案.'},
-      {h:'一切都很慢，风扇不停.',s:'Yangi o‘rnatilgan «bepul tezlatgich»dan keyin kompyuter sekinlashdi. Vazifalar dispetcherida noma’lum jarayon doimiy 80–90% CPU oladi; Ishga tushirish ro‘yxatida 14 ta dastur.',e:'Vazifalar dispetcheri › Jarayonlar\nsvc_update_helper.exe    CPU 87%    Noma’lum nashriyotchi',c:['不需要或恶意程序的下载','Monitor nosozligi','Klaviatura drayveri','Printer navbati'],a:0,t:8,hint:'谁在消耗CPU，从什么时候开始？',why:'不知发布者进程 + 新的加速器. 关闭程序，清除启动过程，使用完整的防病毒检查.'},
-      {h:'打印机离线，但其他人会打印',s:'网络打印机在您的电脑上线. 同事们正在以不同的方式添加并打印. 在打印机菜单中的IP地址不同于昨天.',e:'C:\\> ping 192.168.1.45\nRequest timed out.\nPrinter ekrani: IP 192.168.1.52',c:['打印机的 IP 地址已改变，端口依旧指向旧地址','打印机卡片已经用完了','Kompyuter qizigan','Ovoz drayveri'],a:0,t:6,hint:'匹配旧IP和打印机上的新IP.',why:'DHCP 已更改打印机的地址. 将端口定向到新的 IP，并给打印机在路由器上设置一个永久地址 （预订）.'}
+      {h:'下午自动重启',s:'做繁重工作（视频剪辑）时，电脑 20–30 分钟就断电重启。风扇声很大，机箱顶部发烫。',e:'System | Kernel-Power | ID 41 | Critical\nThe system has rebooted without cleanly shutting down first.\n（每天 14:00–16:00 之间，共 9 次）',c:['过热（灰尘、风扇）','Windows 许可证到期','浏览器扩展','DNS 服务器不工作'],a:0,t:0,hint:'风扇和发热是最重要的证据。41 只说明“未正常关机”。',why:'负载下关机 + 风扇狂转 + 机箱发烫 = 过热保护。用温度软件和除尘来验证。'},
+      {h:'文件打开慢，资源管理器卡死',s:'一个月来文件夹打开很慢，有时报“无法读取文件”。磁盘占用经常 100%。电脑用了 6 年，机械硬盘。',e:'System | Disk | ID 7 | Error\nThe device, \\Device\\Harddisk0\\DR0, has a bad block.\nSystem | Disk | ID 153 | Warning\nThe IO operation at logical block address … was retried.',c:['磁盘开始出现故障','键盘驱动','显示器线缆','屏幕分辨率低'],a:0,t:1,hint:'事件来源是“Disk”。bad block 意味着什么？',why:'Disk 7 和 153 表示坏块与重试。立即备份，然后分析 SMART 并更换硬盘。'},
+      {h:'各种蓝屏',s:'昨天加装了一根 8 GB 内存条。此后随机蓝屏：MEMORY_MANAGEMENT，有时是其他代码。',e:'System | BugCheck | ID 1001 | Error\nThe computer has rebooted from a bugcheck.\nThe bugcheck was: 0x0000001a (…)',c:['新内存条有故障或不兼容','Printer drayveri','路由器设置','鼠标电池'],a:0,t:2,hint:'发生了什么变化？昨天装了什么？',why:'有改动 + 内存相关蓝屏。用 mdsched.exe 测试；再拔掉新内存条看错误是否消失（隔离法）。'},
+      {h:'笔记本续航不行',s:'用了 3 年的笔记本从 100% 到关机只要 40 分钟。新机时能用约 5 小时。负载和平常一样。',e:'powercfg /batteryreport\nDESIGN CAPACITY        52 000 mWh\nFULL CHARGE CAPACITY   19 800 mWh',c:['电池老化（容量下降）','屏幕太亮','Wi‑Fi 驱动','Windows yangilanmagan'],a:0,t:3,hint:'把两个容量相除。',why:'19 800 / 52 000 ≈ 38%。电池容量已损失大部分——需要更换。'},
+      {h:'Word 天天闪退',s:'只有 Word（其他程序没事）在使用中突然关闭。问题始于一周前安装翻译插件之后。',e:'Application | Application Error | ID 1000 | Error\nFaulting application name: WINWORD.EXE\nFaulting module name: translatorAddin.dll',c:['插件（加载项）故障','内存故障','电源','Monitor drayveri'],a:0,t:4,hint:'看“Faulting module”这一行。',why:'出错模块是插件的 DLL。用安全模式测试 Word（按住 Ctrl 打开），然后禁用或更新插件。'},
+      {h:'停电后的“怪现象”',s:'工作时突然停电。此后“设置”打不开，部分系统应用报错。磁盘 SMART 状态为 Healthy。',e:'sfc /verifyonly\nWindows Resource Protection found integrity violations.',c:['系统文件损坏','键盘故障','网速低','摄像头被禁用'],a:0,t:5,hint:'磁盘是健康的，但系统文件检查结果如何？',why:'意外断电损坏了系统文件。先 DISM /RestoreHealth，再 sfc /scannow 即可修复。日后可用 UPS 防护。'},
+      {h:'有 Wi‑Fi，网站打不开',s:'Wi‑Fi 图标满格。Telegram 能用，浏览器却提示“找不到服务器”。',e:'C:\\> ping 8.8.8.8\nReply from 8.8.8.8: bytes=32 time=38ms TTL=115\nC:\\> nslookup google.com\n*** Request to … timed-out',c:['DNS 问题','Wi‑Fi 适配器坏了','显示器线缆','处理器过热'],a:0,t:6,hint:'第 1 行说明通过 IP 能否上网。',why:'按 IP 能上网、域名却解析不了——是 DNS 问题。执行 ipconfig /flushdns，检查或更换 DNS 服务器。'},
+      {h:'显示器“No signal”，电脑却在运行',s:'清灰后电脑能开机、风扇在转，但显示器显示“No signal”。机器有独立显卡；线却插在主板的 HDMI 接口上。',e:'（没有日志——完全没有画面）',c:['线插错了接口（应插显卡，却插了主板）','Windows virus','电池老化','DNS 问题'],a:0,t:7,hint:'有独立显卡时，画面从哪个接口输出？',why:'装了独立显卡时，画面通常从显卡接口输出。把线插到显卡上，10 秒就能解决。'},
+      {h:'样样都慢，风扇转个不停',s:'装了一个新的“免费加速器”后电脑变慢了。任务管理器中有个未知进程持续占用 80–90% CPU；启动列表里有 14 个程序。',e:'任务管理器 › 进程\nsvc_update_helper.exe    CPU 87%    未知发布者',c:['多余或恶意程序造成的负载','Monitor nosozligi','键盘驱动','打印机队列'],a:0,t:8,hint:'谁在“吃”CPU？从什么时候开始的？',why:'未知发布者的进程 + 新装的“加速器”。卸载该程序，清理启动项，用杀毒软件全盘扫描。'},
+      {h:'打印机“脱机”，别人却能打印',s:'网络打印机在你的电脑上显示“脱机”。同事用别的方式添加，能正常打印。打印机菜单里的 IP 地址和昨天不同。',e:'C:\\> ping 192.168.1.45\nRequest timed out.\n打印机屏幕：IP 192.168.1.52',c:['打印机 IP 已改变，端口仍指向旧地址','打印机墨盒/硒鼓用完了','电脑过热','声卡驱动'],a:0,t:6,hint:'ping 旧 IP，并与打印机上显示的新 IP 对比。',why:'DHCP 改了打印机地址。把端口指向新 IP，并在路由器上给打印机固定地址（地址保留）。'}
     ];
     var i, sc, sel, done, hinted, res;
     function shuffle(a){ for(var k=a.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=a[k];a[k]=a[j];a[j]=t; } return a; }
@@ -812,7 +812,7 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
       c.co=shuffle(c.c.map(function(x,k){return k;}));
       var h='<div class="a18-case"><h5>'+(i+1)+'. '+c.h+'</h5><p style="margin:0;font-size:.9rem">'+c.s+'</p><div class="a18-ev">'+c.e+'</div>';
       h+='<div class="a18-q">Ehtimoliy sabab:</div><div class="a18-opts" data-g="c">'+c.co.map(function(k){return '<button type="button" data-k="'+k+'">'+c.c[k]+'</button>';}).join('')+'</div>';
-      h+='<div class="a18-q">Tasdiqlovchi vosita:</div><div class="a18-opts" data-g="t">'+T.map(function(x,k){return '<button type="button" data-k="'+k+'">'+x+'</button>';}).join('')+'</div><div class="a18-fb" id="a18-fb"></div></div>';
+      h+='<div class="a18-q">验证工具：</div><div class="a18-opts" data-g="t">'+T.map(function(x,k){return '<button type="button" data-k="'+k+'">'+x+'</button>';}).join('')+'</div><div class="a18-fb" id="a18-fb"></div></div>';
       document.getElementById('a18-body').innerHTML=h;
       document.getElementById('a18-pr').textContent='Holat '+(i+1)+' / '+C.length+' · ball: '+sc;
     }
@@ -822,16 +822,16 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
     });
     document.getElementById('a18-hint').addEventListener('click',function(){ if(done||hinted) return; hinted=true; sc=Math.max(0,sc-1); document.getElementById('a18-fb').innerHTML=':ik-savol: '+C[i].hint; document.getElementById('a18-pr').textContent='Holat '+(i+1)+' / '+C.length+' · ball: '+sc; });
     document.getElementById('a18-ok').addEventListener('click',function(){
-      if(done) return; if(sel.c<0||sel.t<0){ document.getElementById('a18-fb').innerHTML=':ik-ogoh: Sabab va vositani tanlang.'; return; }
+      if(done) return; if(sel.c<0||sel.t<0){ document.getElementById('a18-fb').innerHTML=':ik-ogoh: 请选择原因和工具。'; return; }
       done=true; var c=C[i], p=0;
       W.querySelectorAll('[data-g=c] button').forEach(function(x){ if(+x.dataset.k===c.a) x.classList.add('r'); else if(x.classList.contains('sel')) x.classList.add('x'); });
       W.querySelectorAll('[data-g=t] button').forEach(function(x){ if(+x.dataset.k===c.t) x.classList.add('r'); else if(x.classList.contains('sel')) x.classList.add('x'); });
       if(sel.c===c.a) p++; if(sel.t===c.t) p++; sc+=p; res.push(p);
       document.getElementById('a18-fb').innerHTML=(p===2?':ik-ok: ':p===1?':ik-ogoh: ':':ik-yoq: ')+'<b>+'+p+'</b> · '+c.why;
       document.getElementById('a18-pr').textContent='Holat '+(i+1)+' / '+C.length+' · ball: '+sc;
-      if(i===C.length-1){ var s=document.getElementById('a18-sum'); s.innerHTML=(sc>=16?':ik-kubok: ':'')+'Yakuniy natija: '+sc+' / 20'+(sc>=16?' — diagnost darajasi!':' 16+ 再试一次'); s.style.color=sc>=16?'var(--ok)':'var(--warn)'; }
+      if(i===C.length-1){ var s=document.getElementById('a18-sum'); s.innerHTML=(sc>=16?':ik-kubok: ':'')+'最终结果： '+sc+' / 20'+(sc>=16?' — 诊断专家水平！':' ——请再试一次，争取 16 分以上。'); s.style.color=sc>=16?'var(--ok)':'var(--warn)'; }
     });
-    document.getElementById('a18-next').addEventListener('click',function(){ if(!done){ document.getElementById('a18-fb').innerHTML=':ik-info: Avval javobni tekshiring.'; return; } if(i<C.length-1){ i++; show(); } });
+    document.getElementById('a18-next').addEventListener('click',function(){ if(!done){ document.getElementById('a18-fb').innerHTML=':ik-info: 请先检查答案。'; return; } if(i<C.length-1){ i++; show(); } });
     document.getElementById('a18-re').addEventListener('click',start);
     start();
   })();
@@ -839,10 +839,10 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"169.254 manzili","task":"<p><code>ipconfig</code> natijasida Wi‑Fi adapterining IPv4 manzili <code>169.254.23.7</code>.</p>","predict":{"q":"这表示什么？","o":["Hammasi joyida","计算机无法从 DHCP 服务器获取地址","DNS 服务器地址","提供商提供的外部IP"],"a":1},"result":"APIPA 地址： DHCP 没有响应.","why":"Windows DHCP’dan manzil ololmasa, o‘ziga 169.254.x.x manzil beradi — Internetga chiqib bo‘lmaydi.","more":"Router, Wi‑Fi paroli, DHCP xizmati va kabelni tekshiring; <code>ipconfig /release</code> va <code>/renew</code>."},
-   {"t":"安全模式测试","task":"<p>在正常模式下，每10分钟就会停机一次.在安全模式下，它运行了一个小时没有任何问题.</p>","predict":{"q":"这种假设是如何发展的？","o":["设备故障 （处理器）","第三方驱动程序或应用","Monitor kabeli","Klaviatura"],"a":1},"result":"也许是启动时下载的程序或驱动程序.","why":"安全模式是充载了最小的驱动程序和服务，如果没有问题，软件比硬件更可疑.","more":"接下来是使用msconfig启动服务组，找到罪祸首."},
-   {"t":"一个更改规则","task":"<p>技术人员同时更换了内存，更新驱动程序和替换热罩.蓝屏消失了.</p>","predict":{"q":"原因是什么？","o":["RAM","Drayver","Qizish","Aniqlab bo‘lmaydi"],"a":3},"result":"Sababni bilmaymiz.","why":"如果我们同时做了三个改变，不清楚哪一个有所帮助，如果问题再次出现，那么就必须从头开始.","more":"一个变化一次，每一个变化一次的测试似乎比较慢，但更准确和更便宜."},
-   {"t":"打开Ping，但没有网站","task":"<p><code>ping 8.8.8.8</code> — javob bor. <code>ping google.com</code> — «Ping request could not find host google.com».</p>","predict":{"q":"哪一个环断裂了？","o":["Wi‑Fi","Router","DNS","Monitor"],"a":2},"result":"DNS：无法将名称转换为IP地址","why":"IP orqali aloqa bor; nom bilan esa yo‘q — demak nomlarni hal qilish ishlamayapti.","more":"<code>nslookup</code>, <code>ipconfig /flushdns</code>适配器的 DNS 设置."}]
+  [{"t":"169.254 地址","task":"<p><code>ipconfig</code> 显示 Wi‑Fi 适配器的 IPv4 地址为 <code>169.254.23.7</code>。</p>","predict":{"q":"这表示什么？","o":["一切正常","电脑没能从 DHCP 服务器获得地址","DNS 服务器地址","运营商分配的公网 IP"],"a":1},"result":"APIPA 地址：DHCP 没有响应。","why":"如果 Windows 从 DHCP 拿不到地址，就自行分配 169.254.x.x——无法上网。","more":"检查路由器、Wi‑Fi 密码、DHCP 服务和网线；执行 <code>ipconfig /release</code> 和 <code>/renew</code>。"},
+   {"t":"安全模式测试","task":"<p>电脑在正常模式下每 10 分钟卡死一次。在安全模式（Safe Mode）下运行一小时毫无问题。</p>","predict":{"q":"假设应偏向哪一边？","o":["硬件故障（处理器）","第三方驱动或软件","显示器线缆","键盘"],"a":1},"result":"很可能是开机时加载的某个程序或驱动。","why":"安全模式只加载最少的驱动和服务。如果问题在其中消失，软件比硬件更可疑。","more":"下一步：做“干净启动”（msconfig），分批启用服务，找出元凶。"},
+   {"t":"一次一改规则","task":"<p>技术员同时换了内存、更新了驱动、换了导热硅脂。蓝屏消失了。</p>","predict":{"q":"原因是什么？","o":["RAM","驱动程序","Qizish","无法确定"],"a":3},"result":"原因不明。","why":"三项改动同时进行——不知道是哪一项起了作用。问题一旦复发，又得从头来过。","more":"一次只改一项并逐项测试——看似慢，实则更准、更省钱。"},
+   {"t":"能 ping 通，网站打不开","task":"<p><code>ping 8.8.8.8</code>——有回复。<code>ping google.com</code>——“Ping request could not find host google.com”。</p>","predict":{"q":"哪个环节断了？","o":["Wi‑Fi","路由器","DNS","显示器"],"a":2},"result":"DNS：域名没有解析成 IP 地址。","why":"按 IP 能通、按域名不通——说明域名解析失效了。","more":"<code>nslookup</code>、<code>ipconfig /flushdns</code>、适配器的 DNS 设置。"}]
   </script></div>
 </section>
 
@@ -855,26 +855,26 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 
   <h3>任务 2：六步法</h3>
   <div class="w-order" data-title="请排列步骤" data-desc="排障方法的正确顺序。"><script type="application/json">
-  ["找出问题：问，重现符号，什么改变了？","假设可能的原因","通过证据验证假设","制定和实施解决方案计划","检查和预防措施","记录标志，原因，解决方案和结果"]
+  ["确认问题：询问、复现症状、问“发生了什么变化？”","对可能原因提出假设","用证据检验假设","制订并实施解决方案","确认功能完全恢复并采取预防措施","记录症状、原因、解决办法和结果"]
   </script></div>
 
   <h3>任务 3：工具与用途</h3>
   <div class="w-match" data-title="配对"><script type="application/json">
-  [["perfmon /rel","日常性和错误历史"],
-   ["eventvwr.msc","源代码的详细事件"],
-   ["mdsched.exe","在重载时检查工作内存"],
+  [["perfmon /rel","按天的稳定性与错误历史"],
+   ["eventvwr.msc","带来源和编号的详细事件"],
+   ["mdsched.exe","重启时检测内存"],
    ["chkdsk C: /scan","在线检查 NTFS 文件系统"],
-   ["sfc /scannow","检查和恢复受保护的系统文件"],
-   ["powercfg /batteryreport","电池容量和使用历史"],
-   ["nslookup","检查域名 DNS 响应"]]
+   ["sfc /scannow","检查并修复受保护的系统文件"],
+   ["powercfg /batteryreport","电池容量与老化记录"],
+   ["nslookup","按域名检查 DNS 应答"]]
   </script></div>
 
   <h3>任务 4：解读事件</h3>
   <div class="w-quiz" data-title="阅读日志"><script type="application/json">
-  [{"q":"系统日志同时显示了Kernel-Power 41和EventLog 6008. 这表明什么？","o":["系统意外停机而不是直接关闭","成功更新Windows","打印机没有纸张","用户输入错误的密码"],"a":0,"e":"Ikkalasi ham kutilmagan o‘chishni qayd etadi; sabab esa boshqa dalillardan topiladi."},
-   {"q":"«Application Error 1000» hodisasida «Faulting module name: nvlddmkm.sys» emas, balki «someplugin.dll» ko‘rsatilgan. Birinchi gipoteza?","o":["这个插件/库是原因","Videokarta kuygan","Disk nosoz","Elektr tarmog‘i"],"a":0,"e":"错误模块是最明显的痕迹. 请关闭插件并重新尝试."},
-   {"q":"一个星期的稳定性指数是10，12日下降到4，那天，图形驱动程序更新在\"新闻\"行.","o":["驱动程序更新强烈的嫌疑人，需要退回测试","Indeks ahamiyatsiz","Disk almashtirilsin","获取一个新的显示器"],"a":0,"e":"Vaqt bo‘yicha moslik — kuchli dalil; Roll Back bilan gipotezani tekshirish mumkin."},
-   {"q":"磁盘153警告日益增加.","o":["备份重要数据","磁盘碎片整理","重新安装 Windows","什么都不做"],"a":0,"e":"磁盘可能正在发生故障."}]
+  [{"q":"系统日志中同时出现“Kernel-Power 41”和“EventLog 6008”。这证实了什么？","o":["系统意外停止，未正常关机","Windows 更新成功","打印机缺纸了","用户输错了密码"],"a":0,"e":"两者都记录了意外关机；原因要从其他证据中找。"},
+   {"q":"“Application Error 1000”事件中“Faulting module name”显示的不是“nvlddmkm.sys”，而是“someplugin.dll”。首先应假设什么？","o":["是这个插件/库的问题","显卡烧毁","Disk nosoz","供电网络"],"a":0,"e":"出错模块是最明确的线索。禁用插件后再试。"},
+   {"q":"一周内稳定性指数一直是 10，12 日降到 4，当天“信息”行有一条显卡驱动更新。结论是？","o":["驱动更新嫌疑很大，应回退测试","指数无关紧要","应更换硬盘","应买新显示器"],"a":0,"e":"时间吻合是有力证据；可用 Roll Back 检验假设。"},
+   {"q":"Disk 153 警告一天比一天多。首先要做什么？","o":["备份重要数据","磁盘碎片整理","重新安装 Windows","什么都不做"],"a":0,"e":"磁盘故障可能正在加剧——数据第一。"}]
   </script></div>
 
   <h3>任务 5：给你的电脑做“体检”</h3>
@@ -897,7 +897,7 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 <section class="sec" data-toc="实验步骤与报告" data-sub="报告">
   <h2>实验步骤与报告格式</h2>
   <div class="w-order" data-title="实验步骤" data-desc="把实验阶段按正确顺序排列。"><script type="application/json">
-  ["下载计算机的基本信息 （型号，OT，磁盘类型）","通过可靠性监控评估总体情况","在事件日志中过关键和错误事件","检查内存，磁盘，系统文件和电池","从底部向上检查网络","为发现的问题表格化假设和证据","编制建议和诊断报告"]
+  ["记录电脑基本信息（型号、操作系统、磁盘类型）","用可靠性监视器评估总体状况","在事件查看器中筛选严重和错误事件","检查内存、磁盘、系统文件和电池","自下而上检查网络","把发现问题的假设和证据填入表格","撰写建议和诊断报告"]
   </script></div>
   <p><b>报告</b>文件：<code>Lab18_Familiya_Guruh.pdf</code>。形式为“诊断记录单”：</p>
   <ul class="checklist">
@@ -929,11 +929,11 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
     <h3>Boss level：“教研室电脑的三个投诉”</h3>
     <p>关于一台电脑的三个投诉：(1) 早上第一次开机要 5 分钟；(2) 下午不时自动关机；(3) Excel 处理大文件时卡死。可靠性监视程序：3 周前安装了“新杀毒软件”，之后指数为 6–7。日志：每天 1–2 条 Kernel-Power 41；没有 Disk 错误。任务管理器：开机启动 11 个程序；内存 4 GB，打开 Excel 时占用 95%。风扇通风孔积了一层灰。<span class="xp">+50 XP</span></p>
     <div class="w-match" data-title="把每个投诉与原因和解决办法对应起来"><script type="application/json">
-    [["清晨缓慢加载","在启动时删除不需要的程序和二次杀毒软件"],
-     ["在中午关闭 （Kernel-Power 41）","采暖：除尘和温度监测"],
-     ["在Excel中大文件的固化","缺少RAM 增加 RAM 或优化工作流程"],
-     ["没有磁盘错误","暂时不需要更换磁盘"],
-     ["稳定性指数3周前下降","时间一致性：检查当天安装的应用"]]
+    [["早上开机慢","启动项多余程序和第二个杀毒软件——删掉多余的"],
+     ["下午自动关机（Kernel-Power 41）","过热：除尘并监测温度"],
+     ["Excel 处理大文件时卡死","内存不足——加内存或优化使用方式"],
+     ["磁盘没有错误","暂时无需更换硬盘"],
+     ["3 周前稳定性指数下降","时间吻合：检查当天安装的程序"]]
     </script></div>
     <p style="margin-top:10px"><b>附加内容（写入报告）：</b>为这台电脑填写“诊断记录单”：每个投诉的证据、结论、优先处理建议和计划性建议。</p>
   </div>
@@ -942,11 +942,11 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"开启可靠性监控的命令？","o":["perfmon /rel","eventvwr","mdsched","msinfo"],"a":0,"e":"perfmon /rel 稳定性指数和错误记录."},
-   {"q":"诊断的第一步是什么？","o":["查找问题： 请求并重现符号","重新安装 Windows","更新所有驱动程序","Diskni formatlash"],"a":0,"e":"没有问题，就不可能有正确的假设."},
-   {"q":"ping 8.8.8.8 ishlaydi, ping google.com — «could not find host». Muammo qayerda?","o":["DNS","无线网络适配器","Kabel","Router quvvati"],"a":0,"e":"有IP连接，没有名称解决方案."},
-   {"q":"电池的设计容量为5万兆瓦时，充满电容量为25，000兆瓦时.","o":["Taxminan 50%","Taxminan 100%","Taxminan 25%","Aniqlab bo‘lmaydi"],"a":0,"e":"25 000 / 50 000 = 0,5."},
-   {"q":"正确的配对来恢复损坏的系统文件？","o":["在 DISM /RestoreHealth 中，然后 sfc /scannow","chkdsk /f，然后是格式","ping，然后是tracert","在 powercfg 之后，mdsched"],"a":0,"e":"DISM 修复系统图像，而 sfc 使用它来恢复文件."}]
+  [{"q":"打开可靠性监视器的命令是？","o":["perfmon /rel","eventvwr","mdsched","msinfo"],"a":0,"e":"perfmon /rel——稳定性指数和错误历史。"},
+   {"q":"诊断的第一步是？","o":["确认问题：询问并复现症状","重新安装 Windows","更新所有驱动","格式化磁盘"],"a":0,"e":"不了解症状、不问“发生了什么变化？”，就提不出正确假设。"},
+   {"q":"ping 8.8.8.8 正常，ping google.com 提示“could not find host”。问题出在哪里？","o":["DNS","Wi‑Fi 适配器","线缆","路由器功率"],"a":0,"e":"IP 连通，但域名无法解析。"},
+   {"q":"电池报告显示 Design capacity 50 000 mWh，Full charge capacity 25 000 mWh。电池“健康度”是？","o":["大约 50%","约 100%","约 25%","无法确定"],"a":0,"e":"25 000 / 50 000 = 0,5."},
+   {"q":"修复损坏系统文件的正确组合是？","o":["DISM /RestoreHealth，然后 sfc /scannow","chkdsk /f，然后 format","ping，然后 tracert","powercfg，然后 mdsched"],"a":0,"e":"DISM 修复系统映像，sfc 再利用它恢复文件。"}]
   </script></div>
 </section>
 
@@ -968,7 +968,7 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“现代技术设备的诊断与故障识别方法”</b>（8 学时；与第 17、18 次实验课一起完成）。本部分为<b>硬件与系统诊断</b>。针对你所在变体中的技术设备，准备：典型故障及其症状表、诊断工具（系统内置和制造商提供的）、“症状 → 原因 → 检查 → 解决”树状图（流程图）和诊断记录单样式。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["桌面电脑：自动关闭并重新启动.","笔记本电脑：电池故障，加热和电源问题.","硬盘和SSD：故障标志，智能化和数据存储.","工作记忆：蓝屏和记忆测试.","激光打印机/MFP：纸张缩，暗印刷，离线状态.","投影机：没有图像，无光线，有热通道，灯/源资源.","监视器：没有信号，线条，连接有线，端口，面板.","Wi-Fi 和局部网络：有连接，没有互联网.","网络摄像头和麦克风：视频会议没有图片/声音.","互动面板：传感器故障，校准和与计算机的连接.","智能手机：快速放电，过热，连接问题.","实验室计算机课：计划在一天内检查15台电脑."]
+  ["台式机：自行关机和重启。","笔记本：与电池、过热和供电有关的故障。","HDD 和 SSD：故障征兆、SMART 与数据抢救。","内存：蓝屏与内存测试。","激光打印机/一体机：卡纸、打印浅淡、“脱机”状态。","投影仪：无画面、画面暗淡、过热关机、灯泡/光源寿命。","显示器：“No signal”、条纹、闪烁——线缆、接口、面板。","Wi‑Fi 与局域网：已连接但无法上网。","摄像头和麦克风：视频会议中没有画面/声音。","交互式大屏：触控失灵、校准、与电脑的连接。","智能手机：耗电快、发热、连接问题。","计算机教室：一天内检查 15 台电脑的计划。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1165,7 +1165,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1179,7 +1179,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1200,7 +1200,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1311,7 +1311,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

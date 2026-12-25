@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"VGA (D-Sub 15)","d":"It's an analog image interface, a three-row connector with 15 contacts that is bolted on by screws."},
-   {"t":"HDMI","d":"Digital picture + sound connectors: A (standard), C (mini), D (micro) and cable types are High Speed, Premium High Speed, Ultra High Speed."},
-   {"t":"DisplayPort (DP)","d":"A digital interface for computer monitors that also transmits audio. The one-cornered slant connector, often with a lock cord. MST Multiple monitors from a single port."},
-   {"t":"O‘tkazuvchanlik (bandwidth)","d":"The amount of data that the interface can transmit per second, Gbit/s. Increasing the bandwidth × frequency × color depth increases the desired throughput."},
-   {"t":"USB-C","d":"Simmetrik (ikki tomonlama) ulagich. Ichidagi protokol har xil bo‘lishi mumkin: USB 2.0 dan USB4/Thunderbolt gacha, DP Alt Mode, Power Delivery."},
-   {"t":"DP Alt mode","d":"The mode in which a DisplayPort signal is transmitted over USB-C. If the port supports it, the USB-C → HDMI/DP adapter provides the image."},
-   {"t":"Power Delivery (PD)","d":"USB-C power agreement standard: high voltage and power (e.g., 20 V) for charging laptops"},
-   {"t":"The active converter","d":"An electronic adapter that changes the type of signal: for example, digital HDMI → analog VGA."},
-   {"t":"Active signal mode","d":"The actual bandwidth, frequency and color depth displayed in Windows Advanced Display Settings."}
+   {"t":"VGA (D-Sub 15)","d":"An analog video interface, a 15-pin three-row connector fastened with screws. Carries no sound."},
+   {"t":"HDMI","d":"Digital picture + sound. Connectors: A (standard), C (mini), D (micro). Cable categories: High Speed, Premium High Speed, Ultra High Speed."},
+   {"t":"DisplayPort (DP)","d":"A digital interface for computer monitors that carries sound too. The connector has one slanted corner and often a latch. MST — several monitors from one port."},
+   {"t":"Bandwidth (bandwidth)","d":"The amount of data an interface can carry per second, Gbit/s. As resolution × refresh rate × color depth grows, the required bandwidth grows."},
+   {"t":"USB-C","d":"A symmetrical (reversible) connector. The protocol inside varies: from USB 2.0 to USB4/Thunderbolt, DP Alt Mode, Power Delivery."},
+   {"t":"DP Alt Mode","d":"The mode of sending a DisplayPort signal over USB-C. If the port supports it, a USB-C → HDMI/DP adapter gives a picture."},
+   {"t":"Power Delivery (PD)","d":"The power negotiation standard over USB-C: higher voltage and power for charging laptops (for example, 20 V)."},
+   {"t":"Active converter","d":"An adapter with electronics that changes the signal type: for example, digital HDMI → analog VGA. Direction matters!"},
+   {"t":"Active signal mode","d":"The actual resolution, refresh rate and color depth shown in Windows “Advanced display” settings (Advanced display)."}
   ]
   </script></div>
 </section>
@@ -711,10 +711,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout def"><span class="ct">Required bandwidth: an approximate formula</span><p><b>B ≈ width × height × refresh rate × bits/pixel × k</b>, where bits/pixel = 3 × (bits per channel): 8 bit → 24, 10 bit → 30; <b>k ≈ 1.1</b> is a margin for the service intervals between frames (blanking) (the exact value depends on the timing standard). For example, 1920×1080@60, 8 bit: 1920·1080·60·24·1.1 ≈ 3.28 Gbit/s.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Any port with a USB-C connector can output images.","a":false,"e":"Ports that only support DP Alt Mode or image over Thunderbolt/USB4. See the DP or lightning symbol next to the port and manual."},
-   {"s":"There's no sound on the VGA.","a":true,"e":"VGA faqat analog tasvir signali; ovoz uchun alohida 3,5 mm kabel kerak."},
-   {"s":"HDMI → VGA and VGA → HDMI adapters are the same thing, it just depends on which end you connect to.","a":false,"e":"They're different converters: one that converts digital to analog, the other that converts analog to digital."},
-   {"s":"Ko‘k rangli USB-A port odatda USB 3.x ekanini bildiradi.","a":true,"e":"Many manufacturers make the SuperSpeed ports blue, but this is not a hard and fast rule. See also SS sign and passport."}]
+  [{"s":"Any port with a USB-C connector can output a picture.","a":false,"e":"Only ports that support video via DP Alt Mode or Thunderbolt/USB4. Look for a DP or lightning mark by the port and check the manual."},
+   {"s":"Sound is not carried over VGA.","a":true,"e":"VGA is only an analog video signal; sound needs a separate 3.5 mm cable."},
+   {"s":"HDMI → VGA and VGA → HDMI adapters are the same; it only depends on which end goes where.","a":false,"e":"They are different converters: one turns a digital signal into analog, the other analog into digital. The direction is fixed."},
+   {"s":"A blue USB-A port usually means USB 3.x.","a":true,"e":"Many manufacturers make SuperSpeed ports blue, but it is not a strict rule — also check the “SS” mark and the data sheet."}]
   </script></div>
 </section>
 
@@ -743,14 +743,14 @@ code{color:var(--accent)}
     var S='stroke="#A78BFA" stroke-width="2.5" fill="rgba(167,139,250,.12)"', D='fill="#A78BFA"';
     function dots(x0,y0,n,dx,r){ var s=''; for(var i=0;i<n;i++) s+='<circle cx="'+(x0+i*dx)+'" cy="'+y0+'" r="'+r+'" '+D+'/>'; return s; }
     var P=[
-      ['vga','<path d="M22 14 H138 L126 62 H34 Z" '+S+'/>'+dots(44,26,5,18,3.2)+dots(37,38,5,18,3.2)+dots(44,50,5,18,3.2)+'<circle cx="10" cy="38" r="5" '+S+'/><circle cx="150" cy="38" r="5" '+S+'/>','15 contacts, 3 rows, screws'],
-      ['dvi','<rect x="14" y="16" width="132" height="44" rx="4" '+S+'/>'+dots(28,28,8,10,2.4)+dots(28,38,8,10,2.4)+dots(28,48,8,10,2.4)+'<rect x="118" y="35" width="18" height="5" '+D+'/>','flat plate + contacts'],
-      ['hdmi','<path d="M20 22 H140 V44 L128 56 H32 L20 44 Z" '+S+'/><rect x="36" y="32" width="88" height="8" rx="2" '+D+'/>','lower hypotenuse'],
-      ['dp','<path d="M24 20 H136 V58 H40 L24 44 Z" '+S+'/><rect x="42" y="32" width="80" height="8" rx="2" '+D+'/>','only one angle perpendicular'],
-      ['mdp','<path d="M52 24 H108 V54 L100 60 H60 L52 54 Z" '+S+'/><rect x="62" y="36" width="36" height="7" rx="2" '+D+'/>','small, bottom angles are slanted'],
-      ['usba','<rect x="30" y="22" width="100" height="34" rx="2" '+S+'/><rect x="38" y="30" width="84" height="10" '+D+'/>','rectangle with a tongue inside'],
-      ['usbb','<path d="M54 28 L64 18 H96 L106 28 V60 H54 Z" '+S+'/><rect x="66" y="32" width="28" height="18" rx="2" '+D+'/>','about square, with a slanted top (printer)'],
-      ['usbc','<rect x="40" y="26" width="80" height="26" rx="13" '+S+'/><rect x="54" y="36" width="52" height="6" rx="3" '+D+'/>','oval, simmetrik']
+      ['vga','<path d="M22 14 H138 L126 62 H34 Z" '+S+'/>'+dots(44,26,5,18,3.2)+dots(37,38,5,18,3.2)+dots(44,50,5,18,3.2)+'<circle cx="10" cy="38" r="5" '+S+'/><circle cx="150" cy="38" r="5" '+S+'/>','15 pins, 3 rows, screws'],
+      ['dvi','<rect x="14" y="16" width="132" height="44" rx="4" '+S+'/>'+dots(28,28,8,10,2.4)+dots(28,38,8,10,2.4)+dots(28,48,8,10,2.4)+'<rect x="118" y="35" width="18" height="5" '+D+'/>','a flat tongue + contacts'],
+      ['hdmi','<path d="M20 22 H140 V44 L128 56 H32 L20 44 Z" '+S+'/><rect x="36" y="32" width="88" height="8" rx="2" '+D+'/>','two bottom corners slanted'],
+      ['dp','<path d="M24 20 H136 V58 H40 L24 44 Z" '+S+'/><rect x="42" y="32" width="80" height="8" rx="2" '+D+'/>','only one corner slanted'],
+      ['mdp','<path d="M52 24 H108 V54 L100 60 H60 L52 54 Z" '+S+'/><rect x="62" y="36" width="36" height="7" rx="2" '+D+'/>','small, bottom corners slanted'],
+      ['usba','<rect x="30" y="22" width="100" height="34" rx="2" '+S+'/><rect x="38" y="30" width="84" height="10" '+D+'/>','a rectangle with a tongue inside'],
+      ['usbb','<path d="M54 28 L64 18 H96 L106 28 V60 H54 Z" '+S+'/><rect x="66" y="32" width="28" height="18" rx="2" '+D+'/>','nearly square, slanted top (printer)'],
+      ['usbc','<rect x="40" y="26" width="80" height="26" rx="13" '+S+'/><rect x="54" y="36" width="52" height="6" rx="3" '+D+'/>','oval, symmetrical']
     ];
     var NM={vga:'VGA (D-Sub)',dvi:'DVI-D',hdmi:'HDMI (A)',dp:'DisplayPort',mdp:'Mini DisplayPort',usba:'USB-A',usbb:'USB-B',usbc:'USB-C'};
     var order=P.slice().sort(function(){ return Math.random()-.5; }), g=w.querySelector('.a13-g');
@@ -760,7 +760,7 @@ code{color:var(--accent)}
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       g.querySelectorAll('.a13-c').forEach(function(d){ var ok=d.querySelector('select').value===d.dataset.k; d.className='a13-c '+(ok?'ok':'no'); if(ok) got++;
         var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'Belgi: '+p[2]; });
-      w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' you know the connectors by sight!':'');
+      w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' — you know connectors by sight!':'');
       w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'Port aniqlagich'); });
   })();
   </script>
@@ -833,10 +833,10 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on real equipment"><script type="application/json">
-  [{"t":"Full HD over VGA","task":"<p>Connect the monitor over VGA at 1920×1080 and compare the fine text to an HDMI connection.</p>","predict":{"q":"What's the difference?","o":["On VGA, text may be slightly grayed out with number on the edges","Farq yo‘q","VGA tiniqroq","On VGA , colors are inverted"],"a":0},"result":"An analog signal is renumbered on a digital matrix so that the text appears smoother if its phase and synchrony are not clear.","why":"VGA analog; kabel sifati va uzunligi signalga ta’sir qiladi. Monitor menyusidagi «Auto Adjust» buni qisman tuzatadi.","more":"Run Auto Adjust (or Clock/Phase) from the monitor menu and compare again."},
-   {"t":"USB 3 fleshka USB 2.0 portda","task":"<p>Tez fleshkani avval ko‘k (USB 3.x), keyin qora (USB 2.0) portga ulab, bir xil faylni nusxalang.</p>","predict":{"q":"How does the copying speed change?","o":["USB 2.0 portda sezilarli sekinroq (odatda 40 MB/s atrofidan oshmaydi)","Bir xil","USB 2.0 tezroq","Fleshka ishlamaydi"],"a":0},"result":"USB 2.0 da tezlik nazariy 480 Mbit/s bilan cheklanadi, amalda odatda o‘nlab MB/s.","why":"The connection works on the lowest common denominator of both sides.","more":"On some PCs, Windows also sends a message that says device may run faster."},
-   {"t":"Old HDMI cable and 4K@ 60","task":"<p>Connect the 4K@60 monitor to an older (High Speed) HDMI cable, then a Premium High Speed or DP cable and compare the frequency on the Advanced display.</p>","predict":{"q":"What can happen to an old cable?","o":["30 Hz drop, fading or image breaking","Always runs at 4K@ 60","The sound is gone, the image is great","Permission increases to 8K"],"a":0},"result":"If the cable is not transmitting at a steady rate, the system will either choose low mode or lose signal.","why":"4K@60 (8 bit) ≈ 13 Gbit/s kerak; High Speed kabel 10,2 Gbit/s uchun sertifikatlangan.","more":"Look at the certificate label on the cable box."},
-   {"t":"The USB-C adapter is No Signal","task":"<p>Connect the USB-C → HDMI adapter to another USB-C port on your laptop (if available).</p>","predict":{"q":"Why does it work on one port and not another?","o":["Only some ports support DP Alt Mode/Thunderbolt","Adapter not two-way","Kabel uzunligi","Windows litsenziyasi"],"a":0},"result":"On some laptops, only one (often designated) USB-C port will output images.","why":"It's the same shape, different capabilities inside the port.","more":"Look for the DP or lightning symbol next to a port."}]
+  [{"t":"Full HD over VGA","task":"<p>Connect the monitor over VGA at 1920×1080 and compare small text with an HDMI connection.</p>","predict":{"q":"What difference might there be?","o":["Over VGA text is a little softer and may have a “shadow” at the edges","No difference","VGA tiniqroq","Over VGA the colors are inverted"],"a":0},"result":"The analog signal is redigitized on the digital matrix — if phase and sync are not exact, the text looks softer.","why":"VGA is analog; cable quality and length affect the signal. “Auto Adjust” in the monitor menu partly fixes this.","more":"Run Auto Adjust (or Clock/Phase) in the monitor menu and compare again."},
+   {"t":"A USB 3 flash drive in a USB 2.0 port","task":"<p>Plug a fast flash drive first into a blue (USB 3.x), then a black (USB 2.0) port and copy the same file.</p>","predict":{"q":"How does the copy speed change?","o":["Noticeably slower on the USB 2.0 port (usually not above about 40 MB/s)","The same","USB 2.0 is faster","The flash drive does not work"],"a":0},"result":"On USB 2.0 speed is limited to the theoretical 480 Mbit/s, in practice usually tens of MB/s.","why":"A connection runs at the lowest generation common to both sides.","more":"On some computers Windows also shows a “device can perform faster” notification."},
+   {"t":"An old HDMI cable and 4K@60","task":"<p>Connect a 4K@60 monitor with an old (High Speed) HDMI cable, then with a Premium High Speed or DP cable, and compare the refresh rate in Advanced display.</p>","predict":{"q":"What can happen with the old cable?","o":["Dropping to 30 Hz, flickering or picture dropouts","4K@60 always works","The sound disappears, the picture is perfect","The resolution rises to 8K"],"a":0},"result":"If the cable cannot carry the required speed stably, the system chooses a lower mode or the signal drops.","why":"4K@60 (8 bit) needs ≈ 13 Gbit/s; a High Speed cable is certified for 10.2 Gbit/s.","more":"Look at the certification label on the cable box."},
+   {"t":"USB-C adapter “No Signal”","task":"<p>Try plugging the USB-C → HDMI adapter into another USB-C port of the laptop (if there is one).</p>","predict":{"q":"Why might it work in one port and not in another?","o":["Only some ports support DP Alt Mode/Thunderbolt","The adapter is not two-way","Cable length","Windows license"],"a":0},"result":"On some laptops only one (often marked) USB-C port outputs a picture.","why":"The shape is the same, the capabilities inside the port differ.","more":"Look for a DP or lightning mark next to the port."}]
   </script></div>
 </section>
 
@@ -849,7 +849,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
    ["USB 3.2 Gen 1","5 Gbit/s"],
    ["USB 3.2 Gen 2","10 Gbit/s"],
    ["USB 3.2 Gen 2×2","20 Gbit/s"],
-   ["USB4 (version 1) / Thunderbolt 4 is not supported","40 Gbit/s"],
+   ["USB4 (version 1) / Thunderbolt 4","40 Gbit/s"],
    ["USB4 v2 / Thunderbolt 5","80 Gbit/s"]]
   </script></div>
 
@@ -872,12 +872,12 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   (function(){
     var w=document.getElementById('a13-cab'); if(!w) return;
     var S=[
-      ['The old projector only has a VGA input, and the laptop only has an HDMI output.','Source: HDMI → Receiver is VGA',['Cable from HDMI to HDMI','HDMI → VGA active converter','VGA to HDMI converter','Cable to VGAVGA'],[1],'The digital signal needs to be converted into analog: the source is HDMI, so it\'s HDMI → VGA.'],
-      ['4K@60 (8 bit) monitor: HDMI 2.0 va DP 1.2 kirishlari; videokartada HDMI 2.0 va DP 1.4.','Kerak ≈ 13,1 Gbit/s',['The old High Speed HDMI cable (10.2 Gbit/s)','DisplayPort kabel','Premium high speed HDMI cable (18 Gbit/s)','VGA kabel'],[1,2],'DP 1.2 (≈17,28) va HDMI 2.0 (≈14,4) yetadi; kabel ham shu tezlikka sertifikatlangan bo‘lishi kerak.'],
-      ['Ultrabukda faqat USB-C (DP Alt Mode bor), monitor — HDMI 2.0, kerak 4K@60.','Manba: USB-C → Qabul qiluvchi: HDMI 2.0',['USB-C → HDMI adapter, which is marked 4K@30','USB-C → HDMI adapter, «4K@60 / HDMI 2.0» deb yozilgan','The USB-A → HDMI adapter is','HDMI to USB-C adapter'],[1],'Adapter chipi ham HDMI 2.0 rejimini qo‘llashi kerak; 4K@30 adapter tasvir beradi, lekin 30 Hz da.'],
-      ['O‘yin konsoli va televizor: 4K@120 kerak, ikkalasida HDMI 2.1.','Kerak ≈ 26 Gbit/s',['Ultra High Speed HDMI cable','High Speed HDMI Cable','DP → passive adapter to HDMI','Optical audio cable'],[0],'4K@120 uchun HDMI 2.1 tezligi va Ultra High Speed sertifikatli kabel kerak.'],
-      ['Tashqi SSD (USB 3.2 Gen 2, 10 Gbit/s). Noutbukda: qora USB-A (2.0), ko‘k USB-A (Gen 1), USB-C (Gen 2).','Which port do you connect to?',['Qora USB-A','Ko‘k USB-A','USB-C (Gen 2)','Farqi yo‘q'],[2],'Eng yuqori umumiy avlod — Gen 2 (10 Gbit/s); boshqa portlarda tezlik 5 yoki 0,48 Gbit/s bilan cheklanadi.'],
-      ['A printer (USB-B input) and a computer (USB-A ports) in the office .','Source: USB-A → Receiver is USB-B',['USB A–B kabel','USB A–A kabel','Micro-USB kabel','HDMI kabel'],[0],'Printerlarda an’anaviy USB-B uya; standart «printer kabeli» — USB A–B.']
+      ['An old projector has only a VGA input, and the laptop only an HDMI output.','Source: HDMI → Receiver: VGA',['HDMI–HDMI cable','HDMI → VGA active converter','VGA → HDMI converter','VGA–VGA cable'],[1],'The digital signal must be turned into analog: the source is HDMI, so HDMI → VGA.'],
+      ['A 4K@60 (8 bit) monitor: HDMI 2.0 and DP 1.2 inputs; the graphics card has HDMI 2.0 and DP 1.4.','Required ≈ 13.1 Gbit/s',['An old “High Speed” HDMI cable (10.2 Gbit/s)','DisplayPort cable','Premium High Speed HDMI cable (18 Gbit/s)','VGA cable'],[1,2],'DP 1.2 (≈17.28) and HDMI 2.0 (≈14.4) are enough; the cable must also be certified for that speed.'],
+      ['The ultrabook has only USB-C (with DP Alt Mode), the monitor — HDMI 2.0, 4K@60 is needed.','Source: USB-C → Receiver: HDMI 2.0',['A USB-C → HDMI adapter labeled “4K@30”','A USB-C → HDMI adapter labeled “4K@60 / HDMI 2.0”','USB-A → HDMI adapter','HDMI → USB-C adapter'],[1],'The adapter chip must also support HDMI 2.0 mode; a 4K@30 adapter will give a picture, but at 30 Hz.'],
+      ['Game console and TV: 4K@120 is needed, both have HDMI 2.1.','Required ≈ 26 Gbit/s',['Ultra High Speed HDMI cable','High Speed HDMI cable','DP → HDMI passive adapter','Optical audio cable'],[0],'4K@120 requires HDMI 2.1 speed and an Ultra High Speed certified cable.'],
+      ['External SSD (USB 3.2 Gen 2, 10 Gbit/s). On the laptop: black USB-A (2.0), blue USB-A (Gen 1), USB-C (Gen 2).','Which port do you connect to?',['Black USB-A','Blue USB-A','USB-C (Gen 2)','It makes no difference'],[2],'The highest common generation is Gen 2 (10 Gbit/s); on the other ports speed is limited to 5 or 0.48 Gbit/s.'],
+      ['Department printer (USB-B input) and a computer (USB-A ports).','Source: USB-A → Receiver: USB-B',['USB A–B cable','USB A–A cable','Micro-USB cable','HDMI cable'],[0],'Printers have a traditional USB-B socket; the standard “printer cable” is USB A–B.']
     ];
     var box=w.querySelector('.a13-ss');
     S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a13-s';
@@ -885,7 +885,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a13-s').forEach(function(d,i){ var v=d.querySelector('select').value, ok=v!==''&&S[i][3].indexOf(+v)>=0; d.className='a13-s '+(ok?'ok':'no'); d.querySelector('small').textContent=(ok?'✓ ':'✗ ')+S[i][4]; if(ok) got++; });
       w.querySelector('.a13-res').textContent=got+' / '+S.length; w.querySelector('.w-score').textContent=got+' / '+S.length;
-      if(window.KG&&KG.setScore) KG.setScore('a13-cab',got,S.length,'Kabel tanlash'); });
+      if(window.KG&&KG.setScore) KG.setScore('a13-cab',got,S.length,'Choosing a cable'); });
   })();
   </script>
 
@@ -913,16 +913,16 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
       w.querySelectorAll('.a13-x').forEach(function(d,i){ var f=d.querySelector('input,select'), ok;
         if(typeof A[i]==='number'){ var v=parseFloat(f.value.replace(',','.')); ok=!isNaN(v)&&Math.abs(v-A[i])<=0.02*A[i]; } else ok=f.value===A[i];
         var k=d.querySelector('.a13-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a13-res').textContent=got+' / 5'+(got===5?' — a’lo!':' — maslahat: a) ≈ 11,68; c) ≈ 16,42 Gbit/s ni tekshirib ko‘ring.');
-      w.querySelector('.w-score').textContent=got+' / 5'; if(window.KG&&KG.setScore) KG.setScore('a13-q',got,5,'O‘tkazuvchanlik hisobi'); });
+      w.querySelector('.a13-res').textContent=got+' / 5'+(got===5?' — excellent!':' — tip: check a) ≈ 11.68; c) ≈ 16.42 Gbit/s.');
+      w.querySelector('.w-score').textContent=got+' / 5'; if(window.KG&&KG.setScore) KG.setScore('a13-q',got,5,'Bandwidth calculation'); });
   })();
   </script>
 
   <div class="w-quiz" data-title="5. Windows tools" data-desc="4 questions."><script type="application/json">
-  [{"q":"Where do I see the actual bandwidth, frequency and bit depth of a monitor?","o":["Settings → System → Display → Additional display settings","Settings → Customization → Themes","Control panel → Fonts","Task Manager → Starting"],"a":0,"e":"Advanced display → Display information: active signal mode, bit depth and color format."},
-   {"q":"How do you see which host controller the USB device is connected to?","o":["Device Manager → Appearance → Devices by Connection","dxdiag → Sound","ipconfig","Disk Cleanup"],"a":0,"e":"Devices by connection displays the device in a tree view below the controller and hub."},
-   {"q":"Which tool stores a text report about the graphics card and current mode?","o":["dxdiag (Save All Information)","notepad","mspaint","calc"],"a":0,"e":"The DirectX diagnostic tool saves all the data to .txt."},
-   {"q":"List of currently connected USB devices in PowerShell:","o":["Get-PnpDevice -PresentOnly -Class USB","Get-Process","Get-Date","Get-ChildItem C:\\"],"a":0,"e":"Get-PnpDevice lists Plug and Play devices by class."}]
+  [{"q":"Where can you see the monitor’s actual resolution, refresh rate and bit depth?","o":["Settings → System → Display → Advanced display","Settings → Personalization → Themes","Control Panel → Fonts","Task Manager → Startup"],"a":0,"e":"Advanced display → Display information: active signal mode, bit depth, color format."},
+   {"q":"How do you see which host controller a USB device is connected to?","o":["Device Manager → View → Devices by connection","dxdiag → Sound","ipconfig","Disk Cleanup"],"a":0,"e":"The Devices by connection tree view shows the device under its controller and hub."},
+   {"q":"Which tool can save a text report about the graphics card and the current mode?","o":["dxdiag (Save All Information)","notepad","mspaint","calc"],"a":0,"e":"The DirectX Diagnostic Tool saves all the information to a .txt file."},
+   {"q":"List of currently connected USB devices in PowerShell:","o":["Get-PnpDevice -PresentOnly -Class USB","Get-Process","Get-Date","Get-ChildItem C:\\"],"a":0,"e":"Get-PnpDevice shows Plug and Play devices by class."}]
   </script></div>
 
   <h3>6. On a real computer</h3>
@@ -936,11 +936,11 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   </ul>
 
   <div class="w-tf" data-title="7. Cables and adapters" data-desc="5 statements."><script type="application/json">
-  [{"s":"A simple passive adapter (if there is a DP++ port) will often be enough to connect an HDMI monitor from the DisplayPort output .","a":true,"e":"Dual-mode (DP++) port HDMI signalini o‘zi chiqara oladi; teskari yo‘nalish (HDMI → DP) uchun esa faol konverter kerak."},
-   {"s":"The more expensive an HDMI cable is, the brighter the colors.","a":false,"e":"The digital signal either arrives or it arrives by mistake. Certificate for the desired speed (High Speed, Premium, Ultra)."},
-   {"s":"An active or optical cable, or an HDBaseT extender is used for HDMI over very long distances.","a":true,"e":"Passiv mis kabelda signal masofa bilan susayadi; uzun liniyalarda kuchaytirish yoki boshqa uzatish usuli kerak."},
-   {"s":"USB-C cables are all the same: 100 W of charge and 40 Gbit/s.","a":false,"e":"USB-C kabellar USB 2.0 tezlikli oddiy zaryad kabelidan tortib, 40/80 Gbit/s va 240 W gacha bo‘lgan turlarga bo‘linadi — yorliqqa qarang."},
-   {"s":"A separate audio cable is required to transmit sound over a VGA cable.","a":true,"e":"VGA is image only."}]
+  [{"s":"From a DisplayPort output to an HDMI monitor, a simple passive adapter is often enough (if the port is DP++).","a":true,"e":"A dual-mode (DP++) port can output an HDMI signal by itself; the reverse direction (HDMI → DP) needs an active converter."},
+   {"s":"The more expensive the HDMI cable, the brighter the picture colors.","a":false,"e":"A digital signal either arrives or arrives with errors. What matters is certification for the required speed (High Speed, Premium, Ultra)."},
+   {"s":"For very long distances, HDMI uses an active or optical cable, or an HDBaseT extender.","a":true,"e":"In a passive copper cable the signal weakens with distance; long runs need amplification or another transmission method."},
+   {"s":"All USB-C cables are the same: they support 100 W charging and 40 Gbit/s.","a":false,"e":"USB-C cables range from simple USB 2.0 charging cables to types rated up to 40/80 Gbit/s and 240 W — check the label."},
+   {"s":"Sending sound over a VGA connection requires a separate audio cable.","a":true,"e":"VGA carries picture only."}]
   </script></div>
 </section>
 
@@ -973,11 +973,11 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     <script>
     (function(){
       var w=document.getElementById('a13-boss'); if(!w) return;
-      var I=[['12 m active (optical) HDMI cable from desk to projector',1],['USB-C to HDMI adapter (DP Alt Mode) is used',1],['VGA → HDMI active converter (USB powered, with audio input)',1],['HDMI to VGA converter',0],['12 m common passive low cost HDMI cable',0],['DisplayPort → HDMI connector',0],['USB-A uzaytirgich 5 m',0],['Ikkinchi proyektor',0]];
+      var I=[['12 m active (optical) HDMI cable — from the lectern to the projector',1],['USB-C → HDMI adapter (DP Alt Mode)',1],['VGA → HDMI active converter (USB-powered, with audio input)',1],['HDMI → VGA converter',0],['12 m ordinary cheap passive HDMI cable',0],['DisplayPort → HDMI adapter',0],['USB-A extension cable, 5 m',0],['A second projector',0]];
       var box=w.querySelector('.a13-bx'); I.forEach(function(x,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" data-i="'+i+'"> <span>'+x[0]+'</span>'; box.appendChild(l); });
       w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
         box.querySelectorAll('label').forEach(function(l,i){ var c=l.querySelector('input').checked, ok=c===!!I[i][1]; l.className=ok?'ok':'no'; if(ok) got++; });
-        w.querySelector('.a13-res').textContent=got===I.length?'8 / 8 perfect set! Each laptop is connected to the projector by a single cable.':got+' / 8. Har bir noutbuk uchun yo‘lni chizing: noutbuk porti → (adapter) → uzun kabel → proyektor HDMI.';
+        w.querySelector('.a13-res').textContent=got===I.length?'8 / 8 — a perfect set! Every laptop reaches the projector over a single cable.':got+' / 8. Trace the path for each laptop: laptop port → (adapter) → long cable → projector HDMI.';
         if(window.KG&&KG.setScore) KG.setScore('a13-boss',got,I.length,'Boss: connection box'); });
     })();
     </script>
@@ -992,11 +992,11 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     <div><span class="e">:ik-bino:</span><b>Lecture halls</b>There are still many old VGA projectors — an HDMI → VGA converter in your bag saves the presentation.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which interface is voiceless?","o":["VGA","HDMI","DisplayPort","USB-C (also known as DP Alt Mode)"],"a":0,"e":"VGA is analog only."},
-   {"q":"What is the lowest HDMI version that's good enough for 4K@60 (8 bit)?","o":["HDMI 2.0","HDMI 1.4","HDMI 1.3","Har qanday"],"a":0,"e":"Taxminan 13 Gbit/s kerak; HDMI 2.0 ≈ 14,4 Gbit/s."},
-   {"q":"USB 3.2 Gen 2 nominal tezligi?","o":["10 Gbit/s","5 Gbit/s","480 Mbit/s","40 Gbit/s"],"a":0,"e":"Gen 1 5, Gen 2 10, and Gen 2×2 20 Gbit/s."},
-   {"q":"The laptop is HDMI, the projector is VGA.","o":["HDMI → VGA active converter","VGA to HDMI converter","Cable from HDMI to HDMI","USB-A kabel"],"a":0,"e":"The source is digital (HDMI), the receiver is analog (VGA)."},
-   {"q":"Is this the correct idea for a USB-C connector?","o":["Bu ulagich shakli; ichidagi protokol va quvvat imkoniyatlari har xil bo‘lishi mumkin","Always 40 Gbit/s","For charging only","Apple devices only"],"a":0,"e":"Identify port options from the tags and passport."}]
+  [{"q":"Which interface does not carry audio?","o":["VGA","HDMI","DisplayPort","USB-C (DP Alt Mode)"],"a":0,"e":"VGA carries only an analog picture."},
+   {"q":"What is the lowest HDMI version sufficient for 4K@60 (8-bit)?","o":["HDMI 2.0","HDMI 1.4","HDMI 1.3","Any"],"a":0,"e":"About 13 Gbit/s is needed; HDMI 2.0 ≈ 14.4 Gbit/s."},
+   {"q":"Nominal speed of USB 3.2 Gen 2?","o":["10 Gbit/s","5 Gbit/s","480 Mbit/s","40 Gbit/s"],"a":0,"e":"Gen 1 — 5, Gen 2 — 10, Gen 2×2 — 20 Gbit/s."},
+   {"q":"The laptop has HDMI, the projector only VGA. What is needed?","o":["HDMI → VGA active converter","VGA → HDMI converter","HDMI–HDMI cable","USB-A cable"],"a":0,"e":"The source is digital (HDMI), the receiver is analog (VGA)."},
+   {"q":"Which statement about the USB-C connector is correct?","o":["It is a connector shape; the protocol and power capabilities behind it can differ","It always runs at 40 Gbit/s","It is used only for charging","It exists only on Apple devices"],"a":0,"e":"Check what a port can do by its markings and the spec sheet."}]
   </script></div>
 </section>
 
@@ -1018,18 +1018,18 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“A comparative study of HDMI, DisplayPort, USB, USB-C and Thunderbolt interfaces”</b> (6 hours). For the situation in your variant, draw up a comparison table based on the official specifications of the interfaces (bandwidth, maximum modes, sound, power, cable categories, maximum length recommendations), calculate the required bandwidth and draw a connection diagram.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The player: 2560×1440@165 Hz monitor and a modern video card.",
-   "Video editor: two 4K@60 10 bit monitors on one laptop.",
-   "Office: only a laptop with USB-C port, 2 monitors via dock, LAN and charging.",
-   "University auditorium: connecting to a projector 15 m from the department.",
-   "Home theater: 4K@120 television, console and soundbar (eARC).",
+  ["Gamer: a 2560×1440@165 Hz monitor and a modern graphics card.",
+   "Video editor: two 4K@60 10-bit monitors on one laptop.",
+   "Office: a laptop with only USB-C ports, 2 monitors, LAN and charging via a docking station.",
+   "University auditorium: connecting to a projector 15 m from the lectern.",
+   "Home theater: 4K@120 TV, console and soundbar (eARC).",
    "Engineering lab: old VGA monitors and new computers.",
-   "Mobile journalist: from smartphone/tablet to projector and monitor.",
-   "Data backup: comparison of USB generations for an external SSD and HDD.",
-   "Design studio: Thunderbolt external hard drive and a 5K monitor.",
-   "Digital signage: the transmission of images over long distances.",
-   "Computer Club: Standardizing cables and adapters for 20 seats.",
-   "Videoconferencing room: connecting a camera, display and laptop with one USB-C cable."]
+   "Mobile journalist: output from a smartphone or tablet to a projector and monitor.",
+   "Data backup: comparing USB generations for external SSDs and HDDs.",
+   "Design studio: a Thunderbolt external disk array and a 5K monitor.",
+   "Digital advertising screens (digital signage): sending video over long distances.",
+   "Computer club: standardizing cables and adapters for 20 seats.",
+   "Videoconference room: connecting camera, display and laptop with a single USB-C cable."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1261,7 +1261,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1372,7 +1372,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

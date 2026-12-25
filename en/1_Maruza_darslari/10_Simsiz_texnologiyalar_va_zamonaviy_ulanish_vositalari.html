@@ -650,12 +650,12 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Radioto‘lqin","d":"Elektromagnit to‘lqin; simsiz aloqada ma’lumot uning amplitudasi, chastotasi yoki fazasini o‘zgartirib (modulyatsiya) uzatiladi."},
-   {"t":"Frequency band","d":"Texnologiyaga ajratilgan chastotalar oralig‘i: Wi-Fi uchun 2,4; 5 va 6 GHz, NFC uchun 13,56 MHz."},
-   {"t":"Kanal (channel)","d":"A specific \"lane\" inside a band. If neighbouring routers are on the same or overlapping channels, they interfere with each other."},
+   {"t":"Radio wave","d":"An electromagnetic wave; in wireless communication data is carried by changing (modulating) its amplitude, frequency or phase."},
+   {"t":"Frequency band","d":"A range of frequencies allocated to a technology: 2.4, 5 and 6 GHz for Wi-Fi, 13.56 MHz for NFC."},
+   {"t":"Channel","d":"A specific \"lane\" inside a band. If neighbouring routers are on the same or overlapping channels, they interfere with each other."},
    {"t":"dBm","d":"A logarithmic unit of signal power (relative to 1 mW). In Wi-Fi reception, −50 dBm is excellent, −70 dBm is fair, −85 dBm is almost a dropout."},
    {"t":"SSID","d":"The name of a Wi-Fi network — the name you see in the list on your phone."},
-   {"t":"WPA2 / WPA3","d":"Wi-Fi tarmog‘ini shifrlash va himoyalash standartlari. WEP va ochiq tarmoqlar xavfli; WPA3 — eng yangisi."},
+   {"t":"WPA2 / WPA3","d":"Standards for encrypting and protecting a Wi-Fi network. WEP and open networks are dangerous; WPA3 is the newest."},
    {"t":"Juftlash (pairing)","d":"Two Bluetooth devices \"get acquainted\" and exchange encryption keys. Later connections happen automatically."},
    {"t":"BLE (Bluetooth Low Energy)","d":"Bluetooth's very low-power mode: fitness bands, sensors, beacons."},
    {"t":"NFC","d":"Near Field Communication — communication over a few centimetres (13.56 MHz): contactless payment, access cards, quick pairing."},
@@ -700,8 +700,8 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 10.3. Comparison of wireless technologies (typical, approximate values)</div>
   <table><thead><tr><th>Technology</th><th>Frequency</th><th>Typical range</th><th>Speed</th><th>Application</th></tr></thead><tbody>
     <tr><td>Wi-Fi</td><td>2.4 / 5 / 6 GHz</td><td>room to apartment (tens of metres)</td><td>hundreds of Mbit/s – Gbit/s</td><td>Internet, streaming, wireless printer and projector</td></tr>
-    <tr><td>Bluetooth classic</td><td>2,4 GHz</td><td>usually ≈ 10 m</td><td>a few Mbit/s</td><td>headphones, speaker, keyboard</td></tr>
-    <tr><td>BLE</td><td>2,4 GHz</td><td>tens of metres</td><td>small</td><td>smartwatch, sensor, beacon</td></tr>
+    <tr><td>Bluetooth classic</td><td>2.4 GHz</td><td>usually ≈ 10 m</td><td>a few Mbit/s</td><td>headphones, speaker, keyboard</td></tr>
+    <tr><td>BLE</td><td>2.4 GHz</td><td>tens of metres</td><td>small</td><td>smartwatch, sensor, beacon</td></tr>
     <tr><td>NFC</td><td>13.56 MHz</td><td>a few cm</td><td>very low</td><td>payment, access card, quick pairing</td></tr>
     <tr><td>Infraqizil (IR)</td><td>invisible light</td><td>a few metres in line of sight</td><td>very low</td><td>TV, air conditioner, projector remote</td></tr>
     <tr><td>RFID</td><td>various (LF, HF, UHF)</td><td>from cm to metres</td><td>small</td><td>warehouse, library, pass</td></tr>
@@ -745,7 +745,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-rng'); if(!w) return;
     var T={w24:{n:'Wi-Fi 2,4 GHz',p:20,l1:40,i:0,s:-85},w5:{n:'Wi-Fi 5 GHz',p:20,l1:46.4,i:1,s:-82},w6:{n:'Wi-Fi 6 GHz',p:20,l1:48,i:2,s:-82},bt:{n:'Bluetooth',p:4,l1:40,i:0,s:-88}};
-    var WL=[[2,3,4],[3,4,5],[7,12,14],[12,20,24]], MN=['shisha/yog‘och','gipsokarton','g‘isht','beton'];
+    var WL=[[2,3,4],[3,4,5],[7,12,14],[12,20,24]], MN=['glass/wood','gipsokarton','brick','beton'];
     var sv=w.querySelector('svg'), D=w.querySelector('.m10-d'), N=w.querySelector('.m10-n'), M=w.querySelector('.m10-m'), S=w.querySelector('.m10-t');
     function dist(){var v=+D.value;return Math.round(Math.pow(10,-1.5+v/100*3.28)*1000)/1000;} // ≈ 3 sm … 60 m
     function bars(r,th){var q=r>=-55?4:r>=-65?3:r>=-72?2:r>=th?1:0;return q;}
@@ -755,18 +755,18 @@ code{color:var(--accent)}
       w.querySelector('.m10-nv').textContent=n;
       if(k==='nfc'){
         var ok=d<=0.04;
-        w.querySelector('.m10-o').innerHTML='<div class="m10-c">Masofa<b>'+(d<1?(d*100).toFixed(1)+' sm':d.toFixed(1)+' m')+'</b></div><div class="m10-c">Holat<b>'+(ok?'ulanadi':'ulanmaydi')+'</b></div>';
-        w.querySelector('.m10-v').innerHTML=ok?':ik-ok: NFC ishlaydi: telefon terminalga deyarli tegib turibdi. Qisqa masofa — xavfsizlik afzalligi.':':ik-xato: NFC faqat bir necha santimetrda ishlaydi (induktiv bog‘lanish). Slayderni eng chapga suring — 4 sm dan yaqin.';
+        w.querySelector('.m10-o').innerHTML='<div class="m10-c">Distance<b>'+(d<1?(d*100).toFixed(1)+' sm':d.toFixed(1)+' m')+'</b></div><div class="m10-c">Holat<b>'+(ok?'ulanadi':'ulanmaydi')+'</b></div>';
+        w.querySelector('.m10-v').innerHTML=ok?':ik-ok: NFC works: the phone is almost touching the terminal. Short range is a security advantage.':':ik-xato: NFC works only within a few centimeters (inductive coupling). Drag the slider all the way left — closer than 4 cm.';
         draw(d,n,null,ok?4:0); return;
       }
       var t=T[k], wl=WL[m][t.i]*n, pl=t.l1+(d>1?30*Math.log10(d):20*Math.log10(Math.max(d,0.05))); r=t.p-pl-wl;
       q=bars(r,t.s);
-      txt=['ulanish yo‘q','zaif — uzilishlar','fair — video sometimes stalls','yaxshi','a’lo'][q];
-      sp=k==='bt'?['—','audio uziladi','audio is unstable','audio barqaror','audio barqaror'][q]:['—','text messages only','veb, musiqa','HD video, video calls','4K, katta fayllar'][q];
-      w.querySelector('.m10-o').innerHTML='<div class="m10-c">Qabul quvvati<b>'+r.toFixed(0)+' dBm</b></div><div class="m10-c">Path loss<b>'+pl.toFixed(0)+' dB</b></div><div class="m10-c">Devorlar ('+MN[m]+')<b>'+wl+' dB</b></div><div class="m10-c">Sifat<b>'+txt+'</b></div><div class="m10-c">Nimaga yetadi<b>'+sp+'</b></div>';
+      txt=['no connection','weak — dropouts','fair — video sometimes stalls','yaxshi','excellent'][q];
+      sp=k==='bt'?['—','audio cuts out','audio is unstable','stable audio','stable audio'][q]:['—','text messages only','web, music','HD video, video calls','4K, large files'][q];
+      w.querySelector('.m10-o').innerHTML='<div class="m10-c">Download power<b>'+r.toFixed(0)+' dBm</b></div><div class="m10-c">Path loss<b>'+pl.toFixed(0)+' dB</b></div><div class="m10-c">Walls ('+MN[m]+')<b>'+wl+' dB</b></div><div class="m10-c">Quality<b>'+txt+'</b></div><div class="m10-c">What it is enough for<b>'+sp+'</b></div>';
       var adv='';
-      if(k==='w5'||k==='w6'){var r24=20-(40+(d>1?30*Math.log10(d):0))-WL[m][0]*n;if(q<=1&&bars(r24,-85)>q) adv=' :ik-info: Shu joyda 2,4 GHz signali kuchliroq bo‘lardi (≈ '+r24.toFixed(0)+' dBm) — use 2.4 GHz or a mesh node for distant rooms.';}
-      if(k==='w24'&&q>=3) adv=' :ik-info: Signal kuchli — bu masofada 5 GHz ham ishlashi mumkin va u odatda tezroq, xalaqit kamroq.';
+      if(k==='w5'||k==='w6'){var r24=20-(40+(d>1?30*Math.log10(d):0))-WL[m][0]*n;if(q<=1&&bars(r24,-85)>q) adv=' :ik-info: The 2.4 GHz signal would be stronger at this spot (≈ '+r24.toFixed(0)+' dBm) — use 2.4 GHz or a mesh node for distant rooms.';}
+      if(k==='w24'&&q>=3) adv=' :ik-info: The signal is strong — 5 GHz can also work at this distance, and it is usually faster with less interference.';
       w.querySelector('.m10-v').innerHTML=(q>=3?':ik-ok: ':q>=1?':ik-ogoh: ':':ik-xato: ')+t.n+': '+txt+'.'+adv;
       draw(d,n,m,q);
     }
@@ -787,8 +787,8 @@ code{color:var(--accent)}
   <p>Experiments: (1) Compare Wi-Fi 2.4 and 5 GHz at the same distance with two brick walls. (2) Choose Bluetooth and see what happens when you go into the next room with your headphones. (3) Choose NFC — make sure it does not work even at 5 cm. The model is <b>approximate</b>: the real result depends on antennas, furniture, people and neighbouring networks; the exact value can be measured with a Wi-Fi analyzer app.</p>
 
   <div class="w-tf" data-title="Quick check: Topic 10.1"><script type="application/json">
-  [{"s":"5 GHz Wi-Fi passes through walls better than 2.4 GHz.","a":false,"e":"Yuqori chastota to‘siqlarda kuchliroq so‘nadi; afzalligi — kengroq kanallar va kamroq xalaqit."},
-   {"s":"Bluetooth and 2.4 GHz Wi-Fi operate in the same frequency band.","a":true,"e":"Ikkalasi ham 2,4 GHz ISM diapazonida; Bluetooth chastotani sakrash bilan xalaqitni kamaytiradi."},
+  [{"s":"5 GHz Wi-Fi passes through walls better than 2.4 GHz.","a":false,"e":"A higher frequency is weakened more by obstacles; its advantage is wider channels and less interference."},
+   {"s":"Bluetooth and 2.4 GHz Wi-Fi operate in the same frequency band.","a":true,"e":"Both use the 2.4 GHz ISM band; Bluetooth reduces interference by frequency hopping."},
    {"s":"NFC works at a distance of 10 metres.","a":false,"e":"NFC works over a few centimetres."},
    {"s":"A −50 dBm signal is stronger than a −80 dBm signal.","a":true,"e":"The closer the dBm value is to zero (the smaller the absolute value of the negative number), the stronger the signal."}]
   </script></div>
@@ -830,8 +830,8 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m10-ch'); if(!w) return;
-    var cols=['#7C3AED','#EA580C','#059669'], names=['1-qavat AP','2-qavat AP','Meeting hall AP'], ch=[3,4,9], box=w.querySelector('.m10-sel'), sv=w.querySelector('svg');
-    box.innerHTML=names.map(function(n,i){var o='';for(var c=1;c<=13;c++)o+='<option value="'+c+'"'+(c===ch[i]?' selected':'')+'>'+c+'-kanal ('+(2407+5*c)+' MHz)</option>';return '<label><span style="color:'+cols[i]+';font-weight:700">■</span> '+n+'<select data-i="'+i+'">'+o+'</select></label>';}).join('');
+    var cols=['#7C3AED','#EA580C','#059669'], names=['1st-floor AP','2nd-floor AP','Meeting hall AP'], ch=[3,4,9], box=w.querySelector('.m10-sel'), sv=w.querySelector('svg');
+    box.innerHTML=names.map(function(n,i){var o='';for(var c=1;c<=13;c++)o+='<option value="'+c+'"'+(c===ch[i]?' selected':'')+'>'+c+'-channel ('+(2407+5*c)+' MHz)</option>';return '<label><span style="color:'+cols[i]+';font-weight:700">■</span> '+n+'<select data-i="'+i+'">'+o+'</select></label>';}).join('');
     function x(f){return 20+(f-2397)/(2487-2397)*600;}
     function over(a,b){return Math.abs(a-b)<5;}
     function draw(){
@@ -842,8 +842,8 @@ code{color:var(--accent)}
     }
     box.querySelectorAll('select').forEach(function(s){s.addEventListener('change',function(){ch[+s.getAttribute('data-i')]=+s.value;draw();w.querySelector('.m10-r').textContent='';});});
     w.querySelector('.m10-chk').addEventListener('click',function(){
-      var bad=[];for(var i=0;i<3;i++)for(var j=i+1;j<3;j++)if(over(ch[i],ch[j]))bad.push(names[i]+' ↔ '+names[j]+' ('+ch[i]+' va '+ch[j]+(ch[i]===ch[j]?': bir kanal — navbat bilan gaplashadi':': ustma-ust — o‘zaro xalaqit')+')');
-      w.querySelector('.m10-r').innerHTML=bad.length?':ik-xato: Qoplanish bor: '+bad.join('; ')+'. Kanallar orasidagi farq kamida 5 bo‘lishi kerak.':':ik-ok: A’lo! Kanallar bir-birini qoplamaydi — har bir AP o‘z «yo‘lagida». Bu klassik 1–6–11 g‘oyasi.';
+      var bad=[];for(var i=0;i<3;i++)for(var j=i+1;j<3;j++)if(over(ch[i],ch[j]))bad.push(names[i]+' ↔ '+names[j]+' ('+ch[i]+' va '+ch[j]+(ch[i]===ch[j]?': one channel — they talk in turns':': overlap — they interfere with each other')+')');
+      w.querySelector('.m10-r').innerHTML=bad.length?':ik-xato: There is overlap: '+bad.join('; ')+'. The difference between channels must be at least 5.':':ik-ok: Excellent! The channels do not overlap — each AP is in its own “lane”. This is the classic 1–6–11 idea.';
     });
     w.querySelector('.m10-auto').addEventListener('click',function(){ch=[1,6,11];box.querySelectorAll('select').forEach(function(s,i){s.value=ch[i];});draw();w.querySelector('.m10-r').textContent='Sample: 1, 6, 11. (1, 6, 13 also works.)';});
     draw();
@@ -865,9 +865,9 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-trials" data-title="Predict: wireless problems"><script type="application/json">
-  [{"t":"Mikroto‘lqinli pech","task":"<p>While the microwave oven runs in the kitchen, the 2.4 GHz Wi-Fi video on the laptop \"freezes\".</p>","predict":{"q":"Nima sabab?","o":["The oven uses Internet traffic","The oven also radiates around 2.4 GHz and causes interference","The router overheated","The video bitrate increased"],"a":1},"result":"The problem disappeared when the oven was off or when the laptop switched to 5 GHz.","why":"Mikroto‘lqinli pech, ko‘plab Bluetooth va boshqa qurilmalar bilan bir xil diapazonda ishlaydi; ekranlash mukammal emas."},
-   {"t":"Strong signal, low speed","task":"<p>The Wi-Fi icon on the phone is full, but in the evening the Internet is very slow in a multi-storey house.</p>","predict":{"q":"Most likely cause?","o":["The signal is too strong","Interference from many neighbouring networks on the same or overlapping channel (or the provider's speed)","Telefon eski","Parol uzun"],"a":1},"result":"Wi-Fi analizator kanal 6 da 15 ta tarmoqni ko‘rsatdi; 5 GHz ga o‘tilgach, tezlik oshdi.","why":"The icon shows only signal strength, not interference or channel occupancy."},
-   {"t":"Headphones and a video call","task":"<p>Music sounds great on Bluetooth headphones, but when the microphone turned on in a Zoom class, the sound became \"phone-like\".</p>","predict":{"q":"Nima bo‘ldi?","o":["Naushnik buzildi","The device switched from A2DP to the HFP profile","Internet sekinlashdi","Zoom compressed the sound"],"a":1},"result":"After choosing the computer microphone separately, the headphones stayed on A2DP and the sound recovered.","why":"HFP is a two-way but narrow-band profile."},
+  [{"t":"Microwave oven","task":"<p>While the microwave oven runs in the kitchen, the 2.4 GHz Wi-Fi video on the laptop \"freezes\".</p>","predict":{"q":"What is the cause?","o":["The oven uses Internet traffic","The oven also radiates around 2.4 GHz and causes interference","The router overheated","The video bitrate increased"],"a":1},"result":"The problem disappeared when the oven was off or when the laptop switched to 5 GHz.","why":"A microwave oven works in the same band as many Bluetooth and other devices; its shielding is not perfect."},
+   {"t":"Strong signal, low speed","task":"<p>The Wi-Fi icon on the phone is full, but in the evening the Internet is very slow in a multi-storey house.</p>","predict":{"q":"Most likely cause?","o":["The signal is too strong","Interference from many neighbouring networks on the same or overlapping channel (or the provider's speed)","Telefon eski","Long password"],"a":1},"result":"A Wi-Fi analyzer showed 15 networks on channel 6; after switching to 5 GHz the speed rose.","why":"The icon shows only signal strength, not interference or channel occupancy."},
+   {"t":"Headphones and a video call","task":"<p>Music sounds great on Bluetooth headphones, but when the microphone turned on in a Zoom class, the sound became \"phone-like\".</p>","predict":{"q":"What happened?","o":["Naushnik buzildi","The device switched from A2DP to the HFP profile","Internet sekinlashdi","Zoom compressed the sound"],"a":1},"result":"After choosing the computer microphone separately, the headphones stayed on A2DP and the sound recovered.","why":"HFP is a two-way but narrow-band profile."},
    {"t":"Ochiq Wi-Fi","task":"<p>In a café, on the password-free \"Free_WiFi\" network, you want to log in to a banking app.</p>","predict":{"q":"Which is the safest solution?","o":["Do nothing — there is HTTPS","Use mobile Internet (4G/5G) or a trusted VPN","If the Wi-Fi name looks official, it is fine","Turn on Bluetooth"],"a":1},"result":"Financial operations were done over mobile Internet.","why":"On an open network traffic may be unencrypted, and there is a risk of a fake access point (evil twin)."}]
   </script></div>
 </section>
@@ -932,7 +932,7 @@ code{color:var(--accent)}
     <li>Security: WPA2/WPA3, admin password, WPS off, IoT — on a separate network, no banking on open Wi-Fi.</li>
   </ol></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"WEP is a modern and secure Wi-Fi protection method.","a":false,"e":"WEP eskirgan va oson buziladi; WPA2/WPA3 ishlating."},
+  [{"s":"WEP is a modern and secure Wi-Fi protection method.","a":false,"e":"WEP is outdated and easily broken; use WPA2/WPA3."},
    {"s":"In a mesh system the device automatically connects to the nearest node when it moves from room to room.","a":true,"e":"All nodes form one network."},
    {"s":"The Bluetooth HID profile is used for wireless keyboards and mice.","a":true,"e":"HID — Human Interface Device."},
    {"s":"A router is absolutely required for Wi-Fi Direct to work.","a":false,"e":"Wi-Fi Direct connects two devices directly, without a router."},
@@ -943,16 +943,16 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 10"><script type="application/json">
-  [{"q":"Which family of IEEE standards is Wi-Fi based on?","o":["802.11","802.3","802.15.4","1394"],"a":0,"e":"802.3 — simli Ethernet; 802.15.4 — Zigbee kabi kam quvvatli tarmoqlar asosi."},
-   {"q":"Which Wi-Fi band usually passes through walls best and reaches farthest?","o":["2,4 GHz","5 GHz","6 GHz","They are all the same"],"a":0,"e":"A lower frequency fades less."},
+  [{"q":"Which family of IEEE standards is Wi-Fi based on?","o":["802.11","802.3","802.15.4","1394"],"a":0,"e":"802.3 — wired Ethernet; 802.15.4 — the basis of low-power networks such as Zigbee."},
+   {"q":"Which Wi-Fi band usually passes through walls best and reaches farthest?","o":["2.4 GHz","5 GHz","6 GHz","They are all the same"],"a":0,"e":"A lower frequency fades less."},
    {"q":"Which is the classic trio of non-overlapping channels in the 2.4 GHz band?","o":["1, 6, 11","1, 2, 3","4, 8, 12","2, 7, 9"],"a":0,"e":"Channels must differ by at least 5 numbers."},
-   {"q":"At what distance does NFC usually work?","o":["A few centimetres","10 metr","100 metr","1 kilometr"],"a":0,"e":"That is why it is convenient and safe for payment."},
+   {"q":"At what distance does NFC usually work?","o":["A few centimetres","10 meters","100 meters","1 kilometr"],"a":0,"e":"That is why it is convenient and safe for payment."},
    {"q":"Through which profile is high-quality stereo music sent to Bluetooth headphones?","o":["A2DP","HID","HFP","AVRCP"],"a":0,"e":"HFP — voice communication, AVRCP — control, HID — input devices."},
-   {"q":"Which is the best choice for protecting a Wi-Fi network?","o":["WPA3 (or WPA2/WPA3) and a strong password","WEP","An open network, but with a hidden SSID","WPS PIN"],"a":0,"e":"WEP va WPS PIN zaif; yashirin SSID himoya emas."},
+   {"q":"Which is the best choice for protecting a Wi-Fi network?","o":["WPA3 (or WPA2/WPA3) and a strong password","WEP","An open network, but with a hidden SSID","WPS PIN"],"a":0,"e":"WEP and WPS PIN are weak; a hidden SSID is not protection."},
    {"q":"Which signal level is best for Wi-Fi?","o":["−45 dBm","−70 dBm","−85 dBm","−95 dBm"],"a":0,"e":"Closer to zero — stronger."},
    {"q":"Which technology connects two devices directly over Wi-Fi without a router?","o":["Wi-Fi Direct","Mesh","WPS","NFC"],"a":0,"e":"For example, printing directly from a phone to a printer."},
-   {"q":"What is the main innovation of the Wi-Fi 6 generation?","o":["OFDMA — dividing a channel among many users at once","Faqat 2,4 GHz","Simli ulanish","Infraqizil nur"],"a":0,"e":"It improves efficiency in crowded environments."},
-   {"q":"Which network is recommended for connecting smart-home devices?","o":["A separate guest/IoT network","The main network, with the default password","Ochiq Wi-Fi’ga","A network protected only with WEP"],"a":0,"e":"A compromised IoT device must not reach the main computers."}]
+   {"q":"What is the main innovation of the Wi-Fi 6 generation?","o":["OFDMA — dividing a channel among many users at once","2.4 GHz only","Wired connection","Infraqizil nur"],"a":0,"e":"It improves efficiency in crowded environments."},
+   {"q":"Which network is recommended for connecting smart-home devices?","o":["A separate guest/IoT network","The main network, with the default password","To open Wi-Fi","A network protected only with WEP"],"a":0,"e":"A compromised IoT device must not reach the main computers."}]
   </script></div>
 </section>
 
@@ -1325,7 +1325,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

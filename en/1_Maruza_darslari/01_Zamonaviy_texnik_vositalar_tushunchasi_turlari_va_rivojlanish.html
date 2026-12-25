@@ -655,14 +655,14 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Technical device","d":"Axborotni yig‘ish, qayta ishlash, saqlash, uzatish yoki taqdim etish uchun mo‘ljallangan apparat qurilma (kompyuter, printer, proyektor, smartfon, kamera va h.k.)."},
+   {"t":"Technical device","d":"A hardware device (computer, printer, projector, smartphone, camera, etc.) designed to collect, process, store, transmit or present information."},
    {"t":"Hardware","d":"The physical part of a device that you can \"hold in your hands\": the case, boards, chips, screen, cables."},
    {"t":"Software","d":"Programs that control the hardware: firmware, drivers, the operating system, applications."},
    {"t":"Peripheral device","d":"A device connected from outside to the main unit of a computer: keyboard, mouse, printer, scanner, webcam."},
    {"t":"Specification","d":"A measurable parameter of a device: frequency (GHz), capacity (GB), resolution (pixels), speed (Mbit/s), power (W), mass (kg)."},
    {"t":"Feature","d":"What a device can do: \"prints on both sides\", \"records 4K video\", \"connects via Wi-Fi\"."},
    {"t":"Miniatyurizatsiya","d":"The trend of a device and its elements getting smaller, so that more capabilities fit into the same volume."},
-   {"t":"Konvergensiya (convergence)","d":"Bir nechta qurilma vazifasining bitta qurilmada birlashishi: smartfon = telefon + kamera + pleer + navigator + kompyuter."},
+   {"t":"Konvergensiya (convergence)","d":"The merging of several devices' functions into one device: smartphone = phone + camera + player + navigator + computer."},
    {"t":"Internet of Things (IoT)","d":"Everyday objects with sensors and controllers (a light bulb, a meter, a camera, an air conditioner) connecting to a network and exchanging data."},
    {"t":"Total cost of ownership (TCO)","d":"The purchase price of a device plus all running costs over its whole service life (electricity, cartridges, repairs, software)."}
   ]
@@ -756,25 +756,25 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m01-sort'); if(!w) return;
-    var K=['Computer','Ofis','Multimedia','Mobil','Aloqa / IoT'];
+    var K=['Computer','Ofis','Multimedia','Mobil','Communication / IoT'];
     var D=[
       ['All-in-one (everything inside the monitor)',0,'An all-in-one is a computer system: the processor, memory and disk are housed in the screen case.'],
       ['Laser MFP (printer + scanner + copier)',1,'An office device that works with documents.'],
-      ['Auditoriya proyektori',2,'It puts the image on a big screen — a multimedia (presentation) device.'],
-      ['Aqlli soat',3,'A wearable portable device — the mobile devices group.'],
+      ['Lecture hall projector',2,'It puts the image on a big screen — a multimedia (presentation) device.'],
+      ['Smartwatch',3,'A wearable portable device — the mobile devices group.'],
       ['Wi-Fi router',4,'It connects devices to a network — a communication device.'],
       ['Document scanner (with automatic feeder)',1,'It digitizes a paper document — an office device.'],
-      ['USB-kondensator mikrofon',2,'For recording sound — a multimedia (audio) device.'],
+      ['USB condenser microphone',2,'For recording sound — a multimedia (audio) device.'],
       ['Workstation (for 3D and video editing)',0,'A powerful computer system — computer devices.'],
       ['Planshet',3,'Battery-powered, compact, touch-controlled — a mobile device.'],
       ['Smart electricity meter',4,'It measures and sends the data over a network — an IoT device.'],
       ['Laminator',1,'It covers a document with film — office equipment.'],
-      ['Interaktiv panel',2,'A large touch-sensitive display — a multimedia/educational device.']
+      ['Interactive panel',2,'A large touch-sensitive display — a multimedia/educational device.']
     ];
     var g=w.querySelector('.m01-grid');
     D.forEach(function(d,i){
       var c=document.createElement('div'); c.className='m01-it';
-      var o='<option value="-1">— javonni tanlang —</option>'+K.map(function(k,j){return '<option value="'+j+'">'+k+'</option>';}).join('');
+      var o='<option value="-1">— choose a shelf —</option>'+K.map(function(k,j){return '<option value="'+j+'">'+k+'</option>';}).join('');
       c.innerHTML='<b>'+(i+1)+'. '+d[0]+'</b><select aria-label="'+d[0]+' guruhi">'+o+'</select><div class="m01-why"></div>';
       g.appendChild(c);
     });
@@ -785,11 +785,11 @@ code{color:var(--accent)}
         var v=+c.querySelector('select').value; c.classList.remove('ok','no');
         if(v<0){ bo++; return; }
         if(v===D[i][1]){ ok++; c.classList.add('ok'); }
-        else { c.classList.add('no'); c.querySelector('.m01-why').textContent='To‘g‘ri javon: '+K[D[i][1]]+'. '+D[i][2]; }
+        else { c.classList.add('no'); c.querySelector('.m01-why').textContent='Correct shelf: '+K[D[i][1]]+'. '+D[i][2]; }
       });
-      if(bo) res.innerHTML=':ik-ogoh: Hali '+bo+' boxes not placed. Correct: '+ok+' / '+D.length;
-      else if(ok===D.length) res.innerHTML=':ik-kubok: Ajoyib! 12 / 12 — barcha qurilmalar o‘z javonida. <span class="xp">+20 XP</span>';
-      else res.innerHTML=':ik-info: Natija: <b>'+ok+' / '+D.length+'</b>. Qizil kartalardagi izohlarni o‘qing va qayta urinib ko‘ring.';
+      if(bo) res.innerHTML=':ik-ogoh: Still '+bo+' boxes not placed. Correct: '+ok+' / '+D.length;
+      else if(ok===D.length) res.innerHTML=':ik-kubok: Great! 12 / 12 — every device is on its own shelf. <span class="xp">+20 XP</span>';
+      else res.innerHTML=':ik-info: Result: <b>'+ok+' / '+D.length+'</b>. Read the notes on the red cards and try again.';
     });
     w.querySelector('.m01-rst').addEventListener('click',function(){
       [].forEach.call(g.children,function(c){ c.classList.remove('ok','no'); c.querySelector('select').value='-1'; });
@@ -801,7 +801,7 @@ code{color:var(--accent)}
   <h3>"Layers" of a technical device: hardware, firmware, driver, application</h3>
   <p>A modern device cannot be called just “hardware”. A Wi-Fi printer, for example, has four layers: the <b>hardware</b> (mechanism, circuit board, laser unit), the <b>firmware</b> (the printer’s own built-in software), the <b>driver</b> on the computer (an “interpreter” between the OS and the printer) and the <b>application</b> (Word, a browser or a printing app on a phone). If the device does not work, finding out which of these four layers holds the fault is the first step of diagnostics (details in Lecture 13).</p>
   <div class="w-match" data-title="Layer and example"><script type="application/json">
-  [["Apparat (hardware)","the printer's drum unit and paper feed rollers"],["Mikrodastur (firmware)","the control program inside the printer, updated by the manufacturer"],["Drayver (driver)","the program that teaches Windows to \"talk\" to the printer"],["Ilova (application)","a text editor where the \"Print\" button has been pressed"]]
+  [["Hardware","the printer's drum unit and paper feed rollers"],["Mikrodastur (firmware)","the control program inside the printer, updated by the manufacturer"],["Driver","the program that teaches Windows to \"talk\" to the printer"],["Application","a text editor where the \"Print\" button has been pressed"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 1.1"><script type="application/json">
@@ -860,15 +860,15 @@ code{color:var(--accent)}
     var w=document.getElementById('m01-tl'); if(!w) return;
     var C=['Computer','Ofis','Multimedia','Mobile and communication'];
     var E=[
-      {y:'1940s–1950s',n:'Lampalar davri',m:[1,1,1,1],d:['A vacuum-tube computer fills a whole room, with thousands of tubes and huge power consumption. Programs are entered via punched cards and a patch panel.','In the office: a mechanical typewriter, an arithmometer and a paper card index. Copies are made with carbon paper.','Film projector, record player, radio receiver — all analog. In education: a blackboard and chalk.','A stationary telephone (with a rotary dial), a radio station, the telegraph.'],t:'Computing — only for government and scientific centers.'},
-      {y:'1950s–1960s',n:'Tranzistor inqilobi',m:[2,2,2,2],d:['Transistors instead of tubes: computers became smaller and more reliable. Magnetic tape and magnetic drums serve as memory.','Electric typewriters and the first office copying (xerography) machines appeared.','Tranzistorli radiopriyomnik cho‘ntakka tushdi; televizor uylarga kirib keldi.','Portable radio stations, the first experiments with car radiotelephones.'],t:'Miniaturization began: the same job in a smaller device.'},
-      {y:'1960s–1970s',n:'Integral mikrosxemalar',m:[3,3,3,2],d:['Many transistors on a single chip — minicomputers and terminals. Operating systems, time-sharing mode.','Faks apparatlari keng tarqaldi; elektron kalkulyatorlar idoraga kirdi.','Colour television, tape recorders, slide and filmstrip projectors in lecture halls.','Kosmik aloqa sun’iy yo‘ldoshlari; ARPANET (1969) — tarmoqlarning boshlanishi.'],t:'Standardization: different devices connect through the same interface.'},
-      {y:'1970–1980-yillar',n:'Microprocessor and PC',m:[4,4,3,3],d:['Mikroprotsessor (1971) butun protsessorni bitta mikrosxemaga sig‘dirdi. Shaxsiy kompyuterlar (PK) uyga va idoraga kirdi; disketa, keyin qattiq disk.','Matritsali printerlar, keyin lazerli printerlar idoralarda; matn protsessorlari yozuv mashinkasini siqib chiqardi.','The video recorder and videocassette, the compact disc (CD) — the beginning of digital sound.','Birinchi ko‘chma mobil telefonlar — katta, og‘ir va qimmat; pager.'],t:'"A computer on every desk" — the technical device became personal.'},
-      {y:'1990-yillar',n:'Multimedia and the Internet',m:[5,5,5,4],d:['PK multimedia kompyuterga aylandi: ovoz kartasi, CD-ROM, grafik tezlatkich. Noutbuklar ommalasha boshladi; USB interfeysi paydo bo‘ldi.','Purkagichli rangli printerlar uyga kirdi; planshetli skanerlar arzonlashdi; MFP g‘oyasi.','LCD va DLP proyektorlar, raqamli fotoapparatlar, DVD; World Wide Web (1991).','Raqamli mobil aloqa (GSM), SMS; Wi-Fi standarti (1997) va Bluetooth.'],t:'Convergence: the computer, the phone and the television moved closer to each other.'},
-      {y:'2000–2010-yillar',n:'The mobile and touch era',m:[6,6,6,7],d:['Multi-core processors, SSD drives, thin laptops and all-in-ones.','Network and Wi-Fi MFPs, "scan to e-mail" and double-sided printing became routine.','Interaktiv doskalar sinfga kirdi; LCD/LED monitor va HD video; vebinar va YouTube.','Sensorli smartfonlar (2007-yildan ommaviy) — telefon, kamera, pleer, navigator bitta qurilmada; 3G/4G.'],t:'Everything is in your pocket and on the network.'},
-      {y:'2020-yillar',n:'The smart and cloud era',m:[8,7,8,9],d:['Tizim-kristall (SoC), GPU va NPU bilan sun’iy intellekt qurilmaning o‘zida; bulutli hisoblash; USB-C va Thunderbolt bilan bitta kabel.','Cloud printing, scanning from the phone, ink tanks instead of cartridges, secure (PIN-protected) printing.','4K interactive panels, laser-source projectors, OLED and Mini-LED displays, VR/AR glasses.','5G, smartwatches, wireless earphones, IoT: sensors, smart home, NFC payments.'],t:'A device is part of an ecosystem: it works together with the cloud, apps and other gadgets.'}
+      {y:'1940s–1950s',n:'The vacuum tube era',m:[1,1,1,1],d:['A vacuum-tube computer fills a whole room, with thousands of tubes and huge power consumption. Programs are entered via punched cards and a patch panel.','In the office: a mechanical typewriter, an arithmometer and a paper card index. Copies are made with carbon paper.','Film projector, record player, radio receiver — all analog. In education: a blackboard and chalk.','A stationary telephone (with a rotary dial), a radio station, the telegraph.'],t:'Computing — only for government and scientific centers.'},
+      {y:'1950s–1960s',n:'Tranzistor inqilobi',m:[2,2,2,2],d:['Transistors instead of tubes: computers became smaller and more reliable. Magnetic tape and magnetic drums serve as memory.','Electric typewriters and the first office copying (xerography) machines appeared.','The transistor radio fit into a pocket; television arrived in homes.','Portable radio stations, the first experiments with car radiotelephones.'],t:'Miniaturization began: the same job in a smaller device.'},
+      {y:'1960s–1970s',n:'Integrated circuits',m:[3,3,3,2],d:['Many transistors on a single chip — minicomputers and terminals. Operating systems, time-sharing mode.','Fax machines spread widely; electronic calculators entered offices.','Colour television, tape recorders, slide and filmstrip projectors in lecture halls.','Communication satellites; ARPANET (1969) — the beginning of computer networks.'],t:'Standardization: different devices connect through the same interface.'},
+      {y:'1970s–1980s',n:'Microprocessor and PC',m:[4,4,3,3],d:['The microprocessor (1971) fitted an entire processor onto a single chip. Personal computers (PCs) entered homes and offices; the floppy disk, then the hard disk.','Dot matrix printers, then laser printers in offices; word processors pushed out the typewriter.','The video recorder and videocassette, the compact disc (CD) — the beginning of digital sound.','The first mobile phones — big, heavy and expensive; the pager.'],t:'"A computer on every desk" — the technical device became personal.'},
+      {y:'1990s',n:'Multimedia and the Internet',m:[5,5,5,4],d:['The PC turned into a multimedia computer: sound card, CD-ROM, graphics accelerator. Laptops began to catch on; the USB interface appeared.','Color inkjet printers came into homes; flatbed scanners got cheaper; the idea of the MFP.','LCD and DLP projectors, digital cameras, DVD; the World Wide Web (1991).','Digital mobile communication (GSM), SMS; the Wi-Fi standard (1997) and Bluetooth.'],t:'Convergence: the computer, the phone and the television moved closer to each other.'},
+      {y:'2000s–2010s',n:'The mobile and touch era',m:[6,6,6,7],d:['Multi-core processors, SSD drives, thin laptops and all-in-ones.','Network and Wi-Fi MFPs, "scan to e-mail" and double-sided printing became routine.','Interactive whiteboards came into classrooms; LCD/LED monitors and HD video; webinars and YouTube.','Touchscreen smartphones (mass-market since 2007) — phone, camera, player and navigator in one device; 3G/4G.'],t:'Everything is in your pocket and on the network.'},
+      {y:'2020s',n:'The smart and cloud era',m:[8,7,8,9],d:['System on a chip (SoC) with GPU and NPU puts AI on the device itself; cloud computing; a single cable with USB-C and Thunderbolt.','Cloud printing, scanning from the phone, ink tanks instead of cartridges, secure (PIN-protected) printing.','4K interactive panels, laser-source projectors, OLED and Mini-LED displays, VR/AR glasses.','5G, smartwatches, wireless earphones, IoT: sensors, smart home, NFC payments.'],t:'A device is part of an ecosystem: it works together with the cloud, apps and other gadgets.'}
     ];
-    var M=['Ixchamlik','Hisoblash quvvati','Ulanish imkoniyati','Narxi (arzonlik)'];
+    var M=['Ixchamlik','Computing power','Connectivity','Price (affordability)'];
     var cat=0, era=0;
     var cb=w.querySelector('.m01-cats'), eb=w.querySelector('.m01-eras'), mt=w.querySelector('.m01-meter');
     C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.className='m01-b'; b.textContent=c; b.addEventListener('click',function(){cat=i;draw();}); cb.appendChild(b); });
@@ -881,7 +881,7 @@ code{color:var(--accent)}
       w.querySelector('.m01-yr').textContent=e.y+' · '+C[cat];
       w.querySelector('.m01-h').textContent=e.n;
       w.querySelector('.m01-d').textContent=e.d[cat];
-      w.querySelector('.m01-tr').textContent='Davr g‘oyasi: '+e.t;
+      w.querySelector('.m01-tr').textContent='Idea of the era: '+e.t;
       var lv=(era+1)/E.length;
       var v=[lv, Math.min(1,Math.pow(lv,1.6)), Math.min(1,e.m[3]/9), Math.min(1,.15+lv*.8)];
       mt.innerHTML=M.map(function(n,i){return '<span>'+n+'</span><div class="m01-mb"><i style="width:'+Math.round(v[i]*100)+'%"></i></div>';}).join('');
@@ -928,7 +928,7 @@ code{color:var(--accent)}
   [{"s":"Because the transistor was smaller and more reliable than the vacuum tube, it made it possible to make computers smaller.","a":true,"e":"Second-generation computers became smaller and more reliable precisely thanks to transistors."},
    {"s":"Moore's law is a law of physics, like the conservation of energy.","a":false,"e":"It is an observation and forecast about industrial development, not a law of nature."},
    {"s":"The smartphone is a striking example of the convergence trend.","a":true,"e":"It combines the functions of a phone, camera, player, navigator, wallet and computer."},
-   {"s":"A USB-C connector can only be used for charging; data cannot be transferred.","a":false,"e":"USB-C — ulagich shakli; u orqali quvvat, ma’lumot va (qo‘llab-quvvatlansa) tasvir uzatiladi. Imkoniyat kabel va portning standartiga bog‘liq."}]
+   {"s":"A USB-C connector can only be used for charging; data cannot be transferred.","a":false,"e":"USB-C is a connector shape; it carries power, data and (if supported) video. What you get depends on the standard of the cable and port."}]
   </script></div>
 </section>
 
@@ -998,15 +998,15 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m01-wsm'); if(!w) return;
-    var K=['Performance (CPU, GPU)','Displey sifati','Portability (mass, battery)','Arzonlik','Ports and expandability','Reliability and warranty'];
+    var K=['Performance (CPU, GPU)','Display quality','Portability (mass, battery)','Arzonlik','Ports and expandability','Reliability and warranty'];
     var A={A:[5,4,2,2,4,4],B:[3,3,5,4,3,4],C:[2,2,3,5,2,3]};
     var col={A:'#7C3AED',B:'#EA580C',C:'#059669'};
-    var nom={A:'A — kuchli «montajchi»',B:'B — yengil «ultrabuk»',C:'C — arzon «o‘quv»'};
+    var nom={A:'A — a powerful “editing machine”',B:'B — a light “ultrabook”',C:'C — budget “study” model'};
     var S=[
       {n:'Multimedia student (video editing)',w:[5,4,2,3,3,3]},
       {n:'A manager who travels a lot',w:[2,3,5,2,2,4]},
       {n:'A school pupil (limited budget)',w:[2,2,3,5,1,3]},
-      {n:'O‘zim sozlayman',w:null}
+      {n:'I\'ll set it myself',w:null}
     ];
     var W=S[0].w.slice(), cur=0;
     var sc=w.querySelector('.m01-sc'), tb=w.querySelector('.m01-tb');
@@ -1028,10 +1028,10 @@ code{color:var(--accent)}
         return '<div class="m01-row"><b>'+k+'</b><div class="m01-bar" style="width:'+(R[k]/5*100)+'%;background:'+col[k]+'"></div><span class="m01-wv">'+R[k].toFixed(2)+'</span></div>';
       }).join('');
       var o=w.querySelector('.m01-out');
-      if(!sw){ o.innerHTML=':ik-ogoh: Barcha vaznlar 0 — hech narsa muhim emas ekan, demak, tanlov ham yo‘q. Kamida bitta mezonga vazn bering.'; return; }
+      if(!sw){ o.innerHTML=':ik-ogoh: All weights are 0 — if nothing matters, there is no choice to make. Give a weight to at least one criterion.'; return; }
       var gap=R[best[0]]-R[best[1]];
-      o.innerHTML=':ik-kubok: G‘olib: <b>'+nom[best[0]]+'</b> (o‘rtacha vaznli baho '+R[best[0]].toFixed(2)+' / 5). '+
-        (gap<0.15?'The difference is very small ('+gap.toFixed(2)+') — in such a case, look at additional factors such as price, warranty or the shop\'s service.':'Ikkinchi o‘rindagi '+best[1]+' dan farq: '+gap.toFixed(2)+' ball.');
+      o.innerHTML=':ik-kubok: Winner: <b>'+nom[best[0]]+'</b> (weighted average score '+R[best[0]].toFixed(2)+' / 5). '+
+        (gap<0.15?'The difference is very small ('+gap.toFixed(2)+') — in such a case, look at additional factors such as price, warranty or the shop\'s service.':'Runner-up '+best[1]+' is behind by: '+gap.toFixed(2)+' ball.');
     }
     fill();
   })();
@@ -1044,9 +1044,9 @@ code{color:var(--accent)}
   <p>In devices such as printers, projectors (the lifetime of the lamp or laser source) and MFPs, the share of consumables is large. We will calculate this in practice in Lecture 5 with the "cost per page" calculator.</p>
 
   <div class="w-trials" data-title="Predict, then check"><script type="application/json">
-  [{"t":"Scenario and winner","task":"<p>In the simulator choose the \"Multimedia student\" scenario.</p>","predict":{"q":"Which laptop wins?","o":["A","B","C","Hammasi teng"],"a":0},"result":"A noutbuk yutadi.","why":"Bu ssenariyda unumdorlik (vazni 5) va displey (4) eng muhim; A aynan shu mezonlarda kuchli."},
-   {"t":"A manager who travels","task":"<p>Choose the \"A manager who travels a lot\" scenario.</p>","predict":{"q":"G‘olib kim?","o":["A","B","C","Hammasi teng"],"a":1},"result":"B yutadi.","why":"The weight of portability rose to 5 — B (light, long-lasting) gets 5 points on this criterion."},
-   {"t":"Only price matters","task":"<p>In the \"I set it myself\" mode set the weight of \"Affordability\" to 5 and the others to 0.</p>","predict":{"q":"Nima bo‘ladi?","o":["C g‘olib, bahosi 5,00","A g‘olib","B g‘olib","Xato chiqadi"],"a":0},"result":"C — 5,00.","why":"When only one criterion is left, the weighted score equals the score on that criterion. But choosing by price alone is a common mistake!"}]
+  [{"t":"Scenario and winner","task":"<p>In the simulator choose the \"Multimedia student\" scenario.</p>","predict":{"q":"Which laptop wins?","o":["A","B","C","All are equal"],"a":0},"result":"Laptop A wins.","why":"In this scenario performance (weight 5) and display (4) matter most; A is strong in exactly these criteria."},
+   {"t":"A manager who travels","task":"<p>Choose the \"A manager who travels a lot\" scenario.</p>","predict":{"q":"Who is the winner?","o":["A","B","C","All are equal"],"a":1},"result":"B yutadi.","why":"The weight of portability rose to 5 — B (light, long-lasting) gets 5 points on this criterion."},
+   {"t":"Only price matters","task":"<p>In the \"I set it myself\" mode set the weight of \"Affordability\" to 5 and the others to 0.</p>","predict":{"q":"What happens?","o":["C wins with a score of 5.00","A wins","B wins","An error occurs"],"a":0},"result":"C — 5,00.","why":"When only one criterion is left, the weighted score equals the score on that criterion. But choosing by price alone is a common mistake!"}]
   </script></div>
 </section>
 
@@ -1078,13 +1078,13 @@ code{color:var(--accent)}
     <div><span class="e">:ik-telefon:</span><b>Choosing a smartphone</b>Camera, battery, memory — which matters most to you? Give weights and compare.</div>
   </div>
   <div class="w-match" data-title="Trend and example"><script type="application/json">
-  [["Konvergensiya","MFP: printer, scanner and copier in one device"],["Miniatyurizatsiya","a full computer in a smartwatch"],["Simsizlik","Bluetooth earphones and a Wi-Fi printer"],["Intellektuallashuv","the webcam blurs the background by itself"],["Interfeyslarni birlashtirish","one USB-C cable: charging, data and a monitor"],["Energiya tejamkorlik","the monitor goes to sleep mode after 1 minute of inactivity"]]
+  [["Konvergensiya","MFP: printer, scanner and copier in one device"],["Miniatyurizatsiya","a full computer in a smartwatch"],["Simsizlik","Bluetooth earphones and a Wi-Fi printer"],["Intellektuallashuv","the webcam blurs the background by itself"],["Combining interfaces","one USB-C cable: charging, data and a monitor"],["Energy efficiency","the monitor goes to sleep mode after 1 minute of inactivity"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"\"20 pages/minute\" is a feature.","a":false,"e":"This is a quantitative specification (speed)."},
    {"s":"In selection, you first filter by the mandatory features.","a":true,"e":"There is no point in scoring a device that lacks a required feature."},
    {"s":"TCO consists only of the purchase price.","a":false,"e":"TCO includes all costs over the whole service life."},
-   {"s":"The IC (integrated circuit) is an element base that appeared after the transistor.","a":true,"e":"IMS — bitta kristallda ko‘p tranzistor; III avlod EHM asosi."},
+   {"s":"The IC (integrated circuit) is an element base that appeared after the transistor.","a":true,"e":"IC — many transistors on a single chip; the basis of third-generation computers."},
    {"s":"A driver is the \"metal\" part inside a device.","a":false,"e":"A driver is a program between the OS and the device (installed on the computer)."}]
   </script></div>
 </section>
@@ -1092,16 +1092,16 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 1"><script type="application/json">
-  [{"q":"What is the main feature of a modern technical device?","o":["It serves to input, process, store, transmit or present information","It is connected to the mains","It has a metal case","Do‘konda sotiladi"],"a":0,"e":"The main feature is working with information."},
-   {"q":"Which device belongs to the group of office technical devices?","o":["MFP","Aqlli soat","Wi-Fi router","Veb-kamera"],"a":0,"e":"An MFP prints, scans and copies documents."},
+  [{"q":"What is the main feature of a modern technical device?","o":["It serves to input, process, store, transmit or present information","It is connected to the mains","It has a metal case","Sold in shops"],"a":0,"e":"The main feature is working with information."},
+   {"q":"Which device belongs to the group of office technical devices?","o":["MFP","Smartwatch","Wi-Fi router","Webcam"],"a":0,"e":"An MFP prints, scans and copies documents."},
    {"q":"What is the merging of the functions of several devices into one device called?","o":["Konvergensiya","Miniatyurizatsiya","Standartlashtirish","Utilizatsiya"],"a":0,"e":"The smartphone and the MFP are striking examples of convergence."},
-   {"q":"What is the element base of second-generation computers?","o":["Tranzistorlar","Elektron lampalar","Integral mikrosxemalar","Rele"],"a":0,"e":"I — tubes, II — transistors, III — ICs, IV — microprocessors."},
-   {"q":"Which of these is a specification (a quantitative parameter)?","o":["Ekran aniqligi 1920×1080","Has a touchscreen","Connects via Wi-Fi","Prints on both sides"],"a":0,"e":"The others are features (\"yes/no\")."},
-   {"q":"What is the control program inside a printer, updated by the manufacturer, called?","o":["Mikrodastur (firmware)","Drayver","Ilova","BIOS sozlamasi"],"a":0,"e":"The driver is installed on the computer, while firmware is in the device itself."},
-   {"q":"Vaznli mezonlar usulida vaznlar: unumdorlik 2, narx 1. A: 5 va 2; B: 3 va 5 ball. Kim g‘olib?","o":["A (4,0)","B (3,67)","Teng","Aniqlab bo‘lmaydi"],"a":0,"e":"A: (2·5+1·2)/3 = 4,0; B: (2·3+1·5)/3 ≈ 3,67."},
-   {"q":"What is NOT part of TCO?","o":["Qurilmaning rangi","Sarf materiallari","Elektr energiyasi","Service and repairs"],"a":0,"e":"Colour is a design choice, not a cost."},
-   {"q":"What is first of all meant by \"USB-C\"?","o":["The shape of the connector","Data transfer speed","Only a charging standard","Bluetooth versiyasi"],"a":0,"e":"USB-C — ulagich shakli; tezlik va imkoniyatlar port va kabel standartiga bog‘liq."},
-   {"q":"What does \"up to 4.5 GHz\" in a shop mean?","o":["The processor's maximum (turbo) frequency","The constant operating frequency","The RAM frequency","Wi-Fi chastotasi"],"a":0,"e":"«Gacha» — eng yuqori qiymat; yuklama va sovutishga qarab past bo‘lishi mumkin."}]
+   {"q":"What is the element base of second-generation computers?","o":["Tranzistorlar","Vacuum tubes","Integrated circuits","Rele"],"a":0,"e":"I — tubes, II — transistors, III — ICs, IV — microprocessors."},
+   {"q":"Which of these is a specification (a quantitative parameter)?","o":["Screen resolution 1920×1080","Has a touchscreen","Connects via Wi-Fi","Prints on both sides"],"a":0,"e":"The others are features (\"yes/no\")."},
+   {"q":"What is the control program inside a printer, updated by the manufacturer, called?","o":["Mikrodastur (firmware)","Driver","App","BIOS setting"],"a":0,"e":"The driver is installed on the computer, while firmware is in the device itself."},
+   {"q":"Weighted criteria method, weights: performance 2, price 1. A scores 5 and 2; B scores 3 and 5. Who wins?","o":["A (4,0)","B (3,67)","Equal","It cannot be determined"],"a":0,"e":"A: (2·5+1·2)/3 = 4,0; B: (2·3+1·5)/3 ≈ 3,67."},
+   {"q":"What is NOT part of TCO?","o":["The color of the device","Sarf materiallari","Electric power","Service and repairs"],"a":0,"e":"Colour is a design choice, not a cost."},
+   {"q":"What is first of all meant by \"USB-C\"?","o":["The shape of the connector","Data transfer speed","Only a charging standard","Bluetooth version"],"a":0,"e":"USB-C is a connector shape; speed and features depend on the port and cable standard."},
+   {"q":"What does \"up to 4.5 GHz\" in a shop mean?","o":["The processor's maximum (turbo) frequency","The constant operating frequency","The RAM frequency","Wi-Fi frequency"],"a":0,"e":"“Up to” means the maximum value; depending on load and cooling it may be lower."}]
   </script></div>
 </section>
 
@@ -1130,7 +1130,7 @@ code{color:var(--accent)}
     <li>Compare two modern candidates on 5 criteria using the weighted method (with the formula from the lesson) and write which one suits which task.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Personal computer (desktop computer)","Noutbuk","Printer (from dot-matrix to today)","Scanner and document cameras","Projector (from the slide projector to the laser projector)","Interactive whiteboard and interactive panel","Mobile phone and smartphone","Monitor (from the CRT to OLED)","Digital camera and video camera","Audio devices (from the tape recorder to wireless earphones)","Data storage devices (from the floppy disk to SSD and the cloud)","Smartwatch and wearable devices"]
+  ["Personal computer (desktop computer)","Laptop","Printer (from dot-matrix to today)","Scanner and document cameras","Projector (from the slide projector to the laser projector)","Interactive whiteboard and interactive panel","Mobile phone and smartphone","Monitor (from the CRT to OLED)","Digital camera and video camera","Audio devices (from the tape recorder to wireless earphones)","Data storage devices (from the floppy disk to SSD and the cloud)","Smartwatch and wearable devices"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1474,7 +1474,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

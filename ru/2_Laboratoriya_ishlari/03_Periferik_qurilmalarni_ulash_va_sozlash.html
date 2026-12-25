@@ -651,10 +651,10 @@ code{color:var(--accent)}
   [
    {"t":"Периферийное устройство (peripheral / периферийное устройство)","d":"Устройство, которое находится вне системного блока компьютера и подключается к нему: клавиатура, мышь, монитор, принтер, внешний диск, наушники, веб-камера."},
    {"t":"Порт (гнездо, разъём)","d":"Место для разъёма на корпусе компьютера. Каждый порт предназначен для определённого интерфейса (USB, HDMI, аудио…)."},
-   {"t":"USB-A и USB-C","d":"Ulagich shakllari. USB-A — to‘rtburchak, bir tomonlama; USB-C — oval, ikki tomonlama. Shakl tezlikni bildirmaydi: tezlikni USB versiyasi belgilaydi."},
+   {"t":"USB-A и USB-C","d":"Формы разъёмов. USB-A — прямоугольный, односторонний; USB-C — овальный, двусторонний. Форма не говорит о скорости: скорость определяет версия USB."},
    {"t":"Plug and Play (PnP)","d":"«Подключи и работай»: Windows сама определяет новое устройство и устанавливает подходящий драйвер."},
-   {"t":"Диспетчер устройств (Device Manager)","d":"Windows’dagi barcha apparat qurilmalari ro‘yxati va holati. Ochish: Win+X → Qurilmalar dispetcheri yoki devmgmt.msc."},
-   {"t":"Drayver (driver)","d":"Программа, нужная операционной системе, чтобы «общаться» с устройством. Без драйвера устройство отображается как «Неизвестное устройство»."},
+   {"t":"Диспетчер устройств (Device Manager)","d":"Список и состояние всех аппаратных устройств в Windows. Открыть: Win+X → Диспетчер устройств или devmgmt.msc."},
+   {"t":"Драйвер (driver)","d":"Программа, нужная операционной системе, чтобы «общаться» с устройством. Без драйвера устройство отображается как «Неизвестное устройство»."},
    {"t":"Безопасное извлечение (Safely Remove / Eject)","d":"Отключение диска от системы после гарантии, что запись завершена. Без этого записываемый файл может быть повреждён."},
    {"t":"USB-хаб и док-станция","d":"Хаб превращает один USB-порт в несколько. Док-станция через один USB-C/Thunderbolt даёт монитор, сеть, USB и зарядку."}
   ]
@@ -676,8 +676,8 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Цвета — подсказка, а не закон</span><p>Цвета аудио и USB — распространённая традиция, но не каждый производитель соблюдает её полностью. Если сомневаетесь — посмотрите на маленький значок рядом с гнездом (наушники, микрофон, «SS», «10») или в руководство к материнской плате.</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Если у устройства есть разъём USB-C, порт обязательно поддерживает самую быструю версию USB.","a":false,"e":"USB-C — faqat shakl. U USB 2.0 tezligida ham bo‘lishi mumkin (ko‘plab arzon telefonlarda shunday)."},
-   {"s":"Klaviatura va sichqoncha uchun USB 2.0 porti butunlay yetarli.","a":true,"e":"Они передают очень мало данных. Быстрые порты лучше оставить свободными для дисков."},
+  [{"s":"Если у устройства есть разъём USB-C, порт обязательно поддерживает самую быструю версию USB.","a":false,"e":"USB-C — это только форма. Он может работать и на скорости USB 2.0 (как во многих недорогих телефонах)."},
+   {"s":"Для клавиатуры и мыши порта USB 2.0 вполне достаточно.","a":true,"e":"Они передают очень мало данных. Быстрые порты лучше оставить свободными для дисков."},
    {"s":"Если подключить наушники к розовому гнезду, звук будет слышен.","a":false,"e":"Розовое — вход микрофона. Наушники подключаются к зелёному (выходному) гнезду."},
    {"s":"Жёлтый восклицательный знак в Диспетчере устройств означает, что у устройства проблема.","a":true,"e":"Чаще всего драйвер отсутствует или не работает. Причину подскажет код ошибки в окне «Свойства»."}]
   </script></div>
@@ -768,17 +768,17 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a03-port'); if(!w) return;
-    var P={u2:['USB-A 2.0 (qora)','#222',3],u3:['USB-A 3.x (ko‘k)','#2563EB',2],uc:['USB-C (10 Gbit/s)','#999',1],hd:['HDMI','#555',1],dp:['DisplayPort','#555',1],ag:['3,5 mm yashil','#22C55E',1],ap:['3,5 mm pushti','#EC4899',1],rj:['RJ-45','#777',1]};
+    var P={u2:['USB-A 2.0 (чёрный)','#222',3],u3:['USB-A 3.x (синий)','#2563EB',2],uc:['USB-C (10 Gbit/s)','#999',1],hd:['HDMI','#555',1],dp:['DisplayPort','#555',1],ag:['3,5 мм зелёный','#22C55E',1],ap:['3,5 мм розовый','#EC4899',1],rj:['RJ-45','#777',1]};
     var D=[
-      ['Клавиатура (кабель USB-A)',{u2:2,u3:1},'Klaviatura sekin qurilma — qora USB 2.0 yetarli, ko‘k uyani disklarga qoldiring.'],
-      ['Мышь (кабель USB-A)',{u2:2,u3:1},'Sichqoncha ham USB 2.0 da bemalol ishlaydi.'],
+      ['Клавиатура (кабель USB-A)',{u2:2,u3:1},'Клавиатура — медленное устройство: хватит чёрного USB 2.0, синее гнездо оставьте для дисков.'],
+      ['Мышь (кабель USB-A)',{u2:2,u3:1},'Мышь тоже прекрасно работает на USB 2.0.'],
       ['Монитор (есть кабели DP и HDMI)',{dp:2,hd:1},'Для монитора компьютера лучше DisplayPort: он лучше поддерживает высокую частоту (Гц). HDMI тоже работает.'],
-      ['Внешний SSD (кабель USB-C — USB-C)',{uc:2,u3:1},'Tezkor SSD uchun USB-C (10 Gbit/s) eng yaxshi. USB 3.x ham yaxshi (adapter/kabel bilan), USB 2.0 — juda sekin.'],
-      ['Flesh-disk USB 3.0',{u3:2,uc:0,u2:1},'Ko‘k uya flesh tezligini to‘liq beradi; qora uyada u USB 2.0 tezligiga tushadi.'],
+      ['Внешний SSD (кабель USB-C — USB-C)',{uc:2,u3:1},'Для быстрого SSD лучше всего USB-C (10 Гбит/с). USB 3.x тоже хорош (с переходником/кабелем), а USB 2.0 — очень медленно.'],
+      ['Флешка USB 3.0',{u3:2,uc:0,u2:1},'Синее гнездо даёт флешке полную скорость; в чёрном она падает до скорости USB 2.0.'],
       ['Naushnik (3,5 mm)',{ag:2},'Зелёное — аудиовыход. В розовом гнезде звука не будет.'],
-      ['Mikrofon (3,5 mm)',{ap:2},'Розовое — вход микрофона.'],
-      ['Принтер (кабель USB-B — USB-A)',{u2:2,u3:1},'Printer ko‘p ma’lumot uzatmaydi — USB 2.0 yetarli.'],
-      ['Ethernet kabel',{rj:2},'Проводная сеть подключается только к гнезду RJ-45.']
+      ['Микрофон (3,5 мм)',{ap:2},'Розовое — вход микрофона.'],
+      ['Принтер (кабель USB-B — USB-A)',{u2:2,u3:1},'Принтер передаёт мало данных — USB 2.0 достаточно.'],
+      ['Кабель Ethernet',{rj:2},'Проводная сеть подключается только к гнезду RJ-45.']
     ];
     var asg=D.map(function(){return null;}), cur=-1, checked=false;
     var dv=w.querySelector('.a03-dev'), pan=w.querySelector('.a03-pan'), msg=w.querySelector('.a03-msg'), res=w.querySelector('.a03-res');
@@ -794,7 +794,7 @@ code{color:var(--accent)}
       pan.innerHTML='';
       Object.keys(P).forEach(function(k){ var p=P[k], b=document.createElement('div'); b.className='a03-pt'; b.setAttribute('role','button'); b.tabIndex=0;
         var who=[]; asg.forEach(function(a,i){ if(a===k) who.push(D[i][0].split(' (')[0]); });
-        b.innerHTML='<span class="a03-sw" style="background:'+p[1]+'"></span>'+p[0]+'<span class="a03-u">bo‘sh: '+(p[2]-used(k))+' / '+p[2]+(who.length?' · '+who.join(', '):'')+'</span>';
+        b.innerHTML='<span class="a03-sw" style="background:'+p[1]+'"></span>'+p[0]+'<span class="a03-u">свободно: '+(p[2]-used(k))+' / '+p[2]+(who.length?' · '+who.join(', '):'')+'</span>';
         function act(){ if(cur<0){ msg.textContent='Сначала выберите устройство слева.'; return; }
           if(used(k)>=p[2]){ msg.textContent='Свободных гнёзд этого типа не осталось:  '+p[0]+'.'; return; }
           asg[cur]=k; checked=false; msg.textContent='«'+D[cur][0]+'» → '+p[0]+' ga ulandi.'; cur=-1; render(); }
@@ -802,10 +802,10 @@ code{color:var(--accent)}
         pan.appendChild(b); });
     }
     w.querySelector('.a03-chk').addEventListener('click',function(){
-      if(asg.some(function(a){return !a;})){ msg.innerHTML=':ik-ogoh: Hali hamma qurilma ulanmagan.'; return; }
+      if(asg.some(function(a){return !a;})){ msg.innerHTML=':ik-ogoh: Подключены ещё не все устройства.'; return; }
       checked=true; var tot=0; res.innerHTML='';
       D.forEach(function(d,i){ var s=d[1][asg[i]]||0; tot+=s; var li=document.createElement('li'); li.textContent=(s===2?'✓ ':s===1?'~ ':'✗ ')+d[0].split(' (')[0]+' → '+P[asg[i]][0]+'. '+d[2]; res.appendChild(li); });
-      msg.innerHTML=tot===18?':ik-kubok: 18 / 18 — studiya stoli ideal yig‘ildi!':(tot>=14&&D.every(function(d,i){return (d[1][asg[i]]||0)>0;}))?':ik-ok: '+tot+' / 18 — hammasi ishlaydi, lekin ba’zi uyalar optimal emas.':':ik-xato: '+tot+' / 18 — ba’zi qurilmalar ishlamaydi yoki juda sekin. Izohlarni o‘qing.';
+      msg.innerHTML=tot===18?':ik-kubok: 18 / 18 — студийный стол собран идеально!':(tot>=14&&D.every(function(d,i){return (d[1][asg[i]]||0)>0;}))?':ik-ok: '+tot+' / 18 — всё работает, но некоторые разъёмы выбраны не оптимально.':':ik-xato: '+tot+' / 18 — некоторые устройства не работают или работают очень медленно. Прочитайте пояснения.';
       render();
     });
     w.querySelector('.a03-rs').addEventListener('click',function(){ asg=D.map(function(){return null;}); cur=-1; checked=false; res.innerHTML=''; msg.textContent='Всё отключено. Выберите устройство.'; render(); });
@@ -869,18 +869,18 @@ code{color:var(--accent)}
     var w=document.getElementById('a03-dm'); if(!w) return;
     var T=[
       {c:'Аудиовходы и аудиовыходы',o:true,it:[{n:'Динамики (Realtek Audio)',s:'ok'},{n:'Микрофон (Realtek Audio)',s:'ok'}]},
-      {c:'Boshqa qurilmalar',o:true,it:[{n:'Noma’lum qurilma',s:'warn',code:28}]},
-      {c:'Disk qurilmalari',o:true,it:[{n:'NVMe SSD 512 ГБ',s:'ok'}]},
+      {c:'Другие устройства',o:true,it:[{n:'Неизвестное устройство',s:'warn',code:28}]},
+      {c:'Дисковые устройства',o:true,it:[{n:'NVMe SSD 512 ГБ',s:'ok'}]},
       {c:'Kameralar',o:true,it:[{n:'USB-веб-камера HD',s:'off',code:22}]},
       {c:'Klaviaturalar',o:true,it:[{n:'HID-совместимая клавиатура',s:'ok'}]},
-      {c:'Monitorlar',o:false,it:[{n:'Универсальный монитор PnP',s:'ok'}]},
-      {c:'Мыши и иные указывающие устройства',o:true,it:[{n:'HID-mos sichqoncha',s:'ok'}]},
+      {c:'Мониторы',o:false,it:[{n:'Универсальный монитор PnP',s:'ok'}]},
+      {c:'Мыши и иные указывающие устройства',o:true,it:[{n:'HID-совместимая мышь',s:'ok'}]},
       {c:'Tarmoq adapterlari',o:false,it:[{n:'Гигабитный адаптер Ethernet',s:'ok'}]},
       {c:'USB kontrollerlari',o:false,it:[{n:'USB Root Hub (USB 3.0)',s:'ok'},{n:'Запоминающее устройство для USB',s:'ok'}]}
     ];
     var sel=null, plugged=false, scanned=false, done={};
     var tree=w.querySelector('.a03-tree'), prop=w.querySelector('.a03-prop');
-    function mark(n){ done[n]=true; var li=w.querySelector('[data-t="'+n+'"]'); li.classList.add('ok'); if(li.textContent.indexOf('✓')<0) li.insertAdjacentText('afterbegin','✓ '); return (done[1]&&done[2]&&done[3])?' :ik-kubok: Uchala topshiriq bajarildi — dispetcher bilan ishlash ko‘nikmasi tayyor!':''; }
+    function mark(n){ done[n]=true; var li=w.querySelector('[data-t="'+n+'"]'); li.classList.add('ok'); if(li.textContent.indexOf('✓')<0) li.insertAdjacentText('afterbegin','✓ '); return (done[1]&&done[2]&&done[3])?' :ik-kubok: Все три задания выполнены — навык работы с Диспетчером устройств готов!':''; }
     function render(){
       tree.innerHTML='';
       T.forEach(function(c){ var d=document.createElement('div'); d.className='a03-cat'; var s=document.createElement('span'); s.textContent=(c.o?'▾ ':'▸ ')+c.c; s.addEventListener('click',function(){ c.o=!c.o; render(); }); d.appendChild(s);
@@ -892,16 +892,16 @@ code{color:var(--accent)}
     w.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){
       var a=b.getAttribute('data-a');
       if(a==='plug'){ if(plugged){ prop.textContent='Флешка уже подключена.'; return; } plugged=true; prop.textContent='Флешка подключена… но список ещё не обновился. Что вы сделаете?'; return; }
-      if(a==='scan'){ if(plugged&&!scanned){ scanned=true; T[2].it.push({n:'USB-флешка 32 ГБ',s:'ok'}); T[2].o=true; render(); var sf=mark(3); prop.innerHTML=':ik-ok: Skanerlash yakunlandi: «Disk qurilmalari» da yangi qurilma paydo bo‘ldi.'+sf; } else prop.textContent='Сканирование завершено. Изменений нет.'; return; }
+      if(a==='scan'){ if(plugged&&!scanned){ scanned=true; T[2].it.push({n:'USB-флешка 32 ГБ',s:'ok'}); T[2].o=true; render(); var sf=mark(3); prop.innerHTML=':ik-ok: Сканирование завершено: в разделе «Дисковые устройства» появилось новое устройство.'+sf; } else prop.textContent='Сканирование завершено. Изменений нет.'; return; }
       if(!sel){ prop.textContent='Сначала выберите устройство в списке.'; return; }
-      if(a==='prop'){ prop.innerHTML='<b>'+sel.n+'</b> — Qurilma holati: '+(sel.s==='ok'?'Это устройство работает нормально.':sel.code===22?'Это устройство отключено. (Code 22)':'Для этого устройства не установлены драйверы. (Code 28)'); if(sel.code===28) w.dataset.seen='1'; return; }
-      if(a==='en'){ if(sel.s==='off'){ sel.s='ok'; delete sel.code; render(); var sf=sel.n.indexOf('veb-kamera')>=0?mark(1):''; prop.innerHTML=':ik-ok: '+sel.n+' yoqildi.'+sf; } else if(sel.s==='warn') prop.textContent='Включение не поможет: устройство не отключено, ему нужен драйвер (лабораторная работа 17).'; else prop.textContent='Устройство уже включено.'; return; }
-      if(a==='dis'){ if(sel.s==='ok'){ prop.innerHTML=':ik-ogoh: Ishlab turgan qurilmani o‘chirishga hojat yo‘q — bugun faqat tekshiramiz.'; } else prop.textContent='Это действие не нужно.'; }
+      if(a==='prop'){ prop.innerHTML='<b>'+sel.n+'</b> — Состояние устройства: '+(sel.s==='ok'?'Это устройство работает нормально.':sel.code===22?'Это устройство отключено. (Code 22)':'Для этого устройства не установлены драйверы. (Code 28)'); if(sel.code===28) w.dataset.seen='1'; return; }
+      if(a==='en'){ if(sel.s==='off'){ sel.s='ok'; delete sel.code; render(); var sf=sel.n.indexOf('веб-камера')>=0?mark(1):''; prop.innerHTML=':ik-ok: '+sel.n+' yoqildi.'+sf; } else if(sel.s==='warn') prop.textContent='Включение не поможет: устройство не отключено, ему нужен драйвер (лабораторная работа 17).'; else prop.textContent='Устройство уже включено.'; return; }
+      if(a==='dis'){ if(sel.s==='ok'){ prop.innerHTML=':ik-ogoh: Отключать работающее устройство незачем — сегодня мы только проверяем.'; } else prop.textContent='Это действие не нужно.'; }
     }); });
     w.querySelector('.a03-ans').addEventListener('click',function(){ var v=w.querySelector('.a03-sel').value;
-      if(v==='28'&&w.dataset.seen==='1'){ var sf=mark(2); prop.innerHTML=':ik-ok: To‘g‘ri: Code 28 — drayverlar o‘rnatilmagan. Yechim — ishlab chiqaruvchi drayveri yoki Windows Update.'+sf; }
+      if(v==='28'&&w.dataset.seen==='1'){ var sf=mark(2); prop.innerHTML=':ik-ok: Верно: Code 28 — драйверы не установлены. Решение — драйвер производителя или Windows Update.'+sf; }
       else if(v==='28') prop.textContent='Ответ верный, но сначала откройте свойства «Неизвестного устройства» и убедитесь в этом своими глазами.';
-      else prop.innerHTML=':ik-xato: Yo‘q. Xususiyatlar oynasidagi «Qurilma holati» matnini qayta o‘qing.'; });
+      else prop.innerHTML=':ik-xato: Нет. Перечитайте текст «Состояние устройства» в окне свойств.'; });
     render();
   })();
   </script>
@@ -914,10 +914,10 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Гарнитура не звучит","task":"<p>У компьютерной гарнитуры два разъёма. Студент подключил оба — в <b>розовое</b> и <b>синее</b> гнёзда.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hammasi ishlaydi","Звука не будет, потому что наушники не в выходном гнезде","Kompyuter o‘chadi","Только уменьшится громкость"],"a":1},"result":"Ovoz eshitilmaydi","why":"Наушники нужно подключать к зелёному (выходному) гнезду. Розовое — микрофон, синее — линейный вход.","more":"Некоторые современные звуковые карты позволяют переназначить гнездо, но по умолчанию так."},
-   {"t":"Videokartali kompyuter","task":"<p>В настольном компьютере есть отдельная видеокарта. Кабель монитора подключён к гнезду HDMI на материнской плате.</p>","predict":{"q":"Наиболее вероятный результат?","o":["Нет изображения или игры тормозят","Hammasi optimal","Monitor buziladi","Звука нет, изображение отличное"],"a":0,"e":""},"result":"Чаще всего изображения нет вообще","why":"Когда установлена отдельная видеокарта, выход на материнской плате обычно отключён. Даже если он включён, мощность видеокарты не используется.","more":"Правило: монитор — к видеокарте."},
-   {"t":"Flesh ko‘rinmayapti","task":"<p>Флешка подключена, индикатор горит, но в «Этом компьютере» нового диска нет. В диспетчере она есть в «Дисковых устройствах».</p>","predict":{"q":"Ehtimolli sabab?","o":["Флешке не назначена буква диска или она не отформатирована","Klaviatura nosoz","Низкое разрешение монитора","Wi-Fi o‘chiq"],"a":0},"result":"Нет буквы диска или проблема раздела/формата","why":"Устройство распознано на аппаратном уровне, но на нём нет раздела, который Windows может прочитать, или не назначена буква.","more":"Проверка: Win+X → Управление дисками (Disk Management). Форматирование стирает данные — будьте осторожны!"},
-   {"t":"Клавиатура в синем гнезде","task":"<p>Barcha qora uyalar band, klaviatura ko‘k USB 3.x uyaga ulandi.</p>","predict":{"q":"Klaviatura ishlaydimi?","o":["Да, USB обратно совместим","Нет, работает только в чёрном гнезде","Только если установлен драйвер","Работает, но буквы появляются медленно"],"a":0},"result":"Да, прекрасно работает","why":"USB 3.x portlar USB 2.0 qurilmalar bilan orqaga mos (backward compatible).","more":"Недостаток только один: быстрый порт оказывается «занят»."}]
+  [{"t":"Гарнитура не звучит","task":"<p>У компьютерной гарнитуры два разъёма. Студент подключил оба — в <b>розовое</b> и <b>синее</b> гнёзда.</p>","predict":{"q":"Что произойдёт?","o":["Всё работает","Звука не будет, потому что наушники не в выходном гнезде","Компьютер выключается","Только уменьшится громкость"],"a":1},"result":"Звука не слышно","why":"Наушники нужно подключать к зелёному (выходному) гнезду. Розовое — микрофон, синее — линейный вход.","more":"Некоторые современные звуковые карты позволяют переназначить гнездо, но по умолчанию так."},
+   {"t":"Компьютер с видеокартой","task":"<p>В настольном компьютере есть отдельная видеокарта. Кабель монитора подключён к гнезду HDMI на материнской плате.</p>","predict":{"q":"Наиболее вероятный результат?","o":["Нет изображения или игры тормозят","Всё оптимально","Монитор выходит из строя","Звука нет, изображение отличное"],"a":0,"e":""},"result":"Чаще всего изображения нет вообще","why":"Когда установлена отдельная видеокарта, выход на материнской плате обычно отключён. Даже если он включён, мощность видеокарты не используется.","more":"Правило: монитор — к видеокарте."},
+   {"t":"Флешка не видна","task":"<p>Флешка подключена, индикатор горит, но в «Этом компьютере» нового диска нет. В диспетчере она есть в «Дисковых устройствах».</p>","predict":{"q":"Ehtimolli sabab?","o":["Флешке не назначена буква диска или она не отформатирована","Клавиатура неисправна","Низкое разрешение монитора","Wi-Fi выключен"],"a":0},"result":"Нет буквы диска или проблема раздела/формата","why":"Устройство распознано на аппаратном уровне, но на нём нет раздела, который Windows может прочитать, или не назначена буква.","more":"Проверка: Win+X → Управление дисками (Disk Management). Форматирование стирает данные — будьте осторожны!"},
+   {"t":"Клавиатура в синем гнезде","task":"<p>Все чёрные гнёзда заняты, клавиатуру подключили в синее гнездо USB 3.x.</p>","predict":{"q":"Клавиатура работает?","o":["Да, USB обратно совместим","Нет, работает только в чёрном гнезде","Только если установлен драйвер","Работает, но буквы появляются медленно"],"a":0},"result":"Да, прекрасно работает","why":"Порты USB 3.x обратно совместимы (backward compatible) с устройствами USB 2.0.","more":"Недостаток только один: быстрый порт оказывается «занят»."}]
   </script></div>
 
   <h3>Форма отчёта</h3>
@@ -939,15 +939,15 @@ code{color:var(--accent)}
   <p class="lead-p">7 заданий от простых к сложным; каждое проверяется автоматически. Симулятор подключения и макет диспетчера тоже входят в этот список.</p>
 
   <div class="w-match" data-title="1. Гнездо и его признак" data-desc="Сопоставьте каждое гнездо с его внешним признаком."><script type="application/json">
-  [["USB-A 3.x","Внутри синее, рядом метка «SS»"],["USB-C","Маленькое овальное, двустороннее"],["DisplayPort","Один уголок срезан под углом"],["HDMI","В форме широкой трапеции"],["RJ-45","Более квадратное, рядом индикаторы"],["3,5 mm yashil","Выход для наушников и колонок"],["3,5 mm pushti","Mikrofon kirishi"]]
+  [["USB-A 3.x","Внутри синее, рядом метка «SS»"],["USB-C","Маленькое овальное, двустороннее"],["DisplayPort","Один уголок срезан под углом"],["HDMI","В форме широкой трапеции"],["RJ-45","Более квадратное, рядом индикаторы"],["3,5 мм зелёный","Выход для наушников и колонок"],["3,5 мм розовый","Микрофонный вход"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Прочитайте значки диспетчера" data-desc="Состояния в Диспетчере устройств."><script type="application/json">
-  [{"q":"На значке устройства маленькая стрелка вниз. Что это означает?","o":["Устройство отключено","Drayver eskirgan","Устройство только что подключено","Устройство на быстром порту"],"a":0,"e":"Правая кнопка → Включить устройство (Enable device). Состояние: Code 22."},
-   {"q":"В группе «Другие устройства» есть «Неизвестное устройство» с жёлтым «!». Какой первый шаг самый правильный?","o":["Открыть свойства и прочитать состояние и код ошибки","Kompyuterni formatlash","Сразу удалить устройство (Uninstall)","Monitorni almashtirish"],"a":0,"e":"Сначала диагностика: код ошибки указывает на причину. Code 28 — нет драйвера."},
-   {"q":"Только что подключённое устройство не видно в списке. Какая команда диспетчера поможет?","o":["Действие → Обновить конфигурацию оборудования","Вид → Устройства по типу","Fayl → Chiqish","Yordam → Haqida"],"a":0,"e":"Scan for hardware changes — Windows заново определяет устройства."},
-   {"q":"Что нужно сделать, чтобы увидеть скрытые (сейчас не подключённые) устройства?","o":["Вид (View) → Показать скрытые устройства","Win+P","Ctrl+Z","Sozlamalar → Shaxsiylashtirish"],"a":0,"e":"Show hidden devices — ранее подключавшиеся устройства отображаются бледными."},
-   {"q":"Как быстро открыть Диспетчер устройств?","o":["Win+X → Qurilmalar dispetcheri yoki devmgmt.msc","Win+L","Alt+F4","Win+D"],"a":0,"e":"Оба способа работают в Windows 10 и 11."}]
+  [{"q":"На значке устройства маленькая стрелка вниз. Что это означает?","o":["Устройство отключено","Драйвер устарел","Устройство только что подключено","Устройство на быстром порту"],"a":0,"e":"Правая кнопка → Включить устройство (Enable device). Состояние: Code 22."},
+   {"q":"В группе «Другие устройства» есть «Неизвестное устройство» с жёлтым «!». Какой первый шаг самый правильный?","o":["Открыть свойства и прочитать состояние и код ошибки","Форматирование компьютера","Сразу удалить устройство (Uninstall)","Заменить монитор"],"a":0,"e":"Сначала диагностика: код ошибки указывает на причину. Code 28 — нет драйвера."},
+   {"q":"Только что подключённое устройство не видно в списке. Какая команда диспетчера поможет?","o":["Действие → Обновить конфигурацию оборудования","Вид → Устройства по типу","Файл → Выход","Справка → О программе"],"a":0,"e":"Scan for hardware changes — Windows заново определяет устройства."},
+   {"q":"Что нужно сделать, чтобы увидеть скрытые (сейчас не подключённые) устройства?","o":["Вид (View) → Показать скрытые устройства","Win+P","Ctrl+Z","Параметры → Персонализация"],"a":0,"e":"Show hidden devices — ранее подключавшиеся устройства отображаются бледными."},
+   {"q":"Как быстро открыть Диспетчер устройств?","o":["Win+X → Диспетчер устройств или devmgmt.msc","Win+L","Alt+F4","Win+D"],"a":0,"e":"Оба способа работают в Windows 10 и 11."}]
   </script></div>
 
   <div class="w-order" data-title="3. Безопасное отключение внешнего диска" data-desc="Восстановите правильный порядок."><script type="application/json">
@@ -989,14 +989,14 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
   </script></div>
 
   <div class="w-trials" data-title="6. Проблемы студии" data-desc="В каждой ситуации выберите наиболее правильное действие."><script type="application/json">
-  [{"t":"Мышь «замирает»","task":"<p>USB-приёмник беспроводной мыши находится сзади компьютера, рядом с металлическим корпусом. Курсор время от времени замирает.</p>","predict":{"q":"Что вы сделаете в первую очередь?","o":["Переставить приёмник на переднюю панель или через удлинитель ближе к мыши","Переустановка Windows","Monitorni almashtirish","Klaviaturani uzish"],"a":0},"result":"Приблизить приёмник","why":"Metall korpus va boshqa USB 3.x qurilmalar 2,4 GHz signalga xalaqit berishi mumkin. Masofa va to‘siqni kamaytirish — eng oddiy yechim.","more":"Проверьте также батарейку."},
-   {"t":"Mikrofon jim","task":"<p>Гарнитура подключена к правильным гнёздам, но полоса Параметры → Звук → Ввод не двигается. В списке ввода выбран «Массив микрофонов (ноутбук)».</p>","predict":{"q":"Что нужно делать?","o":["Выбрать микрофон гарнитуры в списке ввода","Dinamikni o‘chirish","Переставить кабель в зелёное гнездо","Изменить разрешение экрана"],"a":0},"result":"Выбрать правильное устройство ввода","why":"Windows bir nechta mikrofonni biladi; ishlatiladigani ro‘yxatda tanlanishi kerak.","more":"Параметры конфиденциальности (доступ к микрофону) мы проверим в лабораторной работе 5."},
+  [{"t":"Мышь «замирает»","task":"<p>USB-приёмник беспроводной мыши находится сзади компьютера, рядом с металлическим корпусом. Курсор время от времени замирает.</p>","predict":{"q":"Что вы сделаете в первую очередь?","o":["Переставить приёмник на переднюю панель или через удлинитель ближе к мыши","Переустановка Windows","Заменить монитор","Отключить клавиатуру"],"a":0},"result":"Приблизить приёмник","why":"Металлический корпус и другие устройства USB 3.x могут мешать сигналу 2,4 ГГц. Самое простое решение — уменьшить расстояние и убрать преграды.","more":"Проверьте также батарейку."},
+   {"t":"Микрофон молчит","task":"<p>Гарнитура подключена к правильным гнёздам, но полоса Параметры → Звук → Ввод не двигается. В списке ввода выбран «Массив микрофонов (ноутбук)».</p>","predict":{"q":"Что нужно делать?","o":["Выбрать микрофон гарнитуры в списке ввода","Выключить динамик","Переставить кабель в зелёное гнездо","Изменить разрешение экрана"],"a":0},"result":"Выбрать правильное устройство ввода","why":"Windows видит несколько микрофонов; нужный следует выбрать в списке.","more":"Параметры конфиденциальности (доступ к микрофону) мы проверим в лабораторной работе 5."},
    {"t":"Printer ulanmaydi","task":"<p>При подключении USB-принтера в диспетчере появляется «Другие устройства → Неизвестное устройство», состояние: Code 28.</p>","predict":{"q":"Причина и решение?","o":["Нет драйвера — установить драйвер производителя или использовать Windows Update","Кабель в не том гнезде — подключить к зелёному гнезду","Принтер отключён — Enable","Увеличить разрешение монитора"],"a":0},"result":"Нужно установить драйвер","why":"Code 28 — драйверы не установлены.","more":"Полноценная работа с принтерами — в лабораторной работе 6, драйверы — в лабораторной работе 17."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Какой порт выбрать?" data-desc="Выберите подключение, которое лучше всего подходит для ситуации."><script type="application/json">
-  [{"q":"Kompyuterda bitta qora USB 2.0 va bitta ko‘k USB 3.x bo‘sh. Ulanishi kerak: sichqoncha va tashqi SSD. Qanday taqsimlaysiz?","o":["Мышь — в чёрный, SSD — в синий","Мышь — в синий, SSD — в чёрный","Оба в хаб, хаб в чёрный","Farqi yo‘q"],"a":0,"e":"Быстрое гнездо отдайте устройству, которому нужна скорость."},
-   {"q":"У ноутбука один порт USB-C, кабель USB-C от телефона. Нужно быстро скопировать фото. При подключении телефона копирование медленное. Вероятная причина?","o":["Telefon kabeli yoki portining o‘zi USB 2.0 tezligida","USB-C всегда медленный","Экран телефона выключен","Батарея ноутбука почти разряжена"],"a":0,"e":"Ko‘plab telefonlar va «zaryad kabellari» faqat USB 2.0 tezligini qo‘llaydi."},
+  [{"q":"На компьютере свободны один чёрный USB 2.0 и один синий USB 3.x. Нужно подключить мышь и внешний SSD. Как распределите?","o":["Мышь — в чёрный, SSD — в синий","Мышь — в синий, SSD — в чёрный","Оба в хаб, хаб в чёрный","Нет разницы"],"a":0,"e":"Быстрое гнездо отдайте устройству, которому нужна скорость."},
+   {"q":"У ноутбука один порт USB-C, кабель USB-C от телефона. Нужно быстро скопировать фото. При подключении телефона копирование медленное. Вероятная причина?","o":["Сам телефонный кабель или порт работает на скорости USB 2.0","USB-C всегда медленный","Экран телефона выключен","Батарея ноутбука почти разряжена"],"a":0,"e":"Многие телефоны и «зарядные кабели» поддерживают только скорость USB 2.0."},
    {"q":"У монитора есть HDMI и DisplayPort, у видеокарты тоже оба. Нужны 165 Гц. Какой кабель?","o":["DisplayPort","HDMI","VGA","USB-A"],"a":0,"e":"На мониторах компьютеров высокая частота (Гц) чаще всего полностью поддерживается через DisplayPort. Кабели и интерфейсы — в лабораторной работе 13."}]
   </script></div>
 </section>
@@ -1047,8 +1047,8 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
         if(s.split){ ok=false; out.push('✗ Разветвитель даёт на два экрана одинаковое изображение — рабочий стол не расширяется.'); }
         if(s.eth){ ok=false; out.push('✗ Адаптер лишний: на доке есть RJ-45, а адаптер займёт одно гнездо USB.'); }
         if(s.bt){ ok=false; out.push('✗ Не обязательно: проводной комплект тоже помещается в гнёзда. В минимальный список не входит.'); }
-        if(m==='dock') out.push('✓ 1-monitor — noutbuk HDMI siga, 2-monitor — dok HDMI siga. SSD — noutbukning USB-A 3.x iga.'); else { ok=false; out.push('✗ Для второго монитора нужен независимый видеовыход — это HDMI на доке.'); }
-        w.querySelector('.a03-r').innerHTML=(ok?':ik-kubok: Minimal va to‘g‘ri reja! +50 XP\n':':ik-ogoh: Rejani qayta ko‘ring:\n')+out.join('\n');
+        if(m==='dock') out.push('✓ Монитор 1 — в HDMI ноутбука, монитор 2 — в HDMI док-станции. SSD — в USB-A 3.x ноутбука.'); else { ok=false; out.push('✗ Для второго монитора нужен независимый видеовыход — это HDMI на доке.'); }
+        w.querySelector('.a03-r').innerHTML=(ok?':ik-kubok: Минимальный и правильный план! +50 XP\n':':ik-ogoh: Пересмотрите план:\n')+out.join('\n');
       });
     })();
     </script>
@@ -1067,10 +1067,10 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
     <li>Перед отключением диска — Eject и сообщение «можно извлечь».</li>
   </ol></div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Qaysi uya odatda USB 3.x ekanini bildiradi?","o":["Внутри синее, рядом метка «SS»","Ichi qora","Yashil doira","Yonida chiroqchalar"],"a":0,"e":"SS — SuperSpeed. Синий цвет — распространённая традиция."},
-   {"q":"Где в Параметрах выбирается микрофон?","o":["Параметры → Система → Звук → Ввод","Sozlamalar → Shaxsiylashtirish","Sozlamalar → Hisoblar","Параметры → Время и язык"],"a":0,"e":"В разделе «Ввод» выбирается устройство, а проверяется оно по полосе «Громкость ввода»."},
-   {"q":"Состояние устройства «This device is disabled. (Code 22)». Решение?","o":["Включить устройство (Enable device)","Drayverni o‘chirish","Kompyuterni formatlash","Подключить кабель к зелёному гнезду"],"a":0,"e":"Code 22 — устройство отключено вручную."},
-   {"q":"Как правильно безопасно отключить внешний диск?","o":["Этот компьютер → правая кнопка на диске → Извлечь (Eject)","Вытащить кабель, не выключая компьютер","Diskni formatlash","Monitorni o‘chirish"],"a":0,"e":"Или значок «Safely Remove Hardware» на панели задач."},
+  [{"q":"Какое гнездо это обычно обозначает как USB 3.x?","o":["Внутри синее, рядом метка «SS»","Внутри чёрный","Зелёный круг","Лампочки рядом"],"a":0,"e":"SS — SuperSpeed. Синий цвет — распространённая традиция."},
+   {"q":"Где в Параметрах выбирается микрофон?","o":["Параметры → Система → Звук → Ввод","Параметры → Персонализация","Параметры → Учётные записи","Параметры → Время и язык"],"a":0,"e":"В разделе «Ввод» выбирается устройство, а проверяется оно по полосе «Громкость ввода»."},
+   {"q":"Состояние устройства «This device is disabled. (Code 22)». Решение?","o":["Включить устройство (Enable device)","Удалить драйвер","Форматирование компьютера","Подключить кабель к зелёному гнезду"],"a":0,"e":"Code 22 — устройство отключено вручную."},
+   {"q":"Как правильно безопасно отключить внешний диск?","o":["Этот компьютер → правая кнопка на диске → Извлечь (Eject)","Вытащить кабель, не выключая компьютер","Форматирование диска","Выключить монитор"],"a":0,"e":"Или значок «Safely Remove Hardware» на панели задач."},
    {"q":"У ноутбука один USB-C, а нужно: монитор, Ethernet, зарядка. Какое решение самое правильное?","o":["Док-станция USB-C (PD, HDMI, RJ-45)","Passiv USB 2.0 hub","HDMI splitter","Bluetooth adapter"],"a":0,"e":"Док даёт изображение, сеть, USB и зарядку по одному кабелю."}]
   </script></div>
 </section>
@@ -1447,7 +1447,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

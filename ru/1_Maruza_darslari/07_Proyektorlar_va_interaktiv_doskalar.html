@@ -650,10 +650,10 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, затем щёлкните по карточке и проверьте.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Proyektor (projector)","d":"Устройство, которое через оптическую систему проецирует изображение, поступающее от компьютера или другого источника, на большой экран или стену."},
+   {"t":"Проектор (projector)","d":"Устройство, которое через оптическую систему проецирует изображение, поступающее от компьютера или другого источника, на большой экран или стену."},
    {"t":"ANSI lyumen","d":"Стандартная мера яркости проектора: среднее значение светового потока, измеренного в 9 точках экрана. Чем оно больше, тем ярче проектор."},
-   {"t":"Контрастность (contrast ratio)","d":"Eng oq va eng qora tasvir yorqinliklari nisbati, masalan 10 000:1. Real xonada atrof yorug‘ligi uni ancha kamaytiradi."},
-   {"t":"Коэффициент проекции (throw ratio)","d":"Отношение расстояния от проектора до экрана к ширине изображения. При значении 1,5 для изображения шириной 2 м нужно расстояние 3 м."},
+   {"t":"Контрастность (contrast ratio)","d":"Отношение яркости самого белого и самого чёрного изображения, например 10 000:1. В реальной комнате окружающий свет сильно его снижает."},
+   {"t":"Проекционное отношение (throw ratio)","d":"Отношение расстояния от проектора до экрана к ширине изображения. При значении 1,5 для изображения шириной 2 м нужно расстояние 3 м."},
    {"t":"Короткофокусный (short throw / UST)","d":"Проектор, дающий большое изображение с очень близкого расстояния до экрана. Ультракороткофокусные (UST) проекторы стоят в нескольких десятках сантиметров от стены."},
    {"t":"Коррекция трапеции (keystone)","d":"Цифровое или оптическое исправление трапециевидного искажения, возникающего, когда проектор стоит под углом к экрану."},
    {"t":"DLP","d":"Digital Light Processing: технология, в которой изображение формируют миллионы микроскопических зеркал (чип DMD), отражающих свет."},
@@ -774,7 +774,7 @@ code{color:var(--accent)}
       H=W*rh/rw; Dg=Math.sqrt(W*W+H*H);
       w.querySelector('.m07-dv').textContent=(+D.value).toFixed(1);
       var inch=Dg/0.0254;
-      out.innerHTML='<div class="m07-o">Masofa<b>'+d.toFixed(2)+' m</b></div><div class="m07-o">Tasvir eni<b>'+W.toFixed(2)+' m</b></div><div class="m07-o">Balandligi<b>'+H.toFixed(2)+' m</b></div><div class="m07-o">Diagonal<b>'+Dg.toFixed(2)+' m ≈ '+Math.round(inch)+'″</b></div><div class="m07-o">Ekran yuzasi<b>'+(W*H).toFixed(2)+' m²</b></div>';
+      out.innerHTML='<div class="m07-o">Расстояние<b>'+d.toFixed(2)+' м</b></div><div class="m07-o">Ширина изображения<b>'+W.toFixed(2)+' м</b></div><div class="m07-o">Высота<b>'+H.toFixed(2)+' m</b></div><div class="m07-o">Diagonal<b>'+Dg.toFixed(2)+' m ≈ '+Math.round(inch)+'″</b></div><div class="m07-o">Площадь экрана<b>'+(W*H).toFixed(2)+' m²</b></div>';
       // SVG: yuqoridan ko‘rinish, masshtab
       var sc=Math.min(520/Math.max(d,0.5), 160/Math.max(W,0.3)), px=60, ex=px+d*sc, half=W*sc/2, cy=100;
       if(ex>620){sc=560/d; ex=px+d*sc; half=W*sc/2;}
@@ -785,10 +785,10 @@ code{color:var(--accent)}
         '<text x="'+((px+ex)/2)+'" y="'+Math.min(186,cy+Math.max(half,20)+14)+'" text-anchor="middle" font-size="13" class="svg-text">'+d.toFixed(2)+' m</text>'+
         '<text x="'+Math.min(ex-8,600)+'" y="'+Math.max(14,cy-half-6)+'" text-anchor="end" font-size="13" class="svg-text">eni '+W.toFixed(2)+' m</text>';
       var t='';
-      if(tr<0.4) t=':ik-info: UST proyektor devor yonida turadi: o‘qituvchi soyasi va ko‘zni qamashtirish deyarli yo‘q — interaktiv doskalar uchun ideal.';
-      else if(tr<1) t=':ik-info: Qisqa fokusli: kichik auditoriyada ham katta tasvir, soya muammosi kam.';
-      else t=':ik-info: Standart/uzoq fokusli: proyektor odatda shiftga, auditoriya o‘rtasiga yoki orqasiga o‘rnatiladi.';
-      if(H>0) t+=' Практическое правило: для зрителя в последнем ряду высота экрана должна быть не менее примерно 1/6 глубины помещения (чтобы текст читался). На этом изображении комфортная глубина помещения — до ≈'+(H*6).toFixed(1)+' m gacha qulay.';
+      if(tr<0.4) t=':ik-info: UST-проектор стоит у самой стены: тени учителя и слепящего света в глаза почти нет — идеально для интерактивных досок.';
+      else if(tr<1) t=':ik-info: Короткофокусный: большое изображение даже в маленькой аудитории, проблем с тенью мало.';
+      else t=':ik-info: Стандартный/длиннофокусный: проектор обычно крепят к потолку, в середине или в конце аудитории.';
+      if(H>0) t+=' Практическое правило: для зрителя в последнем ряду высота экрана должна быть не менее примерно 1/6 глубины помещения (чтобы текст читался). На этом изображении комфортная глубина помещения — до ≈'+(H*6).toFixed(1)+' м — предел комфортного просмотра.';
       tip.innerHTML=t;
     }
     [T,TR,A,M,D,S].forEach(function(e){e.addEventListener('input',function(){if(e===TR)T.value='c';calc();});e.addEventListener('change',calc);});
@@ -854,11 +854,11 @@ code{color:var(--accent)}
       scr.style.filter='brightness('+(0.55+0.45*bright)+')';
       var bars=['#A78BFA','#FB923C','#34D399','#60A5FA']; scr.querySelectorAll('.m07-bars i').forEach(function(b,i){b.style.background=bars[i];b.style.opacity=0.35+0.65*k;});
       var v;
-      if(C<3) v=':ik-xato: Tasvir «yuvilib» ketgan: matn deyarli o‘qilmaydi. Chiroqlarni o‘chiring yoki yorqinroq proyektor/kichikroq ekran tanlang.';
-      else if(C<8) v=':ik-ogoh: Yirik matnli slaydlar o‘qiladi, lekin foto va video xira. Pardalarni yoping.';
-      else if(C<25) v=':ik-ok: Taqdimot uchun yaxshi: matn va diagrammalar tiniq. Video uchun yorug‘likni biroz kamaytirish ma’qul.';
-      else v=':ik-ok: A’lo: video va foto ham boy ranglarda ko‘rinadi.';
-      res.textContent='Ekran: '+W.toFixed(2)+' × '+H.toFixed(2)+' m = '+A.toFixed(2)+' m²\nProyektordan ekranga: ≈ '+Math.round(E)+' lk\nXona yorug‘ligidan: ≈ '+Math.round(ambE)+' lk\nKo‘rinadigan kontrast ≈ '+C.toFixed(1)+' : 1\n';
+      if(C<3) v=':ik-xato: Изображение «размыто» светом: текст почти не читается. Выключите свет или выберите более яркий проектор/экран поменьше.';
+      else if(C<8) v=':ik-ogoh: Слайды с крупным текстом читаются, но фото и видео тусклые. Закройте шторы.';
+      else if(C<25) v=':ik-ok: Хорошо для презентации: текст и диаграммы чёткие. Для видео свет лучше немного приглушить.';
+      else v=':ik-ok: Отлично: видео и фото тоже выглядят насыщенно.';
+      res.textContent='Экран: '+W.toFixed(2)+' × '+H.toFixed(2)+' m = '+A.toFixed(2)+' м²\nОт проектора на экране: ≈ '+Math.round(E)+' лк\nОт комнатного освещения: ≈ '+Math.round(ambE)+' лк\nВидимый контраст ≈ '+C.toFixed(1)+' : 1\n';
       res.innerHTML=res.innerHTML+v;
     }
     [L,Dd,Am,G].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
@@ -949,10 +949,10 @@ code{color:var(--accent)}
     }
     function fit(a,b){var n=a.length,ma=0,mb=0,i;for(i=0;i<n;i++){ma+=a[i];mb+=b[i];}ma/=n;mb/=n;var sab=0,saa=0;for(i=0;i<n;i++){sab+=(a[i]-ma)*(b[i]-mb);saa+=(a[i]-ma)*(a[i]-ma);}var k=saa?sab/saa:1;return [k,mb-k*ma];}
     function start(ev){ev.preventDefault();var p=pt(ev);
-      if(mode==='cal'){raw.push(distort(p));redraw();st.textContent='Nishon '+raw.length+' / 4 qabul qilindi.';
+      if(mode==='cal'){raw.push(distort(p));redraw();st.textContent='Nishon '+raw.length+' / 4 принято.';
         if(raw.length===4){var fx=fit(raw.map(function(r){return r[0];}),tg.map(function(t){return t[0];})),fy=fit(raw.map(function(r){return r[1];}),tg.map(function(t){return t[1];}));Mp={ax:fx[0],bx:fx[1],ay:fy[0],by:fy[1]};mode='draw';
           var err=0;raw.forEach(function(r,i){var m=map(r);err+=Math.hypot(m[0]-tg[i][0],m[1]-tg[i][1]);});
-          st.innerHTML=':ik-ok: Kalibrlash tugadi. Nishonlarda o‘rtacha xato ≈ '+(err/4).toFixed(1)+' px. Теперь попробуйте порисовать — линия появляется прямо под пером.';redraw();}
+          st.innerHTML=':ik-ok: Калибровка завершена. Средняя ошибка по мишеням ≈ '+(err/4).toFixed(1)+' px. Теперь попробуйте порисовать — линия появляется прямо под пером.';redraw();}
         else redraw();return;}
       down=true;var m=map(distort(p));strokes.push([m]);prev=p;
       var off=Math.hypot(m[0]-p[0],m[1]-p[1]);st.textContent=(Mp?'Kalibrlangan. ':'Kalibrlanmagan! ')+'Разница между пером и линией ≈'+Math.round(off)+' px';
@@ -1016,10 +1016,10 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-trials" data-title="Предскажите: ситуации в аудитории"><script type="application/json">
-  [{"t":"Signal yo‘q","task":"<p>Ноутбук подключён по HDMI, проектор включён, но на экране надпись «No signal».</p>","predict":{"q":"Что вы проверите в первую очередь?","o":["Lampani almashtirish","Выбран ли на проекторе правильный вход (Source) и режим Win+P","Переустановить ноутбук","Ekranni almashtirish"],"a":1},"result":"Proyektor VGA kirishida turgan ekan; HDMI 1 tanlangach, tasvir chiqdi.","why":"У проектора несколько входов, и он часто остаётся на том, который использовался последним. А ноутбук может быть в режиме «Только экран компьютера»."},
+  [{"t":"Нет сигнала","task":"<p>Ноутбук подключён по HDMI, проектор включён, но на экране надпись «No signal».</p>","predict":{"q":"Что вы проверите в первую очередь?","o":["Заменить лампу","Выбран ли на проекторе правильный вход (Source) и режим Win+P","Переустановить ноутбук","Заменить экран"],"a":1},"result":"Proyektor VGA kirishida turgan ekan; HDMI 1 tanlangach, tasvir chiqdi.","why":"У проектора несколько входов, и он часто остаётся на том, который использовался последним. А ноутбук может быть в режиме «Только экран компьютера»."},
    {"t":"Мелкий текст размыт","task":"<p>Нативное разрешение проектора 1280×800, а на ноутбуке для экрана проектора выбрано 1920×1080.</p>","predict":{"q":"Каким будет результат?","o":["Изображение станет чётче","Проектор уменьшает изображение — мелкий текст размывается, пропорции могут нарушиться","Ничего не изменится","Проектор выключится"],"a":1},"result":"Текст «мутный», края сплющены.","why":"Проектор пересчитывает сигнал под свои пиксели. В нативном разрешении каждый пиксель попадает ровно на один пиксель панели."},
-   {"t":"Qiyshiq trapetsiya","task":"<p>Проектор стоит на столе, экран высоко — изображение трапеция: вверху широкая, внизу узкая.</p>","predict":{"q":"Какое решение самое правильное?","o":["Выставить цифровой keystone на максимум","Proyektor holatini/balandligini o‘zgartirish yoki lens shift; keystone — oxirgi chora","Ekranni qiyshaytirish","Zumni kamaytirish"],"a":1},"result":"Когда проектор поставили перпендикулярно центру экрана, изображение стало правильным прямоугольником.","why":"Цифровой keystone «сжимает» изображение, уменьшает эффективное число пикселей и ухудшает текст."},
-   {"t":"Доска «не отвечает»","task":"<p>На интерактивной доске изображение есть, но касание пером ничего не делает.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Лампа проектора состарилась","Не подключён кабель USB или не установлен драйвер доски","Неправильный кабель HDMI","Kontrast past"],"a":1},"result":"USB kabel ulangach va drayver o‘rnatilgach, doska ishladi; so‘ng kalibrlash qilindi.","why":"Изображение и касание — отдельные каналы."}]
+   {"t":"Qiyshiq trapetsiya","task":"<p>Проектор стоит на столе, экран высоко — изображение трапеция: вверху широкая, внизу узкая.</p>","predict":{"q":"Какое решение самое правильное?","o":["Выставить цифровой keystone на максимум","Изменить положение/высоту проектора или использовать lens shift; keystone — крайняя мера","Наклонить экран","Уменьшить зум"],"a":1},"result":"Когда проектор поставили перпендикулярно центру экрана, изображение стало правильным прямоугольником.","why":"Цифровой keystone «сжимает» изображение, уменьшает эффективное число пикселей и ухудшает текст."},
+   {"t":"Доска «не отвечает»","task":"<p>На интерактивной доске изображение есть, но касание пером ничего не делает.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Лампа проектора состарилась","Не подключён кабель USB или не установлен драйвер доски","Неправильный кабель HDMI","Низкий контраст"],"a":1},"result":"После подключения USB-кабеля и установки драйвера доска заработала; затем выполнили калибровку.","why":"Изображение и касание — отдельные каналы."}]
   </script></div>
 
   <h3>Эффективная демонстрация презентации на проекторе</h3>
@@ -1072,7 +1072,7 @@ code{color:var(--accent)}
    {"s":"Если диагональ экрана увеличить вдвое, освещённость тоже уменьшится вдвое.","a":false,"e":"Площадь пропорциональна квадрату диагонали: диагональ ×2 → площадь ×4 → освещённость уменьшается примерно в 4 раза."},
    {"s":"В одночиповом DLP-проекторе цвета подаются по очереди с помощью цветового колеса.","a":true,"e":"Поэтому некоторые люди замечают «эффект радуги»."},
    {"s":"Закрытие штор повышает видимую контрастность.","a":true,"e":"Освещённость комнаты уменьшается — тёмные участки становятся темнее."},
-   {"s":"Для работы интерактивной панели (IFP) нужен отдельный проектор.","a":false,"e":"IFP — o‘zi displey; proyektor kerak emas."}]
+   {"s":"Для работы интерактивной панели (IFP) нужен отдельный проектор.","a":false,"e":"IFP — сама по себе дисплей; проектор не нужен."}]
   </script></div>
 </section>
 
@@ -1080,15 +1080,15 @@ code{color:var(--accent)}
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 7"><script type="application/json">
   [{"q":"В какой единице указывается яркость проектора?","o":["ANSI lyumen","dpi","Hz","dB"],"a":0,"e":"ANSI-люмен — стандартная мера светового потока."},
-   {"q":"Что формирует изображение в технологии DLP?","o":["Матрица микроскопических зеркал (чип DMD)","Три прозрачные LCD-панели","Elektron-nur trubkasi","Барабан лазерного принтера"],"a":0,"e":"Каждый пиксель — наклоняющееся микрозеркало."},
-   {"q":"В чём особенность проектора 3LCD?","o":["Отдельные панели для красного, зелёного и синего и объединяющая призма","Вращающееся цветовое колесо","Только чёрно-белое изображение","Panelsiz ishlashi"],"a":0,"e":"Все три цвета показываются одновременно."},
+   {"q":"Что формирует изображение в технологии DLP?","o":["Матрица микроскопических зеркал (чип DMD)","Три прозрачные LCD-панели","Электронно-лучевая трубка","Барабан лазерного принтера"],"a":0,"e":"Каждый пиксель — наклоняющееся микрозеркало."},
+   {"q":"В чём особенность проектора 3LCD?","o":["Отдельные панели для красного, зелёного и синего и объединяющая призма","Вращающееся цветовое колесо","Только чёрно-белое изображение","Работа без панели"],"a":0,"e":"Все три цвета показываются одновременно."},
    {"q":"Throw ratio 1,5. На каком расстоянии от экрана должен стоять проектор, чтобы ширина изображения была 2,4 м?","o":["3,6 m","1,6 m","2,4 m","4,8 m"],"a":0,"e":"1,5 × 2,4 = 3,6 m."},
    {"q":"Какую примерно освещённость даёт проектор 3000 лм экрану в 3 м² (без потерь)?","o":["≈ 1000 lk","≈ 9000 lk","≈ 300 lk","≈ 3 lk"],"a":0,"e":"E = 3000 / 3 = 1000 lk."},
-   {"q":"Какой самый дешёвый способ повысить видимую контрастность?","o":["Уменьшить освещённость комнаты (шторы, лампы)","Увеличить keystone","Ruxsatni kamaytirish","Kabelni uzaytirish"],"a":0,"e":"Окружающий свет поднимает уровень чёрного."},
-   {"q":"По какому кабелю сигнал касания на интерактивной доске обычно идёт на компьютер?","o":["USB","VGA","Quvvat kabeli","Audio 3,5 mm"],"a":0,"e":"Изображение — HDMI/VGA, касание — USB."},
-   {"q":"Какая технология доски работает только со специальным пером?","o":["Elektromagnit","Infraqizil ramka","Rezistiv","Optik kamerali"],"a":0,"e":"Сетка проводов внутри доски ощущает поле пера с катушкой."},
+   {"q":"Какой самый дешёвый способ повысить видимую контрастность?","o":["Уменьшить освещённость комнаты (шторы, лампы)","Увеличить keystone","Уменьшить разрешение","Удлинить кабель"],"a":0,"e":"Окружающий свет поднимает уровень чёрного."},
+   {"q":"По какому кабелю сигнал касания на интерактивной доске обычно идёт на компьютер?","o":["USB","VGA","Кабель питания","Аудио 3,5 мм"],"a":0,"e":"Изображение — HDMI/VGA, касание — USB."},
+   {"q":"Какая технология доски работает только со специальным пером?","o":["Elektromagnit","Инфракрасная рамка","Rezistiv","С оптической камерой"],"a":0,"e":"Сетка проводов внутри доски ощущает поле пера с катушкой."},
    {"q":"Какой режим Win+P нужен, чтобы использовать Presenter View в PowerPoint?","o":["Расширить (Extend)","Дублировать (Duplicate)","Только экран компьютера","Только второй экран"],"a":0,"e":"Два экрана должны показывать разные изображения."},
-   {"q":"Почему цифровой keystone — «крайняя мера» при исправлении трапециевидного искажения?","o":["Эффективное разрешение снижается, текст размывается","Proyektor qiziydi","Ovoz o‘chadi","Лампа быстро выходит из строя"],"a":0,"e":"Изображение цифровым образом сжимается — часть пикселей не используется."}]
+   {"q":"Почему цифровой keystone — «крайняя мера» при исправлении трапециевидного искажения?","o":["Эффективное разрешение снижается, текст размывается","Проектор перегревается","Отключается звук","Лампа быстро выходит из строя"],"a":0,"e":"Изображение цифровым образом сжимается — часть пикселей не используется."}]
   </script></div>
 </section>
 
@@ -1461,7 +1461,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

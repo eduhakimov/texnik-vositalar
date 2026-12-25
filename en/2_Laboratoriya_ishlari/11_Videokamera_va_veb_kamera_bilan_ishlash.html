@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Ekspozitsiya (exposure)","d":"Sensorga tushadigan yorug‘lik miqdori: ekspozitsiya vaqti (zatvor), diafragma va sezgirlik (gain/ISO) bilan boshqariladi. EV — ekspozitsiya pog‘onasi: +1 EV = 2 baravar ko‘p yorug‘lik."},
-   {"t":"Gain / ISO","d":"The image is brighter, but the noise also increases."},
-   {"t":"white balance","d":"Neutralization of the color of a light source: adjusting the intensity of colors so that white appears to be white, given in Kelvin (K)."},
-   {"t":"Rang harorati","d":"The color of the light: incandescent lamp ≈ 27003200 K (blue, yellowish), daylight ≈ 55006500 K (neutral-cold)."},
-   {"t":"Frame rate (fps)","d":"The number of frames per second: 25/30 standard video, 60 smooth motion. Frame rate limits the exposure time: one frame at 30 fps ≤ 1/30 s"},
-   {"t":"Flicker and 50 Hz","d":"The lights are dimmed depending on the frequency of the power grid. Powerline frequency 50 Hz is selected in Uzbekistan at a network 50 Hz camera."},
-   {"t":"Angle of View (FOV)","d":"Kamera qamrab oladigan burchak. Keng burchak — butun xona; tor burchak — faqat yuz va yelka."},
-   {"t":"UVC (USB video class)","d":"The standard USB connection class for cameras: Windows recognizes it without a dedicated driver. Most modern video cameras also have the USB webcam mode."},
-   {"t":"Bitreyt","d":"Siqilgan video oqimining tezligi, Mbit/s. Fayl hajmi = bitreyt × vaqt / 8 (MB da)."}
+   {"t":"Ekspozitsiya (exposure)","d":"The amount of light reaching the sensor is controlled by exposure time (shutter), aperture and sensitivity (gain/ISO). EV is the exposure step: +1 EV = twice as much light."},
+   {"t":"Gain / ISO","d":"Electronic amplification of the sensor signal. The picture gets brighter, but noise (grain) increases too."},
+   {"t":"White balance (white balance)","d":"“Neutralizing” the color of the light source: adjusting color gains so that a white object looks white. Given in kelvins (K)."},
+   {"t":"Color temperature","d":"The color of light: an incandescent lamp ≈ 2700–3200 K (warm, yellowish), daylight ≈ 5500–6500 K (neutral-cool)."},
+   {"t":"Frame rate (fps)","d":"Frames per second: 25/30 — standard video, 60 — smooth motion. The frame rate limits exposure time: at 30 fps one frame is ≤ 1/30 s."},
+   {"t":"Flicker and 50 Hz","d":"Lamps that depend on the mains frequency flicker. In Uzbekistan the mains is 50 Hz — in the camera choose “Powerline frequency” 50 Hz."},
+   {"t":"Field of view (FOV)","d":"The angle the camera covers. Wide angle — the whole room; narrow angle — only face and shoulders."},
+   {"t":"UVC (USB Video Class)","d":"The standard class for connecting cameras over USB: Windows recognizes it without a special driver. Many modern camcorders also have a “USB webcam” mode."},
+   {"t":"Bitreyt","d":"The speed of a compressed video stream, Mbit/s. File size = bitrate × time / 8 (in MB)."}
   ]
   </script></div>
 </section>
@@ -722,10 +722,10 @@ code{color:var(--accent)}
     <figcaption><b>Figure 11.1.</b> Three-point lighting: the key light illuminates the face, the fill light softens shadows, the back light separates the subject from the background. A simple option for a video call: a window or lamp beside the camera, facing your face.</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Increasing the gain (ISO) brightens the image and reduces noise.","a":false,"e":"The best way to reduce noise is -- more light."},
-   {"s":"In incandescent light, the white balance should be set to about 3000 K.","a":true,"e":"A warm lamp with a low color temperature should enhance the camera's blue and neutralize yellowing."},
-   {"s":"In a 30 fps video, the exposure time of one frame cannot be longer than 1/30th of a second.","a":true,"e":"You need a new frame every 1/30th of a second, so the exposure doesn't exceed that time."},
-   {"s":"If you have a window behind you, the camera will show your face better.","a":false,"e":"In contrast, the camera will adjust to a bright window and your face will appear dark."}]
+  [{"s":"Raising the gain (ISO) brightens the picture and reduces noise.","a":false,"e":"It brightens, but also amplifies noise. The best way to reduce noise is more light."},
+   {"s":"Under incandescent light the white balance should be set to about 3000 K.","a":true,"e":"A warm lamp has a low color temperature — the camera must boost blue to neutralize the yellow cast."},
+   {"s":"In 30 fps video the exposure time of one frame cannot be longer than 1/30 second.","a":true,"e":"A new frame is needed every 1/30 s, so exposure does not exceed that. In the dark cameras may automatically lower the fps."},
+   {"s":"If the window is behind you, the camera shows your face well.","a":false,"e":"In backlight the camera adjusts to the bright window and the face comes out dark. Sit facing or beside the window."}]
   </script></div>
 </section>
 
@@ -783,7 +783,7 @@ code{color:var(--accent)}
     var cv=q('canvas'), ctx=cv.getContext('2d'), W=480, H=270;
     var base=document.createElement('canvas'); base.width=W; base.height=H; var bx=base.getContext('2d');
     var tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; var tx=tmp.getContext('2d');
-    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'Room in the evening'},ofis:{Ts:4500,lux:.75,art:true,nm:'Ofis'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'Deraza orqada'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
+    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'Room in the evening'},ofis:{Ts:4500,lux:.75,art:true,nm:'Office'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'Deraza orqada'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
     var cur='kech', st={turned:false,ringOn:false}, f0=8, refl=null, mask=null, phase=0;
     var CARD={x:262,y:178,w:52,h:58};
     function tint(K){ var d=0.00012*(6500-K); return [1+d,1,Math.max(.2,1-d)]; }
@@ -818,24 +818,24 @@ code{color:var(--accent)}
       q('.a11-o-ev').textContent=(v.ev>0?'+':'')+v.ev.toFixed(1)+' EV'; q('.a11-o-gn').textContent=v.gn+' dB'; q('.a11-o-wb').textContent=v.wb+' K'; q('.a11-o-fo').textContent=v.fo;
       w._clip=clip/(W*H); crit(false); }
     function rules(){ var o=sc(), v=val(), cd=card(), L=(cd[0]+cd[1]+cd[2])/3, sp=Math.max.apply(null,cd)-Math.min.apply(null,cd), lim=cur==='boss'?6:12, R=[];
-      R.push([L>=180&&L<=235&&Math.max.apply(null,cd)<254,'Exposure: sheet brightness 180235, uncut (currently '+Math.round(L)+')']);
-      R.push([sp<=14,'White balance: sheet is neutral, R/G/B difference ≤ 14 (current '+Math.round(sp)+')']);
-      R.push([v.gn<=lim,'Shovqin: gain ≤ '+lim+' dB (hozir '+v.gn+' dB)']);
-      R.push([Math.abs(v.fo-f0)<=1,'Focus: image is clear']);
-      if(o.art) R.push([v.pl==='50','No flickering: anti-flicker is compatible with network frequency']);
-      else R.push([(w._clip||0)<=0.05,'Counter-light: Less than 5% of the frame is white']);
+      R.push([L>=180&&L<=235&&Math.max.apply(null,cd)<254,'Exposure: sheet brightness 180–235, not clipped (now '+Math.round(L)+')']);
+      R.push([sp<=14,'White balance: the sheet is neutral, R/G/B difference ≤ 14 (now '+Math.round(sp)+')']);
+      R.push([v.gn<=lim,'Noise: gain ≤ '+lim+' dB (now '+v.gn+' dB)']);
+      R.push([Math.abs(v.fo-f0)<=1,'Focus: the picture is sharp']);
+      if(o.art) R.push([v.pl==='50','No flicker: anti-flicker matches the mains frequency']);
+      else R.push([(w._clip||0)<=0.05,'Backlight: less than 5% of the frame is clipped to white']);
       return R; }
     function crit(mark){ var R=rules(); q('.a11-crit').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':(mark?'no':''))+'">'+(r[0]?'✓ ':'○ ')+r[1]+'</div>'; }).join(''); return R; }
     function extra(){ var s=SC[cur], x=q('.a11-x'); x.innerHTML='';
-      if(s.win){ x.innerHTML='<label><input type="checkbox" class="a11-turn"'+(st.turned?' checked':'')+'> Stolni burish: deraza kamera yonida, yuzga yorug‘lik tushadi</label>'; x.querySelector('input').addEventListener('change',function(){ st.turned=this.checked; scene(); render(); }); }
-      if(s.ring){ x.innerHTML='<label><input type="checkbox" class="a11-ring"'+(st.ringOn?' checked':'')+'> LED halqa chirog‘ini yoqish (5600 K)</label>'; x.querySelector('input').addEventListener('change',function(){ st.ringOn=this.checked; scene(); render(); }); } }
+      if(s.win){ x.innerHTML='<label><input type="checkbox" class="a11-turn"'+(st.turned?' checked':'')+'> Turn the desk: window beside the camera, light falls on the face</label>'; x.querySelector('input').addEventListener('change',function(){ st.turned=this.checked; scene(); render(); }); }
+      if(s.ring){ x.innerHTML='<label><input type="checkbox" class="a11-ring"'+(st.ringOn?' checked':'')+'> Switch on the LED ring light (5600 K)</label>'; x.querySelector('input').addEventListener('change',function(){ st.ringOn=this.checked; scene(); render(); }); } }
     function load(name){ cur=name; st={turned:false,ringOn:false}; f0=4+Math.floor(Math.random()*13); w.querySelectorAll('.a11-sc button').forEach(function(b){ b.classList.toggle('on',b.dataset.s===name); });
       q('.a11-ev').value=0; q('.a11-gn').value=0; q('.a11-wb').value=6500; q('.a11-fo').value=f0>10?f0-6:f0+6; q('.a11-pl').value='60'; q('.a11-res').textContent=''; extra(); scene(); render(); }
     ['.a11-ev','.a11-gn','.a11-wb','.a11-fo'].forEach(function(s){ q(s).addEventListener('input',render); }); q('.a11-pl').addEventListener('change',render);
     w.querySelectorAll('.a11-sc button').forEach(function(b){ b.addEventListener('click',function(){ load(b.dataset.s); }); });
-    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Avtomatika '+q('.a11-wb').value+' Select K Specify it manually on the sheet.'; });
+    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Avtomatika '+q('.a11-wb').value+' K chosen — fine-tune it by hand on the sheet.'; });
     q('.a11-chk').addEventListener('click',function(){ var R=crit(true), got=R.filter(function(r){return r[0];}).length;
-      q('.a11-res').textContent=SC[cur].nm+': '+got+' / '+R.length+(got===R.length?(cur==='boss'?' The boss is defeated!':' — a’lo kadr!'):'');
+      q('.a11-res').textContent=SC[cur].nm+': '+got+' / '+R.length+(got===R.length?(cur==='boss'?' — Boss defeated! The broadcast is ready.':' — an excellent shot!'):'');
       w.querySelector('.w-score').textContent=got+' / '+R.length;
       if(window.KG&&KG.setScore) KG.setScore('a11-cam-'+cur,got,R.length,'Kamera: '+SC[cur].nm); });
     setInterval(function(){ var o=sc(), v=val(); if(o.art&&v.pl!=='50'&&w.getBoundingClientRect().bottom>0&&w.getBoundingClientRect().top<innerHeight){ phase+=7; render(); } },160);
@@ -863,10 +863,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on a real camera"><script type="application/json">
-  [{"t":"Camera in two applications","task":"<p>Leave the camera app open, then go to the video calling page in your browser and try turning on the camera.</p>","predict":{"q":"What could happen?","o":["The second app may not be able to capture the camera or show a black image","Both will always have an image","Kompyuter o‘chadi","The camera permission is lost"],"a":0},"result":"In most cases, the camera is busy and the second app shows an error or a black frame.","why":"Most webcams only provide video to one app at a time.","more":"Close the first app and try again. Get in the habit of closing all other camera apps before making a video call."},
-   {"t":"Lamp and milting","task":"<p>Set the camera's anti-flicker setting to 60 Hz in the light of a cheap LED or fluorescent lamp.</p>","predict":{"q":"What is likely to appear in the image?","o":["Horizontal dark stripes are suzib","Ranglar inversiyalanadi","Ruxsat pasayadi","Hech narsa"],"a":0},"result":"Often there are poloses or miltilages moving across the frame.","why":"50 Hz tarmoqda yoritgich sekundiga 100 marta yorqinlashib-xiralashadi; ekspozitsiya vaqti bu davrga karrali bo‘lmasa, kadr qatorlari turli yorqinlikda chiqadi.","more":"Choose 50 Hz, or try 1/50, 1/100 second exposure time."},
-   {"t":"Qorong‘ida fps","task":"<p>Darken the room and quickly wave your hand at the auto-exposure webcam.</p>","predict":{"q":"Nima kuzatiladi?","o":["Movement gradually and pulled out","Tasvir silliqlashadi","Ranglar yorqinlashadi","Fokus yaxshilanadi"],"a":0},"result":"The camera lowers the fps to increase exposure it slows down and loses its smoothness.","why":"Ekspozitsiya vaqti kadr davridan oshmaydi; ko‘proq yorug‘lik yig‘ish uchun kadrlar siyraklashadi.","more":"If the camera has a \"Low light compensation\" setting, try turning it off."},
-   {"t":"Kontr-yorug‘","task":"<p>Sit with your back to the window and face the camera in automatic mode.</p>","predict":{"q":"What does the camera fit into?","o":["A bright window will turn face dark","Window darkens to the face","Both are ideal","Kamera o‘chadi"],"a":0},"result":"The automaton captures the average brightness and turns a face into a silhouette.","why":"The window occupies a large portion of the frame, which is accompanied by an extremely bright exposure.","more":"Rotate the table, whether it's on the side or in front of you."}]
+  [{"t":"The camera in two apps","task":"<p>Leave the Camera app open, open a video call page in the browser and try to turn on the camera.</p>","predict":{"q":"What can happen?","o":["The second app may fail to get the camera or show a black picture","Both always show a picture","The computer shuts down","Camera permission is lost"],"a":0},"result":"In most cases the camera is busy and the second app shows an error or a black frame.","why":"Most webcams give a picture to only one app at a time.","more":"Close the first app and try again. Make it a habit to close other camera apps before a video call."},
+   {"t":"Lamp and flicker","task":"<p>Under a cheap LED or fluorescent lamp set the camera's anti-flicker to 60 Hz.</p>","predict":{"q":"What is likely to be seen in the picture?","o":["Horizontal dark bands “float” across","The colors are inverted","The resolution drops","Nothing"],"a":0},"result":"Usually bands moving across the frame or flicker are visible.","why":"On a 50 Hz mains the lamp brightens and dims 100 times a second; if the exposure time is not a multiple of this period, the frame rows come out with different brightness.","more":"Choose 50 Hz or try setting the exposure time to 1/50 or 1/100 s."},
+   {"t":"fps in the dark","task":"<p>Darken the room and wave your hand quickly in front of a webcam with auto exposure.</p>","predict":{"q":"What do we observe?","o":["Motion comes out jerky and smeared","The picture becomes smoother","The colors become brighter","The focus improves"],"a":0},"result":"The camera lowers the fps to lengthen exposure — motion is smeared and loses smoothness.","why":"Exposure time does not exceed the frame period; to collect more light the frames become sparser.","more":"Turn on a lamp and compare. If the camera settings have “Low light compensation”, also try turning it off."},
+   {"t":"Backlight","task":"<p>Sit with your back to the window and look at your face on a camera in auto mode.</p>","predict":{"q":"What does the camera adjust to?","o":["To the bright window — the face comes out dark","To the face — the window comes out dark","Both are ideal","The camera switches off"],"a":0},"result":"Auto mode keeps the average brightness and the face turns into a silhouette.","why":"The window takes up a large part of the frame and is very bright — exposure adjusts to it.","more":"Turn the desk so the window is beside or in front of you. That is exactly the “Window behind” scenario in the simulator."}]
   </script></div>
 </section>
 
@@ -875,12 +875,12 @@ code{color:var(--accent)}
   <p class="lead-p">The first three simulator scenarios are task 1. The ones below continue it, from easy to hard.</p>
 
   <div class="w-match" data-title="2. Parameter → effect" data-desc="Match each camera parameter with the picture property it affects most."><script type="application/json">
-  [["Gain / ISO","Noise (intensity) combined with brightness"],
-   ["Exposure time (chain)","Surveillance of moving objects"],
-   ["Diafragma (f-son)","Blurring of the background (sharpness depth)"],
-   ["Oq balans","Overall color tone (yellowish or bluish)"],
-   ["Angle of View (FOV)","How much of the room per staff can fit"],
-   ["Frame rate (fps)","Harakat silliqligi"]]
+  [["Gain / ISO","Noise (grain) along with brightness"],
+   ["Exposure time (shutter)","Smearing of moving objects"],
+   ["Diafragma (f-son)","Background blur (depth of field)"],
+   ["Oq balans","The overall color cast (yellowish or bluish)"],
+   ["Field of view (FOV)","How much of the room fits into the frame"],
+   ["Frame rate (fps)","Smoothness of motion"]]
   </script></div>
 
   <h3>3. Video calculator</h3>
@@ -898,30 +898,30 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a11-calc'); if(!w) return;
-    var Q=[['a) 1080p30 video, bitrate 8 Mbit/s. How many MB is 10 minutes of footage?',600,'MB'],
-      ['b) 4K video at 50 Mbit/s. How many minutes does a 32 GB card have?',85.33,'daqiqa'],
-      ['c) 180° qoidasi: 25 fps uchun ekspozitsiya 1/x s. x = ?',50,'x'],
-      ['d) 180° qoidasi: 60 fps uchun 1/x s. x = ?',120,'x'],
-      ['e) How many Mbit/s are 1920×1080, 24 bit, 30 fps uncompressed?',1492.99,'Mbit/s'],
-      ['The current in f (e) is compressed to 8 Mbit/s.',186.6,'marta']];
+    var Q=[['a) 1080p30 video, bitrate 8 Mbit/s. How many MB is a 10-minute recording?',600,'MB'],
+      ['b) 4K video, 50 Mbit/s. How many minutes will a 32 GB card last?',85.33,'daqiqa'],
+      ['c) The 180° rule: for 25 fps the exposure is 1/x s. x = ?',50,'x'],
+      ['d) The 180° rule: for 60 fps it is 1/x s. x = ?',120,'x'],
+      ['e) How many Mbit/s is an uncompressed 1920×1080, 24-bit, 30 fps stream?',1492.99,'Mbit/s'],
+      ['f) The stream in (e) was compressed to 8 Mbit/s. What is the compression ratio?',186.6,'marta']];
     var box=w.querySelector('.a11-qs');
-    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a11-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="javob"><span class="a11-k"></span>'; box.appendChild(d); });
+    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a11-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="answer"><span class="a11-k"></span>'; box.appendChild(d); });
     w.querySelector('.a11-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a11-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')), ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=0.02*Q[i][1]; var k=d.querySelector('.a11-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a11-res').textContent=got+' / '+Q.length+(got===Q.length?' — zo‘r!':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
-      if(window.KG&&KG.setScore) KG.setScore('a11-calc',got,Q.length,'Video kalkulyator'); });
+      w.querySelector('.a11-res').textContent=got+' / '+Q.length+(got===Q.length?' — great!':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
+      if(window.KG&&KG.setScore) KG.setScore('a11-calc',got,Q.length,'Video calculator'); });
   })();
   </script>
 
   <div class="w-order" data-title="4. Putting a video camera on air" data-desc="The order for connecting a video camera to a computer as a webcam via HDMI capture."><script type="application/json">
-  ["Install the camera on a tripod and connect it to a power source (adapter or full battery)","Delete screen data from HDMI output in the camera menu","Connect the camera's HDMI output to a capture device, and then connect the capture device to your computer via USB","Verify that a capture device has been detected in the Device Manager","Select the capture device as a camera in OBS or video calling app","Adjust exposure, white balance and focus in the camera itself"]
+  ["Mount the camera on a tripod and connect it to power (adapter or full battery)","In the camera menu turn off on-screen information on the HDMI output","Connect the camera's HDMI output to a capture device, and the capture device to the computer via USB","Check in Device Manager that the capture device is detected","Choose the capture device as the camera in OBS or the video call app","Set exposure, white balance and focus on the camera itself"]
   </script></div>
 
   <div class="w-quiz" data-title="5. Windows and the camera" data-desc="4 questions."><script type="application/json">
-  [{"q":"Where are the camera brightness and contrast sliders in Windows 11?","o":["Settings → Bluetooth and devices → Cameras","Settings → System → Sound","Control panel → Fonts","Vazifalar dispetcheri"],"a":0,"e":"In Windows 11, the Cameras page displays the basic settings for each camera."},
-   {"q":"The browser doesn't see the camera, but it runs in the Camera app.","o":["Privacy → Camera permissions and browser site permissions","Delete the camera driver","Change the permissions of the monitor","Select the Projector Source"],"a":0,"e":"Permissions at the app and site levels are granted separately."},
-   {"q":"Where is the video typically stored in a camera app?","o":["Photos from the camera roll","C:\\Windows\\System32","Desktop, always","Savat"],"a":0,"e":"Standart joy — Pictures\\Camera Roll; Kamera ilovasi sozlamalarida o‘zgartirish mumkin."},
-   {"q":"In which section of the device manager is the camera located?","o":["Cameras or Imaging devices","Disk drives","Batteries","Ports (COM & LPT)"],"a":0,"e":"Depending on your Windows version and driver, in one of these two sections."}]
+  [{"q":"Where are the camera's brightness and contrast sliders in Windows 11?","o":["Settings → Bluetooth and devices → Cameras","Settings → System → Sound","Control Panel → Fonts","Task Manager"],"a":0,"e":"In Windows 11 the “Cameras” page shows the basic settings of each camera."},
+   {"q":"The browser does not see the camera, but it works in the Camera app. The first check?","o":["Privacy → Camera permissions and the browser's site permission","Disable the camera driver","Change the monitor resolution","Choose the projector source"],"a":0,"e":"App-level and site-level permissions are granted separately."},
+   {"q":"Where is video recorded in the Camera app usually saved?","o":["Pictures → Camera Roll","C:\\Windows\\System32","The desktop, always","Cart"],"a":0,"e":"The default place is Pictures\\Camera Roll; it can be changed in the Camera app settings."},
+   {"q":"In which section of Device Manager is a camera?","o":["Cameras or Imaging devices","Disk drives","Batteries","Ports (COM & LPT)"],"a":0,"e":"In one of these two sections, depending on the Windows version and driver."}]
   </script></div>
 
   <h3>6. On a real camera</h3>
@@ -935,9 +935,9 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-quiz" data-title="7. Framing and light" data-desc="3 situations."><script type="application/json">
-  [{"q":"In a video call, the camera is facing down (the laptop is on the table).","o":["Raise the camera to eye level (stand or books)","Gain’ni oshirish","Making white balance 7500 K","to 60 fps"],"a":0,"e":"The eye-level camera gives you a natural perspective."},
-   {"q":"One side of the face is very dark.","o":["Reflecting light by sitting near white paper or walls on the opposite side (complementary)","Maximize the gain","Kontrastni oshirish","Ruxsatni pasaytirish"],"a":0,"e":"To‘ldiruvchi yorug‘lik soyalarni yumshatadi; reflektor sifatida oq yuzalar ham ishlaydi."},
-   {"q":"The frame is a little yellow, the white paper on the wall is also yellow.","o":["Reducing the white balance K value (adapted to a light bulb)","Increase white balance K","Ekspozitsiyani pasaytirish","Fokusni o‘zgartirish"],"a":0,"e":"A low K is also selected in the camera to neutralize warm (low-K) light."}]
+  [{"q":"In a video call the camera looks up at your face (laptop on the desk). How is it fixed?","o":["Raise the camera to eye level (a stand or books)","Raise the gain","Set white balance to 7500 K","Set fps to 60"],"a":0,"e":"A camera at eye level gives a natural perspective."},
+   {"q":"One side of the face is very dark. The simplest solution?","o":["Reflect light (fill) by placing white paper on the opposite side or sitting near a wall","Set gain to maximum","Increase the contrast","Lower the resolution"],"a":0,"e":"Fill light softens shadows; white surfaces work as reflectors too."},
+   {"q":"In the frame the face is slightly yellow and the white paper on the wall is yellowish too. What do you do?","o":["Lower the white balance K value (match the warm lamp)","Raise the white balance K","Lower the exposure","Change the focus"],"a":0,"e":"To neutralize warm (low K) light, choose a low K in the camera too."}]
   </script></div>
 </section>
 
@@ -971,11 +971,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-kamera:</span><b>Event broadcast</b>At a university event a video camera is connected to a computer via HDMI capture and streamed live.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What's the main negative impact of increasing your income?","o":["Shovqin ortadi","Ruxsat pasayadi","Ranglar inversiyalanadi","Fokus yo‘qoladi"],"a":0,"e":"The gain amplifies the signal as well as the noise."},
-   {"q":"What is the correct value for white balance in incandescent light?","o":["Taxminan 3000 K","Taxminan 6500 K","Taxminan 10000 K","Ahamiyati yo‘q"],"a":0,"e":"Warm light is low color temperature."},
-   {"q":"What is the cost of anti-flicker to eliminate milting under an LED lamp in Uzbekistan?","o":["50 Hz","60 Hz","100 Hz","Off"],"a":0,"e":"The frequency of the electrical grid is 50 Hz."},
-   {"q":"Exposure time at 30 fps, which is the 180 rule?","o":["1/60 s","1/30 s","1/15 s","1/1000 s"],"a":0,"e":"1 / (2 × 30) = 1/60 s."},
-   {"q":"Is there a universal way to connect the video camera to the computer for live image (if no UVC mode is available)?","o":["HDMI output → HDMI-USB capture device","Disconnect memory card","Bluetooth","Audio jek"],"a":0,"e":"The capture device converts the HDMI signal into a UVC camera for your computer."}]
+  [{"q":"The main negative effect of raising gain?","o":["Noise increases","The resolution drops","The colors are inverted","Focus is lost"],"a":0,"e":"Gain amplifies noise along with the signal."},
+   {"q":"The right white balance value under incandescent light?","o":["About 3000 K","About 6500 K","About 10000 K","It does not matter"],"a":0,"e":"Warm light — low color temperature."},
+   {"q":"In Uzbekistan, the anti-flicker value to remove flicker under an LED lamp?","o":["50 Hz","60 Hz","100 Hz","Off"],"a":0,"e":"The mains frequency is 50 Hz."},
+   {"q":"The exposure time matching the 180° rule at 30 fps?","o":["1/60 s","1/30 s","1/15 s","1/1000 s"],"a":0,"e":"1 / (2 × 30) = 1/60 s."},
+   {"q":"A universal way to connect a camcorder to a computer for live picture (if there is no UVC mode)?","o":["HDMI output → HDMI-USB capture device","Connect the memory card","Bluetooth","Audio jek"],"a":0,"e":"A capture device turns the HDMI signal into a UVC camera for the computer."}]
   </script></div>
 </section>
 
@@ -997,18 +997,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Analysis of the technical capabilities of modern video cameras and webcams”</b> (4 hours). For the task in your variant, compare at least 3 cameras (webcam, video camera or photo camera) using official technical data: sensor, resolution and fps, lens and FOV, focus, connection (USB/UVC, HDMI), microphone, adaptation to lighting. With the chosen camera (or your own) carry out the “before/after” experiment with a white sheet.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Online classes at the student ' s home (cheap webcam).",
-   "The video course studio of the teacher (high quality, permanent location).",
-   "Conference room for the meetings of the department (wide corner, auto-framing).",
-   "Live broadcast of events at the University (video camera + capture device).",
-   "A close-up of a lab experiment (macro, documentary camera).",
-   "Record sports events (60 fps and above, zoom).",
-   "Proctoring of the online exam (face image with confidence).",
-   "Short videos in the vertical format for a Telegram channel.",
-   "Late night broadcasts in low-light conditions.",
-   "Distance medical advice (color accuracy is important).",
-   "Mobile recording of a neighborhood or school event (stabilization is important).",
-   "Streamer of computer games (webcam + green background)."]
+  ["A student's online lessons at home (a cheap webcam).",
+   "A teacher's video course studio (high quality, permanent place).",
+   "A conference camera for department meetings (wide angle, auto-framing).",
+   "Live streaming of university events (camcorder + capture device).",
+   "Showing lab experiments up close (macro, document camera).",
+   "Recording sports competitions (60 fps and higher, zoom).",
+   "Online exam proctoring (a reliable picture of the face).",
+   "Short vertical videos for a Telegram channel.",
+   "Evening broadcasts in low light.",
+   "Remote medical consultation (color accuracy matters).",
+   "Mobile recording of a neighborhood or school event (stabilization matters).",
+   "A video game streamer (webcam + green screen)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1240,7 +1240,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1351,7 +1351,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

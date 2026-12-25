@@ -651,10 +651,10 @@ code{color:var(--accent)}
   [
    {"t":"Configuration (конфигурация)","d":"The set of hardware components that make up a computer and their parameters: processor, RAM, disk, video adapter, motherboard, OS."},
    {"t":"msinfo32 (System Information)","d":"A built-in Windows tool: a system summary and detailed information about hardware resources, components and the software environment. It can be exported to a file."},
-   {"t":"dxdiag (DirectX Diagnostic Tool)","d":"Grafika, ovoz va kiritish qurilmalari, DirectX versiyasi va drayverlar haqida hisobot beradi. «Save All Information» — DxDiag.txt."},
-   {"t":"BIOS mode: UEFI and Legacy","d":"Kompyuterni yuklovchi mikrodastur rejimi. Zamonaviy tizimlar — UEFI; eski «Legacy» rejim Secure Boot’ni qo‘llamaydi."},
+   {"t":"dxdiag (DirectX Diagnostic Tool)","d":"Reports on graphics, sound and input devices, the DirectX version and drivers. “Save All Information” — DxDiag.txt."},
+   {"t":"BIOS mode: UEFI and Legacy","d":"The firmware mode that boots the computer. Modern systems use UEFI; the old “Legacy” mode does not support Secure Boot."},
    {"t":"Secure Boot","d":"A UEFI feature: it launches only digitally signed bootloaders. In msinfo32 — “Secure Boot State: On/Off/Unsupported”."},
-   {"t":"TPM (Trusted Platform Module)","d":"Kriptografik kalitlarni saqlovchi apparat modul. Windows 11 TPM 2.0 ni talab qiladi. Holati: tpm.msc."},
+   {"t":"TPM (Trusted Platform Module)","d":"A hardware module that stores cryptographic keys. Windows 11 requires TPM 2.0. Status: tpm.msc."},
    {"t":"Dedicated and shared video memory","d":"Dedicated — the graphics card’s own memory (VRAM). Shared — the part the video adapter “borrows” from RAM. dxdiag shows the two separately."},
    {"t":"Bottleneck","d":"The component that limits the speed of the whole system: it is 100% busy while the others “wait”."},
    {"t":"Minimum and recommended requirements","d":"Minimum — the program runs, but slowly. Recommended — comfortable, smooth operation. Evaluation is always made against the recommended level."}
@@ -676,8 +676,8 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout def"><span class="ct">Evaluating a configuration</span><p>Evaluation means comparing the configuration parameters with the <b>requirements of a specific task</b> and drawing a conclusion for each component: “insufficient”, “minimum”, “recommended level” or “excess reserve”. The component at the lowest level is the system’s bottleneck; the upgrade starts exactly with it.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"msinfo32 data can be saved to a text file.","a":true,"e":"Fayl → Eksport; natija — oddiy .txt fayl."},
-   {"s":"“Display Memory” in dxdiag always means the graphics card’s own memory.","a":false,"e":"Display Memory = ajratilgan + umumiy xotira yig‘indisi. Videokartaning o‘z xotirasi — «Dedicated Memory»."},
+  [{"s":"msinfo32 data can be saved to a text file.","a":true,"e":"File → Export; the result is a plain .txt file."},
+   {"s":"“Display Memory” in dxdiag always means the graphics card’s own memory.","a":false,"e":"Display Memory = the sum of dedicated and shared memory. The graphics card's own memory is “Dedicated Memory”."},
    {"s":"If Task Manager shows disk 100% and processor 15%, the bottleneck is the disk.","a":true,"e":"The processor is waiting for work, and the disk cannot keep up."},
    {"s":"Secure Boot works even if BIOS Mode is Legacy.","a":false,"e":"Secure Boot is a UEFI feature. In Legacy mode it shows “Unsupported”."}]
   </script></div>
@@ -701,7 +701,7 @@ code{color:var(--accent)}
 
   <h3>Procedure</h3>
   <div class="w-order" data-title="Diagnostic sequence" data-desc="Put the steps of determining and evaluating a configuration in the correct order."><script type="application/json">
-  ["Write down the task (profile) to be evaluated and its requirements","msinfo32: read the system summary and export it to .txt","dxdiag: save the graphics, display and DirectX information","systeminfo va tpm.msc: qo‘shimcha ma’lumotlarni olish","Observe the components under load in Task Manager","Compare the configuration with the requirements and identify the bottleneck","Write the upgrade recommendation and the conclusion"]
+  ["Write down the task (profile) to be evaluated and its requirements","msinfo32: read the system summary and export it to .txt","dxdiag: save the graphics, display and DirectX information","systeminfo and tpm.msc: getting additional information","Observe the components under load in Task Manager","Compare the configuration with the requirements and identify the bottleneck","Write the upgrade recommendation and the conclusion"]
   </script></div>
 
   <h3>Step 1. msinfo32 — the system’s “medical record”</h3>
@@ -782,7 +782,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
       ['Number of processor cores','6','n'],
       ['Number of threads (logical processors)','12','n'],
       ['Installed RAM, GB','16','n'],
-      ['BIOS rejimi',['—','UEFI','Legacy'],'UEFI'],
+      ['BIOS mode',['—','UEFI','Legacy'],'UEFI'],
       ['Secure Boot state',['—','On','Off','Unsupported'],'On'],
       ['Graphics card’s own (dedicated) memory, GB (1 decimal place)','3.9','n'],
       ['Monitor refresh rate, Hz','144','n'],
@@ -803,7 +803,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
         if(Array.isArray(q[1])) g=e.value===q[2];
         else { var v=num(e.value), tol=q[2]==='n1'?1:(String(q[1]).indexOf('.')>=0?0.05:0); g=!isNaN(v)&&Math.abs(v-num(q[1]))<=tol; }
         e.className=g?'y':'n'; if(g) ok++; });
-      msg.innerHTML=ok===Q.length?':ik-ok: 8 / 8 — hisobotni professional diagnostdek o‘qidingiz! Endi xuddi shu savollarga laboratoriya kompyuteringiz bo‘yicha javob yozing.':':ik-xato: '+ok+' / 8. Maslahat: yadro va oqim — Processor qatorida; ajratilgan xotira — Dedicated Memory; disklar — 476,94 + 931,51.';
+      msg.innerHTML=ok===Q.length?':ik-ok: 8 / 8 — you read the report like a professional diagnostician! Now write answers to the same questions for your lab computer.':':ik-xato: '+ok+' / 8. Tip: cores and threads are in the Processor line; dedicated memory is Dedicated Memory; disks are 476.94 + 931.51.';
     });
     show(0);
   })();
@@ -857,17 +857,17 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   (function(){
     var w=document.getElementById('a02-ev'); if(!w) return;
     var K=[
-      {k:'cpu',n:'Protsessor',o:['2 yadro','4 yadro','6 yadro','8 yadro','12+ yadro']},
+      {k:'cpu',n:'Processor',o:['2 cores','4 cores','6 cores','8 cores','12+ cores']},
       {k:'ram',n:'RAM',o:['4 GB','8 GB','16 GB','32 GB','64 GB']},
-      {k:'disk',n:'Tizim diski',o:['HDD','SATA SSD','NVMe SSD']},
-      {k:'gpu',n:'Grafika',o:['O‘rnatilgan (integrated)','Entry-level discrete (4 GB)','Mid-range discrete (8 GB)','High-end discrete (12+ GB)']},
+      {k:'disk',n:'System drive',o:['HDD','SATA SSD','NVMe SSD']},
+      {k:'gpu',n:'Graphics',o:['Integrated (integrated)','Entry-level discrete (4 GB)','Mid-range discrete (8 GB)','High-end discrete (12+ GB)']},
       {k:'scr',n:'Monitor',o:['1366×768','1920×1080','2560×1440','3840×2160']}
     ];
     var PR={
       ofis:{n:'Office and study',min:{cpu:0,ram:0,disk:0,gpu:0,scr:0},rec:{cpu:1,ram:1,disk:1,gpu:0,scr:1}},
       dev:{n:'Dasturlash',min:{cpu:1,ram:1,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:2,disk:2,gpu:0,scr:1}},
       foto:{n:'Photo and graphic design',min:{cpu:1,ram:2,disk:1,gpu:0,scr:1},rec:{cpu:2,ram:3,disk:2,gpu:1,scr:2}},
-      video:{n:'4K video montaj',min:{cpu:2,ram:2,disk:2,gpu:1,scr:1},rec:{cpu:3,ram:3,disk:2,gpu:2,scr:2}},
+      video:{n:'4K video editing',min:{cpu:2,ram:2,disk:2,gpu:1,scr:1},rec:{cpu:3,ram:3,disk:2,gpu:2,scr:2}},
       d3:{n:'3D graphics and gaming',min:{cpu:2,ram:2,disk:1,gpu:2,scr:1},rec:{cpu:3,ram:2,disk:2,gpu:3,scr:2}}
     };
     var T=[
@@ -884,7 +884,7 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
       s.addEventListener('change',function(){ cfg[c.k]=+s.value; draw(); }); });
     ps.addEventListener('change',function(){ prof=ps.value; draw(); });
     function level(k){ var p=PR[prof], v=cfg[k]; return v<p.min[k]?0:(v<p.rec[k]?1:(v===p.rec[k]?2:3)); }
-    var LN=['yetarli emas','minimal','tavsiya','zaxira bilan'], LC=['var(--bad)','var(--warn)','var(--ok)','var(--info)'];
+    var LN=['not enough','minimal','tavsiya','with a margin'], LC=['var(--bad)','var(--warn)','var(--ok)','var(--info)'];
     function draw(){
       bars.innerHTML=''; var worst=9, wk=null;
       K.forEach(function(c){ var L=level(c.k), d=document.createElement('div'), mx=c.o.length-1;
@@ -896,15 +896,15 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
       K.forEach(function(c){ f.querySelector('[data-k="'+c.k+'"]').value=cfg[c.k]; });
       w.querySelector('.a02-brief').innerHTML='<b>'+t.n+' · '+PR[t.p].n+'.</b> '+t.b; res.style.display='none'; tabs(); draw(); }
     function tabs(){ tb.innerHTML=''; T.forEach(function(t,i){ var b=document.createElement('button'); b.type='button'; b.textContent=t.n; b.className=(i===cur?'on':'')+(solved[i]?' ok':''); b.addEventListener('click',function(){ load(i); }); tb.appendChild(b); });
-      var b=document.createElement('button'); b.type='button'; b.textContent='Erkin rejim'; b.addEventListener('click',function(){ cur=-1; ps.disabled=false; w.querySelector('.a02-brief').innerHTML='<b>Free mode.</b> Try any profile and configuration — for example, your own computer.'; res.style.display='none'; tabs(); b.className='on'; draw(); }); tb.appendChild(b); }
+      var b=document.createElement('button'); b.type='button'; b.textContent='Free mode'; b.addEventListener('click',function(){ cur=-1; ps.disabled=false; w.querySelector('.a02-brief').innerHTML='<b>Free mode.</b> Try any profile and configuration — for example, your own computer.'; res.style.display='none'; tabs(); b.className='on'; draw(); }); tb.appendChild(b); }
     w.querySelector('.a02-ok').addEventListener('click',function(){
       res.style.display='block'; if(cur<0){ res.textContent='There is no checking in free mode — choose one of the orders.'; return; }
       var t=T[cur], ch=0, under=[], over=[];
       K.forEach(function(c){ if(cfg[c.k]!==t.start[c.k]) ch++; var L=level(c.k); if(L<2) under.push(c.n); if(t.exact && L===3 && cfg[c.k]!==t.start[c.k]) over.push(c.n); });
-      if(under.length){ res.innerHTML=':ik-xato: Hali tavsiya darajasiga yetmagan: '+under.join(', ')+'.'; return; }
-      if(ch>t.max){ res.innerHTML=':ik-ogoh: Talab bajarildi, lekin '+ch+' components were changed (allowed:'+t.max+'). Avoid unnecessary spending — undo the unneeded change.'; return; }
-      if(over.length){ res.innerHTML=':ik-ogoh: Ortiqcha: '+over.join(', ')+' raised above the level needed. Save the client’s money.'; return; }
-      solved[cur]=true; tabs(); res.innerHTML=':ik-kubok: Buyurtma bajarildi! O‘zgartirilgan komponentlar: '+ch+'.'+(solved.every(Boolean)?' All three orders are done — you are the studio’s chief diagnostician.':'');
+      if(under.length){ res.innerHTML=':ik-xato: Not yet at the recommended level: '+under.join(', ')+'.'; return; }
+      if(ch>t.max){ res.innerHTML=':ik-ogoh: The requirement is met, but '+ch+' components were changed (allowed:'+t.max+'). Avoid unnecessary spending — undo the unneeded change.'; return; }
+      if(over.length){ res.innerHTML=':ik-ogoh: Excessive: '+over.join(', ')+' raised above the level needed. Save the client’s money.'; return; }
+      solved[cur]=true; tabs(); res.innerHTML=':ik-kubok: Order completed! Components changed: '+ch+'.'+(solved.every(Boolean)?' All three orders are done — you are the studio’s chief diagnostician.':'');
     });
     w.querySelector('.a02-rs').addEventListener('click',function(){ if(cur>=0) load(cur); });
     load(0);
@@ -919,9 +919,9 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Interpret the reports"><script type="application/json">
-  [{"t":"8 GB of “video memory”?","task":"<p>dxdiag: Display Memory 8.0 GB, Dedicated Memory 128 MB, Shared Memory 7.9 GB.</p>","predict":{"q":"What kind of video adapter is this?","o":["A powerful 8 GB discrete card","Integrated graphics, which uses RAM","Videokarta yo‘q","Ikki videokarta"],"a":1},"result":"O‘rnatilgan grafika","why":"The dedicated memory is very small, almost everything is “Shared” — that is, taken from main memory.","more":"On a discrete card, Dedicated Memory is several GB (for example, 3.9 GB)."},
-   {"t":"Moving to Windows 11","task":"<p>msinfo32: BIOS Mode — Legacy, Secure Boot State — Unsupported. tpm.msc: «Compatible TPM cannot be found».</p>","predict":{"q":"Can Windows 11 be installed under the official requirements?","o":["Yes, no problem at all","Hozirgi sozlamada yo‘q: UEFI+Secure Boot va TPM 2.0 kerak","Only if RAM is added","Only if there is internet"],"a":1},"result":"Hozircha yo‘q","why":"Windows 11 UEFI, Secure Boot qo‘llovchi tizim va TPM 2.0 ni talab qiladi. Ba’zan bular UEFI sozlamalarida shunchaki o‘chirilgan bo‘ladi.","more":"Change UEFI settings only with the teacher’s permission."},
-   {"t":"A frozen laptop","task":"<p>Laptop: 4 cores, 8 GB RAM, HDD. Task Manager: CPU 22%, Memory 61%, Disk 100% (Active time).</p>","predict":{"q":"The single most useful upgrade?","o":["Protsessorni almashtirish","Replace the HDD with an SSD","Monitor almashtirish","Videokarta qo‘shish"],"a":1},"result":"HDD → SSD","why":"The disk is 100% busy while the rest wait. In this case an SSD speeds up the system several times over.","more":"In laptops the processor is usually soldered on — it cannot even be replaced."},
+  [{"t":"8 GB of “video memory”?","task":"<p>dxdiag: Display Memory 8.0 GB, Dedicated Memory 128 MB, Shared Memory 7.9 GB.</p>","predict":{"q":"What kind of video adapter is this?","o":["A powerful 8 GB discrete card","Integrated graphics, which uses RAM","No graphics card","Two graphics cards"],"a":1},"result":"Integrated graphics","why":"The dedicated memory is very small, almost everything is “Shared” — that is, taken from main memory.","more":"On a discrete card, Dedicated Memory is several GB (for example, 3.9 GB)."},
+   {"t":"Moving to Windows 11","task":"<p>msinfo32: BIOS Mode — Legacy, Secure Boot State — Unsupported. tpm.msc: «Compatible TPM cannot be found».</p>","predict":{"q":"Can Windows 11 be installed under the official requirements?","o":["Yes, no problem at all","Not with the current settings: UEFI+Secure Boot and TPM 2.0 are required","Only if RAM is added","Only if there is internet"],"a":1},"result":"Not yet","why":"Windows 11 requires UEFI, a Secure Boot capable system and TPM 2.0. Sometimes these are simply disabled in the UEFI settings.","more":"Change UEFI settings only with the teacher’s permission."},
+   {"t":"A frozen laptop","task":"<p>Laptop: 4 cores, 8 GB RAM, HDD. Task Manager: CPU 22%, Memory 61%, Disk 100% (Active time).</p>","predict":{"q":"The single most useful upgrade?","o":["Replacing the processor","Replace the HDD with an SSD","Replacing the monitor","Adding a graphics card"],"a":1},"result":"HDD → SSD","why":"The disk is 100% busy while the rest wait. In this case an SSD speeds up the system several times over.","more":"In laptops the processor is usually soldered on — it cannot even be replaced."},
    {"t":"A RAM upgrade plan","task":"<p>Task Manager → Memory: 8 GB, “Slots used: 2 of 2”, form factor SODIMM.</p>","predict":{"q":"How do you get to 16 GB?","o":["Add one more 8 GB module","Replace the two modules with 2×8 GB","Only with a Windows setting","Imkonsiz"],"a":1},"result":"Replace both modules (2×8 GB)","why":"Both slots are occupied (probably 2×4 GB). There is no free slot — the modules must be replaced with larger ones.","more":"Two identical modules work in dual-channel mode — that gives a speed boost too."}]
   </script></div>
 
@@ -948,11 +948,11 @@ C:\&gt; systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"</pre></d
   </script></div>
 
   <div class="w-quiz" data-title="2. Make the diagnosis" data-desc="Identify the bottleneck from the load signs."><script type="application/json">
-  [{"q":"During video export CPU 100%, GPU 15%, disk 20%, RAM 55%. The bottleneck?","o":["Protsessor","Disk","RAM","Monitor"],"a":0,"e":"Only the CPU is fully busy. Hardware acceleration (GPU) may also be turned off in the editing program."},
-   {"q":"30 tabs in Chrome: RAM 96%, disk active, CPU 40%. The bottleneck?","o":["RAM","Protsessor","Videokarta","Wi-Fi"],"a":0,"e":"Memory has run out — Windows writes to the paging file, so the disk is busy too."},
-   {"q":"In a 3D game GPU 99%, CPU 45%. FPS is low. What should you do?","o":["Lower the graphics settings or get a more powerful GPU","Protsessorni almashtirish","Increase RAM to 64 GB","Defragmenting the disk"],"a":0,"e":"The GPU is the bottleneck — reduce the load on it or strengthen the GPU."},
-   {"q":"All indicators are low (CPU 10%, RAM 40%, disk 5%), but a file opens slowly from the server. The likely cause?","o":["Tarmoq","Protsessor","RAM","Monitor"],"a":0,"e":"The computer’s resources are idle — the problem is outside: the network or the server."},
-   {"q":"Noutbuk 2 daqiqa tez ishlab, keyin keskin sekinlashadi; CPU chastotasi pasayib ketadi. Sabab?","o":["Overheating (throttling) — check the cooling system","Not enough RAM","No space on the disk","Windows litsenziyasi"],"a":0,"e":"The processor overheats and lowers its frequency to protect itself. Prevention — in Lab 19."}]
+  [{"q":"During video export CPU 100%, GPU 15%, disk 20%, RAM 55%. The bottleneck?","o":["Processor","Disk","RAM","Monitor"],"a":0,"e":"Only the CPU is fully busy. Hardware acceleration (GPU) may also be turned off in the editing program."},
+   {"q":"30 tabs in Chrome: RAM 96%, disk active, CPU 40%. The bottleneck?","o":["RAM","Processor","Graphics card","Wi-Fi"],"a":0,"e":"Memory has run out — Windows writes to the paging file, so the disk is busy too."},
+   {"q":"In a 3D game GPU 99%, CPU 45%. FPS is low. What should you do?","o":["Lower the graphics settings or get a more powerful GPU","Replacing the processor","Increase RAM to 64 GB","Defragmenting the disk"],"a":0,"e":"The GPU is the bottleneck — reduce the load on it or strengthen the GPU."},
+   {"q":"All indicators are low (CPU 10%, RAM 40%, disk 5%), but a file opens slowly from the server. The likely cause?","o":["Network","Processor","RAM","Monitor"],"a":0,"e":"The computer’s resources are idle — the problem is outside: the network or the server."},
+   {"q":"The laptop runs fast for 2 minutes, then slows down sharply; the CPU frequency drops. Why?","o":["Overheating (throttling) — check the cooling system","Not enough RAM","No space on the disk","Windows license"],"a":0,"e":"The processor overheats and lowers its frequency to protect itself. Prevention — in Lab 19."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. VRAM from DxDiag.txt" data-desc="A line copied from DxDiag.txt is entered, for example “Dedicated Memory: 4058 MB”. Convert MB to GB (1 GB = 1024 MB) and print “VRAM: X GB” (to 1 decimal place). On the second line: if it is less than 1 GB — “Tur: o‘rnatilgan grafika”, otherwise — “Tur: diskret videokarta” (these two output lines stay in Uzbek; in English: “Type: integrated graphics” / “Type: discrete graphics card”)." data-stdin="Dedicated Memory: 4058 MB">
@@ -996,16 +996,16 @@ else:
   </script></div>
 
   <div class="w-trials" data-title="6. Reading the requirements" data-desc="Compare the program requirements with the configuration."><script type="application/json">
-  [{"t":"Minimum and recommended","task":"<p>Dastur talablari: <b>minimal</b> — 8 GB RAM, 4 yadro; <b>tavsiya</b> — 16 GB RAM, 6 yadro. Kompyuter: 8 GB RAM, 6 yadro.</p>","predict":{"q":"Baholash?","o":["Everything at the recommended level","It works, but RAM is the bottleneck (at the minimum level)","Umuman ishlamaydi","The processor is the bottleneck"],"a":1},"result":"RAM — at the minimum level, the bottleneck","why":"The processor meets the recommendation, while RAM is only at the minimum. In big projects the slowdown will come from memory.","more":"Recommendation: increase RAM to 16 GB (check whether there is a free slot)."},
-   {"t":"64 bit talabi","task":"<p>Dastur faqat 64 bitli tizimda ishlaydi. msinfo32: System Type — x64-based PC; OS Name — Windows 10 Pro; systeminfo: «OS» 32-bit emas.</p>","predict":{"q":"O‘rnatsa bo‘ladimi?","o":["Yes — both the processor and the OS are 64-bit","No — x64 means 32-bit","Only on Windows 11","Aniqlab bo‘lmaydi"],"a":0,"e":""},"result":"Ha","why":"x64-based PC — 64 bitli arxitektura; OT ham 64 bitli. Talab bajarilgan.","more":"The About window says “64-bit operating system, x64-based processor”."},
-   {"t":"Ortiqcha zaxira","task":"<p>A secretary’s computer: 12+ cores, 64 GB RAM, high-end discrete GPU. Her tasks — Word, Excel, email.</p>","predict":{"q":"Konfiguratsiya bahosi?","o":["Excessive for the task — money spent inefficiently","Yetarli emas","Ideal muvozanat","The processor is the bottleneck"],"a":0},"result":"Ortiqcha zaxira","why":"Office tasks use only a small part of such resources. Evaluation measures fit to the task, not “power”.","more":"It would have been more useful to spend this money on, say, a quality monitor and a UPS."}]
+  [{"t":"Minimum and recommended","task":"<p>Dastur talablari: <b>minimal</b> — 8 GB RAM, 4 yadro; <b>tavsiya</b> — 16 GB RAM, 6 yadro. Kompyuter: 8 GB RAM, 6 yadro.</p>","predict":{"q":"Assessment?","o":["Everything at the recommended level","It works, but RAM is the bottleneck (at the minimum level)","Umuman ishlamaydi","The processor is the bottleneck"],"a":1},"result":"RAM — at the minimum level, the bottleneck","why":"The processor meets the recommendation, while RAM is only at the minimum. In big projects the slowdown will come from memory.","more":"Recommendation: increase RAM to 16 GB (check whether there is a free slot)."},
+   {"t":"64 bit talabi","task":"<p>The program runs only on a 64-bit system. msinfo32: System Type — x64-based PC; OS Name — Windows 10 Pro; systeminfo: the “OS” is not 32-bit.</p>","predict":{"q":"Can it be installed?","o":["Yes — both the processor and the OS are 64-bit","No — x64 means 32-bit","Only on Windows 11","It cannot be determined"],"a":0,"e":""},"result":"Ha","why":"x64-based PC is a 64-bit architecture; the OS is 64-bit too. The requirement is met.","more":"The About window says “64-bit operating system, x64-based processor”."},
+   {"t":"Excessive margin","task":"<p>A secretary’s computer: 12+ cores, 64 GB RAM, high-end discrete GPU. Her tasks — Word, Excel, email.</p>","predict":{"q":"How do you rate the configuration?","o":["Excessive for the task — money spent inefficiently","Not sufficient","Ideal muvozanat","The processor is the bottleneck"],"a":0},"result":"Excessive margin","why":"Office tasks use only a small part of such resources. Evaluation measures fit to the task, not “power”.","more":"It would have been more useful to spend this money on, say, a quality monitor and a UPS."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Reading the report (from the msinfo32 mock-up)" data-desc="Go back to the LAB-PC-14 mock-up above and answer."><script type="application/json">
-  [{"q":"Does LAB-PC-14 meet the Windows 11 BIOS/Secure Boot requirement?","o":["Yes: BIOS Mode — UEFI, Secure Boot — On","No: Legacy mode","No: Secure Boot Off","Ma’lumot yo‘q"],"a":0,"e":"System Summary’dagi ikkala qator ham talabga mos. TPM ni alohida tpm.msc da tekshirish kerak."},
-   {"q":"Why “Installed 16 GB”, but “Total Physical Memory 15.8 GB”?","o":["Part of it is reserved for hardware","Modul nosoz","The RAM runs at 2 different speeds","Windows 32 bitli"],"a":0,"e":"It is normal for the memory visible to the system to be slightly less than what is installed."},
+  [{"q":"Does LAB-PC-14 meet the Windows 11 BIOS/Secure Boot requirement?","o":["Yes: BIOS Mode — UEFI, Secure Boot — On","No: Legacy mode","No: Secure Boot Off","No data"],"a":0,"e":"Both lines in System Summary meet the requirement. TPM must be checked separately in tpm.msc."},
+   {"q":"Why “Installed 16 GB”, but “Total Physical Memory 15.8 GB”?","o":["Part of it is reserved for hardware","Faulty module","The RAM runs at 2 different speeds","Windows 32 bitli"],"a":0,"e":"It is normal for the memory visible to the system to be slightly less than what is installed."},
    {"q":"The SSD size in the mock-up is 512 105 932 800 bytes. How much does Windows show?","o":["476,94 GB","512 GB","500 GB","488 GB"],"a":0,"e":"512 105 932 800 ÷ 2³⁰ ≈ 476.94 — the GB/GiB difference from Lab 1."},
-   {"q":"What does “(12 CPUs)” in dxdiag mean?","o":["12 logical processors (threads)","12 physical processors","12 yadro","12 GHz"],"a":0,"e":"dxdiag mantiqiy protsessorlarni sanaydi; fizik yadro — 6 ta (msinfo32 dagi Core(s))."}]
+   {"q":"What does “(12 CPUs)” in dxdiag mean?","o":["12 logical processors (threads)","12 physical processors","12 cores","12 GHz"],"a":0,"e":"dxdiag counts logical processors; there are 6 physical cores (Core(s) in msinfo32)."}]
   </script></div>
 </section>
 
@@ -1047,13 +1047,13 @@ else:
     <script>
     (function(){
       var w=document.getElementById('a02-boss'); if(!w) return;
-      var V=['— xulosa —','Ready: can be migrated and handed over to the course','A component upgrade is needed','A UEFI setting is needed (hardware is suitable)','Replace (an upgrade is not worthwhile)'];
-      var A=['— birinchi ish —','Nothing — hand over for use','Increase RAM','HDD → SSD','Enable Secure Boot/TPM in UEFI (lab technician)','Recommend for write-off'];
+      var V=['— conclusion —','Ready: can be migrated and handed over to the course','A component upgrade is needed','A UEFI setting is needed (hardware is suitable)','Replace (an upgrade is not worthwhile)'];
+      var A=['— first task —','Nothing — hand over for use','Upgrading the RAM','HDD → SSD','Enable Secure Boot/TPM in UEFI (lab technician)','Recommend for write-off'];
       var PC=[
         {n:'PC-01',d:'BIOS Mode: UEFI · Secure Boot: On · TPM 2.0 ready · 6 Core(s), 12 Logical · 32 GB RAM · NVMe 512 GB · Dedicated 3.9 GB · 2560 x 1440 (60Hz)',v:1,a:1,e:'Every parameter is at the “recommended” level, and the Windows 11 requirements are met.'},
         {n:'PC-02',d:'BIOS Mode: UEFI · Secure Boot: On · TPM 2.0 ready · 6 Core(s), 12 Logical · 8 GB RAM (Slots used 1 of 2) · NVMe 512 GB · Dedicated 3.9 GB · 2560 x 1440',v:2,a:2,e:'The only bottleneck is RAM (8 GB is even below the minimum). There is a free slot — adding a module is cheap and fast.'},
-        {n:'PC-03',d:'BIOS Mode: Legacy · Secure Boot: Unsupported · TPM: «cannot be found» · 6 Core(s), 12 Logical · 32 GB RAM · NVMe 1 TB · Dedicated 3.9 GB · 2560 x 1440. Ona plata pasporti: UEFI va TPM 2.0 (firmware TPM) qo‘llab-quvvatlanadi.',v:3,a:4,e:'The hardware is suitable, only the UEFI settings are off. The lab technician enables UEFI mode, Secure Boot and TPM (also checking the disk partition scheme).'},
-        {n:'PC-04',d:'BIOS Mode: Legacy · Secure Boot: Unsupported · TPM: yo‘q · 2 Core(s), 2 Logical · 4 GB RAM (DDR3, 2 of 2) · HDD 500 GB · Shared memory only · 1366 x 768',v:4,a:5,e:'Almost every parameter is below the minimum, and the hardware does not meet the Windows 11 requirements. An upgrade would cost close to a new computer — replacing it is more efficient.'}
+        {n:'PC-03',d:'BIOS Mode: Legacy · Secure Boot: Unsupported · TPM: “cannot be found” · 6 Core(s), 12 Logical · 32 GB RAM · NVMe 1 TB · Dedicated 3.9 GB · 2560 x 1440. Motherboard data sheet: UEFI and TPM 2.0 (firmware TPM) are supported.',v:3,a:4,e:'The hardware is suitable, only the UEFI settings are off. The lab technician enables UEFI mode, Secure Boot and TPM (also checking the disk partition scheme).'},
+        {n:'PC-04',d:'BIOS Mode: Legacy · Secure Boot: Unsupported · TPM: none · 2 Core(s), 2 Logical · 4 GB RAM (DDR3, 2 of 2) · HDD 500 GB · Shared memory only · 1366 x 768',v:4,a:5,e:'Almost every parameter is below the minimum, and the hardware does not meet the Windows 11 requirements. An upgrade would cost close to a new computer — replacing it is more efficient.'}
       ];
       var L=w.querySelector('.a02-list');
       PC.forEach(function(p,i){ var d=document.createElement('div'); d.className='a02-pc';
@@ -1064,7 +1064,7 @@ else:
       w.querySelector('.a02-bc').addEventListener('click',function(){
         var ok=0, tot=0; w.classList.add('shown');
         L.querySelectorAll('.a02-pc').forEach(function(d,i){ ['v','a'].forEach(function(t){ var s=d.querySelector('[data-t="'+t+'"]'), g=+s.value===PC[i][t]; s.className=g?'y':'n'; tot++; if(g) ok++; }); });
-        w.querySelector('.a02-r').innerHTML=ok===tot?':ik-kubok: '+ok+' / '+tot+' — flawless audit! Now build the same table for 3 computers in your own lab. +60 XP':':ik-ogoh: '+ok+' / '+tot+'. Izohlarni o‘qing, tanlovni tuzating va qayta topshiring.';
+        w.querySelector('.a02-r').innerHTML=ok===tot?':ik-kubok: '+ok+' / '+tot+' — flawless audit! Now build the same table for 3 computers in your own lab. +60 XP':':ik-ogoh: '+ok+' / '+tot+'. Read the explanations, correct your choice and submit again.';
       });
     })();
     </script>
@@ -1083,10 +1083,10 @@ else:
   </ol></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"Which tool shows the video adapter’s dedicated memory (Dedicated Memory)?","o":["dxdiag","systeminfo","tpm.msc","ncpa.cpl"],"a":0,"e":"The Display tab lists Display, Dedicated and Shared Memory separately."},
-   {"q":"How do you save an msinfo32 report to a file?","o":["Fayl → Eksport","Ctrl+P","Save All Information","systeminfo /save"],"a":0,"e":"«Save All Information» — dxdiag tugmasi; msinfo32 da Fayl → Eksport."},
-   {"q":"What does “Secure Boot State: Unsupported” mean?","o":["The system is in Legacy mode or does not support UEFI Secure Boot","Secure Boot is enabled","Antivirus yo‘q","TPM 2.0 bor"],"a":0,"e":"Unsupported — joriy rejimda Secure Boot mavjud emas; ko‘pincha BIOS Mode: Legacy bilan birga uchraydi."},
-   {"q":"How is a configuration’s bottleneck identified?","o":["The component that reaches 100% under load and stays there","The most expensive component","The oldest component","The parameter with the largest number"],"a":0,"e":"Tor joy — boshqalar uni kutib turadigan komponent; buni faqat yuklama ostida kuzatish ko‘rsatadi."},
-   {"q":"Program requirement: recommended — 16 GB RAM. The computer has 16 GB. The component level?","o":["Tavsiya darajasida","Minimal","Yetarli emas","Ortiqcha zaxira"],"a":0,"e":"It matches the requirement exactly — the recommended level. Anything above is reserve."}]
+   {"q":"How do you save an msinfo32 report to a file?","o":["File → Export","Ctrl+P","Save All Information","systeminfo /save"],"a":0,"e":"«Save All Information» — dxdiag tugmasi; msinfo32 da Fayl → Eksport."},
+   {"q":"What does “Secure Boot State: Unsupported” mean?","o":["The system is in Legacy mode or does not support UEFI Secure Boot","Secure Boot is enabled","No antivirus","TPM 2.0 bor"],"a":0,"e":"Unsupported means Secure Boot is not available in the current mode; it often appears together with BIOS Mode: Legacy."},
+   {"q":"How is a configuration’s bottleneck identified?","o":["The component that reaches 100% under load and stays there","The most expensive component","The oldest component","The parameter with the largest number"],"a":0,"e":"A bottleneck is a component that others wait for; only observation under load reveals it."},
+   {"q":"Program requirement: recommended — 16 GB RAM. The computer has 16 GB. The component level?","o":["At the recommended level","Minimal","Not sufficient","Excessive margin"],"a":0,"e":"It matches the requirement exactly — the recommended level. Anything above is reserve."}]
   </script></div>
 </section>
 
@@ -1351,7 +1351,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1462,7 +1462,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

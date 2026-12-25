@@ -651,15 +651,15 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Multimedia","d":"Текст, изображение, аудио, видео и анимация, представленные вместе в одном информационном продукте, часто интерактивно."},
-   {"t":"Interaktivlik (interactivity)","d":"Возможность пользователя «общаться» с контентом: нажимать кнопки, выбирать, пропускать, отвечать."},
+   {"t":"Интерактивность (interactivity)","d":"Возможность пользователя «общаться» с контентом: нажимать кнопки, выбирать, пропускать, отвечать."},
    {"t":"Media komponent","d":"Часть мультимедийного продукта: текст, графика (изображение), аудио, видео или анимация."},
-   {"t":"Kodek (codec)","d":"Audio yoki videoni siqib kodlovchi va qayta ochuvchi algoritm (coder–decoder): H.264, AAC, MP3, Opus va boshqalar."},
+   {"t":"Кодек (codec)","d":"Алгоритм, сжимающий (кодирующий) аудио или видео и восстанавливающий его (coder–decoder): H.264, AAC, MP3, Opus и другие."},
    {"t":"Konteyner (container)","d":"Формат, помещающий видео-, аудио- и субтитровые потоки в один файл: MP4, MKV, MOV, WebM."},
-   {"t":"Kadr (frame)","d":"Отдельная неподвижная картинка, из которых состоит видео или анимация."},
+   {"t":"Кадр (frame)","d":"Отдельная неподвижная картинка, из которых состоит видео или анимация."},
    {"t":"fps (frames per second)","d":"Количество кадров, показываемых за одну секунду. Кино — обычно 24 fps, видео и игры — 30, 60 и больше."},
    {"t":"Rendering","d":"Процесс вычисления готового файла изображения или видео из отредактированного проекта (слои, эффекты, 3D-сцена)."},
-   {"t":"Raqamlashtirish (digitization)","d":"Превращение аналогового сигнала (звук, свет) в последовательность чисел: через дискретизацию и квантование."},
-   {"t":"Siqish (compression)","d":"Fayl hajmini kamaytirish. Yo‘qotishsiz (lossless — ZIP, FLAC, PNG) va yo‘qotishli (lossy — JPEG, MP3, H.264) turlari bor."}
+   {"t":"Оцифровка (digitization)","d":"Превращение аналогового сигнала (звук, свет) в последовательность чисел: через дискретизацию и квантование."},
+   {"t":"Сжатие (compression)","d":"Уменьшение размера файла. Бывает без потерь (lossless — ZIP, FLAC, PNG) и с потерями (lossy — JPEG, MP3, H.264)."}
   ]
   </script></div>
 </section>
@@ -759,7 +759,7 @@ code{color:var(--accent)}
     var F={
       matn:'<label>Число страниц<input type="number" min="1" max="5000" value="300" data-k="p"></label><label>Знаков на странице<input type="number" min="100" max="6000" value="1800" data-k="c"></label><label>Кодировка<select data-k="b"><option value="1">ASCII / латиница (≈1 байт)</option><option value="2" selected>UTF-8 смешанная (≈1–2 байта)</option></select></label>',
       rasm:'<label>Разрешение<select data-k="r"><option value="1280x720">1280×720 (HD)</option><option value="1920x1080" selected>1920×1080 (Full HD)</option><option value="4000x3000">4000×3000 (фото 12 Мп)</option><option value="3840x2160">3840×2160 (4K)</option></select></label><label>Глубина цвета<select data-k="d"><option value="8">8 бит (256 цветов)</option><option value="24" selected>24 бита (16,7 млн цветов)</option><option value="48">48 бит (профессиональный)</option></select></label><label>Число изображений<input type="number" min="1" max="10000" value="1" data-k="n"></label>',
-      audio:'<label>Частота дискретизации<select data-k="fs"><option value="22050">22,05 кГц</option><option value="44100" selected>44,1 кГц (CD)</option><option value="48000">48 кГц (видео)</option><option value="96000">96 кГц (студия)</option></select></label><label>Разрядность<select data-k="bit"><option value="16" selected>16 бит</option><option value="24">24 бита</option></select></label><label>Каналы<select data-k="ch"><option value="1">1 (моно)</option><option value="2" selected>2 (стерео)</option></select></label><label>Длительность, минуты<input type="number" min="1" max="600" value="3" data-k="t"></label>',
+      audio:'<label>Частота дискретизации<select data-k="fs"><option value="22050">22,05 кГц</option><option value="44100" selected>44,1 кГц (CD)</option><option value="48000">48 кГц (видео)</option><option value="96000">96 кГц (студия)</option></select></label><label>Разрядность<select data-k="bit"><option value="16" selected>16 бит</option><option value="24">24 бит</option></select></label><label>Каналы<select data-k="ch"><option value="1">1 (моно)</option><option value="2" selected>2 (стерео)</option></select></label><label>Длительность, минуты<input type="number" min="1" max="600" value="3" data-k="t"></label>',
       video:'<label>Разрешение<select data-k="r"><option value="1280x720">1280×720 (HD)</option><option value="1920x1080" selected>1920×1080 (Full HD)</option><option value="3840x2160">3840×2160 (4K UHD)</option></select></label><label>Частота кадров<select data-k="fps"><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label><label>Длительность, секунды<input type="number" min="1" max="7200" value="15" data-k="t"></label>'
     };
     function v(k){var e=f.querySelector('[data-k="'+k+'"]');return e?e.value:null;}
@@ -767,13 +767,13 @@ code{color:var(--accent)}
     function calc(){
       var raw=0, comp=0, info='', cl='', k;
       if(cur==='matn'){var p=+v('p')||1,c=+v('c')||1,b=+v('b');raw=p*c*b;comp=raw/3;info='Hajm = sahifa × belgi × bayt = '+p+' × '+c+' × '+b;cl='Внутри ZIP / DOCX (≈3 раза)';}
-      if(cur==='rasm'){var r=v('r').split('x'),d=+v('d'),n=+v('n')||1;raw=r[0]*r[1]*d/8*n;comp=raw/(d===8?4:10);info='Hajm = eni × bo‘yi × bit / 8 × soni = '+r[0]+' × '+r[1]+' × '+d+' / 8 × '+n;cl=d===8?'PNG/GIF (≈4 раза)':'JPEG, хорошее качество (≈10 раз)';}
+      if(cur==='rasm'){var r=v('r').split('x'),d=+v('d'),n=+v('n')||1;raw=r[0]*r[1]*d/8*n;comp=raw/(d===8?4:10);info='Объём = ширина × высота × бит / 8 × количество = '+r[0]+' × '+r[1]+' × '+d+' / 8 × '+n;cl=d===8?'PNG/GIF (≈4 раза)':'JPEG, хорошее качество (≈10 раз)';}
       if(cur==='audio'){var fs=+v('fs'),bit=+v('bit'),ch=+v('ch'),t=(+v('t')||1)*60;raw=fs*bit*ch*t/8;comp=(ch===1?96000:192000)/8*t;info='Hajm = fs × razryad × kanal × vaqt / 8 = '+fs+' × '+bit+' × '+ch+' × '+t+' s / 8';cl='MP3/AAC, '+(ch===1?96:192)+' kbit/s';}
-      if(cur==='video'){var r2=v('r').split('x'),fps=+v('fps'),t2=+v('t')||1;raw=r2[0]*r2[1]*3*fps*t2;var br={'1280':5e6,'1920':8e6,'3840':35e6}[r2[0]]*(fps===60?1.5:1);comp=br/8*t2;info='Hajm = eni × bo‘yi × 3 bayt × fps × vaqt = '+r2[0]+' × '+r2[1]+' × 3 × '+fps+' × '+t2+' s';cl='H.264, taxminan '+Math.round(br/1e6)+' Mbit/s';}
+      if(cur==='video'){var r2=v('r').split('x'),fps=+v('fps'),t2=+v('t')||1;raw=r2[0]*r2[1]*3*fps*t2;var br={'1280':5e6,'1920':8e6,'3840':35e6}[r2[0]]*(fps===60?1.5:1);comp=br/8*t2;info='Объём = ширина × высота × 3 байта × fps × время = '+r2[0]+' × '+r2[1]+' × 3 × '+fps+' × '+t2+' s';cl='H.264, примерно '+Math.round(br/1e6)+' Mbit/s';}
       var mx=Math.max(raw,comp);
       bars.innerHTML='<div class="m06-bar"><span>Xom (siqilmagan)</span><div class="m06-tr"><div class="m06-fill" style="width:'+(raw/mx*100)+'%;background:var(--accent-2)"></div></div></div>'+
-        '<div class="m06-bar"><span>Siqilgan</span><div class="m06-tr"><div class="m06-fill" style="width:'+Math.max(1,comp/mx*100)+'%;background:var(--accent)"></div></div></div>';
-      out.textContent=info+'\nXom hajm:      '+fmt(raw)+'\nSiqilgan:      '+fmt(comp)+'  ('+cl+')\nSiqish darajasi ≈ '+(raw/comp).toFixed(0)+' marta';
+        '<div class="m06-bar"><span>Сжатый</span><div class="m06-tr"><div class="m06-fill" style="width:'+Math.max(1,comp/mx*100)+'%;background:var(--accent)"></div></div></div>';
+      out.textContent=info+'\nXom hajm:      '+fmt(raw)+'\nСжатый:      '+fmt(comp)+'  ('+cl+')\nСтепень сжатия ≈ '+(raw/comp).toFixed(0)+' marta';
     }
     function tab(t){cur=t;w.querySelectorAll('.m06-tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t);});f.innerHTML=F[t];f.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});calc();}
     w.querySelectorAll('.m06-tabs button').forEach(function(b){b.addEventListener('click',function(){tab(b.getAttribute('data-t'));});});
@@ -787,8 +787,8 @@ code{color:var(--accent)}
   <div class="w-tf" data-title="Быстрая проверка: тема 6.1"><script type="application/json">
   [{"s":"Новостная программа по телевизору — пример интерактивной мультимедиа.","a":false,"e":"В ней есть несколько медиа (видео, звук, текст), но зритель не может влиять на ход — значит, она не интерактивная."},
    {"s":"Проектор и колонка — устройства вывода мультимедийной системы.","a":true,"e":"Они показывают и воспроизводят готовый контент зрителю."},
-   {"s":"Кодек и контейнер — одно и то же.","a":false,"e":"Kodek — siqish algoritmi (H.264, AAC), konteyner — oqimlarni birlashtiruvchi fayl formati (MP4, MKV)."},
-   {"s":"Размер несжатого видео прямо пропорционален разрешению, fps и длительности.","a":true,"e":"Hajm = eni × bo‘yi × bayt/piksel × fps × vaqt. Istalgan ko‘paytuvchi ikki marta oshsa, hajm ham ikki marta oshadi."}]
+   {"s":"Кодек и контейнер — одно и то же.","a":false,"e":"Кодек — алгоритм сжатия (H.264, AAC), контейнер — формат файла, объединяющий потоки (MP4, MKV)."},
+   {"s":"Размер несжатого видео прямо пропорционален разрешению, fps и длительности.","a":true,"e":"Объём = ширина × высота × байт/пиксель × fps × время. Если любой множитель вырастет вдвое, объём тоже вырастет вдвое."}]
   </script></div>
 </section>
 
@@ -875,13 +875,13 @@ code{color:var(--accent)}
         trail.forEach(function(q,i){cx.globalAlpha=(i+1)/14;cx.beginPath();cx.arc(q[0],q[1],14,0,7);cx.fillStyle=col('--accent');cx.fill();});
         cx.globalAlpha=1;} else trail=[];
       cx.beginPath(); cx.arc(p[0],p[1],16,0,7); cx.fillStyle=col('--accent-2'); cx.fill();
-      st.textContent=(kk?'Режим ключевых кадров: только 2 положения (верх/низ) — промежуточных кадров нет':'fps = '+fps+' → время между кадрами ≈ '+Math.round(1000/fps)+' ms')+'   |   kadr № '+Math.floor(t*(kk?1/0.6:fps));
+      st.textContent=(kk?'Режим ключевых кадров: только 2 положения (верх/низ) — промежуточных кадров нет':'fps = '+fps+' → время между кадрами ≈ '+Math.round(1000/fps)+' ms')+'   |   кадр № '+Math.floor(t*(kk?1/0.6:fps));
     }
-    function loop(ts){ if(!run) return; if(!t0) t0=ts; var t=(ts-t0)/1000; draw(t); if(t>9.6){stop();st.textContent+='   (to‘xtadi — yana bosing)';return;} raf=requestAnimationFrame(loop); }
+    function loop(ts){ if(!run) return; if(!t0) t0=ts; var t=(ts-t0)/1000; draw(t); if(t>9.6){stop();st.textContent+='   (остановлено — нажмите ещё раз)';return;} raf=requestAnimationFrame(loop); }
     function stop(){run=false;cancelAnimationFrame(raf);w.querySelector('.m06-go').innerHTML=':ik-ijro: Ijro';}
     w.querySelector('.m06-go').addEventListener('click',function(){
       if(run){stop();return;}
-      run=true;t0=0;last=-1;trail=[];this.innerHTML=':ik-pauza: To‘xtatish';raf=requestAnimationFrame(loop);
+      run=true;t0=0;last=-1;trail=[];this.innerHTML=':ik-pauza: Остановить';raf=requestAnimationFrame(loop);
     });
     w.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){fps=+b.getAttribute('data-f');w.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b);});last=-1;});});
     draw(0.3);
@@ -952,12 +952,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m06-kit'); if(!w) return;
-    var I={mic:'USB mikrofon',xlr:'XLR-микрофон + аудиоинтерфейс',nau:'Yopiq naushnik',cam:'Veb-kamera (1080p)',kam:'Видеокамера или беззеркальная камера',led:'Осветитель (LED-панель / кольцо)',gim:'Stabilizator (gimbal)',pet:'Петличный (lavalier) микрофон',tab:'Grafik planshet',cap:'Карта захвата видео',obs:'Программа записи экрана / стриминга (OBS)',aud:'Аудиоредактор (Audacity)',vid:'Видеоредактор (Shotcut, CapCut)',gpu:'Мощная видеокарта (GPU)',ble:'3D dastur (Blender)',pro:'Proyektor',kol:'Большие колонки (концертные)',prn:'Lazer printer'};
+    var I={mic:'USB-микрофон',xlr:'XLR-микрофон + аудиоинтерфейс',nau:'Yopiq naushnik',cam:'Веб-камера (1080p)',kam:'Видеокамера или беззеркальная камера',led:'Осветитель (LED-панель / кольцо)',gim:'Stabilizator (gimbal)',pet:'Петличный (lavalier) микрофон',tab:'Графический планшет',cap:'Карта захвата видео',obs:'Программа записи экрана / стриминга (OBS)',aud:'Аудиоредактор (Audacity)',vid:'Видеоредактор (Shotcut, CapCut)',gpu:'Мощная видеокарта (GPU)',ble:'3D-программа (Blender)',pro:'Проектор',kol:'Большие колонки (концертные)',prn:'Лазерный принтер'};
     var S={
       pod:{n:'Podkast',t:'<b>Заказ:</b> студенческий совет хочет записывать еженедельный аудиоподкаст: беседуют двое, запись очищается и публикуется в Telegram-канале.',need:['nau','aud'],any:[['mic','xlr']],bad:['pro','kol','prn','ble','gim','tab']},
       dars:{n:'Video-dars',t:'<b>Заказ:</b> преподаватель хочет записать видеоурок, показывая программу на экране компьютера и при этом оставаясь видимым в углу.',need:['obs','vid'],any:[['cam','kam'],['mic','pet','xlr']],bad:['kol','prn','gim','pro']},
-      stream:{n:'O‘yin strimi',t:'<b>Заказ:</b> киберспортивный клуб хочет транслировать в прямом эфире игру с игровой консоли с лицом и голосом комментатора.',need:['cap','obs','nau'],any:[['cam','kam'],['mic','xlr']],bad:['prn','kol','tab','pro']},
-      anim:{n:'Animatsion rolik',t:'<b>Заказ:</b> стартапу нужен 30-секундный 3D-анимационный рекламный ролик для приложения, со звуком.',need:['ble','gpu','vid'],any:[['mic','xlr']],bad:['cap','prn','gim','kol']}
+      stream:{n:'Игровой стрим',t:'<b>Заказ:</b> киберспортивный клуб хочет транслировать в прямом эфире игру с игровой консоли с лицом и голосом комментатора.',need:['cap','obs','nau'],any:[['cam','kam'],['mic','xlr']],bad:['prn','kol','tab','pro']},
+      anim:{n:'Анимационный ролик',t:'<b>Заказ:</b> стартапу нужен 30-секундный 3D-анимационный рекламный ролик для приложения, со звуком.',need:['ble','gpu','vid'],any:[['mic','xlr']],bad:['cap','prn','gim','kol']}
     };
     var cur='pod', sc=w.querySelector('.m06-sc'), box=w.querySelector('.m06-items'), res=w.querySelector('.m06-res');
     Object.keys(S).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=S[k].n;b.setAttribute('data-s',k);b.addEventListener('click',function(){set(k);});sc.appendChild(b);});
@@ -974,8 +974,8 @@ code{color:var(--accent)}
       s.bad.forEach(function(k){if(ch[k]){bad.push(I[k]);box.querySelector('[data-k="'+k+'"]').classList.add('no');}});
       var h='<b>Natija: '+ok+' / '+tot+' zarur pozitsiya</b>';
       if(miss.length) h+='<br>:ik-ogoh: Yetishmaydi: '+miss.join('; ')+'.';
-      if(bad.length) h+='<br>:ik-xato: Bu buyurtma uchun ortiqcha (pul behuda ketadi): '+bad.join('; ')+'.';
-      if(!miss.length&&!bad.length) h+='<br>:ik-ok: A’lo! To‘plam to‘liq va ortiqcha xarajatsiz. Qolgan belgilanmagan «neytral» narsalar (yoritgich, stabilizator va h.k.) sifatni oshiradi, lekin majburiy emas.';
+      if(bad.length) h+='<br>:ik-xato: Лишнее для этого заказа (деньги тратятся впустую): '+bad.join('; ')+'.';
+      if(!miss.length&&!bad.length) h+='<br>:ik-ok: Отлично! Комплект полный и без лишних расходов. Остальные неотмеченные «нейтральные» предметы (осветитель, стабилизатор и т. п.) повышают качество, но не обязательны.';
       res.innerHTML=h;
     });
     set('pod');
@@ -1016,11 +1016,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-sumka:</span><b>Интернет-магазин</b>Фото товара, обзор на 360°, короткий видеообзор — мультимедиа, убеждающая покупателя.</div>
   </div>
   <div class="w-order" data-title="Порядок подготовки видеоурока" data-desc="Расставьте этапы в правильном порядке."><script type="application/json">
-  ["Подготовить сценарий и слайды","Настроить микрофон, камеру и свет, сделать пробную запись","Записать экран и звук","Монтаж: вырезать лишнее, добавить титры","Eksport (rendering) — MP4 / H.264","Опубликовать на платформе и разослать ссылку"]
+  ["Подготовить сценарий и слайды","Настроить микрофон, камеру и свет, сделать пробную запись","Записать экран и звук","Монтаж: вырезать лишнее, добавить титры","Экспорт (rendering) — MP4 / H.264","Опубликовать на платформе и разослать ссылку"]
   </script></div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"Графический планшет — устройство ввода мультимедийной системы.","a":true,"e":"Он вводит нарисованное изображение в компьютер."},
-   {"s":"PNG — формат сжатия с потерями.","a":false,"e":"PNG yo‘qotishsiz siqadi; JPEG esa yo‘qotishli."},
+   {"s":"PNG — формат сжатия с потерями.","a":false,"e":"PNG сжимает без потерь, а JPEG — с потерями."},
    {"s":"В анимации каждый кадр обязательно нужно рисовать вручную.","a":false,"e":"Задаются ключевые кадры, а промежуточные вычисляются интерполяцией."},
    {"s":"Карта захвата видео вводит в компьютер HDMI-сигнал от внешнего источника (консоли, камеры).","a":true,"e":"Именно в этом и состоит задача capture card."},
    {"s":"В учебном видео качество звука менее важно, чем качество изображения.","a":false,"e":"Опыт показывает, что зритель хуже мирится с плохим звуком, чем с плохой картинкой."}]
@@ -1031,13 +1031,13 @@ code{color:var(--accent)}
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 6"><script type="application/json">
   [{"q":"Что понимается под мультимедиа?","o":["Совместное представление информации в виде текста, изображения, аудио, видео и анимации","Работа только с видеофайлами","Подключение нескольких мониторов","Все программы на компьютере"],"a":0,"e":"Мультимедиа — сочетание нескольких форм медиа."},
-   {"q":"Какой пример интерактивной мультимедиа самый верный?","o":["Онлайн-тест, выбирающий следующий вопрос в зависимости от ответа","Radio eshittirish","Kinoteatrdagi film","Bosma gazeta"],"a":0,"e":"Пользователь влияет на ход контента."},
-   {"q":"Какое из перечисленного — устройство ВЫВОДА мультимедийной системы?","o":["Proyektor","Mikrofon","Grafik planshet","Карта захвата видео"],"a":0,"e":"Proyektor tasvirni tomoshabinga ko‘rsatadi; qolganlari kiritish qurilmalari."},
-   {"q":"MP4 nima?","o":["Контейнер, хранящий видео-, аудио- и субтитровые потоки","Кодек сжатия видео","Тип звуковой карты","Rasm formati"],"a":0,"e":"MP4 — konteyner; ichida masalan H.264 video va AAC audio bo‘ladi."},
-   {"q":"Какой формат — формат сжатия без потерь?","o":["FLAC","MP3","JPEG","H.264"],"a":0,"e":"FLAC audio, PNG tasvir uchun yo‘qotishsiz; qolganlari yo‘qotishli."},
+   {"q":"Какой пример интерактивной мультимедиа самый верный?","o":["Онлайн-тест, выбирающий следующий вопрос в зависимости от ответа","Радиовещание","Kinoteatrdagi film","Печатная газета"],"a":0,"e":"Пользователь влияет на ход контента."},
+   {"q":"Какое из перечисленного — устройство ВЫВОДА мультимедийной системы?","o":["Проектор","Микрофон","Графический планшет","Карта захвата видео"],"a":0,"e":"Проектор показывает изображение зрителям; остальные — устройства ввода."},
+   {"q":"Что такое MP4?","o":["Контейнер, хранящий видео-, аудио- и субтитровые потоки","Кодек сжатия видео","Тип звуковой карты","Формат изображения"],"a":0,"e":"MP4 — контейнер; внутри может быть, например, видео H.264 и аудио AAC."},
+   {"q":"Какой формат — формат сжатия без потерь?","o":["FLAC","MP3","JPEG","H.264"],"a":0,"e":"FLAC сжимает аудио без потерь, PNG — изображения; остальные — с потерями."},
    {"q":"Сколько примерно места занимает один несжатый кадр 1920×1080, 24 бита?","o":["≈ 6 MB","≈ 6 KB","≈ 600 MB","≈ 60 GB"],"a":0,"e":"1920 × 1080 × 3 байта ≈ 6,2 млн байт ≈ 5,9 МБ."},
-   {"q":"Что такое «ключевые кадры» (keyframes) в анимации?","o":["Harakatning asosiy holatlari; oraliq kadrlarni dastur hisoblaydi","Самые яркие кадры видео","Первый и последний кадры файла","Subtitrli kadrlar"],"a":0,"e":"Вычисление промежуточных кадров — интерполяция (твининг, tweening)."},
-   {"q":"С какой частотой кадров традиционно снимают кино?","o":["24 fps","5 fps","120 fps","1000 fps"],"a":0,"e":"24 fps — kino standarti; video va o‘yinlarda ko‘pincha 30–60 fps."},
+   {"q":"Что такое «ключевые кадры» (keyframes) в анимации?","o":["Основные положения движения; промежуточные кадры рассчитывает программа","Самые яркие кадры видео","Первый и последний кадры файла","Кадры с субтитрами"],"a":0,"e":"Вычисление промежуточных кадров — интерполяция (твининг, tweening)."},
+   {"q":"С какой частотой кадров традиционно снимают кино?","o":["24 fps","5 fps","120 fps","1000 fps"],"a":0,"e":"24 fps — киностандарт; в видео и играх часто 30–60 fps."},
    {"q":"Какой набор нужнее всего для записи подкаста?","o":["Микрофон, наушники и аудиоредактор","Проектор и колонки","Графический планшет и принтер","Видеокарта и 3D-программа"],"a":0,"e":"Подкаст — аудиопродукт."},
    {"q":"Почему в процессе работы рекомендуется сохранять исходный (мастер) файл?","o":["Каждое повторное сжатие с потерями снова снижает качество","Исходный файл всегда меньше","Платформы принимают только исходный файл","В исходном файле не бывает вирусов"],"a":0,"e":"Сжатие с потерями необратимо, и при повторении накапливаются артефакты."}]
   </script></div>
@@ -1412,7 +1412,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

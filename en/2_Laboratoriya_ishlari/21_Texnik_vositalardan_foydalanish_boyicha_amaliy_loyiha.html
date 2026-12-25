@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Loyiha pasporti","d":"A one-page project report: name, problem, goal, users, tools, outcome criteria, deadline, team."},
-   {"t":"SMART-maqsad","d":"A specific, measurable, achievable, relevant and time-bound goal."},
-   {"t":"The work plan (WBS)","d":"Divide the project into smaller, doable and verifiable tasks: who, what, until when."},
-   {"t":"The risk register","d":"What could go wrong, the probability, the impact and the back-up."},
-   {"t":"Test protocol","d":"For each requirement: test step, expected result, actual result, conclusion (passed or not), proof (photo, screenshot)."},
-   {"t":"Rubrika","d":"A table of evaluation criteria: each criterion, its weight (score) and grade characteristics (excellent, good, satisfactory)."},
-   {"t":"Demo (live show)","d":"Show project results in real-time on the backend. Back up: video footage or screenshots."},
-   {"t":"Texnik-iqtisodiy asoslash","d":"Conformity of the selected solution to technical requirements and justification of costs (purchase, operation)."}
+   {"t":"Project passport","d":"A one-page project “certificate”: name, problem, goal, users, tools, success criteria, deadline, team."},
+   {"t":"SMART goal","d":"A goal that is Specific, Measurable, Achievable, Relevant and Time-bound."},
+   {"t":"Work breakdown structure (WBS)","d":"Breaking the project into small, doable and checkable tasks: who, what, by when."},
+   {"t":"Risk register","d":"What could go wrong, its likelihood, impact and the preventive/backup measure."},
+   {"t":"Test protocol","d":"For every requirement: test step, expected result, actual result, verdict (pass/fail), evidence (photo, screenshot)."},
+   {"t":"Rubrika","d":"A table of assessment criteria: each criterion, its weight (points) and level descriptions (excellent, good, satisfactory)."},
+   {"t":"Demo (live demonstration)","d":"Showing the project result in real time at the defence. Backup: a video recording or screenshots."},
+   {"t":"Feasibility study","d":"Justifying that the chosen solution meets the technical requirements and its costs (purchase, operation)."}
   ]
   </script></div>
 </section>
@@ -674,10 +674,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout tip"><b>A SMART example.</b> Bad: “Modernise the classroom”. Good: “By the end of the semester, set up an AV system for hybrid lessons in room 214 of building 2 (farthest row 11 m): 24 pt text readable from the back row, online participants hear the teacher clearly (test: a survey of 5 people, average score ≥ 4/5), and starting the system takes no more than 3 minutes.”</div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Improving the computer classroom SMART-goal.","a":false,"e":"It has no measurement, it has no timing, and it has no definite outcome."},
-   {"s":"The test protocol records the expected result in advance, before the test.","a":true,"e":"Otherwise, any outcome is expected."},
-   {"s":"If the live demo doesn't work, you should have video or screenshots as a backup.","a":true,"e":"It's a classic backup measure in the hazards table."},
-   {"s":"The more expensive the equipment, the higher the rating.","a":false,"e":"It's rated: fit for purpose, reasoning, performance and proof."}]
+  [{"s":"“Improve the computer lab” is a SMART goal.","a":false,"e":"It has no measure, deadline or concrete result."},
+   {"s":"In a test protocol the “expected result” is written in advance, before testing.","a":true,"e":"Otherwise any result can be called “expected”."},
+   {"s":"If the live demo fails at the defence, you should have a video or screenshots as a backup.","a":true,"e":"A classic backup measure from the risk register."},
+   {"s":"The more expensive the equipment in a project, the higher it is graded.","a":false,"e":"What is graded: fit to the problem, justification, that it works and the proof. Excess cost is a drawback."}]
   </script></div>
 </section>
 
@@ -792,72 +792,72 @@ code{color:var(--accent)}
     function hasNum(s){ return /\d/.test(s); }
     function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
     $('ex').addEventListener('click',function(){
-      $('nom').value='Hybrid seminar system in the 214th auditorium';
-      $('muam').value='Eng uzoq qator 11 m; orqa qatordagi talabalar 28 pt dan kichik matnni o‘qiy olmaydi; onlayn talabalar ovoz sifatini o‘rtacha 2/5 deb baholaydi; tizimni yoqish 10 daqiqa oladi.';
-      $('maq').value='Re-configuring the AV system in 3 weeks: read 24 pt of text from the back row (3/3 people), average online voice rating ≥ 4/5, start up ≤ 3 minutes.';
-      $('foy').value='45 students in the room, up to 15 online';
-      $('vos').value='Proyektor, tasvir ~150″, ~6000 lm\nSimsiz taqiladigan mikrofon\nKuchaytirgich va devor karnaylari\nKeng burchakli USB kamera\nUSB hujjat kamerasi\nHDMI + USB‑C adapter';
-      $('mez').value='Orqa qatordan 24 pt o‘qiladi (3/3)\nOnlayn ovoz bahosi ≥ 4/5 (5 kishi)\nIshga tushirish ≤ 180 s\nVideo ovozi zal va onlaynda eshitiladi (2/2)';
+      $('nom').value='A hybrid seminar system in Room 214';
+      $('muam').value='Farthest row 11 m; students in the back cannot read text smaller than 28 pt; online students rate sound quality 2/5 on average; turning the system on takes 10 minutes.';
+      $('maq').value='Reconfigure the AV system in 3 weeks: 24 pt text readable from the back row (3/3 people), average online sound rating ≥ 4/5, start-up ≤ 3 minutes.';
+      $('foy').value='department teachers, 45 students in the room, up to 15 online';
+      $('vos').value='Projector, image ~150″, ~6000 lm\nWireless clip-on microphone\nAmplifier and wall speakers\nWide-angle USB camera\nUSB document camera\nHDMI + USB‑C adapter';
+      $('mez').value='24 pt readable from the back row (3/3)\nOnline sound rating ≥ 4/5 (5 people)\nStart-up ≤ 180 s\nVideo sound heard in the room and online (2/2)';
       $('xav').value='Internet uzilsa — mobil hotspot; proyektor ishlamasa — demo video';
       $('mud').value='3 weeks';
     });
     $('pc').addEventListener('click',function(){
       var r=[], add=function(st,m){r.push([st,m]);};
       var nom=$('nom').value.trim(), mu=$('muam').value.trim(), mq=$('maq').value.trim(), vs=lines('vos'), mz=lines('mez'), xv=$('xav').value.trim(), md=$('mud').value;
-      add(nom.length>=10?'ok':'bad', nom.length>=10?'It has a name and it\'s definite.':'Project title too short or not at all (at least 10 characters, where and what).');
-      add(mu.length>=40&&hasNum(mu)?'ok':(mu.length>=40?'warn':'bad'), mu.length>=40?(hasNum(mu)?'The problem has a point oldin, which is described by the number.':'The problem doesn\'t have a number: just measure the current state and write it in numbers.'):'The problem statement is too short.');
+      add(nom.length>=10?'ok':'bad', nom.length>=10?'The name is given and clear.':'The project name is too short or missing (at least 10 characters: where and what).');
+      add(mu.length>=40&&hasNum(mu)?'ok':(mu.length>=40?'warn':'bad'), mu.length>=40?(hasNum(mu)?'The problem is described with numbers — there is a “before” point.':'There are no numbers in the problem: measure the current state and write it in figures.'):'The problem statement is too short.');
       var smartM=hasNum(mq), smartT=/hafta|oy|kun|semestr|muddat|gacha/i.test(mq);
-      add(smartM&&smartT?'ok':'bad', smartM&&smartT?'The goal is measurable and timely (SMART).':'Maqsadda '+(!smartM?'o‘lchov (raqam) ':'')+(!smartM&&!smartT?'va ':'')+(!smartT?'muddat ':'')+'yo‘q.');
-      add($('foy').value.trim().length>=5?'ok':'warn', $('foy').value.trim().length>=5?'Foydalanuvchilar ko‘rsatilgan.':'Write down who uses it.');
-      add(vs.length>=3?'ok':'bad', vs.length>=3?'Vositalar: '+vs.length+' ta.':'You need at least 3 tools.');
+      add(smartM&&smartT?'ok':'bad', smartM&&smartT?'The goal is measurable and time-bound (SMART).':'Maqsadda '+(!smartM?'measure (number) ':'')+(!smartM&&!smartT?'va ':'')+(!smartT?'muddat ':'')+'no.');
+      add($('foy').value.trim().length>=5?'ok':'warn', $('foy').value.trim().length>=5?'The users are indicated.':'Write who will use it.');
+      add(vs.length>=3?'ok':'bad', vs.length>=3?'Equipment: '+vs.length+' ta.':'At least 3 pieces of technical equipment are needed.');
       var mn=mz.filter(hasNum).length;
-      add(mz.length>=3&&mn>=3?'ok':(mz.length>=3?'warn':'bad'), mz.length>=3?(mn>=3?'The outcome criteria are measurable ('+mn+' ta raqamli).':'Mezonlardan faqat '+mn+' Let\'s make each one measurable.'):'You need at least three outcomes.');
-      add(xv.length>=10?'ok':'warn', xv.length>=10?'There are precautions and back-up measures.':'Write down the primary risk and backup measure.');
-      add(md?'ok':'bad', md?'Muddat: '+md+'.':'Muddat tanlanmagan.');
+      add(mz.length>=3&&mn>=3?'ok':(mz.length>=3?'warn':'bad'), mz.length>=3?(mn>=3?'The success criteria are measurable ('+mn+' numeric).':'Of the criteria, only '+mn+' have numbers — make each one measurable.'):'At least 3 success criteria are needed.');
+      add(xv.length>=10?'ok':'warn', xv.length>=10?'There are risks and backup measures.':'Write the main risk and its backup measure.');
+      add(md?'ok':'bad', md?'Deadline: '+md+'.':'No deadline selected.');
       var bad=r.filter(function(x){return x[0]==='bad';}).length, warn=r.filter(function(x){return x[0]==='warn';}).length;
       var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
       var h=r.map(function(x){return '<div class="a21-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
-      if(!bad){ h+='<div class="table-wrap" style="margin-top:10px"><div class="cap">Loyiha pasporti'+(warn?' (sariq bandlarni yaxshilang)':'')+'</div><table><tbody>'+
-        [['Nomi',esc(nom)],['Muammo',esc(mu)],['SMART-maqsad',esc(mq)],['Users',esc($('foy').value)],['Texnik vositalar',vs.map(esc).join('<br>')],['Natija mezonlari',mz.map(esc).join('<br>')],['Xavf / zaxira',esc(xv)],['Deadline',esc(md)]].map(function(x){return '<tr><th style="text-align:left;width:28%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
-        h+='<div class="a21-r ok">'+(warn?':ik-ogoh: Pasport tuzildi, lekin sariq bandlarni yaxshilang.':':ik-kubok: Pasport to‘liq — uni hisobotning birinchi sahifasiga qo‘ying!')+'</div>'; }
+      if(!bad){ h+='<div class="table-wrap" style="margin-top:10px"><div class="cap">Loyiha pasporti'+(warn?' (improve the yellow items)':'')+'</div><table><tbody>'+
+        [['Title',esc(nom)],['Problem',esc(mu)],['SMART goal',esc(mq)],['Users',esc($('foy').value)],['Technical devices',vs.map(esc).join('<br>')],['Result criteria',mz.map(esc).join('<br>')],['Xavf / zaxira',esc(xv)],['Deadline',esc(md)]].map(function(x){return '<tr><th style="text-align:left;width:28%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+        h+='<div class="a21-r ok">'+(warn?':ik-ogoh: The project sheet is made, but improve the yellow items.':':ik-kubok: The project sheet is complete — put it on the first page of your report!')+'</div>'; }
       $('po').innerHTML=h;
     });
-    var C=[['Analysis of the problem and SMART-goals',10,'muammo'],['Technical solution and selection basis (accounts)',20,'yechim'],['Implementation: connecting, configuring and working',25,'amal'],['The test record and “before and after” results',15,'sinov'],['Documents: report, scheme, manual and plan of prevention',15,'hujjat'],['The defense: presentation, demo, answering questions',15,'himoya']];
-    var CAT={muammo:'Muammo/maqsad',yechim:'Texnik yechim',amal:'Amalga oshirish',sinov:'Sinov',hujjat:'Hujjatlar',himoya:'Himoya',xavf:'Xavfsizlik/iqtisod',boshqa:'Boshqa'};
+    var C=[['Problem analysis and SMART goal',10,'muammo'],['Technical solution and rationale (calculations)',20,'yechim'],['Implementation: connection, setup, operation',25,'amal'],['The test record and “before and after” results',15,'sinov'],['Documents: report, diagram, manual, maintenance plan',15,'hujjat'],['Defence: presentation, demo, answering questions',15,'himoya']];
+    var CAT={muammo:'Problem/goal',yechim:'Technical solution',amal:'Implementation',sinov:'Trial',hujjat:'Documents',himoya:'Protection',xavf:'Safety/economics',boshqa:'Other'};
     function crit(){
-      $('cl').innerHTML='<div class="a21-crit" style="font-size:.78rem;color:var(--muted)"><span>Measured</span><span>The category</span><span>Weight</span><span>Your own budget</span></div>'+C.map(function(c,i){ return '<div class="a21-crit" data-i="'+i+'"><input type="text" value="'+esc(c[0])+'" aria-label="mezon nomi"><select aria-label="toifa">'+Object.keys(CAT).map(function(k){return '<option value="'+k+'"'+(k===c[2]?' selected':'')+'>'+CAT[k]+'</option>';}).join('')+'</select><input type="number" min="0" max="100" value="'+c[1]+'" aria-label="vazn"><input type="number" min="0" max="100" placeholder="0–'+c[1]+'" aria-label="o‘z bahosi"></div>'; }).join('');
+      $('cl').innerHTML='<div class="a21-crit" style="font-size:.78rem;color:var(--muted)"><span>Criterion</span><span>Category</span><span>Weight</span><span>Your own score</span></div>'+C.map(function(c,i){ return '<div class="a21-crit" data-i="'+i+'"><input type="text" value="'+esc(c[0])+'" aria-label="mezon nomi"><select aria-label="toifa">'+Object.keys(CAT).map(function(k){return '<option value="'+k+'"'+(k===c[2]?' selected':'')+'>'+CAT[k]+'</option>';}).join('')+'</select><input type="number" min="0" max="100" value="'+c[1]+'" aria-label="vazn"><input type="number" min="0" max="100" placeholder="0–'+c[1]+'" aria-label="self-score"></div>'; }).join('');
     }
     function read(){ C=[]; W.querySelectorAll('#a21-cl .a21-crit[data-i]').forEach(function(row){ var ins=row.querySelectorAll('input'), s=row.querySelector('select'); C.push([ins[0].value.trim(), parseInt(ins[1].value,10)||0, s.value, ins[2].value===''?null:parseFloat(ins[2].value)]); }); }
-    $('add').addEventListener('click',function(){ read(); C.push(['Yangi mezon',0,'boshqa',null]); crit(); });
+    $('add').addEventListener('click',function(){ read(); C.push(['New criterion',0,'boshqa',null]); crit(); });
     function rcheck(){
       read(); var r=[], add=function(st,m){r.push([st,m]);}, sum=C.reduce(function(a,c){return a+c[1];},0), cats={};
       C.forEach(function(c){ if(c[1]>0) cats[c[2]]=1; });
-      add(sum===100?'ok':'bad','Vaznlar yig‘indisi: '+sum+(sum===100?' — to‘g‘ri.':' — 100 bo‘lishi kerak.'));
+      add(sum===100?'ok':'bad','Sum of weights: '+sum+(sum===100?' — correct.':' — it should be 100.'));
       var active=C.filter(function(c){return c[1]>0;});
-      add(active.length>=5&&active.length<=8?'ok':'bad','Mezonlar soni: '+active.length+(active.length>=5&&active.length<=8?'.':' Let be between 5 and 8 (minimum common, maximum confusing).'));
+      add(active.length>=5&&active.length<=8?'ok':'bad','Number of criteria: '+active.length+(active.length>=5&&active.length<=8?'.':' — keep it between 5 and 8 (fewer is too general, more is confusing).'));
       var big=active.filter(function(c){return c[1]>35;}), small=active.filter(function(c){return c[1]<5;});
-      add(!big.length&&!small.length?'ok':'warn', !big.length&&!small.length?'Each criterion weighs in at a range of 535.':'Check the equilibrium with a weight greater than 35 or less than 5.');
-      ['yechim','amal','sinov','himoya'].forEach(function(k){ add(cats[k]?'ok':'bad', cats[k]?'«'+CAT[k]+'» toifasi bor.':'«'+CAT[k]+'Uncategorized It is mandatory in the project estimate.'); });
+      add(!big.length&&!small.length?'ok':'warn', !big.length&&!small.length?'Each criterion’s weight is within 5–35.':'Some criterion weighs more than 35 or less than 5 — check the balance.');
+      ['yechim','amal','sinov','himoya'].forEach(function(k){ add(cats[k]?'ok':'bad', cats[k]?'«'+CAT[k]+'» toifasi bor.':'«'+CAT[k]+'” category is missing — it is mandatory in project grading.'); });
       var empty=active.filter(function(c){return c[0].length<8;});
-      add(!empty.length?'ok':'warn', !empty.length?'The name of the parameter makes sense.':'Some criteria names are too short Write down exactly what you\'re evaluating.');
+      add(!empty.length?'ok':'warn', !empty.length?'The criterion names are clear.':'Some criterion names are too short — state clearly what is assessed.');
       return r;
     }
     $('rc').addEventListener('click',function(){
       var r=rcheck(), bad=r.filter(function(x){return x[0]==='bad';}).length, ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
       var h=r.map(function(x){return '<div class="a21-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
-      if(!bad){ h+='<div class="table-wrap" style="margin-top:10px"><div class="cap">Rubric of the project evaluation</div><table><thead><tr><th>Measured</th><th>The Ball</th><th>High (≥ 86%)</th><th>Good (7185%)</th><th>Satisfactory (55 70%)</th></tr></thead><tbody>'+
-        C.filter(function(c){return c[1]>0;}).map(function(c){ var m=c[1]; return '<tr><td>'+esc(c[0])+'</td><td>'+m+'</td><td>'+Math.ceil(m*0.86)+'–'+m+': to‘liq, asoslangan, dalil bilan</td><td>'+Math.ceil(m*0.71)+'–'+(Math.ceil(m*0.86)-1)+': kichik kamchiliklar</td><td>'+Math.ceil(m*0.55)+'–'+(Math.ceil(m*0.71)-1)+': qisman, dalili kam</td></tr>'; }).join('')+'</tbody></table></div>'; }
-      $('rs').innerHTML=bad?'Rubrikada '+bad+' This is a serious flaw.':':ik-kubok: Rubrika tayyor!'; $('rs').style.color=bad?'var(--bad)':'var(--ok)'; $('ro').innerHTML=h;
+      if(!bad){ h+='<div class="table-wrap" style="margin-top:10px"><div class="cap">Project assessment rubric</div><table><thead><tr><th>Criterion</th><th>Points</th><th>Excellent (≥ 86%)</th><th>Good (71–85%)</th><th>Satisfactory (55–70%)</th></tr></thead><tbody>'+
+        C.filter(function(c){return c[1]>0;}).map(function(c){ var m=c[1]; return '<tr><td>'+esc(c[0])+'</td><td>'+m+'</td><td>'+Math.ceil(m*0.86)+'–'+m+': complete, justified, with evidence</td><td>'+Math.ceil(m*0.71)+'–'+(Math.ceil(m*0.86)-1)+': minor shortcomings</td><td>'+Math.ceil(m*0.55)+'–'+(Math.ceil(m*0.71)-1)+': partly, weak evidence</td></tr>'; }).join('')+'</tbody></table></div>'; }
+      $('rs').innerHTML=bad?'Rubrikada '+bad+' serious shortcomings.':':ik-kubok: The rubric is ready!'; $('rs').style.color=bad?'var(--bad)':'var(--ok)'; $('ro').innerHTML=h;
     });
     $('self').addEventListener('click',function(){
       var r=rcheck(), bad=r.filter(function(x){return x[0]==='bad';}).length;
-      if(bad){ $('rs').innerHTML='First correct the rubric (total of 100, mandatory categories).'; $('rs').style.color='var(--bad)'; return; }
+      if(bad){ $('rs').innerHTML='Fix the rubric first (total 100, mandatory categories).'; $('rs').style.color='var(--bad)'; return; }
       var tot=0, miss=0, over=0; C.forEach(function(c){ if(c[1]>0){ if(c[3]===null||isNaN(c[3])) miss++; else { if(c[3]>c[1]) over++; tot+=Math.min(c[3],c[1]); } } });
-      if(miss){ $('rs').innerHTML='Enter your budget for all criteria ('+miss+' ta bo‘sh).'; $('rs').style.color='var(--warn)'; return; }
-      var gr=tot>=86?'5 (a’lo)':tot>=71?'4 (yaxshi)':tot>=55?'3 (qoniqarli)':'2 (qoniqarsiz)';
-      $('rs').innerHTML=':ik-tarozi: O‘z-o‘zini baholash: '+Math.round(tot)+' / 100 → '+gr+(over?' · '+over+' overestimated maximum, calculated maximum':'');
+      if(miss){ $('rs').innerHTML='Enter your own score for every criterion ('+miss+' free).'; $('rs').style.color='var(--warn)'; return; }
+      var gr=tot>=86?'5 (excellent)':tot>=71?'4 (good)':tot>=55?'3 (satisfactory)':'2 (unsatisfactory)';
+      $('rs').innerHTML=':ik-tarozi: Self-assessment: '+Math.round(tot)+' / 100 → '+gr+(over?' · '+over+' scores exceeded the maximum; the maximum was counted':'');
       $('rs').style.color=tot>=71?'var(--ok)':'var(--warn)';
-      $('ro').insertAdjacentHTML('beforeend','<div class="a21-r warn">:ik-info: Eng past baholi mezonni toping — himoyagacha aynan shuni kuchaytiring.</div>');
+      $('ro').insertAdjacentHTML('beforeend','<div class="a21-r warn">:ik-info: Find the lowest-scoring criterion — that is exactly what to strengthen before the defense.</div>');
     });
     crit();
   })();
@@ -865,10 +865,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"The demo failed","task":"<p>The projector didn't see the student's laptop on the wall, and they had no backup, so they spent four minutes looking for an adapter.</p>","predict":{"q":"What does the Commission not overestimate?","o":["Loyiha mavzusini","Risk planning Lack of backup A flaw in the project itself","Talabaning ismini","Slayd rangini"],"a":1},"result":"Points are lost on the criteria of Defense and Hazards.","why":"Part of the competency is being able to anticipate connectivity issues in a technical means project.","more":"Back up: adapter, presentation on the flash drive, demo video, tested 10 minutes ago."},
-   {"t":"Raqamsiz natija","task":"<p>Student: \"We've adjusted my skin, and now everything works much better\".</p>","predict":{"q":"What is the first question that the commission will ask?","o":["«Rahmat, a’lo»","How good? How did you measure it?","What color does she like?","Savol bo‘lmaydi"],"a":1},"result":"Dalil so‘raladi.","why":"The test protocol and the numbers after oldin are strong evidence.","more":"Give each goal at least one measurement."},
-   {"t":"Everything will be purchased","task":"<p>Project: \"Smart Audience\" - the most expensive panel on this list, 4 cameras, 8 speakers.</p>","predict":{"q":"Asosiy kamchilik?","o":["Kameralar kam","Redundant solution without requirements analysis No feasibility study","Panel rangi","There are no shortcomings"],"a":1},"result":"Low score on the criterion of Technical solution and justification.","why":"The solution has to fit the problem and room parameters, justifying the excess cost.","more":"Find the minimum sufficient configuration with lab 20 configurator."},
-   {"t":"Jamoaviy loyiha","task":"<p>In the defense, only one of them spoke and the other two couldn't answer.</p>","predict":{"q":"What can happen in evaluation?","o":["Excellence for all","Individual contributions are requested and rates may vary","The project is cancelled","Hech narsa"],"a":1},"result":"The role and contribution of each member is examined.","why":"Roles should be clearly defined in the work plan, and each member should be able to defend his or her part.","more":"Divide the presentation into sections: problem, solution, demo, test one member each."}]
+  [{"t":"The demo failed","task":"<p>At the defence the projector did not detect the student’s laptop. The student had no backup and searched for an adapter for 4 minutes.</p>","predict":{"q":"What will the committee not rate highly?","o":["The project topic","Risk planning — having no backup is itself a flaw of the project","The student’s name","The slide color"],"a":1},"result":"Points are lost on the “defence” and “risks” criteria.","why":"In a project on technical equipment, foreseeing connection problems is part of the competence.","more":"Backup: an adapter, the presentation on a flash drive, a demo video, a test 10 minutes before."},
+   {"t":"A result without numbers","task":"<p>Student: “We set up the system, and now everything works much better”.</p>","predict":{"q":"What will the committee’s first question be?","o":["“Thank you, excellent”","“How much better? How did you measure it?”","“Which color do you like?”","There will be no questions"],"a":1},"result":"Evidence will be asked for.","why":"“Better” is not an assessment. A test protocol and “before — after” figures are convincing evidence.","more":"Attach at least one measurement to every goal."},
+   {"t":"Everything is bought","task":"<p>Project: “Smart auditorium”. The list has the most expensive panel, 4 cameras and 8 speakers. The room is a 20-seat seminar room.</p>","predict":{"q":"The main flaw?","o":["Too few cameras","An oversized solution without requirements analysis — no techno-economic justification","Panel color","There is no flaw at all"],"a":1},"result":"A low score on the “technical solution and rationale” criterion.","why":"The solution must fit the problem and room parameters, and extra costs must be justified.","more":"Use the configurator from Lab 20 to find the minimum sufficient setup."},
+   {"t":"Jamoaviy loyiha","task":"<p>A team of 3. Only one spoke at the defence; the other two could not answer the questions.</p>","predict":{"q":"What may happen in the grading?","o":["Everyone gets the same top grade","Individual contribution is asked about and grades may differ","The project is cancelled","Nothing"],"a":1},"result":"Each member’s role and contribution are checked.","why":"Roles must be clear in the work plan, and each member must be able to defend their part.","more":"Split the presentation into parts: problem, solution, demo, testing — one member each."}]
   </script></div>
 </section>
 
@@ -884,26 +884,26 @@ code{color:var(--accent)}
 
   <h3>Task 3. Project stages</h3>
   <div class="w-order" data-title="Put the steps in order" data-desc="The correct sequence of a practical project."><script type="application/json">
-  ["Identify the problem and measure oldin status","Compilation of SMART-goal and project passport","Preparation of work plan, roles and risk table","Select and draw a schematic of the connection","Connecting, configuring and writing configuration logs","Checking and next measurements by test protocol","Preparation of report, manual and presentation","Defense and answers to questions of the commission"]
+  ["Define the problem and measure the “before” state","Set a SMART goal and make the project sheet","Prepare the work plan, roles and risk register","Select equipment and draw the connection diagram","Connect, configure and write the setup log","Check against the test protocol and take “after” measurements","Prepare the report, manual and presentation","Defence and answers to committee questions"]
   </script></div>
 
   <h3>Task 4. A document and its content</h3>
   <div class="w-match" data-title="Match them"><script type="application/json">
-  [["Loyiha pasporti","The problem, the goal, the means, the criteria, the deadline on one page"],
-   ["Ish rejasi","Tasks, responsibilities and deadlines"],
-   ["Xavflar jadvali","Potential problems and backup measures"],
-   ["Ulanish sxemasi","Installations, ports and cables"],
-   ["Sozlash bayonnomasi","Settings values and driver versions"],
-   ["Test protocol","Requirement, test step, expected and actual outcome"],
-   ["Foydalanuvchi qo‘llanmasi","A short tutorial on how to start, run and turn off the system"]]
+  [["Project passport","Problem, goal, equipment, criteria, deadline — on one page"],
+   ["Work plan","Tasks, people responsible and deadlines"],
+   ["Risk register","Possible problems and backup measures"],
+   ["Connection diagram","Devices, ports and cables"],
+   ["Setup protocol","Setting values and driver versions"],
+   ["Test protocol","Requirement, test step, expected and actual result"],
+   ["User manual","A short guide to switching on, using and switching off the system"]]
   </script></div>
 
   <h3>Task 5. Preparing for the defence</h3>
   <div class="w-quiz" data-title="Presentation rules"><script type="application/json">
-  [{"q":"What should be the maximum amount of 5×7 minutes of protection time?","o":["Solution and live demo","Theoretical introduction and definitions","Biographies of the members","Full technical specifications of equipment"],"a":0,"e":"The commission wants to see the outcome: what was done and how it works."},
-   {"q":"What's the most compelling evidence for this slide?","o":["Numbers and test protocol of Oldin after","Works very well","Uskuna reklamasi","Image from the Internet"],"a":0,"e":"The result of the measurement is verifiable evidence."},
-   {"q":"What should the slide text be for reading from behind in a security auditorium?","o":["Large font, low text, high contrast","Small font, more text","Light yellow text on light gray background","On the entire report slide"],"a":0,"e":"If you're a vehicle expert, make sure your presentation follows the 4-6-8 rule."},
-   {"q":"The commission asked a question that they didn't know the answer to, right?","o":["Tell the truth, explain how to find out and then offer a response","Guessing wrong answers with confidence","Taking the question to the listener","Mavzuni o‘zgartirish"],"a":0,"e":"Engineering integrity and knowing how to identify it is a mark of competence."}]
+  [{"q":"What should get most of the time in a 5–7 minute defence?","o":["The solution and a live demo","Theoretical introduction and definitions","Team members’ biographies","Full technical specifications of the equipment"],"a":0,"e":"The committee wants to see the result: what was done and how it works."},
+   {"q":"The most convincing evidence to show on a slide?","o":["“Before — after” figures and a test protocol","The phrase “it works very well”","Uskuna reklamasi","A picture from the Internet"],"a":0,"e":"A measurement is evidence that can be checked."},
+   {"q":"What should slide text be like to be readable from the back row of the defence room?","o":["Large font, little text, high contrast","Small font, lots of text","Light grey background with yellow text","The whole report on slides"],"a":0,"e":"You are a technical equipment specialist — your presentation should follow the 4-6-8 rule too."},
+   {"q":"The committee asked a question you cannot answer. The right approach?","o":["Say so honestly, explain how it could be found out and offer to answer later","Guess and confidently give a wrong answer","Pretend not to hear the question","Change the subject"],"a":0,"e":"Engineering honesty and knowing how to find out are signs of competence."}]
   </script></div>
 
   <h3>Task 6. Carrying out the project (during independent study time)</h3>
@@ -922,7 +922,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Procedure and report" data-sub="Report">
   <h2>Procedure and report format</h2>
   <div class="w-order" data-title="Lab work sequence" data-desc="Stages of the class and independent work."><script type="application/json">
-  ["Choose a topic and agree with the teacher","Drafting a project passport and rubric","Preparation of a work plan and hazard table","Connecting and Configuring Tools","Check by test protocol","Preparation of report and presentation","Himoya"]
+  ["Choose a topic and agree it with the teacher","Make the project sheet and rubric","Prepare the work plan and risk register","Connect and configure the equipment","Check against the test protocol","Prepare the report and presentation","Protection"]
   </script></div>
   <p><b>Project report</b> file: <code>Loyiha_Familiya(lar)_Guruh.pdf</code> (10–15 pages) and a presentation <code>.pptx</code>. Contents:</p>
   <ul class="checklist">
@@ -956,10 +956,10 @@ code{color:var(--accent)}
     <h3>Boss level: the committee’s “tough” questions</h3>
     <p>At the end of the defence the committee asks four questions. Choose the strongest, evidence-based answer. <span class="xp">+50 XP</span></p>
     <div class="w-quiz" data-title="Committee questions"><script type="application/json">
-    [{"q":"\"Why did you choose a projector instead of an 86-inch panel?","o":["«Xona uzunligi 11 m, matn uchun 6× qoidasi ~150″ tasvirni talab qiladi; 86″ panel orqa qatorga yetmaydi. Hisob va orqa qatordan olingan sinov surati — 5-slaydda.»","The projector was cheaper.","«Panel yoqmadi.»","That's what the teacher said."],"a":0,"e":"Demand → expectation → proof: the ideal engineering answer."},
-     {"q":"Will your service work the same way a year from now?","o":["«Profilaktika kalendari tuzildi: filtr — oyiga, chang — chorakda; xizmat jurnali shakli va mas’ul belgilangan.»","Of course, everything is new.","I don't know, there is a guarantee.","That's not our job."],"a":0,"e":"Exploitation and prevention part of the project."},
-     {"q":"How do you know if the online participants heard your voice well?","o":["«5 nafar onlayn ishtirokchi so‘rovnomasi: oldin o‘rtacha 2,2, keyin 4,4 ball; so‘rov shakli ilovada.»","No one complained.","«Mikrofon qimmat.»","We heard it ourselves."],"a":0,"e":"The measured outcome and methodology is a credible evidence."},
-     {"q":"What is the main limitation of your project?","o":["«Xonada parda yo‘q — kunduzi kontrast pasayadi; keyingi bosqichda parda yoki yorqinroq proyektor taklif qilamiz, taxminiy ta’siri hisoblangan.»","«Cheklovi yo‘q.»","Everything is perfect.","«Bilmayman.»"],"a":0,"e":"Knowing your limitations and showing you the way forward is a sign of maturity."}]
+    [{"q":"“Why did you choose a projector rather than an 86-inch panel? A panel is more modern.”","o":["“The room is 11 m long; the 6× rule for text requires a ~150″ image; an 86″ panel does not reach the back row. The calculation and a test photo from the back row are on slide 5.”","“The projector was cheaper.”","“I did not like the panel.”","“The teacher said so.”"],"a":0,"e":"Requirement → calculation → evidence: the ideal engineering answer."},
+     {"q":"“Will your system still work like this a year from now?”","o":["“A maintenance calendar is drawn up: filter monthly, dust quarterly; the log form and the person responsible are set.”","“Of course, everything is new.”","“I don’t know, there is a warranty.”","“That is not our job.”"],"a":0,"e":"Operation and maintenance are part of the project."},
+     {"q":"“How do you know the online participants heard well?”","o":["“A survey of 5 online participants: average 2.2 before, 4.4 after; the survey form is in the appendix.”","“Nobody complained.”","“The microphone is expensive.”","“We heard it ourselves.”"],"a":0,"e":"A measured result and the method are convincing evidence."},
+     {"q":"“What is the main limitation of your project?”","o":["“The room has no curtains — contrast drops in daytime; in the next stage we propose curtains or a brighter projector, and the expected effect is calculated.”","“It has no limitations.”","“Everything is perfect.”","«Bilmayman.»"],"a":0,"e":"Knowing the limitations and showing a way to develop is a sign of maturity."}]
     </script></div>
   </div>
 </section>
@@ -967,11 +967,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What does M in SMART-goal mean?","o":["O‘lchanadigan (Measurable)","Zamonaviy (Modern)","Ko‘p (Many)","Ommaviy (Mass)"],"a":0,"e":"The result should be verifiable by a number or specific criterion."},
-   {"q":"What are the mandatory columns of a test protocol?","o":["The requirement, the testing step, the expected outcome, the actual outcome, and the conclusion.","Faqat foto","Faqat narx","Team members only"],"a":0,"e":"Comparing the expected and actual outcome is the essence of testing."},
-   {"q":"What does the hazard table say for each risk?","o":["Probability, effect and prevention/back up measure","Name of threat only","Name of the group member","Uskuna narxi"],"a":0,"e":"Probability and impact determine the priority, and action determines the measure."},
-   {"q":"In a rubric, what is the sum of the weights of the criteria usually equal to?","o":["100","10","50","Ahamiyatsiz"],"a":0,"e":"A 100-point scale is easily converted to a percentage and a 5-point grade."},
-   {"q":"What's the best backup for Defence Day live demo?","o":["Prerecorded demo videos and screenshots","Hech narsa","Oral explanation only","Leaving the equipment on commission"],"a":0,"e":"Even in the event of a technical malfunction, you can still show the result."}]
+  [{"q":"What does the “M” in a SMART goal stand for?","o":["Measurable","Modern","Many","Mass"],"a":0,"e":"The result must be checkable by a number or a clear criterion."},
+   {"q":"Which columns are mandatory in a test protocol?","o":["Requirement, test step, expected result, actual result, verdict","Only photos","Cost only","Only team members"],"a":0,"e":"Comparing expected and actual results is the essence of testing."},
+   {"q":"What is written for each risk in a risk register?","o":["Likelihood, impact and the preventive/backup measure","Only the risk name","A team member’s name","Equipment price"],"a":0,"e":"Likelihood and impact set priority; the measure sets the action."},
+   {"q":"What do the criterion weights in a rubric usually add up to?","o":["100","10","50","Ahamiyatsiz"],"a":0,"e":"A 100-point scale converts easily to percentages and the 5-point grade."},
+   {"q":"The best backup for a live demo on defence day?","o":["A pre-recorded demo video and screenshots","Nothing","Only a verbal explanation","Leaving the equipment with the committee"],"a":0,"e":"You can still show the result even if the equipment fails."}]
   </script></div>
 </section>
 
@@ -993,7 +993,7 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“A comprehensive practical project and presentation on the use of modern equipment”</b> (8 hours). Complete a full project on the topic in your variant (or your own topic agreed with the teacher): passport, plan, rubric, implementation, test record, report and defence presentation. If real equipment is lacking, implement a “pilot” part that works with what you have and justify the rest with calculations and a diagram.</p>
   <div class="w-variant" data-title="Individual assignment (project topic)"><script type="application/json">
-  ["Smart Audience: a one-button audio system and teacher manual.","A hybrid seminar room: a hall + audio and camera solution for online participants.","The videoconferencing corner for the department: 2×4 sessions.","Prevention and diagnosis system for the computer classroom (calendar, journal, scripts).","Point of digitization of documents for the deanery (scanner / MFP, naming rules, archive).","Small office complex of technical means and TEC.","A mobile AV kit: 10 minutes of class/event time in any room.","The angle of the video recorder: camera, microphone, lighting and screen capture.","Inclusive audience: technical solutions for students with hearing and visual impairments.","An interactive lesson set for the school classroom (panel or projector + document camera).","Library multimedia room: multiple displays and wireless presentation for group work.","Student residence study room: computer, printer and Wi-Fi arrangement for common use."]
+  ["“Smart auditorium”: a one-button AV system and a teacher’s manual.","Hybrid seminar room: a sound and camera solution for in-room and online participants.","A videoconference corner for a department: meetings of 2–4 people.","A maintenance and diagnostics system for a computer lab (calendar, log, scripts).","A document digitization point for a dean’s office (scanner/MFP, naming rules, archive).","A small office equipment set and a techno-economic justification.","Mobile AV kit: to run a class/event in any room within 10 minutes.","A video lesson recording corner: camera, microphone, lighting, screen recording.","Inclusive auditorium: technical solutions for students with hearing and vision impairments.","An interactive lesson kit for a school classroom (panel or projector + document camera).","Library multimedia room: several displays for group work and wireless presentation.","Dormitory study room: rules for shared use of the computer, printer and Wi‑Fi."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment), in line with the main categories in the rubric builder</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1225,7 +1225,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1336,7 +1336,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

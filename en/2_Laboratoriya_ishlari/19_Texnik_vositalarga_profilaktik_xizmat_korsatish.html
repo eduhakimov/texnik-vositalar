@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Preventive maintenance (preventative maintenance) is carried out","d":"There's a plan for what to do before disaster strikes: clean, inspect, upgrade, back up."},
-   {"t":"Maintenance service (corrective)","d":"Repairs after a breakdown, usually more expensive and with unexpected downtime."},
-   {"t":"ESD (electrostatic division)","d":"It's a momentary disruption of static electricity -- it may not be noticeable, but it does damage to the microcircuits."},
-   {"t":"Storage Sense is used","d":"Windows feature: automatically cleans temporary files, trays and uploads on a schedule."},
-   {"t":"TRIM / optimallashtirish","d":"For SSDs: notify the disk about empty blocks. for HDDs, defragmentation. Windows does this on schedule."},
-   {"t":"3-2-1 qoidasi","d":"3 copies of the data, on 2 different carriers, one of which is elsewhere (for example, in the cloud)."},
-   {"t":"Termopasta","d":"The thermal conduction layer between the processor and the radiator dries out over time, making it less cool."},
-   {"t":"Service log","d":"A document that records the date, content and executor of preventive and repair work performed on each installation."}
+   {"t":"Preventive maintenance","d":"Work done on a schedule before a failure happens: cleaning, checks, updates, backups."},
+   {"t":"Corrective maintenance","d":"Repair after a failure has occurred. Usually more expensive and with unexpected downtime."},
+   {"t":"ESD (electrostatic discharge)","d":"An instantaneous discharge of static electricity. You may not feel it, but it damages microchips."},
+   {"t":"Storage Sense","d":"A Windows feature: automatically cleans temporary files, the recycle bin and downloads on a schedule."},
+   {"t":"TRIM / optimization","d":"For SSDs: telling the drive about free blocks. For HDDs: defragmentation. Windows does this itself on a schedule."},
+   {"t":"The 3-2-1 rule","d":"3 copies of the data, on 2 different media, 1 of them in another place (e.g. the cloud)."},
+   {"t":"Thermal paste","d":"The heat-conducting layer between the processor and heatsink. It dries out over time and cooling gets worse."},
+   {"t":"Service log","d":"A document recording, for each device, the date, content and performer of maintenance and repair work."}
   ]
   </script></div>
 </section>
@@ -687,10 +687,10 @@ code{color:var(--accent)}
     <tr><td>Laser printer</td><td>The manufacturer’s instructions, a dry cloth, a special toner vacuum cleaner</td><td>Collecting spilled toner with an ordinary vacuum cleaner (fine particles)</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"It's helpful to defragment the SSD weekly with a third-party program.","a":false,"e":"For SSDs, defragmentation makes unnecessary and redundant writes. Windows sends TRIM to the SSD on schedule by itself."},
-   {"s":"You can't spray the cleaning fluid directly on a monitor screen.","a":true,"e":"The fluid can seep into the frame."},
-   {"s":"If you have a backup, there's no need to try restoring it.","a":false,"e":"A non-renewable reserve is not a reserve."},
-   {"s":"It is recommended to hold the fan when cleaning with compressed air.","a":true,"e":"Otherwise, it could spin too fast and cause damage to the sub."}]
+  [{"s":"It is useful to defragment an SSD weekly with a third-party program.","a":false,"e":"Defragmentation is useless for an SSD and causes extra writes. Windows sends TRIM to the SSD itself on a schedule."},
+   {"s":"You must not spray cleaning liquid directly onto a monitor screen.","a":true,"e":"Liquid may run into the frame. Moisten the cloth first."},
+   {"s":"If a backup exists, there is no need to try restoring it.","a":false,"e":"A backup that cannot be restored is not a backup. Periodic test restores are needed."},
+   {"s":"When cleaning a fan with compressed air, you should hold its blades still.","a":true,"e":"Otherwise it spins far too fast and the bearing may be damaged."}]
   </script></div>
 </section>
 
@@ -784,37 +784,37 @@ code{color:var(--accent)}
   <script>
   (function(){
     var W=document.getElementById('a19-cal'); if(!W) return;
-    var F=[['kun','Har kuni',250],['hafta','Haftalik',52],['oy','Oylik',12],['chorak','3 oyda',4],['yil','Yiliga',1]];
+    var F=[['kun','Every day',250],['hafta','Weekly',52],['oy','Monthly',12],['chorak','3 oyda',4],['yil','Yiliga',1]];
     var T=[
-      ['Properly turn off the computer and projector at end of work, view UPS indicator',5,['kun'],'Everyday: When the projector goes out of cooling mode, UPS alerts appear immediately.','r'],
-      ['Backup of important files (automatically external disk/cloud), check the result',5,['kun','hafta'],'Daily or at least weekly for variable data.','r'],
-      ['Coverage of screens and keyboards with microfiber and alcohol wipes',2,['hafta','oy'],'In a classroom where most people use weekly (also hygiene).','p'],
-      ['Checking the status of Windows Update and antivirus',2,['hafta'],'Installation is automatic, but you should check for errors and stalled updates once a week.','p'],
-      ['Test sheet / clay test on a spray printer',5,['hafta','oy'],'The ink can dry on a spray-on printer that hasn\'t been used for a long time It is helpful to print regularly.','r'],
-      ['Clean up disk (cleanmgr / View the result of memory check)',5,['oy'],'Oyiga bir marta yetarli; Xotira nazorati qolganini avtomatik qiladi.','p'],
-      ['SMART status and reliability monitor preview',3,['oy','chorak'],'Monthly, or at least quarterly to detect disc failure early.','p'],
-      ['Cleaning the projector air filter and recording source hours',15,['oy','chorak'],'Changli muhitda va ko‘p ishlatilganda tez-tez; aniq davr — qo‘llanma bo‘yicha.','r'],
-      ['Inspection of cables, wires and extension cords',20,['oy','chorak'],'A damaged cable is a fire hazard, monthly or quarterly.','r'],
-      ['Organize the list of programs in startup and installed',5,['oy','chorak'],'The classrooms have a collection of programs that the students have "installed" on their computers.','p'],
-      ['Test restore from backup',30,['chorak','yil'],'Prove that at least once a year, preferably quarterly backup really works.','r'],
-      ['Dust cleaning inside the system block (heated air)',20,['chorak','yil'],'In a dusty room, it\'s three to six months; in a clean room, it\'s one year.','p'],
-      ['Testing the UPS battery (self-checking)',10,['chorak','yil'],'Batareya «sezdirmasdan» eskiradi; qo‘llanma bo‘yicha davriy test.','r'],
-      ['Battery report for notebooks (powercfg /batteryreport)',3,['chorak','yil'],'Wear is a slow process that takes quarter to half a year.','n'],
-      ['Inventarizatsiya va texnik pasportni yangilash; termopastani tekshirish/almashtirish rejasi',240,['yil'],'Annual audit: list of installations, their status, purchase/repair plan for the next year.','r']
+      ['Shut down the computer and projector properly after work, check the UPS indicator',5,['kun'],'Daily: the projector finishing its cool-down, UPS warnings — visible at once.','r'],
+      ['Back up important files (automatically — external disk/cloud) and check the result',5,['kun','hafta'],'Daily, or at least weekly, for changing data.','r'],
+      ['Wipe screens and keyboards with microfiber and alcohol wipes',2,['hafta','oy'],'In a classroom used by many people — weekly (hygiene too).','p'],
+      ['Check Windows Update and antivirus status',2,['hafta'],'Installation is automatic, but errors and stuck updates should be checked once a week.','p'],
+      ['Test page / nozzle check on an inkjet printer',5,['hafta','oy'],'Ink can dry in an inkjet printer left unused — regular printing helps.','r'],
+      ['Disk cleanup (cleanmgr / review Storage Sense results)',5,['oy'],'Once a month is enough; Storage Sense does the rest automatically.','p'],
+      ['Review SMART status and Reliability Monitor',3,['oy','chorak'],'Monthly or at least quarterly, to catch disk failure early.','p'],
+      ['Clean the projector air filter and note light source hours',15,['oy','chorak'],'Often in dusty places and with heavy use; the exact interval is in the manual.','r'],
+      ['Inspect cables, plugs and extension cords',20,['oy','chorak'],'A damaged cable is a fire hazard. Monthly or quarterly.','r'],
+      ['Tidy up the lists of startup and installed programs',5,['oy','chorak'],'Programs “added” by students pile up on classroom computers.','p'],
+      ['Try restoring from backup (test restore)',30,['chorak','yil'],'At least yearly, better quarterly — to prove the backup really works.','r'],
+      ['Clean dust from inside the system unit (compressed air)',20,['chorak','yil'],'Every 3–6 months in a dusty room, yearly in a clean one.','p'],
+      ['Test the UPS battery (self-test)',10,['chorak','yil'],'A battery ages “unnoticed”; test periodically as the manual says.','r'],
+      ['Battery report for laptops (powercfg /batteryreport)',3,['chorak','yil'],'Wear is slow — once a quarter or half-year is enough.','n'],
+      ['Update the inventory and data sheet; plan checking/replacing thermal paste',240,['yil'],'Annual audit: the device list, their condition, next year’s purchase/repair plan.','r']
     ];
     var ch={};
     function render(){
-      var h=''; T.forEach(function(t,i){ h+='<div class="a19-row" data-i="'+i+'"><div class="a19-t">'+(i+1)+'. '+t[0]+'<small>~'+t[1]+' daqiqa '+({p:'(har bir kompyuter uchun)',r:'(butun sinf yoki bitta qurilma uchun)',n:'(har bir noutbuk uchun)'}[t[4]])+'</small></div><div class="a19-seg">'+F.map(function(f){return '<button type="button" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div><div class="a19-e"></div></div>'; });
+      var h=''; T.forEach(function(t,i){ h+='<div class="a19-row" data-i="'+i+'"><div class="a19-t">'+(i+1)+'. '+t[0]+'<small>~'+t[1]+' daqiqa '+({p:'(for each computer)',r:'(for the whole class or one device)',n:'(for each laptop)'}[t[4]])+'</small></div><div class="a19-seg">'+F.map(function(f){return '<button type="button" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div><div class="a19-e"></div></div>'; });
       document.getElementById('a19-list').innerHTML=h;
     }
     W.addEventListener('click',function(e){ var b=e.target.closest('.a19-seg button'); if(!b) return; var r=b.closest('.a19-row'); ch[r.dataset.i]=b.dataset.f;
       r.querySelectorAll('.a19-seg button').forEach(function(x){x.classList.toggle('on',x===b);}); });
     document.getElementById('a19-chk').addEventListener('click',function(){
       var ok=0; W.querySelectorAll('.a19-row').forEach(function(r){ var t=T[+r.dataset.i], v=ch[r.dataset.i], e=r.querySelector('.a19-e');
-        if(!v){ r.className='a19-row x'; e.innerHTML=':ik-savol: Tanlanmagan.'; return; }
+        if(!v){ r.className='a19-row x'; e.innerHTML=':ik-savol: Not selected.'; return; }
         if(t[2].indexOf(v)>=0){ ok++; r.className='a19-row r'; e.innerHTML=':ik-ok: '+t[3]; }
-        else { r.className='a19-row x'; e.innerHTML=':ik-yoq: Mos emas. '+t[3]; } });
-      var s=document.getElementById('a19-res'); s.innerHTML=(ok>=13?':ik-kubok: ':'')+'To‘g‘ri: '+ok+' / '+T.length+(ok>=13?' — reja tayyor!':' — 13+ kerak.'); s.style.color=ok>=13?'var(--ok)':'var(--warn)';
+        else { r.className='a19-row x'; e.innerHTML=':ik-yoq: Not suitable. '+t[3]; } });
+      var s=document.getElementById('a19-res'); s.innerHTML=(ok>=13?':ik-kubok: ':'')+'Correct: '+ok+' / '+T.length+(ok>=13?' — the plan is ready!':' — 13+ are needed.'); s.style.color=ok>=13?'var(--ok)':'var(--warn)';
     });
     document.getElementById('a19-mk').addEventListener('click',function(){
       var o=document.getElementById('a19-out'), n=15, rows='', tot=0, miss=0;
@@ -824,8 +824,8 @@ code{color:var(--accent)}
           var min=t[1]*per*f[2]; tot+=min;
           rows+='<tr><td>'+(k===0?'<b>'+f[1]+'</b>':'')+'</td><td>'+t[0]+'</td><td>'+per+'</td><td>'+Math.round(min/60*10)/10+'</td></tr>'; }); });
       T.forEach(function(t,i){ if(!ch[i]) miss++; });
-      if(!rows){ o.innerHTML='<p>First, select the periodicity.</p>'; return; }
-      o.innerHTML='<div class="table-wrap" style="margin-top:10px"><div class="cap">Profilaktika kalendari (taxminiy: 15 kompyuter, 1 proyektor, 1 printer, 1 UPS, 5 noutbuk; 250 ish kuni)</div><table><thead><tr><th>Davriylik</th><th>Ish</th><th>Obyektlar soni</th><th>Yiliga, soat</th></tr></thead><tbody>'+rows+'</tbody></table></div><p><b>Jami: ~'+Math.round(tot/60)+' soat/yil</b> (≈ '+Math.round(tot/60/12*10)/10+' soat/oy).'+(miss?' <i>'+miss+' It is not included in the work plan.</i>':'')+' Use this number in your report as the time spent on prophylaxis and compare it to the cost of one major breakdown (repair + school suspension).</p>';
+      if(!rows){ o.innerHTML='<p>Choose the intervals first.</p>'; return; }
+      o.innerHTML='<div class="table-wrap" style="margin-top:10px"><div class="cap">Maintenance calendar (approximate: 15 computers, 1 projector, 1 printer, 1 UPS, 5 laptops; 250 working days)</div><table><thead><tr><th>Interval</th><th>Task</th><th>Number of items</th><th>Hours per year</th></tr></thead><tbody>'+rows+'</tbody></table></div><p><b>Jami: ~'+Math.round(tot/60)+' soat/yil</b> (≈ '+Math.round(tot/60/12*10)/10+' soat/oy).'+(miss?' <i>'+miss+' tasks are not in the plan.</i>':'')+' Use this figure in your report as “working time spent on maintenance” and compare it with the cost of one serious failure (repair + cancelled classes).</p>';
     });
     document.getElementById('a19-clr').addEventListener('click',function(){ ch={}; render(); document.getElementById('a19-res').innerHTML=''; document.getElementById('a19-out').innerHTML=''; });
     render();
@@ -834,10 +834,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Softener and plate","task":"<p>The student wants to clean the inside of a system block with a household vacuum brush, touching the plates.</p>","predict":{"q":"Asosiy xavf?","o":["There is no risk","Static grade and fine detail trimming/breaking","Faqat shovqin","Windows will shut down"],"a":1},"result":"The risk of static charge and mechanical injury.","why":"Plastmassa cho‘tka va havo oqimi statik zaryad hosil qiladi; kuchli so‘rish jumperlar va mayda qismlarni uzib olishi mumkin.","more":"Siqilgan havo + antistatik bilaguzuk; changyutgichni faqat tashqi panjara va filtrlar uchun, platalarga tegizmasdan."},
-   {"t":"Disk Cleanup and Uploads","task":"<p>All the characters, including <b>Downloads of the file</b> is also defined.</p>","predict":{"q":"Nima bo‘ladi?","o":["Delete only temporary files","Delete personal files in the Downloads folder","Nothing will be deleted","Windows is being reinstalled"],"a":1},"result":"The downloads folder is cleared.","why":"This category is actual user files (installers, PDFs, images)","more":"Yuklanmalarni avval ko‘rib chiqing; kerakli fayllarni Hujjatlarga ko‘chiring."},
-   {"t":"Backed up, no recovery","task":"<p>The department was backing up to an external drive every day for two years, until one day the main disk failed.</p>","predict":{"q":"Where's the biggest risk?","o":["There is no risk","The backup has never been tested it may be corrupted or incomplete","External disk is too large","Internet sekin"],"a":1},"result":"It turns out that in the last 5 months, the backup was stopped by mistake and no one saw a warning.","why":"Failure to regularly check the backup and recovery process is the most common error.","more":"Haftalik: zaxira hisobotini ko‘rish; chorakda: sinov tiklash."},
-   {"t":"SSD and defragmentation","task":"<p><code>dfrgui</code> in window C: disk type Hard drive, state OK (last run: 5 days ago) .</p>","predict":{"q":"What more do you need to do?","o":["Daily defragmentation with third-party software","None Windows is running TRIM as scheduled","Diskni formatlash","Replace SSD with HDD"],"a":1},"result":"Hammasi joyida.","why":"Windows will automatically optimize the SSD (TRIM), not defragment it.","more":"Just check that the table is turned on and the status is OK."}]
+  [{"t":"Vacuum cleaner and circuit board","task":"<p>A student wants to clean inside the system unit with a household vacuum cleaner brush, touching the boards.</p>","predict":{"q":"Asosiy xavf?","o":["There is no risk","Static discharge and sucking in or breaking small parts","Only noise","Windows shuts down"],"a":1},"result":"Risk of static charge and mechanical damage.","why":"A plastic brush and air flow build up static; strong suction can pull off jumpers and small parts.","more":"Compressed air + an antistatic wrist strap; use the vacuum only for outer grilles and filters, without touching boards."},
+   {"t":"Disk Cleanup and “Downloads”","task":"<p>In Disk Cleanup all boxes were ticked, including <b>Downloads</b>.</p>","predict":{"q":"What happens?","o":["Only temporary files are deleted","Personal files in the Downloads folder are deleted too","Nothing is deleted","Windows is reinstalled"],"a":1},"result":"The Downloads folder is emptied.","why":"This category holds real user files (installers, PDFs, images).","more":"Look through Downloads first; move needed files to Documents."},
+   {"t":"There is a backup but no restore","task":"<p>A department backed up to an external disk every day for 2 years. One day the main disk failed.</p>","predict":{"q":"Where is the biggest risk?","o":["There is no risk","The backup was never tested — it may be damaged or incomplete","The external disk is too big","The internet is slow"],"a":1},"result":"It turned out that for the last 5 months the backup had stopped with an error, and nobody saw the warning.","why":"Not regularly checking the backup process and restores is the most common mistake.","more":"Weekly: check the backup report; quarterly: a test restore."},
+   {"t":"SSD and defragmentation","task":"In the <p><code>dfrgui</code> window, drive C: shows type “Solid state drive” and status “OK (last run: 5 days ago)”.</p>","predict":{"q":"What else needs to be done?","o":["Defragment daily with a third-party program","Nothing — Windows is already running TRIM on a schedule","Formatting a disk","Replace the SSD with an HDD"],"a":1},"result":"Everything is in order.","why":"Windows “optimizes” an SSD automatically (TRIM) and does not defragment it.","more":"It is enough to check that the schedule is on and the status is “OK”."}]
   </script></div>
 </section>
 
@@ -850,26 +850,26 @@ code{color:var(--accent)}
 
   <h3>Task 2. The order of physical cleaning</h3>
   <div class="w-order" data-title="Put the steps in order" data-desc="Cleaning the system unit from inside."><script type="application/json">
-  ["Save open files and delete them through Windows","Pulling the plug from the socket and holding down the power button","Connecting the antistatic belt to the metal of the housing","Opening the side cover and inspecting dust sources","Purification of ventilators with compressed air while holding","Remove and clean dust filters","Close the lid and check for ignition and ventilation","Write the task to a service log"]
+  ["Save open files and shut down through Windows","Unplug from the socket and hold the power button","Clip an antistatic wrist strap to the case metal","Open the side panel and look for sources of dust","Clean with compressed air while holding the fans still","Remove, clean and refit the dust filters","Close the cover, power on and check that the fans work","Record the work in the maintenance log"]
   </script></div>
 
   <h3>Task 3. A tool and its purpose</h3>
   <div class="w-match" data-title="Match them"><script type="application/json">
-  [["cleanmgr","Clean up temporary and update files"],
-   ["Xotira nazorati","Scheduled cleaning automation"],
-   ["dfrgui","TRIM for SSD, defragmentation chart for HDD"],
-   ["Launching applications","Delete applications that slow down downloading"],
-   ["Fayllar tarixi","Automatically back up personal files to an external disk"],
-   ["Antistatik bilaguzuk","Protection against electrostatic discharge"],
-   ["Mikrofibra mato","Clean the screen from scratch"]]
+  [["cleanmgr","Cleaning temporary and update files"],
+   ["Memory check","Automating cleanup on a schedule"],
+   ["dfrgui","TRIM schedule for SSDs, defragmentation for HDDs"],
+   ["Startup apps","Disabling programs that slow down boot"],
+   ["File History","Automatic backup of personal files to an external disk"],
+   ["Antistatic wrist strap","Protection against electrostatic discharge"],
+   ["Mikrofibra mato","Cleaning a screen without scratching it"]]
   </script></div>
 
   <h3>Task 4. The right decision</h3>
   <div class="w-quiz" data-title="Situational questions"><script type="application/json">
-  [{"q":"The first movement is a notebook.","o":["Immediately turn off, disconnect power, reverse for fluid leakage","Drying with a feather, continuing to work","Override and leave on","Wash the keyboard with cold water"],"a":0,"e":"The fluid in the flowing plate leads to a short circuit, first disconnecting power, then drying and servicing."},
-   {"q":"The projector is showing a \"clear the filter\" message, and it's blurry.","o":["After the projector cools down, clean the filter according to the manual and reset the counter","Ignore the message","Remove filter from current projector","Delete the filter completely"],"a":0,"e":"A broken filter causes overheating and a rapid depletion of the source resource."},
-   {"q":"Sinf kompyuterlari 4 daqiqada yuklanmoqda; ishga tushirishda 17 ta dastur. Eng tez va xavfsiz chora?","o":["Disable unnecessary high-impact programs from running","Delete all services","Reinstall Windows every week","Antivirusni o‘chirish"],"a":0,"e":"Regulating the start up significantly speeds up and saves loading."},
-   {"q":"The laser printer has spilled toner. How do you clean it?","o":["With a special dust extractor for dry cloth or toner","Ordinary house with a dust collector","Wash with hot water","Blow compressed air across the room"],"a":0,"e":"Toner particles are so tiny that they pass through a simple vacuum cleaner filter and escape into the air."}]
+  [{"q":"Tea was spilled on a (laptop) keyboard. The first step?","o":["Shut down at once, unplug, turn it upside down so the liquid drains out","Dry with a hairdryer and keep working","Wipe the top and leave it switched on","Wash the keyboard with cold water"],"a":0,"e":"Liquid on a live board causes a short circuit. Cut the power first, then dry and take it to service."},
+   {"q":"The projector shows “clean the filter” and the picture has dimmed. What do you do?","o":["After the projector cools, clean the filter as the manual says and reset the counter","Ignore the message","Pull the filter out of a running projector","Remove the filter altogether"],"a":0,"e":"A clogged filter leads to overheating and quickly uses up the light source life."},
+   {"q":"Classroom computers take 4 minutes to boot; 17 programs run at startup. The quickest and safest step?","o":["Disable unneeded high-impact programs at startup","Disable all services","Reinstall Windows every week","Turn off the antivirus"],"a":0,"e":"Tidying up startup noticeably speeds up boot and is safe."},
+   {"q":"Toner spilled from a laser printer. How do you clean it up?","o":["With a dry cloth or a special toner vacuum","With an ordinary household vacuum cleaner","By washing it off with hot water","By blowing it around the room with compressed air"],"a":0,"e":"Toner particles are very fine: they pass through an ordinary vacuum filter into the air."}]
   </script></div>
 
   <h3>Task 5. “Before and after” measurement</h3>
@@ -890,7 +890,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Procedure and report" data-sub="Report">
   <h2>Procedure and report format</h2>
   <div class="w-order" data-title="Lab work sequence" data-desc="Put the stages of the work in the correct order."><script type="application/json">
-  ["Measure and record the status of devices","Verify recovery point and backup","Software prevention: cleaning, optimization, commissioning and upgrades","Physical prevention: cleaning with safety measures","Measure and compare the status of Next","Compilation of the preventive calendar","Writing in the service journal and preparation of reports"]
+  ["Measure and record the “before” state of the devices","Check the restore point and backup","Software maintenance: cleanup, optimization, startup, updates","Physical maintenance: cleaning with safety precautions","Measure and compare the “after” state","Draw up a maintenance calendar","Record in the maintenance log and prepare a report"]
   </script></div>
   <p><b>Report</b> file: <code>Lab19_Familiya_Guruh.pdf</code>. Contents:</p>
   <ul class="checklist">
@@ -922,7 +922,7 @@ code{color:var(--accent)}
     <h3>Boss level: planning a one-day “tech day”</h3>
     <p>The department has given you 4 hours on Saturday: 15 computers, 1 projector, 1 printer, 1 UPS. Order the work so that it is done <b>safely</b>, <b>without losing data</b> and <b>saving time</b> (for example, long automatic processes run in parallel with other jobs). <span class="xp">+50 XP</span></p>
     <div class="w-order" data-title="The tech day sequence"><script type="application/json">
-    ["Check backup status on all computers and create a restore point","Run Windows Update and antivirus checks on all computers (running in the background)","At the same time, physical maintenance of the projector and printer: filter, ceramic inspection, cleaning","After updates are complete, shut down the computers and dust off system blocks","Starting computers, cleaning disks and organizing startup applications","UPS testing and cable inspection","Test each device and complete the service log"]
+    ["Check backups and create a restore point on all computers","Start Windows Update and an antivirus scan on all computers (runs in the background)","Meanwhile, physically service the projector and printer: filter, nozzle check, cleaning","After updates finish, shut the computers down and clean dust from the system units","Power on the computers, clean up disks and tidy the startup apps","Run the UPS test and inspect the cables","Test each device and fill in the maintenance log"]
     </script></div>
   </div>
 </section>
@@ -930,11 +930,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the main purpose of preventive services?","o":["Preventing failure before it happens","Repair only damaged device","Replace the device faster","Cancel the warranty"],"a":0,"e":"Scheduled work reduces the likelihood of unexpected downtime and expensive repairs."},
-   {"q":"Which button to press during Disk Cleanup so that system files are also cleaned?","o":["Clean up system files","Ko‘proq parametrlar","Formatlash","Optimallashtirish"],"a":0,"e":"This button also lists system files such as Windows Update remnants."},
-   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["A copy is stored elsewhere (such as in the cloud)","Bitta fayl","Once a day","Bitta parol"],"a":0,"e":"In case of fire or theft."},
-   {"q":"How do you protect yourself from ESDs when cleaning inside the system block?","o":["Regularly touching the metal of an antistatic belt or body","Work without rubber gloves","Carpet work","Leave the computer on"],"a":0,"e":"Equalizing body and hull potential reduces the risk of discharge."},
-   {"q":"What does Windows do automatically for the SSD?","o":["TRIM (optimallashtirish)","Defragmentatsiya","Formatlash","Low-level formatting"],"a":0,"e":"dfrgui will optimize the SSD that is, send TRIM."}]
+  [{"q":"The main goal of preventive maintenance?","o":["To prevent a failure before it happens","To repair only broken devices","To replace devices sooner","To void the warranty"],"a":0,"e":"Planned work lowers the chance of unexpected downtime and costly repairs."},
+   {"q":"Which button in Disk Cleanup also cleans system files?","o":["Clean up system files","More Options","Formatting","Optimallashtirish"],"a":0,"e":"This button adds system files such as Windows Update leftovers to the list."},
+   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["One copy is kept in another place (e.g. the cloud)","A single file","Once a day","Bitta parol"],"a":0,"e":"So the data survives even a fire or theft."},
+   {"q":"How do you protect against ESD when cleaning inside a system unit?","o":["An antistatic wrist strap or regularly touching the case metal","Working without rubber gloves","Working on a carpet","Leaving the computer switched on"],"a":0,"e":"Equalizing the potential of body and case lowers the risk of discharge."},
+   {"q":"What does Windows do automatically for an SSD?","o":["TRIM (optimization)","Defragmentatsiya","Formatting","Low-level formatting"],"a":0,"e":"dfrgui “optimizes” an SSD — that is, sends TRIM."}]
   </script></div>
 </section>
 
@@ -956,7 +956,7 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Selecting a set of equipment for a modern office and its technical and economic justification”</b> (8 hours). The part related to this lab work: <b>the operating and maintenance costs of the set</b>. Draw up a list of equipment for the office in your variant, and for each item work out a maintenance calendar, consumables and yearly working time; compare “maintenance cost” with “expected repair and downtime cost”. Take prices from current official sources (shop, manufacturer) with the date.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Small accounting (3 computers, MFP, UPS, and router).","Notary office (4 computers, scanner of documents, laser printer and safe server).","The school computer class (16 computers, projector, interactive board).","Language learning center (6 laptops, 2 projectors and an audio system).","Design studio (3 workstations, large format printer and graphic tablets)","Registration of the polyclinic (with 5 computers, thermoprinter and a shtrix-code scanner).","The customer room of the bank branch (displays, queue terminal, check printers).","Decanate of the University (8 computers, 2 MFPs, a set of videoconferencing).","A small IT company (with 10 laptops, server cabinet and Wi-Fi system).","Library reading room (12 computers, scanners and copying machines).","The reception of the hotel (3 computers, card writer, printer, camera monitor).","Home office freelancer (including laptop, monitor, MFP, external drive, UPS)."]
+  ["A small accounting office (3 computers, MFP, UPS, router).","Notary office (4 computers, document scanner, laser printer, safe server).","School computer lab (16 computers, projector, interactive whiteboard).","Language training center (6 laptops, 2 projectors, audio system).","Design studio (3 workstations, large-format printer, graphics tablets).","Polyclinic reception (5 computers, thermal printer, barcode scanner).","Bank branch customer hall (displays, queue terminal, receipt printers).","University dean’s office (8 computers, 2 MFPs, videoconference kit).","Small IT company (10 laptops, server cabinet, Wi‑Fi system).","Library reading room (12 computers, scanner, photocopier).","Hotel reception (3 computers, card writer, printer, camera monitor).","Home office of a freelancer (laptop, monitor, MFP, external disk, UPS)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1188,7 +1188,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1299,7 +1299,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

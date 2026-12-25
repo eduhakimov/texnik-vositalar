@@ -651,13 +651,13 @@ code{color:var(--accent)}
   [
    {"t":"Technical parameter (specification / характеристика)","d":"A measurable property of a device: a number + a unit. For example, “16 GB” (RAM size), “144 Hz” (screen refresh rate)."},
    {"t":"Technical datasheet (datasheet, spec sheet)","d":"The list of parameters supplied by the manufacturer: in the box, in the manual, on the official website. A store listing is its shortened, sometimes wrongly copied version."},
-   {"t":"Clock speed (GHz)","d":"Protsessor bir soniyada bajaradigan takt (sikl) soni. 3,2 GHz = 3,2 milliard takt/s. «Base» — kafolatlangan, «Boost / Turbo» — qisqa muddatli maksimal."},
-   {"t":"Core and thread","d":"Yadro — mustaqil hisoblovchi blok. Oqim — yadro bir vaqtda yuritadigan buyruqlar zanjiri. «8C/16T» = 8 yadro, 16 oqim."},
+   {"t":"Clock speed (GHz)","d":"The number of clock cycles the processor performs per second. 3.2 GHz = 3.2 billion cycles/s. “Base” is guaranteed, “Boost / Turbo” is the short-term maximum."},
+   {"t":"Core and thread (core / thread)","d":"A core is an independent computing unit. A thread is a chain of instructions that a core runs at the same time. “8C/16T” = 8 cores, 16 threads."},
    {"t":"Main memory (RAM, GB, MT/s)","d":"Fast memory that holds running programs and data. It is specified by size (GB), type (DDR4, DDR5, LPDDR5) and speed (MT/s)."},
-   {"t":"GB and GiB","d":"Ishlab chiqaruvchi 1 GB = 10⁹ bayt deb hisoblaydi, Windows esa 1 GiB = 2³⁰ bayt bilan sanab, uni «GB» deb yozadi. Shuning uchun 512 GB ≈ 476,8 GiB."},
+   {"t":"GB and GiB","d":"The manufacturer counts 1 GB = 10⁹ bytes, while Windows counts in 1 GiB = 2³⁰ bytes and writes it as “GB”. So 512 GB ≈ 476.8 GiB."},
    {"t":"Screen resolution and PPI","d":"Resolution is the number of horizontal × vertical pixels (1920×1080). PPI is pixels per inch: diagonal in pixels ÷ diagonal (inches)."},
    {"t":"Refresh rate (Hz)","d":"How many times per second the screen updates the picture. 60 Hz is ordinary, 120–165 Hz is for smooth scrolling and games."},
-   {"t":"Battery capacity (mAh and Wh)","d":"mAh — zaryad miqdori, Wh — energiya. Wh = mAh × V ÷ 1000. Noutbuklarda Wh, telefonlarda mAh yoziladi; solishtirish uchun Wh to‘g‘riroq."}
+   {"t":"Battery capacity (mAh and Wh)","d":"mAh is the amount of charge, Wh is energy. Wh = mAh × V ÷ 1000. Laptops are rated in Wh, phones in mAh; Wh is better for comparison."}
   ]
   </script></div>
 </section>
@@ -679,7 +679,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">About the menu language</span><p>The Windows interface on lab computers may be in English or Russian. So we give paths with the English name and, where needed, mention the name in another language in brackets: <b>Settings</b>, <b>System</b>, <b>About</b>, <b>Task Manager</b>, <b>Performance</b>.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"The “Boost” frequency is the frequency the processor always runs at.","a":false,"e":"Boost is the short-term maximum frequency when temperature and power allow. What is guaranteed is the base frequency."},
-   {"s":"On the same diagonal, the higher the resolution, the higher the PPI.","a":true,"e":"PPI = diagonaldagi piksellar ÷ diagonal. Diagonal o‘zgarmasa, piksel ko‘paysa — zichlik oshadi."},
+   {"s":"On the same diagonal, the higher the resolution, the higher the PPI.","a":true,"e":"PPI = pixels along the diagonal ÷ diagonal. With the same diagonal, more pixels means higher density."},
    {"s":"A 5000 mAh phone battery is bigger than a 56 Wh laptop battery.","a":false,"e":"5000 mAh × 3.85 V ≈ 19.3 Wh. The laptop battery is almost 3 times bigger in energy."},
    {"s":"It is normal for the disk size shown by Windows to be smaller than the one in the datasheet.","a":true,"e":"Windows counts in 2³⁰-byte “gigabytes”, and on top of that the recovery partition takes up space."}]
   </script></div>
@@ -770,12 +770,12 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
   (function(){
     var w=document.getElementById('a01-spec'); if(!w) return;
     var D=[
-      {nom:'Noutbuk «Studio 15»',box:'<b>STUDIO 15 · Model SX15-2026</b>\nCPU: 8-Core (4P+4E) / 12 Threads, Base 2.0 GHz, Max Turbo up to 4.4 GHz, 12 MB Cache\nMemory: 16GB (2×8GB) DDR4-3200, 2 slots (both occupied), max 32GB\nStorage: 512GB PCIe NVMe M.2 SSD (1 free M.2 slot)\nDisplay: 15.6" FHD 1920×1080, IPS, 144Hz, 300 nits, 45% NTSC\nGraphics: discrete GPU, 4GB GDDR6\nBattery: 3-cell, 54Wh Li-ion · Adapter 135W\nPorts: 1× USB-C 3.2 Gen2, 2× USB-A 3.2 Gen1, HDMI 2.0, RJ-45, 3.5mm combo\nWeight: 1.9 kg',
-       f:[['Yadrolar soni','8',0,'«8-Core» — yadro.'],['Oqimlar soni','12',0,'“Threads” — threads; in Windows, “logical processors”.'],['Max. frequency, GHz','4.4',0.01,'“Max Turbo” — the maximum (boost) frequency.'],['RAM size, GB','16',0,'2×8 GB — jami 16.'],['Number of free RAM slots','0',0,'“2 slots (both occupied)” — both are taken, no free slot.'],['Screen refresh rate, Hz','144',0,'«144Hz».'],['Screen PPI (whole number)','141',1,'√(1920²+1080²) ≈ 2202,9 piksel ÷ 15,6 ≈ 141.'],['Batareya, Wh','54',0,'«54Wh».']]},
-      {nom:'Smartfon «Nova 7»',box:'<b>NOVA 7 · 8GB + 256GB</b>\nEkran: 6.7" AMOLED, 2400×1080 FHD+, 120Hz, 1300 nit (peak)\nChipset: 8 yadroli, 2.8 GHz gacha, 4 nm\nRAM: 8 GB LPDDR4X + «Virtual RAM» 8 GB\nROM: 256 GB UFS 3.1 (microSD yo‘q)\nKamera: 50 MP (asosiy) + 8 MP (keng burchak) + 2 MP; old 16 MP\nBatareya: 5000 mAh (typ.), 3.85 V, 33 W tez zaryad\nAloqa: 5G, Wi-Fi 6, Bluetooth 5.3, NFC, USB Type-C 2.0\nOg‘irligi: 190 g',
-       f:[['Physical RAM, GB','8',0,'“Virtual RAM” is space taken from the disk, not physical memory. Physical RAM — 8 GB.'],['Internal storage, GB','256',0,'ROM 256 GB.'],['Screen refresh rate, Hz','120',0,'«120Hz».'],['Batareya, mAh','5000',0,'«5000 mAh».'],['Battery energy, Wh (1 decimal place)','19.3',0.06,'5000 × 3,85 ÷ 1000 = 19,25 ≈ 19,3 Wh.'],['Screen PPI (whole number)','393',1,'√(2400²+1080²) ≈ 2631,8 ÷ 6,7 ≈ 393.'],['Main camera, MP','50',0,'The biggest number is the main camera.'],['USB version (number)','2.0',0.01,'«USB Type-C 2.0» — ulagich shakli C, tezligi esa USB 2.0 darajasida.']]},
+      {nom:'“Studio 15” laptop',box:'<b>STUDIO 15 · Model SX15-2026</b>\nCPU: 8-Core (4P+4E) / 12 Threads, Base 2.0 GHz, Max Turbo up to 4.4 GHz, 12 MB Cache\nMemory: 16GB (2×8GB) DDR4-3200, 2 slots (both occupied), max 32GB\nStorage: 512GB PCIe NVMe M.2 SSD (1 free M.2 slot)\nDisplay: 15.6" FHD 1920×1080, IPS, 144Hz, 300 nits, 45% NTSC\nGraphics: discrete GPU, 4GB GDDR6\nBattery: 3-cell, 54Wh Li-ion · Adapter 135W\nPorts: 1× USB-C 3.2 Gen2, 2× USB-A 3.2 Gen1, HDMI 2.0, RJ-45, 3.5mm combo\nWeight: 1.9 kg',
+       f:[['Number of cores','8',0,'“8-Core” means cores.'],['Number of threads','12',0,'“Threads” — threads; in Windows, “logical processors”.'],['Max. frequency, GHz','4.4',0.01,'“Max Turbo” — the maximum (boost) frequency.'],['RAM size, GB','16',0,'2×8 GB — jami 16.'],['Number of free RAM slots','0',0,'“2 slots (both occupied)” — both are taken, no free slot.'],['Screen refresh rate, Hz','144',0,'«144Hz».'],['Screen PPI (whole number)','141',1,'√(1920²+1080²) ≈ 2202.9 pixels ÷ 15.6 ≈ 141.'],['Battery, Wh','54',0,'«54Wh».']]},
+      {nom:'“Nova 7” smartphone',box:'<b>NOVA 7 · 8GB + 256GB</b>\nDisplay: 6.7" AMOLED, 2400×1080 FHD+, 120Hz, 1300 nit (peak)\nChipset: 8-core, up to 2.8 GHz, 4 nm\nRAM: 8 GB LPDDR4X + “Virtual RAM” 8 GB\nROM: 256 GB UFS 3.1 (no microSD)\nCamera: 50 MP (main) + 8 MP (wide-angle) + 2 MP; front 16 MP\nBattery: 5000 mAh (typ.), 3.85 V, 33 W fast charging\nConnectivity: 5G, Wi-Fi 6, Bluetooth 5.3, NFC, USB Type-C 2.0\nWeight: 190 g',
+       f:[['Physical RAM, GB','8',0,'“Virtual RAM” is space taken from the disk, not physical memory. Physical RAM — 8 GB.'],['Internal storage, GB','256',0,'ROM 256 GB.'],['Screen refresh rate, Hz','120',0,'«120Hz».'],['Battery, mAh','5000',0,'«5000 mAh».'],['Battery energy, Wh (1 decimal place)','19.3',0.06,'5000 × 3,85 ÷ 1000 = 19,25 ≈ 19,3 Wh.'],['Screen PPI (whole number)','393',1,'√(2400²+1080²) ≈ 2631,8 ÷ 6,7 ≈ 393.'],['Main camera, MP','50',0,'The biggest number is the main camera.'],['USB version (number)','2.0',0.01,'“USB Type-C 2.0” — the connector shape is C, but the speed is at the USB 2.0 level.']]},
       {nom:'Monitor «View 27Q»',box:'<b>VIEW 27Q · 27″ QHD Gaming Monitor</b>\nPanel: IPS, 16:9, 2560×1440 (QHD)\nRefresh rate: 165Hz (DP), 144Hz (HDMI)\nResponse time: 1ms (GtG)\nBrightness: 350 cd/m² (typ.)\nColor: 99% sRGB, 8-bit (6-bit + FRC)\nPorts: 2× HDMI 2.0, 1× DisplayPort 1.4, 3.5mm audio out\nPower: 40W (typ.), VESA 100×100',
-       f:[['Diagonal, inches','27',0,'27″.'],['Gorizontal piksellar','2560',0,'2560×1440 — the first number is horizontal.'],['Max. Hz over DP','165',0,'165Hz (DP).'],['Max. Hz over HDMI','144',0,'144Hz (HDMI) — choosing the cable matters!'],['Yorqinlik, nit','350',0,'1 cd/m² = 1 nit.'],['Response time, ms','1',0,'«1ms (GtG)».'],['Screen PPI (whole number)','109',1,'√(2560²+1440²) ≈ 2937,2 ÷ 27 ≈ 108,8 ≈ 109.'],['Diagonal, cm (whole number)','69',1,'27 × 2,54 = 68,58 ≈ 69 sm.']]}
+       f:[['Diagonal, inches','27',0,'27″.'],['Horizontal pixels','2560',0,'2560×1440 — the first number is horizontal.'],['Max. Hz over DP','165',0,'165Hz (DP).'],['Max. Hz over HDMI','144',0,'144Hz (HDMI) — choosing the cable matters!'],['Brightness, nits','350',0,'1 cd/m² = 1 nit.'],['Response time, ms','1',0,'«1ms (GtG)».'],['Screen PPI (whole number)','109',1,'√(2560²+1440²) ≈ 2937,2 ÷ 27 ≈ 108,8 ≈ 109.'],['Diagonal, cm (whole number)','69',1,'27 × 2,54 = 68,58 ≈ 69 sm.']]}
     ];
     var cur=0, done=[false,false,false];
     var tabs=w.querySelector('.a01-tabs'), box=w.querySelector('.a01-box'), form=w.querySelector('.a01-f'), msg=w.querySelector('.a01-msg');
@@ -794,8 +794,8 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
     w.querySelector('.a01-chk').addEventListener('click',function(){
       save(); var ins=form.querySelectorAll('input'), ok=0, bad=[];
       D[cur].f.forEach(function(f,k){ var v=num(ins[k].value), good=!isNaN(v)&&Math.abs(v-num(f[1]))<=f[2]+1e-9; ins[k].className=good?'y':'n'; if(good) ok++; else bad.push(f[0]); });
-      if(ok===D[cur].f.length){ done[cur]=true; render(); form.querySelectorAll('input').forEach(function(i){ i.className='y'; }); msg.innerHTML=':ik-ok: Pasport to‘g‘ri to‘ldirildi. '+(done.every(Boolean)?'':'Open the next device.'); }
-      else msg.innerHTML=':ik-xato: '+ok+' / '+D[cur].f.length+'. Qayta qarang: '+bad.join(', ')+'.';
+      if(ok===D[cur].f.length){ done[cur]=true; render(); form.querySelectorAll('input').forEach(function(i){ i.className='y'; }); msg.innerHTML=':ik-ok: The data sheet is filled in correctly. '+(done.every(Boolean)?'':'Open the next device.'); }
+      else msg.innerHTML=':ik-xato: '+ok+' / '+D[cur].f.length+'. Look again: '+bad.join(', ')+'.';
       if(done.every(Boolean)) w.querySelector('.a01-badge').style.display='block';
     });
     w.querySelector('.a01-hint').addEventListener('click',function(){
@@ -860,7 +860,7 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
     function f(x,n){ return x.toFixed(n).replace('.',','); }
     function upd(){
       var gb=parseFloat(g('gb')), gib=gb*1e9/Math.pow(2,30);
-      w.querySelector('[data-o="gb"]').textContent=(gb>=1000?(gb/1000)+' TB':gb+' GB')+' → '+f(gib,1)+' «GB» ('+f(100-gib/gb*100,1)+'% «yo‘qoldi»)';
+      w.querySelector('[data-o="gb"]').textContent=(gb>=1000?(gb/1000)+' TB':gb+' GB')+' → '+f(gib,1)+' «GB» ('+f(100-gib/gb*100,1)+'% “lost”)';
       var mah=parseFloat(g('mah'))||0, v=parseFloat(g('v'));
       w.querySelector('[data-o="wh"]').textContent=mah+' mAh × '+String(v).replace('.',',')+' V = '+f(mah*v/1000,1)+' Wh';
       var r=g('res').split('x'), W=+r[0], H=+r[1], D=parseFloat(g('dd'))||1, d=Math.sqrt(W*W+H*H);
@@ -879,10 +879,10 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"New SSD size","task":"<p>A new SSD with a datasheet size of <b>1 TB</b> was installed in the computer and formatted. <span class=\"menu\">How much will it show in Settings → System → Storage</span>?</p>","predict":{"q":"Taxminan qancha?","o":["1000 GB","≈ 931 GB","≈ 1024 GB","≈ 900 GB"],"a":1},"result":"≈ 931 GB (actually 931.3 GiB)","why":"10¹² bytes ÷ 2³⁰ ≈ 931.3. Windows writes these GiB as “GB”.","more":"Partitions and file-system service data will “eat” another few GB."},
-   {"t":"16 GB, but less is “usable”","task":"<p>On a laptop, in the <span class=\"menu\">About</span> window: “Installed RAM 16.0 GB (15.7 GB usable)”. The graphics are built into the processor (integrated).</p>","predict":{"q":"Where did the 0.3 GB go?","o":["Virus egallagan","Reserved for hardware and integrated graphics","Modul nosoz","Limited by the Windows license"],"a":1},"result":"Reserved for hardware (Hardware reserved)","why":"O‘rnatilgan grafika o‘z xotirasiga ega emas — RAM ning bir qismini oladi; BIOS/UEFI va qurilmalar ham manzil maydonidan joy band qiladi.","more":"In Task Manager → Memory, the exact value is shown on the “Hardware reserved” line."},
-   {"t":"144 Hz screen at 60 Hz","task":"<p>A new 144 Hz laptop. In <span class=\"menu\">Advanced display</span>: “Desktop mode: 1920×1080, 60 Hz”.</p>","predict":{"q":"Most likely cause?","o":["Ekran nosoz","The refresh rate is set to 60 Hz in the settings","Windows doesn’t support 144 Hz","RAM yetmaydi"],"a":1},"result":"The setting stayed at 60 Hz","why":"Many devices start at 60 Hz to save power, or the driver is not installed. You need to choose 144 Hz from the “Choose a refresh rate” list.","more":"We will configure this in practice in lab work 4."},
-   {"t":"Batareya eskirishi","task":"<p>In the battery report: DESIGN CAPACITY 54 000 mWh, FULL CHARGE CAPACITY 45 900 mWh.</p>","predict":{"q":"What percentage of wear?","o":["15%","85%","8,5%","45%"],"a":0,"e":""},"result":"15%","why":"(54 000 − 45 900) ÷ 54 000 × 100 = 15%. Batareya zavod sig‘imining 85% ini saqlab qolgan.","more":"Odatda 20% gacha eskirish — me’yor; 40% dan oshsa, avtonom ishlash sezilarli qisqaradi."}]
+  [{"t":"New SSD size","task":"<p>A new SSD with a datasheet size of <b>1 TB</b> was installed in the computer and formatted. <span class=\"menu\">How much will it show in Settings → System → Storage</span>?</p>","predict":{"q":"About how much?","o":["1000 GB","≈ 931 GB","≈ 1024 GB","≈ 900 GB"],"a":1},"result":"≈ 931 GB (actually 931.3 GiB)","why":"10¹² bytes ÷ 2³⁰ ≈ 931.3. Windows writes these GiB as “GB”.","more":"Partitions and file-system service data will “eat” another few GB."},
+   {"t":"16 GB, but less is “usable”","task":"<p>On a laptop, in the <span class=\"menu\">About</span> window: “Installed RAM 16.0 GB (15.7 GB usable)”. The graphics are built into the processor (integrated).</p>","predict":{"q":"Where did the 0.3 GB go?","o":["Taken over by a virus","Reserved for hardware and integrated graphics","Faulty module","Limited by the Windows license"],"a":1},"result":"Reserved for hardware (Hardware reserved)","why":"Integrated graphics has no memory of its own — it takes part of the RAM; BIOS/UEFI and devices also occupy address space.","more":"In Task Manager → Memory, the exact value is shown on the “Hardware reserved” line."},
+   {"t":"144 Hz screen at 60 Hz","task":"<p>A new 144 Hz laptop. In <span class=\"menu\">Advanced display</span>: “Desktop mode: 1920×1080, 60 Hz”.</p>","predict":{"q":"Most likely cause?","o":["Faulty screen","The refresh rate is set to 60 Hz in the settings","Windows doesn’t support 144 Hz","Not enough RAM"],"a":1},"result":"The setting stayed at 60 Hz","why":"Many devices start at 60 Hz to save power, or the driver is not installed. You need to choose 144 Hz from the “Choose a refresh rate” list.","more":"We will configure this in practice in lab work 4."},
+   {"t":"Battery wear","task":"<p>In the battery report: DESIGN CAPACITY 54 000 mWh, FULL CHARGE CAPACITY 45 900 mWh.</p>","predict":{"q":"What percentage of wear?","o":["15%","85%","8,5%","45%"],"a":0,"e":""},"result":"15%","why":"(54,000 − 45,900) ÷ 54,000 × 100 = 15%. The battery has kept 85% of its factory capacity.","more":"Wear of up to 20% is usually normal; above 40% battery life shortens noticeably."}]
   </script></div>
 
   <h3>Report format</h3>
@@ -904,14 +904,14 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
   <p class="lead-p">7 tasks from easy to hard. Each is checked automatically. The three devices in the unboxing simulator also count — if you have not opened them yet, go back up.</p>
 
   <div class="w-match" data-title="1. Parameter and its unit" data-desc="Match each parameter to its unit of measurement."><script type="application/json">
-  [["Processor clock speed","GHz"],["RAM tezligi","MT/s"],["Ekran yorqinligi","nit (cd/m²)"],["Screen refresh rate","Hz"],["Laptop battery energy","Wh"],["Phone battery charge","mAh"],["Piksel zichligi","PPI"],["Monitor response time","ms"]]
+  [["Processor clock speed","GHz"],["RAM speed","MT/s"],["Screen brightness","nit (cd/m²)"],["Screen refresh rate","Hz"],["Laptop battery energy","Wh"],["Phone battery charge","mAh"],["Pixel density","PPI"],["Monitor response time","ms"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Which parameter, where?" data-desc="Where do you go in Windows 10/11 to find the parameter you need?"><script type="application/json">
-  [{"q":"Where do you see the number of <b>logical processors</b> (threads) of the processor?","o":["Task Manager → Performance → CPU","Settings → System → Display","Control Panel → Sound","Sozlamalar → Shaxsiylashtirish"],"a":0,"e":"In the table at the bottom of the CPU section: Cores and Logical processors."},
+  [{"q":"Where do you see the number of <b>logical processors</b> (threads) of the processor?","o":["Task Manager → Performance → CPU","Settings → System → Display","Control Panel → Sound","Settings → Personalization"],"a":0,"e":"In the table at the bottom of the CPU section: Cores and Logical processors."},
    {"q":"Where can you tell how many slots the RAM modules occupy?","o":["Task Manager → Performance → Memory → “Slots used”","Settings → System → About","Device Manager → Keyboards","File Explorer → This PC"],"a":0,"e":"“Slots used: 2 of 2” — both slots are occupied; to expand you will have to replace a module."},
-   {"q":"Where is the quickest place to see whether a disk is an SSD or an HDD?","o":["Task Manager → Performance → Disk → “Type”","Sozlamalar → Tarmoq","Control Panel → Mouse","The “Recycle Bin” on the desktop"],"a":0,"e":"Type: SSD or HDD. In PowerShell: Get-PhysicalDisk → MediaType."},
-   {"q":"Where are the monitor’s <b>current</b> refresh rate and bit depth?","o":["Settings → System → Display → Advanced display","Settings → Bluetooth & devices → Mouse","msconfig → Yuklash","Task Manager → Processes"],"a":0,"e":"The “Display information” block shows the desktop mode, bit depth and color format."},
+   {"q":"Where is the quickest place to see whether a disk is an SSD or an HDD?","o":["Task Manager → Performance → Disk → “Type”","Settings → Network","Control Panel → Mouse","The “Recycle Bin” on the desktop"],"a":0,"e":"Type: SSD or HDD. In PowerShell: Get-PhysicalDisk → MediaType."},
+   {"q":"Where are the monitor’s <b>current</b> refresh rate and bit depth?","o":["Settings → System → Display → Advanced display","Settings → Bluetooth & devices → Mouse","msconfig → Boot","Task Manager → Processes"],"a":0,"e":"The “Display information” block shows the desktop mode, bit depth and color format."},
    {"q":"How do you find out the factory capacity and the current capacity of a laptop battery?","o":["powercfg /batteryreport in cmd","ipconfig /all","Settings → Time & language","diskmgmt.msc"],"a":0,"e":"The DESIGN CAPACITY and FULL CHARGE CAPACITY lines in the report."}]
   </script></div>
 
@@ -967,9 +967,9 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
   </script></div>
 
   <div class="w-trials" data-title="7. Traps in listings" data-desc="What is wrong or misleading in each ad?"><script type="application/json">
-  [{"t":"«16 GB xotira»","task":"<p>Ad on OLX: “Laptop, 16 GB memory, very fast!”. No other information.</p>","predict":{"q":"What is the main problem?","o":["16 GB — RAM or disk, unknown","16 GB is too much","A laptop has no memory","There is no problem"],"a":0},"result":"There is a unit, but no parameter name","why":"The word “memory” is used for both RAM and permanent storage. A 16 GB disk is very little, 16 GB of RAM is good.","more":"Ask the seller precisely: “How many GB of RAM, how many GB of SSD?”"},
-   {"t":"“Virtual RAM 16 GB”","task":"<p>On a phone listing in capital letters: “RAM 8+8 GB”.</p>","predict":{"q":"How much real physical RAM is there?","o":["16 GB","8 GB","4 GB","Aniqlab bo‘lmaydi"],"a":1},"result":"8 GB","why":"The second “8” is virtual (extended) RAM taken from internal storage. It is much slower than physical RAM.","more":"Bu marketing yozuvi; solishtirishda faqat fizik RAM ni oling."},
-   {"t":"«4K noutbuk»","task":"<p>In the listing: “Laptop for watching 4K video, 15.6″ screen 1920×1080”.</p>","predict":{"q":"Ekran 4K mi?","o":["Ha","No, it is Full HD","Only over HDMI","4K = 1920×1080"],"a":1},"result":"No — 1920×1080 is Full HD","why":"4K UHD is 3840×2160. The laptop may be able to play 4K video, but its screen shows it scaled down.","more":"In advertising, the word “4K” may refer to the video format rather than the screen."}]
+  [{"t":"“16 GB of memory”","task":"<p>Ad on OLX: “Laptop, 16 GB memory, very fast!”. No other information.</p>","predict":{"q":"What is the main problem?","o":["16 GB — RAM or disk, unknown","16 GB is too much","A laptop has no memory","There is no problem"],"a":0},"result":"There is a unit, but no parameter name","why":"The word “memory” is used for both RAM and permanent storage. A 16 GB disk is very little, 16 GB of RAM is good.","more":"Ask the seller precisely: “How many GB of RAM, how many GB of SSD?”"},
+   {"t":"“Virtual RAM 16 GB”","task":"<p>On a phone listing in capital letters: “RAM 8+8 GB”.</p>","predict":{"q":"How much real physical RAM is there?","o":["16 GB","8 GB","4 GB","It cannot be determined"],"a":1},"result":"8 GB","why":"The second “8” is virtual (extended) RAM taken from internal storage. It is much slower than physical RAM.","more":"This is a marketing label; when comparing, count only the physical RAM."},
+   {"t":"“4K laptop”","task":"<p>In the listing: “Laptop for watching 4K video, 15.6″ screen 1920×1080”.</p>","predict":{"q":"Is the screen 4K?","o":["Ha","No, it is Full HD","Only over HDMI","4K = 1920×1080"],"a":1},"result":"No — 1920×1080 is Full HD","why":"4K UHD is 3840×2160. The laptop may be able to play 4K video, but its screen shows it scaled down.","more":"In advertising, the word “4K” may refer to the video format rather than the screen."}]
   </script></div>
 </section>
 
@@ -1017,19 +1017,19 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
         ['“12 cores — ideal for multitasking!”',true,'The datasheet says 6 cores / 12 threads. 12 is the number of threads, not cores.'],
         ['“Boosts up to 4.6 GHz”',false,'Correct: 2.5 GHz is the base, 4.6 GHz is the boost (maximum) frequency.'],
         ['“RAM is easy to upgrade later to 32 GB — the second slot is empty”',true,'According to the datasheet the RAM is soldered and there is one slot — it can be neither replaced nor added to.'],
-        ['“The disk shows about 476 GB in Windows — this is normal”',false,'To‘g‘ri: 512 × 10⁹ ÷ 2³⁰ ≈ 476,8.'],
-        ['«Ekran 4K sifatda!»',true,'2880×1800 — 4K emas (4K UHD = 3840×2160). Lekin bu yuqori zichlikdagi yaxshi ekran: ≈ 243 PPI.'],
-        ['“It can also be charged with a phone charger (USB-C PD 65 W)”',false,'Agar zaryadlagich USB Power Delivery ni qo‘llasa va quvvati yetarli bo‘lsa — mumkin; kamroq quvvatli bo‘lsa, sekinroq zaryadlanadi.'],
+        ['“The disk shows about 476 GB in Windows — this is normal”',false,'Correct: 512 × 10⁹ ÷ 2³⁰ ≈ 476.8.'],
+        ['“The screen is in 4K quality!”',true,'2880×1800 is not 4K (4K UHD = 3840×2160). But it is a good high-density screen: ≈ 243 PPI.'],
+        ['“It can also be charged with a phone charger (USB-C PD 65 W)”',false,'Yes, if the charger supports USB Power Delivery and has enough power; with less power it will charge more slowly.'],
         ['“The battery is 70 Wh — bigger than even an 18,000 mAh power bank!”',false,'18,000 mAh × 3.85 V ≈ 69.3 Wh. Roughly equal — the claim is almost correct, only slightly exaggerated.'],
         ['“OLED 90 Hz — smoother than a 144 Hz gaming monitor”',true,'Smoothness is determined by the refresh rate: 90 Hz &lt; 144 Hz. OLED wins in color and contrast, not in Hz.']
       ];
       var ol=w.querySelector('ol'), sel=[];
-      C.forEach(function(c,i){ var li=document.createElement('li'); li.innerHTML='<span class="a01-n">'+(i+1)+'</span><div>'+c[0]+'<div class="a01-ex">'+(c[1]?'Noto‘g‘ri: ':'To‘g‘ri: ')+c[2]+'</div></div>';
+      C.forEach(function(c,i){ var li=document.createElement('li'); li.innerHTML='<span class="a01-n">'+(i+1)+'</span><div>'+c[0]+'<div class="a01-ex">'+(c[1]?'Incorrect: ':'Correct: ')+c[2]+'</div></div>';
         li.addEventListener('click',function(){ if(w.classList.contains('shown')) return; sel[i]=!sel[i]; li.classList.toggle('sel',!!sel[i]); }); ol.appendChild(li); });
       w.querySelector('.a01-bc').addEventListener('click',function(){
         var lis=ol.querySelectorAll('li'), ok=0; w.classList.add('shown');
         C.forEach(function(c,i){ var s=!!sel[i]; lis[i].classList.add(s===c[1]?'good':'wrong'); if(s===c[1]) ok++; });
-        w.querySelector('.a01-r').innerHTML=(ok===8?':ik-kubok: 8 / 8 — siz sotuvchidan ko‘ra yaxshiroq bilasiz! +50 XP':':ik-ogoh: '+ok+' / 8 to‘g‘ri. Izohlarni o‘qing va qaytadan urinib ko‘ring.');
+        w.querySelector('.a01-r').innerHTML=(ok===8?':ik-kubok: 8 / 8 — you know it better than the salesperson! +50 XP':':ik-ogoh: '+ok+' / 8 correct. Read the explanations and try again.');
       });
       w.querySelector('.a01-br').addEventListener('click',function(){ sel=[]; w.classList.remove('shown'); ol.querySelectorAll('li').forEach(function(li){ li.className=''; }); w.querySelector('.a01-r').textContent=''; });
     })();
@@ -1049,11 +1049,11 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
     <li>PPI = √(W² + H²) ÷ diagonal.</li>
   </ol></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Task Manager shows “Cores: 6, Logical processors: 12”. What does this mean?","o":["6 cores, each running 2 threads","12 yadro","6 ta protsessor","12 GHz chastota"],"a":0,"e":"Each core runs two threads (SMT / Hyper-Threading) — 12 logical processors in total."},
-   {"q":"Which command creates an HTML report about the laptop battery?","o":["powercfg /batteryreport","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"Hisobot joriy papkada battery-report.html nomi bilan saqlanadi."},
-   {"q":"Two power banks: 10 000 mAh (3.7 V) and 37 Wh. Which stores more energy?","o":["Both are equal — 37 Wh","10 000 mAh li","37 Wh li","Solishtirib bo‘lmaydi"],"a":0,"e":"10 000 × 3,7 ÷ 1000 = 37 Wh."},
+  [{"q":"Task Manager shows “Cores: 6, Logical processors: 12”. What does this mean?","o":["6 cores, each running 2 threads","12 cores","6 processors","12 GHz frequency"],"a":0,"e":"Each core runs two threads (SMT / Hyper-Threading) — 12 logical processors in total."},
+   {"q":"Which command creates an HTML report about the laptop battery?","o":["powercfg /batteryreport","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"The report is saved in the current folder as battery-report.html."},
+   {"q":"Two power banks: 10 000 mAh (3.7 V) and 37 Wh. Which stores more energy?","o":["Both are equal — 37 Wh","10 000 mAh li","37 Wh li","Cannot be compared"],"a":0,"e":"10 000 × 3,7 ÷ 1000 = 37 Wh."},
    {"q":"14″ screen, 2880×1800. Roughly what is the PPI?","o":["≈ 243","≈ 206","≈ 128","≈ 320"],"a":0,"e":"√(2880² + 1800²) ≈ 3396,2; 3396,2 ÷ 14 ≈ 242,6."},
-   {"q":"The monitor datasheet says “165Hz (DP), 144Hz (HDMI)”. The computer has only an HDMI output. Which frequency can you expect?","o":["144 Hz gacha","165 Hz","Not above 60 Hz","240 Hz"],"a":0,"e":"HDMI orqali monitor 144 Hz gacha qo‘llaydi; 165 Hz faqat DisplayPort orqali."}]
+   {"q":"The monitor datasheet says “165Hz (DP), 144Hz (HDMI)”. The computer has only an HDMI output. Which frequency can you expect?","o":["Up to 144 Hz","165 Hz","Not above 60 Hz","240 Hz"],"a":0,"e":"Over HDMI the monitor supports up to 144 Hz; 165 Hz only over DisplayPort."}]
   </script></div>
 </section>
 
@@ -1077,7 +1077,7 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Office laptops: a mid-range model from 5 years ago and today — compare by processor (cores/threads, frequency), RAM type, disk type and battery (Wh).",
    "Smartphones: three models in the budget, mid-range and flagship classes — screen (resolution, Hz, PPI), RAM/ROM, battery (mAh and Wh), charging power.",
-   "Monitorlar: 24″ FHD 75 Hz, 27″ QHD 165 Hz va 32″ 4K 60 Hz — PPI, yangilanish, javob vaqti, portlar; kim uchun qaysi biri?",
+   "Monitors: 24″ FHD 75 Hz, 27″ QHD 165 Hz and 32″ 4K 60 Hz — PPI, refresh rate, response time, ports; which one suits whom?",
    "Storage devices: HDD, SATA SSD and NVMe SSD — size, read/write speed, endurance (TBW), size visible in Windows.",
    "RAM generations: DDR3, DDR4, DDR5 — speed (MT/s), voltage, module capacity, compatible platforms.",
    "Tablets: a mid-range tablet from two different ecosystems — screen, memory, battery, stylus and keyboard options.",
@@ -1429,7 +1429,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

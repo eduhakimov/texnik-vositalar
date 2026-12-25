@@ -654,14 +654,14 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте вспомнить значение термина сами, затем нажмите на карточку и проверьте.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Protsessor (CPU)","d":"Центральная микросхема, которая выполняет команды программ и управляет другими устройствами. Характеристики: ядра, потоки, частота, кэш, TDP."},
+   {"t":"Процессор (CPU)","d":"Центральная микросхема, которая выполняет команды программ и управляет другими устройствами. Характеристики: ядра, потоки, частота, кэш, TDP."},
    {"t":"Ядро и поток (core, thread)","d":"Ядро — независимый вычислительный блок внутри процессора. Поток — последовательность команд, которую ядро ведёт одновременно (например, 8 ядер / 16 потоков)."},
    {"t":"Оперативная память (RAM)","d":"Быстрая память, в которой находятся работающие программы и данные, но она зависит от питания: при выключении компьютера очищается."},
    {"t":"Постоянная память (ROM / flash)","d":"Память, которая сохраняется и при отключении питания. Например, flash-микросхема на материнской плате, где хранится микропрограмма UEFI (BIOS)."},
-   {"t":"SSD и HDD","d":"Saqlash qurilmalari. HDD — aylanuvchi magnit disklar va o‘qish kallagi; SSD — harakatlanuvchi qismsiz flash-xotira, ancha tez."},
+   {"t":"SSD и HDD","d":"Устройства хранения. HDD — вращающиеся магнитные диски и считывающая головка; SSD — флеш-память без движущихся частей, гораздо быстрее."},
    {"t":"NVMe","d":"Протокол подключения SSD по шине PCI Express. Работает в несколько раз быстрее, чем SSD с подключением SATA."},
    {"t":"Videoadapter (GPU)","d":"Устройство, которое вычисляет изображение и выводит его на монитор. Бывает интегрированным (внутри процессора) или дискретным (отдельная карта со своей видеопамятью)."},
-   {"t":"Материнская плата (motherboard)","d":"Barcha komponentlar o‘rnatiladigan va o‘zaro bog‘lanadigan asosiy plata: soket, xotira slotlari, PCIe, M.2, portlar, chipset."},
+   {"t":"Материнская плата (motherboard)","d":"Основная плата, на которой устанавливаются и соединяются все компоненты: сокет, слоты памяти, PCIe, M.2, порты, чипсет."},
    {"t":"Шина (bus) и PCIe","d":"Путь, по которому данные передаются между компонентами. PCI Express — скоростная шина, к которой подключаются видеокарта, NVMe SSD и платы расширения."},
    {"t":"Блок питания (PSU)","d":"Преобразует переменный ток из розетки в постоянные напряжения, нужные компонентам. Основные характеристики — мощность (Вт) и КПД."}
   ]
@@ -745,17 +745,17 @@ code{color:var(--accent)}
       ram:{x:385,y:35,w:60,h:150,c:'#0284C7',n:'Оперативная память (RAM)',d:'Здесь находятся работающие программы. Характеристики: объём (ГБ), тип (DDR4/DDR5), частота (MT/s), каналы (2 модуля — двухканальный режим быстрее).'},
       uefi:{x:30,y:40,w:120,h:55,c:'#64748B',n:'Flash-память UEFI (BIOS)',d:'Постоянная память на материнской плате. При включении запускается первой: проверяет устройства (POST), читает настройки и находит загрузчик ОС.'},
       m2:{x:200,y:165,w:150,h:40,c:'#CA8A04',n:'M.2 NVMe SSD',d:'Быстрый диск, подключённый через PCIe: здесь ОС и программы. Данные сохраняются и при отключении питания. Характеристики: объём, скорость чтения/записи (МБ/с), поколение PCIe, ресурс (TBW).'},
-      gpu:{x:30,y:230,w:330,h:50,c:'#EA580C',n:'Videokarta (PCIe x16)',d:'Tasvirni hisoblaydi va monitorga yuboradi; 3D, montaj effektlari va SI hisoblarini tezlashtiradi. Ko‘rsatkichlari: video xotira (GB), unumdorlik, quvvat (Vt), chiqishlar (HDMI, DisplayPort).'},
-      chip:{x:390,y:220,w:110,h:55,c:'#059669',n:'Чипсет',d:'Protsessor va «sekinroq» qurilmalar o‘rtasidagi ko‘prik: USB, SATA portlar, qo‘shimcha M.2, tarmoq, ovoz kontrollerlari shu orqali ishlaydi.'},
+      gpu:{x:30,y:230,w:330,h:50,c:'#EA580C',n:'Видеокарта (PCIe x16)',d:'Рассчитывает изображение и выводит его на монитор; ускоряет 3D, эффекты монтажа и вычисления ИИ. Характеристики: видеопамять (ГБ), производительность, мощность (Вт), выходы (HDMI, DisplayPort).'},
+      chip:{x:390,y:220,w:110,h:55,c:'#059669',n:'Чипсет',d:'Мост между процессором и «более медленными» устройствами: через него работают порты USB и SATA, дополнительные M.2, сетевой и звуковой контроллеры.'},
       io:{x:470,y:40,w:85,h:150,c:'#DB2777',n:'Порты задней панели (I/O)',d:'USB-A/USB-C, HDMI/DisplayPort (для встроенного GPU), Ethernet (RJ-45), аудиоразъёмы, антенны Wi-Fi. Сюда подключается периферия (лекция 3).'},
-      sata:{x:30,y:120,w:150,h:85,c:'#8B5CF6',n:'SATA HDD / SSD',d:'SATA kabel orqali ulangan disklar. HDD — katta hajm, arzon, sekin (aylanuvchi plastinalar); SATA SSD — HDD dan tez, lekin NVMe dan sekinroq. Arxiv va fayllar uchun qulay.'}
+      sata:{x:30,y:120,w:150,h:85,c:'#8B5CF6',n:'SATA HDD / SSD',d:'Диски, подключаемые кабелем SATA. HDD — большой объём, дёшево, медленно (вращающиеся пластины); SATA SSD — быстрее HDD, но медленнее NVMe. Удобны для архивов и файлов.'}
     };
     var B=[
       ['psu','Кнопка питания нажата: блок питания запускается, подаёт напряжение на все компоненты и посылает сигнал «питание в норме».'],
       ['cpu','Процессор «просыпается» и берёт первую команду по адресу в постоянной памяти.'],
       ['uefi','Микропрограмма UEFI (BIOS) выполняет тест POST: есть ли процессор, память, видеокарта, диски и работают ли они.'],
       ['ram','Оперативная память проверяется и подготавливается к работе. Если есть проблема — звуковые сигналы или световые индикаторы.'],
-      ['m2','UEFI yuklash tartibiga ko‘ra diskdan OT yuklovchisini topadi; OT yadrosi diskdan RAM ga o‘qiladi.'],
+      ['m2','По порядку загрузки UEFI на диске находится загрузчик ОС; ядро ОС считывается с диска в ОЗУ.'],
       ['cpu','Процессор выполняет код ОС в RAM: загружаются драйверы, запускаются службы.'],
       ['chip','Через чипсет запускаются устройства USB, сети и звука — клавиатура и мышь начинают работать.'],
       ['gpu','Видеокарта вычисляет изображение рабочего стола и отправляет его на монитор. Компьютер готов!']
@@ -765,7 +765,7 @@ code{color:var(--accent)}
       var p=P[k], gg=document.createElementNS(NS,'g'); gg.setAttribute('class','m02-p'); gg.setAttribute('tabindex','0');
       var r=document.createElementNS(NS,'rect'); r.setAttribute('x',p.x); r.setAttribute('y',p.y); r.setAttribute('width',p.w); r.setAttribute('height',p.h); r.setAttribute('rx',10); r.setAttribute('stroke',p.c); r.setAttribute('fill','rgba(127,127,127,.08)');
       var t=document.createElementNS(NS,'text'); t.setAttribute('x',p.x+p.w/2); t.setAttribute('y',p.y+p.h/2+4); t.setAttribute('text-anchor','middle');
-      t.textContent=p.n.split(' (')[0].replace(' va sovutgich','');
+      t.textContent=p.n.split(' (')[0].replace(' и кулер','');
       gg.appendChild(r); gg.appendChild(t); g.appendChild(gg); el[k]=gg;
       function sel(){ step=-1; show(k,p.d); w.querySelector('.m02-st').textContent=''; }
       gg.addEventListener('click',sel);
@@ -776,7 +776,7 @@ code{color:var(--accent)}
       w.querySelector('.m02-t').textContent=P[k].n; w.querySelector('.m02-d').textContent=d;
     }
     var step=-1, tm=null;
-    function go(i){ step=i; var b=B[i]; show(b[0],(i+1)+'-qadam. '+b[1]); w.querySelector('.m02-st').textContent=(i+1)+' / '+B.length; }
+    function go(i){ step=i; var b=B[i]; show(b[0],(i+1)+'-й шаг. '+b[1]); w.querySelector('.m02-st').textContent=(i+1)+' / '+B.length; }
     w.querySelector('.m02-next').addEventListener('click',function(){ if(tm){clearInterval(tm);tm=null;} go(step+1>=B.length?0:step+1); });
     w.querySelector('.m02-boot').addEventListener('click',function(){
       if(tm){ clearInterval(tm); tm=null; }
@@ -792,7 +792,7 @@ code{color:var(--accent)}
   <div class="w-tf" data-title="Быстрая проверка: тема 2.1"><script type="application/json">
   [{"s":"В архитектуре фон Неймана программа и данные хранятся в одной памяти.","a":true,"e":"Это главный из принципов фон Неймана."},
    {"s":"В современном компьютере контроллер памяти обычно расположен внутри процессора.","a":true,"e":"Поэтому RAM подключается к процессору кратчайшим путём."},
-   {"s":"При включении компьютера первой запускается операционная система.","a":false,"e":"Avval ona platadagi UEFI (BIOS) mikrodasturi ishga tushadi va POST o‘tkazadi; OT keyin yuklanadi."},
+   {"s":"При включении компьютера первой запускается операционная система.","a":false,"e":"Сначала запускается микропрограмма UEFI (BIOS) на материнской плате и выполняет POST; ОС загружается потом."},
    {"s":"Чипсет связывает с процессором контроллеры USB, SATA и другой периферии.","a":true,"e":"Чипсет — мост между процессором и «более медленными» устройствами."}]
   </script></div>
 </section>
@@ -916,7 +916,7 @@ code{color:var(--accent)}
         {n:'6 ядер / 12 потоков, Socket-A, встроенный GPU есть',c:150,s:3,sk:'A',p:65,ig:1},
         {n:'8 ядер / 16 потоков, Socket-B, встроенного GPU нет',c:260,s:4,sk:'B',p:105,ig:0},
         {n:'16 ядер / 32 потока, Socket-B, встроенного GPU нет',c:520,s:5,sk:'B',p:170,ig:0}]},
-      mb:{n:'Ona plata',o:[
+      mb:{n:'Материнская плата',o:[
         {n:'Socket-A, слоты DDR4, micro-ATX',c:80,sk:'A',rt:'DDR4'},
         {n:'Socket-A, слоты DDR5, ATX',c:120,sk:'A',rt:'DDR5'},
         {n:'Socket-B, слоты DDR5, ATX',c:170,sk:'B',rt:'DDR5'}]},
@@ -926,25 +926,25 @@ code{color:var(--accent)}
         {n:'16 ГБ DDR5 (2×8 ГБ)',c:60,s:3,rt:'DDR5'},
         {n:'32 ГБ DDR5 (2×16 ГБ)',c:110,s:4,rt:'DDR5'},
         {n:'64 ГБ DDR5 (2×32 ГБ)',c:210,s:5,rt:'DDR5'}]},
-      st:{n:'Saqlash qurilmasi',o:[
+      st:{n:'Устройство хранения',o:[
         {n:'1 ТБ HDD (7200 об/мин)',c:40,s:1},
         {n:'500 ГБ SATA SSD',c:40,s:2},
         {n:'1 TB NVMe SSD (PCIe 3.0)',c:70,s:3},
         {n:'2 TB NVMe SSD (PCIe 4.0)',c:140,s:4}]},
-      gpu:{n:'Videokarta',o:[
+      gpu:{n:'Видеокарта',o:[
         {n:'Отдельной карты нет (встроенная графика)',c:0,s:1,p:0},
         {n:'Начального уровня, 4 ГБ VRAM',c:140,s:2,p:75},
         {n:'Среднего уровня, 8 ГБ VRAM',c:330,s:3,p:170},
         {n:'Высокого уровня, 12–16 ГБ VRAM',c:650,s:5,p:300}]},
-      psu:{n:'Quvvat bloki',o:[
+      psu:{n:'Блок питания',o:[
         {n:'400 Vt',c:40,v:400},{n:'550 Vt, 80 PLUS',c:60,v:550},{n:'750 Вт, 80 PLUS Gold',c:90,v:750},{n:'1000 Вт, 80 PLUS Gold',c:150,v:1000}]}
     };
     var M=[
       {n:'Учебный/офисный ПК',b:450,k:0,t:'Миссия 1: учебный компьютер для библиотеки. Бюджет ≤ 450 у. е., оценка «Офис» ≥ 3,5, ошибок нет.'},
-      {n:'Montaj PK',b:900,k:1,t:'Миссия 2: компьютер для видеомонтажа студента-мультимедийщика. Бюджет ≤ 900 у. е., оценка «Монтаж» ≥ 3,5, ошибок нет.'},
-      {n:'3D / o‘yin PK',b:1300,k:2,t:'Миссия 3: для 3D-графики и игр. Бюджет ≤ 1300 у. е., оценка «3D / игры» ≥ 3,5, ошибок нет.'}
+      {n:'Монтажный ПК',b:900,k:1,t:'Миссия 2: компьютер для видеомонтажа студента-мультимедийщика. Бюджет ≤ 900 у. е., оценка «Монтаж» ≥ 3,5, ошибок нет.'},
+      {n:'ПК для 3D / игр',b:1300,k:2,t:'Миссия 3: для 3D-графики и игр. Бюджет ≤ 1300 у. е., оценка «3D / игры» ≥ 3,5, ошибок нет.'}
     ];
-    var T=['Ofis / o‘quv','Montaj','3D / o‘yin'];
+    var T=['Офис / учёба','Монтаж','3D / игры'];
     var mi=0, keys=Object.keys(Q), sel={}, g=w.querySelector('.m02-g'), ms=w.querySelector('.m02-mis');
     M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.className='m02-mb'; b.textContent=m.n; b.addEventListener('click',function(){ mi=i; upd(); }); ms.appendChild(b); });
     keys.forEach(function(k){
@@ -955,11 +955,11 @@ code{color:var(--accent)}
     function cur(){ var r={}; keys.forEach(function(k){ r[k]=Q[k].o[+sel[k].value]; }); return r; }
     function ev(){
       var c=cur(), E=[], W=[];
-      if(c.cpu.sk!==c.mb.sk) E.push('Protsessor Soket-'+c.cpu.sk+' — материнская плата: Socket-'+c.mb.sk+'. Protsessor platadagi uyaga o‘rnatilmaydi!');
-      if(c.ram.rt!==c.mb.rt) E.push('Ona plata '+c.mb.rt+', а вы выбрали '+c.ram.rt+'. Модуль не войдёт в слот.');
+      if(c.cpu.sk!==c.mb.sk) E.push('Процессор Socket-'+c.cpu.sk+' — материнская плата: Socket-'+c.mb.sk+'. Процессор не установится в разъём этой платы!');
+      if(c.ram.rt!==c.mb.rt) E.push('Материнская плата '+c.mb.rt+', а вы выбрали '+c.ram.rt+'. Модуль не войдёт в слот.');
       if(!c.cpu.ig && c.gpu.c===0) E.push('У процессора нет встроенной графики, и видеокарта тоже не выбрана — изображения на мониторе не будет.');
       var pw=c.cpu.p+c.gpu.p+80;
-      if(c.psu.v<pw) E.push('Quvvat bloki ('+c.psu.v+' Вт) меньше ориентировочного потребления ('+pw+' Вт) — под нагрузкой компьютер выключится.');
+      if(c.psu.v<pw) E.push('Блок питания ('+c.psu.v+' Вт) меньше ориентировочного потребления ('+pw+' Вт) — под нагрузкой компьютер выключится.');
       else if(c.psu.v<pw*1.3) W.push('Мал запас мощности: '+c.psu.v+' Вт, рекомендуется — не менее '+Math.ceil(pw*1.3/10)*10+' Vt (≈30 % zaxira).');
       if(c.ram.s===1) W.push('8 ГБ и один модуль — мало для современного браузера и монтажа, двухканального режима тоже нет.');
       if(c.st.s===1) W.push('HDD для ОС — загрузка и открытие программ медленные. В качестве системного диска рекомендуется SSD.');
@@ -977,7 +977,7 @@ code{color:var(--accent)}
       var m=M[mi], r=ev();
       w.querySelector('.m02-mt').textContent=m.t;
       w.querySelector('.m02-tot').textContent=r.cost;
-      w.querySelector('.m02-bl').textContent='/ byudjet '+m.b+' b.';
+      w.querySelector('.m02-bl').textContent='/ бюджет '+m.b+' b.';
       var bi=w.querySelector('.m02-bud i'); bi.style.width=Math.min(100,r.cost/m.b*100)+'%'; bi.style.background=r.cost>m.b?'var(--bad)':'var(--ok)';
       w.querySelector('.m02-pw').textContent=r.pw+' Vt';
       w.querySelector('.m02-sc').innerHTML=T.map(function(t,i){ return '<span'+(i===m.k?' style="font-weight:700;color:var(--accent)"':'')+'>'+t+'</span><div class="m02-bar"><i style="width:'+(r.S[i]/5*100)+'%"></i></div><b>'+r.S[i].toFixed(1)+'</b>'; }).join('');
@@ -985,10 +985,10 @@ code{color:var(--accent)}
     }
     w.querySelector('.m02-chk').addEventListener('click',function(){
       var m=M[mi], r=ev(), box=w.querySelector('.m02-msg'), sc=r.S[m.k], res;
-      if(r.E.length) res='<div class="m02-e">:ik-xato: Moslik xatolari bor — avval ularni tuzating.</div>';
-      else if(r.cost>m.b) res='<div class="m02-e">:ik-pul: Byudjetdan '+(r.cost-m.b)+' у. е. Какой компонент лишний для этой задачи?</div>';
-      else if(sc<3.5) res='<div class="m02-w">:ik-pasayish: «'+T[m.k]+'» bahosi '+sc.toFixed(2)+' — ниже 3,5. Усильте самый важный для задачи компонент.</div>';
-      else res='<div class="m02-o">:ik-kubok: Missiya bajarildi! '+r.cost+' b. ga «'+T[m.k]+'» bahosi '+sc.toFixed(2)+'. <span class="xp">+40 XP</span></div>';
+      if(r.E.length) res='<div class="m02-e">:ik-xato: Есть ошибки совместимости — сначала исправьте их.</div>';
+      else if(r.cost>m.b) res='<div class="m02-e">:ik-pul: Превышение бюджета: '+(r.cost-m.b)+' у. е. Какой компонент лишний для этой задачи?</div>';
+      else if(sc<3.5) res='<div class="m02-w">:ik-pasayish: «'+T[m.k]+'» — оценка '+sc.toFixed(2)+' — ниже 3,5. Усильте самый важный для задачи компонент.</div>';
+      else res='<div class="m02-o">:ik-kubok: Миссия выполнена! '+r.cost+' b. ga «'+T[m.k]+'» — оценка '+sc.toFixed(2)+'. <span class="xp">+40 XP</span></div>';
       upd(); box.innerHTML=res+box.innerHTML;
     });
     upd();
@@ -997,9 +997,9 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Чему учит конфигуратор?</span><p>1) <b>Совместимость прежде всего</b>: сокет, тип памяти, видеовыход и питание — при ошибке не заработает даже самый дорогой компонент. 2) <b>Баланс</b>: для монтажа главные — процессор и RAM, для 3D — видеокарта; лишние траты на остальное съедают бюджет. 3) <b>«Самый медленный участник»</b>: система на HDD заставляет ждать даже мощный процессор.</p></div>
 
   <div class="w-trials" data-title="Предскажите, затем проверьте в конфигураторе"><script type="application/json">
-  [{"t":"Процессор без встроенной графики","task":"<p>Выберите 8-ядерный процессор (Socket-B), плату Socket-B, 16 ГБ DDR5 и «Отдельной карты нет».</p>","predict":{"q":"Что скажет конфигуратор?","o":["Hammasi joyida","На мониторе нет изображения","Память несовместима","Byudjet oshdi"],"a":1},"result":"Ошибка: на мониторе нет изображения.","why":"У этого процессора нет встроенного GPU. Для вывода изображения нужна отдельная видеокарта."},
-   {"t":"Модуль DDR4 на плате DDR5","task":"<p>Выберите плату Socket-A, DDR5 и память 16 ГБ DDR4.</p>","predict":{"q":"Natija?","o":["Работает, только медленнее","Модуль не входит в слот — ошибка","DDR4 автоматически становится DDR5","Faqat ogohlantirish"],"a":1},"result":"Moslik xatosi.","why":"Ключи (вырезы) модулей DDR4 и DDR5 расположены в разных местах — они физически несовместимы."},
-   {"t":"Мощный GPU, слабый блок питания","task":"<p>Выберите видеокарту «Высокого уровня» и блок питания 400 Вт.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hammasi yaxshi","Мощности не хватает — ошибка","Только шум вентилятора","Бюджет экономится, и только"],"a":1},"result":"Блок питания меньше потребления.","why":"Protsessor + videokarta + qolgan qismlar iste’moli 400 Vt dan oshadi; yuklamada tizim o‘chib qoladi."}]
+  [{"t":"Процессор без встроенной графики","task":"<p>Выберите 8-ядерный процессор (Socket-B), плату Socket-B, 16 ГБ DDR5 и «Отдельной карты нет».</p>","predict":{"q":"Что скажет конфигуратор?","o":["Всё в порядке","На мониторе нет изображения","Память несовместима","Бюджет превышен"],"a":1},"result":"Ошибка: на мониторе нет изображения.","why":"У этого процессора нет встроенного GPU. Для вывода изображения нужна отдельная видеокарта."},
+   {"t":"Модуль DDR4 на плате DDR5","task":"<p>Выберите плату Socket-A, DDR5 и память 16 ГБ DDR4.</p>","predict":{"q":"Natija?","o":["Работает, только медленнее","Модуль не входит в слот — ошибка","DDR4 автоматически становится DDR5","Только предупреждение"],"a":1},"result":"Ошибка совместимости.","why":"Ключи (вырезы) модулей DDR4 и DDR5 расположены в разных местах — они физически несовместимы."},
+   {"t":"Мощный GPU, слабый блок питания","task":"<p>Выберите видеокарту «Высокого уровня» и блок питания 400 Вт.</p>","predict":{"q":"Что произойдёт?","o":["Всё в порядке","Мощности не хватает — ошибка","Только шум вентилятора","Бюджет экономится, и только"],"a":1},"result":"Блок питания меньше потребления.","why":"Процессор, видеокарта и остальные компоненты потребляют больше 400 Вт; под нагрузкой система отключится."}]
   </script></div>
 </section>
 
@@ -1035,7 +1035,7 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-match" data-title="Ситуация и наиболее подходящий компьютер"><script type="application/json">
-  [["Большие BIM-модели и рендеринг в архитектурном бюро","Ish stansiyasi"],["Студент, который каждый день ходит на лекции и работает в библиотеке","Noutbuk (ultrabuk)"],["Регистратура поликлиники: узкий стол, минимум проводов","Monoblok"],["Класс информатики: 20 недорогих, легко ремонтируемых компьютеров","Обычный настольный ПК"],["Небольшой информационный киоск рядом с кассой магазина","Mini-PC"]]
+  [["Большие BIM-модели и рендеринг в архитектурном бюро","Ish stansiyasi"],["Студент, который каждый день ходит на лекции и работает в библиотеке","Ноутбук (ультрабук)"],["Регистратура поликлиники: узкий стол, минимум проводов","Monoblok"],["Класс информатики: 20 недорогих, легко ремонтируемых компьютеров","Обычный настольный ПК"],["Небольшой информационный киоск рядом с кассой магазина","Mini-PC"]]
   </script></div>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 2.3"><script type="application/json">
@@ -1075,10 +1075,10 @@ code{color:var(--accent)}
     <div><span class="e">:ik-hujjat:</span><b>Бухгалтер</b>4–6 ядер, 16 ГБ, SSD — всё сверх этого пустая трата денег.</div>
   </div>
   <div class="w-match" data-title="Обозначение и компонент"><script type="application/json">
-  [["8C/16T, 4,5 GGs gacha","Protsessor"],["32 GB DDR5-5600 (2×16)","Оперативная память"],["1 TB, PCIe 4.0 x4, 7000 MB/s gacha","NVMe SSD"],["8 ГБ VRAM, HDMI + 3×DisplayPort","Videokarta"],["750 Вт, 80 PLUS Gold","Quvvat bloki"],["ATX, 4 ta DDR5 slot, 2 ta M.2","Ona plata"]]
+  [["8C/16T, до 4,5 ГГц","Protsessor"],["32 GB DDR5-5600 (2×16)","Оперативная память"],["1 ТБ, PCIe 4.0 x4, до 7000 МБ/с","NVMe SSD"],["8 ГБ VRAM, HDMI + 3×DisplayPort","Видеокарта"],["750 Вт, 80 PLUS Gold","Блок питания"],["ATX, 4 слота DDR5, 2 разъёма M.2","Материнская плата"]]
   </script></div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"Оперативная память сохраняет данные и при отключении питания.","a":false,"e":"RAM energiyaga bog‘liq; saqlash uchun SSD/HDD kerak."},
+  [{"s":"Оперативная память сохраняет данные и при отключении питания.","a":false,"e":"ОЗУ зависит от питания; для хранения нужен SSD/HDD."},
    {"s":"NVMe SSD работает через шину PCI Express.","a":true,"e":"Поэтому он значительно быстрее SATA SSD."},
    {"s":"Блок питания выбирают с запасом относительно потребления.","a":true,"e":"Обычно рекомендуется запас 20–40 %."},
    {"s":"TDP — это объём кэша процессора.","a":false,"e":"TDP — показатель тепловыделения/мощности (Вт)."},
@@ -1089,14 +1089,14 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 2"><script type="application/json">
-  [{"q":"Где, согласно принципам фон Неймана, хранится программа?","o":["Вместе с данными, в одной памяти","Только в регистрах процессора","Faqat videokartada","В отдельном механическом устройстве"],"a":0,"e":"Программа и данные хранятся в общей памяти."},
-   {"q":"Какая программа запускается первой при включении компьютера?","o":["Микропрограмма UEFI (BIOS)","Operatsion tizim","Brauzer","Antivirus"],"a":0,"e":"UEFI проводит POST и находит загрузчик ОС."},
+  [{"q":"Где, согласно принципам фон Неймана, хранится программа?","o":["Вместе с данными, в одной памяти","Только в регистрах процессора","Только на видеокарте","В отдельном механическом устройстве"],"a":0,"e":"Программа и данные хранятся в общей памяти."},
+   {"q":"Какая программа запускается первой при включении компьютера?","o":["Микропрограмма UEFI (BIOS)","Операционная система","Браузер","Antivirus"],"a":0,"e":"UEFI проводит POST и находит загрузчик ОС."},
    {"q":"Какая память очищается при отключении питания?","o":["Оперативная память (RAM)","NVMe SSD","HDD","UEFI flash-xotirasi"],"a":0,"e":"RAM — память, зависящая от питания."},
    {"q":"Какой накопитель обычно самый быстрый?","o":["NVMe SSD","SATA SSD","HDD","DVD"],"a":0,"e":"NVMe работает через PCIe и значительно быстрее предела SATA."},
    {"q":"Что означает надпись «8C/16T»?","o":["8 ядер и 16 потоков","8 ГБ и 16 ГБ памяти","8 ГГц и 16 МБ кэша","8 портов USB и 16 SATA"],"a":0,"e":"C — cores (ядра), T — threads (потоки)."},
    {"q":"У процессора нет встроенной графики, и видеокарта не установлена. Результат?","o":["На мониторе нет изображения","Компьютер работает медленно, но изображение есть","Изображение только чёрно-белое","Ничего не изменится"],"a":0,"e":"Нет устройства, которое вычисляет и выводит изображение."},
    {"q":"Процессор 105 Вт, видеокарта 170 Вт, остальные части 80 Вт. Какой БП подходит с запасом около ≈30 %?","o":["550 Vt","300 Vt","400 Vt","250 Vt"],"a":0,"e":"355 Вт × 1,3 ≈ 462 Вт → ближайшее большее значение 550 Вт."},
-   {"q":"Какая микросхема связывает контроллеры USB, SATA и сети с процессором?","o":["Чипсет","Kesh","Soket","TDP"],"a":0,"e":"Чипсет — мост для периферии."},
+   {"q":"Какая микросхема связывает контроллеры USB, SATA и сети с процессором?","o":["Чипсет","Кеш","Soket","TDP"],"a":0,"e":"Чипсет — мост для периферии."},
    {"q":"В каком типе компьютеров память ECC с исправлением ошибок считается обычной?","o":["Рабочая станция и сервер","Monoblok","Ultrabuk","Planshet"],"a":0,"e":"Для надёжности в профессиональных и круглосуточных системах."},
    {"q":"Каков главный недостаток моноблока?","o":["Его трудно модернизировать и ремонтировать","Требует очень много проводов","Нельзя подключить монитор","Работает только как сервер"],"a":0,"e":"Всё находится в корпусе экрана — заменять части сложно."}]
   </script></div>
@@ -1471,7 +1471,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

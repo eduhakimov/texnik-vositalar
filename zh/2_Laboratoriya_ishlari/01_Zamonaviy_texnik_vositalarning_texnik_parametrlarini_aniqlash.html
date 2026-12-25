@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "laboratoriya", "num": 1, "prog": "ztv", "title": "确定现代技术设备的技术参数", "lead": "第一次实验课是<b>“开箱”日</b>。在把设备从盒子里拿出来之前，你要学会阅读它的<b>技术参数表</b>：用Windows 10/11自带工具（设置、任务管理器、<code>powercfg</code>）查出处理器、内存、硬盘、屏幕和电池参数，在浏览器模拟器中“破解”手机和显示器的参数表，并揭穿卖家广告里混淆视听的数字。", "duration": "2 个学时（80 分钟）", "goals": ["解释什么是技术参数和计量单位，以及它们如何影响设备的性能", "按准确路径在 Windows 10/11 中找到处理器、RAM、硬盘、显示屏和电池的参数", "从商店商品页或包装盒里的规格中挑出所需数字，填写设备规格书", "在 GB 与 GiB、mAh 与 Wh、英寸与厘米、像素与 PPI 之间进行换算", "根据电池报告计算损耗程度，评估设备状态", "识别广告中错误或具有误导性的参数"], "plan": ["确定现代技术设备的技术参数"], "file": "01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "laboratoriya", "num": 1, "prog": "ztv", "title": "确定现代技术设备的技术参数", "lead": "第一次实验课是<b>“开箱”日</b>。在把设备从盒子里拿出来之前，你要学会阅读它的<b>技术参数表</b>：用Windows 10/11自带工具（设置、任务管理器、<code>powercfg</code>）查出处理器、内存、硬盘、屏幕和电池参数，在浏览器模拟器中“破解”手机和显示器的参数表，并揭穿卖家广告里混淆视听的数字。", "duration": "2课时（80分钟）", "goals": ["解释什么是技术参数和计量单位，以及它们如何影响设备的性能", "按准确路径在 Windows 10/11 中找到处理器、RAM、硬盘、显示屏和电池的参数", "从商店商品页或包装盒里的规格中挑出所需数字，填写设备规格书", "在 GB 与 GiB、mAh 与 Wh、英寸与厘米、像素与 PPI 之间进行换算", "根据电池报告计算损耗程度，评估设备状态", "识别广告中错误或具有误导性的参数"], "plan": ["确定现代技术设备的技术参数"], "file": "01_Zamonaviy_texnik_vositalarning_texnik_parametrlarini_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -651,13 +651,13 @@ code{color:var(--accent)}
   [
    {"t":"技术参数（specification / характеристика）","d":"设备可测量的特性：数值 + 单位。例如“16 GB”（RAM 容量）、“144 Hz”（屏幕刷新率）。"},
    {"t":"技术规格书（datasheet, spec sheet）","d":"制造商提供的参数清单：在包装盒里、说明书中、官方网站上。商店商品页是它的缩写版，有时还会抄错。"},
-   {"t":"时钟频率（clock speed, GHz）","d":"Protsessor bir soniyada bajaradigan takt (sikl) soni. 3,2 GHz = 3,2 milliard takt/s. «Base» — kafolatlangan, «Boost / Turbo» — qisqa muddatli maksimal."},
-   {"t":"核心和线程（core / thread）","d":"Yadro — mustaqil hisoblovchi blok. Oqim — yadro bir vaqtda yuritadigan buyruqlar zanjiri. «8C/16T» = 8 yadro, 16 oqim."},
+   {"t":"时钟频率（clock speed, GHz）","d":"处理器每秒执行的时钟周期数。3.2 GHz = 每秒32亿个周期。“Base”是保证频率，“Boost / Turbo”是短时最高频率。"},
+   {"t":"核心与线程（core / thread）","d":"核心是独立的运算单元。线程是核心同时执行的指令序列。“8C/16T” = 8核心16线程。"},
    {"t":"内存（RAM, GB, MT/s）","d":"存放正在运行的程序和数据的高速存储器。用容量（GB）、类型（DDR4、DDR5、LPDDR5）和速度（MT/s）来表示。"},
-   {"t":"GB 与 GiB","d":"Ishlab chiqaruvchi 1 GB = 10⁹ bayt deb hisoblaydi, Windows esa 1 GiB = 2³⁰ bayt bilan sanab, uni «GB» deb yozadi. Shuning uchun 512 GB ≈ 476,8 GiB."},
+   {"t":"GB 与 GiB","d":"厂商按1 GB = 10⁹字节计算，而Windows按1 GiB = 2³⁰字节计算，却标为“GB”。所以512 GB ≈ 476.8 GiB。"},
    {"t":"屏幕分辨率与 PPI","d":"分辨率是水平 × 垂直的像素数（1920×1080）。PPI 是每英寸像素数：对角线像素数 ÷ 对角线长度（英寸）。"},
    {"t":"刷新率（refresh rate, Hz）","d":"屏幕每秒刷新画面的次数。60 Hz 是普通水平，120–165 Hz 适合流畅滚动和游戏。"},
-   {"t":"电池容量（mAh 和 Wh）","d":"mAh — zaryad miqdori, Wh — energiya. Wh = mAh × V ÷ 1000. Noutbuklarda Wh, telefonlarda mAh yoziladi; solishtirish uchun Wh to‘g‘riroq."}
+   {"t":"电池容量（mAh 和 Wh）","d":"mAh是电荷量，Wh是能量。Wh = mAh × V ÷ 1000。笔记本标Wh，手机标mAh；比较时用Wh更准确。"}
   ]
   </script></div>
 </section>
@@ -679,7 +679,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">关于菜单语言</span><p>实验室电脑上的 Windows 界面可能是英文或俄文。因此路径一律按界面中的英文名称给出：<b>Settings</b>（设置）、<b>System</b>（系统）、<b>About</b>（关于）、<b>Task Manager</b>（任务管理器）、<b>Performance</b>（性能）。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"“Boost”频率是处理器始终运行的频率。","a":false,"e":"Boost 是在温度和供电允许时的短时最大频率。有保证的是 base（基础）频率。"},
-   {"s":"对角线相同时，分辨率越大，PPI 也越大。","a":true,"e":"PPI = diagonaldagi piksellar ÷ diagonal. Diagonal o‘zgarmasa, piksel ko‘paysa — zichlik oshadi."},
+   {"s":"对角线相同时，分辨率越大，PPI 也越大。","a":true,"e":"PPI = 对角线上的像素数 ÷ 对角线长度。对角线不变时，像素越多，密度越高。"},
    {"s":"5000 mAh 的手机电池比 56 Wh 的笔记本电池大。","a":false,"e":"5000 mAh × 3.85 V ≈ 19.3 Wh。按能量算，笔记本电池几乎大 3 倍。"},
    {"s":"Windows 显示的硬盘容量比规格书里的小，是正常现象。","a":true,"e":"Windows 按 2³⁰ 字节的“千兆字节”计数，再加上恢复分区也要占用空间。"}]
   </script></div>
@@ -770,12 +770,12 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
   (function(){
     var w=document.getElementById('a01-spec'); if(!w) return;
     var D=[
-      {nom:'Noutbuk «Studio 15»',box:'<b>STUDIO 15 · Model SX15-2026</b>\nCPU: 8-Core (4P+4E) / 12 Threads, Base 2.0 GHz, Max Turbo up to 4.4 GHz, 12 MB Cache\nMemory: 16GB (2×8GB) DDR4-3200, 2 slots (both occupied), max 32GB\nStorage: 512GB PCIe NVMe M.2 SSD (1 free M.2 slot)\nDisplay: 15.6" FHD 1920×1080, IPS, 144Hz, 300 nits, 45% NTSC\nGraphics: discrete GPU, 4GB GDDR6\nBattery: 3-cell, 54Wh Li-ion · Adapter 135W\nPorts: 1× USB-C 3.2 Gen2, 2× USB-A 3.2 Gen1, HDMI 2.0, RJ-45, 3.5mm combo\nWeight: 1.9 kg',
-       f:[['Yadrolar soni','8',0,'«8-Core» — yadro.'],['Oqimlar soni','12',0,'“Threads”——线程，在 Windows 中叫“逻辑处理器”。'],['最高频率，GHz','4.4',0.01,'“Max Turbo”——最大（boost）频率。'],['RAM 容量，GB','16',0,'2×8 GB — jami 16.'],['空闲 RAM 插槽数','0',0,'“2 slots (both occupied)”——两个都被占用，没有空闲插槽。'],['屏幕刷新率，Hz','144',0,'«144Hz».'],['屏幕 PPI（取整）','141',1,'√(1920²+1080²) ≈ 2202,9 piksel ÷ 15,6 ≈ 141.'],['Batareya, Wh','54',0,'«54Wh».']]},
-      {nom:'Smartfon «Nova 7»',box:'<b>NOVA 7 · 8GB + 256GB</b>\nEkran: 6.7" AMOLED, 2400×1080 FHD+, 120Hz, 1300 nit (peak)\nChipset: 8 yadroli, 2.8 GHz gacha, 4 nm\nRAM: 8 GB LPDDR4X + «Virtual RAM» 8 GB\nROM: 256 GB UFS 3.1 (microSD yo‘q)\nKamera: 50 MP (asosiy) + 8 MP (keng burchak) + 2 MP; old 16 MP\nBatareya: 5000 mAh (typ.), 3.85 V, 33 W tez zaryad\nAloqa: 5G, Wi-Fi 6, Bluetooth 5.3, NFC, USB Type-C 2.0\nOg‘irligi: 190 g',
-       f:[['物理 RAM，GB','8',0,'“Virtual RAM”是从硬盘划出的空间，不是物理内存。物理 RAM 是 8 GB。'],['内置存储，GB','256',0,'ROM 256 GB.'],['屏幕刷新率，Hz','120',0,'«120Hz».'],['Batareya, mAh','5000',0,'«5000 mAh».'],['电池能量，Wh（保留 1 位小数）','19.3',0.06,'5000 × 3,85 ÷ 1000 = 19,25 ≈ 19,3 Wh.'],['屏幕 PPI（取整）','393',1,'√(2400²+1080²) ≈ 2631,8 ÷ 6,7 ≈ 393.'],['主摄像头，MP','50',0,'最大的数字是主摄像头。'],['USB 版本（数字）','2.0',0.01,'«USB Type-C 2.0» — ulagich shakli C, tezligi esa USB 2.0 darajasida.']]},
+      {nom:'“Studio 15”笔记本电脑',box:'<b>STUDIO 15 · Model SX15-2026</b>\nCPU: 8-Core (4P+4E) / 12 Threads, Base 2.0 GHz, Max Turbo up to 4.4 GHz, 12 MB Cache\nMemory: 16GB (2×8GB) DDR4-3200, 2 slots (both occupied), max 32GB\nStorage: 512GB PCIe NVMe M.2 SSD (1 free M.2 slot)\nDisplay: 15.6" FHD 1920×1080, IPS, 144Hz, 300 nits, 45% NTSC\nGraphics: discrete GPU, 4GB GDDR6\nBattery: 3-cell, 54Wh Li-ion · Adapter 135W\nPorts: 1× USB-C 3.2 Gen2, 2× USB-A 3.2 Gen1, HDMI 2.0, RJ-45, 3.5mm combo\nWeight: 1.9 kg',
+       f:[['核心数量','8',0,'“8-Core”指的是核心。'],['线程数','12',0,'“Threads”——线程，在 Windows 中叫“逻辑处理器”。'],['最高频率，GHz','4.4',0.01,'“Max Turbo”——最大（boost）频率。'],['RAM 容量，GB','16',0,'2×8 GB — jami 16.'],['空闲 RAM 插槽数','0',0,'“2 slots (both occupied)”——两个都被占用，没有空闲插槽。'],['屏幕刷新率，Hz','144',0,'«144Hz».'],['屏幕 PPI（取整）','141',1,'√(1920²+1080²) ≈ 2202.9 像素 ÷ 15.6 ≈ 141。'],['电池，Wh','54',0,'«54Wh».']]},
+      {nom:'“Nova 7”智能手机',box:'<b>NOVA 7 · 8GB + 256GB</b>\n屏幕：6.7" AMOLED，2400×1080 FHD+，120Hz，1300 nit（峰值）\n芯片组：8核，最高2.8 GHz，4 nm\nRAM：8 GB LPDDR4X +“虚拟内存”8 GB\nROM：256 GB UFS 3.1（无microSD）\n摄像头：50 MP（主摄）+ 8 MP（广角）+ 2 MP；前置16 MP\n电池：5000 mAh（typ.），3.85 V，33 W快充\n连接：5G、Wi-Fi 6、蓝牙5.3、NFC、USB Type-C 2.0\n重量：190 g',
+       f:[['物理 RAM，GB','8',0,'“Virtual RAM”是从硬盘划出的空间，不是物理内存。物理 RAM 是 8 GB。'],['内置存储，GB','256',0,'ROM 256 GB.'],['屏幕刷新率，Hz','120',0,'«120Hz».'],['电池，mAh','5000',0,'«5000 mAh».'],['电池能量，Wh（保留 1 位小数）','19.3',0.06,'5000 × 3,85 ÷ 1000 = 19,25 ≈ 19,3 Wh.'],['屏幕 PPI（取整）','393',1,'√(2400²+1080²) ≈ 2631,8 ÷ 6,7 ≈ 393.'],['主摄像头，MP','50',0,'最大的数字是主摄像头。'],['USB 版本（数字）','2.0',0.01,'“USB Type-C 2.0”——接口形状是 C 型，速度却只有 USB 2.0 水平。']]},
       {nom:'Monitor «View 27Q»',box:'<b>VIEW 27Q · 27″ QHD Gaming Monitor</b>\nPanel: IPS, 16:9, 2560×1440 (QHD)\nRefresh rate: 165Hz (DP), 144Hz (HDMI)\nResponse time: 1ms (GtG)\nBrightness: 350 cd/m² (typ.)\nColor: 99% sRGB, 8-bit (6-bit + FRC)\nPorts: 2× HDMI 2.0, 1× DisplayPort 1.4, 3.5mm audio out\nPower: 40W (typ.), VESA 100×100',
-       f:[['对角线，英寸','27',0,'27″.'],['Gorizontal piksellar','2560',0,'2560×1440——第一个数字是水平方向。'],['通过 DP 的最大 Hz','165',0,'165Hz (DP).'],['通过 HDMI 的最大 Hz','144',0,'144Hz (HDMI)——选对线缆很重要！'],['Yorqinlik, nit','350',0,'1 cd/m² = 1 nit.'],['响应时间，ms','1',0,'«1ms (GtG)».'],['屏幕 PPI（取整）','109',1,'√(2560²+1440²) ≈ 2937,2 ÷ 27 ≈ 108,8 ≈ 109.'],['对角线，厘米（取整）','69',1,'27 × 2,54 = 68,58 ≈ 69 sm.']]}
+       f:[['对角线，英寸','27',0,'27″.'],['水平像素','2560',0,'2560×1440——第一个数字是水平方向。'],['通过 DP 的最大 Hz','165',0,'165Hz (DP).'],['通过 HDMI 的最大 Hz','144',0,'144Hz (HDMI)——选对线缆很重要！'],['亮度（尼特）','350',0,'1 cd/m² = 1 nit.'],['响应时间，ms','1',0,'«1ms (GtG)».'],['屏幕 PPI（取整）','109',1,'√(2560²+1440²) ≈ 2937,2 ÷ 27 ≈ 108,8 ≈ 109.'],['对角线，厘米（取整）','69',1,'27 × 2,54 = 68,58 ≈ 69 sm.']]}
     ];
     var cur=0, done=[false,false,false];
     var tabs=w.querySelector('.a01-tabs'), box=w.querySelector('.a01-box'), form=w.querySelector('.a01-f'), msg=w.querySelector('.a01-msg');
@@ -794,8 +794,8 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
     w.querySelector('.a01-chk').addEventListener('click',function(){
       save(); var ins=form.querySelectorAll('input'), ok=0, bad=[];
       D[cur].f.forEach(function(f,k){ var v=num(ins[k].value), good=!isNaN(v)&&Math.abs(v-num(f[1]))<=f[2]+1e-9; ins[k].className=good?'y':'n'; if(good) ok++; else bad.push(f[0]); });
-      if(ok===D[cur].f.length){ done[cur]=true; render(); form.querySelectorAll('input').forEach(function(i){ i.className='y'; }); msg.innerHTML=':ik-ok: Pasport to‘g‘ri to‘ldirildi. '+(done.every(Boolean)?'':'请打开下一台设备。'); }
-      else msg.innerHTML=':ik-xato: '+ok+' / '+D[cur].f.length+'. Qayta qarang: '+bad.join(', ')+'.';
+      if(ok===D[cur].f.length){ done[cur]=true; render(); form.querySelectorAll('input').forEach(function(i){ i.className='y'; }); msg.innerHTML=':ik-ok: 参数表填写正确。 '+(done.every(Boolean)?'':'请打开下一台设备。'); }
+      else msg.innerHTML=':ik-xato: '+ok+' / '+D[cur].f.length+'。请重新查看： '+bad.join(', ')+'.';
       if(done.every(Boolean)) w.querySelector('.a01-badge').style.display='block';
     });
     w.querySelector('.a01-hint').addEventListener('click',function(){
@@ -860,7 +860,7 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
     function f(x,n){ return x.toFixed(n).replace('.',','); }
     function upd(){
       var gb=parseFloat(g('gb')), gib=gb*1e9/Math.pow(2,30);
-      w.querySelector('[data-o="gb"]').textContent=(gb>=1000?(gb/1000)+' TB':gb+' GB')+' → '+f(gib,1)+' «GB» ('+f(100-gib/gb*100,1)+'% «yo‘qoldi»)';
+      w.querySelector('[data-o="gb"]').textContent=(gb>=1000?(gb/1000)+' TB':gb+' GB')+' → '+f(gib,1)+' «GB» ('+f(100-gib/gb*100,1)+'%“丢失”了）';
       var mah=parseFloat(g('mah'))||0, v=parseFloat(g('v'));
       w.querySelector('[data-o="wh"]').textContent=mah+' mAh × '+String(v).replace('.',',')+' V = '+f(mah*v/1000,1)+' Wh';
       var r=g('res').split('x'), W=+r[0], H=+r[1], D=parseFloat(g('dd'))||1, d=Math.sqrt(W*W+H*H);
@@ -879,10 +879,10 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"新 SSD 的容量","task":"<p>电脑里装了一块规格书标称<b>1 TB</b>的新 SSD 并已格式化。<span class=\"menu\">在 Settings → System → Storage 中它会显示多少</span>？</p>","predict":{"q":"Taxminan qancha?","o":["1000 GB","≈ 931 GB","≈ 1024 GB","≈ 900 GB"],"a":1},"result":"≈ 931 GB（实际是 931.3 GiB）","why":"10¹² 字节 ÷ 2³⁰ ≈ 931.3。Windows 把这些 GiB 写成“GB”。","more":"分区和文件系统的管理数据还会再“吃掉”几 GB。"},
-   {"t":"16 GB，但“可用”的更少","task":"<p>在笔记本电脑的<span class=\"menu\">About</span>窗口中：“Installed RAM 16.0 GB (15.7 GB usable)”。显卡集成在处理器内（integrated）。</p>","predict":{"q":"那 0.3 GB 去哪了？","o":["Virus egallagan","为硬件和集成显卡预留","Modul nosoz","被 Windows 许可证限制"],"a":1},"result":"为硬件预留（Hardware reserved）","why":"O‘rnatilgan grafika o‘z xotirasiga ega emas — RAM ning bir qismini oladi; BIOS/UEFI va qurilmalar ham manzil maydonidan joy band qiladi.","more":"在 Task Manager → Memory 的“Hardware reserved”一行中会写明确切数值。"},
-   {"t":"144 Hz 屏幕运行在 60 Hz","task":"<p>新买的 144 Hz 笔记本电脑。在<span class=\"menu\">Advanced display</span>中：“Desktop mode: 1920×1080, 60 Hz”。</p>","predict":{"q":"最可能的原因？","o":["Ekran nosoz","设置中的刷新率被设为 60 Hz","Windows 不支持 144 Hz","RAM yetmaydi"],"a":1},"result":"设置仍停留在 60 Hz","why":"许多设备为了省电默认以 60 Hz 启动，或者没有安装驱动。需要在“Choose a refresh rate”列表中选择 144 Hz。","more":"我们会在实验课4中实际设置这一项。"},
-   {"t":"Batareya eskirishi","task":"<p>在电池报告中：DESIGN CAPACITY 54 000 mWh，FULL CHARGE CAPACITY 45 900 mWh。</p>","predict":{"q":"损耗（wear）是百分之几？","o":["15%","85%","8,5%","45%"],"a":0,"e":""},"result":"15%","why":"(54 000 − 45 900) ÷ 54 000 × 100 = 15%. Batareya zavod sig‘imining 85% ini saqlab qolgan.","more":"Odatda 20% gacha eskirish — me’yor; 40% dan oshsa, avtonom ishlash sezilarli qisqaradi."}]
+  [{"t":"新 SSD 的容量","task":"<p>电脑里装了一块规格书标称<b>1 TB</b>的新 SSD 并已格式化。<span class=\"menu\">在 Settings → System → Storage 中它会显示多少</span>？</p>","predict":{"q":"大约是多少？","o":["1000 GB","≈ 931 GB","≈ 1024 GB","≈ 900 GB"],"a":1},"result":"≈ 931 GB（实际是 931.3 GiB）","why":"10¹² 字节 ÷ 2³⁰ ≈ 931.3。Windows 把这些 GiB 写成“GB”。","more":"分区和文件系统的管理数据还会再“吃掉”几 GB。"},
+   {"t":"16 GB，但“可用”的更少","task":"<p>在笔记本电脑的<span class=\"menu\">About</span>窗口中：“Installed RAM 16.0 GB (15.7 GB usable)”。显卡集成在处理器内（integrated）。</p>","predict":{"q":"那 0.3 GB 去哪了？","o":["被病毒控制","为硬件和集成显卡预留","模块故障","被 Windows 许可证限制"],"a":1},"result":"为硬件预留（Hardware reserved）","why":"集成显卡没有自己的显存——它占用一部分内存；BIOS/UEFI和设备也会占用地址空间。","more":"在 Task Manager → Memory 的“Hardware reserved”一行中会写明确切数值。"},
+   {"t":"144 Hz 屏幕运行在 60 Hz","task":"<p>新买的 144 Hz 笔记本电脑。在<span class=\"menu\">Advanced display</span>中：“Desktop mode: 1920×1080, 60 Hz”。</p>","predict":{"q":"最可能的原因？","o":["屏幕故障","设置中的刷新率被设为 60 Hz","Windows 不支持 144 Hz","内存不足"],"a":1},"result":"设置仍停留在 60 Hz","why":"许多设备为了省电默认以 60 Hz 启动，或者没有安装驱动。需要在“Choose a refresh rate”列表中选择 144 Hz。","more":"我们会在实验课4中实际设置这一项。"},
+   {"t":"电池老化","task":"<p>在电池报告中：DESIGN CAPACITY 54 000 mWh，FULL CHARGE CAPACITY 45 900 mWh。</p>","predict":{"q":"损耗（wear）是百分之几？","o":["15%","85%","8,5%","45%"],"a":0,"e":""},"result":"15%","why":"(54000 − 45900) ÷ 54000 × 100 = 15%。电池保留了出厂容量的85%。","more":"通常损耗在20%以内属正常；超过40%时续航明显缩短。"}]
   </script></div>
 
   <h3>报告格式</h3>
@@ -904,14 +904,14 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
   <p class="lead-p">7 道题，由易到难。每道题都会自动检查。开箱模拟器中的三台设备也计入成绩——如果还没打开，请回到上面。</p>
 
   <div class="w-match" data-title="1. 参数及其单位" data-desc="把每个参数与它的计量单位配对。"><script type="application/json">
-  [["处理器时钟频率","GHz"],["RAM tezligi","MT/s"],["Ekran yorqinligi","nit (cd/m²)"],["屏幕刷新率","Hz"],["笔记本电池能量","Wh"],["手机电池电量","mAh"],["Piksel zichligi","PPI"],["显示器响应时间","ms"]]
+  [["处理器时钟频率","GHz"],["内存速度","MT/s"],["屏幕亮度","nit (cd/m²)"],["屏幕刷新率","Hz"],["笔记本电池能量","Wh"],["手机电池电量","mAh"],["像素密度","PPI"],["显示器响应时间","ms"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 哪个参数在哪里？" data-desc="在 Windows 10/11 中，你要去哪里找所需的参数？"><script type="application/json">
-  [{"q":"你在哪里能看到处理器的<b>逻辑处理器</b>（线程）数？","o":["Task Manager → Performance → CPU","Settings → System → Display","Control Panel → Sound","Sozlamalar → Shaxsiylashtirish"],"a":0,"e":"在 CPU 区域下方的表格中：Cores 和 Logical processors。"},
+  [{"q":"你在哪里能看到处理器的<b>逻辑处理器</b>（线程）数？","o":["Task Manager → Performance → CPU","Settings → System → Display","Control Panel → Sound","设置 → 个性化"],"a":0,"e":"在 CPU 区域下方的表格中：Cores 和 Logical processors。"},
    {"q":"你在哪里能知道 RAM 内存条占用了几个插槽？","o":["Task Manager → Performance → Memory → “Slots used”","Settings → System → About","Device Manager → Keyboards","File Explorer → This PC"],"a":0,"e":"“Slots used: 2 of 2”——两个插槽都被占用，要扩容就得更换内存条。"},
-   {"q":"在哪里最快能看出硬盘是 SSD 还是 HDD？","o":["Task Manager → Performance → Disk → “Type”","Sozlamalar → Tarmoq","Control Panel → Mouse","桌面上的“回收站”"],"a":0,"e":"Type：SSD 或 HDD。在 PowerShell 中：Get-PhysicalDisk → MediaType。"},
-   {"q":"显示器的<b>当前</b>刷新率和位深在哪里？","o":["Settings → System → Display → Advanced display","Settings → Bluetooth & devices → Mouse","msconfig → Yuklash","Task Manager → Processes"],"a":0,"e":"“Display information”区块中写着桌面模式、位深和颜色格式。"},
+   {"q":"在哪里最快能看出硬盘是 SSD 还是 HDD？","o":["Task Manager → Performance → Disk → “Type”","设置 → 网络","Control Panel → Mouse","桌面上的“回收站”"],"a":0,"e":"Type：SSD 或 HDD。在 PowerShell 中：Get-PhysicalDisk → MediaType。"},
+   {"q":"显示器的<b>当前</b>刷新率和位深在哪里？","o":["Settings → System → Display → Advanced display","Settings → Bluetooth & devices → Mouse","msconfig → 引导","Task Manager → Processes"],"a":0,"e":"“Display information”区块中写着桌面模式、位深和颜色格式。"},
    {"q":"怎样得知笔记本电池的出厂容量和当前容量？","o":["在 cmd 中运行 powercfg /batteryreport","ipconfig /all","Settings → Time & language","diskmgmt.msc"],"a":0,"e":"报告中的 DESIGN CAPACITY 和 FULL CHARGE CAPACITY 两行。"}]
   </script></div>
 
@@ -967,9 +967,9 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
   </script></div>
 
   <div class="w-trials" data-title="7. 商品页里的陷阱" data-desc="每条广告里有什么错误或误导之处？"><script type="application/json">
-  [{"t":"«16 GB xotira»","task":"<p>OLX 上的广告：“笔记本电脑，16 GB 内存，超快！”。没有其他信息。</p>","predict":{"q":"主要问题是什么？","o":["16 GB 是 RAM 还是硬盘，不清楚","16 GB 太多了","笔记本电脑没有内存","没有任何问题"],"a":0},"result":"有单位，但没有参数名称","why":"“内存”一词既可指 RAM，也可指永久存储。16 GB 的硬盘很小，16 GB 的 RAM 很好。","more":"向卖家问清楚：“RAM 多少 GB，SSD 多少 GB？”"},
-   {"t":"“Virtual RAM 16 GB”","task":"<p>手机商品页上用大字写着：“RAM 8+8 GB”。</p>","predict":{"q":"真正的物理 RAM 有多少？","o":["16 GB","8 GB","4 GB","Aniqlab bo‘lmaydi"],"a":1},"result":"8 GB","why":"第二个“8”是从内置存储中划出的虚拟（扩展）RAM。它比物理 RAM 慢得多。","more":"Bu marketing yozuvi; solishtirishda faqat fizik RAM ni oling."},
-   {"t":"«4K noutbuk»","task":"<p>商品页写着：“适合观看 4K 视频的笔记本电脑，15.6″ 屏幕，1920×1080”。</p>","predict":{"q":"Ekran 4K mi?","o":["Ha","不是，这是 Full HD","只有通过 HDMI 才是","4K = 1920×1080"],"a":1},"result":"不是——1920×1080 是 Full HD","why":"4K UHD 是 3840×2160。笔记本电脑也许能播放 4K 视频，但它的屏幕会降低分辨率显示。","more":"广告里的“4K”可能指的是视频格式，而不是屏幕。"}]
+  [{"t":"“16 GB 内存”","task":"<p>OLX 上的广告：“笔记本电脑，16 GB 内存，超快！”。没有其他信息。</p>","predict":{"q":"主要问题是什么？","o":["16 GB 是 RAM 还是硬盘，不清楚","16 GB 太多了","笔记本电脑没有内存","没有任何问题"],"a":0},"result":"有单位，但没有参数名称","why":"“内存”一词既可指 RAM，也可指永久存储。16 GB 的硬盘很小，16 GB 的 RAM 很好。","more":"向卖家问清楚：“RAM 多少 GB，SSD 多少 GB？”"},
+   {"t":"“Virtual RAM 16 GB”","task":"<p>手机商品页上用大字写着：“RAM 8+8 GB”。</p>","predict":{"q":"真正的物理 RAM 有多少？","o":["16 GB","8 GB","4 GB","无法确定"],"a":1},"result":"8 GB","why":"第二个“8”是从内置存储中划出的虚拟（扩展）RAM。它比物理 RAM 慢得多。","more":"这只是营销标注；比较时只看物理内存。"},
+   {"t":"“4K 笔记本”","task":"<p>商品页写着：“适合观看 4K 视频的笔记本电脑，15.6″ 屏幕，1920×1080”。</p>","predict":{"q":"屏幕是 4K 的吗？","o":["Ha","不是，这是 Full HD","只有通过 HDMI 才是","4K = 1920×1080"],"a":1},"result":"不是——1920×1080 是 Full HD","why":"4K UHD 是 3840×2160。笔记本电脑也许能播放 4K 视频，但它的屏幕会降低分辨率显示。","more":"广告里的“4K”可能指的是视频格式，而不是屏幕。"}]
   </script></div>
 </section>
 
@@ -1017,19 +1017,19 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
         ['“12 个核心——多任务的理想之选！”',true,'规格书上是 6 核 / 12 线程。12 是线程数，不是核心数。'],
         ['“最高可加速到 4.6 GHz”',false,'正确：2.5 GHz 是基础频率，4.6 GHz 是 boost（最大）频率。'],
         ['“以后很容易把 RAM 扩展到 32 GB——第二个插槽是空的”',true,'按规格书，RAM 是焊接的，只有一个插槽——既不能更换，也不能增加。'],
-        ['“硬盘在 Windows 中显示约 476 GB——这是正常的”',false,'To‘g‘ri: 512 × 10⁹ ÷ 2³⁰ ≈ 476,8.'],
-        ['«Ekran 4K sifatda!»',true,'2880×1800 — 4K emas (4K UHD = 3840×2160). Lekin bu yuqori zichlikdagi yaxshi ekran: ≈ 243 PPI.'],
-        ['“也可以用手机充电器（USB-C PD 65 W）充电”',false,'Agar zaryadlagich USB Power Delivery ni qo‘llasa va quvvati yetarli bo‘lsa — mumkin; kamroq quvvatli bo‘lsa, sekinroq zaryadlanadi.'],
+        ['“硬盘在 Windows 中显示约 476 GB——这是正常的”',false,'正确：512 × 10⁹ ÷ 2³⁰ ≈ 476.8。'],
+        ['“屏幕是 4K 画质！”',true,'2880×1800不是4K（4K UHD = 3840×2160）。但这是一块高像素密度的好屏幕：≈ 243 PPI。'],
+        ['“也可以用手机充电器（USB-C PD 65 W）充电”',false,'如果充电器支持USB Power Delivery且功率足够，就可以；功率较小则充电较慢。'],
         ['“电池 70 Wh——比 18 000 mAh 的充电宝还大！”',false,'18 000 mAh × 3.85 V ≈ 69.3 Wh。大致相等——这个说法几乎正确，只是略有夸大。'],
         ['“OLED 90 Hz——比 144 Hz 的游戏显示器更流畅”',true,'流畅度由刷新率决定：90 Hz &lt; 144 Hz。OLED 赢在色彩和对比度，而不是 Hz。']
       ];
       var ol=w.querySelector('ol'), sel=[];
-      C.forEach(function(c,i){ var li=document.createElement('li'); li.innerHTML='<span class="a01-n">'+(i+1)+'</span><div>'+c[0]+'<div class="a01-ex">'+(c[1]?'Noto‘g‘ri: ':'To‘g‘ri: ')+c[2]+'</div></div>';
+      C.forEach(function(c,i){ var li=document.createElement('li'); li.innerHTML='<span class="a01-n">'+(i+1)+'</span><div>'+c[0]+'<div class="a01-ex">'+(c[1]?'错误： ':'正确： ')+c[2]+'</div></div>';
         li.addEventListener('click',function(){ if(w.classList.contains('shown')) return; sel[i]=!sel[i]; li.classList.toggle('sel',!!sel[i]); }); ol.appendChild(li); });
       w.querySelector('.a01-bc').addEventListener('click',function(){
         var lis=ol.querySelectorAll('li'), ok=0; w.classList.add('shown');
         C.forEach(function(c,i){ var s=!!sel[i]; lis[i].classList.add(s===c[1]?'good':'wrong'); if(s===c[1]) ok++; });
-        w.querySelector('.a01-r').innerHTML=(ok===8?':ik-kubok: 8 / 8 — siz sotuvchidan ko‘ra yaxshiroq bilasiz! +50 XP':':ik-ogoh: '+ok+' / 8 to‘g‘ri. Izohlarni o‘qing va qaytadan urinib ko‘ring.');
+        w.querySelector('.a01-r').innerHTML=(ok===8?':ik-kubok: 8 / 8——你比销售员还懂！+50 XP':':ik-ogoh: '+ok+' / 8 正确。请阅读解释后再试一次。');
       });
       w.querySelector('.a01-br').addEventListener('click',function(){ sel=[]; w.classList.remove('shown'); ol.querySelectorAll('li').forEach(function(li){ li.className=''; }); w.querySelector('.a01-r').textContent=''; });
     })();
@@ -1049,11 +1049,11 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
     <li>PPI = √(W² + H²) ÷ 对角线。</li>
   </ol></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"Task Manager 中显示“Cores: 6, Logical processors: 12”。这表示什么？","o":["6 个核心，每个核心运行 2 个线程","12 yadro","6 ta protsessor","12 GHz chastota"],"a":0,"e":"每个核心运行两个线程（SMT / Hyper-Threading）——共 12 个逻辑处理器。"},
-   {"q":"哪条命令会生成笔记本电池的 HTML 报告？","o":["powercfg /batteryreport","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"Hisobot joriy papkada battery-report.html nomi bilan saqlanadi."},
-   {"q":"两个充电宝：10 000 mAh（3.7 V）和 37 Wh。哪个储存的能量更多？","o":["两者相等——37 Wh","10 000 mAh li","37 Wh li","Solishtirib bo‘lmaydi"],"a":0,"e":"10 000 × 3,7 ÷ 1000 = 37 Wh."},
+  [{"q":"Task Manager 中显示“Cores: 6, Logical processors: 12”。这表示什么？","o":["6 个核心，每个核心运行 2 个线程","12 核","6个处理器","12 GHz 主频"],"a":0,"e":"每个核心运行两个线程（SMT / Hyper-Threading）——共 12 个逻辑处理器。"},
+   {"q":"哪条命令会生成笔记本电池的 HTML 报告？","o":["powercfg /batteryreport","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"报告以battery-report.html为名保存在当前文件夹中。"},
+   {"q":"两个充电宝：10 000 mAh（3.7 V）和 37 Wh。哪个储存的能量更多？","o":["两者相等——37 Wh","10 000 mAh li","37 Wh li","无法比较"],"a":0,"e":"10 000 × 3,7 ÷ 1000 = 37 Wh."},
    {"q":"14″ 屏幕，2880×1800。PPI 大约是多少？","o":["≈ 243","≈ 206","≈ 128","≈ 320"],"a":0,"e":"√(2880² + 1800²) ≈ 3396,2; 3396,2 ÷ 14 ≈ 242,6."},
-   {"q":"显示器规格书写着“165Hz (DP), 144Hz (HDMI)”。电脑只有 HDMI 输出。可以期待多高的频率？","o":["144 Hz gacha","165 Hz","不超过 60 Hz","240 Hz"],"a":0,"e":"HDMI orqali monitor 144 Hz gacha qo‘llaydi; 165 Hz faqat DisplayPort orqali."}]
+   {"q":"显示器规格书写着“165Hz (DP), 144Hz (HDMI)”。电脑只有 HDMI 输出。可以期待多高的频率？","o":["最高 144 Hz","165 Hz","不超过 60 Hz","240 Hz"],"a":0,"e":"该显示器通过HDMI最高支持144 Hz；165 Hz只能通过DisplayPort。"}]
   </script></div>
 </section>
 
@@ -1077,7 +1077,7 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["办公笔记本电脑：5 年前和现在的中端型号——按处理器（核心/线程、频率）、RAM 类型、硬盘类型和电池（Wh）进行对比。",
    "智能手机：入门、中端和旗舰三类各选一款——屏幕（分辨率、Hz、PPI）、RAM/ROM、电池（mAh 和 Wh）、充电功率。",
-   "Monitorlar: 24″ FHD 75 Hz, 27″ QHD 165 Hz va 32″ 4K 60 Hz — PPI, yangilanish, javob vaqti, portlar; kim uchun qaysi biri?",
+   "显示器：24″ FHD 75 Hz、27″ QHD 165 Hz和32″ 4K 60 Hz——PPI、刷新率、响应时间、接口；谁适合哪一款？",
    "存储设备：HDD、SATA SSD 和 NVMe SSD——容量、读写速度、耐久度（TBW）、Windows 中显示的容量。",
    "内存世代：DDR3、DDR4、DDR5——速度（MT/s）、电压、单条容量、兼容平台。",
    "平板电脑：两种不同生态的中端平板——屏幕、存储、电池、手写笔和键盘支持。",
@@ -1283,7 +1283,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1297,7 +1297,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1429,7 +1429,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

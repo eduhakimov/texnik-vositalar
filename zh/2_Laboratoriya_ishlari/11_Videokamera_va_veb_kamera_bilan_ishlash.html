@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/11_Videokamera_va_veb_kamera_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/11_Videokamera_va_veb_kamera_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/11_Videokamera_va_veb_kamera_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/11_Videokamera_va_veb_kamera_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/11_Videokamera_va_veb_kamera_bilan_ishlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "laboratoriya", "num": 11, "prog": "ztv", "title": "摄像机与网络摄像头的使用", "lead": "视频通话时你的脸发黄、发暗、满是“噪点”，身后的窗户则是一团白斑——熟悉吧？今天我们连接网络摄像头和摄像机，在Windows中找到权限和设置，然后在<b>摄像头模拟器</b>中对着“白纸”测量，调整曝光、白平衡、增益、对焦和防闪烁频率。", "duration": "2 个学时（80 分钟）", "goals": ["解释网络摄像头和摄像机的主要技术参数（分辨率、帧率、视场角、对焦、传感器）", "在 Windows 中使用摄像头权限、“摄像头”设置和“相机”应用", "解释曝光、增益（ISO）与噪声的关系并选择合适的平衡", "根据光源色温（K）调整白平衡", "发现并消除频闪（flicker）、逆光和对焦问题", "进行视频数据量和 180° 规则的计算"], "plan": ["摄像机与网络摄像头的使用"], "file": "11_Videokamera_va_veb_kamera_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "laboratoriya", "num": 11, "prog": "ztv", "title": "摄像机与网络摄像头的使用", "lead": "视频通话时你的脸发黄、发暗、满是“噪点”，身后的窗户则是一团白斑——熟悉吧？今天我们连接网络摄像头和摄像机，在Windows中找到权限和设置，然后在<b>摄像头模拟器</b>中对着“白纸”测量，调整曝光、白平衡、增益、对焦和防闪烁频率。", "duration": "2课时（80分钟）", "goals": ["解释网络摄像头和摄像机的主要技术参数（分辨率、帧率、视场角、对焦、传感器）", "在 Windows 中使用摄像头权限、“摄像头”设置和“相机”应用", "解释曝光、增益（ISO）与噪声的关系并选择合适的平衡", "根据光源色温（K）调整白平衡", "发现并消除频闪（flicker）、逆光和对焦问题", "进行视频数据量和 180° 规则的计算"], "plan": ["摄像机与网络摄像头的使用"], "file": "11_Videokamera_va_veb_kamera_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"Ekspozitsiya (exposure)","d":"Sensorga tushadigan yorug‘lik miqdori: ekspozitsiya vaqti (zatvor), diafragma va sezgirlik (gain/ISO) bilan boshqariladi. EV — ekspozitsiya pog‘onasi: +1 EV = 2 baravar ko‘p yorug‘lik."},
-   {"t":"Gain / ISO","d":"电子增强传感器的信号.图像变得更亮，但噪声也会增加."},
-   {"t":"白平衡 （白平衡）","d":"光源颜色的\"中性化\"：调整颜色强度，使白物看起来像是白色. 它以克尔文 （K） 表示."},
-   {"t":"Rang harorati","d":"照明颜色：灯≈27003200 K （淡，黄），白天光≥55006500 K （中性-冷）."},
-   {"t":"频率 （fps）","d":"每秒数： 25/30 标准视频， 60 流动.频限制了曝光时间：每 30 fps 的一 ≤ 1/30 s"},
-   {"t":"闪和50 Hz","d":"根据电网的频率，灯具会被光. 在乌兹别克斯坦，在50 Hz 摄像头上选择Powerline frequency 50 Hz."},
-   {"t":"视角 （FOV）","d":"Kamera qamrab oladigan burchak. Keng burchak — butun xona; tor burchak — faqat yuz va yelka."},
-   {"t":"UVC （USB视频类）","d":"摄像机的标准USB连接类别：Windows可以在没有专门的驱动程序的情况下识别它.大多数现代摄像头都有\"USB webcam\"模式."},
-   {"t":"Bitreyt","d":"Siqilgan video oqimining tezligi, Mbit/s. Fayl hajmi = bitreyt × vaqt / 8 (MB da)."}
+   {"t":"Ekspozitsiya (exposure)","d":"到达传感器的光量由曝光时间（快门）、光圈和感光度（gain/ISO）控制。EV是曝光档位：+1 EV = 光量翻倍。"},
+   {"t":"Gain / ISO","d":"对传感器信号进行电子放大。画面变亮，但噪点也增多。"},
+   {"t":"白平衡（white balance）","d":"“中和”光源颜色：调整各颜色增益，使白色物体看起来是白的。单位为开尔文（K）。"},
+   {"t":"色温","d":"光的颜色：白炽灯 ≈ 2700–3200 K（暖黄），日光 ≈ 5500–6500 K（中性偏冷）。"},
+   {"t":"帧率（fps）","d":"每秒帧数：25/30为标准视频，60为流畅运动。帧率限制曝光时间：30 fps时每帧 ≤ 1/30 s。"},
+   {"t":"频闪（flicker）与50 Hz","d":"依赖电网频率的灯具会频闪。乌兹别克斯坦电网为50 Hz——在摄像头中把“Powerline frequency”设为50 Hz。"},
+   {"t":"视场角（FOV）","d":"摄像头覆盖的角度。广角——整个房间；窄角——只有脸和肩膀。"},
+   {"t":"UVC（USB Video Class）","d":"摄像头通过USB连接的标准类别：Windows无需专用驱动即可识别。许多现代摄像机也有“USB webcam”模式。"},
+   {"t":"Bitreyt","d":"压缩视频流的速率，单位Mbit/s。文件大小 = 码率 × 时间 / 8（以MB计）。"}
   ]
   </script></div>
 </section>
@@ -722,10 +722,10 @@ code{color:var(--accent)}
     <figcaption><b>图 11.1</b> 三点布光：主光照亮面部，补光柔化阴影，背光把人物与背景分开。视频通话的简易做法：窗户或台灯放在摄像头旁，朝向脸部。</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"提高ISO可以使图像更清晰，降低噪音.","a":false,"e":"照亮，但也会增加噪音.减少噪声的最好方法是更多的光线."},
-   {"s":"在灯的光下，白平衡应设置在约3000K.","a":true,"e":"暖灯的色温低，使摄像头蓝光更加亮眼，从而抵消黄色."},
-   {"s":"在 30 fps 的视频中，每一的曝光时间不能超过 1/30 秒.","a":true,"e":"每1/30秒就需要一个新，所以曝光时间不会超过这个.在黑暗中，相机可以自动降低fps."},
-   {"s":"如果窗户在你的身后，摄像头会更好地看到你的脸.","a":false,"e":"在反光下，摄像头会对着明亮的窗户转动，使面部变黑."}]
+  [{"s":"提高增益（ISO）会使画面变亮并减少噪点。","a":false,"e":"画面会变亮，但噪点也被放大。减少噪点的最好办法是增加光线。"},
+   {"s":"在白炽灯下，白平衡应设为约3000 K。","a":true,"e":"暖光灯色温低——摄像头需增强蓝色来中和偏黄。"},
+   {"s":"30 fps视频中，单帧曝光时间不能超过1/30秒。","a":true,"e":"每1/30秒需要一帧新画面，因此曝光不超过该时间。光线暗时摄像头可能自动降低帧率。"},
+   {"s":"如果窗户在你身后，摄像头能很好地拍清你的脸。","a":false,"e":"逆光时摄像头适应明亮的窗户，脸部发暗。请面向或侧对窗户坐。"}]
   </script></div>
 </section>
 
@@ -783,7 +783,7 @@ code{color:var(--accent)}
     var cv=q('canvas'), ctx=cv.getContext('2d'), W=480, H=270;
     var base=document.createElement('canvas'); base.width=W; base.height=H; var bx=base.getContext('2d');
     var tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; var tx=tmp.getContext('2d');
-    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'傍晚的房间'},ofis:{Ts:4500,lux:.75,art:true,nm:'Ofis'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'Deraza orqada'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
+    var SC={kech:{Ts:3000,lux:.30,art:true,nm:'傍晚的房间'},ofis:{Ts:4500,lux:.75,art:true,nm:'办公室'},deraza:{Ts:6500,lux:.45,art:false,win:true,nm:'Deraza orqada'},boss:{Ts:2700,lux:.12,art:true,ring:true,nm:'Boss'}};
     var cur='kech', st={turned:false,ringOn:false}, f0=8, refl=null, mask=null, phase=0;
     var CARD={x:262,y:178,w:52,h:58};
     function tint(K){ var d=0.00012*(6500-K); return [1+d,1,Math.max(.2,1-d)]; }
@@ -818,24 +818,24 @@ code{color:var(--accent)}
       q('.a11-o-ev').textContent=(v.ev>0?'+':'')+v.ev.toFixed(1)+' EV'; q('.a11-o-gn').textContent=v.gn+' dB'; q('.a11-o-wb').textContent=v.wb+' K'; q('.a11-o-fo').textContent=v.fo;
       w._clip=clip/(W*H); crit(false); }
     function rules(){ var o=sc(), v=val(), cd=card(), L=(cd[0]+cd[1]+cd[2])/3, sp=Math.max.apply(null,cd)-Math.min.apply(null,cd), lim=cur==='boss'?6:12, R=[];
-      R.push([L>=180&&L<=235&&Math.max.apply(null,cd)<254,'陈列： 180235 的亮度，未切割 （现 '+Math.round(L)+')']);
-      R.push([sp<=14,'白平衡： 页面中立，R/G/B差 ≤ 14 （目前 '+Math.round(sp)+')']);
-      R.push([v.gn<=lim,'Shovqin: gain ≤ '+lim+' dB (hozir '+v.gn+' dB)']);
-      R.push([Math.abs(v.fo-f0)<=1,'焦点：图像清晰']);
-      if(o.art) R.push([v.pl==='50','没有闪：反点击适用于网络频率']);
-      else R.push([(w._clip||0)<=0.05,'反光：不到5%的镜头是白色剪裁']);
+      R.push([L>=180&&L<=235&&Math.max.apply(null,cd)<254,'曝光：纸张亮度180–235，无过曝（当前 '+Math.round(L)+')']);
+      R.push([sp<=14,'白平衡：纸张呈中性，R/G/B差值 ≤ 14（当前 '+Math.round(sp)+')']);
+      R.push([v.gn<=lim,'噪声：gain ≤ '+lim+' dB（当前 '+v.gn+' dB)']);
+      R.push([Math.abs(v.fo-f0)<=1,'对焦：画面清晰']);
+      if(o.art) R.push([v.pl==='50','无频闪：anti-flicker与电网频率一致']);
+      else R.push([(w._clip||0)<=0.05,'逆光：画面中过曝成白色的部分少于5%']);
       return R; }
     function crit(mark){ var R=rules(); q('.a11-crit').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':(mark?'no':''))+'">'+(r[0]?'✓ ':'○ ')+r[1]+'</div>'; }).join(''); return R; }
     function extra(){ var s=SC[cur], x=q('.a11-x'); x.innerHTML='';
-      if(s.win){ x.innerHTML='<label><input type="checkbox" class="a11-turn"'+(st.turned?' checked':'')+'> Stolni burish: deraza kamera yonida, yuzga yorug‘lik tushadi</label>'; x.querySelector('input').addEventListener('change',function(){ st.turned=this.checked; scene(); render(); }); }
-      if(s.ring){ x.innerHTML='<label><input type="checkbox" class="a11-ring"'+(st.ringOn?' checked':'')+'> LED halqa chirog‘ini yoqish (5600 K)</label>'; x.querySelector('input').addEventListener('change',function(){ st.ringOn=this.checked; scene(); render(); }); } }
+      if(s.win){ x.innerHTML='<label><input type="checkbox" class="a11-turn"'+(st.turned?' checked':'')+'> 转动书桌：让窗户位于摄像头旁，光线照在脸上</label>'; x.querySelector('input').addEventListener('change',function(){ st.turned=this.checked; scene(); render(); }); }
+      if(s.ring){ x.innerHTML='<label><input type="checkbox" class="a11-ring"'+(st.ringOn?' checked':'')+'> 打开LED环形灯（5600 K）</label>'; x.querySelector('input').addEventListener('change',function(){ st.ringOn=this.checked; scene(); render(); }); } }
     function load(name){ cur=name; st={turned:false,ringOn:false}; f0=4+Math.floor(Math.random()*13); w.querySelectorAll('.a11-sc button').forEach(function(b){ b.classList.toggle('on',b.dataset.s===name); });
       q('.a11-ev').value=0; q('.a11-gn').value=0; q('.a11-wb').value=6500; q('.a11-fo').value=f0>10?f0-6:f0+6; q('.a11-pl').value='60'; q('.a11-res').textContent=''; extra(); scene(); render(); }
     ['.a11-ev','.a11-gn','.a11-wb','.a11-fo'].forEach(function(s){ q(s).addEventListener('input',render); }); q('.a11-pl').addEventListener('change',render);
     w.querySelectorAll('.a11-sc button').forEach(function(b){ b.addEventListener('click',function(){ load(b.dataset.s); }); });
-    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Avtomatika '+q('.a11-wb').value+' 选择K  在页面上手动查看'; });
+    q('.a11-awb').addEventListener('click',function(){ var o=sc(); var k=o.Ts+(Math.round((Math.random()*1000-500)/100)*100); q('.a11-wb').value=Math.max(2500,Math.min(7500,k)); render(); q('.a11-res').textContent='Avtomatika '+q('.a11-wb').value+' K已选定——请对照纸张手动微调。'; });
     q('.a11-chk').addEventListener('click',function(){ var R=crit(true), got=R.filter(function(r){return r[0];}).length;
-      q('.a11-res').textContent=SC[cur].nm+': '+got+' / '+R.length+(got===R.length?(cur==='boss'?' ，老板被击败了！':' — a’lo kadr!'):'');
+      q('.a11-res').textContent=SC[cur].nm+': '+got+' / '+R.length+(got===R.length?(cur==='boss'?' ——Boss被击败！直播准备就绪。':' ——画面很棒！'):'');
       w.querySelector('.w-score').textContent=got+' / '+R.length;
       if(window.KG&&KG.setScore) KG.setScore('a11-cam-'+cur,got,R.length,'Kamera: '+SC[cur].nm); });
     setInterval(function(){ var o=sc(), v=val(); if(o.art&&v.pl!=='50'&&w.getBoundingClientRect().bottom>0&&w.getBoundingClientRect().top<innerHeight){ phase+=7; render(); } },160);
@@ -863,10 +863,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="在真实摄像头上试一试"><script type="application/json">
-  [{"t":"摄像头在两个应用中","task":"<p>在浏览器中打开视频通话页面，并试着启动摄像机应用程序.</p>","predict":{"q":"可能会发生什么？","o":["第二个应用程序可能无法获取相机或显示黑色图像","两者总是包含图像","Kompyuter o‘chadi","失去了摄像机权限"],"a":0},"result":"在很多情况下，相机会被打开，而第二个应用程序显示错误或黑色图像.","why":"大多数网络摄像头只能同时向一个应用程序提供图像.","more":"关闭第一个应用程序，然后再试一次.请习惯于在视频通话之前关闭其他相机应用程序."},
-   {"t":"灯具和磨砂","task":"<p>在便宜的LED或光灯下，将相机的反闪调节为60 Hz.</p>","predict":{"q":"这幅图可能会是什么样子？","o":["横向的黑色波罗萨流动","Ranglar inversiyalanadi","Ruxsat pasayadi","Hech narsa"],"a":0},"result":"经常会看到波罗萨或动在镜头上.","why":"50 Hz tarmoqda yoritgich sekundiga 100 marta yorqinlashib-xiralashadi; ekspozitsiya vaqti bu davrga karrali bo‘lmasa, kadr qatorlari turli yorqinlikda chiqadi.","more":"选择50 Hz，或尝试将曝光时间设置为1/50，1/100秒."},
-   {"t":"Qorong‘ida fps","task":"<p>让房间变黑，然后在自动曝光的网络摄像头上快速摇.</p>","predict":{"q":"Nima kuzatiladi?","o":["动作是渐进的 ，并被拉出来","Tasvir silliqlashadi","Ranglar yorqinlashadi","Fokus yaxshilanadi"],"a":0},"result":"摄像头将fps降低以延长曝光时间，使其变得不那么流.","why":"Ekspozitsiya vaqti kadr davridan oshmaydi; ko‘proq yorug‘lik yig‘ish uchun kadrlar siyraklashadi.","more":"打开灯，并比较差异.如果摄像头设置有\"低光补偿\"，请关掉它，然后尝试使用."},
-   {"t":"Kontr-yorug‘","task":"<p>坐在窗外后面，在自动摄像头中看着你的脸.</p>","predict":{"q":"摄像机可以用在什么？","o":["在明亮的窗户上面变黑","窗口变黑","这两者都是理想的","Kamera o‘chadi"],"a":0},"result":"机器会捕捉平均亮度，使面部变得白.","why":"窗户占据了镜头的大部分，所以它被非常明亮的曝光所吸引.","more":"把桌子转向：将窗户放在旁边或在前面.这就是模拟器中的\"窗户后面\"的场景."}]
+  [{"t":"两个应用同时用摄像头","task":"<p>保持“相机”应用打开，在浏览器中打开视频通话页面，尝试开启摄像头。</p>","predict":{"q":"可能会发生什么？","o":["第二个应用可能拿不到摄像头或显示黑屏","两者总是都有画面","电脑关机","摄像头权限丢失"],"a":0},"result":"多数情况下摄像头被占用，第二个应用会报错或显示黑画面。","why":"大多数摄像头同一时间只向一个应用提供画面。","more":"关闭第一个应用后再试。养成视频通话前关闭其他摄像头应用的习惯。"},
+   {"t":"灯光与频闪","task":"<p>在廉价LED灯或荧光灯下，把摄像头的anti-flicker设为60 Hz。</p>","predict":{"q":"画面中可能看到什么？","o":["水平暗条纹不断“滚动”","颜色反转","分辨率下降","什么都没有"],"a":0},"result":"通常能看到在画面中移动的条纹或闪烁。","why":"在50 Hz电网下，灯每秒明暗变化100次；如果曝光时间不是该周期的整数倍，画面各行亮度就会不同。","more":"请选择50 Hz，或试着把曝光时间设为1/50、1/100 s。"},
+   {"t":"暗光下的帧率","task":"<p>把房间调暗，在自动曝光的摄像头前快速挥手。</p>","predict":{"q":"会观察到什么？","o":["动作一卡一卡且拖影","画面变得更流畅","颜色变得更鲜艳","对焦变好"],"a":0},"result":"摄像头为延长曝光而降低帧率——动作出现拖影、不再流畅。","why":"曝光时间不超过帧周期；为收集更多光线，帧变得稀疏。","more":"开灯比较差别。如果摄像头设置中有“Low light compensation”，也可以关闭试试。"},
+   {"t":"逆光","task":"<p>背对窗户坐下，在自动模式的摄像头里看看自己的脸。</p>","predict":{"q":"摄像头会适应什么？","o":["适应明亮的窗户——脸发暗","适应脸部——窗户发暗","两者都理想","摄像头关闭"],"a":0},"result":"自动模式按平均亮度调节，脸变成剪影。","why":"窗户占画面很大部分且非常亮——曝光按它调整。","more":"转动书桌，让窗户在侧面或前方。模拟器中的“窗户在后”场景正是如此。"}]
   </script></div>
 </section>
 
@@ -875,12 +875,12 @@ code{color:var(--accent)}
   <p class="lead-p">模拟器的前三个场景是任务 1。下面是后续题目，由易到难。</p>
 
   <div class="w-match" data-title="2. 参数 → 影响" data-desc="将摄像头参数与它影响最大的画面属性配对。"><script type="application/json">
-  [["Gain / ISO","噪声 （电量） 与亮度相加"],
-   ["曝光时间 （锁）","移动物体的搜索"],
-   ["Diafragma (f-son)","背景色 （切线深度）"],
-   ["Oq balans","总色调 （黄色或蓝）"],
-   ["视角 （FOV）","每个员工可以容纳多少房间"],
-   ["频率 （fps）","Harakat silliqligi"]]
+  [["Gain / ISO","亮度和噪点"],
+   ["曝光时间（快门）","运动物体的拖影"],
+   ["Diafragma (f-son)","背景虚化（景深）"],
+   ["Oq balans","整体色调（偏黄或偏蓝）"],
+   ["视场角（FOV）","房间有多少进入画面"],
+   ["帧率（fps）","运动流畅度"]]
   </script></div>
 
   <h3>3. 视频计算器</h3>
@@ -898,30 +898,30 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a11-calc'); if(!w) return;
-    var Q=[['a） 1080p30的视频，比特速为8 Mbps. 10分钟的录像有多少MB？',600,'MB'],
-      ['b） 4K 视频，50 Mbps. 32 GB 的卡片能容纳多少分钟？',85.33,'daqiqa'],
-      ['c) 180° qoidasi: 25 fps uchun ekspozitsiya 1/x s. x = ?',50,'x'],
-      ['d) 180° qoidasi: 60 fps uchun 1/x s. x = ?',120,'x'],
-      ['e） 1920×1080，24位，30fps的流量是多少兆比分秒？',1492.99,'Mbit/s'],
-      ['在 （f） 和 （e） 中，电流被压缩到8 Mbps. 压缩多少次？',186.6,'marta']];
+    var Q=[['a) 1080p30视频，码率8 Mbit/s。10分钟录像是多少MB？',600,'MB'],
+      ['b) 4K视频，50 Mbit/s。32 GB存储卡能录多少分钟？',85.33,'daqiqa'],
+      ['c) 180°规则：25 fps时曝光为1/x s。x = ?',50,'x'],
+      ['d) 180°规则：60 fps时为1/x s。x = ?',120,'x'],
+      ['e) 未压缩的1920×1080、24位、30 fps码流是多少Mbit/s？',1492.99,'Mbit/s'],
+      ['f) 把(e)中的码流压缩到8 Mbit/s。压缩了多少倍？',186.6,'marta']];
     var box=w.querySelector('.a11-qs');
-    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a11-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="javob"><span class="a11-k"></span>'; box.appendChild(d); });
+    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a11-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="答案"><span class="a11-k"></span>'; box.appendChild(d); });
     w.querySelector('.a11-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a11-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')), ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=0.02*Q[i][1]; var k=d.querySelector('.a11-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a11-res').textContent=got+' / '+Q.length+(got===Q.length?' — zo‘r!':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
-      if(window.KG&&KG.setScore) KG.setScore('a11-calc',got,Q.length,'Video kalkulyator'); });
+      w.querySelector('.a11-res').textContent=got+' / '+Q.length+(got===Q.length?' ——太棒了！':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
+      if(window.KG&&KG.setScore) KG.setScore('a11-calc',got,Q.length,'视频计算器'); });
   })();
   </script>
 
   <div class="w-order" data-title="4. 把摄像机接入直播" data-desc="通过 HDMI 采集把摄像机作为网络摄像头接到计算机的步骤。"><script type="application/json">
-  ["将摄像头安装在支架上并连接到电源 （适配器或完整的电池）","在相机菜单中 ， 删除HDMI输出中的屏幕数据","将摄像头的 HDMI 输出连接到捕捉器，并通过 USB 将捕获器连接到计算机","检查设备控制器是否发现了 capture","在 OBS 或视频呼叫应用中选择捕捉设备作为摄像头","在相机内调整曝光，白平衡和焦点"]
+  ["把摄像机装上三脚架并接上电源（适配器或满电电池）","在摄像机菜单中关闭HDMI输出上的屏幕信息","把摄像机HDMI输出接到采集设备，采集设备通过USB接电脑","在设备管理器中检查采集设备是否已识别","在OBS或视频通话应用中把采集设备选作摄像头","在摄像机上直接设置曝光、白平衡和对焦"]
   </script></div>
 
   <div class="w-quiz" data-title="5. Windows 与摄像头" data-desc="4 道题。"><script type="application/json">
-  [{"q":"在Windows 11中，相机的亮度和对比滑块在哪里？","o":["设置 → 蓝牙和设备 → 相机","设置 → 系统 → 声音","控制面板 → 字体","Vazifalar dispetcheri"],"a":0,"e":"在Windows 11中，摄像头页面显示每个摄像机的基本设置."},
-   {"q":"浏览器无法看到摄像头，但相机应用程序可以使用它.","o":["隐私 → 摄像机权限和浏览器的网站权限","删除相机驱动程序","修改显示器权限","选择投影源"],"a":0,"e":"应用程序和网站级别的权限是分开授予的."},
-   {"q":"摄像头应用程序中录制的视频通常存储在哪里？","o":["图片 → 摄像机录","C:\\Windows\\System32","桌面，始终使用","Savat"],"a":0,"e":"Standart joy — Pictures\\Camera Roll; Kamera ilovasi sozlamalarida o‘zgartirish mumkin."},
-   {"q":"设备控制器中的相机在哪个部分？","o":["摄像机或图像设备","Disk drives","Batteries","Ports (COM & LPT)"],"a":0,"e":"根据您的Windows版本和驱动程序，在其中一个."}]
+  [{"q":"Windows 11中摄像头的亮度和对比度滑块在哪里？","o":["设置 → 蓝牙和其他设备 → 摄像头","设置 → 系统 → 声音","控制面板 → 字体","任务管理器"],"a":0,"e":"Windows 11的“摄像头”页面显示每个摄像头的基本设置。"},
+   {"q":"浏览器找不到摄像头，但“相机”应用中能用。首先检查什么？","o":["隐私 → 摄像头权限，以及浏览器的网站权限","禁用摄像头驱动","更改显示器分辨率","选择投影仪信号源"],"a":0,"e":"应用级权限和网站级权限是分别授予的。"},
+   {"q":"“相机”应用录的视频通常保存在哪里？","o":["图片 → 本机照片（Camera Roll）","C:\\Windows\\System32","总是在桌面","购物车"],"a":0,"e":"默认位置是Pictures\\Camera Roll；可在“相机”应用设置中更改。"},
+   {"q":"摄像头在设备管理器的哪个类别下？","o":["Cameras或Imaging devices","Disk drives","Batteries","Ports (COM & LPT)"],"a":0,"e":"在这两个类别之一，取决于Windows版本和驱动。"}]
   </script></div>
 
   <h3>6. 真实摄像头操作</h3>
@@ -935,9 +935,9 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-quiz" data-title="7. 构图与光线" data-desc="3 个情景。"><script type="application/json">
-  [{"q":"在视频通话中，摄像头从下方 （笔记本电脑在桌面上） 转向.","o":["将摄像头升至眼睛水平 （展位或书籍）","Gain’ni oshirish","在 7500 K 进行白平衡","将fps变为60"],"a":0,"e":"眼睛水平的摄像头提供了自然视角."},
-   {"q":"脸上有一面是黑色的.最简单的解决方案？","o":["坐在白纸或墙壁附近反射光线 （补充）","最大限度的回收","Kontrastni oshirish","Ruxsatni pasaytirish"],"a":0,"e":"To‘ldiruvchi yorug‘lik soyalarni yumshatadi; reflektor sifatida oq yuzalar ham ishlaydi."},
-   {"q":"墙上的白纸是黄色的. 你会怎么做呢？","o":["降低K的白平衡值 （适用于光灯）","增加白平衡K","Ekspozitsiyani pasaytirish","Fokusni o‘zgartirish"],"a":0,"e":"在相机内也选择低K来抵消热 （低K） 光."}]
+  [{"q":"视频通话时摄像头从下方仰拍（笔记本放在桌上）。如何解决？","o":["把摄像头抬到眼睛高度（支架或书本）","提高增益","把白平衡设为7500 K","把帧率设为60"],"a":0,"e":"与眼睛平齐的摄像头透视自然。"},
+   {"q":"脸的一侧很暗。最简单的办法是什么？","o":["在对侧放白纸或靠近墙坐，把光反射回来（补光）","把增益调到最大","提高对比度","降低分辨率"],"a":0,"e":"补光能柔化阴影；白色表面也可当反光板。"},
+   {"q":"画面中脸有点发黄，墙上的白纸也偏黄。你怎么办？","o":["调低白平衡K值（匹配暖光灯）","调高白平衡K值","降低曝光","调整对焦"],"a":0,"e":"要中和暖（低K）光，摄像头也应选低K值。"}]
   </script></div>
 </section>
 
@@ -971,11 +971,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-kamera:</span><b>活动直播</b>在大学活动中，摄像机通过HDMI采集卡连接电脑进行直播。</div>
   </div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"提高收入的主要负面影响？","o":["Shovqin ortadi","Ruxsat pasayadi","Ranglar inversiyalanadi","Fokus yo‘qoladi"],"a":0,"e":"它会增加信号，同时也会增加噪音."},
-   {"q":"在灯照明下，白平衡的正确值是什么？","o":["Taxminan 3000 K","Taxminan 6500 K","Taxminan 10000 K","Ahamiyati yo‘q"],"a":0,"e":"温的光线是低色温."},
-   {"q":"在乌兹别克斯坦的LED灯下，消灭闪的反闪价格是多少？","o":["50 Hz","60 Hz","100 Hz","关闭"],"a":0,"e":"电网的频率是50赫兹."},
-   {"q":"30 fps 的曝光时间符合 180 度规则？","o":["1/60 s","1/30 s","1/15 s","1/1000 s"],"a":0,"e":"1 / (2 × 30) = 1/60 s."},
-   {"q":"连接视频摄像机到计算机的通用方法 （如果没有UVC模式）？","o":["HDMI 输出 → HDMI-USB 捕获设备","连接内存卡","Bluetooth","Audio jek"],"a":0,"e":"捕捉器将HDMI信号转化为计算机的紫外线摄像头."}]
+  [{"q":"提高增益的主要负面影响是什么？","o":["噪点增多","分辨率下降","颜色反转","失焦"],"a":0,"e":"增益在放大信号的同时也放大噪声。"},
+   {"q":"白炽灯下正确的白平衡值是多少？","o":["约 3000 K","约 6500 K","约 10000 K","无关紧要"],"a":0,"e":"暖光——色温低。"},
+   {"q":"在乌兹别克斯坦，LED灯下消除频闪的anti-flicker值是多少？","o":["50 Hz","60 Hz","100 Hz","关闭"],"a":0,"e":"电网频率是50 Hz。"},
+   {"q":"30 fps时符合180°规则的曝光时间是多少？","o":["1/60 s","1/30 s","1/15 s","1/1000 s"],"a":0,"e":"1 / (2 × 30) = 1/60 s."},
+   {"q":"（没有UVC模式时）把摄像机接到电脑做实时画面的通用方法是什么？","o":["HDMI输出 → HDMI-USB采集设备","连接存储卡","Bluetooth","Audio jek"],"a":0,"e":"采集设备把HDMI信号变成电脑可识别的UVC摄像头。"}]
   </script></div>
 </section>
 
@@ -997,18 +997,18 @@ code{color:var(--accent)}
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习课题：<b>“现代摄像机和网络摄像头技术性能分析”</b>（4 学时）。针对你题号中的任务，依据官方技术数据比较至少 3 台摄像设备（网络摄像头、摄像机或相机）：传感器、分辨率与帧率、镜头与视场角（FOV）、对焦、连接方式（USB/UVC、HDMI）、麦克风、对光照条件的适应能力。用选定的摄像头（或你自己的）做一次带白纸的“前/后”对比实验。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["学生在家上线课程 （便宜的网络摄像头）.",
-   "教师的视频课程工作室 （高质量，永久性位置）.",
-   "会议室用于主任的会议 （广角，自动定位）.",
-   "大学活动直播 （摄像机 + 捕捉装置）",
-   "实验室实验的近距离展示 （宏观，文档摄像头）.",
-   "记录体育赛事 （60fps或以上，放大）.",
-   "在线考试的检查 （可信面部图像）.",
-   "视频短片的垂直格式，用于电报频道.",
-   "晚上在低光环境下播放.",
-   "远程医疗咨询 （颜色清晰度很重要）",
-   "移动下载社区或学校活动 （稳定性很重要）.",
-   "电脑游戏流 （网络摄像头 + 绿色背景）"]
+  ["学生在家上网课（廉价摄像头）。",
+   "教师的视频课程工作室（高画质、固定场地）。",
+   "教研室会议用会议摄像头（广角、自动取景）。",
+   "大学活动直播（摄像机 + 采集设备）。",
+   "近距离展示实验（微距、实物展台）。",
+   "录制体育比赛（60 fps及以上、变焦）。",
+   "在线考试监考（清晰可靠的面部画面）。",
+   "为Telegram频道制作竖屏短视频。",
+   "弱光条件下的晚间直播。",
+   "远程医疗咨询（颜色准确性很重要）。",
+   "社区或学校活动的移动拍摄（防抖很重要）。",
+   "电脑游戏主播（摄像头 + 绿幕）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1205,7 +1205,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1219,7 +1219,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1240,7 +1240,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1351,7 +1351,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

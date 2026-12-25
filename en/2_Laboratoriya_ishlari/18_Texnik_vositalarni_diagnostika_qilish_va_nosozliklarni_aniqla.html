@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Belgi (simptom)","d":"The state that the user sees or hears: slowness, congestion, blue screen, noise."},
-   {"t":"Hypothesis (possible cause)","d":"A hypothesis that explains the symptoms, and which is either confirmed or refuted by evidence."},
-   {"t":"Reliability Monitor","d":"Windows tool (perfmon /rel): stability index by days (110), app errors, windows errors, updates and installations."},
-   {"t":"Event Viewer","d":"eventvwr.msc: tizim, ilovalar va xavfsizlik hodisalari. Har bir hodisaning manbai (Source), kodi (Event ID) va darajasi bor."},
-   {"t":"Kernel-Power 41","d":"It indicates that the system has been rebooted without being shut down, and it doesn't tell you why: power outage, overheating, hardware failure or freezing."},
-   {"t":"S.M.A.R.T.","d":"The self-monitoring system of the disks: redistributed sectors, errors, temperature, wear."},
-   {"t":"sfc and DISM","d":"sfc /scannow — buzilgan tizim fayllarini tekshirib tiklaydi; DISM /RestoreHealth — sfc foydalanadigan tizim tasvirini tuzatadi."},
-   {"t":"Method of separation (isolation)","d":"To reduce the problem to a single piece: another cable, another port, another computer, safe mode -- just change one thing at a time."}
+   {"t":"Belgi (simptom)","d":"What the user sees or hears: slowness, freezing, blue screen, noise. A symptom is not the cause."},
+   {"t":"Hypothesis (probable cause)","d":"A guess that explains the symptoms. Diagnostics confirm or reject it with evidence."},
+   {"t":"Reliability Monitor","d":"A Windows tool (perfmon /rel): a stability index by day (1–10), application errors, Windows errors, updates and installations."},
+   {"t":"Event Viewer","d":"eventvwr.msc: system, application and security events. Each event has a Source, an Event ID and a level."},
+   {"t":"Kernel-Power 41","d":"Indicates that the system restarted without shutting down properly. It does not name the cause: power, overheating, hardware or a freeze."},
+   {"t":"S.M.A.R.T.","d":"The disk self-monitoring system: reallocated sectors, errors, temperature, wear. A disk’s “medical record”."},
+   {"t":"sfc and DISM","d":"sfc /scannow checks and repairs damaged system files; DISM /RestoreHealth fixes the system image that sfc relies on."},
+   {"t":"Isolation method","d":"Narrow the problem down to one part: another cable, another port, another computer, safe mode. Change only one thing at a time."}
   ]
   </script></div>
 </section>
@@ -684,10 +684,10 @@ code{color:var(--accent)}
     <tr><td>Which link of the network is broken?</td><td>ipconfig, ping, nslookup, tracert</td><td>Command Prompt</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"The Kernel-Power 41 event always indicates a power block failure.","a":false,"e":"It just says that the system didn't turn off properly, which could be caused by overheating, power failure, hardware error or forced shutdown with a button."},
-   {"s":"Diagnostics only need to change one thing at a time.","a":true,"e":"Otherwise, you don't know which changes helped (or hurt)."},
-   {"s":"The reliability monitor displays the date when the problem started and which updates were installed that day.","a":true,"e":"The daily details at the bottom of the graph show errors and settings in the Report row."},
-   {"s":"If a problem occurs, the first step is to reinstall Windows.","a":false,"e":"This is a last resort: there's a risk of losing time and data, for reasons that may remain unknown."}]
+  [{"s":"A Kernel-Power 41 event always means a faulty power supply.","a":false,"e":"It only says the system did not shut down properly. The cause may be overheating, power, a hardware fault or a forced shutdown with the button."},
+   {"s":"In diagnostics you should change only one thing at a time.","a":true,"e":"Otherwise you will not know which change helped (or broke things)."},
+   {"s":"Reliability Monitor shows the day the problem started and the updates installed that day.","a":true,"e":"The daily details below the chart show errors, and installations in the “Information” rows."},
+   {"s":"When a problem appears, the first step is to reinstall Windows.","a":false,"e":"That is the very last resort: high risk of losing time and data, and the cause may stay unknown."}]
   </script></div>
 </section>
 
@@ -791,18 +791,18 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
   <script>
   (function(){
     var W=document.getElementById('a18-g'); if(!W) return;
-    var T=['Temperature monitoring and physical examination (ventilator, dust)','S.M.A.R.T. holati + chkdsk','Windows xotira diagnostikasi (mdsched.exe)','powercfg /batteryreport','Reliability Monitor + Event Log (Application) is also available .','DISM + sfc / scannow','ping / nslookup / ipconfig','Visual inspection and separation of cables and ports','Task Manager (Processes, Launch) + Antivirus is also included'];
+    var T=['Temperature monitoring + physical check (fan, dust)','S.M.A.R.T. status + chkdsk','Windows Memory Diagnostic (mdsched.exe)','powercfg /batteryreport','Reliability Monitor + Event Viewer (Application)','DISM + sfc /scannow','ping / nslookup / ipconfig','Visual check of cables and ports, isolation','Task Manager (Processes, Startup) + antivirus'];
     var C=[
-      {h:'Automatically restart after lunch',s:'The computer would shut down and restart every 20 to 30 minutes during heavy video editing, the fan was running too high, the top of the housing was hot.',e:'System | Kernel-Power | ID 41 | Critical\nThe system has rebooted without cleanly shutting down first.\n(har kuni 14:00–16:00 oralig‘ida, 9 marta)',c:['The attraction (the smoke, the fan)','Windows license has expired','Brauzer kengaytmasi','The DNS server is not working'],a:0,t:0,hint:'The fan and the heat are the most important pieces of evidence.',why:'Yuklama ostida o‘chish + baland ventilyator + issiq korpus = termik himoya. Harorat dasturi va chang tozalash bilan tasdiqlanadi.'},
-      {h:'Files are slow to open, Explorer freezes',s:'Folders are slow to open for a month, sometimes "File not read" error. Disk activity is often 100%.',e:'System | Disk | ID 7 | Error\nThe device, \\Device\\Harddisk0\\DR0, has a bad block.\nSystem | Disk | ID 153 | Warning\nThe IO operation at logical block address … was retried.',c:['Disk failure started','Klaviatura drayveri','Monitor kabeli','Low screen resolution'],a:0,t:1,hint:'What is a bad block?',why:'Disk 7 and 153 Bad blocks and retries.'},
-      {h:'Various blue screens',s:'An additional 8 GB memory module was installed last night. Since then, random blue screen: MEMORY_MANAGEMENT, sometimes other codes.',e:'System | BugCheck | ID 1001 | Error\nThe computer has rebooted from a bugcheck.\nThe bugcheck was: 0x0000001a (…)',c:['The new memory module is faulty or incompatible','Printer drayveri','Router sozlamalari','Sichqoncha batareyasi'],a:0,t:2,hint:'What changed? What was installed last night?',why:'O‘zgarish + xotira bilan bog‘liq ko‘k ekranlar. mdsched.exe bilan sinang; yangi modulni olib, xato yo‘qolishini ham tekshiring (ajratish).'},
-      {h:'Notebook is not charging',s:'A three-year-old laptop goes from 100 percent to 40 minutes, and when it\'s new, it lasts about five hours.',e:'powercfg /batteryreport\nDESIGN CAPACITY        52 000 mWh\nFULL CHARGE CAPACITY   19 800 mWh',c:['Battery is worn out (low power)','The screen is too bright','Wi-Fi drivers are','Windows yangilanmagan'],a:0,t:3,hint:'Separate the two containers.',why:'19 800 / 52 000 ≈ 38%. The battery has lost most of its capacity and needs to be replaced.'},
-      {h:'Word closes every day',s:'Only Word (not other applications) will shut down abruptly while running. The problem started after I installed the translation plugin a week ago.',e:'Application | Application Error | ID 1000 | Error\nFaulting application name: WINWORD.EXE\nFaulting module name: translatorAddin.dll',c:['Plugin (add-on) is not working','Operative memory failure','Quvvat bloki','Monitor drayveri'],a:0,t:4,hint:'See the row Faulting module.',why:'Error module plug-in DLL. Try Word in safe mode (Ctrl open) and then remove or update the plugin.'},
-      {h:'Disorders after a power outage',s:'A power outage occurred while I was working. Since then, the "Settings" window does not open and some system applications give errors. Disk SMART status Healthy.',e:'sfc /verifyonly\nWindows Resource Protection found integrity violations.',c:['System files are corrupted','Klaviatura nosoz','Slow internet speed','Kamera o‘chirilgan'],a:0,t:5,hint:'The disk is fine, but what did the system file check say?',why:'The unexpected switch corrupted the system files. dism/restorehealth, then sfc /scannow will fix it. ups protects in future.'},
-      {h:'Wi-Fi enabled, sites not opening',s:'The Wi-Fi signal is full. Telegram works, but the browser says "Server not found".',e:'C:\\> ping 8.8.8.8\nReply from 8.8.8.8: bytes=32 time=38ms TTL=115\nC:\\> nslookup google.com\n*** Request to … timed-out',c:['DNS muammosi','The Wi-Fi adapter is broken','Monitor kabeli','Protsessor qizigan'],a:0,t:6,hint:'Line 1 indicates whether there is Internet over IP.',why:'The IP address is used to access the Internet, and names cannot be found DNS. ipconfig /flushdns, check or replace a DNS server.'},
-      {h:'Monitor No signal and the computer is running',s:'Tozalashdan keyin kompyuter yonadi, ventilyatorlar aylanadi, lekin monitor «No signal». Kompyuterda diskret videokarta bor; kabel onaplata panelidagi HDMI portiga ulangan.',e:'(jurnal yo‘q — tasvir umuman chiqmayapti)',c:['The cable is connected to the wrong port (video card instead of motherboard)','Windows virus','Batareya eskirgan','DNS muammosi'],a:0,t:7,hint:'If it\'s a discrete card, what port does the image come from?',why:'When a discrete video card is installed, the image usually comes out of its ports. 10 second solution to connect the cable to the video card port.'},
-      {h:'Everything is slow, the fan won\'t stop',s:'Yangi o‘rnatilgan «bepul tezlatgich»dan keyin kompyuter sekinlashdi. Vazifalar dispetcherida noma’lum jarayon doimiy 80–90% CPU oladi; Ishga tushirish ro‘yxatida 14 ta dastur.',e:'Vazifalar dispetcheri › Jarayonlar\nsvc_update_helper.exe    CPU 87%    Noma’lum nashriyotchi',c:['Loading unnecessary or malicious software','Monitor nosozligi','Klaviatura drayveri','Printer navbati'],a:0,t:8,hint:'Who\'s eating the CPU, and since when?',why:'Process from unknown publisher + new accelerator . Delete the program, clean the startup, and run a full antivirus scan.'},
-      {h:'Printer Offline, but others will print',s:'The network printer is offline on your computer. The colleagues are adding and printing in a different way. The IP address in the printer menu is different from last night\'s.',e:'C:\\> ping 192.168.1.45\nRequest timed out.\nPrinter ekrani: IP 192.168.1.52',c:['The printer IP address has changed, the port is pointing to the old one','The printer cartridge is out','Kompyuter qizigan','Ovoz drayveri'],a:0,t:6,hint:'Ping the old IP and compare it to the new IP on your printer.',why:'DHCP changed the printer\'s address. Putting the port to a new IP and giving the printer a permanent address (reservation) on the router.'}
+      {h:'Restarts by itself in the afternoon',s:'During heavy work (video editing) the computer shuts off and restarts within 20–30 minutes. The fan is very loud, the top of the case is hot.',e:'System | Kernel-Power | ID 41 | Critical\nThe system has rebooted without cleanly shutting down first.\n(daily between 14:00–16:00, 9 times)',c:['Overheating (dust, fan)','The Windows license has expired','Browser extension','The DNS server is not working'],a:0,t:0,hint:'Fan and heat are the key evidence. 41 only says “did not shut down properly”.',why:'Shutdown under load + loud fan + hot case = thermal protection. Confirm with temperature software and dust cleaning.'},
+      {h:'Files open slowly, Explorer freezes',s:'For a month folders have opened slowly, sometimes with “The file could not be read”. Disk activity is often 100%. The computer is 6 years old, with an HDD.',e:'System | Disk | ID 7 | Error\nThe device, \\Device\\Harddisk0\\DR0, has a bad block.\nSystem | Disk | ID 153 | Warning\nThe IO operation at logical block address … was retried.',c:['The disk has started to fail','Keyboard driver','Monitor cable','The screen resolution is low'],a:0,t:1,hint:'The event source is “Disk”. What does bad block mean?',why:'Disk 7 and 153 — bad blocks and retries. Back up urgently, then analyze SMART and replace.'},
+      {h:'Various blue screens',s:'Yesterday an extra 8 GB memory module was installed. Since then, blue screens at random moments: MEMORY_MANAGEMENT, sometimes other codes.',e:'System | BugCheck | ID 1001 | Error\nThe computer has rebooted from a bugcheck.\nThe bugcheck was: 0x0000001a (…)',c:['The new memory module is faulty or incompatible','Printer drayveri','Router settings','Mouse battery'],a:0,t:2,hint:'What changed? What was installed yesterday?',why:'A change + memory-related blue screens. Test with mdsched.exe; also remove the new module and check whether the error disappears (isolation).'},
+      {h:'The laptop does not hold a charge',s:'A 3-year-old laptop drops from 100% to off in 40 minutes. When new it ran about 5 hours. The workload is as usual.',e:'powercfg /batteryreport\nDESIGN CAPACITY        52 000 mWh\nFULL CHARGE CAPACITY   19 800 mWh',c:['The battery is worn (capacity has fallen)','The screen is very bright','The Wi‑Fi driver','Windows yangilanmagan'],a:0,t:3,hint:'Divide one capacity by the other.',why:'19,800 / 52,000 ≈ 38%. The battery has lost much of its capacity — it needs replacing.'},
+      {h:'Word closes every day',s:'Only Word (no other programs) closes suddenly during work. The problem began a week ago after installing a translation plug-in.',e:'Application | Application Error | ID 1000 | Error\nFaulting application name: WINWORD.EXE\nFaulting module name: translatorAddin.dll',c:['A faulty plug-in (add-in)','Faulty RAM','Power supply','Monitor drayveri'],a:0,t:4,hint:'Look at the “Faulting module” line.',why:'The faulting module is the plug-in DLL. Test Word in safe mode (hold Ctrl while opening), then disable or update the plug-in.'},
+      {h:'“Oddities” after a power cut',s:'The power went off during work. Since then “Settings” will not open and some system apps throw errors. Disk SMART status is Healthy.',e:'sfc /verifyonly\nWindows Resource Protection found integrity violations.',c:['System files are corrupted','The keyboard is faulty','Slow internet speed','The camera is disabled'],a:0,t:5,hint:'The disk is healthy, but what did the system file check say?',why:'The unexpected shutdown damaged system files. DISM /RestoreHealth, then sfc /scannow fixes it. A UPS protects in future.'},
+      {h:'Wi‑Fi is there, websites do not open',s:'The Wi‑Fi icon is full. Telegram works, but the browser says “Server not found”.',e:'C:\\> ping 8.8.8.8\nReply from 8.8.8.8: bytes=32 time=38ms TTL=115\nC:\\> nslookup google.com\n*** Request to … timed-out',c:['DNS problem','The Wi‑Fi adapter is faulty','Monitor cable','The processor has overheated'],a:0,t:6,hint:'Line 1 shows whether the Internet is reachable by IP.',why:'The Internet is reachable by IP but names are not found — DNS. Run ipconfig /flushdns, check or change the DNS server.'},
+      {h:'Monitor says “No signal” but the computer runs',s:'After cleaning, the computer powers on and fans spin, but the monitor says “No signal”. It has a discrete graphics card; the cable is in the motherboard’s HDMI port.',e:'(no log — there is no picture at all)',c:['The cable is in the wrong port (motherboard instead of graphics card)','Windows virus','The battery is worn out','DNS problem'],a:0,t:7,hint:'With a discrete card, which port does the picture come from?',why:'With a discrete graphics card installed, the picture usually comes from its ports. Plugging the cable into the card is a 10-second fix.'},
+      {h:'Everything is slow, the fan never stops',s:'The computer slowed down after installing a new “free booster”. In Task Manager an unknown process constantly takes 80–90% CPU; the Startup list has 14 programs.',e:'Task Manager › Processes\nsvc_update_helper.exe    CPU 87%    Unknown publisher',c:['Load from unwanted or malicious software','Monitor nosozligi','Keyboard driver','Printer queue'],a:0,t:8,hint:'What is “eating” the CPU, and since when?',why:'A process from an unknown publisher + a new “booster”. Uninstall the program, clean up startup, run a full antivirus scan.'},
+      {h:'The printer is “Offline”, but others can print',s:'A network printer shows “Offline” on your computer. Colleagues added it another way and are printing. The IP address in the printer menu differs from yesterday’s.',e:'C:\\> ping 192.168.1.45\nRequest timed out.\nPrinter screen: IP 192.168.1.52',c:['The printer’s IP address changed, the port still points to the old one','The printer cartridge is empty','The computer has overheated','Audio driver'],a:0,t:6,hint:'Ping the old IP and compare with the new IP on the printer.',why:'DHCP changed the printer’s address. Point the port to the new IP and give the printer a permanent address on the router (reservation).'}
     ];
     var i, sc, sel, done, hinted, res;
     function shuffle(a){ for(var k=a.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=a[k];a[k]=a[j];a[j]=t; } return a; }
@@ -812,7 +812,7 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
       c.co=shuffle(c.c.map(function(x,k){return k;}));
       var h='<div class="a18-case"><h5>'+(i+1)+'. '+c.h+'</h5><p style="margin:0;font-size:.9rem">'+c.s+'</p><div class="a18-ev">'+c.e+'</div>';
       h+='<div class="a18-q">Ehtimoliy sabab:</div><div class="a18-opts" data-g="c">'+c.co.map(function(k){return '<button type="button" data-k="'+k+'">'+c.c[k]+'</button>';}).join('')+'</div>';
-      h+='<div class="a18-q">Tasdiqlovchi vosita:</div><div class="a18-opts" data-g="t">'+T.map(function(x,k){return '<button type="button" data-k="'+k+'">'+x+'</button>';}).join('')+'</div><div class="a18-fb" id="a18-fb"></div></div>';
+      h+='<div class="a18-q">Verification tool:</div><div class="a18-opts" data-g="t">'+T.map(function(x,k){return '<button type="button" data-k="'+k+'">'+x+'</button>';}).join('')+'</div><div class="a18-fb" id="a18-fb"></div></div>';
       document.getElementById('a18-body').innerHTML=h;
       document.getElementById('a18-pr').textContent='Holat '+(i+1)+' / '+C.length+' · ball: '+sc;
     }
@@ -822,16 +822,16 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
     });
     document.getElementById('a18-hint').addEventListener('click',function(){ if(done||hinted) return; hinted=true; sc=Math.max(0,sc-1); document.getElementById('a18-fb').innerHTML=':ik-savol: '+C[i].hint; document.getElementById('a18-pr').textContent='Holat '+(i+1)+' / '+C.length+' · ball: '+sc; });
     document.getElementById('a18-ok').addEventListener('click',function(){
-      if(done) return; if(sel.c<0||sel.t<0){ document.getElementById('a18-fb').innerHTML=':ik-ogoh: Sabab va vositani tanlang.'; return; }
+      if(done) return; if(sel.c<0||sel.t<0){ document.getElementById('a18-fb').innerHTML=':ik-ogoh: Choose the cause and the tool.'; return; }
       done=true; var c=C[i], p=0;
       W.querySelectorAll('[data-g=c] button').forEach(function(x){ if(+x.dataset.k===c.a) x.classList.add('r'); else if(x.classList.contains('sel')) x.classList.add('x'); });
       W.querySelectorAll('[data-g=t] button').forEach(function(x){ if(+x.dataset.k===c.t) x.classList.add('r'); else if(x.classList.contains('sel')) x.classList.add('x'); });
       if(sel.c===c.a) p++; if(sel.t===c.t) p++; sc+=p; res.push(p);
       document.getElementById('a18-fb').innerHTML=(p===2?':ik-ok: ':p===1?':ik-ogoh: ':':ik-yoq: ')+'<b>+'+p+'</b> · '+c.why;
       document.getElementById('a18-pr').textContent='Holat '+(i+1)+' / '+C.length+' · ball: '+sc;
-      if(i===C.length-1){ var s=document.getElementById('a18-sum'); s.innerHTML=(sc>=16?':ik-kubok: ':'')+'Yakuniy natija: '+sc+' / 20'+(sc>=16?' — diagnost darajasi!':' Try again for 16+.'); s.style.color=sc>=16?'var(--ok)':'var(--warn)'; }
+      if(i===C.length-1){ var s=document.getElementById('a18-sum'); s.innerHTML=(sc>=16?':ik-kubok: ':'')+'Final result: '+sc+' / 20'+(sc>=16?' — a diagnostician\'s level!':' — try again to get 16+.'); s.style.color=sc>=16?'var(--ok)':'var(--warn)'; }
     });
-    document.getElementById('a18-next').addEventListener('click',function(){ if(!done){ document.getElementById('a18-fb').innerHTML=':ik-info: Avval javobni tekshiring.'; return; } if(i<C.length-1){ i++; show(); } });
+    document.getElementById('a18-next').addEventListener('click',function(){ if(!done){ document.getElementById('a18-fb').innerHTML=':ik-info: Check the answer first.'; return; } if(i<C.length-1){ i++; show(); } });
     document.getElementById('a18-re').addEventListener('click',start);
     start();
   })();
@@ -839,10 +839,10 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"169.254 manzili","task":"<p><code>ipconfig</code> natijasida Wi‑Fi adapterining IPv4 manzili <code>169.254.23.7</code>.</p>","predict":{"q":"What does this mean?","o":["Hammasi joyida","The computer could not get an address from the DHCP server","DNS server location","Provider-provided external IP"],"a":1},"result":"APIPA address: DHCP is not responding.","why":"Windows DHCP’dan manzil ololmasa, o‘ziga 169.254.x.x manzil beradi — Internetga chiqib bo‘lmaydi.","more":"Router, Wi‑Fi paroli, DHCP xizmati va kabelni tekshiring; <code>ipconfig /release</code> va <code>/renew</code>."},
-   {"t":"Safe mode test","task":"<p>The computer restarts every 10 minutes in normal mode, and it works without problems for an hour in safe mode.</p>","predict":{"q":"Which way does the hypothesis move?","o":["Device failure (processor)","A third-party driver or program","Monitor kabeli","Klaviatura"],"a":1},"result":"Maybe it's a program or driver that loads at startup.","why":"Safe mode is loaded with a minimum of drivers and services, so if there's no problem, the software is more likely to be at fault than the hardware.","more":"The next step is to use \"clean install\" (msconfig) to launch services in batches and find the culprit."},
-   {"t":"One change rule","task":"<p>The technician replaced the RAM, updated the drivers and changed the thermostat at the same time.</p>","predict":{"q":"What was the reason?","o":["RAM","Drayver","Qizish","Aniqlab bo‘lmaydi"],"a":3},"result":"Sababni bilmaymiz.","why":"If you do three things at the same time, it's not clear which of them will help -- if the problem comes back, we start again.","more":"Testing one change at a time and each of them seems slower, but it's more accurate and less expensive."},
-   {"t":"Ping is working, no site","task":"<p><code>ping 8.8.8.8</code> — javob bor. <code>ping google.com</code> — «Ping request could not find host google.com».</p>","predict":{"q":"Which loop is broken?","o":["Wi‑Fi","Router","DNS","Monitor"],"a":2},"result":"DNS: name not converted to IP address.","why":"IP orqali aloqa bor; nom bilan esa yo‘q — demak nomlarni hal qilish ishlamayapti.","more":"<code>nslookup</code>, <code>ipconfig /flushdns</code>, and the adapter DNS settings."}]
+  [{"t":"A 169.254 address","task":"<p><code>ipconfig</code> shows the Wi‑Fi adapter’s IPv4 address as <code>169.254.23.7</code>.</p>","predict":{"q":"What does this mean?","o":["Everything is fine","The computer could not get an address from the DHCP server","The DNS server address","The external IP given by the provider"],"a":1},"result":"An APIPA address: DHCP did not respond.","why":"If Windows gets no address from DHCP, it assigns itself 169.254.x.x — you cannot get online.","more":"Check the router, Wi‑Fi password, DHCP service and cable; <code>ipconfig /release</code> and <code>/renew</code>."},
+   {"t":"Safe mode test","task":"<p>In normal mode the computer freezes every 10 minutes. In Safe Mode it ran for an hour without problems.</p>","predict":{"q":"Which way does the hypothesis shift?","o":["A hardware fault (processor)","A third-party driver or program","Monitor cable","Keyboard"],"a":1},"result":"Probably a program or driver that loads at startup.","why":"Safe mode loads with minimal drivers and services. If the problem disappears there, suspect software rather than hardware.","more":"Next step: a “clean boot” (msconfig), enabling services group by group to find the culprit."},
+   {"t":"The one-change rule","task":"<p>A technician at once replaced the RAM, updated the drivers and renewed the thermal paste. The blue screen disappeared.</p>","predict":{"q":"What was the cause?","o":["RAM","Driver","Qizish","It cannot be determined"],"a":3},"result":"We do not know the cause.","why":"Three changes at once — it is unknown which one helped. If the problem returns, you start from zero again.","more":"One change at a time, testing each, looks slower but is more precise and cheaper."},
+   {"t":"Ping works, the site does not","task":"<p><code>ping 8.8.8.8</code> — there is a reply. <code>ping google.com</code> — “Ping request could not find host google.com”.</p>","predict":{"q":"Which link is broken?","o":["Wi‑Fi","Router","DNS","Monitor"],"a":2},"result":"DNS: the name is not being turned into an IP address.","why":"The connection works by IP but not by name — so name resolution is not working.","more":"<code>nslookup</code>, <code>ipconfig /flushdns</code>, the adapter’s DNS settings."}]
   </script></div>
 </section>
 
@@ -855,26 +855,26 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 
   <h3>Task 2. The 6-step method</h3>
   <div class="w-order" data-title="Put the steps in order" data-desc="The correct sequence of the troubleshooting method."><script type="application/json">
-  ["Identify the problem: ask, re-create characters, what has changed?","Hypothesising a likely cause","Testing the hypothesis with evidence","Drafting and implementation of the Solution Plan","Confirmation of full operation and preventive measures","Documenting the sign, cause, solution and outcome"]
+  ["Identify the problem: ask, reproduce the symptoms, “what changed?”","Form a hypothesis about the probable cause","Test the hypothesis with evidence","Draw up and carry out a solution plan","Confirm full functionality and take preventive measures","Document the symptom, cause, solution and result"]
   </script></div>
 
   <h3>Task 3. A tool and its purpose</h3>
   <div class="w-match" data-title="Match them"><script type="application/json">
-  [["perfmon /rel","Stability and error history by days"],
-   ["eventvwr.msc","Detailed events with source and code"],
-   ["mdsched.exe","Checking the memory during a reload"],
-   ["chkdsk C: /scan","NTFS file system is checked online"],
-   ["sfc /scannow","Check and restore protected system files"],
-   ["powercfg /batteryreport","Battery capacity and age history"],
-   ["nslookup","Checking DNS response by domain name"]]
+  [["perfmon /rel","History of stability and errors by day"],
+   ["eventvwr.msc","Detailed events with sources and codes"],
+   ["mdsched.exe","Testing RAM during a restart"],
+   ["chkdsk C: /scan","Online check of the NTFS file system"],
+   ["sfc /scannow","Checking and repairing protected system files"],
+   ["powercfg /batteryreport","Battery capacity and wear history"],
+   ["nslookup","Checking the DNS answer for a domain name"]]
   </script></div>
 
   <h3>Task 4. Interpret the event</h3>
   <div class="w-quiz" data-title="Reading the log"><script type="application/json">
-  [{"q":"The system log has both Kernel-Power 41 and EventLog 6008 at the same time.","o":["The system stopped unexpectedly without shutting down properly","Windows updated successfully","The printer is out of paper","User has entered an incorrect password"],"a":0,"e":"Ikkalasi ham kutilmagan o‘chishni qayd etadi; sabab esa boshqa dalillardan topiladi."},
-   {"q":"«Application Error 1000» hodisasida «Faulting module name: nvlddmkm.sys» emas, balki «someplugin.dll» ko‘rsatilgan. Birinchi gipoteza?","o":["This plugin/library is the culprit","Videokarta kuygan","Disk nosoz","Elektr tarmog‘i"],"a":0,"e":"Error module is the most obvious trace. Please uninstall and try again."},
-   {"q":"For a week, the stability index was 10, on the 12th it went down to 4, and that day there's an update of the graphics driver in the \"News\" column.","o":["Driver update strong suspect, should be tested backwards","Indeks ahamiyatsiz","Disk almashtirilsin","Get a new monitor"],"a":0,"e":"Vaqt bo‘yicha moslik — kuchli dalil; Roll Back bilan gipotezani tekshirish mumkin."},
-   {"q":"The number of disk 153 alerts is increasing day by day.","o":["Back up important data","Defragmenting the disk","Reinstalling Windows","Doing nothing"],"a":0,"e":"A disk failure may be developing data-first."}]
+  [{"q":"The system log shows both “Kernel-Power 41” and “EventLog 6008” at the same time. What does this confirm?","o":["The system stopped unexpectedly, without shutting down properly","Windows was updated successfully","The printer ran out of paper","The user entered the wrong password"],"a":0,"e":"Both record an unexpected shutdown; the cause is found from other evidence."},
+   {"q":"An “Application Error 1000” event shows “Faulting module name: someplugin.dll” rather than “nvlddmkm.sys”. The first hypothesis?","o":["That plug-in/library is to blame","The graphics card has burned out","Disk nosoz","The power grid"],"a":0,"e":"The faulting module is the clearest clue. Disable the plug-in and test again."},
+   {"q":"For a week the stability index was 10; on the 12th it dropped to 4, and that day’s “Information” row shows a graphics driver update. Conclusion?","o":["The driver update is a strong suspect; roll it back and test","The index does not matter","Replace the disk","Buy a new monitor"],"a":0,"e":"Matching timing is strong evidence; you can test the hypothesis with Roll Back."},
+   {"q":"Disk 153 warnings grow day by day. The first thing to do?","o":["Back up the important data","Defragmenting the disk","Reinstalling Windows","Doing nothing"],"a":0,"e":"A disk failure may be developing — data comes first."}]
   </script></div>
 
   <h3>Task 5. A “medical check-up” of your computer</h3>
@@ -897,7 +897,7 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 <section class="sec" data-toc="Procedure and report" data-sub="Report">
   <h2>Procedure and report format</h2>
   <div class="w-order" data-title="Lab work sequence" data-desc="Put the stages of the work in the correct order."><script type="application/json">
-  ["Download basic information about your computer (model, operating system, disk type)","Evaluation of the overall situation with a confidence monitor","Filter critical and error events in the event log","Check memory, disk, system files and battery","Checking the network from bottom to top","Scheduling hypotheses and evidence for the problems found","Compilation of recommendations and diagnostic report"]
+  ["Write down basic computer details (model, OS, disk type)","Assess the overall state with Reliability Monitor","Filter critical and error events in Event Viewer","Check memory, disk, system files and battery","Check the network from the bottom up","Enter hypotheses and evidence for the problems found into a table","Draw up recommendations and a diagnostic report"]
   </script></div>
   <p><b>Report</b> file: <code>Lab18_Familiya_Guruh.pdf</code>. Its form is a “Diagnostics record”:</p>
   <ul class="checklist">
@@ -929,11 +929,11 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
     <h3>Boss level: “The department computer: 3 complaints”</h3>
     <p>Three complaints about one computer: (1) the first start in the morning takes 5 minutes; (2) in the afternoon it sometimes switches off; (3) Excel freezes on large files. Reliability Monitor: a “new antivirus” was installed 3 weeks ago, and since then the index has been 6–7. Log: 1–2 Kernel-Power 41 events every day; no Disk errors. Task Manager: 11 programs at startup; 4 GB of RAM, 95% used when Excel is open. A layer of dust on the fan vents. <span class="xp">+50 XP</span></p>
     <div class="w-match" data-title="Link each complaint with its cause and solution"><script type="application/json">
-    [["Slow loading in the morning","Delete unnecessary startup programs and second antivirus"],
-     ["Turn off after midnight (Kernel-Power 41)","Heating: Dust removal and temperature monitoring"],
-     ["Excel to be stored in large files","Lack of RAM Increase RAM or optimize performance"],
-     ["No disk errors or","Disk replacement is not required at this time"],
-     ["Stability index decline 3 weeks earlier","Time-based compatibility: check the installed application for this day"]]
+    [["Slow boot in the morning","Unneeded startup programs and a second antivirus — remove the extras"],
+     ["Shutting off in the afternoon (Kernel-Power 41)","Overheating: clean out dust and monitor temperature"],
+     ["Excel freezing on large files","Not enough RAM — add RAM or optimize the way of working"],
+     ["No disk errors","No need to replace the disk for now"],
+     ["A drop in the stability index 3 weeks ago","Matching timing: check the program installed that day"]]
     </script></div>
     <p style="margin-top:10px"><b>Extra (for the report):</b> fill in a “Diagnostics record” for this computer: evidence, conclusion, priority and planned recommendations for each complaint.</p>
   </div>
@@ -942,11 +942,11 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The command that opens the trust monitor?","o":["perfmon /rel","eventvwr","mdsched","msinfo"],"a":0,"e":"perfmon /rel stability index and error history."},
-   {"q":"What's the first step of diagnosis?","o":["Troubleshooting: query and re-create characters","Reinstalling Windows","Update all the drivers","Diskni formatlash"],"a":0,"e":"There is no correct hypothesis without asking the question, \"What changed?\""},
-   {"q":"ping 8.8.8.8 ishlaydi, ping google.com — «could not find host». Muammo qayerda?","o":["DNS","Wi-Fi connector","Kabel","Router quvvati"],"a":0,"e":"There is an IP connection, no name resolution."},
-   {"q":"In the battery report, Design capacity is 50,000 mWh, Full charge capacity is 25,000 mWh.","o":["Taxminan 50%","Taxminan 100%","Taxminan 25%","Aniqlab bo‘lmaydi"],"a":0,"e":"25 000 / 50 000 = 0,5."},
-   {"q":"Is this the correct pair for recovering corrupted system files?","o":["DISM /RestoreHealth, followed by sfc /scannow","chkdsk /f, then format","ping, then tracert","powercfg, then mdsched"],"a":0,"e":"DISM fixes the system image, while sfc uses it to restore files."}]
+  [{"q":"The command that opens Reliability Monitor?","o":["perfmon /rel","eventvwr","mdsched","msinfo"],"a":0,"e":"perfmon /rel — the stability index and error history."},
+   {"q":"The first stage of diagnostics?","o":["Identify the problem: ask and reproduce the symptoms","Reinstalling Windows","Update all drivers","Formatting a disk"],"a":0,"e":"Without the symptoms and the question “what changed?” there is no correct hypothesis."},
+   {"q":"ping 8.8.8.8 works, ping google.com gives «could not find host». Where is the problem?","o":["DNS","Wi‑Fi adapter","Cable","Router power"],"a":0,"e":"IP connectivity works, name resolution does not."},
+   {"q":"A battery report shows Design capacity 50,000 mWh, Full charge capacity 25,000 mWh. The battery “health”?","o":["About 50%","About 100%","About 25%","It cannot be determined"],"a":0,"e":"25 000 / 50 000 = 0,5."},
+   {"q":"The right pair for repairing corrupted system files?","o":["DISM /RestoreHealth, then sfc /scannow","chkdsk /f, then format","ping, then tracert","powercfg, then mdsched"],"a":0,"e":"DISM repairs the system image, and sfc uses it to restore files."}]
   </script></div>
 </section>
 
@@ -968,7 +968,7 @@ C:\&gt; tracert 8.8.8.8           ← paket qaysi bo‘g‘inda to‘xtaydi?</pr
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Methods of diagnosing modern equipment and identifying faults”</b> (8 hours; done together with lab works 17 and 18). This part covers <b>hardware and system diagnostics</b>. For the equipment in your variant, prepare: a table of typical faults and their symptoms, diagnostic tools (built-in and from the manufacturer), a “symptom → cause → check → solution” tree (flowchart) and a diagnostics record form.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Desktop computer: automatically switches off and restarts.","Laptop: battery, overheating and power failure.","HDDs and SSDs: signs of failure, SMART and data retention.","Working memory: blue screens and memory tests.","Laser printer/MFP: paper jamming, blurry printing and offline mode.","The projector: no image, blurry, overheated, the lamp/source is a resource.","Monitor: No signal, lines and wiring cable, port, panel.","Wi-Fi and LAN: there is a connection, no Internet.","Web camera and microphone: there is no image/sound in the videoconference.","Interactive panel: sensor failure, calibration, and communication with the computer.","Smartphone: fast charging, overheating and connection problems.","Computer lab class: Plan to test 15 computers in one day."]
+  ["Desktop computer: shutting down and restarting by itself.","Laptop: faults related to battery, overheating and power.","HDD and SSD: signs of failure, SMART and saving the data.","RAM: blue screens and memory tests.","Laser printer/MFP: paper jams, faint printing, “Offline” status.","Projector: no picture, dim image, overheating shutdown, lamp/light source life.","Monitor: “No signal”, lines, flicker — cable, port, panel.","Wi‑Fi and local network: connected but no Internet.","Webcam and microphone: no picture or sound in a videoconference.","Interactive panel: touch not working, calibration, link to the computer.","Smartphone: fast battery drain, overheating, connection problems.","A computer lab: a plan to check 15 computers in one day."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1200,7 +1200,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1311,7 +1311,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

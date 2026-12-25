@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, затем щёлкните по карточке и проверьте.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Piksel (pixel)","d":"Наименьший элемент растрового изображения — одна цветная точка. От слов «picture element»."},
+   {"t":"Пиксель (pixel)","d":"Наименьший элемент растрового изображения — одна цветная точка. От слов «picture element»."},
    {"t":"Ruxsat (resolution)","d":"Число пикселей в изображении (ширина × высота), например 1920×1080. В печати — число точек на дюйм (DPI)."},
-   {"t":"PPI / DPI","d":"PPI — ekran yoki rasm faylidagi bir dyuymdagi piksellar; DPI — printer bir dyuymga qo‘yadigan bo‘yoq nuqtalari."},
-   {"t":"Глубина цвета (bit depth)","d":"Bitta piksel rangiga ajratilgan bitlar soni. 24 bit (har kanalga 8 bit) — 16,7 mln rang; 10 bit/kanal — HDR video."},
+   {"t":"PPI / DPI","d":"PPI — пиксели на дюйм на экране или в файле изображения; DPI — точки краски, которые принтер наносит на дюйм."},
+   {"t":"Глубина цвета (bit depth)","d":"Число битов, отведённых на цвет одного пикселя. 24 бита (8 бит на канал) — 16,7 млн цветов; 10 бит/канал — HDR-видео."},
    {"t":"RGB","d":"Аддитивная модель, образующая цвет сложением красного, зелёного и синего света. Экраны, камеры, проекторы."},
    {"t":"CMYK","d":"Субтрактивная модель, образующая цвета вычитанием с помощью голубой (cyan), пурпурной (magenta), жёлтой (yellow) и чёрной (key) красок. Печать."},
    {"t":"Bitreyt (bitrate)","d":"Объём данных на одну секунду видео или аудио: Мбит/с, кбит/с. Определяет качество и размер."},
-   {"t":"Kodek (codec)","d":"Videoni siquvchi/ochuvchi algoritm: H.264 (AVC), H.265 (HEVC), VP9, AV1."},
+   {"t":"Кодек (codec)","d":"Алгоритм сжатия и распаковки видео: H.264 (AVC), H.265 (HEVC), VP9, AV1."},
    {"t":"Konteyner","d":"Формат, хранящий в одном файле потоки видео, аудио, субтитров и метаданные: MP4, MKV, MOV, WebM."},
    {"t":"Artefakt","d":"Искажение, появляющееся в результате сжатия или обработки: «квадратики» (blocking), цветовые ступени (banding), «шум» по краям."}
   ]
@@ -734,7 +734,7 @@ code{color:var(--accent)}
     function show(){
       var c=rgb2cmyk(v.r,v.g,v.b), h=hex([v.r,v.g,v.b]);
       w.querySelector('.m09-me').style.background=h;
-      w.querySelector('.m09-o').textContent='RGB  = ('+v.r+', '+v.g+', '+v.b+')\nHEX  = '+h+'\nCMYK ≈ ('+c.join('%, ')+'%)\nYorqinlik (Y) ≈ '+Math.round(0.299*v.r+0.587*v.g+0.114*v.b)+' / 255';
+      w.querySelector('.m09-o').textContent='RGB  = ('+v.r+', '+v.g+', '+v.b+')\nHEX  = '+h+'\nCMYK ≈ ('+c.join('%, ')+'%)\nЯркость (Y) ≈ '+Math.round(0.299*v.r+0.587*v.g+0.114*v.b)+' / 255';
       w.querySelector('.m09-cr').setAttribute('fill','rgb('+v.r+',0,0)');w.querySelector('.m09-cg').setAttribute('fill','rgb(0,'+v.g+',0)');w.querySelector('.m09-cb').setAttribute('fill','rgb(0,0,'+v.b+')');
     }
     function newT(){var P=[[255,140,0],[0,128,128],[255,215,0],[128,0,128],[70,130,180],[220,20,60],[46,139,87],[255,105,180],[139,69,19],[0,191,255]];tgt=P[Math.floor(Math.random()*P.length)];w.querySelector('.m09-tg').style.background=hex(tgt);w.querySelector('.m09-res').textContent='';}
@@ -742,8 +742,8 @@ code{color:var(--accent)}
     w.querySelector('.m09-new').addEventListener('click',newT);
     w.querySelector('.m09-chk').addEventListener('click',function(){
       var d=Math.sqrt(Math.pow(v.r-tgt[0],2)+Math.pow(v.g-tgt[1],2)+Math.pow(v.b-tgt[2],2)), r=w.querySelector('.m09-res');
-      if(d<40) r.innerHTML=':ik-ok: Topdingiz! Farq ≈ '+Math.round(d)+'. Nishon: RGB('+tgt.join(', ')+') = CMYK('+rgb2cmyk(tgt[0],tgt[1],tgt[2]).join('%, ')+'%)';
-      else{var hint=['R','G','B'].map(function(n,i){var x=[v.r,v.g,v.b][i]-tgt[i];return Math.abs(x)<25?n+' ✓':(x>0?n+' ↓':n+' ↑');}).join('  ');r.innerHTML=':ik-ogoh: Hali uzoq (farq ≈ '+Math.round(d)+', kerak &lt; 40). Maslahat: '+hint;}
+      if(d<40) r.innerHTML=':ik-ok: Угадали! Разница ≈ '+Math.round(d)+'. Nishon: RGB('+tgt.join(', ')+') = CMYK('+rgb2cmyk(tgt[0],tgt[1],tgt[2]).join('%, ')+'%)';
+      else{var hint=['R','G','B'].map(function(n,i){var x=[v.r,v.g,v.b][i]-tgt[i];return Math.abs(x)<25?n+' ✓':(x>0?n+' ↓':n+' ↑');}).join('  ');r.innerHTML=':ik-ogoh: Пока далеко (разница ≈ '+Math.round(d)+', нужно &lt; 40). Совет: '+hint;}
     });
     newT(); build();
   })();
@@ -862,8 +862,8 @@ code{color:var(--accent)}
       var r=g('.m09-r').split('x'), fps=+g('.m09-fps'), cd=+g('.m09-cd'), bpp=+g('.m09-q')*cd, t=Math.max(1,+g('.m09-t')||1)*60, sd=+g('.m09-sd'), up=Math.max(1,+g('.m09-up')||1);
       var br=r[0]*r[1]*fps*bpp, Mbps=br/1e6, MBs=br/8/1e6, size=br*t/8, GB=size/1e9, cardMin=sd*1e9*0.93/(br/8)/60, upMin=br*t/(up*1e6)/60;
       var cls=MBs<=6?'V6':MBs<=10?'V10':MBs<=30?'V30':MBs<=60?'V60':'V90';
-      w.querySelector('.m09-k').innerHTML='<div class="m09-c">Bitreyt<b>'+Mbps.toFixed(1)+' Мбит/с</b></div><div class="m09-c">Скорость записи<b>'+MBs.toFixed(2)+' МБ/с</b></div><div class="m09-c">Размер файла<b>'+(GB<1?(size/1e6).toFixed(0)+' MB':GB.toFixed(2)+' GB')+'</b></div><div class="m09-c">Kartaga sig‘adi<b>≈ '+(cardMin>=120?(cardMin/60).toFixed(1)+' soat':Math.round(cardMin)+' daq')+'</b></div><div class="m09-c">Класс карты (не ниже)<b>'+cls+'</b></div><div class="m09-c">Yuklash vaqti<b>≈ '+(upMin>=60?(upMin/60).toFixed(1)+' soat':Math.max(1,Math.round(upMin))+' daq')+'</b></div>';
-      w.querySelector('.m09-n').innerHTML=':ik-info: Hisob: '+r[0]+' × '+r[1]+' × '+fps+' × '+bpp.toFixed(3)+' bpp ≈ '+Mbps.toFixed(1)+' Mbit/s. Kartaning ≈ 7% i fayl tizimiga ketadi deb olindi. Karta sinfi — zaxirasiz minimal; amalda bir pog‘ona yuqorisini oling. Natijalar <b>taxminiy</b>: haqiqiy bitreyt sahna murakkabligi va kamera sozlamalariga bog‘liq.';
+      w.querySelector('.m09-k').innerHTML='<div class="m09-c">Bitreyt<b>'+Mbps.toFixed(1)+' Мбит/с</b></div><div class="m09-c">Скорость записи<b>'+MBs.toFixed(2)+' МБ/с</b></div><div class="m09-c">Размер файла<b>'+(GB<1?(size/1e6).toFixed(0)+' MB':GB.toFixed(2)+' GB')+'</b></div><div class="m09-c">Поместится на карту<b>≈ '+(cardMin>=120?(cardMin/60).toFixed(1)+' soat':Math.round(cardMin)+' daq')+'</b></div><div class="m09-c">Класс карты (не ниже)<b>'+cls+'</b></div><div class="m09-c">Время загрузки<b>≈ '+(upMin>=60?(upMin/60).toFixed(1)+' soat':Math.max(1,Math.round(upMin))+' daq')+'</b></div>';
+      w.querySelector('.m09-n').innerHTML=':ik-info: Hisob: '+r[0]+' × '+r[1]+' × '+fps+' × '+bpp.toFixed(3)+' bpp ≈ '+Mbps.toFixed(1)+' Мбит/с. Принято, что около 7 % карты занимает файловая система. Класс карты — минимум без запаса; на практике берите на ступень выше. Результаты <b>приблизительные</b>: реальный битрейт зависит от сложности сцены и настроек камеры.';
     }
     w.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
     calc();
@@ -963,7 +963,7 @@ code{color:var(--accent)}
       try{png=A.toDataURL('image/png');jpg=A.toDataURL('image/jpeg',q);}catch(e){}
       if(jpg){img.src=jpg;}
       var colors=Math.pow(Math.pow(2,bits),3);
-      out.textContent='Samarali ruxsat: '+Math.ceil(320/p)+' × '+Math.ceil(200/p)+' piksel\nRanglar soni: (2^'+bits+')³ = '+colors.toLocaleString('ru-RU')+'\nXom (24 bit) hajm: '+(raw/1024).toFixed(1)+' KB\n'+(png?'PNG (yo‘qotishsiz): '+kb(png)+' KB\nJPEG '+Math.round(q*100)+'%: '+kb(jpg)+' KB  → '+(raw/((jpg.length-jpg.indexOf(',')-1)*3/4)).toFixed(0)+' marta kichik':'Браузер не применил сжатие.');
+      out.textContent='Samarali ruxsat: '+Math.ceil(320/p)+' × '+Math.ceil(200/p)+' пикс.\nКоличество цветов: (2^'+bits+')³ = '+colors.toLocaleString('ru-RU')+'\nXom (24 bit) hajm: '+(raw/1024).toFixed(1)+' KB\n'+(png?'PNG (без потерь): '+kb(png)+' KB\nJPEG '+Math.round(q*100)+'%: '+kb(jpg)+' KB  → '+(raw/((jpg.length-jpg.indexOf(',')-1)*3/4)).toFixed(0)+' раз меньше':'Браузер не применил сжатие.');
     }
     [P,B,Q].forEach(function(e){e.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,40);});});
     run();
@@ -973,9 +973,9 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="Предскажите: головоломки качества"><script type="application/json">
   [{"t":"Двойное сжатие","task":"<p>Студент экспортировал видео 1080p после монтажа, затем снова экспортировал его в другой программе, чтобы «уменьшить», и наконец загрузил в Instagram.</p>","predict":{"q":"Какое утверждение о качестве верно?","o":["С каждым экспортом качество растёт","При каждом кодировании с потерями артефакты накапливаются — худший результат","Качество не меняется, меняется только размер","Instagram восстанавливает исходное качество"],"a":1},"result":"Видео, сжатое три раза, стало «размытым» и в квадратиках.","why":"Платформа тоже перекодирует. Из монтажной программы нужно экспортировать один раз, с параметрами, близкими к рекомендациям платформы."},
-   {"t":"4K telefonda","task":"<p>Вы смотрите видео 4K рядом с видео 1080p на экране 6-дюймового телефона.</p>","predict":{"q":"Насколько заметна разница?","o":["Очень большая — всегда","Часто почти незаметна: экран маленький, больше влияют битрейт и освещение","4K umuman ko‘rinmaydi","1080p yaxshiroq"],"a":1},"result":"Большинство зрителей не заметили разницы, но файл 4K в несколько раз больше.","why":"Преимущество разрешения заметно на большом экране, при кадрировании (crop) и в монтаже."},
-   {"t":"Логотип в JPEG","task":"<p>Дизайнер сохранил красный логотип на белом фоне в JPEG 70% и разместил его на сайте.</p>","predict":{"q":"Nima ko‘rinadi?","o":["Идеально чёткие края","«Шум» (артефакты) вокруг букв, прозрачного фона нет","Цвет становится чёрно-белым","Файл больше, чем PNG, и чётче"],"a":1},"result":"Пятна по краям, фон убрать нельзя.","why":"JPEG не рассчитан на резкие границы и ровные цвета. Логотип должен быть SVG или PNG."},
-   {"t":"Qorong‘i xona","task":"<p>Вечером при тусклой лампе записали видео на смартфон, камера в автоматическом режиме.</p>","predict":{"q":"Что делает камера и каков результат?","o":["Поднимает ISO — «зерно» и размытые детали","Ничего не меняет","Автоматически повышает разрешение до 8K","Снижает битрейт до нуля"],"a":0},"result":"Видео шумное, а после сжатия детали «поплыли».","why":"Шум трудно сжимать — битрейт тратится на шум. Самое дешёвое решение — добавить свет."}]
+   {"t":"4K telefonda","task":"<p>Вы смотрите видео 4K рядом с видео 1080p на экране 6-дюймового телефона.</p>","predict":{"q":"Насколько заметна разница?","o":["Очень большая — всегда","Часто почти незаметна: экран маленький, больше влияют битрейт и освещение","4K вообще не отображается","1080p лучше"],"a":1},"result":"Большинство зрителей не заметили разницы, но файл 4K в несколько раз больше.","why":"Преимущество разрешения заметно на большом экране, при кадрировании (crop) и в монтаже."},
+   {"t":"Логотип в JPEG","task":"<p>Дизайнер сохранил красный логотип на белом фоне в JPEG 70% и разместил его на сайте.</p>","predict":{"q":"Что видно?","o":["Идеально чёткие края","«Шум» (артефакты) вокруг букв, прозрачного фона нет","Цвет становится чёрно-белым","Файл больше, чем PNG, и чётче"],"a":1},"result":"Пятна по краям, фон убрать нельзя.","why":"JPEG не рассчитан на резкие границы и ровные цвета. Логотип должен быть SVG или PNG."},
+   {"t":"Тёмная комната","task":"<p>Вечером при тусклой лампе записали видео на смартфон, камера в автоматическом режиме.</p>","predict":{"q":"Что делает камера и каков результат?","o":["Поднимает ISO — «зерно» и размытые детали","Ничего не меняет","Автоматически повышает разрешение до 8K","Снижает битрейт до нуля"],"a":0},"result":"Видео шумное, а после сжатия детали «поплыли».","why":"Шум трудно сжимать — битрейт тратится на шум. Самое дешёвое решение — добавить свет."}]
   </script></div>
 </section>
 
@@ -1010,23 +1010,23 @@ code{color:var(--accent)}
    {"s":"Буква K в CMYK означает «синий» (blue).","a":false,"e":"K — key, то есть чёрная (ключевая пластина) краска."},
    {"s":"PNG — лучший выбор, чем JPEG, для логотипов и скриншотов.","a":true,"e":"Без потерь, сохраняет резкие края и прозрачность."},
    {"s":"При переходе с 1080p на 4K число пикселей увеличивается вдвое.","a":false,"e":"И ширина, и высота вдвое больше — пикселей в 4 раза больше."},
-   {"s":"H.265 odatda xuddi shu sifatni H.264 dan kichikroq bitreytda beradi.","a":true,"e":"Но кодирование сложнее, и на старых устройствах он может не поддерживаться."}]
+   {"s":"H.265 обычно даёт то же качество при меньшем битрейте, чем H.264.","a":true,"e":"Но кодирование сложнее, и на старых устройствах он может не поддерживаться."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 9"><script type="application/json">
-  [{"q":"Как называется наименьший элемент растрового изображения?","o":["Piksel","Vektor","Kadr","Кодек"],"a":0,"e":"Picture element — пиксель."},
+  [{"q":"Как называется наименьший элемент растрового изображения?","o":["Пиксель","Vektor","Кадр","Кодек"],"a":0,"e":"Picture element — пиксель."},
    {"q":"Какой формат подходит, чтобы логотип оставался чётким в любом размере?","o":["SVG","JPEG","GIF","BMP"],"a":0,"e":"SVG — векторный формат."},
    {"q":"Сколько цветов может быть в изображении RGB с 8 битами на канал?","o":["≈ 16,7 mln","256","65 536","≈ 1,07 mlrd"],"a":0,"e":"256³ = 16 777 216."},
    {"q":"Какая основная цветовая модель для печати (полиграфии)?","o":["CMYK","RGB","HSV","YUV"],"a":0,"e":"Краски вычитают свет — субтрактивная модель."},
-   {"q":"Если изображение шириной 3000 пикселей напечатать при 300 PPI, какой будет ширина в дюймах?","o":["10 dyuym","3 dyuym","30 dyuym","100 dyuym"],"a":0,"e":"3000 / 300 = 10 dyuym ≈ 25,4 sm."},
-   {"q":"MP4 nima?","o":["Konteyner formati","Video kodek","Rang modeli","Класс карты памяти"],"a":0,"e":"Ichida H.264/H.265/AV1 va AAC oqimlari bo‘ladi."},
+   {"q":"Если изображение шириной 3000 пикселей напечатать при 300 PPI, какой будет ширина в дюймах?","o":["10 дюймов","3 дюйма","30 дюймов","100 дюймов"],"a":0,"e":"3000 / 300 = 10 dyuym ≈ 25,4 sm."},
+   {"q":"Что такое MP4?","o":["Формат контейнера","Видеокодек","Цветовая модель","Класс карты памяти"],"a":0,"e":"Внутри находятся потоки H.264/H.265/AV1 и AAC."},
    {"q":"Сколько примерно места занимает 8-минутное видео с битрейтом 10 Мбит/с?","o":["≈ 600 MB","≈ 80 MB","≈ 6 GB","≈ 10 MB"],"a":0,"e":"10 × 480 s / 8 = 600 MB."},
-   {"q":"Что такое I-кадр в видеокодеке?","o":["Полный кадр, не зависящий от других кадров","Кадр, хранящий отличие от предыдущего кадра","Ovoz kadri","Subtitr kadri"],"a":0,"e":"P- и B-кадры хранят различия."},
-   {"q":"Основная причина появления ступеней (banding) на градиенте в небе?","o":["Недостаточная глубина цвета или сильное сжатие","Yuqori fps","Katta sensor","Vektor format"],"a":0,"e":"Мало уровней — плавный переход разбивается на ступени."},
-   {"q":"Что означает обозначение V30 на карте памяти?","o":["Гарантию скорости записи не менее 30 МБ/с","30 GB sig‘im","30 fps cheklovi","Срок службы 30 лет"],"a":0,"e":"Видеокласс скорости."}]
+   {"q":"Что такое I-кадр в видеокодеке?","o":["Полный кадр, не зависящий от других кадров","Кадр, хранящий отличие от предыдущего кадра","Аудиокадр","Subtitr kadri"],"a":0,"e":"P- и B-кадры хранят различия."},
+   {"q":"Основная причина появления ступеней (banding) на градиенте в небе?","o":["Недостаточная глубина цвета или сильное сжатие","Yuqori fps","Большой сенсор","Vektor format"],"a":0,"e":"Мало уровней — плавный переход разбивается на ступени."},
+   {"q":"Что означает обозначение V30 на карте памяти?","o":["Гарантию скорости записи не менее 30 МБ/с","Ёмкость 30 ГБ","30 fps cheklovi","Срок службы 30 лет"],"a":0,"e":"Видеокласс скорости."}]
   </script></div>
 </section>
 
@@ -1055,7 +1055,7 @@ code{color:var(--accent)}
     <li>На своём телефоне запишите одну и ту же сцену в 2 разных режимах (например, 1080p30 и 4K30 или H.264 и HEVC) по 30 секунд, сравните размеры файлов и внешний вид. Отправьте вывод в пост урока в Discord.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Запись университетских лекций и размещение в LMS (занятия по 90 минут).","Видео свадеб и мероприятий (6 часов записи, 4K).","Веб-камера преподавателя для онлайн-уроков.","Запись футбольного матча (быстрое движение, 50/60 fps).","Instagram Reels uchun mahsulot sharhlari (9:16).","Запись научного эксперимента в замедленной съёмке (slow motion).","Камера для лица в киберспортивном стриме.","Высококачественная оцифровка музейных экспонатов (фото + видео).","Мобильный репортаж для новостей махалли.","Видео панорамы города с дрона.","Видеоинтервью компании (2 камеры, помещение).","Камера переговорной для видеоконференций."]
+  ["Запись университетских лекций и размещение в LMS (занятия по 90 минут).","Видео свадеб и мероприятий (6 часов записи, 4K).","Веб-камера преподавателя для онлайн-уроков.","Запись футбольного матча (быстрое движение, 50/60 fps).","Обзоры товаров для Instagram Reels (9:16).","Запись научного эксперимента в замедленной съёмке (slow motion).","Камера для лица в киберспортивном стриме.","Высококачественная оцифровка музейных экспонатов (фото + видео).","Мобильный репортаж для новостей махалли.","Видео панорамы города с дрона.","Видеоинтервью компании (2 камеры, помещение).","Камера переговорной для видеоконференций."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1399,7 +1399,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

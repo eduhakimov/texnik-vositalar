@@ -659,9 +659,9 @@ code{color:var(--accent)}
    {"t":"Laser printer","d":"A laser beam draws an electrostatic image on a photoconductive drum, toner powder sticks to this image, is transferred to the paper and fixed by heating."},
    {"t":"Thermal printer","d":"The elements of the thermal head heat up and either darken special thermal paper (direct) or melt the ink off a ribbon and transfer it (thermal transfer). Receipt and label printers."},
    {"t":"Toner","d":"A special dry powder (polymer + pigment) used in laser printers and copiers; it melts onto the paper when heated."},
-   {"t":"Fotobaraban (drum)","d":"Yorug‘likka sezgir qatlam bilan qoplangan silindr; lazer tushgan joylarda zaryadini yo‘qotadi va tasvirning «elektr nusxasi»ni saqlaydi."},
+   {"t":"Fotobaraban (drum)","d":"A cylinder coated with a light-sensitive layer; it loses charge where the laser hits and keeps an “electric copy” of the image."},
    {"t":"Optical resolution (dpi)","d":"The real number of dots per inch of a scanner or printer. Interpolated resolution is a «stretched» software value and adds no real detail."},
-   {"t":"ADF (automatic document feeder)","d":"Varaqlarni birma-bir skaner yoki nusxa ko‘chirish oynasiga avtomatik uzatuvchi qurilma; dupleks ADF ikkala tomonni ham o‘qiydi."},
+   {"t":"ADF (automatic document feeder)","d":"A device that automatically feeds sheets one by one to the scanning or copying window; a duplex ADF reads both sides."},
    {"t":"OCR (optical character recognition)","d":"A technology that turns the letters in a scanned image into editable and searchable text."},
    {"t":"MFP (multifunction device)","d":"An office device that combines the functions of a printer, scanner, copier and often a fax in one housing."}
   ]
@@ -717,53 +717,53 @@ code{color:var(--accent)}
     function P(k,inner){ return '<g class="m05-p m05-k'+k+'">'+inner+'</g>'; }
     var TX={
       laser:{n:'Lazerli',mode:'page',svg:
-        P(0,'<rect x="60" y="20" width="70" height="26" rx="13" fill="rgba(37,99,235,.25)" stroke="#2563EB"/><text x="95" y="37" text-anchor="middle">zaryad vali</text>')+
-        P(1,'<path d="M300 30 L250 30 L200 95" fill="none" stroke="#DC2626" stroke-width="3" stroke-dasharray="6 4"/><rect x="290" y="15" width="60" height="30" rx="6" fill="rgba(220,38,38,.2)" stroke="#DC2626"/><text x="320" y="34" text-anchor="middle">lazer</text>')+
+        P(0,'<rect x="60" y="20" width="70" height="26" rx="13" fill="rgba(37,99,235,.25)" stroke="#2563EB"/><text x="95" y="37" text-anchor="middle">charge roller</text>')+
+        P(1,'<path d="M300 30 L250 30 L200 95" fill="none" stroke="#DC2626" stroke-width="3" stroke-dasharray="6 4"/><rect x="290" y="15" width="60" height="30" rx="6" fill="rgba(220,38,38,.2)" stroke="#DC2626"/><text x="320" y="34" text-anchor="middle">laser</text>')+
         P(2,'<circle cx="300" cy="135" r="26" fill="rgba(31,41,55,.35)" stroke="#374151"/><text x="300" y="139" text-anchor="middle">toner</text>')+
         '<circle cx="190" cy="120" r="55" fill="rgba(5,150,105,.15)" stroke="#059669" stroke-width="2"/><text x="190" y="124" text-anchor="middle">fotobaraban</text>'+
-        P(3,'<rect x="150" y="185" width="80" height="22" rx="11" fill="rgba(234,88,12,.25)" stroke="#EA580C"/><text x="190" y="200" text-anchor="middle">ko‘chirish vali</text>')+
-        P(4,'<rect x="20" y="182" width="80" height="34" rx="8" fill="rgba(220,38,38,.25)" stroke="#DC2626"/><text x="60" y="203" text-anchor="middle">pech (fuser)</text>')+
+        P(3,'<rect x="150" y="185" width="80" height="22" rx="11" fill="rgba(234,88,12,.25)" stroke="#EA580C"/><text x="190" y="200" text-anchor="middle">transfer roller</text>')+
+        P(4,'<rect x="20" y="182" width="80" height="34" rx="8" fill="rgba(220,38,38,.25)" stroke="#DC2626"/><text x="60" y="203" text-anchor="middle">fuser (oven)</text>')+
         P(5,'<rect x="85" y="95" width="45" height="16" rx="4" fill="rgba(100,116,139,.35)" stroke="#64748B"/><text x="107" y="90" text-anchor="middle">rakel</text>')+
-        '<path d="M380 180 L20 180" stroke="#9CA3AF" stroke-width="3"/><text x="330" y="172" text-anchor="middle" style="fill:var(--muted)">qog‘oz ←</text>',
+        '<path d="M380 180 L20 180" stroke="#9CA3AF" stroke-width="3"/><text x="330" y="172" text-anchor="middle" style="fill:var(--muted)">paper ←</text>',
         s:[['Zaryadlash','The charge roller charges the surface of the photoconductive drum evenly (usually negatively).'],
            ['Ekspozitsiya','The laser beam «draws» on the drum line by line through a rotating mirror: the charge disappears where the beam hits — an invisible electrostatic image forms on the drum.'],
            ['Developing (applying toner)','Charged toner particles stick to the image areas on the drum — the image now consists of powder.'],
-           ['Ko‘chirish','The transfer roller under the paper gives an opposite charge, and the toner moves from the drum to the paper. At this stage the toner is still just «lying» on the paper.'],
-           ['Mahkamlash (fuser)','The hot roller and pressure melt the toner and work it into the paper fibres. That is why a sheet coming out of a laser printer is warm.'],
-           ['Tozalash','The cleaning blade scrapes off the toner left on the drum, the drum is discharged — ready for the next page.']]},
+           ['Transfer','The transfer roller under the paper gives an opposite charge, and the toner moves from the drum to the paper. At this stage the toner is still just «lying» on the paper.'],
+           ['Fusing (fuser)','The hot roller and pressure melt the toner and work it into the paper fibres. That is why a sheet coming out of a laser printer is warm.'],
+           ['Clearing','The cleaning blade scrapes off the toner left on the drum, the drum is discharged — ready for the next page.']]},
       tij:{n:'Purkagichli (termik)',mode:'line',svg:
-        '<rect x="40" y="40" width="300" height="10" rx="5" fill="rgba(100,116,139,.35)"/><text x="190" y="32" text-anchor="middle" style="fill:var(--muted)">karetka yo‘naltirgichi</text>'+
-        P(0,'<rect x="140" y="55" width="100" height="60" rx="8" fill="rgba(37,99,235,.18)" stroke="#2563EB"/><text x="190" y="80" text-anchor="middle">kallak</text><text x="190" y="96" text-anchor="middle">(isitgich)</text>')+
-        P(1,'<circle cx="190" cy="130" r="10" fill="rgba(255,255,255,.9)" stroke="#2563EB"/><text x="245" y="134">bug‘ pufagi</text>')+
+        '<rect x="40" y="40" width="300" height="10" rx="5" fill="rgba(100,116,139,.35)"/><text x="190" y="32" text-anchor="middle" style="fill:var(--muted)">carriage guide</text>'+
+        P(0,'<rect x="140" y="55" width="100" height="60" rx="8" fill="rgba(37,99,235,.18)" stroke="#2563EB"/><text x="190" y="80" text-anchor="middle">print head</text><text x="190" y="96" text-anchor="middle">(heater)</text>')+
+        P(1,'<circle cx="190" cy="130" r="10" fill="rgba(255,255,255,.9)" stroke="#2563EB"/><text x="245" y="134">vapor bubble</text>')+
         P(2,'<circle cx="190" cy="158" r="5" fill="#111827" stroke="#111827"/><text x="245" y="162">tomchi</text>')+
-        P(3,'<rect x="250" y="60" width="60" height="45" rx="6" fill="rgba(234,88,12,.2)" stroke="#EA580C"/><text x="280" y="86" text-anchor="middle">siyoh</text>')+
+        P(3,'<rect x="250" y="60" width="60" height="45" rx="6" fill="rgba(234,88,12,.2)" stroke="#EA580C"/><text x="280" y="86" text-anchor="middle">ink</text>')+
         P(4,'<path d="M30 185 L350 185" stroke="#9CA3AF" stroke-width="4"/><path d="M320 205 L360 205" stroke="#7C3AED" stroke-width="3"/><text x="190" y="210" text-anchor="middle">paper advances ↓, carriage ↔</text>'),
-        s:[['Signal','Drayver qatordagi har bir nuqta uchun buyruq yuboradi; kallakdagi kerakli soplo isitgichiga mikrosoniyalik tok impulsi beriladi.'],
-           ['Bug‘ pufagi','The heater boils the ink in an instant — a small vapour bubble appears inside the nozzle.'],
-           ['Tomchi otiladi','The bubble expands and pushes a drop of ink with a volume of picolitres out of the nozzle onto the paper.'],
-           ['To‘ldirish','The bubble disappears, and capillary force refills the emptied chamber with fresh ink from the reservoir.'],
+        s:[['Signal','The driver sends a command for every dot in the line; a microsecond current pulse is applied to the heater of the required nozzle in the printhead.'],
+           ['Vapor bubble','The heater boils the ink in an instant — a small vapour bubble appears inside the nozzle.'],
+           ['The droplet is ejected','The bubble expands and pushes a drop of ink with a volume of picolitres out of the nozzle onto the paper.'],
+           ['Duty cycle','The bubble disappears, and capillary force refills the emptied chamber with fresh ink from the reservoir.'],
            ['Siljish','The carriage moves from left to right printing one row, then the paper advances a little — the page fills line by line.']]},
       piezo:{n:'Purkagichli (pyezo)',mode:'line',svg:
-        P(0,'<rect x="140" y="40" width="100" height="40" rx="8" fill="rgba(37,99,235,.18)" stroke="#2563EB"/><text x="190" y="65" text-anchor="middle">kallak</text>')+
-        P(1,'<rect x="155" y="88" width="70" height="18" rx="4" fill="rgba(124,58,237,.3)" stroke="#7C3AED"/><text x="270" y="101">pyezo plastina</text>')+
+        P(0,'<rect x="140" y="40" width="100" height="40" rx="8" fill="rgba(37,99,235,.18)" stroke="#2563EB"/><text x="190" y="65" text-anchor="middle">print head</text>')+
+        P(1,'<rect x="155" y="88" width="70" height="18" rx="4" fill="rgba(124,58,237,.3)" stroke="#7C3AED"/><text x="270" y="101">piezo plate</text>')+
         P(2,'<circle cx="190" cy="140" r="5" fill="#111827" stroke="#111827"/><text x="245" y="144">tomchi</text>')+
         P(3,'<path d="M30 185 L350 185" stroke="#9CA3AF" stroke-width="4"/><text x="190" y="210" text-anchor="middle">printing line by line</text>'),
         s:[['Signal','Voltage is applied to the piezoelectric element in the wall of the nozzle chamber.'],
            ['Deformatsiya','Under the voltage the piezo plate bends and sharply reduces the chamber volume (without heating!).'],
-           ['Tomchi otiladi','Bosim ostida tomchi soplodan otiladi; kuchlanish shakli bilan tomchi o‘lchamini boshqarish mumkin.'],
-           ['Qatorlar','The carriage and the paper move. Since there is no heating, a wider range of inks (pigment, special inks) can be used.']]},
+           ['The droplet is ejected','Under pressure the droplet shoots out of the nozzle; the voltage waveform can control the droplet size.'],
+           ['Rows','The carriage and the paper move. Since there is no heating, a wider range of inks (pigment, special inks) can be used.']]},
       dot:{n:'Matritsali',mode:'line',svg:
-        P(0,'<rect x="140" y="30" width="100" height="60" rx="8" fill="rgba(37,99,235,.18)" stroke="#2563EB"/><text x="190" y="55" text-anchor="middle">kallak</text><text x="190" y="71" text-anchor="middle">9 / 24 igna</text>')+
+        P(0,'<rect x="140" y="30" width="100" height="60" rx="8" fill="rgba(37,99,235,.18)" stroke="#2563EB"/><text x="190" y="55" text-anchor="middle">print head</text><text x="190" y="71" text-anchor="middle">9 / 24 pins</text>')+
         P(1,'<path d="M175 90 L175 140 M190 90 L190 140 M205 90 L205 140" stroke="#374151" stroke-width="3"/><text x="245" y="120">igna</text>')+
-        P(2,'<rect x="60" y="140" width="260" height="10" rx="3" fill="rgba(31,41,55,.6)" stroke="#111827"/><text x="190" y="166" text-anchor="middle">bo‘yoqli lenta</text>')+
+        P(2,'<rect x="60" y="140" width="260" height="10" rx="3" fill="rgba(31,41,55,.6)" stroke="#111827"/><text x="190" y="166" text-anchor="middle">ink ribbon</text>')+
         P(3,'<path d="M30 185 L350 185" stroke="#9CA3AF" stroke-width="4"/><text x="190" y="210" text-anchor="middle">paper (multi-part form)</text>'),
-        s:[['Buyruq','Pulses are sent to the electromagnets in the head for the required pins.'],
+        s:[['Command','Pulses are sent to the electromagnets in the head for the required pins.'],
            ['Zarba','The pin shoots forward and returns — hundreds of times a second.'],
-           ['Lenta orqali','The pin strikes the ink ribbon, the ribbon is pressed to the paper — a dot appears.'],
+           ['Through a ribbon','The pin strikes the ink ribbon, the ribbon is pressed to the paper — a dot appears.'],
            ['Characters and copies','Letters are assembled from dots. Because of the force of the strike, printing goes through all layers of a multi-part (carbon or self-copying) form at the same time — that is why it is still used in banking, accounting and logistics.']]},
       therm:{n:'Termik',mode:'line',svg:
         P(0,'<rect x="80" y="60" width="220" height="24" rx="6" fill="rgba(220,38,38,.25)" stroke="#DC2626"/><text x="190" y="76" text-anchor="middle">thermal head (a row of heaters)</text>')+
-        P(1,'<path d="M60 100 L320 100" stroke="#9CA3AF" stroke-width="6"/><text x="190" y="122" text-anchor="middle">termoqog‘oz</text>')+
+        P(1,'<path d="M60 100 L320 100" stroke="#9CA3AF" stroke-width="6"/><text x="190" y="122" text-anchor="middle">thermal paper</text>')+
         P(2,'<circle cx="190" cy="160" r="22" fill="rgba(100,116,139,.25)" stroke="#64748B"/><text x="190" y="164" text-anchor="middle">val</text>'),
         s:[['Qizish','Of the hundreds of micro-heaters in the head, those at the required dots heat up briefly.'],
            ['Qorayish','A special layer of the thermal paper darkens where it is heated — neither ink nor toner is needed.'],
@@ -776,11 +776,11 @@ code{color:var(--accent)}
       if(tm){ clearInterval(tm); tm=null; }
       [].forEach.call(tb.children,function(b){ b.classList.toggle('on',b.dataset.k===cur); });
       var t=TX[cur]; step=-1;
-      sc.innerHTML='<svg viewBox="0 0 380 225" aria-label="'+t.n+' printer sxemasi">'+t.svg+'</svg>';
+      sc.innerHTML='<svg viewBox="0 0 380 225" aria-label="'+t.n+' printer diagram">'+t.svg+'</svg>';
       pp.innerHTML=''; for(var i=0;i<14;i++){ var l=document.createElement('div'); l.className='m05-ln'; l.style.width=(55+((i*37)%40))+'%'; l.style.transform='scaleX(0)'; if(cur==='therm') l.style.background='#4B5563'; pp.appendChild(l); }
       [].forEach.call(sc.querySelectorAll('.m05-p'),function(g){ g.classList.remove('hl','dim'); });
       w.querySelector('.m05-t').textContent=t.n+' printer';
-      w.querySelector('.m05-d').textContent='Click the «Print» or «Next step» button. The process consists of '+t.s.length+' bosqichdan iborat.';
+      w.querySelector('.m05-d').textContent='Click the «Print» or «Next step» button. The process consists of '+t.s.length+' stages in total.';
       w.querySelector('.m05-st').textContent='';
     }
     function go(i){
@@ -850,7 +850,7 @@ code{color:var(--accent)}
     var D=[
       {n:'Purkagichli, kartrijli',p:60,c:25,y:200,col:'#2563EB'},
       {n:'Inkjet, with an ink tank',p:160,c:12,y:4000,col:'#059669'},
-      {n:'Lazerli, oq-qora',p:140,c:60,y:1600,col:'#7C3AED'}
+      {n:'Laser, black and white',p:140,c:60,y:1600,col:'#7C3AED'}
     ];
     var pg=w.querySelector('.m05-p'), yr=w.querySelector('.m05-y');
     w.querySelector('.m05-tb').innerHTML=D.map(function(d){ return '<tr><td>'+d.n+'</td><td>'+d.p+' b.</td><td>'+d.c+' b.</td><td>'+d.y+' sahifa</td><td>'+(d.c/d.y).toFixed(3)+' b.</td></tr>'; }).join('');
@@ -860,16 +860,16 @@ code{color:var(--accent)}
       var T=D.map(function(d){ return d.p+Math.ceil(N/d.y)*d.c; });
       var mx=Math.max.apply(null,T), mi=T.indexOf(Math.min.apply(null,T));
       w.querySelector('.m05-bars').innerHTML=D.map(function(d,i){ return '<div class="m05-r"><span>'+d.n+'</span><div class="m05-bar" style="width:'+(T[i]/mx*100)+'%;background:'+d.col+'"></div><b>'+T[i]+' b.</b></div>'; }).join('');
-      w.querySelector('.m05-out').innerHTML=':ik-tanga: '+Y+' yilda jami <b>'+N.toLocaleString('ru-RU')+'</b> pages. The most economical: <b>'+D[mi].n+'</b> ('+T[mi]+' b.). '+
-        (mi===0?'If the volume is small, a cheap device pays off — but as the volume grows, the situation changes quickly.':'At this volume the cartridge printer ends up costing '+T[0]+' c.u. — which is '+(T[0]/D[0].p).toFixed(1)+' baravar ko‘p!');
+      w.querySelector('.m05-out').innerHTML=':ik-tanga: '+Y+' years, total <b>'+N.toLocaleString('ru-RU')+'</b> pages. The most economical: <b>'+D[mi].n+'</b> ('+T[mi]+' b.). '+
+        (mi===0?'If the volume is small, a cheap device pays off — but as the volume grows, the situation changes quickly.':'At this volume the cartridge printer ends up costing '+T[0]+' c.u. — which is '+(T[0]/D[0].p).toFixed(1)+' times more!');
     }
     pg.addEventListener('input',upd); yr.addEventListener('input',upd); upd();
   })();
   </script>
 
   <div class="w-trials" data-title="Predict, then check in the calculator"><script type="application/json">
-  [{"t":"Student: 20 pages a month, 1 year","task":"<p>Set the pages to 20 and the period to 1 year.</p>","predict":{"q":"Which printer is the most economical?","o":["Kartrijli purkagichli","Siyoh tankli","Lazerli","Hammasi teng"],"a":0},"result":"Kartrijli purkagichli: 60 + 2×25 = 110 b.","why":"At a small volume the device price is the main expense — the cheap device wins."},
-   {"t":"Dean's office: 1000 pages a month, 3 years","task":"<p>Set the pages to 1000 and the period to 3 years.</p>","predict":{"q":"How many times more expensive than its own purchase price does the cartridge printer turn out over 3 years?","o":["Biroz qimmat","Several tens of times","Arzonroq","Teng"],"a":1},"result":"36,000 pages: cartridges ≈ 4560 c.u., tank ≈ 268 c.u., laser ≈ 1520 c.u.","why":"Katta hajmda bir sahifa narxi hal qiluvchi bo‘ladi. Rangli chop etish kam bo‘lsa, ofislarda odatda lazerli printer yoki MFP tanlanadi (u tezroq va ishonchliroq); bizning shartli raqamlarda siyoh tanki eng arzon chiqdi."}]
+  [{"t":"Student: 20 pages a month, 1 year","task":"<p>Set the pages to 20 and the period to 1 year.</p>","predict":{"q":"Which printer is the most economical?","o":["Kartrijli purkagichli","Ink tank","Lazerli","All are equal"],"a":0},"result":"Kartrijli purkagichli: 60 + 2×25 = 110 b.","why":"At a small volume the device price is the main expense — the cheap device wins."},
+   {"t":"Dean's office: 1000 pages a month, 3 years","task":"<p>Set the pages to 1000 and the period to 3 years.</p>","predict":{"q":"How many times more expensive than its own purchase price does the cartridge printer turn out over 3 years?","o":["Slightly expensive","Several tens of times","Cheaper","Equal"],"a":1},"result":"36,000 pages: cartridges ≈ 4560 c.u., tank ≈ 268 c.u., laser ≈ 1520 c.u.","why":"At large volumes the cost per page is decisive. If there is little color printing, offices usually choose a laser printer or MFP (it is faster and more reliable); in our sample figures the ink tank came out cheapest."}]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: topic 5.1"><script type="application/json">
@@ -969,9 +969,9 @@ code{color:var(--accent)}
       w.querySelector('.m05-o3').textContent=sz(raw);
       w.querySelector('.m05-o4').textContent='≈ '+sz(raw/ratio);
       var M=m.value, t;
-      if(M==='doc') t=(D>300?':ik-ogoh: Oddiy hujjat uchun '+D+' dpi is excessive — the file is large, the quality hardly changes. 150–300 dpi is enough.':(D<150?':ik-ogoh: '+D+' dpi: small fonts may become unreadable.':':ik-ok: Hujjat uchun mos ruxsat.'))+(B>8?' For a text document, grey (8-bit) mode reduces the size '+(B/8)+' baravar kamaytiradi.':'');
-      else if(M==='ocr') t=(D===300?':ik-ok: 300 dpi — OCR uchun eng ko‘p tavsiya etiladigan qiymat.':(D<300?':ik-ogoh: OCR xatolari ko‘payishi mumkin — 300 dpi tavsiya etiladi.':':ik-info: Juda mayda shrift bo‘lmasa, 300 dpi yetarli; ortiqcha ruxsat faqat vaqt va joy oladi.'))+(B===1?' Black-and-white mode is also possible for OCR, but for a poor-quality document grey is more reliable.':'');
-      else t=(D>=300&&B>=24?':ik-ok: Fotoni xuddi shu o‘lchamda chop etish uchun 300 dpi va 24 bit yetarli; kattalashtirmoqchi bo‘lsangiz, ruxsatni oshiring.':':ik-ogoh: Foto uchun kamida 300 dpi va rangli (24 bit) rejim tavsiya etiladi.');
+      if(M==='doc') t=(D>300?':ik-ogoh: For an ordinary document '+D+' dpi is excessive — the file is large, the quality hardly changes. 150–300 dpi is enough.':(D<150?':ik-ogoh: '+D+' dpi: small fonts may become unreadable.':':ik-ok: A resolution suitable for documents.'))+(B>8?' For a text document, grey (8-bit) mode reduces the size '+(B/8)+' times smaller.':'');
+      else if(M==='ocr') t=(D===300?':ik-ok: 300 dpi — the most often recommended value for OCR.':(D<300?':ik-ogoh: OCR errors may increase — 300 dpi is recommended.':':ik-info: Unless the font is very small, 300 dpi is enough; extra resolution only costs time and space.'))+(B===1?' Black-and-white mode is also possible for OCR, but for a poor-quality document grey is more reliable.':'');
+      else t=(D>=300&&B>=24?':ik-ok: To print a photo at the same size, 300 dpi and 24 bits are enough; if you want to enlarge it, raise the resolution.':':ik-ogoh: For photos, at least 300 dpi and color (24-bit) mode are recommended.');
       w.querySelector('.m05-n').innerHTML=t;
     }
     [f,d,b,m].forEach(function(x){ x.addEventListener('change',upd); }); upd();
@@ -980,14 +980,14 @@ code{color:var(--accent)}
   <p style="font-size:.88rem;color:var(--muted)">The compressed size is approximate; in reality it depends on the image content and the compression quality.</p>
 
   <div class="w-trials" data-title="Predict, then check in the calculator"><script type="application/json">
-  [{"t":"Doubling the resolution","task":"<p>A4, 24 bit: change the resolution from 300 to 600 dpi.</p>","predict":{"q":"By how many times does the uncompressed size grow?","o":["2 baravar","4 baravar","8 baravar","O‘zgarmaydi"],"a":1},"result":"From ≈24.9 MB to ≈99.6 MB — 4 times.","why":"Ham kenglik, ham balandlik bo‘yicha piksellar ikki baravar: 2 × 2 = 4."},
-   {"t":"From colour to black-and-white","task":"<p>A4, 300 dpi: change the mode from 24 bit to 1 bit.</p>","predict":{"q":"How does the size change?","o":["24 baravar kamayadi","3 baravar kamayadi","2 baravar kamayadi","O‘zgarmaydi"],"a":0},"result":"≈24,9 MB → ≈1 MB.","why":"1 bit instead of 24 bits per pixel. Very economical for plain text without signatures and stamps."}]
+  [{"t":"Doubling the resolution","task":"<p>A4, 24 bit: change the resolution from 300 to 600 dpi.</p>","predict":{"q":"By how many times does the uncompressed size grow?","o":["2 times","4 times","8 times","Does not change"],"a":1},"result":"From ≈24.9 MB to ≈99.6 MB — 4 times.","why":"Pixels double in both width and height: 2 × 2 = 4."},
+   {"t":"From colour to black-and-white","task":"<p>A4, 300 dpi: change the mode from 24 bit to 1 bit.</p>","predict":{"q":"How does the size change?","o":["Becomes 24 times smaller","Becomes 3 times smaller","Becomes 2 times smaller","Does not change"],"a":0},"result":"≈24,9 MB → ≈1 MB.","why":"1 bit instead of 24 bits per pixel. Very economical for plain text without signatures and stamps."}]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 5.2"><script type="application/json">
   [{"s":"Interpolated resolution adds real new detail to the image.","a":false,"e":"Interpolation fills the gaps between existing pixels with a «guess» and gives no new information."},
    {"s":"A scanner with a CIS sensor is usually thinner and uses less power than a CCD one.","a":true,"e":"But its depth of field is small."},
-   {"s":"Quantization is dividing the image into a grid of pixels.","a":false,"e":"Setkaga bo‘lish — diskretlash; kvantlash — har piksel qiymatini cheklangan darajalarga yaxlitlash."},
+   {"s":"Quantization is dividing the image into a grid of pixels.","a":false,"e":"Splitting into a grid is sampling; quantization is rounding each pixel value to a limited set of levels."},
    {"s":"OCR makes scanned text searchable and editable.","a":true,"e":"The result is a searchable PDF or a text file."}]
   </script></div>
 </section>
@@ -1090,15 +1090,15 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 5"><script type="application/json">
   [{"q":"Which printer is of the impact type?","o":["Matritsali","Lazerli","Purkagichli","Termik"],"a":0,"e":"The pins strike the ribbon and form a dot."},
-   {"q":"Where does the invisible «electric copy» of the image form in a laser printer?","o":["Fotobarabanda","Pech valida","Qog‘oz lotogida","Siyoh tankida"],"a":0,"e":"The laser changes the drum's charge in the image areas."},
-   {"q":"What is used to eject the drop in a thermal inkjet printer?","o":["Bug‘ pufagi","Igna zarbasi","Lazer nuri","Magnit maydon"],"a":0,"e":"The heater boils the ink and forms a bubble."},
-   {"q":"Which printer are shop receipts usually printed on?","o":["Termik","Lazerli rangli","Matritsali A3","Planshetli"],"a":0,"e":"A thermal printer is inkless, fast and compact."},
+   {"q":"Where does the invisible «electric copy» of the image form in a laser printer?","o":["Fotobarabanda","On the fuser roller","In the paper tray","In the ink tank"],"a":0,"e":"The laser changes the drum's charge in the image areas."},
+   {"q":"What is used to eject the drop in a thermal inkjet printer?","o":["Vapor bubble","Igna zarbasi","Laser beam","Magnetic field"],"a":0,"e":"The heater boils the ink and forms a bubble."},
+   {"q":"Which printer are shop receipts usually printed on?","o":["Termik","Color laser","Matritsali A3","Flatbed"],"a":0,"e":"A thermal printer is inkless, fast and compact."},
    {"q":"A printer costs 100 c.u., a cartridge 20 c.u. / 500 pages. What is the TCO for 2000 pages?","o":["180 b.","120 b.","100 b.","220 b."],"a":0,"e":"100 + 4 × 20 = 180 b."},
-   {"q":"Which scanner indicator should be decisive in the choice?","o":["Optik ruxsat","Interpolyatsiyalangan ruxsat","Korpus rangi","Length of the power cable"],"a":0,"e":"Only optical resolution reflects real detail."},
+   {"q":"Which scanner indicator should be decisive in the choice?","o":["Optical resolution","Interpolyatsiyalangan ruxsat","Case color","Length of the power cable"],"a":0,"e":"Only optical resolution reflects real detail."},
    {"q":"What is it called when the values of an image's pixels are rounded to a limited number of levels?","o":["Kvantlash","Diskretlash","OCR","Interpolyatsiya"],"a":0,"e":"Sampling is dividing into a grid, quantization is rounding the value."},
    {"q":"If an A4 sheet is scanned at 300 dpi, about how many pixels will there be?","o":["2480 × 3508","1240 × 1754","4960 × 7016","300 × 300"],"a":0,"e":"210 mm ≈ 8,27″ × 300 ≈ 2480; 297 mm ≈ 11,69″ × 300 ≈ 3508."},
    {"q":"Which method suits printing from a phone to an MFP where there is no router?","o":["Wi-Fi Direct","Ethernet","Faks","VGA"],"a":0,"e":"Wi-Fi Direct connects devices directly."},
-   {"q":"An office network MFP goes «offline» every time the router restarts. What is the most correct solution?","o":["Assign the MFP a permanent IP address","Replace the printer every day","Extend the USB cable","Tonerni almashtirish"],"a":0,"e":"If the address does not change, the computers do not lose the printer."}]
+   {"q":"An office network MFP goes «offline» every time the router restarts. What is the most correct solution?","o":["Assign the MFP a permanent IP address","Replace the printer every day","Extend the USB cable","Replace the toner"],"a":0,"e":"If the address does not change, the computers do not lose the printer."}]
   </script></div>
 </section>
 
@@ -1472,7 +1472,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

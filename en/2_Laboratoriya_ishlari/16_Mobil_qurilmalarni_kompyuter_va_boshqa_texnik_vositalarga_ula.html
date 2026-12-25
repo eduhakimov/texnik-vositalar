@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"MTP (Media Transfer Protocol) is used","d":"USB file transfer mode. The phone's memory will appear as a device in Explorer, and folders can be opened and copied."},
-   {"t":"PTP (Picture Transfer Protocol) is used","d":"Displays the phone as a digital camera: mostly for images and videos (DCIM). Works well with image import applications."},
-   {"t":"USB- modem (USB tethering) is used","d":"Connect your mobile phone's Internet connection to the computer via a cable. A new Ethernet adapter appears in Windows."},
-   {"t":"Wi-Fi hotspot (entry point)","d":"A phone (or computer) distributes Wi-Fi, and multiple devices connect to it with a password."},
-   {"t":"Phone Link","d":"The Windows app (in English Connecting to your phone): Phone messages, calls, notifications and photos on the PC."},
-   {"t":"Miracast / Cast","d":"Ekranni Wi‑Fi orqali simsiz uzatish texnologiyalari. Windows’da Win+K, Android’da «Cast», «Smart View» va h.k."},
-   {"t":"DisplayPort Alt Mode is","d":"A video output mode from a USB‐C port. If the phone supports it, you can connect to a monitor or projector with a USB‐C → HDMI adapter."},
-   {"t":"OTG (On-The-Go)","d":"Whether the phone itself is a USB host: A flash drive, keyboard or mouse are connected to the phone via an OTG adapter."}
+   {"t":"MTP (Media Transfer Protocol)","d":"A USB file transfer mode. The phone storage appears as a device in Explorer; you can open folders and copy files."},
+   {"t":"PTP (Picture Transfer Protocol)","d":"Presents the phone as a digital camera: mainly for photos and videos (DCIM). Works well with photo import programs."},
+   {"t":"USB modem (USB tethering)","d":"Sharing the phone’s mobile Internet with a computer over a cable. A new Ethernet adapter appears in Windows."},
+   {"t":"Wi‑Fi hotspot (access point)","d":"The phone (or computer) broadcasts Wi‑Fi, and several devices connect to it with a password."},
+   {"t":"Phone Link","d":"A Windows app (“Phone Link”): the phone’s messages, calls, notifications and (on Android) photos on the computer."},
+   {"t":"Miracast / Cast","d":"Technologies for wireless screen mirroring over Wi‑Fi. Win+K in Windows; “Cast”, “Smart View” etc. on Android."},
+   {"t":"DisplayPort Alt Mode","d":"A mode for video output from a USB‑C port. If the phone supports it, you can connect it to a monitor or projector with a USB‑C → HDMI adapter."},
+   {"t":"OTG (On-The-Go)","d":"The phone itself acting as a USB “host”: a flash drive, keyboard or mouse connects to it through an OTG adapter."}
   ]
   </script></div>
 </section>
@@ -675,10 +675,10 @@ code{color:var(--accent)}
     <tr><td>Connecting a flash drive to the phone</td><td>OTG adapter</td><td>—</td><td>A flash drive is easily read if it is FAT32/exFAT</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"You can transfer phone files to your PC with any USB cable.","a":false,"e":"Some of the cheap cables have only power wires -- so the phone gets charged, but no data."},
-   {"s":"In USB modem mode, the computer uses your mobile phone's Internet.","a":true,"e":"Windows sees it as a new network adapter, and that's how you get to the Internet."},
-   {"s":"Phone Link lets you see all the photos on your iPhone.","a":false,"e":"Phone Link for iPhone has limited features (messages, calls and notifications) Photos For Android This is a list of apps that you can use to send or receive messages."},
-   {"s":"It's safer to charge your phone in \"just charging\" mode on an unknown USB port in a public place.","a":true,"e":"When the data is open, there's less risk of accessing files through ports -- preferably your own charger."}]
+  [{"s":"Any USB cable can copy phone files to a computer.","a":false,"e":"Some cheap cables have only power wires — the phone charges, but no data passes."},
+   {"s":"In USB modem mode the computer uses the phone’s mobile Internet.","a":true,"e":"Windows sees it as a new network adapter and goes online through it."},
+   {"s":"Phone Link lets you view all the photos on an iPhone.","a":false,"e":"Phone Link features for iPhone are limited (messages, calls, notifications). Photos are for Android."},
+   {"s":"It is safer to charge a phone from an unknown public USB port in “charge only” mode.","a":true,"e":"With data transfer off, the risk of file access through the port drops. Better still — use your own charger."}]
   </script></div>
 </section>
 
@@ -739,18 +739,18 @@ code{color:var(--accent)}
     var seen={};
     function it(ic,t){ return '<span class="a16-it">:ik-'+ic+':<span>'+t+'</span></span>'; }
     var V={
-      none:['This PC', it('papka','Hujjatlar')+it('papka','Yuklanmalar')+it('kompyuter','Mahalliy disk (C:)'), 'The phone is only charging. Explorer doesn\'t have it. The most secure mode for public USB ports.'],
-      mtp:['This computer › Galaxy A54', it('papka','Hujjatlar')+it('kompyuter','Mahalliy disk (C:)')+it('telefon','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Download')+it('papka','Pictures')+it('papka','Music')+it('papka','Documents'), 'MTP: All shared folders in the phone\'s memory are visible. You can move, delete, create a folder.'],
-      ptp:['This computer › Galaxy A54 (camera)', it('papka','Hujjatlar')+it('kompyuter','Mahalliy disk (C:)')+it('kamera','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Pictures'), 'PTP: the phone appears as a camera only photo/video folders. Photos → Easy to import.'],
-      teth:['Tarmoq ulanishlari (ncpa.cpl)', it('wifi','Wi-Fi is disconnected')+it('tarmoq','Ethernet 3 Remote NDIS based Internet Sharing Device'), 'USB modem: Windows sees the new Ethernet adapter and uses your phone\'s mobile Internet. No files visible!'],
-      midi:['Device dispatcher › Audio, video and game devices', it('musiqa','Galaxy A54 (MIDI player)'), 'MIDI: the phone connects as a music instrument/controller (for music applications).']
+      none:['This PC', it('papka','Documents')+it('papka','Yuklanmalar')+it('kompyuter','Mahalliy disk (C:)'), 'The phone is only charging. It does not appear in Explorer. The safest mode for public USB ports.'],
+      mtp:['This PC › Galaxy A54', it('papka','Documents')+it('kompyuter','Mahalliy disk (C:)')+it('telefon','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Download')+it('papka','Pictures')+it('papka','Music')+it('papka','Documents'), 'MTP: all shared folders of the phone storage are visible. You can move and delete files and create folders.'],
+      ptp:['This PC › Galaxy A54 (camera)', it('papka','Documents')+it('kompyuter','Mahalliy disk (C:)')+it('kamera','Galaxy A54')+'<br>'+it('papka','DCIM')+it('papka','Pictures'), 'PTP: the phone appears as a camera — only photo/video folders. Handy with Photos → Import.'],
+      teth:['Tarmoq ulanishlari (ncpa.cpl)', it('wifi','Wi‑Fi — disconnected')+it('tarmoq','Ethernet 3 — Remote NDIS based Internet Sharing Device'), 'USB modem: Windows sees a new Ethernet adapter and uses the phone’s mobile Internet. Files are not visible!'],
+      midi:['Device Manager › Sound, video and game controllers', it('musiqa','Galaxy A54 (MIDI device)'), 'MIDI: the phone connects as a musical instrument/controller (for music software). Files are not visible.']
     };
     function show(){
       var m=w.querySelector('input[name=a16-m]:checked').value; seen[m]=1;
       document.getElementById('a16-bar').textContent=V[m][0];
       document.getElementById('a16-body').innerHTML=V[m][1]+'<div class="a16-note">'+V[m][2]+'</div>';
       var n=Object.keys(seen).length;
-      document.getElementById('a16-cnt').innerHTML='Tested modes: '+n+' / 5'+(n===5?' — :ik-ok: barchasi ko‘rildi!':'');
+      document.getElementById('a16-cnt').innerHTML='Modes tried: '+n+' / 5'+(n===5?' — :ik-ok: all seen!':'');
     }
     w.addEventListener('change',show); show();
   })();
@@ -821,19 +821,19 @@ code{color:var(--accent)}
   <script>
   (function(){
     var root=document.getElementById('a16-sc'); if(!root) return;
-    var M=[['mtp','USB: File transfer (MTP)'],['ptp','USB PTP (transmitting image)'],['teth','USB-modem'],['chg','USB charging only'],['hot','Wi-Fi hotspot on the phone'],['link','Phone Link'],['bt','Bluetooth file transfer'],['qs','Quick Share (wireless, nearby)'],['cast','Wireless screen (Miracast / Cast)'],['hdmi','The USB-C → HDMI adapter is'],['otg','OTG Adapter + flash drive']];
+    var M=[['mtp','USB: File transfer (MTP)'],['ptp','USB — PTP (photo transfer)'],['teth','USB-modem'],['chg','USB — charging only'],['hot','Wi‑Fi hotspot on the phone'],['link','Phone Link'],['bt','Bluetooth file transfer'],['qs','Quick Share (wireless, short range)'],['cast','Wireless display (Miracast / Cast)'],['hdmi','USB‑C → HDMI adapter'],['otg','OTG adapter + flash drive']];
     var S=[
-      {t:'You need to transfer 4GB of 4K video from your phone to your laptop as quickly as possible.',b:['mtp'],o:['qs'],e:'MTP over cable is the fastest and most stable for large files. Quick Share also works, but depends on Wi-Fi conditions.'},
-      {t:'The Wi-Fi module of the laptop is broken, there\'s no Ethernet cable. The phone has mobile Internet, and a USB cable is available.',b:['teth'],o:[],e:'If the Wi-Fi module is not working, it will be impossible to connect to the hotspot. USB modem provides Internet via cable.'},
-      {t:'In the cafe, three of our teammates need their laptops to connect to the Internet and they have Wi-Fi.',b:['hot'],o:[],e:'The phone is a Wi-Fi access point for multiple devices (with password, WPA2/WPA3).'},
-      {t:'In the classroom, without having to take your phone out of your pocket, you can see text codes and track notifications from a computer.',b:['link'],o:[],e:'Phone Link sends messages, notifications and calls to the computer.'},
-      {t:'Charging your phone on a public USB charging port at the airport.',b:['chg'],o:[],e:'Don\'t enable data transfer on unknown ports. Your own charger or Charge only mode is best.'},
-      {t:'Just like a camera, only get new photos by date using Windows Photos → Import.',b:['ptp'],o:['mtp'],e:'PTP is designed for image import applications. MTP also works, but it opens all files.'},
-      {t:'Wirelessly broadcast the presentation from your phone to a projector in the audience that uses Miracast.',b:['cast'],o:['hdmi'],e:'Wireless screen transfer wireless solution. There is also USB‐C → HDMI, if the phone supports video output.'},
-      {t:'The phone supports DisplayPort Alt Mode. The monitor needs a stable image without lag (video montage view).',b:['hdmi'],o:['cast'],e:'Cable is delay-free and stable. Wireless transmission can have delays and compression artifacts.'},
-      {t:'No computer. You need to open the PDF file on your phone.',b:['otg'],o:[],e:'OTG adapter telefonga fleshkani ulaydi; fayl menejeri uni tashqi xotira sifatida ko‘rsatadi.'},
-      {t:'Wirelessly transfer 15 photos from a teammate\'s Android phone to your Windows laptop next door.',b:['qs'],o:['bt'],e:'Quick Share works fast at close range. Bluetooth also works, but it\'s much slower.'},
-      {t:'No Internet, no cable. Transferring a single contact file (vCard) from an old phone to a laptop.',b:['bt'],o:['qs'],e:'Bluetooth sufficient for small files: Bluetooth file send or receive window in Windows.'}
+      {t:'A 4 GB 4K video on the phone must be moved to the laptop as fast as possible. You have a data-capable USB‑C cable.',b:['mtp'],o:['qs'],e:'For a large file, MTP over a cable is the fastest and most stable. Quick Share also works but depends on Wi‑Fi conditions.'},
+      {t:'The laptop’s Wi‑Fi module is broken and there is no Ethernet cable. The phone has mobile Internet and you have a USB cable.',b:['teth'],o:[],e:'If the Wi‑Fi module does not work, you cannot join a hotspot either. A USB modem gives Internet over the cable.'},
+      {t:'In a cafe, 3 classmates’ laptops need Internet access; their Wi‑Fi works.',b:['hot'],o:[],e:'For several devices the phone becomes a Wi‑Fi access point (with a password, WPA2/WPA3).'},
+      {t:'In class, view SMS codes and follow notifications on the computer without taking the phone out of your bag.',b:['link'],o:[],e:'Phone Link brings messages, notifications and calls to the computer.'},
+      {t:'Charging a phone at a public USB charging port in an airport.',b:['chg'],o:[],e:'Do not enable data transfer on an unknown port. Best of all — your own charger or “charge only” mode.'},
+      {t:'Import only the new photos, sorted by date, as from a camera, via Windows “Photos → Import”.',b:['ptp'],o:['mtp'],e:'PTP is designed for photo import programs. MTP also works, but it opens up all files.'},
+      {t:'Show a presentation from the phone wirelessly on a Miracast-capable projector in the auditorium.',b:['cast'],o:['hdmi'],e:'A wireless display is the cable-free solution. USB‑C → HDMI also works if the phone supports video output.'},
+      {t:'The phone supports DisplayPort Alt Mode. You need a stable, lag-free picture on a monitor (reviewing a video edit).',b:['hdmi'],o:['cast'],e:'A cable is lag-free and stable. Wireless transmission may have latency and compression artifacts.'},
+      {t:'There is no computer. You need to open a PDF lecture from a flash drive on the phone.',b:['otg'],o:[],e:'An OTG adapter connects the flash drive to the phone; the file manager shows it as external storage.'},
+      {t:'Sending 15 photos wirelessly from a classmate’s Android phone to your Windows laptop next to you.',b:['qs'],o:['bt'],e:'Quick Share works fast at short range. Bluetooth also works but is much slower.'},
+      {t:'No Internet and no cable. Moving one contact (vCard) file from an old phone to a laptop.',b:['bt'],o:['qs'],e:'For a small file Bluetooth is enough: the “Send or receive files via Bluetooth” window in Windows.'}
     ];
     var order=S.map(function(_,i){return i;});
     function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
@@ -848,10 +848,10 @@ code{color:var(--accent)}
       var best=0, ok=0;
       root.querySelectorAll('.a16-c').forEach(function(c){ var s=S[+c.dataset.i], v=c.querySelector('select').value, e=c.querySelector('.a16-e');
         if(s.b.indexOf(v)>=0){ c.className='a16-c best'; best++; e.innerHTML=':ik-ok: '+s.e; }
-        else if(s.o.indexOf(v)>=0){ c.className='a16-c ok'; ok++; e.innerHTML=':ik-ogoh: Ishlaydi, lekin eng yaxshisi emas. '+s.e; }
-        else { c.className='a16-c bad'; e.innerHTML=v?':ik-yoq: Bu holatda mos emas. Qaytadan o‘ylang.':':ik-savol: Tanlanmagan.'; } });
+        else if(s.o.indexOf(v)>=0){ c.className='a16-c ok'; ok++; e.innerHTML=':ik-ogoh: It works, but it is not the best. '+s.e; }
+        else { c.className='a16-c bad'; e.innerHTML=v?':ik-yoq: Not suitable here. Think again.':':ik-savol: Not selected.'; } });
       var r=document.getElementById('a16-res');
-      r.innerHTML=(best>=9?':ik-kubok: ':'')+'Yashil: '+best+' / '+S.length+', sariq: '+ok+(best>=9?' — topshiriq bajarildi!':' You need at least 9 greens.');
+      r.innerHTML=(best>=9?':ik-kubok: ':'')+'Green: '+best+' / '+S.length+', yellow: '+ok+(best>=9?' — task completed!':' — at least 9 green ones are needed.');
       r.style.color=best>=9?'var(--ok)':'var(--warn)';
     });
     document.getElementById('a16-rs').addEventListener('click',function(){ shuffle(order); render(); });
@@ -861,10 +861,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Two cables one phone","task":"<p>The same phone is connected with two different cables, one in turn. The first cable connects the phone to Explorer, and the second connects the phone to charging, but no USB menu appears at all.</p>","predict":{"q":"Sababi?","o":["Cable 2 is for charging only (no data wires)","Windows driver is corrupted","Phone memory is full","Port too fast"],"a":0},"result":"Cable 2 is just a power cable.","why":"The USB cable has separate power and data cables. Cheaper cables may not have data cables Phone doesn't see the computer.","more":"In the report, specify the cables: DATA and only charge."},
-   {"t":"USB modem and Wi-Fi at the same time","task":"<p>The laptop is connected to the home Wi-Fi. The phone also connects to it via USB modem.</p>","predict":{"q":"Which connection does Windows use?","o":["Always Wi-Fi only","A wired (Ethernet) adapter is generally preferred USB-modem","Both stops","Tasodifiy"],"a":1},"result":"Most of the time, traffic starts going through a USB modem and mobile traffic is consumed.","why":"Windows chooses by route metric: wired adapters typically have a higher priority.","more":"Unplug the USB modem if you don't need it, or mark it as a dimensional connection."},
-   {"t":"Edit directly from the phone","task":"<p>The student opens and edits a Word document on their phone via MTP in the Explorer, then clicks Save.</p>","predict":{"q":"What's more likely to happen?","o":["All stored on the phone","The file is saved in a temporary copy or returns an error","Telefon o‘chadi","Convert the file to a PDF"],"a":1},"result":"Changes may be stored in a temporary folder, or you might get the error \"cannot save to file\".","why":"MTP isn't just a disk it transfers files entirely, and many applications can't edit it directly.","more":"The rule: copy it to your computer, edit it, and then return."},
-   {"t":"USB-C → HDMI and black screen","task":"<p>The student buys a new USB-C → HDMI adapter and connects his phone to the projector, which says \"No signal\".</p>","predict":{"q":"Sabab?","o":["The phone does not support video output over USB-C","Adapter buzuq","Proyektor eski","HDMI cable is too long"],"a":0},"result":"The phone does not support DisplayPort Alt Mode.","why":"The fact that the adapter works on a laptop is proof of its reliability.","more":"Solution: Cast/Miracast or show it on your computer."}]
+  [{"t":"Two cables — one phone","task":"<p>The same phone was connected with two different cables in turn. With cable 1 the phone shows up in Explorer; with cable 2 it charges, but the USB menu does not appear at all.</p>","predict":{"q":"What is the cause?","o":["Cable 2 is charge-only (it has no data wires)","The Windows driver is corrupted","The phone storage is full","The port is too fast"],"a":0},"result":"Cable 2 is a “power only” cable.","why":"A USB cable has separate power and data wires. Cheap cables may lack data wires — the phone does not “see” the computer.","more":"Label the cables in your report: “DATA” and “charge only”."},
+   {"t":"USB modem and Wi‑Fi at the same time","task":"<p>The laptop is connected to home Wi‑Fi. A phone is also connected to it in USB modem mode.</p>","predict":{"q":"Which connection will Windows use?","o":["Always only Wi‑Fi","Usually the wired (Ethernet) adapter is preferred — the USB modem","Both stop working","Tasodifiy"],"a":1},"result":"Traffic often starts going through the USB modem and uses up mobile data.","why":"Windows chooses by route metric: wired adapters usually have higher priority.","more":"Turn the USB modem off if not needed, or mark it as a “metered connection”."},
+   {"t":"Editing directly from the phone","task":"<p>A student opened a Word document on the phone from Explorer via MTP, edited it and clicked “Save”.</p>","predict":{"q":"What is most likely to happen?","o":["Everything is saved on the phone","The file is saved to a temporary copy or an error appears","The phone switches off","The file turns into a PDF"],"a":1},"result":"The changes may stay in a temporary folder, or you may get a “could not write to file” error.","why":"MTP is not an ordinary disk — it transfers whole files, and many programs cannot edit over it directly.","more":"Rule: copy to the computer first, edit, then copy back."},
+   {"t":"USB‑C → HDMI and a black screen","task":"<p>A student buys a new USB‑C → HDMI adapter and connects the phone to a projector. The projector says “No signal”. The same adapter works on a laptop.</p>","predict":{"q":"Sabab?","o":["The phone does not support video output over USB‑C","Adapter buzuq","The projector is old","The HDMI cable is too long"],"a":0},"result":"The phone does not support DisplayPort Alt Mode.","why":"The adapter working on a laptop proves it is fine. Video output is a feature of the phone’s chipset and port.","more":"Solution: wireless transmission (Cast/Miracast) or showing through a computer."}]
   </script></div>
 </section>
 
@@ -877,27 +877,27 @@ code{color:var(--accent)}
 
   <h3>Task 2. A technology and its feature</h3>
   <div class="w-match" data-title="Match them"><script type="application/json">
-  [["MTP","Display the phone memory folders in Explorer"],
-   ["PTP","Phone as a camera: photos and videos"],
-   ["USB-modem","A new Ethernet adapter will appear in Windows"],
-   ["Wi‑Fi hotspot","Connecting multiple devices with a password"],
+  [["MTP","Phone storage folders are visible in Explorer"],
+   ["PTP","The phone acts like a camera: photos and videos"],
+   ["USB-modem","A new Ethernet adapter appears in Windows"],
+   ["Wi‑Fi hotspot","Several devices connect with a password"],
    ["Phone Link","SMS and notifications on the computer"],
-   ["DisplayPort Alt Mode is","Image from USB-C port to monitor"],
-   ["OTG","Connect the phone to a flash drive or keyboard"]]
+   ["DisplayPort Alt Mode","Picture to a monitor from the USB‑C port"],
+   ["OTG","Connecting a flash drive or keyboard to the phone"]]
   </script></div>
 
   <h3>Task 3. The order of connecting Phone Link</h3>
   <div class="w-order" data-title="Put the steps in order" data-desc="Linking an Android phone to Windows 11."><script type="application/json">
-  ["Open the Phone Link app on your computer","Select Android and sign in with your Microsoft account","Open or install Link to Windows on your phone","Scan a QR code on your computer screen with your phone","Allow notifications, messages and photos on the phone","Send a test SMS from your computer to check its performance"]
+  ["Open the Phone Link app on the computer","Choose Android and sign in with a Microsoft account","Open or install the Link to Windows app on the phone","Scan the QR code on the computer screen with the phone","Allow notifications, messages and photos on the phone","Send a test SMS from the computer to check that it works"]
   </script></div>
 
   <h3>Task 4. Problem and solution</h3>
   <div class="w-quiz" data-title="Connection problems"><script type="application/json">
-  [{"q":"Android is connected, charging up, it's not visible in Explorer. USB menu has 'No data transfer' selected.","o":["Select the mode of File transfer","Deleting the driver","Resetting the phone to factory settings","Plug the cable into another port and wait"],"a":0,"e":"The mode has turned off the data transfer."},
-   {"q":"iPhone is connected, but Explorer shows empty Internal Storage.","o":["iPhone unlocked and not pressing Shine","The cable is too new","Windows 11 does not support iPhone","Since the images are HEIC"],"a":0,"e":"An iPhone that is locked or untrusted won't show files to the computer."},
-   {"q":"The laptop is connected to a telephone hotspot, there's Wi-Fi signal, but the sites won't open.","o":["Mobile data open or no traffic on the phone","Notebook screen is small","Bluetooth yoqilmagan","Hotspot password is too long"],"a":0,"e":"Hotspot is just a bridge. The phone itself needs to have internet."},
-   {"q":"Windows won't open photos from an iPhone, the extension is .HEIC.","o":["Install the HEIF extension or enable Automatically on iPhone","Rasmlarni o‘chirish","Kabelni almashtirish","Improve the resolution of the screen"],"a":0,"e":"HEIC — samarali siqish formati; Windows unga kodek kengaytmasi orqali ochadi yoki iPhone JPEG ga o‘girib beradi."},
-   {"q":"The screen of the phone is projected onto the projector via Miracast, but the video lags by a fraction of a second.","o":["Wireless delay playback of video over a cable or computer","Increase projector brightness","You must restart the phone","Connect Bluetooth headphones"],"a":0,"e":"Simsiz ekran uzatishda kodlash va tarmoq kechikishi bo‘ladi; dinamik kontent uchun kabel yaxshiroq."}]
+  [{"q":"The Android is connected and charging but not visible in Explorer. “No data transfer” is selected in the USB menu. What do you do?","o":["I select “File transfer” mode","I delete the driver","I factory-reset the phone","I move the cable to another port and wait"],"a":0,"e":"The mode had data transfer turned off. One tap is enough."},
+   {"q":"An iPhone is connected, but “Internal Storage” looks empty in Explorer.","o":["The iPhone was not unlocked and “Trust” was not tapped","The cable is too new","Windows 11 does not support iPhone","Because the photos are HEIC"],"a":0,"e":"A locked or untrusted iPhone does not show its files to the computer."},
+   {"q":"The laptop joined the phone’s hotspot, the Wi‑Fi icon is there, but websites do not open.","o":["Mobile data is off on the phone or the data allowance is used up","The laptop screen is small","Bluetooth yoqilmagan","The hotspot password is too long"],"a":0,"e":"A hotspot is only a “bridge”. The phone itself must have Internet."},
+   {"q":"Windows will not open photos from an iPhone; the extension is .HEIC.","o":["Install the HEIF extension or set the iPhone to transfer as “Automatic”","Delete the photos","Replacing the cable","Increase the screen resolution"],"a":0,"e":"HEIC is an efficient compression format; Windows opens it with a codec extension, or the iPhone converts it to JPEG."},
+   {"q":"The phone screen reached the projector via Miracast, but video lags by 1–2 seconds.","o":["Wireless latency — show the video over a cable or from a computer","Increase the projector brightness","The phone must be restarted","Connect Bluetooth headphones"],"a":0,"e":"Wireless display adds encoding and network delay; a cable is better for dynamic content."}]
   </script></div>
 
   <h3>Task 5. Speed experiment</h3>
@@ -917,9 +917,9 @@ code{color:var(--accent)}
     var b=document.getElementById('a16-calc'); if(!b) return;
     b.addEventListener('click',function(){
       var mb=parseFloat(document.getElementById('a16-mb').value), s=parseFloat(document.getElementById('a16-s').value), o=document.getElementById('a16-o');
-      if(!(mb>0)||!(s>0)){ o.textContent='Let volume and time be positive numbers.'; return; }
+      if(!(mb>0)||!(s>0)){ o.textContent='Size and time must be positive numbers.'; return; }
       var mbs=mb/s, mbit=mbs*8;
-      o.textContent='Tezlik: '+mbs.toFixed(2)+' MB/s ≈ '+mbit.toFixed(1)+' Mbit/s\n1 GB fayl uchun taxminiy vaqt: '+Math.round(1024/mbs)+' s ('+(1024/mbs/60).toFixed(1)+' daqiqa)\nEslatma: 1 bayt = 8 bit. Provayder va interfeys tezliklari odatda bit/s da, nusxa oynasi esa MB/s da ko‘rsatiladi.';
+      o.textContent='Speed: '+mbs.toFixed(2)+' MB/s ≈ '+mbit.toFixed(1)+' Mbit/s\nEstimated time for a 1 GB file: '+Math.round(1024/mbs)+' s ('+(1024/mbs/60).toFixed(1)+' min)\nNote: 1 byte = 8 bits. Provider and interface speeds are usually given in bit/s, while the copy window shows MB/s.';
     });
   })();
   </script>
@@ -941,7 +941,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Procedure and report" data-sub="Report">
   <h2>Procedure and report format</h2>
   <div class="w-order" data-title="Lab work sequence" data-desc="Put the stages of the work in the correct order."><script type="application/json">
-  ["Determination of type of telephone and cable, preparation of test folder","Testing MTP and PTP modes over USB","Connecting to the Internet via USB modem and Wi-Fi hotspot","Connect your phone to a computer using Phone Link","Measure file transfer speeds in Bluetooth and wireless modes","Bring the screen to a projector or monitor (if available)","Delete connections, table results and create reports"]
+  ["Identify the phone and cable type, prepare a test folder","Test MTP and PTP modes over USB","Share Internet via USB modem and Wi‑Fi hotspot","Link the phone to the computer with Phone Link","Transfer files via Bluetooth and wireless methods and measure speed","Show the screen on a projector or monitor (if equipment is available)","Disconnect, enter results into the table and write the report"]
   </script></div>
   <p><b>Report</b> file: <code>Lab16_Familiya_Guruh.pdf</code>. Contents:</p>
   <ul class="checklist">
@@ -973,10 +973,10 @@ code{color:var(--accent)}
     <h3>Boss level: a “fire” on conference day</h3>
     <p>You are the technician on duty at a student conference. Four problems arise in 15 minutes. Choose the most correct solution for each: a wrong one may cause another problem. <span class="xp">+50 XP</span></p>
     <div class="w-quiz" data-title="Four problems, four decisions"><script type="application/json">
-    [{"q":"The Wi-Fi adapter on the computer in this room is down, and there's no Ethernet port available. It takes about two minutes to connect a speaker online. You have your phone and USB cable.","o":["Connect the phone to a computer in USB modem mode","Activate the Wi-Fi hotspot on your phone","Connect through Phone Link","Allows you to connect via Bluetooth"],"a":0,"e":"Can't connect to the hotspot either because Wi-Fi adapter is not working. USB modem via cable as a ready solution."},
-     {"q":"The speaker's slides are only on my iPhone (Keynote export PDF).","o":["Send a PDF to your computer via Telegram, email or cloud (iCloud Drive, Google Drive) The small file is slow on the web","Get all files from Phone Link","Send a PDF from iPhone to Windows by Bluetooth","Connect the projector to your iPhone with an OTG adapter"],"a":0,"e":"Phone Link iPhone fayllari bilan ishlamaydi, iPhone–Windows Bluetooth fayl uzatish odatda ishlamaydi. Kabel orqali Explorer iPhone’dan faqat rasm va videolarni (DCIM) ko‘rsatadi, Fayllar ilovasidagi PDF ko‘rinmaydi; kichik PDF uchun eng ishonchli yo‘l — Telegram, pochta yoki bulut."},
-     {"q":"The second speaker is going to play a video from his phone on the big screen without any delay, and it's coming out via USB-C, and there's an HDMI adapter.","o":["Connect to the projector via USB-C → HDMI adapter","Wirelessly broadcast over Miracast","Send video to computer using Bluetooth","Capture the phone screen with a camera"],"a":0,"e":"Kabel — kechikishsiz va barqaror; videoda ovoz-tasvir mosligi saqlanadi."},
-     {"q":"What do you do with the computer in the room and your phone?","o":["Delete the USB modem and hotspot, remove Phone Link/trusted connections, and delete temporary files","Leave everything as it is Convenient for next event","Turn off only phone","Change the computer password"],"a":0,"e":"Connections and permissions are cleaned at the end of a session which is basic information security hygiene."}]
+    [{"q":"The hall computer’s Wi‑Fi adapter has failed and the Ethernet port is busy. You need Internet in 2 minutes to connect an online speaker. You have your phone and a USB cable.","o":["Connect the phone to the computer in USB modem mode","Turn on the Wi‑Fi hotspot on the phone","Connect via Phone Link","Share Internet over Bluetooth"],"a":0,"e":"Since the Wi‑Fi adapter does not work, you cannot join a hotspot either. A USB modem is the ready cable solution."},
+     {"q":"The speaker’s slides are only on their iPhone (a Keynote export to PDF). The hall computer runs Windows, the Internet is slow.","o":["Send the PDF to the computer via Telegram, email or cloud (iCloud Drive, Google Drive) — a small file gets through even on slow Internet","Get all the files through Phone Link","Send the PDF from iPhone to Windows over Bluetooth","Connect the projector to the iPhone with an OTG adapter"],"a":0,"e":"Phone Link does not work with iPhone files, and iPhone–Windows Bluetooth file transfer usually fails. Over a cable Explorer shows only photos and videos (DCIM) from an iPhone, not PDFs in the Files app; for a small PDF the most reliable way is Telegram, email or cloud."},
+     {"q":"A second speaker wants to show a video from the phone on the big screen without lag. The phone outputs video over USB‑C, and there is an HDMI adapter.","o":["Connect to the projector through a USB‑C → HDMI adapter","Transmit wirelessly via Miracast","Send the video to the computer over Bluetooth","Film the phone screen with a camera and show that"],"a":0,"e":"A cable is lag-free and stable; audio and video stay in sync."},
+     {"q":"The event is over. What do you do with the hall computer and your phone?","o":["Turn off the USB modem and hotspot, remove Phone Link/trust pairings, delete temporary files","Leave it all as is — handy for the next event","Just switch off the phone","Change the computer password"],"a":0,"e":"At the end of work, connections and permissions are “cleaned up” — basic information security hygiene."}]
     </script></div>
   </div>
 </section>
@@ -984,11 +984,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which USB mode is required to view all shared folders in the phone's memory in Explorer?","o":["Transfer of files (MTP)","PTP","MIDI","No data transfer"],"a":0,"e":"MTP opens the phone's memory as a device."},
-   {"q":"What happens in Windows when the USB modem is powered on?","o":["New Ethernet network adapter","Yangi disk C:","Yangi printer","Yangi monitor"],"a":0,"e":"This is usually a Remote NDIS based Internet Sharing Device adapter."},
-   {"q":"Which app on your Android phone do you need to connect Phone Link?","o":["Link to Windows","Google Drive","Smart Switch","Telegram"],"a":0,"e":"Link to Windows Phone is the Android counterpart of Link."},
-   {"q":"What does a phone need to support in order to output the screen of the phone to the projector via USB‐C → HDMI?","o":["DisplayPort Alt Mode (video through USB-C)","NFC","Wi‑Fi 6","5G"],"a":0,"e":"Separate mode of the USB‐C port for video output."},
-   {"q":"What's the safest mode to charge your phone on a public USB port?","o":["Charge only (no data transfer)","File transfer","USB-modem","PTP"],"a":0,"e":"If the data stream is open, you can't access files through the port."}]
+  [{"q":"Which USB mode do you need to see all the shared folders of phone storage in Explorer?","o":["File transfer (MTP)","PTP","MIDI","No data transfer"],"a":0,"e":"MTP opens the phone storage as a device."},
+   {"q":"What appears in Windows when the USB modem is on?","o":["A new Ethernet network adapter","A new C: drive","A new printer","A new monitor"],"a":0,"e":"Usually the “Remote NDIS based Internet Sharing Device” adapter."},
+   {"q":"Which app is needed on an Android phone to connect Phone Link?","o":["Link to Windows","Google Drive","Smart Switch","Telegram"],"a":0,"e":"Link to Windows is Phone Link’s partner on the Android side."},
+   {"q":"What must the phone support to show its screen on a projector via USB‑C → HDMI?","o":["DisplayPort Alt Mode (video over USB‑C)","NFC","Wi‑Fi 6","5G"],"a":0,"e":"Video output is a separate mode of the USB‑C port."},
+   {"q":"The safest mode when charging a phone from a public USB port?","o":["Charging only (no data transfer)","File transfer","USB-modem","PTP"],"a":0,"e":"With data transfer off, files cannot be accessed through the port."}]
   </script></div>
 </section>
 
@@ -1010,7 +1010,7 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Mobile and portable equipment: capabilities of smartphones, tablets and laptops”</b> (6 hours). Study from the official specifications how the device(s) in your variant can be connected: ports (USB type and standard, video output), wireless modules (Wi‑Fi, Bluetooth, NFC), OTG, hotspot, ways of syncing with a computer. Present the result as a table and a “which connection for which task” recommendation. State your sources (the manufacturer’s website).</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Your own smartphone: all the connectivity and ways of interacting with your computer.","Budget Android smartphone and flagship Android smartphone: a comparison of the two connectivity options.","iPhone versus Android: Comparing the convenience of working with a Windows PC.","Tablet + keyboard: can it replace the laptop for a student? (ports, screen outs, peripherals).","The student laptop: ports, Wi-Fi/Bluetooth versions and working with mobile devices.","It's a mobile teaching kit for teachers: phone + projector + wireless microphone.","A portable reporting kit for a reporter: phone, external microphone, OTG, and file transfer.","A smartwatch and a fitness bracelet: phone connectivity, data syncing, restrictions.","Office worker: Schematic of document exchange between phone, laptop and printer.","Field work (geodesy, agriculture): working with a phone and laptop in places where there is no internet.","Small shop: payment terminal, check printer and working with computer (Bluetooth/USB) via phone.","Blogger: How to record your phone screen on a computer and connect it for live streaming."]
+  ["Your own smartphone: all connection options and ways of working with a computer.","A budget Android smartphone and a flagship: comparing connection capabilities.","iPhone and Android: comparing ease of working with a Windows computer.","Tablet + keyboard: can it replace a student’s laptop? (ports, screen output, peripherals).","A student’s laptop: ports, Wi‑Fi/Bluetooth versions, working with mobile devices.","A teacher’s “mobile lesson kit”: phone + projector + wireless microphone.","A journalist’s mobile reporting kit: phone, external microphone, OTG, file transfer.","Smartwatch and fitness band: connecting to a phone, data sync, limitations.","Office worker: a document exchange scheme between phone, laptop and printer.","Fieldwork (surveying, agriculture): working with a phone and laptop where there is no Internet.","Small shop: working with a payment terminal, receipt printer and computer via phone (Bluetooth/USB).","Blogger: ways to record the phone screen on a computer and connect for live streaming."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1242,7 +1242,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1353,7 +1353,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

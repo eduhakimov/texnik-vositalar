@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="9 терминов"><script type="application/json">
   [
-   {"t":"VGA (D-Sub 15)","d":"Аналоговый визуальный интерфейс, 15-контактный 3-рядовой разъем, крепится винтами."},
-   {"t":"HDMI","d":"Цифровое изображение + звук. Коннекторы: A (стандартный), C (мини), D (микро). Категории кабелей: High Speed, Premium High Speed, Ultra High Speed."},
-   {"t":"DisplayPort (DP)","d":"Цифровой интерфейс для компьютерных мониторов, передающий также и звук. наклонный разъем в одном углу, часто с замковым шнуром. MST несколько мониторов из одного порта."},
-   {"t":"O‘tkazuvchanlik (bandwidth)","d":"Объем данных, который интерфейс может передавать в секунду, Gbit/s. Повышение разрешения × частоты × цветовой глубины увеличивает необходимую пропускную способность."},
-   {"t":"USB-C","d":"Simmetrik (ikki tomonlama) ulagich. Ichidagi protokol har xil bo‘lishi mumkin: USB 2.0 dan USB4/Thunderbolt gacha, DP Alt Mode, Power Delivery."},
-   {"t":"Режим DP Alt","d":"Режим передачи сигнала DisplayPort через USB-C. Если порт его поддерживает, то изображение будет предоставляться адаптером USB-C → HDMI/DP."},
-   {"t":"Поставка мощности (PD)","d":"Стандарт согласования питания через USB-C: высокое напряжение и мощность (например, 20 В) для зарядки ноутбуков."},
-   {"t":"Активный конвертер","d":"Электронный адаптер, изменяющий тип сигнала: например, цифровой HDMI → аналоговый VGA."},
-   {"t":"Режим активного сигнала","d":"Фактическая разрешение, частота и глубина цвета, отображаемые в Настройки продвинутого дисплея (Advanced display) Windows."}
+   {"t":"VGA (D-Sub 15)","d":"Аналоговый видеоинтерфейс, 15-контактный трёхрядный разъём, крепится винтами. Звук не передаёт."},
+   {"t":"HDMI","d":"Цифровое изображение + звук. Разъёмы: A (стандарт), C (mini), D (micro). Категории кабелей: High Speed, Premium High Speed, Ultra High Speed."},
+   {"t":"DisplayPort (DP)","d":"Цифровой интерфейс для компьютерных мониторов, передаёт и звук. Разъём с одним скошенным углом, часто есть защёлка. MST — несколько мониторов от одного порта."},
+   {"t":"Пропускная способность (bandwidth)","d":"Объём данных, который интерфейс передаёт за секунду, Гбит/с. Чем больше разрешение × частота × глубина цвета, тем выше нужная пропускная способность."},
+   {"t":"USB-C","d":"Симметричный (двусторонний) разъём. Протокол внутри бывает разным: от USB 2.0 до USB4/Thunderbolt, DP Alt Mode, Power Delivery."},
+   {"t":"DP Alt Mode","d":"Режим передачи сигнала DisplayPort по USB-C. Если порт его поддерживает, переходник USB-C → HDMI/DP даёт изображение."},
+   {"t":"Power Delivery (PD)","d":"Стандарт согласования питания по USB-C: повышенные напряжение и мощность для зарядки ноутбуков (например, 20 В)."},
+   {"t":"Активный конвертер","d":"Переходник с электроникой, меняющий тип сигнала: например, цифровой HDMI → аналоговый VGA. Направление важно!"},
+   {"t":"Активный режим сигнала","d":"Настоящие разрешение, частота и глубина цвета, показанные в Windows в «Дополнительных параметрах дисплея» (Advanced display)."}
   ]
   </script></div>
 </section>
@@ -704,17 +704,17 @@ code{color:var(--accent)}
   <table><thead><tr><th>Поколение (официальное название)</th><th>Скорость</th><th>Разъёмы</th><th>Примечание</th></tr></thead><tbody>
     <tr><td>USB 2.0 (Hi-Speed)</td><td>480 Mbit/s</td><td>A, B, Mini-B, Micro-B, C</td><td>Мышь, клавиатура, принтер</td></tr>
     <tr><td>USB 3.2 Gen 1 (раньше USB 3.0)</td><td>5 Gbit/s</td><td>A (часто синий), широкий Micro-B, C</td><td>Флешка, внешний HDD</td></tr>
-    <tr><td>USB 3.2 Gen 2</td><td>10 Gbit/s</td><td>A, C</td><td>Внешний SSD</td></tr>
+    <tr><td>USB 3.2 Gen 2</td><td>10 Гбит/с</td><td>A, C</td><td>Внешний SSD</td></tr>
     <tr><td>USB 3.2 Gen 2×2</td><td>20 Gbit/s</td><td>Только C</td><td>Быстрый внешний SSD</td></tr>
     <tr><td>USB4 / Thunderbolt 3, 4</td><td>до 40 Гбит/с</td><td>Только C</td><td>Изображение, док-станции, внешняя видеокарта</td></tr>
     <tr><td>USB4 v2 / Thunderbolt 5</td><td>до 80 Гбит/с</td><td>Только C</td><td>Новейшие устройства</td></tr>
   </tbody></table></div>
   <div class="callout def"><span class="ct">Нужная пропускная способность — приближённая формула</span><p><b>B ≈ ширина × высота × частота × бит/пиксель × k</b>, где бит/пиксель = 3 × (бит на канал): 8 бит → 24, 10 бит → 30; <b>k ≈ 1,1</b> — запас на служебные интервалы между кадрами (blanking) (точное значение зависит от стандарта таймингов). Например, 1920×1080@60, 8 бит: 1920·1080·60·24·1,1 ≈ 3,28 Гбит/с.</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Любой порт с разъемом USB-C может воспроизводить изображение.","a":false,"e":"Порты, поддерживающие изображение только в режиме DP Alt Mode или Thunderbolt/USB4. Обратите внимание на значок DP или Lightning рядом с портом и инструкцию."},
-   {"s":"ВГА не передает звук.","a":true,"e":"VGA faqat analog tasvir signali; ovoz uchun alohida 3,5 mm kabel kerak."},
-   {"s":"Адаптеры HDMI → VGA и VGA → HDMI одинаковы, только зависит от того, какие концы подключать.","a":false,"e":"Это разные конвертеры: один преобразует цифровой сигнал в аналоговый, а другой - в цифровой."},
-   {"s":"Ko‘k rangli USB-A port odatda USB 3.x ekanini bildiradi.","a":true,"e":"Многие производители делают порты SuperSpeed голубыми, но это не является строгим правилом."}]
+  [{"s":"Любой порт с разъёмом USB-C может выводить изображение.","a":false,"e":"Только порты, поддерживающие изображение через DP Alt Mode или Thunderbolt/USB4. Смотрите значок DP или молнии у порта и руководство."},
+   {"s":"По VGA звук не передаётся.","a":true,"e":"VGA — только аналоговый видеосигнал; для звука нужен отдельный кабель 3,5 мм."},
+   {"s":"Переходники HDMI → VGA и VGA → HDMI одинаковы, всё зависит лишь от того, какой конец куда подключить.","a":false,"e":"Это разные конвертеры: один превращает цифровой сигнал в аналоговый, другой — аналоговый в цифровой. Направление строгое."},
+   {"s":"Синий порт USB-A обычно означает USB 3.x.","a":true,"e":"Многие производители делают порты SuperSpeed синими, но это не строгое правило — смотрите также значок «SS» и паспорт."}]
   </script></div>
 </section>
 
@@ -745,12 +745,12 @@ code{color:var(--accent)}
     var P=[
       ['vga','<path d="M22 14 H138 L126 62 H34 Z" '+S+'/>'+dots(44,26,5,18,3.2)+dots(37,38,5,18,3.2)+dots(44,50,5,18,3.2)+'<circle cx="10" cy="38" r="5" '+S+'/><circle cx="150" cy="38" r="5" '+S+'/>','15 контактов, 3 ряда, винты'],
       ['dvi','<rect x="14" y="16" width="132" height="44" rx="4" '+S+'/>'+dots(28,28,8,10,2.4)+dots(28,38,8,10,2.4)+dots(28,48,8,10,2.4)+'<rect x="118" y="35" width="18" height="5" '+D+'/>','плоская пластинка + контакты'],
-      ['hdmi','<path d="M20 22 H140 V44 L128 56 H32 L20 44 Z" '+S+'/><rect x="36" y="32" width="88" height="8" rx="2" '+D+'/>','нижний двуугольник'],
-      ['dp','<path d="M24 20 H136 V58 H40 L24 44 Z" '+S+'/><rect x="42" y="32" width="80" height="8" rx="2" '+D+'/>','только одноугольная горизонтальность'],
-      ['mdp','<path d="M52 24 H108 V54 L100 60 H60 L52 54 Z" '+S+'/><rect x="62" y="36" width="36" height="7" rx="2" '+D+'/>','малый, нижние углы наклонные'],
-      ['usba','<rect x="30" y="22" width="100" height="34" rx="2" '+S+'/><rect x="38" y="30" width="84" height="10" '+D+'/>','прямоугольник с языком внутри'],
-      ['usbb','<path d="M54 28 L64 18 H96 L106 28 V60 H54 Z" '+S+'/><rect x="66" y="32" width="28" height="18" rx="2" '+D+'/>','около квадрата, с наклонной вершиной (принтер)'],
-      ['usbc','<rect x="40" y="26" width="80" height="26" rx="13" '+S+'/><rect x="54" y="36" width="52" height="6" rx="3" '+D+'/>','oval, simmetrik']
+      ['hdmi','<path d="M20 22 H140 V44 L128 56 H32 L20 44 Z" '+S+'/><rect x="36" y="32" width="88" height="8" rx="2" '+D+'/>','скошены два нижних угла'],
+      ['dp','<path d="M24 20 H136 V58 H40 L24 44 Z" '+S+'/><rect x="42" y="32" width="80" height="8" rx="2" '+D+'/>','скошен только один угол'],
+      ['mdp','<path d="M52 24 H108 V54 L100 60 H60 L52 54 Z" '+S+'/><rect x="62" y="36" width="36" height="7" rx="2" '+D+'/>','маленький, нижние углы скошены'],
+      ['usba','<rect x="30" y="22" width="100" height="34" rx="2" '+S+'/><rect x="38" y="30" width="84" height="10" '+D+'/>','прямоугольник с язычком внутри'],
+      ['usbb','<path d="M54 28 L64 18 H96 L106 28 V60 H54 Z" '+S+'/><rect x="66" y="32" width="28" height="18" rx="2" '+D+'/>','почти квадратный, верх скошен (принтер)'],
+      ['usbc','<rect x="40" y="26" width="80" height="26" rx="13" '+S+'/><rect x="54" y="36" width="52" height="6" rx="3" '+D+'/>','овальный, симметричный']
     ];
     var NM={vga:'VGA (D-Sub)',dvi:'DVI-D',hdmi:'HDMI (A)',dp:'DisplayPort',mdp:'Mini DisplayPort',usba:'USB-A',usbb:'USB-B',usbc:'USB-C'};
     var order=P.slice().sort(function(){ return Math.random()-.5; }), g=w.querySelector('.a13-g');
@@ -760,7 +760,7 @@ code{color:var(--accent)}
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       g.querySelectorAll('.a13-c').forEach(function(d){ var ok=d.querySelector('select').value===d.dataset.k; d.className='a13-c '+(ok?'ok':'no'); if(ok) got++;
         var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'Belgi: '+p[2]; });
-      w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' вы узнаете подключатели по виду!':'');
+      w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' — вы узнаёте разъёмы на глаз!':'');
       w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'Port aniqlagich'); });
   })();
   </script>
@@ -833,10 +833,10 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Попробуйте на настоящей технике"><script type="application/json">
-  [{"t":"Full HD через VGA","task":"<p>Подключите монитор через VGA на 1920х1080 и сравните мелкий текст с подключением HDMI.</p>","predict":{"q":"Какая разница?","o":["На ВГА текст может быть немного короче, по краям - соя","Farq yo‘q","VGA tiniqroq","Инверсия цветов на VGA"],"a":0},"result":"Аналоговый сигнал перецифровывается в цифровой матрице, и текст выглядит более мягким, если фаза и синхронность не ясны.","why":"VGA analog; kabel sifati va uzunligi signalga ta’sir qiladi. Monitor menyusidagi «Auto Adjust» buni qisman tuzatadi.","more":"В меню монитора выполните Auto Adjust (или Clock/Phase) и сравните снова."},
-   {"t":"USB 3 fleshka USB 2.0 portda","task":"<p>Tez fleshkani avval ko‘k (USB 3.x), keyin qora (USB 2.0) portga ulab, bir xil faylni nusxalang.</p>","predict":{"q":"Как меняется скорость копирования?","o":["USB 2.0 portda sezilarli sekinroq (odatda 40 MB/s atrofidan oshmaydi)","Bir xil","USB 2.0 tezroq","Fleshka ishlamaydi"],"a":0},"result":"USB 2.0 da tezlik nazariy 480 Mbit/s bilan cheklanadi, amalda odatda o‘nlab MB/s.","why":"Подключение работает на наименьшей общей генерации для обеих сторон.","more":"На некоторых компьютерах Windows также сообщает, что \"устройство может работать быстрее\"."},
-   {"t":"Старый кабель HDMI и 4K@ 60","task":"<p>Подключите монитор 4K@60 к старому кабелю HDMI (High Speed), затем к кабелю Premium High Speed или DP и сравните частоту на Advanced display.</p>","predict":{"q":"Что может произойти со старым кабелем?","o":["Падение до 30 Гц, размытие или прерывание изображения","Всегда работает в 4K@ 60","Звук пропадает, изображение великолепно","Разрешение увеличено до 8K"],"a":0},"result":"Если кабель не обеспечивает стабильную скорость передачи, система выбирает низкий режим или отключается.","why":"4K@60 (8 bit) ≈ 13 Gbit/s kerak; High Speed kabel 10,2 Gbit/s uchun sertifikatlangan.","more":"Посмотрите на ярлык сертификата в коробке кабеля."},
-   {"t":"Адаптер USB-C No Signal","task":"<p>Попробуйте подключить адаптер USB-C → HDMI к другому порту USB-C ноутбука (если есть).</p>","predict":{"q":"Почему это работает на одном порту, а не может работать на другом?","o":["Некоторые порты поддерживают DP Alt Mode/Thunderbolt","Адаптер не двусторонний","Kabel uzunligi","Windows litsenziyasi"],"a":0},"result":"Некоторые ноутбуки имеют только один (часто заданный) порт USB-C для воспроизведения изображений.","why":"Одинаковая форма, разные возможности внутри порта.","more":"Посмотрите на значок DP или flash рядом с портом."}]
+  [{"t":"Full HD по VGA","task":"<p>Подключите монитор по VGA в 1920×1080 и сравните мелкий текст с подключением по HDMI.</p>","predict":{"q":"Какая может быть разница?","o":["По VGA текст чуть мягче, по краям возможна «тень»","Разницы нет","VGA tiniqroq","По VGA цвета инвертируются"],"a":0},"result":"Аналоговый сигнал заново оцифровывается для цифровой матрицы — если фаза и синхронизация неточны, текст выглядит мягче.","why":"VGA — аналоговый; качество и длина кабеля влияют на сигнал. «Auto Adjust» в меню монитора частично это исправляет.","more":"Выполните в меню монитора Auto Adjust (или Clock/Phase) и сравните снова."},
+   {"t":"Флешка USB 3 в порту USB 2.0","task":"<p>Подключите быструю флешку сначала в синий (USB 3.x), затем в чёрный (USB 2.0) порт и скопируйте один и тот же файл.</p>","predict":{"q":"Как изменится скорость копирования?","o":["В порту USB 2.0 заметно медленнее (обычно не выше примерно 40 МБ/с)","Такой же","USB 2.0 быстрее","Флешка не работает"],"a":0},"result":"В USB 2.0 скорость ограничена теоретическими 480 Мбит/с, на практике обычно десятки МБ/с.","why":"Соединение работает на самом младшем из поколений, общих для двух сторон.","more":"На некоторых компьютерах Windows также выводит уведомление «устройство может работать быстрее»."},
+   {"t":"Старый кабель HDMI и 4K@60","task":"<p>Подключите монитор 4K@60 старым (High Speed) кабелем HDMI, затем кабелем Premium High Speed или DP и сравните частоту в Advanced display.</p>","predict":{"q":"Что может произойти со старым кабелем?","o":["Падение до 30 Гц, мерцание или пропадание изображения","4K@60 работает всегда","Звук пропадает, изображение отличное","Разрешение повышается до 8K"],"a":0},"result":"Если кабель не пропускает нужную скорость стабильно, система выбирает пониженный режим или сигнал прерывается.","why":"Для 4K@60 (8 бит) нужно ≈ 13 Гбит/с; кабель High Speed сертифицирован на 10,2 Гбит/с.","more":"Посмотрите на сертификационную наклейку на коробке кабеля."},
+   {"t":"Переходник USB-C — «No Signal»","task":"<p>Попробуйте подключить переходник USB-C → HDMI в другой порт USB-C ноутбука (если он есть).</p>","predict":{"q":"Почему в одном порту может работать, а в другом нет?","o":["Только некоторые порты поддерживают DP Alt Mode/Thunderbolt","Переходник не двусторонний","Длина кабеля","Лицензия Windows"],"a":0},"result":"В некоторых ноутбуках изображение выводит только один (часто помеченный) порт USB-C.","why":"Форма одинаковая, а возможности внутри порта разные.","more":"Ищите значок DP или молнии рядом с портом."}]
   </script></div>
 </section>
 
@@ -847,7 +847,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   <div class="w-match" data-title="2. Поколение USB → скорость" data-desc="Сопоставьте официальное название с номинальной скоростью."><script type="application/json">
   [["USB 2.0","480 Mbit/s"],
    ["USB 3.2 Gen 1","5 Gbit/s"],
-   ["USB 3.2 Gen 2","10 Gbit/s"],
+   ["USB 3.2 Gen 2","10 Гбит/с"],
    ["USB 3.2 Gen 2×2","20 Gbit/s"],
    ["USB4 (версия 1) / Thunderbolt 4","40 Gbit/s"],
    ["USB4 v2 / Thunderbolt 5","80 Gbit/s"]]
@@ -872,12 +872,12 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   (function(){
     var w=document.getElementById('a13-cab'); if(!w) return;
     var S=[
-      ['Старый проектор имеет только ВГА вход, а ноутбук - только HDMI выход.','Источник: HDMI → Приемник: VGA',['Кабель HDMIHDMI','HDMI → активный конвертер VGA','Конвертер VGA → HDMI','Кабель VGAVGA'],[1],'Цифровой сигнал должен быть преобразован в аналоговый: источник HDMI, то есть HDMI → VGA.'],
-      ['4K@60 (8 bit) monitor: HDMI 2.0 va DP 1.2 kirishlari; videokartada HDMI 2.0 va DP 1.4.','Kerak ≈ 13,1 Gbit/s',['Старый кабель High Speed HDMI (10,2 Гбит/с)','DisplayPort kabel','Кабель Premium High Speed HDMI (18 Гбит / с)','VGA kabel'],[1,2],'DP 1.2 (≈17,28) va HDMI 2.0 (≈14,4) yetadi; kabel ham shu tezlikka sertifikatlangan bo‘lishi kerak.'],
-      ['Ultrabukda faqat USB-C (DP Alt Mode bor), monitor — HDMI 2.0, kerak 4K@60.','Manba: USB-C → Qabul qiluvchi: HDMI 2.0',['Адаптер USB-C → HDMI, записанный как 4K@30','USB-C → HDMI adapter, «4K@60 / HDMI 2.0» deb yozilgan','Адаптер USB-A → HDMI','Адаптер HDMI → USB-C'],[1],'Adapter chipi ham HDMI 2.0 rejimini qo‘llashi kerak; 4K@30 adapter tasvir beradi, lekin 30 Hz da.'],
-      ['O‘yin konsoli va televizor: 4K@120 kerak, ikkalasida HDMI 2.1.','Kerak ≈ 26 Gbit/s',['Кабель Ultra High Speed HDMI','Кабель High Speed HDMI','DP → HDMI пассивный адаптер','Кабель оптический аудио'],[0],'4K@120 uchun HDMI 2.1 tezligi va Ultra High Speed sertifikatli kabel kerak.'],
-      ['Tashqi SSD (USB 3.2 Gen 2, 10 Gbit/s). Noutbukda: qora USB-A (2.0), ko‘k USB-A (Gen 1), USB-C (Gen 2).','К какому порту вы подключите?',['Qora USB-A','Ko‘k USB-A','USB-C (Gen 2)','Farqi yo‘q'],[2],'Eng yuqori umumiy avlod — Gen 2 (10 Gbit/s); boshqa portlarda tezlik 5 yoki 0,48 Gbit/s bilan cheklanadi.'],
-      ['Кафедральный принтер (вход USB-B) и компьютер (порты USB-A).','Источник: USB-A → Приемник: USB-B',['USB A–B kabel','USB A–A kabel','Micro-USB kabel','HDMI kabel'],[0],'Printerlarda an’anaviy USB-B uya; standart «printer kabeli» — USB A–B.']
+      ['У старого проектора только вход VGA, а у ноутбука только выход HDMI.','Источник: HDMI → Приёмник: VGA',['Кабель HDMI–HDMI','Активный конвертер HDMI → VGA','Конвертер VGA → HDMI','Кабель VGA–VGA'],[1],'Цифровой сигнал нужно превратить в аналоговый: источник HDMI, значит HDMI → VGA.'],
+      ['Монитор 4K@60 (8 бит): входы HDMI 2.0 и DP 1.2; у видеокарты HDMI 2.0 и DP 1.4.','Нужно ≈ 13,1 Гбит/с',['Старый кабель HDMI «High Speed» (10,2 Гбит/с)','Кабель DisplayPort','Кабель HDMI Premium High Speed (18 Гбит/с)','Кабель VGA'],[1,2],'DP 1.2 (≈17,28) и HDMI 2.0 (≈14,4) достаточно; кабель тоже должен быть сертифицирован на эту скорость.'],
+      ['У ультрабука только USB-C (DP Alt Mode есть), монитор — HDMI 2.0, нужно 4K@60.','Источник: USB-C → Приёмник: HDMI 2.0',['Переходник USB-C → HDMI с надписью «4K@30»','Переходник USB-C → HDMI с надписью «4K@60 / HDMI 2.0»','Адаптер USB-A → HDMI','Адаптер HDMI → USB-C'],[1],'Чип адаптера тоже должен поддерживать режим HDMI 2.0; адаптер 4K@30 даст изображение, но на 30 Гц.'],
+      ['Игровая консоль и телевизор: нужно 4K@120, у обоих HDMI 2.1.','Нужно ≈ 26 Гбит/с',['Кабель Ultra High Speed HDMI','Кабель High Speed HDMI','Пассивный адаптер DP → HDMI','Оптический аудиокабель'],[0],'Для 4K@120 нужны скорость HDMI 2.1 и кабель с сертификатом Ultra High Speed.'],
+      ['Внешний SSD (USB 3.2 Gen 2, 10 Гбит/с). На ноутбуке: чёрный USB-A (2.0), синий USB-A (Gen 1), USB-C (Gen 2).','К какому порту вы подключите?',['Чёрный USB-A','Синий USB-A','USB-C (Gen 2)','Нет разницы'],[2],'Наивысшее общее поколение — Gen 2 (10 Гбит/с); на остальных портах скорость ограничена 5 или 0,48 Гбит/с.'],
+      ['Кафедральный принтер (вход USB-B) и компьютер (порты USB-A).','Источник: USB-A → Приёмник: USB-B',['Кабель USB A–B','Кабель USB A–A','Кабель Micro-USB','Кабель HDMI'],[0],'У принтеров традиционный разъём USB-B; стандартный «кабель для принтера» — USB A–B.']
     ];
     var box=w.querySelector('.a13-ss');
     S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a13-s';
@@ -885,7 +885,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a13-s').forEach(function(d,i){ var v=d.querySelector('select').value, ok=v!==''&&S[i][3].indexOf(+v)>=0; d.className='a13-s '+(ok?'ok':'no'); d.querySelector('small').textContent=(ok?'✓ ':'✗ ')+S[i][4]; if(ok) got++; });
       w.querySelector('.a13-res').textContent=got+' / '+S.length; w.querySelector('.w-score').textContent=got+' / '+S.length;
-      if(window.KG&&KG.setScore) KG.setScore('a13-cab',got,S.length,'Kabel tanlash'); });
+      if(window.KG&&KG.setScore) KG.setScore('a13-cab',got,S.length,'Выбор кабеля'); });
   })();
   </script>
 
@@ -913,16 +913,16 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
       w.querySelectorAll('.a13-x').forEach(function(d,i){ var f=d.querySelector('input,select'), ok;
         if(typeof A[i]==='number'){ var v=parseFloat(f.value.replace(',','.')); ok=!isNaN(v)&&Math.abs(v-A[i])<=0.02*A[i]; } else ok=f.value===A[i];
         var k=d.querySelector('.a13-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a13-res').textContent=got+' / 5'+(got===5?' — a’lo!':' — maslahat: a) ≈ 11,68; c) ≈ 16,42 Gbit/s ni tekshirib ko‘ring.');
-      w.querySelector('.w-score').textContent=got+' / 5'; if(window.KG&&KG.setScore) KG.setScore('a13-q',got,5,'O‘tkazuvchanlik hisobi'); });
+      w.querySelector('.a13-res').textContent=got+' / 5'+(got===5?' — отлично!':' — подсказка: проверьте a) ≈ 11,68; c) ≈ 16,42 Гбит/с.');
+      w.querySelector('.w-score').textContent=got+' / 5'; if(window.KG&&KG.setScore) KG.setScore('a13-q',got,5,'Расчёт пропускной способности'); });
   })();
   </script>
 
   <div class="w-quiz" data-title="5. Средства Windows" data-desc="4 вопроса."><script type="application/json">
-  [{"q":"Где вы можете увидеть реальные разрешение, частоту и битовую глубину монитора?","o":["Настройки → Система → Дисплей → Дополнительные настройки дисплея","Настройки → Персонализация → Темы","Панель управления → Шрифты","Диспетчер задач → Запуск"],"a":0,"e":"Advanced display → Display information: активный сигнал, битовая глубина, цветовой формат."},
-   {"q":"Как узнать, к какому контроллеру хоста подключено USB-устройство?","o":["Диспетчер устройств → Вид → Устройства по подключению","dxdiag → Sound","ipconfig","Disk Cleanup"],"a":0,"e":"Devices by connection показывает устройства в виде дерева под контроллером и хабом."},
-   {"q":"Какой инструмент сохраняет текстовый отчет о видеокарте и текущем режиме?","o":["dxdiag (Сохранить всю информацию)","notepad","mspaint","calc"],"a":0,"e":"Диагностика DirectX сохраняет всю информацию в файле .txt."},
-   {"q":"Список подключенных USB- устройств в PowerShell:","o":["Get-PnpDevice -PresentOnly -Class USB","Get-Process","Get-Date","Get-ChildItem C:\\"],"a":0,"e":"Get-PnpDevice показывает устройства Plug and Play по классу."}]
+  [{"q":"Где посмотреть реальное разрешение, частоту и глубину цвета монитора?","o":["Параметры → Система → Дисплей → Дополнительные параметры дисплея","Параметры → Персонализация → Темы","Панель управления → Шрифты","Диспетчер задач → Автозагрузка"],"a":0,"e":"Advanced display → Display information: активный режим сигнала, глубина цвета, цветовой формат."},
+   {"q":"Как узнать, к какому хост-контроллеру подключено USB-устройство?","o":["Диспетчер устройств → Вид → Устройства по подключению","dxdiag → Sound","ipconfig","Disk Cleanup"],"a":0,"e":"Древовидный вид Devices by connection показывает устройство под его контроллером и хабом."},
+   {"q":"Какое средство сохраняет текстовый отчёт о видеокарте и текущем режиме?","o":["dxdiag (Save All Information)","notepad","mspaint","calc"],"a":0,"e":"Средство диагностики DirectX сохраняет всю информацию в .txt."},
+   {"q":"Список подключённых сейчас USB-устройств в PowerShell:","o":["Get-PnpDevice -PresentOnly -Class USB","Get-Process","Get-Date","Get-ChildItem C:\\"],"a":0,"e":"Get-PnpDevice показывает устройства Plug and Play по классам."}]
   </script></div>
 
   <h3>6. На настоящем компьютере</h3>
@@ -936,11 +936,11 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   </ul>
 
   <div class="w-tf" data-title="7. Кабели и переходники" data-desc="5 утверждений."><script type="application/json">
-  [{"s":"От выхода DisplayPort до HDMI монитора обычно достаточно простого пассивного адаптера (при наличии порта DP++).","a":true,"e":"Dual-mode (DP++) port HDMI signalini o‘zi chiqara oladi; teskari yo‘nalish (HDMI → DP) uchun esa faol konverter kerak."},
-   {"s":"Чем дороже кабель HDMI, тем ярче цвета.","a":false,"e":"Цифровой сигнал либо попадает, либо приходит с ошибкой."},
-   {"s":"Для HDMI на большие расстояния используется активный или оптический кабель, либо HDBaseT-расширитель.","a":true,"e":"Passiv mis kabelda signal masofa bilan susayadi; uzun liniyalarda kuchaytirish yoki boshqa uzatish usuli kerak."},
-   {"s":"Все кабели USB-C одинаковы: 100 Вт зарядки и 40 Гбит/с.","a":false,"e":"USB-C kabellar USB 2.0 tezlikli oddiy zaryad kabelidan tortib, 40/80 Gbit/s va 240 W gacha bo‘lgan turlarga bo‘linadi — yorliqqa qarang."},
-   {"s":"Для передачи звука по кабелю VGA требуется отдельный аудиокабель.","a":true,"e":"VGA только изображение."}]
+  [{"s":"Для подключения HDMI-монитора к выходу DisplayPort часто хватает простого пассивного адаптера (если порт DP++).","a":true,"e":"Двухрежимный порт (DP++) сам может выдавать сигнал HDMI, а для обратного направления (HDMI → DP) нужен активный конвертер."},
+   {"s":"Чем дороже кабель HDMI, тем ярче цвета изображения.","a":false,"e":"Цифровой сигнал либо доходит, либо приходит с ошибками. Важна сертификация на нужную скорость (High Speed, Premium, Ultra)."},
+   {"s":"На очень большие расстояния для HDMI применяют активный или оптический кабель либо удлинитель HDBaseT.","a":true,"e":"В пассивном медном кабеле сигнал затухает с расстоянием; на длинных линиях нужно усиление или другой способ передачи."},
+   {"s":"Все кабели USB-C одинаковы: поддерживают зарядку 100 Вт и 40 Гбит/с.","a":false,"e":"Кабели USB-C бывают разными: от простых зарядных со скоростью USB 2.0 до рассчитанных на 40/80 Гбит/с и 240 Вт — смотрите маркировку."},
+   {"s":"Для передачи звука при VGA-подключении нужен отдельный аудиокабель.","a":true,"e":"VGA — только изображение."}]
   </script></div>
 </section>
 
@@ -973,12 +973,12 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     <script>
     (function(){
       var w=document.getElementById('a13-boss'); if(!w) return;
-      var I=[['12 м активный (оптический) кабель HDMI от кафедры до проектора',1],['Адаптер USB-C → HDMI (режим DP Alt)',1],['VGA → HDMI активный конвертер (с USB, с входом аудио)',1],['Преобразователь HDMI → VGA',0],['12 м простой пассивный недорогой HDMI кабель',0],['Адаптер DisplayPort → HDMI',0],['USB-A uzaytirgich 5 m',0],['Ikkinchi proyektor',0]];
+      var I=[['12-метровый активный (оптический) кабель HDMI — от кафедры до проектора',1],['Адаптер USB-C → HDMI (DP Alt Mode)',1],['Активный конвертер VGA → HDMI (питание от USB, с аудиовходом)',1],['Конвертер HDMI → VGA',0],['12-метровый обычный дешёвый пассивный кабель HDMI',0],['Адаптер DisplayPort → HDMI',0],['USB-A удлинитель 5 м',0],['Второй проектор',0]];
       var box=w.querySelector('.a13-bx'); I.forEach(function(x,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" data-i="'+i+'"> <span>'+x[0]+'</span>'; box.appendChild(l); });
       w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
         box.querySelectorAll('label').forEach(function(l,i){ var c=l.querySelector('input').checked, ok=c===!!I[i][1]; l.className=ok?'ok':'no'; if(ok) got++; });
-        w.querySelector('.a13-res').textContent=got===I.length?'Каждый ноутбук подключается к проектору по одному кабелю.':got+' / 8. Har bir noutbuk uchun yo‘lni chizing: noutbuk porti → (adapter) → uzun kabel → proyektor HDMI.';
-        if(window.KG&&KG.setScore) KG.setScore('a13-boss',got,I.length,'Босс: ящик соединения'); });
+        w.querySelector('.a13-res').textContent=got===I.length?'8 / 8 — идеальный комплект! Каждый ноутбук доходит до проектора по одному кабелю.':got+' / 8. Постройте путь для каждого ноутбука: порт ноутбука → (адаптер) → длинный кабель → HDMI проектора.';
+        if(window.KG&&KG.setScore) KG.setScore('a13-boss',got,I.length,'Босс: коробка подключения'); });
     })();
     </script>
   </div>
@@ -992,11 +992,11 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     <div><span class="e">:ik-bino:</span><b>Аудитории</b>Старых проекторов с VGA всё ещё много — конвертер HDMI → VGA в сумке спасёт презентацию.</div>
   </div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какой интерфейс не передает звук?","o":["VGA","HDMI","DisplayPort","USB-C (режим DP Alt)"],"a":0,"e":"VGA только аналоговое изображение."},
-   {"q":"Самая низкая версия HDMI, достаточная для 4K@60 (8 бит)?","o":["HDMI 2.0","HDMI 1.4","HDMI 1.3","Har qanday"],"a":0,"e":"Taxminan 13 Gbit/s kerak; HDMI 2.0 ≈ 14,4 Gbit/s."},
-   {"q":"USB 3.2 Gen 2 nominal tezligi?","o":["10 Gbit/s","5 Gbit/s","480 Mbit/s","40 Gbit/s"],"a":0,"e":"Gen 1 5, Gen 2 10, Gen 2×2 20 Гбит/с."},
-   {"q":"Ноутбук HDMI, проектор только VGA.","o":["HDMI → активный конвертер VGA","Конвертер VGA → HDMI","Кабель HDMIHDMI","USB-A kabel"],"a":0,"e":"Источник цифровой (HDMI), приемник аналоговый (VGA)."},
-   {"q":"Правильно ли вы думаете о разъеме USB-C?","o":["Bu ulagich shakli; ichidagi protokol va quvvat imkoniyatlari har xil bo‘lishi mumkin","Всегда 40 Гбит/с","Только для зарядки","Только на устройствах Apple"],"a":0,"e":"Определите возможности портов по знакам и паспорту."}]
+  [{"q":"Какой интерфейс не передаёт звук?","o":["VGA","HDMI","DisplayPort","USB-C (DP Alt Mode)"],"a":0,"e":"VGA — только аналоговое изображение."},
+   {"q":"Какая минимальная версия HDMI достаточна для 4K@60 (8 бит)?","o":["HDMI 2.0","HDMI 1.4","HDMI 1.3","Любая"],"a":0,"e":"Нужно около 13 Гбит/с; HDMI 2.0 ≈ 14,4 Гбит/с."},
+   {"q":"Номинальная скорость USB 3.2 Gen 2?","o":["10 Гбит/с","5 Gbit/s","480 Mbit/s","40 Gbit/s"],"a":0,"e":"Gen 1 — 5, Gen 2 — 10, Gen 2×2 — 20 Гбит/с."},
+   {"q":"У ноутбука HDMI, у проектора только VGA. Что нужно?","o":["Активный конвертер HDMI → VGA","Конвертер VGA → HDMI","Кабель HDMI–HDMI","Кабель USB-A"],"a":0,"e":"Источник цифровой (HDMI), приёмник аналоговый (VGA)."},
+   {"q":"Какое утверждение о разъёме USB-C верно?","o":["Это форма разъёма; протоколы и возможности питания внутри могут различаться","Всегда 40 Гбит/с","Только для зарядки","Только на устройствах Apple"],"a":0,"e":"Возможности порта определяйте по значкам и паспорту."}]
   </script></div>
 </section>
 
@@ -1018,18 +1018,18 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Сравнительное изучение интерфейсов HDMI, DisplayPort, USB, USB-C и Thunderbolt»</b> (6 часов). Для ситуации из вашего варианта составьте сравнительную таблицу на основе официальных спецификаций интерфейсов (пропускная способность, максимальные режимы, звук, питание, категории кабелей, рекомендации по максимальной длине), рассчитайте нужную пропускную способность и начертите схему подключения.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Геймер: монитор 2560×1440@165 Hz и современная видеокарта.",
-   "Видеоредактор: два 4K@60 10-битных монитора на один ноутбук.",
-   "Офис: только ноутбук с портом USB-C, 2 монитора через док-станцию, LAN и зарядка.",
-   "Аудитория университета: подключение к проектору в 15 м от кафедры.",
+  ["Геймер: монитор 2560×1440@165 Гц и современная видеокарта.",
+   "Видеомонтажёр: два монитора 4K@60 10 бит на одном ноутбуке.",
+   "Офис: ноутбук только с USB-C, 2 монитора, LAN и зарядка через док-станцию.",
+   "Университетская аудитория: подключение к проектору в 15 м от кафедры.",
    "Домашний кинотеатр: телевизор 4K@120, консоль и саундбар (eARC).",
-   "Инженерная лаборатория: старые мониторы VGA и новые компьютеры.",
-   "Мобильный журналист: выход из смартфона/планшета на проектор и монитор.",
-   "Резерв данных: сравнение поколений USB для внешних SSD и HDD.",
-   "Студия дизайна: массив внешнего диска Thunderbolt и монитор 5K.",
-   "Цифровые экраны рекламы (digital signage): передача изображения на большие расстояния.",
+   "Инженерная лаборатория: старые VGA-мониторы и новые компьютеры.",
+   "Мобильный журналист: вывод со смартфона или планшета на проектор и монитор.",
+   "Резервное копирование: сравнение поколений USB для внешних SSD и HDD.",
+   "Дизайн-студия: внешний дисковый массив Thunderbolt и 5K-монитор.",
+   "Цифровые рекламные экраны (digital signage): передача изображения на большие расстояния.",
    "Компьютерный клуб: стандартизация кабелей и адаптеров на 20 мест.",
-   "Комната видеоконференций: подключение камеры, дисплея и ноутбука к одному USB-C."]
+   "Комната видеоконференций: подключение камеры, дисплея и ноутбука одним кабелем USB-C."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1261,7 +1261,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1372,7 +1372,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

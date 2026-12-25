@@ -659,7 +659,7 @@ code{color:var(--accent)}
    {"t":"Grounding","d":"Connecting a device's casing to earth potential: it protects people from electric shock and the device from noise and static charges."},
    {"t":"Stabilizator (AVR)","d":"Automatic Voltage Regulator — a device that keeps the output voltage close to normal even when the input voltage varies."},
    {"t":"UPS (uninterruptible power supply)","d":"Uninterruptible Power Supply — a device that powers equipment from its own battery for a short time when the mains fails, so you can save your work and shut down."},
-   {"t":"VA va W","d":"VA — to‘liq quvvat, W — aktiv (foydali) quvvat. W = VA × quvvat koeffitsiyenti (PF). UPS ni tanlashda ikkalasiga ham qaraladi."},
+   {"t":"VA and W","d":"VA is apparent power, W is active (useful) power. W = VA × power factor (PF). Both are considered when choosing a UPS."},
    {"t":"Autentifikatsiya","d":"The process of confirming that a user is who they claim to be: a password, a code, a fingerprint and so on."},
    {"t":"Multi-factor authentication (MFA)","d":"Using at least two different types of factor: something you know (password), something you have (phone, key), something you are (biometrics)."},
    {"t":"Shifrlash (encryption)","d":"Turning data into a form that cannot be read without a key. For example, full-disk encryption protects the data even if a laptop is stolen."},
@@ -737,10 +737,10 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m14-pl'); if(!w) return;
-    var LV=[['Har kuni',250],['Har hafta',52],['Har oy',12],['Har chorakda',4],['Har yili',1]];
+    var LV=[['Every day',250],['Every week',52],['Every month',12],['Every quarter',4],['Every year',1]];
     var DV=[
-      {k:'pc',n:'Stol kompyuteri',c:6,t:[['Clean the outer surfaces and the keyboard',2,10,1],['Dust out the inside of the case',3,30,1],['Check updates and antivirus status',2,10,0],['Disk sog‘ligi (S.M.A.R.T.) va bo‘sh joyni tekshirish',3,10,0],['Assess the thermal paste and fans',4,40,0]]},
-      {k:'nb',n:'Noutbuk',c:2,t:[['Clean the screen and keyboard',1,5,1],['Check battery health',3,5,0],['Clean the ventilation openings',4,30,1],['Check that a backup has been made',2,10,0]]},
+      {k:'pc',n:'Desktop computer',c:6,t:[['Clean the outer surfaces and the keyboard',2,10,1],['Dust out the inside of the case',3,30,1],['Check updates and antivirus status',2,10,0],['Check disk health (S.M.A.R.T.) and free space',3,10,0],['Assess the thermal paste and fans',4,40,0]]},
+      {k:'nb',n:'Laptop',c:2,t:[['Clean the screen and keyboard',1,5,1],['Check battery health',3,5,0],['Clean the ventilation openings',4,30,1],['Check that a backup has been made',2,10,0]]},
       {k:'lp',n:'Laser printer / MFP',c:1,t:[['Check the toner and paper supply',1,2,0],['Clean the paper path and rollers',2,15,1],['Clean the scanner glass',1,3,1],['Service check (rollers, fuser life)',4,60,0]]},
       {k:'ip',n:'Purkagichli printer',c:0,t:[['Print a test page so the head does not dry out',1,3,0],['Check the ink level',1,2,0],['Run the software head cleaning (if needed)',2,10,0]]},
       {k:'pj',n:'Proyektor',c:1,t:[['After switching off, wait for it to cool, then unplug',0,2,0],['Clean the air filter',2,10,1],['Clean the lens with an optical wipe',2,5,1],['Check the lamp (or light source) hours',2,2,0]]},
@@ -764,7 +764,7 @@ code{color:var(--accent)}
         g.forEach(function(r){ h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+(r[2]*r[3])+'</td></tr>'; }); h+='</tbody></table></div>'; });
       if(!devs) h='<p style="color:var(--muted)">Enter the quantity for at least one device.</p>';
       var hrs=Math.round(mins/60);
-      h+='<div class="m14-sum">:ik-soat: Jami qurilmalar: <b>'+devs+'</b>. Yillik profilaktika mehnati ≈ <b>'+hrs+' soat</b> (oyiga ≈ '+Math.round(hrs/12)+' soat).'+(env?' The dusty environment sped up the cleaning tasks.':'')+'<br><small style="color:var(--muted)">Compare: a single unexpected failure often means a lost lesson or working day, plus the cost of replacement parts and service.</small></div>';
+      h+='<div class="m14-sum">:ik-soat: Total devices: <b>'+devs+'</b>. Annual preventive maintenance labor ≈ <b>'+hrs+' h</b> (per month ≈ '+Math.round(hrs/12)+' soat).'+(env?' The dusty environment sped up the cleaning tasks.':'')+'<br><small style="color:var(--muted)">Compare: a single unexpected failure often means a lost lesson or working day, plus the cost of replacement parts and service.</small></div>';
       w.querySelector('.m14-out').innerHTML=h;
     }
     [].forEach.call(w.querySelectorAll('input,select'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
@@ -773,7 +773,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-tf" data-title="Quick check: Topic 14.1"><script type="application/json">
-  [{"s":"Predictive maintenance is based on monitoring a device's condition indicators.","a":true,"e":"Masalan, S.M.A.R.T., batareya sig‘imi, lampa soatlari."},
+  [{"s":"Predictive maintenance is based on monitoring a device's condition indicators.","a":true,"e":"For example, S.M.A.R.T., battery capacity, lamp hours."},
    {"s":"When cleaning a screen, spraying the liquid directly onto the screen is the right method.","a":false,"e":"Liquid can seep inside through the edges — spray the cloth instead."},
    {"s":"In winter, switching on a laptop right after bringing it in from a cold car is not recommended.","a":true,"e":"Condensation may form — wait until it reaches room temperature."},
    {"s":"Leaving an inkjet printer unused for months is good for its head.","a":false,"e":"The ink dries and clogs the nozzles — you need to print from time to time."}]
@@ -827,7 +827,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m14-up'); if(!w) return;
-    var R=[['Computer system unit (office)',1,150,0],['Monitor',1,30,0],['Wi-Fi router / switch',1,12,0],['External disk or NAS',0,25,0],['Lazer printer',0,500,1]];
+    var R=[['Computer system unit (office)',1,150,0],['Monitor',1,30,0],['Wi-Fi router / switch',1,12,0],['External disk or NAS',0,25,0],['Laser printer',0,500,1]];
     var box=w.querySelector('.m14-rows');
     R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m14-r'; d.innerHTML='<span>'+r[0]+'</span><input type="number" min="0" max="50" value="'+r[1]+'" data-i="'+i+'" data-f="n" aria-label="soni"><input type="number" min="0" max="3000" value="'+r[2]+'" data-i="'+i+'" data-f="p" aria-label="quvvat">'; box.appendChild(d); });
     function f1(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
@@ -837,11 +837,11 @@ code{color:var(--accent)}
       var pf=+w.querySelector('.m14-pf').value, wh=+w.querySelector('.m14-wh').value||0;
       var W=P*1.25, VA=W/pf, t=P>0?wh*0.85/P*60:0;
       var std=[400,600,800,1000,1500,2000,3000], pick=std.filter(function(s){return s>=VA;})[0];
-      var h='<p>:ik-tez: Umumiy yuklama: <b>'+Math.round(P)+' W</b>; 25% zaxira bilan: <b>'+Math.round(W)+' W</b>.</p>';
-      h+='<p>:ik-kalkulyator: Kerakli to‘liq quvvat: '+Math.round(W)+' / '+String(pf).replace('.',',')+' ≈ <b>'+Math.round(VA)+' VA</b> → '+(pick?'tipik qatordan <b>'+pick+' VA</b> or a higher model':'this load needs several UPS units or a more powerful system')+'. Bunda UPS ning vattdagi quvvati ham kamida '+Math.round(W)+' W bo‘lishi shart.</p>';
-      h+='<p>:ik-vaqt: Taxminiy zaxira vaqti: '+wh+' Wh × 0,85 / '+Math.round(P)+' W ≈ <b>'+(P>0?f1(t):'—')+' daqiqa</b>. '+(P>0&&t<5?'That is very little — just enough to save your work and shut down.':(P>0?'Enough to save your work and shut down properly.':''))+'</p>';
-      h+='<p style="color:var(--muted);font-size:.85rem">Haqiqiy vaqt batareya yoshi, harorat va invertor samaradorligiga bog‘liq; katta yuklamada akkumulyator nominal energiyasini to‘liq bera olmaydi.</p>';
-      if(laser) h+='<p style="color:var(--bad)">:ik-ogoh: Lazer printerni UPS ning batareyali rozetkasiga ulamang! Termofiksator qizish paytida juda katta tok oladi va UPS ni ortiqcha yuklaydi. Ko‘p ishlab chiqaruvchilar uni oddiy filtr-uzaytirgichga ulashni tavsiya qiladi (shuning uchun u hisobga qo‘shilmadi).</p>';
+      var h='<p>:ik-tez: Total load: <b>'+Math.round(P)+' W</b>; with a 25% margin: <b>'+Math.round(W)+' W</b>.</p>';
+      h+='<p>:ik-kalkulyator: Required apparent power: '+Math.round(W)+' / '+String(pf).replace('.',',')+' ≈ <b>'+Math.round(VA)+' VA</b> → '+(pick?'from the typical range <b>'+pick+' VA</b> or a higher model':'this load needs several UPS units or a more powerful system')+'. The UPS rating in watts must then also be at least '+Math.round(W)+' W.</p>';
+      h+='<p>:ik-vaqt: Estimated backup time: '+wh+' Wh × 0,85 / '+Math.round(P)+' W ≈ <b>'+(P>0?f1(t):'—')+' daqiqa</b>. '+(P>0&&t<5?'That is very little — just enough to save your work and shut down.':(P>0?'Enough to save your work and shut down properly.':''))+'</p>';
+      h+='<p style="color:var(--muted);font-size:.85rem">The real time depends on battery age, temperature and inverter efficiency; under a heavy load the battery cannot deliver all of its rated energy.</p>';
+      if(laser) h+='<p style="color:var(--bad)">:ik-ogoh: Do not plug a laser printer into a battery outlet of the UPS! While heating, the fuser draws a very large current and overloads the UPS. Many manufacturers recommend plugging it into an ordinary surge-protected extension (so it is not included in the calculation).</p>';
       w.querySelector('.m14-res').innerHTML=h;
     }
     [].forEach.call(w.querySelectorAll('input,select'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
@@ -861,7 +861,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Hazard and protection"><script type="application/json">
-  [["Momaqaldiroqdagi impuls","A surge-protecting filter, or unplug the device"],["Prolonged low voltage","Stabilizator (AVR)"],["Sudden power loss","UPS"],["Korpus «chimchilaydi»","A grounded socket and proper installation"],["The projector shuts off (overheating)","Clean the filter and ventilate"],["Noutbuk o‘g‘irlanishi","A security lock and disk encryption"]]
+  [["Momaqaldiroqdagi impuls","A surge-protecting filter, or unplug the device"],["Prolonged low voltage","Stabilizator (AVR)"],["Sudden power loss","UPS"],["The case gives a tingle","A grounded socket and proper installation"],["The projector shuts off (overheating)","Clean the filter and ventilate"],["Laptop theft","A security lock and disk encryption"]]
   </script></div>
 </section>
 
@@ -942,7 +942,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m14-au'); if(!w) return;
     var H=[
-      {b:1,t:'Ekran qulflanmagan',e:'While the lab assistant is away, anyone can change grades in the electronic gradebook. When leaving: Win + L, automatic lock after 5 minutes.'},
+      {b:1,t:'Screen not locked',e:'While the lab assistant is away, anyone can change grades in the electronic gradebook. When leaving: Win + L, automatic lock after 5 minutes.'},
       {b:1,t:'Password stuck on the monitor',e:'A password on a sticker is a password open to everyone. Use a password manager or memory, and MFA.'},
       {b:1,t:'Unknown flash drive "Maosh_2026"',e:'An abandoned flash drive with an enticing label is a classic attack method. Do not plug in unknown media; hand it to the IT department.'},
       {b:1,t:'Passport copy left in the printer',e:'Personal data in a place everyone can see. Take the document at once; use the "secure print" (PIN) function.'},
@@ -963,7 +963,7 @@ code{color:var(--accent)}
         if(h.b){ nf++; g.classList.add('found'); msg(':ik-ok: <b>'+h.t+'.</b> '+h.e); var li=document.createElement('li'); li.innerHTML='<b>'+h.t+'</b> — '+h.e; w.querySelector('.m14-list').appendChild(li); }
         else { err++; g.classList.add('safe'); msg(':ik-yoq: <b>'+h.t+'</b> — this is not a weakness.'+h.e); }
         stat();
-        if(nf===6) msg(':ik-kubok: <b>Audit yakunlandi!</b> Barcha 6 zaiflik topildi, xatolar: '+err+'. '+(err===0?'<span class="xp">+30 XP</span>':'Being able to tell the safe things apart too is an important skill for an auditor.'));
+        if(nf===6) msg(':ik-kubok: <b>The audit is complete!</b> All 6 vulnerabilities were found, errors: '+err+'. '+(err===0?'<span class="xp">+30 XP</span>':'Being able to tell the safe things apart too is an important skill for an auditor.'));
       });
     });
     w.querySelector('.m14-rst').addEventListener('click',function(){ found={}; err=0; nf=0; [].forEach.call(w.querySelectorAll('.m14-hs'),function(g){ g.classList.remove('found'); g.classList.remove('safe'); }); w.querySelector('.m14-list').innerHTML=''; msg('Click the things on the desk.'); stat(); });
@@ -975,7 +975,7 @@ code{color:var(--accent)}
 
   <div class="w-quiz" data-title="Authentication and protection"><script type="application/json">
   [{"q":"Which combination counts as genuine multi-factor authentication?","o":["Password + a one-time code on a phone","Password + answer to a secret question","Two different passwords","PIN-kod + parol"],"a":0,"e":"Something you know (password) + something you have (phone) — two different types of factor."},
-   {"q":"If a laptop is stolen, which measure best protects the data on it?","o":["Full-disk encryption","Changing the desktop wallpaper","Muting the sound","Lowering the screen brightness"],"a":0,"e":"An encrypted disk cannot be read without the key."},
+   {"q":"If a laptop is stolen, which measure best protects the data on it?","o":["Encrypt the whole disk","Changing the desktop wallpaper","Muting the sound","Lowering the screen brightness"],"a":0,"e":"An encrypted disk cannot be read without the key."},
    {"q":"What does the \"1\" in the \"3-2-1\" rule mean?","o":["At least one copy off-site (the cloud or another building)","Bitta parol","A copy once a day","One medium is enough"],"a":0,"e":"A fire or theft can destroy all the copies in one place."}]
   </script></div>
 </section>
@@ -1012,7 +1012,7 @@ code{color:var(--accent)}
    {"s":"Using two different passwords is multi-factor authentication.","a":false,"e":"Both are \"something you know\" — one type."},
    {"s":"Plugging an unknown flash drive into a work computer to check it is safe.","a":false,"e":"It is a classic way of spreading malware."},
    {"s":"Grounding serves to protect people from electric shock.","a":true,"e":"The dangerous potential on the casing drains into the ground."},
-   {"s":"W = VA × PF formulasi aktiv va to‘liq quvvatni bog‘laydi.","a":true,"e":"Shuning uchun 1000 VA li UPS PF=0,6 da faqat 600 W beradi."}]
+   {"s":"The formula W = VA × PF links active and apparent power.","a":true,"e":"So a 1000 VA UPS with PF=0.6 delivers only 600 W."}]
   </script></div>
 </section>
 
@@ -1022,11 +1022,11 @@ code{color:var(--accent)}
   [{"q":"What is maintenance carried out on a schedule before a failure occurs called?","o":["Profilaktik","Tuzatuvchi","Avariyaviy","Kafolatli"],"a":0,"e":"Preventive maintenance."},
    {"q":"What is the correct way to clean dust inside the case?","o":["Disconnect the power, use compressed air and an antistatic brush, holding the fan still","With a vacuum cleaner while switched on","Wiping the boards with a wet rag","Blowing with your mouth"],"a":0,"e":"Safety and ESD rules."},
    {"q":"Why should you not unplug a lamp projector from the mains right after switching it off?","o":["The fan must cool the lamp","So that the image is kept","So that the remote control charges","So that the filter cleans itself"],"a":0,"e":"A lamp that overheats without cooling has a shorter life."},
-   {"q":"Which device protects against prolonged low voltage?","o":["A stabilizer (AVR) or a line-interactive/online UPS","Oddiy uzaytirgich","Bluetooth adapter","USB-xab"],"a":0,"e":"It brings the voltage back to normal."},
-   {"q":"Yuklama 400 W, zaxira 25%, PF = 0,8. Kerakli UPS quvvati taxminan?","o":["625 VA","400 VA","320 VA","500 VA"],"a":0,"e":"400 × 1,25 = 500 W; 500 / 0,8 = 625 VA."},
-   {"q":"Which device is not recommended to plug into a UPS battery outlet?","o":["Lazer printer","Monitor","Wi-Fi router","Tizim bloki"],"a":0,"e":"The fuser draws a large current."},
+   {"q":"Which device protects against prolonged low voltage?","o":["A stabilizer (AVR) or a line-interactive/online UPS","Ordinary extension cord","Bluetooth adapter","USB-xab"],"a":0,"e":"It brings the voltage back to normal."},
+   {"q":"Yuklama 400 W, zaxira 25%, PF = 0,8. Kerakli UPS quvvati taxminan?","o":["625 VA","400 VA","320 VA","500 VA"],"a":0,"e":"400 × 1.25 = 500 W; 500 / 0.8 = 625 VA."},
+   {"q":"Which device is not recommended to plug into a UPS battery outlet?","o":["Laser printer","Monitor","Wi-Fi router","System unit"],"a":0,"e":"The fuser draws a large current."},
    {"q":"Which is the CIA triad of information security?","o":["Confidentiality, integrity, availability","Computer, internet, antivirus","Password, PIN, fingerprint","Copy, archive, cloud"],"a":0,"e":"Confidentiality, Integrity, Availability."},
-   {"q":"Which type of authentication factor does a fingerprint belong to?","o":["Biometrik («o‘zingiz»)","Something you know","Something you have","Hech qaysi"],"a":0,"e":"A property of the human body."},
+   {"q":"Which type of authentication factor does a fingerprint belong to?","o":["Biometric (“yourself”)","Something you know","Something you have","None of them"],"a":0,"e":"A property of the human body."},
    {"q":"Which option is correct under the \"3-2-1\" rule?","o":["A laptop + an external disk + a copy in the cloud","Two folders on the laptop's disk","Three copies on one flash drive","Only a copy in the cloud"],"a":0,"e":"3 copies, 2 different media, 1 stored off-site."},
    {"q":"An SMS \"from the bank\" contains a link and asks you to enter card details. What is the right action?","o":["Do not follow the link; verify via the bank's official app or phone number","Enter the details quickly","Send the link to friends","Send the SMS code as a reply"],"a":0,"e":"This is a typical sign of phishing."}]
   </script></div>
@@ -1404,7 +1404,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

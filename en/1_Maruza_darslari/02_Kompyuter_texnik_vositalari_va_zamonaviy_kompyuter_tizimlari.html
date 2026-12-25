@@ -654,14 +654,14 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Protsessor (CPU)","d":"The central chip that executes program instructions and controls other devices. Specifications: cores, threads, frequency, cache, TDP."},
+   {"t":"Processor (CPU)","d":"The central chip that executes program instructions and controls other devices. Specifications: cores, threads, frequency, cache, TDP."},
    {"t":"Core and thread","d":"A core is an independent computing unit inside the processor. A thread is a sequence of instructions a core handles at the same time (for example, 8 cores / 16 threads)."},
    {"t":"RAM","d":"Fast memory where running programs and data reside, but it depends on power: when the computer is switched off, it is cleared."},
    {"t":"Permanent memory (ROM / flash)","d":"Memory that is kept even when the power is off. For example, the flash chip on the motherboard that holds the UEFI (BIOS) firmware."},
-   {"t":"SSD and HDD","d":"Saqlash qurilmalari. HDD — aylanuvchi magnit disklar va o‘qish kallagi; SSD — harakatlanuvchi qismsiz flash-xotira, ancha tez."},
+   {"t":"SSD and HDD","d":"Storage devices. HDD — spinning magnetic platters and a read head; SSD — flash memory with no moving parts, much faster."},
    {"t":"NVMe","d":"A protocol for connecting an SSD over the PCI Express bus. It works several times faster than an SSD on a SATA connection."},
    {"t":"Videoadapter (GPU)","d":"A device that computes the image and sends it to the monitor. It is either integrated (inside the processor) or discrete (a separate card with its own video memory)."},
-   {"t":"Motherboard","d":"Barcha komponentlar o‘rnatiladigan va o‘zaro bog‘lanadigan asosiy plata: soket, xotira slotlari, PCIe, M.2, portlar, chipset."},
+   {"t":"Motherboard","d":"The main board on which all components are mounted and interconnected: socket, memory slots, PCIe, M.2, ports, chipset."},
    {"t":"Bus and PCIe","d":"A path that carries data between components. PCI Express is the high-speed bus to which the graphics card, NVMe SSDs and expansion cards connect."},
    {"t":"Power supply unit (PSU)","d":"It converts the alternating current from the socket into the direct voltages the components need. Its main specifications are power (W) and efficiency."}
   ]
@@ -745,17 +745,17 @@ code{color:var(--accent)}
       ram:{x:385,y:35,w:60,h:150,c:'#0284C7',n:'RAM',d:'Running programs reside here. Specifications: capacity (GB), type (DDR4/DDR5), frequency (MT/s), channels (2 modules — dual-channel mode is faster).'},
       uefi:{x:30,y:40,w:120,h:55,c:'#64748B',n:'UEFI (BIOS) flash memory',d:'Permanent memory on the motherboard. It starts first when power is on: it checks the devices (POST), reads the settings and finds the OS loader.'},
       m2:{x:200,y:165,w:150,h:40,c:'#CA8A04',n:'M.2 NVMe SSD',d:'A fast disk connected via PCIe: the OS and programs are here. Data is kept even when the power is off. Specifications: capacity, read/write speed (MB/s), PCIe generation, endurance (TBW).'},
-      gpu:{x:30,y:230,w:330,h:50,c:'#EA580C',n:'Videokarta (PCIe x16)',d:'Tasvirni hisoblaydi va monitorga yuboradi; 3D, montaj effektlari va SI hisoblarini tezlashtiradi. Ko‘rsatkichlari: video xotira (GB), unumdorlik, quvvat (Vt), chiqishlar (HDMI, DisplayPort).'},
-      chip:{x:390,y:220,w:110,h:55,c:'#059669',n:'Chipset',d:'Protsessor va «sekinroq» qurilmalar o‘rtasidagi ko‘prik: USB, SATA portlar, qo‘shimcha M.2, tarmoq, ovoz kontrollerlari shu orqali ishlaydi.'},
+      gpu:{x:30,y:230,w:330,h:50,c:'#EA580C',n:'Graphics card (PCIe x16)',d:'Computes the image and sends it to the monitor; speeds up 3D, video-editing effects and AI calculations. Key specs: video memory (GB), performance, power (W), outputs (HDMI, DisplayPort).'},
+      chip:{x:390,y:220,w:110,h:55,c:'#059669',n:'Chipset',d:'A bridge between the processor and “slower” devices: USB and SATA ports, extra M.2, network and audio controllers all work through it.'},
       io:{x:470,y:40,w:85,h:150,c:'#DB2777',n:'Rear panel ports (I/O)',d:'USB-A/USB-C, HDMI/DisplayPort (for the integrated GPU), Ethernet (RJ-45), audio jacks, Wi-Fi antennas. Peripherals connect here (Lecture 3).'},
-      sata:{x:30,y:120,w:150,h:85,c:'#8B5CF6',n:'SATA HDD / SSD',d:'SATA kabel orqali ulangan disklar. HDD — katta hajm, arzon, sekin (aylanuvchi plastinalar); SATA SSD — HDD dan tez, lekin NVMe dan sekinroq. Arxiv va fayllar uchun qulay.'}
+      sata:{x:30,y:120,w:150,h:85,c:'#8B5CF6',n:'SATA HDD / SSD',d:'Drives connected with a SATA cable. HDD — large capacity, cheap, slow (spinning platters); SATA SSD — faster than HDD but slower than NVMe. Handy for archives and files.'}
     };
     var B=[
       ['psu','The power button is pressed: the PSU starts, supplies voltage to all components and sends the "power good" signal.'],
       ['cpu','The processor wakes up and takes its first instruction from an address in permanent memory.'],
       ['uefi','The UEFI (BIOS) firmware runs the POST test: are the processor, memory, graphics card and disks present and working?'],
       ['ram','The RAM is checked and made ready. If there is a problem — beep signals or indicator lights.'],
-      ['m2','UEFI yuklash tartibiga ko‘ra diskdan OT yuklovchisini topadi; OT yadrosi diskdan RAM ga o‘qiladi.'],
+      ['m2','Following the UEFI boot order, the OS bootloader is found on a drive; the OS kernel is read from the drive into RAM.'],
       ['cpu','The processor executes the OS code in RAM: drivers are loaded, services start.'],
       ['chip','Through the chipset the USB, network and sound devices are started — the keyboard and mouse begin to work.'],
       ['gpu','The graphics card computes the desktop image and sends it to the monitor. The computer is ready!']
@@ -765,7 +765,7 @@ code{color:var(--accent)}
       var p=P[k], gg=document.createElementNS(NS,'g'); gg.setAttribute('class','m02-p'); gg.setAttribute('tabindex','0');
       var r=document.createElementNS(NS,'rect'); r.setAttribute('x',p.x); r.setAttribute('y',p.y); r.setAttribute('width',p.w); r.setAttribute('height',p.h); r.setAttribute('rx',10); r.setAttribute('stroke',p.c); r.setAttribute('fill','rgba(127,127,127,.08)');
       var t=document.createElementNS(NS,'text'); t.setAttribute('x',p.x+p.w/2); t.setAttribute('y',p.y+p.h/2+4); t.setAttribute('text-anchor','middle');
-      t.textContent=p.n.split(' (')[0].replace(' va sovutgich','');
+      t.textContent=p.n.split(' (')[0].replace(' and cooler','');
       gg.appendChild(r); gg.appendChild(t); g.appendChild(gg); el[k]=gg;
       function sel(){ step=-1; show(k,p.d); w.querySelector('.m02-st').textContent=''; }
       gg.addEventListener('click',sel);
@@ -776,7 +776,7 @@ code{color:var(--accent)}
       w.querySelector('.m02-t').textContent=P[k].n; w.querySelector('.m02-d').textContent=d;
     }
     var step=-1, tm=null;
-    function go(i){ step=i; var b=B[i]; show(b[0],(i+1)+'-qadam. '+b[1]); w.querySelector('.m02-st').textContent=(i+1)+' / '+B.length; }
+    function go(i){ step=i; var b=B[i]; show(b[0],(i+1)+'-step. '+b[1]); w.querySelector('.m02-st').textContent=(i+1)+' / '+B.length; }
     w.querySelector('.m02-next').addEventListener('click',function(){ if(tm){clearInterval(tm);tm=null;} go(step+1>=B.length?0:step+1); });
     w.querySelector('.m02-boot').addEventListener('click',function(){
       if(tm){ clearInterval(tm); tm=null; }
@@ -792,7 +792,7 @@ code{color:var(--accent)}
   <div class="w-tf" data-title="Quick check: Topic 2.1"><script type="application/json">
   [{"s":"In the von Neumann architecture the program and data are stored in one memory.","a":true,"e":"This is the main one of the von Neumann principles."},
    {"s":"In a modern computer the memory controller is usually located inside the processor.","a":true,"e":"That is why the RAM connects to the processor by the shortest path."},
-   {"s":"When a computer is switched on, the operating system starts first.","a":false,"e":"Avval ona platadagi UEFI (BIOS) mikrodasturi ishga tushadi va POST o‘tkazadi; OT keyin yuklanadi."},
+   {"s":"When a computer is switched on, the operating system starts first.","a":false,"e":"First the UEFI (BIOS) firmware on the motherboard starts and runs the POST; the OS loads afterwards."},
    {"s":"The chipset connects the USB, SATA and other peripheral controllers to the processor.","a":true,"e":"The chipset is a bridge between the processor and the \"slower\" devices."}]
   </script></div>
 </section>
@@ -916,7 +916,7 @@ code{color:var(--accent)}
         {n:'6 cores / 12 threads, Socket-A, integrated GPU present',c:150,s:3,sk:'A',p:65,ig:1},
         {n:'8 cores / 16 threads, Socket-B, no integrated GPU',c:260,s:4,sk:'B',p:105,ig:0},
         {n:'16 cores / 32 threads, Socket-B, no integrated GPU',c:520,s:5,sk:'B',p:170,ig:0}]},
-      mb:{n:'Ona plata',o:[
+      mb:{n:'Motherboard',o:[
         {n:'Socket-A, DDR4 slots, micro-ATX',c:80,sk:'A',rt:'DDR4'},
         {n:'Socket-A, DDR5 slots, ATX',c:120,sk:'A',rt:'DDR5'},
         {n:'Socket-B, DDR5 slots, ATX',c:170,sk:'B',rt:'DDR5'}]},
@@ -926,25 +926,25 @@ code{color:var(--accent)}
         {n:'16 GB DDR5 (2×8 GB)',c:60,s:3,rt:'DDR5'},
         {n:'32 GB DDR5 (2×16 GB)',c:110,s:4,rt:'DDR5'},
         {n:'64 GB DDR5 (2×32 GB)',c:210,s:5,rt:'DDR5'}]},
-      st:{n:'Saqlash qurilmasi',o:[
+      st:{n:'Storage device',o:[
         {n:'1 TB HDD (7200 rpm)',c:40,s:1},
         {n:'500 GB SATA SSD',c:40,s:2},
         {n:'1 TB NVMe SSD (PCIe 3.0)',c:70,s:3},
         {n:'2 TB NVMe SSD (PCIe 4.0)',c:140,s:4}]},
-      gpu:{n:'Videokarta',o:[
+      gpu:{n:'Graphics card',o:[
         {n:'No separate card (integrated graphics)',c:0,s:1,p:0},
         {n:'Entry-level, 4 GB VRAM',c:140,s:2,p:75},
         {n:'Mid-range, 8 GB VRAM',c:330,s:3,p:170},
         {n:'High-end, 12–16 GB VRAM',c:650,s:5,p:300}]},
-      psu:{n:'Quvvat bloki',o:[
+      psu:{n:'Power supply',o:[
         {n:'400 Vt',c:40,v:400},{n:'550 Vt, 80 PLUS',c:60,v:550},{n:'750 W, 80 PLUS Gold',c:90,v:750},{n:'1000 W, 80 PLUS Gold',c:150,v:1000}]}
     };
     var M=[
       {n:'Study/office PC',b:450,k:0,t:'Mission 1: a study computer for the library. Budget ≤ 450 c.u., the "Office" score ≥ 3.5, no errors.'},
-      {n:'Montaj PK',b:900,k:1,t:'Mission 2: a video-editing computer for a multimedia student. Budget ≤ 900 c.u., the "Editing" score ≥ 3.5, no errors.'},
-      {n:'3D / o‘yin PK',b:1300,k:2,t:'Mission 3: for 3D graphics and games. Budget ≤ 1300 c.u., the "3D / gaming" score ≥ 3.5, no errors.'}
+      {n:'Editing PC',b:900,k:1,t:'Mission 2: a video-editing computer for a multimedia student. Budget ≤ 900 c.u., the "Editing" score ≥ 3.5, no errors.'},
+      {n:'3D / gaming PC',b:1300,k:2,t:'Mission 3: for 3D graphics and games. Budget ≤ 1300 c.u., the "3D / gaming" score ≥ 3.5, no errors.'}
     ];
-    var T=['Ofis / o‘quv','Montaj','3D / o‘yin'];
+    var T=['Office / study','Video editing','3D / gaming'];
     var mi=0, keys=Object.keys(Q), sel={}, g=w.querySelector('.m02-g'), ms=w.querySelector('.m02-mis');
     M.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.className='m02-mb'; b.textContent=m.n; b.addEventListener('click',function(){ mi=i; upd(); }); ms.appendChild(b); });
     keys.forEach(function(k){
@@ -955,11 +955,11 @@ code{color:var(--accent)}
     function cur(){ var r={}; keys.forEach(function(k){ r[k]=Q[k].o[+sel[k].value]; }); return r; }
     function ev(){
       var c=cur(), E=[], W=[];
-      if(c.cpu.sk!==c.mb.sk) E.push('Protsessor Soket-'+c.cpu.sk+' — motherboard: Socket-'+c.mb.sk+'. Protsessor platadagi uyaga o‘rnatilmaydi!');
-      if(c.ram.rt!==c.mb.rt) E.push('Ona plata '+c.mb.rt+' memory, but you chose '+c.ram.rt+'. The module will not fit the slot.');
+      if(c.cpu.sk!==c.mb.sk) E.push('Processor Socket-'+c.cpu.sk+' — motherboard: Socket-'+c.mb.sk+'. The processor will not fit into the board\'s socket!');
+      if(c.ram.rt!==c.mb.rt) E.push('Motherboard '+c.mb.rt+' memory, but you chose '+c.ram.rt+'. The module will not fit the slot.');
       if(!c.cpu.ig && c.gpu.c===0) E.push('The processor has no integrated graphics and no graphics card is chosen either — no image will appear on the monitor.');
       var pw=c.cpu.p+c.gpu.p+80;
-      if(c.psu.v<pw) E.push('Quvvat bloki ('+c.psu.v+' W) is smaller than the estimated consumption ('+pw+' W) — the computer will shut down under load.');
+      if(c.psu.v<pw) E.push('Power supply ('+c.psu.v+' W) is smaller than the estimated consumption ('+pw+' W) — the computer will shut down under load.');
       else if(c.psu.v<pw*1.3) W.push('Low power headroom: '+c.psu.v+' W, recommended — at least '+Math.ceil(pw*1.3/10)*10+' Vt (≈30 % zaxira).');
       if(c.ram.s===1) W.push('8 GB and a single module — too little for a modern browser and editing, and there is no dual-channel mode either.');
       if(c.st.s===1) W.push('An HDD for the OS — loading and opening programs is slow. An SSD is recommended as the system disk.');
@@ -977,7 +977,7 @@ code{color:var(--accent)}
       var m=M[mi], r=ev();
       w.querySelector('.m02-mt').textContent=m.t;
       w.querySelector('.m02-tot').textContent=r.cost;
-      w.querySelector('.m02-bl').textContent='/ byudjet '+m.b+' b.';
+      w.querySelector('.m02-bl').textContent='/ budget '+m.b+' b.';
       var bi=w.querySelector('.m02-bud i'); bi.style.width=Math.min(100,r.cost/m.b*100)+'%'; bi.style.background=r.cost>m.b?'var(--bad)':'var(--ok)';
       w.querySelector('.m02-pw').textContent=r.pw+' Vt';
       w.querySelector('.m02-sc').innerHTML=T.map(function(t,i){ return '<span'+(i===m.k?' style="font-weight:700;color:var(--accent)"':'')+'>'+t+'</span><div class="m02-bar"><i style="width:'+(r.S[i]/5*100)+'%"></i></div><b>'+r.S[i].toFixed(1)+'</b>'; }).join('');
@@ -985,10 +985,10 @@ code{color:var(--accent)}
     }
     w.querySelector('.m02-chk').addEventListener('click',function(){
       var m=M[mi], r=ev(), box=w.querySelector('.m02-msg'), sc=r.S[m.k], res;
-      if(r.E.length) res='<div class="m02-e">:ik-xato: Moslik xatolari bor — avval ularni tuzating.</div>';
-      else if(r.cost>m.b) res='<div class="m02-e">:ik-pul: Byudjetdan '+(r.cost-m.b)+' c.u. Which component is excessive for this task?</div>';
-      else if(sc<3.5) res='<div class="m02-w">:ik-pasayish: «'+T[m.k]+'» bahosi '+sc.toFixed(2)+' — below 3.5. Strengthen the component that matters most for the task.</div>';
-      else res='<div class="m02-o">:ik-kubok: Missiya bajarildi! '+r.cost+' b. ga «'+T[m.k]+'» bahosi '+sc.toFixed(2)+'. <span class="xp">+40 XP</span></div>';
+      if(r.E.length) res='<div class="m02-e">:ik-xato: There are compatibility errors — fix them first.</div>';
+      else if(r.cost>m.b) res='<div class="m02-e">:ik-pul: Over budget by '+(r.cost-m.b)+' c.u. Which component is excessive for this task?</div>';
+      else if(sc<3.5) res='<div class="m02-w">:ik-pasayish: «'+T[m.k]+'” score '+sc.toFixed(2)+' — below 3.5. Strengthen the component that matters most for the task.</div>';
+      else res='<div class="m02-o">:ik-kubok: Mission accomplished! '+r.cost+' b. ga «'+T[m.k]+'” score '+sc.toFixed(2)+'. <span class="xp">+40 XP</span></div>';
       upd(); box.innerHTML=res+box.innerHTML;
     });
     upd();
@@ -997,9 +997,9 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">What does the configurator teach?</span><p>1) <b>Compatibility comes first</b>: socket, memory type, video output and power — if there is an error, even the most expensive component will not work. 2) <b>Balance</b>: for editing the processor and RAM are the key, for 3D the graphics card; spending extra money on the rest eats the budget. 3) <b>"The slowest member"</b>: a system on an HDD makes even a powerful processor wait.</p></div>
 
   <div class="w-trials" data-title="Predict, then check in the configurator"><script type="application/json">
-  [{"t":"A processor without integrated graphics","task":"<p>Choose an 8-core (Socket-B) processor, a Socket-B board, 16 GB DDR5 and \"No separate card\".</p>","predict":{"q":"What does the configurator say?","o":["Hammasi joyida","No image appears on the monitor","The memory is incompatible","Byudjet oshdi"],"a":1},"result":"Error: no image appears on the monitor.","why":"This processor has no integrated GPU. A separate graphics card is needed for the image output."},
-   {"t":"DDR4 module on a DDR5 board","task":"<p>Choose a Socket-A, DDR5 board and 16 GB DDR4 memory.</p>","predict":{"q":"Natija?","o":["It works, only slower","The module does not fit the slot — an error","DDR4 automatically turns into DDR5","Faqat ogohlantirish"],"a":1},"result":"Moslik xatosi.","why":"The keys (notches) of DDR4 and DDR5 modules are in different places — they are physically incompatible."},
-   {"t":"A powerful GPU, a weak PSU","task":"<p>Choose the \"High-end\" graphics card and a 400 W power supply unit.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hammasi yaxshi","The power is not enough — an error","Only fan noise","The budget is saved, that is all"],"a":1},"result":"The power supply unit is smaller than the consumption.","why":"Protsessor + videokarta + qolgan qismlar iste’moli 400 Vt dan oshadi; yuklamada tizim o‘chib qoladi."}]
+  [{"t":"A processor without integrated graphics","task":"<p>Choose an 8-core (Socket-B) processor, a Socket-B board, 16 GB DDR5 and \"No separate card\".</p>","predict":{"q":"What does the configurator say?","o":["Everything is fine","No image appears on the monitor","The memory is incompatible","Budget exceeded"],"a":1},"result":"Error: no image appears on the monitor.","why":"This processor has no integrated GPU. A separate graphics card is needed for the image output."},
+   {"t":"DDR4 module on a DDR5 board","task":"<p>Choose a Socket-A, DDR5 board and 16 GB DDR4 memory.</p>","predict":{"q":"Natija?","o":["It works, only slower","The module does not fit the slot — an error","DDR4 automatically turns into DDR5","Only a warning"],"a":1},"result":"Compatibility error.","why":"The keys (notches) of DDR4 and DDR5 modules are in different places — they are physically incompatible."},
+   {"t":"A powerful GPU, a weak PSU","task":"<p>Choose the \"High-end\" graphics card and a 400 W power supply unit.</p>","predict":{"q":"What happens?","o":["Everything is fine","The power is not enough — an error","Only fan noise","The budget is saved, that is all"],"a":1},"result":"The power supply unit is smaller than the consumption.","why":"The processor, graphics card and other parts together draw more than 400 W; under load the system will shut down."}]
   </script></div>
 </section>
 
@@ -1035,7 +1035,7 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-match" data-title="Situation and the most suitable computer"><script type="application/json">
-  [["Large BIM models and rendering in an architecture bureau","Ish stansiyasi"],["A student who goes to lectures every day and works in the library","Noutbuk (ultrabuk)"],["A polyclinic reception desk: a narrow table, minimal cables","Monoblok"],["A computer science classroom: 20 cheap, easily repairable computers","Ordinary desktop PC"],["A small information kiosk next to a shop checkout","Mini-PC"]]
+  [["Large BIM models and rendering in an architecture bureau","Ish stansiyasi"],["A student who goes to lectures every day and works in the library","Laptop (ultrabook)"],["A polyclinic reception desk: a narrow table, minimal cables","Monoblok"],["A computer science classroom: 20 cheap, easily repairable computers","Ordinary desktop PC"],["A small information kiosk next to a shop checkout","Mini-PC"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 2.3"><script type="application/json">
@@ -1075,10 +1075,10 @@ code{color:var(--accent)}
     <div><span class="e">:ik-hujjat:</span><b>Accountant</b>4–6 cores, 16 GB, SSD: anything more is money wasted.</div>
   </div>
   <div class="w-match" data-title="Marking and component"><script type="application/json">
-  [["8C/16T, 4,5 GGs gacha","Protsessor"],["32 GB DDR5-5600 (2×16)","RAM"],["1 TB, PCIe 4.0 x4, 7000 MB/s gacha","NVMe SSD"],["8 GB VRAM, HDMI + 3×DisplayPort","Videokarta"],["750 W, 80 PLUS Gold","Quvvat bloki"],["ATX, 4 ta DDR5 slot, 2 ta M.2","Ona plata"]]
+  [["8C/16T, up to 4.5 GHz","Protsessor"],["32 GB DDR5-5600 (2×16)","RAM"],["1 TB, PCIe 4.0 x4, up to 7000 MB/s","NVMe SSD"],["8 GB VRAM, HDMI + 3×DisplayPort","Graphics card"],["750 W, 80 PLUS Gold","Power supply"],["ATX, 4 DDR5 slots, 2 M.2","Motherboard"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"RAM keeps data even when the power goes off.","a":false,"e":"RAM energiyaga bog‘liq; saqlash uchun SSD/HDD kerak."},
+  [{"s":"RAM keeps data even when the power goes off.","a":false,"e":"RAM depends on power; for storage you need an SSD/HDD."},
    {"s":"An NVMe SSD works through the PCI Express bus.","a":true,"e":"That is why it is much faster than a SATA SSD."},
    {"s":"A power supply unit is chosen with a reserve over the consumption.","a":true,"e":"A 20–40 % reserve is usually recommended."},
    {"s":"TDP is the size of the processor's cache.","a":false,"e":"TDP is a heat output / power specification (W)."},
@@ -1089,14 +1089,14 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 2"><script type="application/json">
-  [{"q":"According to the von Neumann principles, where is the program stored?","o":["Together with the data, in one memory","Only in the processor registers","Faqat videokartada","In a separate mechanical device"],"a":0,"e":"The program and data are stored in a shared memory."},
-   {"q":"Which program starts first when a computer is switched on?","o":["UEFI (BIOS) firmware","Operatsion tizim","Brauzer","Antivirus"],"a":0,"e":"UEFI runs POST and finds the OS loader."},
+  [{"q":"According to the von Neumann principles, where is the program stored?","o":["Together with the data, in one memory","Only in the processor registers","Only on the graphics card","In a separate mechanical device"],"a":0,"e":"The program and data are stored in a shared memory."},
+   {"q":"Which program starts first when a computer is switched on?","o":["UEFI (BIOS) firmware","Operating system","Browser","Antivirus"],"a":0,"e":"UEFI runs POST and finds the OS loader."},
    {"q":"Which memory is cleared when the power goes off?","o":["RAM","NVMe SSD","HDD","UEFI flash-xotirasi"],"a":0,"e":"RAM is power-dependent memory."},
    {"q":"Which storage device is usually the fastest?","o":["NVMe SSD","SATA SSD","HDD","DVD"],"a":0,"e":"NVMe works via PCIe and is much faster than the SATA limit."},
    {"q":"What does the label \"8C/16T\" mean?","o":["8 cores and 16 threads","8 GB and 16 GB of memory","8 GHz and 16 MB of cache","8 USB and 16 SATA ports"],"a":0,"e":"C — cores, T — threads."},
    {"q":"The processor has no integrated graphics and no graphics card is installed. The result?","o":["No image appears on the monitor","The computer works slowly, but there is an image","The image is only black and white","Nothing changes"],"a":0,"e":"There is no device that computes and outputs the image."},
    {"q":"The processor is 105 W, the graphics card 170 W, the other parts 80 W. Which PSU suits with an approximate ≈30 % reserve?","o":["550 Vt","300 Vt","400 Vt","250 Vt"],"a":0,"e":"355 W × 1.3 ≈ 462 W → the nearest higher value is 550 W."},
-   {"q":"Which chip connects the USB, SATA and network controllers to the processor?","o":["Chipset","Kesh","Soket","TDP"],"a":0,"e":"The chipset is a bridge for peripherals."},
+   {"q":"Which chip connects the USB, SATA and network controllers to the processor?","o":["Chipset","Cache","Soket","TDP"],"a":0,"e":"The chipset is a bridge for peripherals."},
    {"q":"In which type of computer is error-correcting ECC memory standard?","o":["A workstation and a server","Monoblok","Ultrabuk","Planshet"],"a":0,"e":"For reliability in professional and 24/7 systems."},
    {"q":"What is the main drawback of an all-in-one?","o":["It is hard to upgrade and repair","It requires very many cables","A monitor cannot be connected","It works only as a server"],"a":0,"e":"Everything is in the screen case — replacing parts is complicated."}]
   </script></div>
@@ -1471,7 +1471,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

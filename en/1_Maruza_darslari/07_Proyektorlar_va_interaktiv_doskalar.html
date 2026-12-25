@@ -650,9 +650,9 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall what the term means yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Proyektor (projector)","d":"A device that casts an image coming from a computer or another source onto a big screen or a wall through an optical system."},
+   {"t":"Projector","d":"A device that casts an image coming from a computer or another source onto a big screen or a wall through an optical system."},
    {"t":"ANSI lyumen","d":"The standard measure of projector brightness: the average of the luminous flux measured at 9 points of the screen. The bigger it is, the brighter the projector."},
-   {"t":"Contrast (contrast ratio)","d":"Eng oq va eng qora tasvir yorqinliklari nisbati, masalan 10 000:1. Real xonada atrof yorug‘ligi uni ancha kamaytiradi."},
+   {"t":"Contrast (contrast ratio)","d":"The ratio of the brightness of the whitest and blackest image, for example 10,000:1. In a real room ambient light reduces it considerably."},
    {"t":"Throw ratio","d":"The ratio of the distance from the projector to the screen to the image width. With 1.5, a 2 m wide image needs a distance of 3 m."},
    {"t":"Short throw (short throw / UST)","d":"A projector that gives a large image from very close to the screen. Ultra short throw (UST) projectors stand just a few tens of centimeters from the wall."},
    {"t":"Keystone correction","d":"Digital or optical correction of the trapezoid-shaped distortion that appears when the projector is tilted relative to the screen."},
@@ -774,7 +774,7 @@ code{color:var(--accent)}
       H=W*rh/rw; Dg=Math.sqrt(W*W+H*H);
       w.querySelector('.m07-dv').textContent=(+D.value).toFixed(1);
       var inch=Dg/0.0254;
-      out.innerHTML='<div class="m07-o">Masofa<b>'+d.toFixed(2)+' m</b></div><div class="m07-o">Tasvir eni<b>'+W.toFixed(2)+' m</b></div><div class="m07-o">Balandligi<b>'+H.toFixed(2)+' m</b></div><div class="m07-o">Diagonal<b>'+Dg.toFixed(2)+' m ≈ '+Math.round(inch)+'″</b></div><div class="m07-o">Ekran yuzasi<b>'+(W*H).toFixed(2)+' m²</b></div>';
+      out.innerHTML='<div class="m07-o">Distance<b>'+d.toFixed(2)+' m</b></div><div class="m07-o">Image width<b>'+W.toFixed(2)+' m</b></div><div class="m07-o">Height<b>'+H.toFixed(2)+' m</b></div><div class="m07-o">Diagonal<b>'+Dg.toFixed(2)+' m ≈ '+Math.round(inch)+'″</b></div><div class="m07-o">Screen area<b>'+(W*H).toFixed(2)+' m²</b></div>';
       // SVG: yuqoridan ko‘rinish, masshtab
       var sc=Math.min(520/Math.max(d,0.5), 160/Math.max(W,0.3)), px=60, ex=px+d*sc, half=W*sc/2, cy=100;
       if(ex>620){sc=560/d; ex=px+d*sc; half=W*sc/2;}
@@ -785,10 +785,10 @@ code{color:var(--accent)}
         '<text x="'+((px+ex)/2)+'" y="'+Math.min(186,cy+Math.max(half,20)+14)+'" text-anchor="middle" font-size="13" class="svg-text">'+d.toFixed(2)+' m</text>'+
         '<text x="'+Math.min(ex-8,600)+'" y="'+Math.max(14,cy-half-6)+'" text-anchor="end" font-size="13" class="svg-text">eni '+W.toFixed(2)+' m</text>';
       var t='';
-      if(tr<0.4) t=':ik-info: UST proyektor devor yonida turadi: o‘qituvchi soyasi va ko‘zni qamashtirish deyarli yo‘q — interaktiv doskalar uchun ideal.';
-      else if(tr<1) t=':ik-info: Qisqa fokusli: kichik auditoriyada ham katta tasvir, soya muammosi kam.';
-      else t=':ik-info: Standart/uzoq fokusli: proyektor odatda shiftga, auditoriya o‘rtasiga yoki orqasiga o‘rnatiladi.';
-      if(H>0) t+=' Practical rule: for a viewer in the last row, the screen height should be no less than about 1/6 of the room depth (so the text is readable). In this image the comfortable room depth is up to ≈'+(H*6).toFixed(1)+' m gacha qulay.';
+      if(tr<0.4) t=':ik-info: A UST projector stands right by the wall: almost no teacher\'s shadow or glare in the eyes — ideal for interactive whiteboards.';
+      else if(tr<1) t=':ik-info: Short throw: a large picture even in a small classroom, few shadow problems.';
+      else t=':ik-info: Standard/long throw: the projector is usually mounted on the ceiling, in the middle or back of the classroom.';
+      if(H>0) t+=' Practical rule: for a viewer in the last row, the screen height should be no less than about 1/6 of the room depth (so the text is readable). In this image the comfortable room depth is up to ≈'+(H*6).toFixed(1)+' m is the comfortable limit.';
       tip.innerHTML=t;
     }
     [T,TR,A,M,D,S].forEach(function(e){e.addEventListener('input',function(){if(e===TR)T.value='c';calc();});e.addEventListener('change',calc);});
@@ -854,11 +854,11 @@ code{color:var(--accent)}
       scr.style.filter='brightness('+(0.55+0.45*bright)+')';
       var bars=['#A78BFA','#FB923C','#34D399','#60A5FA']; scr.querySelectorAll('.m07-bars i').forEach(function(b,i){b.style.background=bars[i];b.style.opacity=0.35+0.65*k;});
       var v;
-      if(C<3) v=':ik-xato: Tasvir «yuvilib» ketgan: matn deyarli o‘qilmaydi. Chiroqlarni o‘chiring yoki yorqinroq proyektor/kichikroq ekran tanlang.';
-      else if(C<8) v=':ik-ogoh: Yirik matnli slaydlar o‘qiladi, lekin foto va video xira. Pardalarni yoping.';
-      else if(C<25) v=':ik-ok: Taqdimot uchun yaxshi: matn va diagrammalar tiniq. Video uchun yorug‘likni biroz kamaytirish ma’qul.';
-      else v=':ik-ok: A’lo: video va foto ham boy ranglarda ko‘rinadi.';
-      res.textContent='Ekran: '+W.toFixed(2)+' × '+H.toFixed(2)+' m = '+A.toFixed(2)+' m²\nProyektordan ekranga: ≈ '+Math.round(E)+' lk\nXona yorug‘ligidan: ≈ '+Math.round(ambE)+' lk\nKo‘rinadigan kontrast ≈ '+C.toFixed(1)+' : 1\n';
+      if(C<3) v=':ik-xato: The picture is “washed out”: text is barely readable. Turn off the lights or choose a brighter projector/smaller screen.';
+      else if(C<8) v=':ik-ogoh: Slides with large text are readable, but photos and video look dull. Close the curtains.';
+      else if(C<25) v=':ik-ok: Good for presentations: text and diagrams are crisp. For video it is better to dim the light a little.';
+      else v=':ik-ok: Excellent: video and photos show rich colors too.';
+      res.textContent='Screen: '+W.toFixed(2)+' × '+H.toFixed(2)+' m = '+A.toFixed(2)+' m²\nFrom the projector onto the screen: ≈ '+Math.round(E)+' lx\nFrom room light: ≈ '+Math.round(ambE)+' lx\nVisible contrast ≈ '+C.toFixed(1)+' : 1\n';
       res.innerHTML=res.innerHTML+v;
     }
     [L,Dd,Am,G].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
@@ -949,10 +949,10 @@ code{color:var(--accent)}
     }
     function fit(a,b){var n=a.length,ma=0,mb=0,i;for(i=0;i<n;i++){ma+=a[i];mb+=b[i];}ma/=n;mb/=n;var sab=0,saa=0;for(i=0;i<n;i++){sab+=(a[i]-ma)*(b[i]-mb);saa+=(a[i]-ma)*(a[i]-ma);}var k=saa?sab/saa:1;return [k,mb-k*ma];}
     function start(ev){ev.preventDefault();var p=pt(ev);
-      if(mode==='cal'){raw.push(distort(p));redraw();st.textContent='Nishon '+raw.length+' / 4 qabul qilindi.';
+      if(mode==='cal'){raw.push(distort(p));redraw();st.textContent='Nishon '+raw.length+' / 4 accepted.';
         if(raw.length===4){var fx=fit(raw.map(function(r){return r[0];}),tg.map(function(t){return t[0];})),fy=fit(raw.map(function(r){return r[1];}),tg.map(function(t){return t[1];}));Mp={ax:fx[0],bx:fx[1],ay:fy[0],by:fy[1]};mode='draw';
           var err=0;raw.forEach(function(r,i){var m=map(r);err+=Math.hypot(m[0]-tg[i][0],m[1]-tg[i][1]);});
-          st.innerHTML=':ik-ok: Kalibrlash tugadi. Nishonlarda o‘rtacha xato ≈ '+(err/4).toFixed(1)+' px. Now try drawing — the line appears right under the pen.';redraw();}
+          st.innerHTML=':ik-ok: Calibration complete. Average error on the targets ≈ '+(err/4).toFixed(1)+' px. Now try drawing — the line appears right under the pen.';redraw();}
         else redraw();return;}
       down=true;var m=map(distort(p));strokes.push([m]);prev=p;
       var off=Math.hypot(m[0]-p[0],m[1]-p[1]);st.textContent=(Mp?'Kalibrlangan. ':'Kalibrlanmagan! ')+'The difference between the pen and the line ≈'+Math.round(off)+' px';
@@ -1016,10 +1016,10 @@ code{color:var(--accent)}
   </ol>
 
   <div class="w-trials" data-title="Predict: situations in the auditorium"><script type="application/json">
-  [{"t":"Signal yo‘q","task":"<p>The laptop is connected via HDMI, the projector is on, but the screen says “No signal”.</p>","predict":{"q":"What do you check first?","o":["Lampani almashtirish","That the right input (Source) is selected on the projector, and the Win+P mode","Reinstall the laptop","Ekranni almashtirish"],"a":1},"result":"Proyektor VGA kirishida turgan ekan; HDMI 1 tanlangach, tasvir chiqdi.","why":"A projector has several inputs and often stays on the one used last. And the laptop may be in “PC screen only” mode."},
+  [{"t":"No signal","task":"<p>The laptop is connected via HDMI, the projector is on, but the screen says “No signal”.</p>","predict":{"q":"What do you check first?","o":["Replace the lamp","That the right input (Source) is selected on the projector, and the Win+P mode","Reinstall the laptop","Replace the screen"],"a":1},"result":"Proyektor VGA kirishida turgan ekan; HDMI 1 tanlangach, tasvir chiqdi.","why":"A projector has several inputs and often stays on the one used last. And the laptop may be in “PC screen only” mode."},
    {"t":"Small text is blurry","task":"<p>The projector’s native resolution is 1280×800, but the laptop is set to 1920×1080 for the projector screen.</p>","predict":{"q":"What will the result be?","o":["The image will be sharper","The projector scales the image down — small text gets blurry and the proportions may be distorted","Nothing changes","The projector turns off"],"a":1},"result":"The text is “fuzzy”, with squashed edges.","why":"The projector rescales the signal to its own pixels. At the native resolution every pixel lands on exactly one panel pixel."},
-   {"t":"Qiyshiq trapetsiya","task":"<p>The projector is on a table, the screen is high — the image is a trapezoid, wide at the top and narrow at the bottom.</p>","predict":{"q":"What is the best solution?","o":["Set digital keystone to the maximum","Proyektor holatini/balandligini o‘zgartirish yoki lens shift; keystone — oxirgi chora","Ekranni qiyshaytirish","Zumni kamaytirish"],"a":1},"result":"When the projector was placed perpendicular to the center of the screen, the image became a proper rectangle.","why":"Digital keystone “squeezes” the image, reduces the effective number of pixels and makes the text worse."},
-   {"t":"The board “doesn’t respond”","task":"<p>The interactive whiteboard shows the picture, but touching it with the pen does nothing.</p>","predict":{"q":"Most likely cause?","o":["The projector lamp is old","The USB cable is not connected or the board driver is not installed","The HDMI cable is wrong","Kontrast past"],"a":1},"result":"USB kabel ulangach va drayver o‘rnatilgach, doska ishladi; so‘ng kalibrlash qilindi.","why":"Image and touch are separate channels."}]
+   {"t":"Qiyshiq trapetsiya","task":"<p>The projector is on a table, the screen is high — the image is a trapezoid, wide at the top and narrow at the bottom.</p>","predict":{"q":"What is the best solution?","o":["Set digital keystone to the maximum","Change the projector's position/height or use lens shift; keystone is the last resort","Tilt the screen","Reduce the zoom"],"a":1},"result":"When the projector was placed perpendicular to the center of the screen, the image became a proper rectangle.","why":"Digital keystone “squeezes” the image, reduces the effective number of pixels and makes the text worse."},
+   {"t":"The board “doesn’t respond”","task":"<p>The interactive whiteboard shows the picture, but touching it with the pen does nothing.</p>","predict":{"q":"Most likely cause?","o":["The projector lamp is old","The USB cable is not connected or the board driver is not installed","The HDMI cable is wrong","Low contrast"],"a":1},"result":"Once the USB cable was connected and the driver installed, the board worked; then it was calibrated.","why":"Image and touch are separate channels."}]
   </script></div>
 
   <h3>Presenting effectively with a projector</h3>
@@ -1072,7 +1072,7 @@ code{color:var(--accent)}
    {"s":"If the screen diagonal doubles, the illuminance also drops by half.","a":false,"e":"The area is proportional to the square of the diagonal: diagonal ×2 → area ×4 → the illuminance drops about 4 times."},
    {"s":"In a single-chip DLP projector the colors are delivered one after another with a color wheel.","a":true,"e":"That is why some people notice the “rainbow effect”."},
    {"s":"Closing the curtains increases the visible contrast.","a":true,"e":"The room light decreases — the dark areas become darker."},
-   {"s":"An interactive panel (IFP) needs a separate projector to work.","a":false,"e":"IFP — o‘zi displey; proyektor kerak emas."}]
+   {"s":"An interactive panel (IFP) needs a separate projector to work.","a":false,"e":"An IFP is itself a display; no projector is needed."}]
   </script></div>
 </section>
 
@@ -1080,15 +1080,15 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 7"><script type="application/json">
   [{"q":"In which unit is projector brightness given?","o":["ANSI lyumen","dpi","Hz","dB"],"a":0,"e":"ANSI lumens — the standard measure of luminous flux."},
-   {"q":"What forms the image in DLP technology?","o":["A matrix of microscopic mirrors (a DMD chip)","Three transparent LCD panels","Elektron-nur trubkasi","A laser printer drum"],"a":0,"e":"Every pixel is a tilting micromirror."},
-   {"q":"What is distinctive about a 3LCD projector?","o":["Separate panels for red, green and blue and a prism that combines them","A rotating color wheel","Only a black-and-white image","Panelsiz ishlashi"],"a":0,"e":"All three colors are shown at the same time."},
+   {"q":"What forms the image in DLP technology?","o":["A matrix of microscopic mirrors (a DMD chip)","Three transparent LCD panels","Cathode-ray tube","A laser printer drum"],"a":0,"e":"Every pixel is a tilting micromirror."},
+   {"q":"What is distinctive about a 3LCD projector?","o":["Separate panels for red, green and blue and a prism that combines them","A rotating color wheel","Only a black-and-white image","It works without a panel"],"a":0,"e":"All three colors are shown at the same time."},
    {"q":"The throw ratio is 1.5. How far from the screen must the projector be for the image to be 2.4 m wide?","o":["3,6 m","1,6 m","2,4 m","4,8 m"],"a":0,"e":"1,5 × 2,4 = 3,6 m."},
    {"q":"Roughly what illuminance does a 3000 lm projector give a 3 m² screen (without losses)?","o":["≈ 1000 lk","≈ 9000 lk","≈ 300 lk","≈ 3 lk"],"a":0,"e":"E = 3000 / 3 = 1000 lk."},
-   {"q":"What is the cheapest way to increase the visible contrast?","o":["Reduce the room light (curtains, lamps)","Increase the keystone","Ruxsatni kamaytirish","Kabelni uzaytirish"],"a":0,"e":"Ambient light raises the black level."},
-   {"q":"Over which cable does the touch signal usually go to the computer on an interactive whiteboard?","o":["USB","VGA","Quvvat kabeli","Audio 3,5 mm"],"a":0,"e":"Image — HDMI/VGA, touch — USB."},
-   {"q":"Which whiteboard technology works only with a special pen?","o":["Elektromagnit","Infraqizil ramka","Rezistiv","Optik kamerali"],"a":0,"e":"A wire grid inside the board senses the field of a pen with a coil."},
+   {"q":"What is the cheapest way to increase the visible contrast?","o":["Reduce the room light (curtains, lamps)","Increase the keystone","Lower the resolution","Lengthen the cable"],"a":0,"e":"Ambient light raises the black level."},
+   {"q":"Over which cable does the touch signal usually go to the computer on an interactive whiteboard?","o":["USB","VGA","Power cable","3.5 mm audio"],"a":0,"e":"Image — HDMI/VGA, touch — USB."},
+   {"q":"Which whiteboard technology works only with a special pen?","o":["Elektromagnit","Infrared frame","Rezistiv","With an optical camera"],"a":0,"e":"A wire grid inside the board senses the field of a pen with a coil."},
    {"q":"Which Win+P mode is needed to use Presenter View in PowerPoint?","o":["Extend","Duplicate","PC screen only","Second screen only"],"a":0,"e":"The two screens must show different images."},
-   {"q":"Why is digital keystone the “last resort” when correcting trapezoid distortion?","o":["The effective resolution drops, the text gets blurry","Proyektor qiziydi","Ovoz o‘chadi","The lamp fails quickly"],"a":0,"e":"The image is digitally squeezed — some of the pixels go unused."}]
+   {"q":"Why is digital keystone the “last resort” when correcting trapezoid distortion?","o":["The effective resolution drops, the text gets blurry","The projector overheats","The sound goes off","The lamp fails quickly"],"a":0,"e":"The image is digitally squeezed — some of the pixels go unused."}]
   </script></div>
 </section>
 
@@ -1461,7 +1461,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

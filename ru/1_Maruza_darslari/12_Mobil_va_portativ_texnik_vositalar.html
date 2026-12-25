@@ -659,7 +659,7 @@ code{color:var(--accent)}
    {"t":"NPU","d":"Neural Processing Unit — специальный блок, который экономично выполняет задачи искусственного интеллекта (распознавание лиц, обработка фото, распознавание голоса)."},
    {"t":"LPDDR","d":"Low Power DDR — энергоэффективный тип оперативной памяти для мобильных устройств."},
    {"t":"UFS / eMMC","d":"Стандарты постоянной (флеш) памяти в смартфонах и планшетах. UFS быстрее, eMMC встречается в более дешёвых устройствах."},
-   {"t":"мА·ч и Вт·ч","d":"mAh — zaryad miqdori (milliamper-soat), Wh — energiya (vatt-soat). Wh = mAh × kuchlanish (V) / 1000. Turli kuchlanishli qurilmalarni faqat Wh bo‘yicha to‘g‘ri solishtirish mumkin."},
+   {"t":"мА·ч и Вт·ч","d":"mAh — количество заряда (миллиампер-часы), Wh — энергия (ватт-часы). Wh = mAh × напряжение (В) / 1000. Устройства с разным напряжением корректно сравнивать только по Wh."},
    {"t":"Li-ion / Li-polymer батарея","d":"Перезаряжаемые аккумуляторы современных портативных устройств. Со временем и с циклами зарядки их ёмкость постепенно уменьшается."},
    {"t":"USB Power Delivery (USB PD)","d":"Стандарт быстрой зарядки через USB-C: устройство и зарядное устройство договариваются о напряжении и мощности."},
    {"t":"NFC","d":"Near Field Communication — беспроводная связь на расстоянии нескольких сантиметров: бесконтактная оплата, быстрое сопряжение устройств, электронные ключи."},
@@ -737,14 +737,14 @@ code{color:var(--accent)}
       sm:{n:'Смартфон',scr:6.7,kg:0.2,wh:19,ram:8,sto:256,cpu:3},
       pl:{n:'Planshet',scr:11,kg:0.5,wh:30,ram:8,sto:128,cpu:3},
       nb:{n:'Ultrabuk',scr:14,kg:1.3,wh:55,ram:16,sto:512,cpu:4},
-      wk:{n:'Kuchli noutbuk',scr:16,kg:2.3,wh:80,ram:32,sto:1024,cpu:5},
-      sw:{n:'Aqlli soat',scr:1.8,kg:0.04,wh:1.2,ram:2,sto:32,cpu:1}
+      wk:{n:'Мощный ноутбук',scr:16,kg:2.3,wh:80,ram:32,sto:1024,cpu:5},
+      sw:{n:'Умные часы',scr:1.8,kg:0.04,wh:1.2,ram:2,sto:32,cpu:1}
     };
-    var F=[['scr','Ekran, dyuym',1.5,17,0.1],['kg','Og‘irlik, kg',0.03,3,0.01],['wh','Batareya, Wh',1,100,1],['ram','Оперативная память, ГБ',1,64,1],['sto','Постоянная память, ГБ',16,2048,16],['cpu','Unumdorlik sinfi (1–5)',1,5,1]];
+    var F=[['scr','Экран, дюймы',1.5,17,0.1],['kg','Вес, кг',0.03,3,0.01],['wh','Батарея, Вт·ч',1,100,1],['ram','Оперативная память, ГБ',1,64,1],['sto','Постоянная память, ГБ',16,2048,16],['cpu','Класс производительности (1–5)',1,5,1]];
     var W={kur:{port:5,bat:5,scr:1,perf:1,sto:1},tal:{port:3,bat:3,scr:3,perf:2,sto:2},mon:{port:1,bat:2,scr:4,perf:5,sto:5},uqt:{port:2,bat:3,scr:4,perf:3,sto:2}};
     var st=[JSON.parse(JSON.stringify(P.sm)),JSON.parse(JSON.stringify(P.nb))], pre=['sm','nb'];
     function build(d){
-      var box=w.querySelector('.m12-dev[data-d="'+d+'"]'), h='<b>'+(d?'B':'A')+'-qurilma</b><select class="m12-ps">';
+      var box=w.querySelector('.m12-dev[data-d="'+d+'"]'), h='<b>'+(d?'B':'A')+'-е устройство</b><select class="m12-ps">';
       Object.keys(P).forEach(function(k){ h+='<option value="'+k+'"'+(k===pre[d]?' selected':'')+'>'+P[k].n+'</option>'; });
       h+='</select>';
       F.forEach(function(f){ h+='<label><span>'+f[1]+'</span><b class="v" data-v="'+f[0]+'"></b></label><input type="range" data-f="'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" aria-label="'+f[1]+'">'; });
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       w.querySelector('.m12-bars').innerHTML='<div class="m12-row"><span></span><b style="color:#A78BFA">A: '+st[0].n+'</b><b style="color:#FB923C">B: '+st[1].n+'</b></div>'+h;
       var pa=Math.round(ta/tw*100), pb=Math.round(tb/tw*100), r=w.querySelector('.m12-res');
       var win=pa===pb?'Оба равны — решает дополнительный критерий (цена, экосистема, гарантия).':(pa>pb?'<b>A</b> ('+st[0].n+') лучше подходит для этой задачи.':'<b>B</b> ('+st[1].n+') лучше подходит для этой задачи.');
-      r.innerHTML=':ik-kubok: Vaznli baho: A — <b>'+pa+'</b>, B — <b>'+pb+'</b> (100 dan). '+win+'<br><small style="color:var(--muted)">Веса критериев (×) меняются в зависимости от профиля: для курьера важны компактность и батарея, для монтажёра — производительность и память.</small>';
+      r.innerHTML=':ik-kubok: Vaznli baho: A — <b>'+pa+'</b>, B — <b>'+pb+'</b> (из 100). '+win+'<br><small style="color:var(--muted)">Веса критериев (×) меняются в зависимости от профиля: для курьера важны компактность и батарея, для монтажёра — производительность и память.</small>';
     }
     build(0); build(1);
     w.querySelector('.m12-pr').addEventListener('change',upd);
@@ -787,9 +787,9 @@ code{color:var(--accent)}
 
   <div class="w-tf" data-title="Быстрая проверка: тема 12.1"><script type="application/json">
   [{"s":"E-ink экран электронной книги обычно позволяет работать неделями, потому что при неизменном изображении почти не расходует энергию.","a":true,"e":"E-ink получает питание только при смене страницы."},
-   {"s":"Степень защиты IP68 означает, что устройство можно использовать в воде на любой глубине и сколь угодно долго.","a":false,"e":"Suvga chidamlilik sharoitlari (chuqurlik, vaqt) ishlab chiqaruvchi tomonidan belgilanadi; bu cheksiz kafolat emas."},
+   {"s":"Степень защиты IP68 означает, что устройство можно использовать в воде на любой глубине и сколь угодно долго.","a":false,"e":"Условия водозащиты (глубина, время) устанавливает производитель; это не бессрочная гарантия."},
    {"s":"Трансформер (2-в-1) сочетает возможности ноутбука и планшета.","a":true,"e":"Сенсорный экран поворачивается или отсоединяется."},
-   {"s":"Умные часы обычно выполняют все свои функции полностью без смартфона.","a":false,"e":"Ko‘p modellar sozlash, bildirishnoma va ma’lumotlarni sinxronlash uchun smartfonga bog‘liq; ba’zilarida alohida SIM/eSIM bor, lekin bu hamma uchun emas."}]
+   {"s":"Умные часы обычно выполняют все свои функции полностью без смартфона.","a":false,"e":"Многие модели зависят от смартфона для настройки, уведомлений и синхронизации данных; у некоторых есть своя SIM/eSIM, но не у всех."}]
   </script></div>
 </section>
 
@@ -903,15 +903,15 @@ code{color:var(--accent)}
       act=Math.min(act,24); e+=(24-act)*d.idle;
       var days=e>0?real/e:0;
       var avgW=act>0?(e-(24-act)*d.idle)/act:0, onH=avgW>0?real/avgW:0;
-      var msg='<p>:ik-tez: Nominal energiya: <b>'+f1(wh)+' Wh</b>'+(hl<1?', holati '+Math.round(hl*100)+'%, поэтому реально ≈ <b>'+f1(real)+' Wh</b>':'')+'.</p>';
-      msg+='<p>:ik-vaqt: Tanlangan aralash rejimda ekran yoniq holatda taxminan <b>'+f1(onH)+' ч</b> (средний расход ≈ '+f1(avgW)+' W).</p>';
-      msg+='<p>:ik-kalendar: Kunlik sarf ≈ '+f1(e)+' Вт·ч → одного заряда хватит примерно на <b>'+f1(days)+' дн.</b>. '+(days<1?'<span style="color:var(--bad)">До конца дня не хватит — нужен power bank или режим энергосбережения.</span>':'')+'</p>';
-      if(hl<0.8) msg+='<p>:ik-ogoh: Sig‘im 80% dan past — ko‘p ishlab chiqaruvchilar bunday holatda batareyani almashtirishni tavsiya qiladi.</p>';
+      var msg='<p>:ik-tez: Номинальная энергия: <b>'+f1(wh)+' Wh</b>'+(hl<1?', статус '+Math.round(hl*100)+'%, поэтому реально ≈ <b>'+f1(real)+' Wh</b>':'')+'.</p>';
+      msg+='<p>:ik-vaqt: В выбранном смешанном режиме при включённом экране примерно <b>'+f1(onH)+' ч</b> (средний расход ≈ '+f1(avgW)+' W).</p>';
+      msg+='<p>:ik-kalendar: Суточный расход ≈ '+f1(e)+' Вт·ч → одного заряда хватит примерно на <b>'+f1(days)+' дн.</b>. '+(days<1?'<span style="color:var(--bad)">До конца дня не хватит — нужен power bank или режим энергосбережения.</span>':'')+'</p>';
+      if(hl<0.8) msg+='<p>:ik-ogoh: Ёмкость ниже 80 % — многие производители в таком случае рекомендуют заменить батарею.</p>';
       q('.m12-box').innerHTML=msg;
       var pb=+q('.m12-pb').value, ef=+q('.m12-ef').value/100; q('.m12-pbv').textContent=pb; q('.m12-efv').textContent=Math.round(ef*100);
       var pwh=pb*3.7/1000, out=pwh*ef, n=real>0?out/real:0;
       var air=pwh<=100?':ik-ok: '+f1(pwh)+' Вт·ч — по распространённым авиаправилам power bank до 100 Вт·ч можно провозить в ручной клади (только в ручной клади, не в багаже).':':ik-ogoh: '+f1(pwh)+' Вт·ч — больше 100 Вт·ч. Во многих авиакомпаниях для 100–160 Вт·ч требуется разрешение, а свыше 160 Вт·ч провоз запрещён. Точное правило уточните у авиакомпании.';
-      q('.m12-pbo').innerHTML='<p>:ik-quti: Power bank ichidagi energiya ≈ <b>'+f1(pwh)+' Вт·ч</b>, до устройства доходит ≈ <b>'+f1(out)+' Вт·ч</b>. Этого хватит, чтобы полностью зарядить выбранное устройство примерно <b>'+f1(n)+' раз</b>.</p><p>'+air+'</p>';
+      q('.m12-pbo').innerHTML='<p>:ik-quti: Энергия внутри power bank ≈ <b>'+f1(pwh)+' Вт·ч</b>, до устройства доходит ≈ <b>'+f1(out)+' Вт·ч</b>. Этого хватит, чтобы полностью зарядить выбранное устройство примерно <b>'+f1(n)+' раз</b> — столько полных зарядок.</p><p>'+air+'</p>';
     }
     q('.m12-dv').addEventListener('change',preset);
     [].forEach.call(w.querySelectorAll('input,select.m12-k'),function(el){ el.addEventListener('input',upd); el.addEventListener('change',upd); });
@@ -985,8 +985,8 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-quiz" data-title="Какое устройство подходит?"><script type="application/json">
-  [{"q":"Какое устройство больше подойдёт агроному, работающему с картами в полевых условиях (пыль, солнце)?","o":["Защищённый планшет (со степенью IP) с GNSS","Мощный игровой ноутбук","Elektron kitob","Stol kompyuteri"],"a":0,"e":"Нужны большой экран, защита от пыли и воды и определение местоположения."},
-   {"q":"Какой дополнительный аксессуар наиболее полезен мобильному журналисту, снимающему репортаж?","o":["Петличный или беспроводной микрофон","Ikkinchi SIM-karta","Rangli g‘ilof","Защитная плёнка для экрана"],"a":0,"e":"Ovoz sifati reportajda hal qiluvchi; ichki mikrofon atrof shovqinini ham yozadi."},
+  [{"q":"Какое устройство больше подойдёт агроному, работающему с картами в полевых условиях (пыль, солнце)?","o":["Защищённый планшет (со степенью IP) с GNSS","Мощный игровой ноутбук","Электронная книга","Настольный компьютер"],"a":0,"e":"Нужны большой экран, защита от пыли и воды и определение местоположения."},
+   {"q":"Какой дополнительный аксессуар наиболее полезен мобильному журналисту, снимающему репортаж?","o":["Петличный или беспроводной микрофон","Вторая SIM-карта","Цветной чехол","Защитная плёнка для экрана"],"a":0,"e":"Качество звука в репортаже решает всё; встроенный микрофон записывает и окружающий шум."},
    {"q":"Какая система позволяет компании удалённо блокировать смартфоны сотрудников и стирать данные?","o":["MDM","NFC","OTG","GNSS"],"a":0,"e":"Mobile Device Management."}]
   </script></div>
 </section>
@@ -1030,15 +1030,15 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 12"><script type="application/json">
-  [{"q":"SoC nima?","o":["Одна микросхема, на которой находятся процессор, графика, блок ИИ и другие системы","Batareya turi","Ekran matritsasi","Стандарт мобильного оператора"],"a":0,"e":"System on a Chip — система на одном кристалле."},
+  [{"q":"Что такое SoC?","o":["Одна микросхема, на которой находятся процессор, графика, блок ИИ и другие системы","Тип батареи","Матрица экрана","Стандарт мобильного оператора"],"a":0,"e":"System on a Chip — система на одном кристалле."},
    {"q":"Какая единица используется для корректного сравнения энергии батарей с разным напряжением?","o":["Wh (vatt-soat)","mAh","V","Gs"],"a":0,"e":"мА·ч — это только количество заряда, а Вт·ч — энергия."},
    {"q":"Сколько примерно энергии у батареи 4000 мА·ч, 3,8 В?","o":["15,2 Wh","4000 Wh","1,05 Wh","38 Wh"],"a":0,"e":"4000 × 3,8 / 1000 = 15,2 Wh."},
-   {"q":"Если устройство с батареей 20 Вт·ч потребляет в среднем 2 Вт, сколько примерно часов оно проработает?","o":["10 soat","40 soat","2 soat","22 soat"],"a":0,"e":"20 / 2 = 10 soat."},
+   {"q":"Если устройство с батареей 20 Вт·ч потребляет в среднем 2 Вт, сколько примерно часов оно проработает?","o":["10 soat","40 soat","2 часа","22 soat"],"a":0,"e":"20 / 2 = 10 soat."},
    {"q":"Какой тип оперативной памяти потребляет мало энергии в мобильных устройствах?","o":["LPDDR","HDD","UFS","SD karta"],"a":0,"e":"Low Power DDR. UFS — постоянная память."},
    {"q":"Какая технология обеспечивает бесконтактную оплату на расстоянии нескольких сантиметров?","o":["NFC","5G","Wi-Fi","GNSS"],"a":0,"e":"Near Field Communication."},
    {"q":"Какой стандарт позволяет устройству и зарядному устройству договориться о напряжении и мощности через USB-C?","o":["USB Power Delivery","Bluetooth LE","Miracast","eSIM"],"a":0,"e":"USB PD."},
-   {"q":"Как называется система централизованного управления мобильными устройствами компании?","o":["MDM","BYOD","OTG","ISP"],"a":0,"e":"BYOD — xodimning o‘z qurilmasini ishda ishlatishi; MDM esa boshqaruv tizimi."},
-   {"q":"Какие критерии имеют наибольший вес при выборе устройства для курьера?","o":["Компактность и автономность","Производительность и память","Диагональ экрана и графика","Klaviatura sifati"],"a":0,"e":"Работает весь день на улице, в движении."},
+   {"q":"Как называется система централизованного управления мобильными устройствами компании?","o":["MDM","BYOD","OTG","ISP"],"a":0,"e":"BYOD — использование сотрудником собственного устройства в работе; MDM — система управления."},
+   {"q":"Какие критерии имеют наибольший вес при выборе устройства для курьера?","o":["Компактность и автономность","Производительность и память","Диагональ экрана и графика","Качество клавиатуры"],"a":0,"e":"Работает весь день на улице, в движении."},
    {"q":"Какой фактор больше всего вредит Li-ion батарее?","o":["Высокая температура и долгое пребывание в полностью разряженном состоянии","Включённый Wi-Fi","Тёмная тема (dark mode)","Bluetooth naushnik"],"a":0,"e":"Нагрев и глубокий разряд приводят к быстрому снижению ёмкости."}]
   </script></div>
 </section>
@@ -1413,7 +1413,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

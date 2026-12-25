@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Interactive whiteboard (IWB)","d":"A touchscreen + projector + computer, and a touch on the screen is transmitted to the computer as a mouse or pencil signal."},
-   {"t":"Interactive flat panel (IFP)","d":"A large LCD/LED display + sensor layer without a projector, often with its own computer (Android or OPS module) inside."},
-   {"t":"Kalibrlash (orientatsiya)","d":"Adjusting sensor coordinates to image coordinates: The icons (4, 9 or more) that appear on the screen are touched sequentially."},
-   {"t":"Infrared frame","d":"The IQ is a network of light emitters and receivers on the edges of the board, with the finger blocking the light detecting coordinates."},
-   {"t":"Rezistiv sirt","d":"The two conductive layers are pressurized to touch, so it works on anything but the surface is soft and susceptible to friction."},
-   {"t":"Elektromagnit pero","d":"The wire mesh underneath the surface detects a specific pen position -- very accurate, but it doesn't work with fingers."},
-   {"t":"Ultra short focus projector (UST)","d":"The board is placed close to the top and gives a large image from several tens of centimeters away with almost no shadow cast by the teacher."},
-   {"t":"Printed ink (ink)","d":"Lines drawn with a pencil are stored in the whiteboard application, exported to PDF or converted into text."},
-   {"t":"Doska dasturi","d":"It is also possible to export pages, pencils, markers, shapes, text, images and other tools: OpenBoard (free), SMART Notebook, ActivInspire, Microsoft Whiteboard."}
+   {"t":"Interactive Whiteboard (IWB)","d":"Touch surface + projector + computer. A touch on the surface is sent to the computer as a mouse or pen signal."},
+   {"t":"Interactive Flat Panel (IFP)","d":"A large LCD/LED display without a projector + a touch layer. It often has a built-in computer (Android or OPS module)."},
+   {"t":"Kalibrlash (orientatsiya)","d":"Matching sensor coordinates to picture coordinates: you touch targets that appear on the screen one by one (4, 9 or more)."},
+   {"t":"Infrared frame","d":"A grid of IR emitters and receivers along the board edges. A finger blocks the beams — the coordinate is found. Supports multitouch."},
+   {"t":"Resistive surface","d":"Two conductive layers touch under pressure. Works with any object, but the surface is soft and scratch-prone."},
+   {"t":"Elektromagnit pero","d":"A wire grid under the surface detects the position of a special stylus. Very accurate, but does not work with a finger."},
+   {"t":"Ultra short throw projector (UST)","d":"Mounted close above the board and gives a large picture from a few tens of centimeters — the teacher's shadow hardly falls on it."},
+   {"t":"Digital ink (ink)","d":"Lines drawn with a pen. They are saved in the board software, exported to PDF or converted to text."},
+   {"t":"Whiteboard software","d":"Pages, pen, marker, shapes, text, picture and export tools: OpenBoard (free), SMART Notebook, ActivInspire, Microsoft Whiteboard."}
   ]
   </script></div>
 </section>
@@ -791,7 +791,7 @@ code{color:var(--accent)}
     function calErr(){ var m=0; [[20,20],[620,20],[620,340],[20,340],[320,180],[320,40],[100,300]].forEach(function(p){ var r=map(sense(p)); m=Math.max(m,Math.hypot(r[0]-p[0],r[1]-p[1])); }); return m; }
     function reset(){ newSensor(); C={a:[1,0,0],b:[0,1,0]}; cal=null; calDone=false; lastErr=null;
       pages=[[{tool:'pen',color:'#111827',w:3,pre:true,pts:[[466,170],[478,158],[490,176],[502,160],[514,178],[526,162],[538,176]]}]]; pg=0; used={undo:false};
-      q('.a09-res').textContent=''; MSG.textContent='Try drawing with the sensor uncalibrated!'; paint(); renderTasks(); }
+      q('.a09-res').textContent=''; MSG.textContent='The sensor is not calibrated — try drawing!'; paint(); renderTasks(); }
     var calDone=false, lastErr=null;
     function solve3(M,v){ // Gauss
       var A=M.map(function(r,i){ return r.concat([v[i]]); }), n=3, i, j, k;
@@ -809,19 +809,19 @@ code{color:var(--accent)}
         C={a:solve3(M,vx),b:solve3(M,vy)};
       }
       lastErr=calErr(); calDone=true;
-      q('.a09-err').textContent='Kalibrlash xatosi: '+lastErr.toFixed(1)+' px ('+cal.n+' nuqta)';
-      MSG.textContent=lastErr<=6?'Calibrated! The line now appears under the cursor.':'Error is large Recalibrate'+(boss&&cal.n===4?' (qiyshiq sensor uchun 9 nuqta kerak)':'')+'.';
+      q('.a09-err').textContent='Calibration error: '+lastErr.toFixed(1)+' px ('+cal.n+' points)';
+      MSG.textContent=lastErr<=6?'Calibrated! Now the line appears right under the cursor.':'The error is large — recalibrate'+(boss&&cal.n===4?' (a skewed sensor needs 9 points)':'')+'.';
     }
     function startCal(n){ var xs=n===4?[.1,.9]:[.1,.5,.9], tg=[]; xs.forEach(function(y){ xs.forEach(function(x){ tg.push([x*W,y*H]); }); });
-      if(n===4) tg=[tg[0],tg[1],tg[3],tg[2]]; cal={n:n,tg:tg,raw:[],i:0}; MSG.textContent='Click on the center of the icon: 1 / '+n; paint(); }
+      if(n===4) tg=[tg[0],tg[1],tg[3],tg[2]]; cal={n:n,tg:tg,raw:[],i:0}; MSG.textContent='Tap the center of the target: 1 / '+n; paint(); }
     function pos(e){ var r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]; }
     function drawStroke(s){ if(s.pts.length<1) return; ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
       ctx.strokeStyle=s.color; ctx.lineWidth=s.w; ctx.globalAlpha=s.tool==='hl'?.38:1; ctx.beginPath(); ctx.moveTo(s.pts[0][0],s.pts[0][1]);
       for(var i=1;i<s.pts.length;i++) ctx.lineTo(s.pts[i][0],s.pts[i][1]); if(s.pts.length===1) ctx.lineTo(s.pts[0][0]+.1,s.pts[0][1]); ctx.stroke(); ctx.restore(); }
     function paint(){ ctx.clearRect(0,0,W,H); ctx.fillStyle='#FBFBFE'; ctx.fillRect(0,0,W,H);
       ctx.strokeStyle='#E5E7EB'; ctx.lineWidth=1; for(var x=40;x<W;x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      if(pg===0){ ctx.fillStyle='#1E1B4B'; ctx.font='700 20px Outfit, with sans-serif'; ctx.fillText('Subject: The laws of Kirchhoff',24,40);
-        ctx.font='600 18px Plus Jakarta Sans, sans-serif is used to represent the'; ctx.fillStyle='#DC2626'; ctx.fillText('muhim',WORD.x+8,WORD.y+19);
+      if(pg===0){ ctx.fillStyle='#1E1B4B'; ctx.font='700 20px Outfit, sans-serif'; ctx.fillText('Topic: Kirchhoff\'s laws',24,40);
+        ctx.font='600 18px Plus Jakarta Sans, sans-serif'; ctx.fillStyle='#DC2626'; ctx.fillText('muhim',WORD.x+8,WORD.y+19);
         ctx.fillStyle='#6B7280'; ctx.font='12px JetBrains Mono, monospace'; ctx.fillText('xato',486,198);
         DOTS.forEach(function(d,i){ ctx.fillStyle='#2563EB'; ctx.beginPath(); ctx.arc(d[0],d[1],6,0,7); ctx.fill(); ctx.fillStyle='#1E3A8A'; ctx.fillText(['A','B','C'][i],d[0]+9,d[1]-8); }); }
       (pages[pg]||[]).forEach(drawStroke); if(drawing) drawStroke(drawing);
@@ -829,7 +829,7 @@ code{color:var(--accent)}
       q('.a09-pg').textContent='Sahifa '+(pg+1)+' / '+pages.length; }
     function nearStroke(s,p,r){ for(var i=0;i<s.pts.length;i++){ if(Math.hypot(s.pts[i][0]-p[0],s.pts[i][1]-p[1])<=r) return true; } return false; }
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); var p=pos(e);
-      if(cal){ cal.raw.push(sense(p)); cal.i++; if(cal.i>=cal.n){ fit(); cal=null; paint(); renderTasks(); } else { MSG.textContent='Click on the icon center: '+(cal.i+1)+' / '+cal.n; paint(); } return; }
+      if(cal){ cal.raw.push(sense(p)); cal.i++; if(cal.i>=cal.n){ fit(); cal=null; paint(); renderTasks(); } else { MSG.textContent='Tap the center of the target: '+(cal.i+1)+' / '+cal.n; paint(); } return; }
       var m=map(sense(p)); try{ cv.setPointerCapture(e.pointerId); }catch(er){}
       if(tool==='er'){ eraseAt(m); drawing={tool:'er',pts:[]}; return; }
       drawing={tool:tool,color:tool==='hl'?'#FACC15':color,w:tool==='hl'?18:3,pts:[m]}; paint(); });
@@ -846,19 +846,19 @@ code{color:var(--accent)}
     q('.a09-next').addEventListener('click',function(){ if(pg<pages.length-1){ pg++; paint(); } });
     q('.a09-cal4').addEventListener('click',function(){ startCal(4); });
     q('.a09-cal9').addEventListener('click',function(){ startCal(9); });
-    q('.a09-boss').addEventListener('click',function(){ boss=!boss; this.classList.toggle('on',boss); reset(); q('.a09-err').textContent='Calibration error: not calibrated'; MSG.textContent=boss?'Boss: The sensor is installed narrowly.':'Oddiy rejim.'; });
+    q('.a09-boss').addEventListener('click',function(){ boss=!boss; this.classList.toggle('on',boss); reset(); q('.a09-err').textContent='Calibration error: not measured'; MSG.textContent=boss?'Boss: the sensor is mounted crooked. Achieve an error of ≤ 4 px.':'Normal mode.'; });
     function T(){ var P0=pages[0]||[], tri=P0.some(function(s){ return s.tool==='pen'&&s.color==='#DC2626'&&DOTS.every(function(d){ return nearStroke(s,d,14); }); });
       var hl=P0.some(function(s){ if(s.tool!=='hl') return false; var xs=s.pts.filter(function(p){ return p[1]>=WORD.y-4&&p[1]<=WORD.y+WORD.h+4; }).map(function(p){return p[0];}); if(!xs.length) return false; return Math.min.apply(null,xs)<=WORD.x+16&&Math.max.apply(null,xs)>=WORD.x+WORD.w-10; });
       var era=!P0.some(function(s){ return s.pre; });
       var p2=pages.length>=2&&pages.slice(1).some(function(L){ return L.some(function(s){ return s.color==='#059669'||s.color==='#2563EB'; }); });
       var lim=boss?4:6;
-      return [[calDone&&lastErr!==null&&lastErr<=lim,'Calibrate the board (error ≤ '+lim+' px)'],[tri,'Use a red pencil to connect points A, B, C on the same line (triangle)'],[hl,'Use a yellow marker to mark the word important'],[era,'Delete the line error with a switch'],[used.undo,'Draw an extra line and cancel with Bekor'],[p2,'Add a new page and write in it with blue or green pen']]; }
+      return [[calDone&&lastErr!==null&&lastErr<=lim,'Calibrate the board (error ≤ '+lim+' px)'],[tri,'With the red pen connect points A, B, C with one line (triangle)'],[hl,'Fully highlight the word “important” with the yellow marker'],[era,'Erase the line labeled “error” with the eraser'],[used.undo,'Draw an extra line and undo it with “Undo”'],[p2,'Add a new page and write on it with the blue or green pen']]; }
     function renderTasks(mark){ var t=T(); q('.a09-tasks').innerHTML=t.map(function(x,i){ return '<div class="'+(mark?(x[0]?'ok':'no'):(x[0]?'ok':''))+'">'+(x[0]?'✓ ':'○ ')+(i+1)+'. '+x[1]+'</div>'; }).join(''); return t; }
     q('.a09-chk').addEventListener('click',function(){ var t=renderTasks(true), got=t.filter(function(x){return x[0];}).length;
-      q('.a09-res').textContent=got+' / 6'+(got===6?(boss?' The boss is defeated!':' Now try the Boss mode.'):'');
+      q('.a09-res').textContent=got+' / 6'+(got===6?(boss?' — Boss defeated! Even the skewed sensor obeyed you.':' — excellent! Now try Boss mode.'):'');
       w.querySelector('.w-score').textContent=got+' / 6';
-      if(window.KG&&KG.setScore) KG.setScore(boss?'a09-boss':'a09-board',got,6,boss?'Boss: sensor of the squeeze':'Mini-doska vazifalari'); });
-    q('.a09-reset').addEventListener('click',function(){ reset(); q('.a09-err').textContent='Calibration error: not calibrated'; });
+      if(window.KG&&KG.setScore) KG.setScore(boss?'a09-boss':'a09-board',got,6,boss?'Boss: skewed sensor':'Mini-whiteboard tasks'); });
+    q('.a09-reset').addEventListener('click',function(){ reset(); q('.a09-err').textContent='Calibration error: not measured'; });
     reset();
   })();
   </script>
@@ -876,10 +876,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on a real board"><script type="application/json">
-  [{"t":"Touch in expansion mode","task":"<p>Win+P on the calibrated board → <b>Expanded</b> Select the keyboard and tap on the center of the board.</p>","predict":{"q":"Where does the cursor appear?","o":["On most laptop screens , the sensor is connected to display 1","Always exactly at the point of contact","Hech qayerda","Both screens simultaneously"],"a":0},"result":"In most systems, the touch will be placed at a point on the laptop's screen.","why":"Windows connects the sensor device to a specific display. In an expansion, the board another display, and the connection stays the same.","more":"Tablet PC Settings → Connect the sensor to a tablet display by setting it, or go back to Repeat."},
-   {"t":"The projector moved","task":"<p>After calibration, drag and redraw the projector (or screen image) a few inches.</p>","predict":{"q":"Nima bo‘ladi?","o":["The line moves across the edge of a pen Requires recalibration","Nothing changes","Doska o‘chadi","Changes only colors"],"a":0},"result":"The line moves away from the tip of the pear in the direction of displacement.","why":"The sensor coordinates didn't change, but the image moved and the calibration incompatibility was broken.","more":"Shu sababli proyektor va doska qattiq mahkamlanadi; har dars boshida tez tekshiruv qiling."},
-   {"t":"Shadow and hand","task":"<p>During calibration, stand directly in front of the icon so that your shadow covers the icon.</p>","predict":{"q":"What is likely to be the result?","o":["If you press the icon center incorrectly calibration error will increase","Kalibrlash tezlashadi","Proyektor o‘chadi","Shadow does not affect anything"],"a":0},"result":"The icon becomes invisible, the point of clicking deviates error is magnified.","why":"The calibration accuracy depends on the precision of touch at each point.","more":"UST projectors have much less of a shadow problem."},
-   {"t":"With two fingers","task":"<p>Zoom in on an image with two fingers (pinch-zoom) on a board or panel with infrared frames .</p>","predict":{"q":"Ishlaydimi?","o":["If the IQ frame supports multitouch yes","Hech qachon","Electromagnetic plate only","Only when connected to VGA"],"a":0},"result":"Multi-touch IQ frames and panels detect two or more touches.","why":"IQ ramka bir vaqtda bir nechta to‘silgan nurni aniqlay oladi; elektromagnit doska esa faqat pero bilan ishlaydi.","more":"The number of multi-touch points is an important parameter for multiple students to write on the blackboard at once."}]
+  [{"t":"Touching in Extend mode","task":"<p>On a calibrated board choose Win+P → <b>Extend</b> and touch the center of the board.</p>","predict":{"q":"Where does the cursor appear?","o":["Often on the laptop screen — the sensor is tied to display 1","Always exactly where you touch","Hech qayerda","On both screens at once"],"a":0},"result":"In many systems the touch “goes” to the corresponding point on the laptop screen.","why":"Windows ties a touch device to a specific display. In Extend the board is another display, but the binding stays as it was.","more":"Bind the sensor to the board display via Tablet PC Settings → Setup, or go back to Duplicate."},
+   {"t":"The projector has shifted","task":"<p>After calibration move the projector (or the picture) by a few centimeters and draw again.</p>","predict":{"q":"What happens?","o":["The line drifts away from the pen tip — recalibration is needed","Nothing changes","The board switches off","Only the colors change"],"a":0},"result":"The line moves away from the pen tip in the direction of the shift.","why":"The sensor coordinates did not change but the picture moved — the calibration match is broken.","more":"That is why the projector and board are fixed firmly; do a quick check at the start of each lesson."},
+   {"t":"Shadow and hand","task":"<p>During calibration stand directly in front of a target so that your shadow covers it.</p>","predict":{"q":"What is the likely consequence?","o":["You press the target center inaccurately — calibration error grows","Calibration becomes faster","The projector switches off","The shadow affects nothing"],"a":0},"result":"The target becomes invisible, the tap point drifts — the error grows.","why":"Calibration accuracy depends on the accuracy of the touch at each point.","more":"Stand to the side and reach out to tap. UST projectors have far fewer shadow problems."},
+   {"t":"With two fingers","task":"<p>On an infrared-frame board or panel try enlarging a picture with two fingers (pinch-zoom).</p>","predict":{"q":"Ishlaydimi?","o":["Yes, if the IR frame supports multitouch","Never","Only on an electromagnetic board","Only when connected by VGA"],"a":0},"result":"IR frames and panels with multitouch detect two or more touches.","why":"An IR frame can detect several blocked beams at once; an electromagnetic board works only with a stylus.","more":"For several students to write on the board at once, the number of multitouch points is an important parameter."}]
   </script></div>
 </section>
 
@@ -888,23 +888,23 @@ code{color:var(--accent)}
   <p class="lead-p">The 6 tasks in the mini-board simulator are the first assignment. The ones below continue it, from easy to hard.</p>
 
   <div class="w-match" data-title="2. Technology → feature" data-desc="Match each sensor technology with its most characteristic feature."><script type="application/json">
-  [["Rezistiv","Operates under pressure, has a smooth surface and is sensitive to friction"],
-   ["Elektromagnit","Only with a special pen, very precise."],
-   ["Infrared frame","Chetlardagi nurlar to‘ri; barmoq va multitouch"],
-   ["Optical (cameras)","Corner cameras see a pen or finger"],
-   ["Ultratovush + IQ","Module that receives the Pero signal, which can be installed on any board"],
-   ["Interaktiv panel","Large display without a projector, often with its own computer inside"]]
+  [["Rezistiv","Works by pressure, soft surface, prone to scratches"],
+   ["Elektromagnit","Only with a special stylus, very accurate"],
+   ["Infrared frame","A grid of beams along the edges; finger and multitouch"],
+   ["Optical (cameras)","Cameras in the corners “see” the pen or finger"],
+   ["Ultratovush + IQ","A module that receives the stylus signal and can be fitted to any board"],
+   ["Interactive panel","A large display without a projector, often with its own computer inside"]]
   </script></div>
 
   <div class="w-order" data-title="3. Preparation order" data-desc="Put in order the steps for preparing an interactive whiteboard for a lesson."><script type="application/json">
-  ["Connect the projector and laptop to HDMI, select source","Connect the USB sensor cable to the tablet","Verify that the sensor is detected in Device Manager","Win+P → Replicate and configure permissions","Calibration (4 or 9 points)","Verify accuracy at the corners and center","Open the class file in a desktop application"]
+  ["Connect the projector and laptop with HDMI and choose the source","Connect the board's USB sensor cable","Check in Device Manager that the sensor is detected","Win+P → Duplicate, match the resolutions","Calibration (4 or 9 points)","Check accuracy at the corners and center","Open the lesson file in the board software"]
   </script></div>
 
   <div class="w-quiz" data-title="4. Windows and the board" data-desc="4 questions: system settings."><script type="application/json">
-  [{"q":"Where is the manual to indicate which display the sensor belongs to?","o":["Control panel → Settings for your tablet computer → Configuration","Settings → Customization → Background","Task dispatchers → Processes","Projector menu → Aspect"],"a":0,"e":"Allows you to select Tablet PC Settings → Display → Setup for the sensor/pero display."},
-   {"q":"In which section of the device manager does a dashboard sensor usually appear?","o":["Human interface devices","Disk drives","Network adapters","Batteries"],"a":0,"e":"A touchscreen is a device in the HID (Human Interface Device) class HID-compliant touch screen."},
-   {"q":"What is the format in which drawing on a whiteboard app can be stored for distribution to students?","o":["PDF","EXE","BAT","DLL"],"a":0,"e":"PDF istalgan qurilmada ochiladi; dastur formatini esa keyingi tahrir uchun ham saqlab qo‘ying."},
-   {"q":"What's the main advantage of an ultra-short focus projector for interactive whiteboards?","o":["The teacher ' s shadow barely falls and the light is not visible","Always allow 4K","No need to calibrate","Ovoz sifatliroq"],"a":0,"e":"The UST sits very close to the top of the projector board, so that light falls almost parallel to the board."}]
+  [{"q":"Where do you manually specify which display the sensor belongs to?","o":["Control Panel → Tablet PC Settings → Setup","Settings → Personalization → Background","Task Manager → Processes","Projector menu → Aspect"],"a":0,"e":"Tablet PC Settings → Display → Setup lets you choose the touch/pen display."},
+   {"q":"In which section of Device Manager does the board sensor usually appear?","o":["Human Interface Devices","Disk drives","Network adapters","Batteries"],"a":0,"e":"Touch screens are devices of the HID (Human Interface Device) class — “HID-compliant touch screen”."},
+   {"q":"In which format is it convenient to save board drawings for handing out to students?","o":["PDF","EXE","BAT","DLL"],"a":0,"e":"PDF opens on any device; also keep the program's own format for later editing."},
+   {"q":"The main advantage of an ultra short throw projector for an interactive whiteboard?","o":["The teacher's shadow hardly falls and no light hits the eyes","The resolution is always 4K","No calibration is needed","Better-quality sound"],"a":0,"e":"A UST projector sits very close above the board and its light falls almost parallel to it."}]
   </script></div>
 
   <h3>5. On a real board: a 3-page mini lesson</h3>
@@ -919,17 +919,17 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-tf" data-title="6. Maintenance and safety" data-desc="5 statements about treating the board properly."><script type="application/json">
-  [{"s":"You can write on an interactive whiteboard with a plain paper clip, then spray it with alcohol.","a":false,"e":"Most boards are not designed for flomaster and strong solvents. Use the manufacturer's recommended detergent and microfiber towel."},
-   {"s":"Dust and small objects in the infrared frame can give a false sense of touch.","a":true,"e":"Anything that blocks the frame lights is considered touching."},
-   {"s":"You can draw with your finger on an electromagnetic board.","a":false,"e":"Electromagnetic technology only works with a special pen."},
-   {"s":"Standing too long in front of the projector light on a whiteboard is harmful to your eyes.","a":true,"e":"Doskaga yozayotganda auditoriyaga qaraganda nurga tik qaramang; UST proyektor bu xavfni kamaytiradi."},
-   {"s":"You can calibrate it once a month, even if you move the projector.","a":false,"e":"If the projector or image moves, it should be recalibrated immediately."}]
+  [{"s":"You can write on an interactive whiteboard with an ordinary marker and then wipe it with an alcohol liquid.","a":false,"e":"Many boards are not designed for markers or strong solvents. Use the cleaner recommended by the manufacturer and a microfiber cloth."},
+   {"s":"Dust and small objects on an infrared frame can cause “false touches”.","a":true,"e":"Anything that blocks the frame's beams is treated as a touch."},
+   {"s":"You can draw with a finger on an electromagnetic board.","a":false,"e":"Electromagnetic technology works only with a special stylus."},
+   {"s":"Standing long at the board facing the projector light is harmful to the eyes.","a":true,"e":"While writing on the board do not look straight into the beam as you turn to the audience; a UST projector reduces this risk."},
+   {"s":"Calibrating once a month is enough, even if the projector shifts.","a":false,"e":"If the projector or picture moves, recalibrate immediately."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Diagnostics" data-desc="3 problem situations."><script type="application/json">
-  [{"q":"The board is showing an image, but it's not responding to touch at all.","o":["Whether the USB sensor cable is connected and displayed in the device manager","Proyektor fokusi","Duplicate in Win+P","Ruxsat 4K mi"],"a":0,"e":"The image and the sensor are separate channels, so if there's an image but no touch, then the problem is with the sensor channel."},
-   {"q":"The line always comes out 2 cm to the right of the tip.","o":["Qayta kalibrlash","Drayverni o‘chirish","Increase projector brightness","Select a different pen color"],"a":0,"e":"Constant shifting is a sign of calibration mismatch."},
-   {"q":"And then, when the sun goes down, the IQ board is just going to flash on itself.","o":["Strong sunlight interferes with IQ sensors close the curtains","Lampa eskirgan","Cable too short","Sahifalar ko‘pligi"],"a":0,"e":"Sunlight has an infrared spectrum, and it can activate the frame receptors."}]
+  [{"q":"The board shows the picture but does not respond to touch at all. The first check?","o":["Whether the USB sensor cable is connected and the device appears in Device Manager","Projector focus","Duplicate in Win+P","Ruxsat 4K mi"],"a":0,"e":"Picture and sensor are separate channels. If there is a picture but no touch, the problem is in the sensor channel."},
+   {"q":"The line always appears 2 cm to the right of the pen tip. The solution?","o":["Recalibrate","Uninstall the driver","Increase the projector brightness","Choose a different pen color"],"a":0,"e":"A constant offset is a sign that the calibration match is broken."},
+   {"q":"On sunny days an IR-frame board keeps “pressing” itself. The cause and solution?","o":["Strong sunlight interferes with the IR sensors — close the curtains","Lampa eskirgan","The cable is too short","Too many pages"],"a":0,"e":"Sunlight contains infrared, which can “confuse” the frame's receivers."}]
   </script></div>
 </section>
 
@@ -962,11 +962,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-globus:</span><b>Distance lesson</b>The whiteboard screen is shared in the video conference — students at home also see the drawing live.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"How many main channels does the whiteboard connect to a computer?","o":["Two: the image (HDMI/VGA) and the sensor (USB)","One: HDMI only","One: USB only","There are three: HDMI, VGA, LAN all required"],"a":0,"e":"The image is transferred from the computer to the projector, and the coordinates of touch are transferred from the board to the computer."},
-   {"q":"What does calibration adjust?","o":["Change the sensor coordinates to image coordinates","Proyektor yorug‘ligini","Ovoz balandligini","Fayl formatini"],"a":0,"e":"Calibration links the point of contact to a specific location in the image."},
-   {"q":"What technology doesn't work with fingers?","o":["Elektromagnit","Infrared frame","Rezistiv","Optik"],"a":0,"e":"The electromagnetic board only detects a specific beam."},
-   {"q":"If the image is blurry, which calibration is more accurate?","o":["9 nuqtali","4 nuqtali","1 nuqtali","No need to calibrate"],"a":0,"e":"More points also allow for the inclusion of roughness and irregularity."},
-   {"q":"How does a yellow marker line differ from a pencil?","o":["Transparent and wide with visible text below","Faqat qalinroq","O‘chirib bo‘lmaydi","Only writes text"],"a":0,"e":"A marker is semitransparent and highlights the important area."}]
+  [{"q":"Through how many main channels is an interactive whiteboard connected to the computer?","o":["Two: picture (HDMI/VGA) and sensor (USB)","One: HDMI only","One: USB only","Three: HDMI, VGA, LAN — all required"],"a":0,"e":"The picture goes from computer to projector, the touch coordinates from board to computer."},
+   {"q":"What does calibration match?","o":["Sensor coordinates to picture coordinates","Projector brightness","The sound volume","The file format"],"a":0,"e":"Calibration links the touch point to the exact place in the picture."},
+   {"q":"Which technology does not work with a finger?","o":["Elektromagnit","Infrared frame","Rezistiv","Optical"],"a":0,"e":"An electromagnetic board senses only the signal of a special stylus."},
+   {"q":"If the picture is skewed, which calibration is more accurate?","o":["9-point","4-point","1-point","No calibration is needed"],"a":0,"e":"More points make it possible to account for skew and unevenness too."},
+   {"q":"How does a yellow marker (highlighter) line differ from a pen line?","o":["Transparent and wide — the text underneath stays visible","Only thicker","It cannot be erased","It only writes text"],"a":0,"e":"A marker is semi-transparent and makes the important place stand out."}]
   </script></div>
 </section>
 
@@ -988,18 +988,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“A study of the capabilities of interactive whiteboards and interactive panels”</b> (6 hours). For the situation in your variant, compare at least 2 interactive whiteboards and 2 interactive panels using official technical data (sensor technology, multitouch points, size, resolution, connections, software, built-in computer). Justify your choice and prepare a 3-page sample lesson in the board software.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Elementary: Children must write on the blackboard at the same time (multitouch is important).",
-   "The university auditorium, seating 150, should be visible from the back row.",
-   "Computer lab: coding and schematics, working with concrete pens.",
-   "A rural school: limited budget, use of existing projector and a simple whiteboard (portable module).",
-   "Conference room: integration with commenting on documents and videoconferencing.",
-   "A chemistry cabinet: lots of dust and moisture, windows with sunsets.",
-   "Inclusive classroom: height-adjustable for students in wheelchairs.",
-   "Language training center: working with audio and video materials, microphones and speakers.",
-   "Engineering department: displaying drawings and CAD files.",
-   "The nursery: safety, resilience and a simple interface.",
-   "A corporate learning center: a single panel in multiple rooms, with centralized management.",
-   "A distance learning studio: live streaming of what's written on the board."]
+  ["Primary class: children must write on the board at the same time (multitouch matters).",
+   "University lecture hall: 150 seats, visible even from the last row.",
+   "Computer lab: code and diagrams, precise work with a stylus.",
+   "Village school: limited budget, using an existing projector and an ordinary board (portable module).",
+   "Conference room: annotating documents and integration with video conferencing.",
+   "Chemistry lab: much dust and moisture, windows that get sun.",
+   "Inclusive classroom: adjustable height for students in wheelchairs.",
+   "Language center: audio and video materials, working with a microphone and speakers.",
+   "Engineering department: showing drawings and CAD files.",
+   "Kindergarten: safety, durability and a simple interface.",
+   "Corporate training center: the same panel in several rooms, centralized management.",
+   "Distance-learning studio: streaming what is written on the board live."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1231,7 +1231,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1342,7 +1342,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

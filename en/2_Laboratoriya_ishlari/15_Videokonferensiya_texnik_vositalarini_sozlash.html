@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Garnitura (headset)","d":"The headset and the microphone are combined in one device, so that the microphone is close to your mouth, with clear sound and almost no echo."},
-   {"t":"Aks-sado (echo)","d":"The conversational voice goes out of your speaker, back down to your microphone and back into it."},
-   {"t":"Noise suppression is enabled","d":"The app uses algorithms to reduce background noise (theatre, keyboard, street) and has levels in Zoom, Meet, Teams."},
-   {"t":"Kontr-yorug‘ (backlight)","d":"The light source is behind you, the camera focuses on the background and your face becomes a dark silhouette."},
-   {"t":"Upload (uploading speed)","d":"It's the speed at which data travels from your computer to the Internet, and that's where your video and audio go through upload."},
-   {"t":"Delay and jitter","d":"Latency is the time it takes for a packet to arrive in ms. jitter is the vibration of that time."},
-   {"t":"Standard connection device","d":"Default Communication Device in Windows: This is the device that calling apps can use."},
-   {"t":"Test uchrashuv","d":"Haqiqiy suhbatdan oldingi sinov: Zoom — zoom.us/test, Meet — «Check your audio and video», Teams — «Make a test call»."}
+   {"t":"Headset","d":"Headphones and microphone in one device. Because the microphone is close to the mouth, the voice is clean with almost no echo."},
+   {"t":"Aks-sado (echo)","d":"The other person’s voice comes out of your speaker, goes back into your microphone and returns to them. The cure is headphones and echo cancellation (AEC)."},
+   {"t":"Noise suppression","d":"The app reduces background noise (fan, keyboard, street) with an algorithm. Zoom, Meet and Teams offer several levels."},
+   {"t":"Backlight","d":"The light source (a window) is behind you. The camera exposes for the background, and your face becomes a dark silhouette."},
+   {"t":"Upload (upload speed)","d":"The speed of data going from your computer to the Internet. Your video and voice travel precisely through upload."},
+   {"t":"Latency and jitter","d":"Latency is the time a packet takes to arrive (ms). Jitter is the variation in that time. With high jitter the voice turns “robotic”."},
+   {"t":"Default communication device","d":"A separate role in Windows (Default Communication Device): calling apps may use exactly this device."},
+   {"t":"Test uchrashuv","d":"A test before the real call: Zoom — zoom.us/test, Meet — “Check your audio and video”, Teams — “Make a test call”."}
   ]
   </script></div>
 </section>
@@ -697,10 +697,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><b>Note.</b> Apps are updated often, so menu names may change slightly. The logic, however, is always the same: <i>choose the device → test it → filters → picture → test meeting</i>.</div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Windows privacy settings are not relevant when Zoom is selected as a microphone.","a":false,"e":"If Windows does not allow the microphone, the application will not receive a signal at all The 3rd link in the chain is broken."},
-   {"s":"There's an increased risk of reflection when talking to laptop speakers and the built-in microphone.","a":true,"e":"The sound that comes out of the dynamic goes back into the microphone, and the headset connects this loop."},
-   {"s":"The quality of the video depends more on your download speed than it does on your upload.","a":false,"e":"Your image and voice go through the upload. On a home web, the upload is often much smaller than the download."},
-   {"s":"When the window is behind you, the camera will show your face dark.","a":true,"e":"The camera automatically adjusts the exposure to a bright background facial silhouette."}]
+  [{"s":"If the microphone is selected in Zoom, Windows privacy settings do not matter.","a":false,"e":"If Windows does not allow microphone access, the app gets no signal at all — link 3 of the chain is broken."},
+   {"s":"Talking through laptop speakers and the built-in microphone increases the risk of echo.","a":true,"e":"Sound from the speaker gets back into the microphone. Headphones break this loop."},
+   {"s":"Video quality depends mostly on download speed; upload does not matter.","a":false,"e":"Your picture and voice go out through upload. On home Internet upload is often much lower than download."},
+   {"s":"If the window is behind you, the camera shows your face dark.","a":true,"e":"The camera’s auto exposure adjusts to the bright background — the face becomes a silhouette."}]
   </script></div>
 </section>
 
@@ -847,15 +847,15 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
       var cam=v('cam'), li=v('light'), pos=v('pos'), bg=v('bg');
       var bgc={mess:'linear-gradient(135deg,#7c5a46 0 30%,#3d5a80 30% 55%,#a3785d 55%)',blur:'radial-gradient(circle at 30% 30%,#8b93a8,#4b5368)',wall:'linear-gradient(90deg,#d9d2c3 0 70%,#8a6d4e 70% 74%,#d9d2c3 74%)'}[bg];
       var skin='#e0b493', cloth='#4f46e5', txt='';
-      if(li==='back'){ bgc='radial-gradient(circle at 50% 40%,#ffffff 0 35%,#e8eef7 60%,#b9c6d8)'; skin='#2b2b33'; cloth='#1b1b22'; txt='Counter-light: the face becomes a silhouette. '; }
-      else if(li==='dark'){ skin='#5a4a40'; cloth='#22223a'; bgc='linear-gradient(#2a2a35,#15151d)'; txt='Dark: A noisy, blurry image that is not visible. '; }
-      else txt='It\'s lit up flat. ';
-      if(cam==='lid' || !v('pc')){ t.style.background='#0b0b10'; f.style.display='none'; b.style.display='none'; cap.textContent=!v('pc')?'Camera: The app displays a black frame, which Windows doesn\'t allow.':'The camera: the shutter is closed black frame.'; }
+      if(li==='back'){ bgc='radial-gradient(circle at 50% 40%,#ffffff 0 35%,#e8eef7 60%,#b9c6d8)'; skin='#2b2b33'; cloth='#1b1b22'; txt='Backlight: the face turned into a silhouette. '; }
+      else if(li==='dark'){ skin='#5a4a40'; cloth='#22223a'; bgc='linear-gradient(#2a2a35,#15151d)'; txt='Dark: noisy, dim picture. '; }
+      else txt='The face is evenly lit. ';
+      if(cam==='lid' || !v('pc')){ t.style.background='#0b0b10'; f.style.display='none'; b.style.display='none'; cap.textContent=!v('pc')?'Camera: Windows has not granted permission — the app shows a black frame.':'Camera: the shutter is closed — black frame.'; }
       else{ t.style.background=bgc; f.style.display=''; b.style.display=''; f.setAttribute('fill',skin); b.setAttribute('fill',cloth);
         var hd=document.querySelector('#a15-pf .a15-head');
-        if(pos==='low'){ hd.style.width='40%'; hd.style.bottom='18%'; txt+='Angle from the bottom: ceiling and roof in frame.'; }
-        else if(pos==='close'){ hd.style.width='86%'; hd.style.bottom='-40%'; txt+='Very close: a face coming out of the frame.'; }
-        else { hd.style.width='46%'; hd.style.bottom='-6%'; txt+='Eye level is the correct frame.'; }
+        if(pos==='low'){ hd.style.width='40%'; hd.style.bottom='18%'; txt+='Angle from below: ceiling and chin in the frame.'; }
+        else if(pos==='close'){ hd.style.width='86%'; hd.style.bottom='-40%'; txt+='Too close: the face is going out of the frame.'; }
+        else { hd.style.width='46%'; hd.style.bottom='-6%'; txt+='Eye level — the right framing.'; }
         cap.textContent=txt; }
       var bars={far:1,hot:2,near:3,lan:4}[v('net')], is=document.querySelectorAll('#a15-nb i');
       for(var i=0;i<4;i++) is[i].className=i<bars?'on':'';
@@ -870,49 +870,49 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
         var x=base?Math.max(0,Math.min(100,base*(0.55+Math.random()*0.5))):0; mb.style.width=x+'%';
         if(n>25){ clearInterval(timer); mb.style.width='0';
           var o=document.getElementById('a15-out');
-          o.innerHTML='<div class="a15-row '+(base?'ok':'bad')+'">'+(base?':ik-mikrofon: Signal bor. Indikator yashil zonaning o‘rtasidan yuqori bo‘lsa — yaxshi, qizilga tegsa — ovoz «yorilib» eshitiladi.':':ik-yoq: Indikator jim! Windows ilovalarga mikrofonni bermayapti (zanjirning 3-halqasi).')+'</div>'; }
+          o.innerHTML='<div class="a15-row '+(base?'ok':'bad')+'">'+(base?':ik-mikrofon: There is a signal. It is good if the meter goes above the middle of the green zone; if it hits red, the sound will “clip”.':':ik-yoq: The meter is silent! Windows is not giving apps the microphone (link 3 of the chain).')+'</div>'; }
       },120);
     });
     function check(){
       var r=[], add=function(st,pts,max,msg){ r.push({st:st,p:pts,m:max,msg:msg}); };
-      add(v('pm')?'ok':'bad', v('pm')?12:0, 12, v('pm')?'Windows microphone is enabled.':'Windows → Privacy and security → Microphone: Access to desktop applications is on. Zoom can\'t hear you at all.');
+      add(v('pm')?'ok':'bad', v('pm')?12:0, 12, v('pm')?'Windows microphone permission is granted.':'Windows → Privacy and security → Microphone: “allow desktop apps” is off. Zoom cannot hear you at all.');
       var camOk=v('pc')&&v('cam')!=='lid';
-      add(camOk?'ok':'bad', camOk?8:0, 8, camOk?'Kamera ishlaydi.':(!v('pc')?'Camera permissions are on (Privacy → Camera).':'The camera shutter is closed black frame.'));
+      add(camOk?'ok':'bad', camOk?8:0, 8, camOk?'The camera works.':(!v('pc')?'Camera permission is off (Privacy → Camera).':'The camera shutter is closed — black frame. Open it.'));
       var mic=v('mic');
-      add(mic==='usb'?'ok':'warn', mic==='usb'?12:5, 12, mic==='usb'?'The microphone in the set is close to your mouth clear sound.':(mic==='cam'?'The microphone is 2 m away: low volume and a "quiet room" effect.':'The internal microphone also records the keyboard and noise.'));
+      add(mic==='usb'?'ok':'warn', mic==='usb'?12:5, 12, mic==='usb'?'The headset microphone is close to the mouth — the sound is clean.':(mic==='cam'?'The microphone is 2 m away: the voice is quiet with an “empty room” effect. Choose a closer microphone.':'The built-in microphone also picks up the keyboard and noise. A headset is better.'));
       var spk=v('spk');
       if(spk==='lap' && mic!=='usb') add('bad',0,10,'Dinamik + ochiq mikrofon = aks-sado xavfi. Quloqchin ishlating.');
-      else if(spk==='lap') add('warn',5,10,'There\'s a case, but the audio is coming from the laptop speakers -- so you can put the output into the case.');
-      else if(spk==='bt') add('warn',5,10,'Bluetooth headsets switch to hands-free mode when the microphone is used: decreased audio quality, increased latency.');
-      else add('ok',10,10,'The echo ring of the earpiece is broken.');
+      else if(spk==='lap') add('warn',5,10,'There is a headset, but sound comes from the laptop speaker — switch the output to the headset too.');
+      else if(spk==='bt') add('warn',5,10,'When the Bluetooth headset microphone is used, it switches to hands-free mode: quality drops and latency rises. Wired or USB is better.');
+      else add('ok',10,10,'Headphones — the echo loop is broken.');
       var lv=parseInt(v('lvl'),10);
-      if(lv>=60&&lv<=85) add('ok',10,10,'Mikrofon balandligi '+lv+' — me’yorda.');
-      else if(lv>90) add('bad',0,10,'Balandlik '+lv+' Very loud, clipping. Lower to 70 over 85.');
-      else if(lv<40) add('bad',0,10,'Balandlik '+lv+' It\'s too low, they can barely hear you.');
-      else add('warn',5,10,'Balandlik '+lv+' at the border. 6085 is recommended.');
+      if(lv>=60&&lv<=85) add('ok',10,10,'Microphone volume '+lv+' — normal.');
+      else if(lv>90) add('bad',0,10,'Level '+lv+' — too loud, the sound “clips”. Lower it to 70–85.');
+      else if(lv<40) add('bad',0,10,'Level '+lv+' — too low, others can barely hear you. Raise it to 60–85.');
+      else add('warn',5,10,'Level '+lv+' — borderline. 60–85 is recommended.');
       var ns=v('ns');
-      add(ns==='auto'||ns==='high'?'ok':'warn', ns==='auto'||ns==='high'?8:3, 8, ns==='auto'||ns==='high'?'Noise suppression reduces the noise in the hallway.':'Turn down the hallway noise into Auto or High.');
+      add(ns==='auto'||ns==='high'?'ok':'warn', ns==='auto'||ns==='high'?8:3, 8, ns==='auto'||ns==='high'?'Noise suppression reduces corridor noise.':'The corridor is noisy — set noise suppression to “Auto” or “High”.');
       var li=v('light');
-      add(li==='front'?'ok':'bad', li==='front'?10:0, 10, li==='front'?'The light is on the front side face clear.':(li==='back'?'Behind the window: a silhouette of a face.':'Not enough light: the image is noisy.'));
+      add(li==='front'?'ok':'bad', li==='front'?10:0, 10, li==='front'?'The light is in front — the face is clear.':(li==='back'?'Window behind: the face is a silhouette. Turn the desk or point a lamp at your face.':'Not enough light: the picture is noisy. Point a lamp at your face.'));
       var pos=v('pos');
-      add(pos==='eye'?'ok':'warn', pos==='eye'?8:3, 8, pos==='eye'?'The camera is at eye level.':(pos==='low'?'The bottom frame Place the laptop on top of the books.':'Very close 50 70 cm, shoulders in the frame.'));
+      add(pos==='eye'?'ok':'warn', pos==='eye'?8:3, 8, pos==='eye'?'The camera is at eye level.':(pos==='low'?'Shot from below — put the laptop on a stack of books.':'Too close — keep 50–70 cm so your shoulders are in the frame.'));
       var bg=v('bg');
-      add(bg==='mess'?'warn':'ok', bg==='mess'?2:6, 6, bg==='mess'?'Blur the background to a messy , or choose a clean wall.':'Fon neytral.');
+      add(bg==='mess'?'warn':'ok', bg==='mess'?2:6, 6, bg==='mess'?'The background is messy — blur it or choose a clean wall.':'Fon neytral.');
       var net=v('net');
-      if(net==='far') add('bad',0,10,'Upload ≈ 0.8 Mbit/s Not enough for high-definition video, sound is cut off.');
-      else if(net==='hot') add('warn',5,10,'Hotspot works, but the rate is variable. Leave it as a backup option.');
-      else add('ok',10,10,'Enough network backups'+(net==='lan'?' (kabel — eng barqaror).':'.'));
+      if(net==='far') add('bad',0,10,'Upload ≈ 0.8 Mbit/s — not enough for HD video, audio will drop. Move closer to the router or connect a cable.');
+      else if(net==='hot') add('warn',5,10,'The hotspot works, but the speed varies. Keep it as a backup.');
+      else add('ok',10,10,'Network headroom is sufficient'+(net==='lan'?' (cable is the most stable).':'.'));
       var sh=v('share');
-      add(sh==='win'?'ok':'warn', sh==='win'?4:1, 4, sh==='win'?'Only the presentation window will connect.':'Private chats can be displayed when the entire screen is connected.');
-      add(v('dnd')?'ok':'warn', v('dnd')?4:1, 4, v('dnd')?'Notifications are not displayed during protection.':'Do not disturb On: Telegram messages will appear on the screen as a pop-up.');
+      add(sh==='win'?'ok':'warn', sh==='win'?4:1, 4, sh==='win'?'Only the presentation window is shared.':'If you share the whole screen, private chats may be visible. Share only the window.');
+      add(v('dnd')?'ok':'warn', v('dnd')?4:1, 4, v('dnd')?'Notifications will not pop up during the defence.':'“Do not disturb” is off: Telegram messages will “pop up” on the screen.');
       var got=0,max=0,bad=0; r.forEach(function(x){got+=x.p;max+=x.m; if(x.st==='bad') bad++;});
       var sc=Math.round(got/max*100);
       var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
       document.getElementById('a15-out').innerHTML=r.map(function(x){return '<div class="a15-row '+x.st+'">'+ic[x.st]+' <span>'+x.msg+'</span></div>';}).join('');
       var s=document.getElementById('a15-sc');
-      s.innerHTML=(sc>=90&&!bad?':ik-kubok: ':'')+'Natija: '+sc+' / 100'+(bad?' · qizil bandlar: '+bad:'');
+      s.innerHTML=(sc>=90&&!bad?':ik-kubok: ':'')+'Natija: '+sc+' / 100'+(bad?' · red items: '+bad:'');
       s.style.color=sc>=90&&!bad?'var(--ok)':(sc>=70?'var(--warn)':'var(--bad)');
-      if(sc>=90&&!bad){ var p=document.createElement('div'); p.className='a15-row ok'; p.innerHTML=':ik-tabrik: <b>Efirga tayyorsiz!</b> Bu tanlovlarni hisobotdagi «Sozlash bayonnomasi»ga yozing.'; document.getElementById('a15-out').appendChild(p); }
+      if(sc>=90&&!bad){ var p=document.createElement('div'); p.className='a15-row ok'; p.innerHTML=':ik-tabrik: <b>You are ready to go live!</b> Write these choices into the “Setup log” in your report.'; document.getElementById('a15-out').appendChild(p); }
     }
     document.getElementById('a15-run').addEventListener('click',check);
     document.getElementById('a15-rst').addEventListener('click',function(){
@@ -925,10 +925,10 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Two times Allow","task":"<p>Meet is open in Chrome when you ask for a microphone <b>Allow ...</b> But in Windows 11, \"Allow apps to access the microphone\" is open.</p>","predict":{"q":"Can Matt hear you?","o":["Yes, browser permissions are sufficient","No, Windows permission is required","Play only in Edge","Only when the earpiece is connected"],"a":1},"result":"Meet says \"microphone not found or blocked\".","why":"The permissions are two-tiered: Windows (OS level) gives permission to the browser, and the browser grants it to the site.","more":"Tekshirish: <code>ms-settings:privacy-microphone</code> va manzil satridagi sayt sozlamalari."},
-   {"t":"Mysterious malfunction of the Bluetooth headset","task":"<p>The student can listen to music in high-quality Bluetooth headphones, and when he enters a Teams call, the headset also serves as his microphone.</p>","predict":{"q":"Nima bo‘ladi?","o":["Nothing changes","Sound quality decreases significantly","The earpiece will turn off","Video to‘xtaydi"],"a":1},"result":"The voice of the interlocutor sounds like a phone.","why":"When the microphone is on, most Bluetooth headsets switch to a handsfree profile two-way but narrowband channel.","more":"Solution: Choose a laptop or USB microphone as the mic, leaving Bluetooth for audio only (it returns high quality on some devices), or a wired headset."},
-   {"t":"Two devices in one room","task":"<p>Two groups of people in a room, each using their own laptop to go into one Zoom meeting without microphones or speakers.</p>","predict":{"q":"Natija?","o":["Everything is in place","Strong reflection and feedback","Video only","Zoom removes one of them"],"a":1},"result":"The giggling and the reflection disrupts the whole meeting.","why":"The sound from one laptop's speaker is picked up by the microphone of another and amplified.","more":"The rule: One audio device in each room. Everyone else just turns on the video and shuts down the microphone and speaker (in Zoom Leave computer audio)."},
-   {"t":"Displays the virtual background","task":"<p>The room is dark, the camera is cheap, and a student put a virtual background on Zoom.</p>","predict":{"q":"Qanday ko‘rinadi?","o":["Mukammal","Hands and hair ends falling out of place","Fon ko‘rinmaydi","Ovoz o‘chadi"],"a":1},"result":"The edges of the silhouette are shaking, the body is moving in a hand movement.","why":"The separation algorithm divides the person and background by brightness/contrast.","more":"First the light, then the effect. A wall of the same color or Blur makes fewer mistakes."}]
+  [{"t":"“Allow” twice","task":"<p>Meet opened in Chrome, and <b>Allow</b> was clicked when it asked for the microphone. But in Windows 11 “Let apps access your microphone” is off.</p>","predict":{"q":"Will Meet hear you?","o":["Yes, the browser permission is enough","No, Windows permission is needed too","It hears you only in Edge","Only if headphones are plugged in"],"a":1},"result":"Meet says “microphone not found or blocked”.","why":"Permission has two layers: Windows (the OS level) grants the browser, and the browser grants the site. If either is closed, there is no signal.","more":"Check <code>ms-settings:privacy-microphone</code> and the site settings in the address bar."},
+   {"t":"The mysterious “drop” in Bluetooth headphone quality","task":"<p>A student enjoys great sound quality listening to music on Bluetooth headphones. Joining a Teams call, they also choose these headphones as the microphone.</p>","predict":{"q":"What happens?","o":["Nothing changes","Sound quality drops noticeably","The headphones switch off","The video stops"],"a":1},"result":"The other participants’ voices sound muffled, “like on a phone”.","why":"When the microphone turns on, most Bluetooth headphones switch to the hands-free profile — a two-way but narrow-band channel.","more":"Solution: choose the laptop or a USB microphone and keep Bluetooth only for listening (on some devices this restores high quality), or use a wired headset."},
+   {"t":"Two devices in one room","task":"<p>Two classmates in one room have joined the same Zoom meeting from their own laptops, both with microphone and speaker on.</p>","predict":{"q":"Natija?","o":["Everything is fine","Strong echo and howling (feedback)","Only the video freezes","Zoom removes one of them"],"a":1},"result":"Howling and echo — the whole meeting is disturbed.","why":"Sound from one laptop speaker gets into the other’s microphone and loops, growing louder.","more":"Rule: one room — one audio device. The others keep only video on and mute microphone and speaker (in Zoom, “Leave computer audio”)."},
+   {"t":"The virtual background “eats” you","task":"<p>The room is dark and the camera is cheap. A student set a virtual background (a sea view) in Zoom.</p>","predict":{"q":"How will it look?","o":["Mukammal","Hand and hair edges “vanish and reappear”","The background does not appear","The sound goes off"],"a":1},"result":"The silhouette edges flicker, and the body “melts” when the hands move.","why":"The algorithm separates person from background by light and contrast. With little light, the boundary is unclear.","more":"Light first, effects second. A plain wall or “Blur” makes fewer mistakes."}]
   </script></div>
 </section>
 
@@ -941,39 +941,39 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
 
   <h3>Task 2. The order of preparing a microphone in Windows 11</h3>
   <div class="w-order" data-title="Put the steps in order" data-desc="The headset has just been plugged in. Put the steps in the correct order."><script type="application/json">
-  ["Connect the hardware to a USB port","Select a garniture from the Settings → System → Sound → Input list","Set the input volume to 7085","Testing the microphone Checking the indicator","Privacy and security → Microphone: checking the permissions of desktop apps","Select this trim in Zoom → Settings → Audio","zoom.us/test da yakuniy sinov"]
+  ["Plug the headset into a USB port","Select the headset in Settings → System → Sound → Input","Set the input volume to 70–85","Check the meter with “Test your microphone”","Privacy and security → Microphone: check permission for desktop apps","Select this headset in Zoom → Settings → Audio","final test at zoom.us/test"]
   </script></div>
 
   <h3>Task 3. Symptom → cause</h3>
   <div class="w-match" data-title="Match each problem with its most likely cause"><script type="application/json">
-  [["The application says Nothing found in the microphone list","Open the microphone in Windows privacy"],
-   ["Interlocutors complain that their voices are being heard again","You have a dynamic and open microphone echo"],
-   ["The camera light comes on, but the image is completely black","Camera shutter or cover closed"],
-   ["The voice is like a robot","Jitter and packet loss on the network"],
-   ["The sound is loud, but it's crashing.","The input height is too high (clipping)"],
-   ["Noise on Bluetooth headphones during calls","Handsfree profile: quality degraded because microphone is on"]]
+  [["The app says “none found” in the microphone list","Microphone access is off in Windows privacy settings"],
+   ["Others complain that they hear their own voice back","You use speakers and an open microphone — echo"],
+   ["The camera light is on, but the picture is completely black","The camera shutter or cover is closed"],
+   ["The voice comes through choppy, like a “robot”","Jitter and packet loss on the network"],
+   ["The sound is loud but distorted and “clipping”","Input volume is too high (clipping)"],
+   ["The sound in Bluetooth headphones is muffled during a call","Hands-free profile: quality dropped because the microphone is on"]]
   </script></div>
 
   <h3>Task 4. Keyboard shortcut trainer</h3>
   <p>Hunting for a button with the mouse during a defence wastes time. Memorise the following shortcuts (for Windows).</p>
   <div class="w-kbd" data-title="Video communication shortcuts"><script type="application/json">
-  [{"d":"Zoom: turn the microphone on or off","k":"Alt+A"},
-   {"d":"Zoom: pause/start the video","k":"Alt+V"},
+  [{"d":"Zoom: mute/unmute the microphone","k":"Alt+A"},
+   {"d":"Zoom: stop/start video","k":"Alt+V"},
    {"d":"Zoom: start/stop screen sharing","k":"Alt+S"},
-   {"d":"Zoom: raise/lower your hand","k":"Alt+Y"},
-   {"d":"Google Meet: turn on or off the microphone","k":"Ctrl+D"},
-   {"d":"Google Meet: turn the camera on or off","k":"Ctrl+E"},
-   {"d":"Teams: turn the microphone on or off","k":"Ctrl+Shift+M"},
-   {"d":"Teams: turn the camera on/off","k":"Ctrl+Shift+O"},
-   {"d":"Windows: Open the classic window Voice (writes to Win+R)","k":"mmsys.cpl"}]
+   {"d":"Zoom: raise/lower hand","k":"Alt+Y"},
+   {"d":"Google Meet: mute/unmute the microphone","k":"Ctrl+D"},
+   {"d":"Google Meet: turn the camera off/on","k":"Ctrl+E"},
+   {"d":"Teams: mute/unmute the microphone","k":"Ctrl+Shift+M"},
+   {"d":"Teams: turn the camera off/on","k":"Ctrl+Shift+O"},
+   {"d":"Windows: open the classic “Sound” window (typed into the Win+R box)","k":"mmsys.cpl"}]
   </script></div>
 
   <h3>Task 5. Situational questions</h3>
   <div class="w-quiz" data-title="Make a technical decision"><script type="application/json">
-  [{"q":"The speaker is in the auditorium, 25 students are online, and he's walking around on a whiteboard.","o":["Wireless wearable (lavalier) microphone with","Laptop built-in microphone","Veb-kamera mikrofoni","Phone microphone on the table"],"a":0,"e":"The wearable microphone is at a constant distance from the mouth and doesn't interfere with movement."},
-   {"q":"The measurement of speed: download 50 Mbit/s, upload 0.7 Mbit/s. You're being stalked by your interlocutors.","o":["Decrease the resolution of a video you are sending or temporarily delete it","Increase download speed","Increase camera brightness","Turn the screen to 4K"],"a":0,"e":"Muammo upload’da. Yuborilayotgan oqimni kichraytirish — eng tez chora; keyin kabel yoki routerga yaqinlashish."},
-   {"q":"It's dark, the window is in the back, you can't turn the table.","o":["Turn the table lamp face up on the back of the monitor","Buy a 4K camera","Turn on HD in Zoom","Fonni xiralashtirish"],"a":0,"e":"The problem is the balance of light, adding front-lighting is more efficient than replacing a camera."},
-   {"q":"In a hybrid meeting, there are eight people in the room and five online participants.","o":["Conference speakerphone with noise cancellation (center of the table)","Everyone ' s laptop microphone is empty","One Bluetooth headset","Speaker phone in speaker mode"],"a":0,"e":"There's only one audio device in each room, and the speakerphone picks up all of the sound from that room and suppresses the reflection."}]
+  [{"q":"The lecturer is in the auditorium, 25 students are online. The lecturer walks by the board while speaking. Which microphone suits best?","o":["A wireless clip-on (lavalier) microphone","Laptop built-in microphone","Webcam microphone","A phone microphone lying on the desk"],"a":0,"e":"A clip-on microphone stays at a constant distance from the mouth and does not restrict movement."},
+   {"q":"Speed test: download 50 Mbit/s, upload 0.7 Mbit/s. Others see you freezing. What is the first step?","o":["Lower the outgoing (send) video resolution or turn video off for a while","Increase the download speed","Increase the camera brightness","Switch the screen to 4K"],"a":0,"e":"The problem is upload. Shrinking the outgoing stream is the fastest fix; then use a cable or move closer to the router."},
+   {"q":"The face is dark, the window behind. The desk cannot be turned. The cheapest solution?","o":["Put a desk lamp behind the monitor, pointed at your face","Buy a 4K camera","Turn on HD in Zoom","Blur the background"],"a":0,"e":"The problem is light balance. Adding light from the front is more effective than changing the camera."},
+   {"q":"A hybrid meeting: 8 people in the room and 5 online. The audio solution for the room?","o":["A conference speakerphone with echo cancellation (in the middle of the table)","Everyone’s laptop microphone switched on","A single Bluetooth headset","The speaker’s phone on loudspeaker"],"a":0,"e":"One audio device per room. A speakerphone hears the whole room and cancels echo."}]
   </script></div>
 
   <h3>Task 6. On a real computer: tests on three platforms</h3>
@@ -993,7 +993,7 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
 <section class="sec" data-toc="Procedure and report" data-sub="Report">
   <h2>Procedure and report format</h2>
   <div class="w-order" data-title="Lab work sequence" data-desc="Put the stages of the work in the correct order."><script type="application/json">
-  ["Connect devices and check if Windows can see them","Configure the login / exit devices and privacy permissions in Windows","Adjust camera, lighting and frame","Measure network speed and select connection type","Select devices and set filters in Zoom/Meet/Teams","Set up a test meeting or call","Record the results to a configuration log and compile screenshots"]
+  ["Connect the equipment and check that Windows detects it","Set up input/output devices and privacy permissions in Windows","Set up the camera, lighting and framing","Measure network speed and choose the connection type","Select devices and configure filters in Zoom/Meet/Teams","Hold a test meeting or test call","Record the results in the setup log and collect screenshots"]
   </script></div>
   <p><b>The report</b> is a 2–3 page PDF (or Word) file. File name: <code>Lab15_Familiya_Guruh.pdf</code>. Contents:</p>
   <ul class="checklist">
@@ -1039,18 +1039,18 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
     (function(){
       var box=document.getElementById('a15-bl'); if(!box) return;
       var items=[
-        ['Conference speakerphone with noise cancellation (center of the table)',1,'Hears questions from members of the commission throughout the room.'],
-        ['USB conference camera with wide angle (multiple seating)',1,'Online participants see the whole room.'],
-        ['Projector or large display to show online participants',1,'Everyone in the room should be able to see who\'s online.'],
-        ['Wearable wireless microphone for the speaker',1,'The voice is stable even when the student walks and speaks.'],
-        ['Ethernet cable (for notebook)',1,'Reduces the risk of Wi-Fi disconnection during protection.'],
-        ['HDMI cable or adapter (notebook → display)',1,'So we could take it to a screen in the room.'],
-        ['Separate audio connection on the laptop of each commission member',0,'Multiple audio devices in a room reverb and groove.'],
-        ['Bluetooth headset to speaker',0,'Xonadagilar onlayn a’zolarni eshitmay qoladi; handsfree sifati past.'],
-        ['Laptop built-in microphone for the whole room',0,'In a 6 by 8 meter room, you can\'t hear anything from far away.'],
-        ['Additional speakers with amplifier, not configured with microphone system',0,'If the speaker isn\'t cancelled, it usually goes back to the microphone.'],
-        ['Backup: logging into this meeting on your phone (silent)',1,'If the primary laptop disconnects, you can continue immediately.'],
-        ['4K camera, but no USB port to connect it',0,'A device that cannot be disconnected is not a solution.']
+        ['A conference speakerphone with echo cancellation (in the middle of the table)',1,'It hears the committee members’ questions across the whole room.'],
+        ['A wide-angle (many people) USB conference camera',1,'Online participants see the whole room.'],
+        ['A projector or large display to show the online participants',1,'People in the room need to see the online members.'],
+        ['A wireless clip-on microphone for the speaker',1,'The sound stays steady even when the student walks while speaking.'],
+        ['Ethernet cable (for the laptop)',1,'Lowers the risk of Wi‑Fi dropping during the defence.'],
+        ['HDMI cable / adapter (laptop → display)',1,'To put the presentation on the screen in the room.'],
+        ['A separate audio connection on every committee member’s laptop',0,'Many audio devices in one room — echo and howling.'],
+        ['Bluetooth headphones for the speaker',0,'People in the room stop hearing the online members; hands-free quality is poor.'],
+        ['The laptop’s built-in microphone for the whole room',0,'In a 6×8 m room people farther away cannot be heard.'],
+        ['Extra powered speakers not tuned with the microphone system',0,'Without echo cancellation, the speaker feeds back into the microphone.'],
+        ['Backup: stay joined to the same meeting on a phone (muted)',1,'If the main laptop drops, you can continue at once.'],
+        ['A 4K camera, but no USB port to connect it',0,'A device you cannot connect is not a solution.']
       ];
       items.forEach(function(it,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" data-i="'+i+'"> <span>'+it[0]+'</span>'; box.appendChild(l); });
       document.getElementById('a15-bc').addEventListener('click',function(){
@@ -1061,8 +1061,8 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
           else if(c.checked && !it[1]){ wrong++; l.className='bad'; msg.push(':ik-yoq: '+it[0]+' — '+it[2]); }
           else if(!c.checked && it[1]){ l.className='miss'; msg.push(':ik-ogoh: Yetishmayapti: '+it[0]+' — '+it[2]); } });
         var o=document.getElementById('a15-bo');
-        if(ok===need && !wrong) o.innerHTML='<b style="color:var(--ok)">:ik-kubok: Boss yengildi! '+ok+'/'+need+'.</b> Bu to‘plam — «bitta xona, bitta audio qurilma» qoidasi va zaxira rejaga asoslangan.';
-        else o.innerHTML='<b>Natija: '+ok+'/'+need+' to‘g‘ri, '+wrong+' ta ortiqcha.</b><br>'+msg.join('<br>');
+        if(ok===need && !wrong) o.innerHTML='<b style="color:var(--ok)">:ik-kubok: Boss yengildi! '+ok+'/'+need+'.</b> This set is based on the “one room, one audio device” rule and a backup plan.';
+        else o.innerHTML='<b>Natija: '+ok+'/'+need+' correct, '+wrong+' extra.</b><br>'+msg.join('<br>');
       });
     })();
     </script>
@@ -1072,11 +1072,11 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Where do desktop apps like Zoom get microphone permissions in Windows 11?","o":["Settings → Privacy and security → Microphone","Settings → Customization → Themes","Control panel → Fonts","Taskbar → Calendar"],"a":0,"e":"At the bottom of the page, you have a Allow desktop applications to access your microphone option."},
-   {"q":"What's the best treatment for anxiety?","o":["Use headphones or a garnish","Make the microphone height 100","Videoni o‘chirish","Kamerani yaqinlashtirish"],"a":0,"e":"The earpiece extends the speaker → microphone loop."},
-   {"q":"What's the location of Zoom's test meeting?","o":["zoom.us/test","zoom.us/check","meet.zoom.com","zoom.test"],"a":0,"e":"zoom.us/test — dinamik va mikrofonni sinash uchun rasmiy test uchrashuv."},
-   {"q":"What's the biggest limitation to your video call image quality?","o":["Upload speed and stability","Download tezligi","Monitor diagonali","Number of processor cores"],"a":0,"e":"Your stream is uploaded to the Internet."},
-   {"q":"<code>mmsys.cpl</code> oynasida «Set as Default Communication Device» nima uchun kerak?","o":["Define the device used by call applications","Drayverni yangilash","Change the resolution of the screen","Bluetooth’ni yoqish"],"a":0,"e":"In Windows, the standard and default device for communication are separate roles."}]
+  [{"q":"Where in Windows 11 do you grant microphone access to desktop apps such as Zoom?","o":["Settings → Privacy and security → Microphone","Settings → Personalization → Themes","Control Panel → Fonts","Taskbar → Calendar"],"a":0,"e":"At the bottom of the page there is the option “Let desktop apps access your microphone”."},
+   {"q":"What is the most reliable cure for echo?","o":["Using headphones or a headset","Setting the microphone volume to 100","Turning the video off","Moving the camera closer"],"a":0,"e":"Headphones break the speaker → microphone loop."},
+   {"q":"What is the address of Zoom’s test meeting?","o":["zoom.us/test","zoom.us/check","meet.zoom.com","zoom.test"],"a":0,"e":"zoom.us/test is the official test meeting for checking speaker and microphone."},
+   {"q":"Which figure mainly limits the quality of your picture in a video call?","o":["Upload speed and stability","Download speed","Monitor diagonal","The number of processor cores"],"a":0,"e":"Your stream goes to the Internet through upload."},
+   {"q":"What is “Set as Default Communication Device” in the <code>mmsys.cpl</code> window for?","o":["To set the device that calling apps use","Update the driver","To change the screen resolution","To turn on Bluetooth"],"a":0,"e":"In Windows the ordinary default and the default communication device are separate roles."}]
   </script></div>
 </section>
 
@@ -1098,7 +1098,7 @@ devmgmt.msc                ← Qurilmalar dispetcheri (drayver muammosi bo‘lsa
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Selecting and organising equipment for video conferencing systems”</b> (6 hours). For the situation in your variant, choose a set of equipment, draw a layout diagram and prepare a setup record and a “pre-flight check” sheet (checklist). Exact prices are not required; justify the class of each item and why you chose it.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The home-based student: laptop, dorm room, noisy hallway.","Chairman's office: 12 people, weekly online meetings, a window behind the desk.","Small meeting room (8 people) hybrid department meeting.","Large audience (60 seats) Simultaneous online broadcast of the lecture.","Language learning center: teacher and 6 online students, accuracy is important.","Medical college: documenting the practice with a camera.","School: parent meeting in a hybrid format (classroom + 15 online parents).","IT company: short meetings every day, 5 people in the room, 3 in another city.","Mahalla citizens' assembly: online meeting with the district khokimiyat, slow internet.","Sports club: the coach is doing distance training, there's a lot of activity, it's a big hall.","Science conference section: 30 people in the room, 5 speakers online.","The notary's office: confidential video consultation with the client, data protection is important."]
+  ["A student learning remotely at home: a laptop, a dormitory room, a noisy corridor.","Head of department’s office: 1–2 people, weekly online meetings, a window behind the desk.","A small meeting room (8 people) — a hybrid department meeting.","A large auditorium (60 seats) — streaming a lecture online live.","Language learning center: a teacher and 6 online students, clear sound is important.","Medical college: showing a practical class with a document camera.","School: a hybrid parents’ meeting (classroom + 15 parents online).","IT company: short daily stand-ups, 5 staff in the room, 3 in another city.","Neighborhood citizens’ assembly: an online meeting with the district administration, weak Internet.","Sports club: a coach runs a remote training session, lots of movement, a large hall.","Scientific conference section: 30 people in the hall, 5 speakers presenting online.","Notary office: a confidential video consultation with a client, data protection matters."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1330,7 +1330,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1441,7 +1441,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

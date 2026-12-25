@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ztv", "title": "HDMI、VGA、DisplayPort 和 USB 接口的使用", "lead": "“显示器是144 Hz的，可Windows最多只给60 Hz”、“USB-C转接器没画面”、“移动SSD很慢”——原因往往出在<b>接口</b>上。今天我们按外形辨认HDMI、VGA、DisplayPort和USB接口，计算版本和<b>带宽</b>，正确选择转接器方向，并在Windows中检查连接实际以哪种模式工作。", "duration": "2 个学时（80 分钟）", "goals": ["从外观识别 VGA、DVI、HDMI、DisplayPort、USB-A/B/C 接口", "比较各版本接口的带宽和能力（音频、分辨率、刷新率、供电）", "根据分辨率、刷新率和色彩深度估算所需带宽", "根据信号源和接收端的端口选择合适的线缆或转接头（注意方向）", "在 Windows 中查看当前信号模式、显示器和 USB 设备信息", "解释 USB-C 接口与其内部协议（USB、DP Alt Mode、Thunderbolt、Power Delivery）的区别"], "plan": ["HDMI、VGA、DisplayPort 和 USB 接口的使用"], "file": "13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ztv", "title": "HDMI、VGA、DisplayPort 和 USB 接口的使用", "lead": "“显示器是144 Hz的，可Windows最多只给60 Hz”、“USB-C转接器没画面”、“移动SSD很慢”——原因往往出在<b>接口</b>上。今天我们按外形辨认HDMI、VGA、DisplayPort和USB接口，计算版本和<b>带宽</b>，正确选择转接器方向，并在Windows中检查连接实际以哪种模式工作。", "duration": "2课时（80分钟）", "goals": ["从外观识别 VGA、DVI、HDMI、DisplayPort、USB-A/B/C 接口", "比较各版本接口的带宽和能力（音频、分辨率、刷新率、供电）", "根据分辨率、刷新率和色彩深度估算所需带宽", "根据信号源和接收端的端口选择合适的线缆或转接头（注意方向）", "在 Windows 中查看当前信号模式、显示器和 USB 设备信息", "解释 USB-C 接口与其内部协议（USB、DP Alt Mode、Thunderbolt、Power Delivery）的区别"], "plan": ["HDMI、VGA、DisplayPort 和 USB 接口的使用"], "file": "13_HDMI_VGA_DisplayPort_va_USB_interfeyslari_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"VGA (D-Sub 15)","d":"它有一个模拟图像接口，一个15个连接器的3列连接器，用螺丝固定. 无声传输."},
-   {"t":"HDMI","d":"数字图像和声音. 连接器：A （标准），C （微型），D （微型）. 电缆类别：高速，高级高速，超高速."},
-   {"t":"DisplayPort (DP)","d":"计算机显示器的数字接口，也传输声音.一个角斜连接器，通常有一个锁绳. MST 多个监视器从一个端口."},
-   {"t":"O‘tkazuvchanlik (bandwidth)","d":"接口每秒传输的数据量，Gbit/s. 当容量 × 频率 × 色彩深度增加时，所需的传导能力就会增加."},
-   {"t":"USB-C","d":"Simmetrik (ikki tomonlama) ulagich. Ichidagi protokol har xil bo‘lishi mumkin: USB 2.0 dan USB4/Thunderbolt gacha, DP Alt Mode, Power Delivery."},
-   {"t":"DP Alt 模式","d":"通过 USB-C 传输 DisplayPort 的信号模式.如果端口支持它，USB-C → HDMI/DP 适配器将提供图像."},
-   {"t":"电源交付 （PD）","d":"通过USB-C的电源协议标准：用于充电笔记本电脑的高压和功率 （例如20V）."},
-   {"t":"活动转换器","d":"一个电子适配器可以改变信号类型：例如数字HDMI → 模拟VGA.方向很重要！"},
-   {"t":"活动信号模式","d":"在Windows中的\"高级显示设置\"中显示的真实宽度，频率和颜色深度."}
+   {"t":"VGA (D-Sub 15)","d":"模拟视频接口，15针三排接头，用螺丝固定。不传输声音。"},
+   {"t":"HDMI","d":"数字图像 + 声音。接口：A（标准）、C（mini）、D（micro）。线缆等级：High Speed、Premium High Speed、Ultra High Speed。"},
+   {"t":"DisplayPort (DP)","d":"计算机显示器用数字接口，也传输声音。接头一角是斜的，常带卡扣。MST——一个端口接多台显示器。"},
+   {"t":"带宽（bandwidth）","d":"接口每秒能传输的数据量，单位Gbit/s。分辨率 × 刷新率 × 色深越高，所需带宽越大。"},
+   {"t":"USB-C","d":"对称（可正反插）接口。内部协议各不相同：从USB 2.0到USB4/Thunderbolt、DP Alt Mode、Power Delivery。"},
+   {"t":"DP Alt Mode","d":"通过USB-C传输DisplayPort信号的模式。端口支持时，USB-C → HDMI/DP转接头能输出画面。"},
+   {"t":"Power Delivery（PD）","d":"通过USB-C协商供电的标准：为笔记本充电提供较高电压和功率（例如20 V）。"},
+   {"t":"有源转换器","d":"带电子电路、能改变信号类型的转接器：例如数字HDMI → 模拟VGA。方向很重要！"},
+   {"t":"活动信号模式","d":"Windows“高级显示设置”（Advanced display）中显示的实际分辨率、刷新率和色深。"}
   ]
   </script></div>
 </section>
@@ -711,10 +711,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout def"><span class="ct">所需带宽：估算公式</span><p><b>B ≈ 宽 × 高 × 刷新率 × 位/像素 × k</b>，其中位/像素 = 3 ×（每通道位数）：8 bit → 24，10 bit → 30；<b>k ≈ 1.1</b> 是帧间辅助间隔（blanking，消隐）的余量（确切值取决于时序标准）。例如 1920×1080@60、8 bit：1920·1080·60·24·1.1 ≈ 3.28 Gbit/s。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"任何一个有USB-C接口的端口都能生成图像.","a":false,"e":"仅支持通过DP Alt Mode或Thunderbolt/USB4的图像端口. 请参阅端口旁边的 DP 或闪电标志和说明书."},
-   {"s":"没有VGA的声音.","a":true,"e":"VGA faqat analog tasvir signali; ovoz uchun alohida 3,5 mm kabel kerak."},
-   {"s":"HDMI → VGA 和 VGA → HDMI 是相同的，只是取决于你在哪个端子连接.","a":false,"e":"它们是不同的转换器：一个将数字转换为模拟，另一个将模拟转换为数字."},
-   {"s":"Ko‘k rangli USB-A port odatda USB 3.x ekanini bildiradi.","a":true,"e":"许多制造商将SuperSpeed端口定为蓝色，但这不是一个严格的规则.请参阅SS标志和护照."}]
+  [{"s":"任何USB-C接口都能输出画面。","a":false,"e":"只有支持DP Alt Mode或Thunderbolt/USB4视频的端口才行。请查看端口旁的DP或闪电标志以及说明书。"},
+   {"s":"VGA不传输声音。","a":true,"e":"VGA只是模拟视频信号；声音需要单独的3.5 mm线。"},
+   {"s":"HDMI → VGA和VGA → HDMI转接器是一样的，只取决于哪头接哪里。","a":false,"e":"它们是不同的转换器：一个把数字信号转为模拟，另一个把模拟转为数字。方向是固定的。"},
+   {"s":"蓝色USB-A端口通常表示USB 3.x。","a":true,"e":"许多厂商把SuperSpeed端口做成蓝色，但这并非硬性规定——还要看“SS”标志和参数表。"}]
   </script></div>
 </section>
 
@@ -743,14 +743,14 @@ code{color:var(--accent)}
     var S='stroke="#A78BFA" stroke-width="2.5" fill="rgba(167,139,250,.12)"', D='fill="#A78BFA"';
     function dots(x0,y0,n,dx,r){ var s=''; for(var i=0;i<n;i++) s+='<circle cx="'+(x0+i*dx)+'" cy="'+y0+'" r="'+r+'" '+D+'/>'; return s; }
     var P=[
-      ['vga','<path d="M22 14 H138 L126 62 H34 Z" '+S+'/>'+dots(44,26,5,18,3.2)+dots(37,38,5,18,3.2)+dots(44,50,5,18,3.2)+'<circle cx="10" cy="38" r="5" '+S+'/><circle cx="150" cy="38" r="5" '+S+'/>','15个连接器，3列，螺丝'],
-      ['dvi','<rect x="14" y="16" width="132" height="44" rx="4" '+S+'/>'+dots(28,28,8,10,2.4)+dots(28,38,8,10,2.4)+dots(28,48,8,10,2.4)+'<rect x="118" y="35" width="18" height="5" '+D+'/>','平板 + 连接器'],
-      ['hdmi','<path d="M20 22 H140 V44 L128 56 H32 L20 44 Z" '+S+'/><rect x="36" y="32" width="88" height="8" rx="2" '+D+'/>','下两角斜面'],
-      ['dp','<path d="M24 20 H136 V58 H40 L24 44 Z" '+S+'/><rect x="42" y="32" width="80" height="8" rx="2" '+D+'/>','只有一个角的斜面'],
-      ['mdp','<path d="M52 24 H108 V54 L100 60 H60 L52 54 Z" '+S+'/><rect x="62" y="36" width="36" height="7" rx="2" '+D+'/>','小，下角斜'],
-      ['usba','<rect x="30" y="22" width="100" height="34" rx="2" '+S+'/><rect x="38" y="30" width="84" height="10" '+D+'/>','长方形，里面是舌头'],
-      ['usbb','<path d="M54 28 L64 18 H96 L106 28 V60 H54 Z" '+S+'/><rect x="66" y="32" width="28" height="18" rx="2" '+D+'/>','接近正方形，顶部斜 （打印机）'],
-      ['usbc','<rect x="40" y="26" width="80" height="26" rx="13" '+S+'/><rect x="54" y="36" width="52" height="6" rx="3" '+D+'/>','oval, simmetrik']
+      ['vga','<path d="M22 14 H138 L126 62 H34 Z" '+S+'/>'+dots(44,26,5,18,3.2)+dots(37,38,5,18,3.2)+dots(44,50,5,18,3.2)+'<circle cx="10" cy="38" r="5" '+S+'/><circle cx="150" cy="38" r="5" '+S+'/>','15针、3排、带螺丝'],
+      ['dvi','<rect x="14" y="16" width="132" height="44" rx="4" '+S+'/>'+dots(28,28,8,10,2.4)+dots(28,38,8,10,2.4)+dots(28,48,8,10,2.4)+'<rect x="118" y="35" width="18" height="5" '+D+'/>','扁平舌片 + 触点'],
+      ['hdmi','<path d="M20 22 H140 V44 L128 56 H32 L20 44 Z" '+S+'/><rect x="36" y="32" width="88" height="8" rx="2" '+D+'/>','下方两个角是斜的'],
+      ['dp','<path d="M24 20 H136 V58 H40 L24 44 Z" '+S+'/><rect x="42" y="32" width="80" height="8" rx="2" '+D+'/>','只有一个角是斜的'],
+      ['mdp','<path d="M52 24 H108 V54 L100 60 H60 L52 54 Z" '+S+'/><rect x="62" y="36" width="36" height="7" rx="2" '+D+'/>','小型，下方两角是斜的'],
+      ['usba','<rect x="30" y="22" width="100" height="34" rx="2" '+S+'/><rect x="38" y="30" width="84" height="10" '+D+'/>','长方形，内有舌片'],
+      ['usbb','<path d="M54 28 L64 18 H96 L106 28 V60 H54 Z" '+S+'/><rect x="66" y="32" width="28" height="18" rx="2" '+D+'/>','接近正方形，上方有斜角（打印机）'],
+      ['usbc','<rect x="40" y="26" width="80" height="26" rx="13" '+S+'/><rect x="54" y="36" width="52" height="6" rx="3" '+D+'/>','椭圆形、对称']
     ];
     var NM={vga:'VGA (D-Sub)',dvi:'DVI-D',hdmi:'HDMI (A)',dp:'DisplayPort',mdp:'Mini DisplayPort',usba:'USB-A',usbb:'USB-B',usbc:'USB-C'};
     var order=P.slice().sort(function(){ return Math.random()-.5; }), g=w.querySelector('.a13-g');
@@ -760,7 +760,7 @@ code{color:var(--accent)}
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       g.querySelectorAll('.a13-c').forEach(function(d){ var ok=d.querySelector('select').value===d.dataset.k; d.className='a13-c '+(ok?'ok':'no'); if(ok) got++;
         var p=P.filter(function(x){return x[0]===d.dataset.k;})[0]; d.querySelector('small').textContent=ok?NM[d.dataset.k]+': '+p[2]:'Belgi: '+p[2]; });
-      w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' ，你看到了连接器！':'');
+      w.querySelector('.a13-res').textContent=got+' / 8'+(got===8?' ——你一眼就能认出各种接口！':'');
       w.querySelector('.w-score').textContent=got+' / 8'; if(window.KG&&KG.setScore) KG.setScore('a13-ports',got,8,'Port aniqlagich'); });
   })();
   </script>
@@ -833,10 +833,10 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="在真实设备上试一试"><script type="application/json">
-  [{"t":"通过VGA实现全高清","task":"<p>通过VGA在1920×1080上连接显示器，并将微文本与HDMI连接进行比较.</p>","predict":{"q":"这有什么不同？","o":["在VGA上，文字可能稍微粗，边缘有\"数字\"","Farq yo‘q","VGA tiniqroq","在 VGA 上 ，颜色反转"],"a":0},"result":"模拟信号在数字矩阵上重新编码，如果的相位和同步不清楚，则文字看起来更柔软.","why":"VGA analog; kabel sifati va uzunligi signalga ta’sir qiladi. Monitor menyusidagi «Auto Adjust» buni qisman tuzatadi.","more":"在显示器菜单中执行自动调整 （或时钟/阶段），然后重新对比."},
-   {"t":"USB 3 fleshka USB 2.0 portda","task":"<p>Tez fleshkani avval ko‘k (USB 3.x), keyin qora (USB 2.0) portga ulab, bir xil faylni nusxalang.</p>","predict":{"q":"复制速度是如何变化的？","o":["USB 2.0 portda sezilarli sekinroq (odatda 40 MB/s atrofidan oshmaydi)","Bir xil","USB 2.0 tezroq","Fleshka ishlamaydi"],"a":0},"result":"USB 2.0 da tezlik nazariy 480 Mbit/s bilan cheklanadi, amalda odatda o‘nlab MB/s.","why":"这种连接可以在双方的最低通用电池上运行.","more":"在某些计算机上，Windows还会发出\"设备可能运行得更快\"."},
-   {"t":"旧的HDMI电缆和4K@ 60","task":"<p>将 4K@60 显示器连接到旧的 （高速） HDMI 电缆，然后再连接到高级高速或 DP 电缆，并将频率与高级显示器进行比较.</p>","predict":{"q":"一个旧的电缆会发生什么？","o":["30 Hz 降低，缩小或图像中断","始终运行 4K@ 60","声音消失了，图像是伟大的","权限增加到 8K"],"a":0},"result":"如果电缆不稳定传输，系统会选择低调或断信号.","why":"4K@60 (8 bit) ≈ 13 Gbit/s kerak; High Speed kabel 10,2 Gbit/s uchun sertifikatlangan.","more":"查看电缆盒上的证书标签."},
-   {"t":"没有信号的USB-C适配器","task":"<p>尝试将 USB-C → HDMI 适配器连接到笔记本电脑的另一个 USB-C 端口 （如果有的话）.</p>","predict":{"q":"为什么它在一个端口上工作，而不是另一个？","o":["只有某些端口支持 DP Alt Mode/Thunderbolt","适配器不是双向的","Kabel uzunligi","Windows litsenziyasi"],"a":0},"result":"有些笔记本电脑只有一条 （通常是指定） USB-C 端口可以发出图像.","why":"它的外形相同，但在端口中的功能不同.","more":"在端口旁看DP或闪电符号."}]
+  [{"t":"通过VGA输出Full HD","task":"<p>用VGA以1920×1080连接显示器，与HDMI连接比较小字效果。</p>","predict":{"q":"可能有什么区别？","o":["VGA下文字略模糊，边缘可能有“重影”","没有区别","VGA tiniqroq","VGA下颜色反转"],"a":0},"result":"模拟信号在数字面板上要重新数字化——如果相位和同步不准，文字看起来就偏软。","why":"VGA是模拟信号；线缆质量和长度会影响信号。显示器菜单中的“Auto Adjust”能部分改善。","more":"在显示器菜单中执行Auto Adjust（或Clock/Phase），再比较一次。"},
+   {"t":"USB 3 U 盘插在 USB 2.0 端口上","task":"<p>把高速U盘先插蓝色（USB 3.x）端口，再插黑色（USB 2.0）端口，复制同一个文件。</p>","predict":{"q":"复制速度会有什么变化？","o":["在USB 2.0端口上明显变慢（通常不超过约40 MB/s）","两者相同","USB 2.0 更快","U 盘无法工作"],"a":0},"result":"USB 2.0速度上限为理论值480 Mbit/s，实际通常为几十MB/s。","why":"连接按两端共同支持的最低代数工作。","more":"在某些电脑上，Windows还会提示“此设备的运行速度可以更快”。"},
+   {"t":"旧HDMI线与4K@60","task":"<p>把4K@60显示器先用旧（High Speed）HDMI线连接，再用Premium High Speed或DP线连接，比较Advanced display中的刷新率。</p>","predict":{"q":"用旧线缆可能出现什么情况？","o":["降到30 Hz、闪烁或画面中断","4K@60总是正常工作","没有声音，画面很好","分辨率提高到8K"],"a":0},"result":"如果线缆无法稳定传输所需速率，系统会选择较低模式或信号中断。","why":"4K@60（8位）需要≈ 13 Gbit/s；High Speed线缆认证速率为10.2 Gbit/s。","more":"请查看线缆包装盒上的认证标签。"},
+   {"t":"USB-C转接头显示“No Signal”","task":"<p>试着把USB-C → HDMI转接头插到笔记本的另一个USB-C端口（如果有）。</p>","predict":{"q":"为什么可能一个端口能用而另一个不行？","o":["只有部分端口支持DP Alt Mode/Thunderbolt","转接头不是双向的","线缆长度","Windows 许可证"],"a":0},"result":"有些笔记本只有一个（通常带标记的）USB-C端口能输出画面。","why":"外形相同，端口内部的功能却不同。","more":"请查找端口旁的DP或闪电标志。"}]
   </script></div>
 </section>
 
@@ -849,7 +849,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
    ["USB 3.2 Gen 1","5 Gbit/s"],
    ["USB 3.2 Gen 2","10 Gbit/s"],
    ["USB 3.2 Gen 2×2","20 Gbit/s"],
-   ["USB4 （第 1 版） / 迅雷电源 4","40 Gbit/s"],
+   ["USB4（第1版）/ Thunderbolt 4","40 Gbit/s"],
    ["USB4 v2 / Thunderbolt 5","80 Gbit/s"]]
   </script></div>
 
@@ -872,12 +872,12 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   (function(){
     var w=document.getElementById('a13-cab'); if(!w) return;
     var S=[
-      ['旧的投影机只有VGA输入，而笔记本电脑只有HDMI输出.','来源： HDMI → 接收器： VGA',['HDMIHDMI电缆','HDMI → VGA 活动转换器','VGA → HDMI 转换器','在线电缆'],[1],'需要将数字信号转换为模拟：源是HDMI，也就是HDMI → VGA.'],
-      ['4K@60 (8 bit) monitor: HDMI 2.0 va DP 1.2 kirishlari; videokartada HDMI 2.0 va DP 1.4.','Kerak ≈ 13,1 Gbit/s',['旧的高速度HDMI电缆 （10.2 Gbit/s）','DisplayPort kabel','优质高速HDMI电缆 （18Gbit/s）','VGA kabel'],[1,2],'DP 1.2 (≈17,28) va HDMI 2.0 (≈14,4) yetadi; kabel ham shu tezlikka sertifikatlangan bo‘lishi kerak.'],
-      ['Ultrabukda faqat USB-C (DP Alt Mode bor), monitor — HDMI 2.0, kerak 4K@60.','Manba: USB-C → Qabul qiluvchi: HDMI 2.0',['USB-C → HDMI 适配器，标记为4K@30','USB-C → HDMI adapter, «4K@60 / HDMI 2.0» deb yozilgan','这是一个 USB-A → HDMI 插件','HDMI → USB-C 适配器'],[1],'Adapter chipi ham HDMI 2.0 rejimini qo‘llashi kerak; 4K@30 adapter tasvir beradi, lekin 30 Hz da.'],
-      ['O‘yin konsoli va televizor: 4K@120 kerak, ikkalasida HDMI 2.1.','Kerak ≈ 26 Gbit/s',['超高速HDMI电缆','高速HDMI电缆','DP → HDMI 的被动适配器','光学音频电缆'],[0],'4K@120 uchun HDMI 2.1 tezligi va Ultra High Speed sertifikatli kabel kerak.'],
-      ['Tashqi SSD (USB 3.2 Gen 2, 10 Gbit/s). Noutbukda: qora USB-A (2.0), ko‘k USB-A (Gen 1), USB-C (Gen 2).','你要连接哪个端口？',['Qora USB-A','Ko‘k USB-A','USB-C (Gen 2)','Farqi yo‘q'],[2],'Eng yuqori umumiy avlod — Gen 2 (10 Gbit/s); boshqa portlarda tezlik 5 yoki 0,48 Gbit/s bilan cheklanadi.'],
-      ['办公室打印机 （USB-B输入） 和计算机 （USB-A端口）.','来源： USB-A → 接收器： USB-B',['USB A–B kabel','USB A–A kabel','Micro-USB kabel','HDMI kabel'],[0],'Printerlarda an’anaviy USB-B uya; standart «printer kabeli» — USB A–B.']
+      ['旧投影仪只有VGA输入，笔记本只有HDMI输出。','信号源：HDMI → 接收端：VGA',['HDMI–HDMI线','HDMI → VGA有源转换器','VGA → HDMI转换器','VGA–VGA线'],[1],'数字信号需转换为模拟信号：信号源是HDMI，所以要用HDMI → VGA。'],
+      ['4K@60（8位）显示器：HDMI 2.0和DP 1.2输入；显卡有HDMI 2.0和DP 1.4。','需要 ≈ 13.1 Gbit/s',['旧的“High Speed”HDMI线（10.2 Gbit/s）','DisplayPort 线','Premium High Speed HDMI线（18 Gbit/s）','VGA 线'],[1,2],'DP 1.2（≈17.28）和HDMI 2.0（≈14.4）都够用；线缆也必须通过该速率认证。'],
+      ['超极本只有USB-C（支持DP Alt Mode），显示器为HDMI 2.0，需要4K@60。','信号源：USB-C → 接收端：HDMI 2.0',['标注“4K@30”的USB-C → HDMI转接头','标注“4K@60 / HDMI 2.0”的USB-C → HDMI转接头','USB-A → HDMI 转接器','HDMI → USB-C 转接器'],[1],'转接器芯片也必须支持 HDMI 2.0 模式；4K@30 的转接器能出画面，但只有 30 Hz。'],
+      ['游戏主机和电视：需要 4K@120，两者都带 HDMI 2.1。','需要 ≈ 26 Gbit/s',['Ultra High Speed HDMI 线缆','High Speed HDMI 线缆','DP → HDMI 无源转接器','光纤音频线'],[0],'4K@120 需要 HDMI 2.1 的速率和通过 Ultra High Speed 认证的线缆。'],
+      ['外置 SSD（USB 3.2 Gen 2，10 Gbit/s）。笔记本上有：黑色 USB-A（2.0）、蓝色 USB-A（Gen 1）、USB-C（Gen 2）。','你要连接哪个端口？',['黑色 USB-A','蓝色 USB-A','USB-C (Gen 2)','没有区别'],[2],'两端共同支持的最高代次是 Gen 2（10 Gbit/s）；其他接口的速度被限制在 5 或 0.48 Gbit/s。'],
+      ['教研室打印机（USB-B 输入口）和电脑（USB-A 接口）。','信号源：USB-A → 接收端：USB-B',['USB A–B 线','USB A–A 线','Micro-USB 线','HDMI 线'],[0],'打印机使用传统的 USB-B 插口；标准“打印机线”就是 USB A–B 线。']
     ];
     var box=w.querySelector('.a13-ss');
     S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a13-s';
@@ -885,7 +885,7 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a13-s').forEach(function(d,i){ var v=d.querySelector('select').value, ok=v!==''&&S[i][3].indexOf(+v)>=0; d.className='a13-s '+(ok?'ok':'no'); d.querySelector('small').textContent=(ok?'✓ ':'✗ ')+S[i][4]; if(ok) got++; });
       w.querySelector('.a13-res').textContent=got+' / '+S.length; w.querySelector('.w-score').textContent=got+' / '+S.length;
-      if(window.KG&&KG.setScore) KG.setScore('a13-cab',got,S.length,'Kabel tanlash'); });
+      if(window.KG&&KG.setScore) KG.setScore('a13-cab',got,S.length,'选择线缆'); });
   })();
   </script>
 
@@ -913,16 +913,16 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
       w.querySelectorAll('.a13-x').forEach(function(d,i){ var f=d.querySelector('input,select'), ok;
         if(typeof A[i]==='number'){ var v=parseFloat(f.value.replace(',','.')); ok=!isNaN(v)&&Math.abs(v-A[i])<=0.02*A[i]; } else ok=f.value===A[i];
         var k=d.querySelector('.a13-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a13-res').textContent=got+' / 5'+(got===5?' — a’lo!':' — maslahat: a) ≈ 11,68; c) ≈ 16,42 Gbit/s ni tekshirib ko‘ring.');
-      w.querySelector('.w-score').textContent=got+' / 5'; if(window.KG&&KG.setScore) KG.setScore('a13-q',got,5,'O‘tkazuvchanlik hisobi'); });
+      w.querySelector('.a13-res').textContent=got+' / 5'+(got===5?' ——太棒了！':' ——提示：请核对 a) ≈ 11.68；c) ≈ 16.42 Gbit/s。');
+      w.querySelector('.w-score').textContent=got+' / 5'; if(window.KG&&KG.setScore) KG.setScore('a13-q',got,5,'带宽计算'); });
   })();
   </script>
 
   <div class="w-quiz" data-title="5. Windows 工具" data-desc="4 道题。"><script type="application/json">
-  [{"q":"哪里可以看到显示器的真实宽度，频率和比特深度？","o":["设置 → 系统 → 显示器 → 其他显示器","设置 → 个性化 → 主题","控制面板 → 字体","任务管理 → 启动"],"a":0,"e":"高级显示器 → 显示信息：主动信号模式，比特深度和颜色格式."},
-   {"q":"如何查看 USB 设备连接到哪个主机控制器？","o":["设备控制器 → 外观 → 根据连接的设备","dxdiag → Sound","ipconfig","Disk Cleanup"],"a":0,"e":"连接的设备以树状视图显示在控制器和枢纽下面的设备."},
-   {"q":"哪个工具可以存储视频卡和当前模式的文本报告？","o":["dxdiag （保存所有信息）","notepad","mspaint","calc"],"a":0,"e":"DirectX 诊断工具将所有数据存储到 .txt 中."},
-   {"q":"在 PowerShell 中查看当前连接的 USB 设备：","o":["Get-PnpDevice -PresentOnly -Class USB","Get-Process","Get-Date","Get-ChildItem C:\\"],"a":0,"e":"Get-PnpDevice按类排列了设备的插件和播放."}]
+  [{"q":"在哪里查看显示器的实际分辨率、刷新率和色深？","o":["设置 → 系统 → 显示 → 高级显示","设置 → 个性化 → 主题","控制面板 → 字体","任务管理器 → 启动"],"a":0,"e":"Advanced display → Display information：有效信号模式、色深、颜色格式。"},
+   {"q":"如何查看 USB 设备连接在哪个主机控制器上？","o":["设备管理器 → 查看 → 依连接排序设备","dxdiag → Sound","ipconfig","Disk Cleanup"],"a":0,"e":"Devices by connection 树状视图把设备显示在所属控制器和集线器之下。"},
+   {"q":"哪个工具可以把显卡和当前显示模式的信息保存为文本报告？","o":["dxdiag (Save All Information)","notepad","mspaint","calc"],"a":0,"e":"DirectX 诊断工具会把全部信息保存到 .txt 文件中。"},
+   {"q":"在 PowerShell 中列出当前已连接的 USB 设备：","o":["Get-PnpDevice -PresentOnly -Class USB","Get-Process","Get-Date","Get-ChildItem C:\\"],"a":0,"e":"Get-PnpDevice 按类别显示即插即用设备。"}]
   </script></div>
 
   <h3>6. 真实计算机操作</h3>
@@ -936,11 +936,11 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   </ul>
 
   <div class="w-tf" data-title="7. 线缆与转接头" data-desc="5 个说法。"><script type="application/json">
-  [{"s":"通常只需要一个简单的被动适配器 （如果有DP++端口） 来从DisplayPort输出到HDMI监视器 .","a":true,"e":"Dual-mode (DP++) port HDMI signalini o‘zi chiqara oladi; teskari yo‘nalish (HDMI → DP) uchun esa faol konverter kerak."},
-   {"s":"图像的颜色越亮，HDMI线缆的价格就越高.","a":false,"e":"数字信号要么已经到达，要么是错误的. 重要的是所需速度证书 （高速，高级，超级）."},
-   {"s":"对于超长距离的HDMI，可以使用主动或光缆，或者HDBaseT扩展器.","a":true,"e":"Passiv mis kabelda signal masofa bilan susayadi; uzun liniyalarda kuchaytirish yoki boshqa uzatish usuli kerak."},
-   {"s":"所有的USB-C电缆都是一样的：支持100瓦和40Gbps.","a":false,"e":"USB-C kabellar USB 2.0 tezlikli oddiy zaryad kabelidan tortib, 40/80 Gbit/s va 240 W gacha bo‘lgan turlarga bo‘linadi — yorliqqa qarang."},
-   {"s":"需要一个单独的音频电缆来传输VGA线路上的声音.","a":true,"e":"VGA 仅提供图像."}]
+  [{"s":"从 DisplayPort 输出接 HDMI 显示器，通常一个简单的无源转接器就够了（前提是接口支持 DP++）。","a":true,"e":"双模（DP++）接口可以自行输出 HDMI 信号；而反向（HDMI → DP）则需要有源转换器。"},
+   {"s":"HDMI 线越贵，画面色彩就越鲜艳。","a":false,"e":"数字信号要么完好到达，要么带着错误到达。关键是线缆通过了所需速率的认证（High Speed、Premium、Ultra）。"},
+   {"s":"超长距离传输 HDMI 时，使用有源线缆、光纤线缆或 HDBaseT 延长器。","a":true,"e":"在无源铜缆中，信号随距离衰减；长线路需要放大或改用其他传输方式。"},
+   {"s":"所有 USB-C 线缆都一样：都支持 100 W 充电和 40 Gbit/s。","a":false,"e":"USB-C 线缆从只有 USB 2.0 速度的普通充电线，到支持 40/80 Gbit/s 和 240 W 的型号都有——请看标签。"},
+   {"s":"用 VGA 连接时，传声音需要另接音频线。","a":true,"e":"VGA 只传图像。"}]
   </script></div>
 </section>
 
@@ -973,12 +973,12 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     <script>
     (function(){
       var w=document.getElementById('a13-boss'); if(!w) return;
-      var I=[['12m 活跃的 （光学） HDMI 电缆 从办公室到投影机',1],['USB-C → HDMI 适配器 （DP Alt 模式）',1],['VGA → HDMI 活动转换器 （支持 USB，有音频输入）',1],['HDMI → VGA 转换器',0],['12米简单的被动便宜的HDMI电缆',0],['显示端口 → HDMI 适配器',0],['USB-A uzaytirgich 5 m',0],['Ikkinchi proyektor',0]];
+      var I=[['12 m 有源（光纤）HDMI 线缆——从讲台到投影仪',1],['USB-C → HDMI 转接器（DP Alt Mode）',1],['VGA → HDMI 有源转换器（USB 供电，带音频输入）',1],['HDMI → VGA 转换器',0],['12 m 普通廉价无源 HDMI 线缆',0],['DisplayPort → HDMI 转接器',0],['USB-A 延长线 5 m',0],['第二台投影仪',0]];
       var box=w.querySelector('.a13-bx'); I.forEach(function(x,i){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" data-i="'+i+'"> <span>'+x[0]+'</span>'; box.appendChild(l); });
       w.querySelector('.a13-chk').addEventListener('click',function(){ var got=0;
         box.querySelectorAll('label').forEach(function(l,i){ var c=l.querySelector('input').checked, ok=c===!!I[i][1]; l.className=ok?'ok':'no'; if(ok) got++; });
-        w.querySelector('.a13-res').textContent=got===I.length?'8 / 8 完美套装！每台笔记本电脑都通过一个单一的线路连接到投影机.':got+' / 8. Har bir noutbuk uchun yo‘lni chizing: noutbuk porti → (adapter) → uzun kabel → proyektor HDMI.';
-        if(window.KG&&KG.setScore) KG.setScore('a13-boss',got,I.length,'主机： 连接框'); });
+        w.querySelector('.a13-res').textContent=got===I.length?'8 / 8——完美组合！每台笔记本都能通过一根线缆连到投影仪。':got+' / 8。为每台笔记本画出连接路径：笔记本接口 →（转接器）→ 长线缆 → 投影仪 HDMI。';
+        if(window.KG&&KG.setScore) KG.setScore('a13-boss',got,I.length,'Boss 关：接线盒'); });
     })();
     </script>
   </div>
@@ -992,11 +992,11 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
     <div><span class="e">:ik-bino:</span><b>教室</b>老式VGA投影仪仍然很多——包里备一个HDMI → VGA转换器，就能救下一场演示。</div>
   </div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"哪个界面没有声音？","o":["VGA","HDMI","DisplayPort","USB-C （DP Alt 模式）"],"a":0,"e":"VGA 仅提供模拟图像."},
-   {"q":"最低的HDMI版本是4K@60 （8位） 的？","o":["HDMI 2.0","HDMI 1.4","HDMI 1.3","Har qanday"],"a":0,"e":"Taxminan 13 Gbit/s kerak; HDMI 2.0 ≈ 14,4 Gbit/s."},
-   {"q":"USB 3.2 Gen 2 nominal tezligi?","o":["10 Gbit/s","5 Gbit/s","480 Mbit/s","40 Gbit/s"],"a":0,"e":"基因15，基因210，基因2×2 20 Gbit/s."},
-   {"q":"笔记本电脑是HDMI的，投影机只是VGA.","o":["HDMI → VGA 活动转换器","VGA → HDMI 转换器","HDMIHDMI电缆","USB-A kabel"],"a":0,"e":"源是数字 （HDMI），接收器是模拟的 （VGA）."},
-   {"q":"关于USB-C连接器的想法是正确的吗？","o":["Bu ulagich shakli; ichidagi protokol va quvvat imkoniyatlari har xil bo‘lishi mumkin","始终是40 Gbit/s","仅供充电使用","仅在 Apple 的设备上"],"a":0,"e":"在标记和护照中查明端口的可用性."}]
+  [{"q":"哪种接口不传输音频？","o":["VGA","HDMI","DisplayPort","USB-C（DP Alt Mode）"],"a":0,"e":"VGA 只传输模拟图像。"},
+   {"q":"满足 4K@60（8 位）的最低 HDMI 版本是？","o":["HDMI 2.0","HDMI 1.4","HDMI 1.3","任意版本"],"a":0,"e":"大约需要 13 Gbit/s；HDMI 2.0 ≈ 14.4 Gbit/s。"},
+   {"q":"USB 3.2 Gen 2 的标称速率是多少？","o":["10 Gbit/s","5 Gbit/s","480 Mbit/s","40 Gbit/s"],"a":0,"e":"Gen 1 为 5，Gen 2 为 10，Gen 2×2 为 20 Gbit/s。"},
+   {"q":"笔记本是 HDMI，投影仪只有 VGA。需要什么？","o":["HDMI → VGA有源转换器","VGA → HDMI转换器","HDMI–HDMI线","USB-A 线"],"a":0,"e":"信号源是数字的（HDMI），接收端是模拟的（VGA）。"},
+   {"q":"关于 USB-C 接口，哪种说法正确？","o":["它只是接口形状；背后的协议和供电能力可能各不相同","速度永远是 40 Gbit/s","只能用来充电","只出现在 Apple 设备上"],"a":0,"e":"接口支持什么功能，要看标识和产品说明书。"}]
   </script></div>
 </section>
 
@@ -1018,18 +1018,18 @@ PS C:\&gt; Get-PnpDevice -PresentOnly -Class USB | Select-Object Status, Friendl
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习课题：<b>“HDMI、DisplayPort、USB、USB-C 和 Thunderbolt 接口的比较研究”</b>（6 学时）。针对你题号中的情境，依据各接口的官方规范（带宽、最高模式、音频、供电、线缆类别、最大长度建议）制作对比表，计算所需带宽并绘制连接示意图。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["游戏机：2560×1440@165赫兹显示器和现代视频卡.",
-   "视频编辑：两个4K@60 10位显示器一个笔记本电脑.",
-   "办公室：只有一个带有USB-C接口的笔记本电脑，两个通过端口连接的显示器，一条LAN和充电.",
-   "大学礼堂：连接到15米的投影机.",
-   "家庭影院： 4K@120电视，游戏机和音响 （eARC）.",
-   "工程实验室：旧的VGA显示器和新的计算机.",
-   "移动记者：从智能手机/平板电脑到投影仪和显示器.",
-   "数据备份：对外部SSD和HDD进行USB代相比较",
-   "设计工作室：Thunderbolt外置磁盘和一个5K显示器.",
-   "数字标牌：用于长距离的图像传输.",
-   "计算机俱乐部：标准化电缆和适配器，提供20个座位.",
-   "视频会议室：将摄像头，显示屏和笔记本电脑连接到一个USB-C线缆."]
+  ["游戏玩家：2560×1440@165 Hz 显示器和现代显卡。",
+   "视频剪辑师：一台笔记本接两台 4K@60 10 位显示器。",
+   "办公室：只有 USB-C 接口的笔记本，通过扩展坞连 2 台显示器、网线并充电。",
+   "大学教室：连接距讲台 15 m 的投影仪。",
+   "家庭影院：4K@120 电视、游戏主机和回音壁音箱（eARC）。",
+   "工程实验室：旧的 VGA 显示器和新电脑。",
+   "移动记者：从手机或平板输出到投影仪和显示器。",
+   "数据备份：比较外置 SSD 和 HDD 适用的 USB 代次。",
+   "设计工作室：Thunderbolt 外置磁盘阵列和 5K 显示器。",
+   "数字广告屏（digital signage）：远距离传输图像。",
+   "电脑俱乐部：为 20 个机位统一线缆和转接器标准。",
+   "视频会议室：用一根 USB-C 线缆连接摄像头、显示器和笔记本。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1226,7 +1226,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1240,7 +1240,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1261,7 +1261,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1372,7 +1372,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

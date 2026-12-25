@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Режим представления (Presenter View)","d":"Экран для докладчика: текущий и следующий слайд, заметки, таймер, карандаш и указатели. Аудитория видит только слайд."},
-   {"t":"Показать слайд","d":"На полноэкранном экране. F5 от начала, Shift+F5 с текущего слайда."},
-   {"t":"Время репетиций (Rehearse Timings)","d":"PowerPoint har bir slaydda qancha turganingizni yozib oladi; keyin avtomatik o‘tish uchun ishlatish mumkin."},
-   {"t":"Презентатор (пульт, кликер)","d":"Беспроводная панель: передает клавиатурные кнопки (обычно PgUp/PgDn) на компьютер через USB-приемник."},
-   {"t":"Вставить шрифты","d":"Сохранить шрифт в файле , чтобы не переключать его на другой компьютер."},
-   {"t":"Сжатие медиа","d":"Уменьшение размеров загруженного видео и аудио делает файл легким и переносным."},
-   {"t":"Qora ekran (B)","d":"Во время слайд-шоу B (или точка) временно затуманивает экран, чтобы внимание аудитории вернулось к вам."},
-   {"t":"Резервная копия (backup)","d":"Копия PDF, флешка и файл в облаке, адаптер резервного копирования план B."}
+   {"t":"Режим докладчика (Presenter View)","d":"Экран докладчика: текущий и следующий слайды, заметки, таймер, перо и указка. А аудитория видит только слайд."},
+   {"t":"Слайд-шоу (Slide Show)","d":"Режим показа во весь экран. F5 — с начала, Shift+F5 — с текущего слайда."},
+   {"t":"Настройка времени (Rehearse Timings)","d":"PowerPoint записывает, сколько вы задержались на каждом слайде; затем это можно использовать для автоматической смены."},
+   {"t":"Презентер (пульт, clicker)","d":"Беспроводной пульт: через USB-приёмник отправляет на компьютер клавиши клавиатуры (обычно PgUp/PgDn)."},
+   {"t":"Внедрение шрифтов (Embed fonts)","d":"Сохранение шрифтов внутри файла, чтобы на другом компьютере шрифт не подменился."},
+   {"t":"Сжатие мультимедиа (Compress Media)","d":"Уменьшение объёма встроенных видео и аудио — файл становится лёгким и переносимым."},
+   {"t":"Чёрный экран (B)","d":"B (или точка) во время слайд-шоу временно затемняет экран. Внимание аудитории возвращается к вам."},
+   {"t":"Резервная копия (backup)","d":"Копия в PDF, флешка и файл в облаке, запасной переходник — план Б."}
   ]
   </script></div>
 </section>
@@ -723,10 +723,10 @@ code{color:var(--accent)}
     <tr><td>Завершить показ слайдов</td><td><kbd>Esc</kbd></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Режим презентации требует режима дублирования в Win+P.","a":false,"e":"Нужно расширить: два экрана должны показывать разные изображения."},
-   {"s":"Многие беспроводные пульты отправляют на компьютер простые клавиатурные команды.","a":true,"e":"Обычно это PgUp/PgDn, но есть и B, F5/Esc. Поэтому они работают без драйверов."},
-   {"s":"Вставка шрифтов в файл предотвращает обмен шрифтами на другом компьютере.","a":true,"e":"Файл → Параметры → Сохранение → Вставить шрифты в файл (Embed fonts in the file)."},
-   {"s":"Нажмите B, чтобы закончить презентацию.","a":false,"e":"B ekranni vaqtincha qoraytiradi; yana B yoki istalgan tugma bilan slaydga qaytiladi. Tugatish — Esc."}]
+  [{"s":"Для режима докладчика в Win+P нужен режим повторения.","a":false,"e":"Нужно расширение: два экрана должны показывать разное."},
+   {"s":"Многие беспроводные пульты посылают компьютеру обычные клавиши клавиатуры.","a":true,"e":"Обычно PgUp/PgDn, некоторые ещё B, F5/Esc. Поэтому они работают без драйверов."},
+   {"s":"Внедрение шрифтов в файл не даёт им подмениться на другом компьютере.","a":true,"e":"Файл → Параметры → Сохранение → «Внедрить шрифты в файл» (Embed fonts in the file)."},
+   {"s":"Клавиша B полностью завершает презентацию.","a":false,"e":"B временно затемняет экран; повторное B или любая клавиша возвращает к слайду. Завершение — Esc."}]
   </script></div>
 </section>
 
@@ -794,43 +794,43 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-pv'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var SL=[['Современные технические средства','12-laboratoriya ishi'],['Reja','подключение · файл · время'],['Presenter View','два экрана, две задачи'],['Klaviatura','F5, B, raqam+Enter'],['Видео и аудио','HDMI аудио, сжатие'],['Shriftlar','faylga joylash'],['Резерв','PDF, флеш-карта, облако'],['Repetitsiya','vaqtni boshqarish'],['Savollar','rahmat!']];
-    var NT=['Поприветствуйте, объясните тему в одном предложении.','3 части: экраны, файлы, время.','Win+P → Расширять.','Число + Enter самая быстрая навигация.','Звук передается через HDMI на проектор.','Embed fonts безопасно на другом компьютере.','PDF — reja B.','Время для каждого слайда.','Затем нажмите "Б" и затемните экран.'];
+    var SL=[['Современные технические средства','Лабораторная работа 12'],['План','подключение · файл · время'],['Presenter View','два экрана, две задачи'],['Клавиатура','F5, B, raqam+Enter'],['Видео и звук','Звук по HDMI, сжатие'],['Шрифты','размещение в файле'],['Резерв','PDF, флешка, облако'],['Repetitsiya','управление временем'],['Вопросы','спасибо!']];
+    var NT=['Поздоровайтесь и назовите тему одним предложением.','3 части: экраны, файл, время.','Win+P → Расширить. Заметки только у меня.','Номер + Enter — самая быстрая навигация.','Звук пусть идёт на проектор по HDMI.','Embed fonts — безопасно на другом компьютере.','PDF — план B.','План времени на каждый слайд.','На время вопросов затемните экран клавишей B.'];
     var M=[['Начните презентацию с начала (F5)',function(e,s){ return e==='start1'; }],
-      ['Перейдите на слайд 3 (→, N, Space или PgDn)',function(e,s){ return s.show&&s.i===2; }],
+      ['Перейдите вперёд до 3-го слайда (→, N, Space или PgDn)',function(e,s){ return s.show&&s.i===2; }],
       ['Задан вопрос: затемните экран (B)',function(e,s){ return e==='black'; }],
-      ['Вернитесь на слайд после ответа (опять B)',function(e,s){ return e==='unblack'; }],
-      ['Перейти прямо на слайд 7 (7 + Enter)',function(e,s){ return e==='goto'&&s.i===6; }],
-      ['Завершить презентацию (Esc)',function(e,s){ return e==='end'; }],
-      ['Перезагрузить с этого же слайда (Shift+F5)',function(e,s){ return e==='startcur'&&s.i===6; }]];
+      ['После ответа вернитесь к слайду (ещё раз B)',function(e,s){ return e==='unblack'; }],
+      ['Перейдите сразу к 7-му слайду (7 + Enter)',function(e,s){ return e==='goto'&&s.i===6; }],
+      ['Завершите презентацию (Esc)',function(e,s){ return e==='end'; }],
+      ['Начните заново с этого слайда (Shift+F5)',function(e,s){ return e==='startcur'&&s.i===6; }]];
     var S, t0=0, tmr=null, active=false, buf='';
     function reset(){ S={show:false,i:0,scr:'',m:0}; buf=''; t0=0; clearInterval(tmr); tmr=null; q('.a12-res').textContent=''; draw(); }
-    function sl(el,i,big){ if(i>=SL.length){ el.innerHTML='Taqdimot oxiri'; return; } el.innerHTML=SL[i][0]+'<small>'+(i+1)+' / '+SL.length+' · '+SL[i][1]+'</small>'; }
+    function sl(el,i,big){ if(i>=SL.length){ el.innerHTML='Конец презентации'; return; } el.innerHTML=SL[i][0]+'<small>'+(i+1)+' / '+SL.length+' · '+SL[i][1]+'</small>'; }
     function draw(){ var cur=q('.a12-cur'), nx=q('.a12-nx'), au=q('.a12-aud');
-      if(S.show){ sl(cur,S.i); sl(nx,S.i+1); q('.a12-nt').textContent='Eslatma: '+NT[S.i]; q('.a12-cnt').textContent='Slayd '+(S.i+1)+' / '+SL.length+(buf?'  → '+buf:'');
-        au.className='a12-sl a12-aud'+(S.scr==='b'?' blk':(S.scr==='w'?' wht':'')); if(S.scr) au.innerHTML=S.scr==='b'?'(qora ekran)':'(oq ekran)'; else sl(au,S.i); }
-      else { cur.innerHTML='PowerPoint (показать)<small>режим редактирования; '+(S.i+1)+'-slayd tanlangan</small>'; nx.innerHTML='—'; q('.a12-nt').textContent='F5 от начала, Shift+F5 с текущего слайда.'; q('.a12-cnt').textContent='Tahrirlash rejimi'; au.className='a12-sl a12-aud edit'; au.innerHTML='Рабочий стол (увеличенный)'; }
+      if(S.show){ sl(cur,S.i); sl(nx,S.i+1); q('.a12-nt').textContent='Примечание: '+NT[S.i]; q('.a12-cnt').textContent='Слайд '+(S.i+1)+' / '+SL.length+(buf?'  → '+buf:'');
+        au.className='a12-sl a12-aud'+(S.scr==='b'?' blk':(S.scr==='w'?' wht':'')); if(S.scr) au.innerHTML=S.scr==='b'?'(чёрный экран)':'(белый экран)'; else sl(au,S.i); }
+      else { cur.innerHTML='PowerPoint<small>режим редактирования · '+(S.i+1)+'-й слайд выбран</small>'; nx.innerHTML='—'; q('.a12-nt').textContent='F5 — с начала, Shift+F5 — с текущего слайда.'; q('.a12-cnt').textContent='Режим редактирования'; au.className='a12-sl a12-aud edit'; au.innerHTML='Рабочий стол (расширенный)'; }
       q('.a12-ms').innerHTML=M.map(function(m,k){ return '<div class="'+(k<S.m?'ok':(k===S.m?'cur':''))+'">'+(k<S.m?'✓ ':(k===S.m?'▸ ':'○ '))+(k+1)+'. '+m[0]+'</div>'; }).join('');
       w.querySelector('.w-score').textContent=S.m+' / '+M.length; }
     function tick(){ var s=Math.floor((Date.now()-t0)/1000); q('.a12-tm').textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2); }
-    function ev(e,lab){ q('.a12-log').textContent='Oxirgi amal: '+lab; if(S.m<M.length&&M[S.m][1](e,S)){ S.m++; if(S.m===M.length){ q('.a12-res').textContent='7 / 7 Вы управляли слайд-шоу без мыши!'; if(window.KG&&KG.setScore) KG.setScore('a12-pv',7,7,'Задания Presenter View'); } } draw(); }
+    function ev(e,lab){ q('.a12-log').textContent='Последнее действие: '+lab; if(S.m<M.length&&M[S.m][1](e,S)){ S.m++; if(S.m===M.length){ q('.a12-res').textContent='7 / 7 — вы управляли слайд-шоу без мыши! Теперь повторите в PowerPoint.'; if(window.KG&&KG.setScore) KG.setScore('a12-pv',7,7,'Миссии Presenter View'); } } draw(); }
     function key(k,shift){
-      if(k==='F5'&&!shift){ S.show=true; S.i=0; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('start1','F5 — boshidan'); }
-      if((k==='F5'&&shift)||k==='ShiftF5'){ S.show=true; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('startcur','Shift+F5 текущий слайд'); }
-      if(!S.show) return ev('none','(slayd-shou boshlanmagan)');
+      if(k==='F5'&&!shift){ S.show=true; S.i=0; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('start1','F5 — с начала'); }
+      if((k==='F5'&&shift)||k==='ShiftF5'){ S.show=true; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('startcur','Shift+F5 — с текущего слайда'); }
+      if(!S.show) return ev('none','(показ слайдов не начат)');
       if(/^[0-9]$/.test(k)){ buf+=k; return draw(); }
-      if(k==='Enter'&&buf){ var n=parseInt(buf,10); buf=''; if(n>=1&&n<=SL.length){ S.i=n-1; S.scr=''; return ev('goto',n+' + Enter'); } return ev('none','такой слайд отсутствует'); }
-      if(S.scr&&(k==='b'||k==='B'||k==='.')&&S.scr==='b'){ S.scr=''; return ev('unblack','B — slaydga qaytish'); }
-      if(S.scr&&(k==='w'||k==='W'||k===',')&&S.scr==='w'){ S.scr=''; return ev('unwhite','W — slaydga qaytish'); }
-      if(k==='b'||k==='B'||k==='.'){ S.scr='b'; return ev('black','B — qora ekran'); }
-      if(k==='w'||k==='W'||k===','){ S.scr='w'; return ev('white','W — oq ekran'); }
-      if(['ArrowRight','n','N',' ','PageDown','Enter','ArrowDown'].indexOf(k)>=0){ if(S.scr){ S.scr=''; return ev('unblack','qaytish'); } if(S.i<SL.length-1) S.i++; return ev('next','keyingi slayd'); }
-      if(['ArrowLeft','p','P','PageUp','Backspace','ArrowUp'].indexOf(k)>=0){ if(S.i>0) S.i--; S.scr=''; return ev('prev','oldingi slayd'); }
-      if(k==='Escape'){ S.show=false; S.scr=''; clearInterval(tmr); return ev('end','Esc — tugatish'); }
+      if(k==='Enter'&&buf){ var n=parseInt(buf,10); buf=''; if(n>=1&&n<=SL.length){ S.i=n-1; S.scr=''; return ev('goto',n+' + Enter'); } return ev('none','такого слайда нет'); }
+      if(S.scr&&(k==='b'||k==='B'||k==='.')&&S.scr==='b'){ S.scr=''; return ev('unblack','B — вернуться к слайду'); }
+      if(S.scr&&(k==='w'||k==='W'||k===',')&&S.scr==='w'){ S.scr=''; return ev('unwhite','W — вернуться к слайду'); }
+      if(k==='b'||k==='B'||k==='.'){ S.scr='b'; return ev('black','B — чёрный экран'); }
+      if(k==='w'||k==='W'||k===','){ S.scr='w'; return ev('white','W — белый экран'); }
+      if(['ArrowRight','n','N',' ','PageDown','Enter','ArrowDown'].indexOf(k)>=0){ if(S.scr){ S.scr=''; return ev('unblack','qaytish'); } if(S.i<SL.length-1) S.i++; return ev('next','следующий слайд'); }
+      if(['ArrowLeft','p','P','PageUp','Backspace','ArrowUp'].indexOf(k)>=0){ if(S.i>0) S.i--; S.scr=''; return ev('prev','предыдущий слайд'); }
+      if(k==='Escape'){ S.show=false; S.scr=''; clearInterval(tmr); return ev('end','Esc — завершить'); }
     }
     w.addEventListener('keydown',function(e){ if(e.target.tagName==='INPUT') return; var k=e.key; var known=/^(F5|ArrowRight|ArrowLeft|ArrowUp|ArrowDown|PageUp|PageDown|Enter|Escape|Backspace| |[0-9]|[bBwWnNpP.,])$/.test(k); if(!known) return; e.preventDefault(); key(k,e.shiftKey); });
-    w.addEventListener('focusin',function(){ if(!active){ active=true; q('.a12-log').textContent='Клавиатура активна: нажмите кнопки.'; } });
-    w.addEventListener('focusout',function(e){ if(!w.contains(e.relatedTarget)){ active=false; q('.a12-log').textContent='Клавиатура неактивна Нажмите на тренажер.'; } });
+    w.addEventListener('focusin',function(){ if(!active){ active=true; q('.a12-log').textContent='Клавиатура активна: нажимайте клавиши.'; } });
+    w.addEventListener('focusout',function(e){ if(!w.contains(e.relatedTarget)){ active=false; q('.a12-log').textContent='Клавиатура не активна — щёлкните по симулятору.'; } });
     q('.a12-act').addEventListener('click',function(){ w.focus(); });
     w.querySelectorAll('.a12-btns [data-k]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.k; if(k==='Go'){ var v=q('.a12-go').value.replace(/\D/g,''); q('.a12-go').value=''; buf=v; key('Enter',false); } else key(k,false); }); });
     q('.a12-rs').addEventListener('click',reset);
@@ -872,21 +872,21 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-rh'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var P=[[8,'Kirish','Представьте себя и расскажите, о чем идет речь.'],[15,'Muammo','Почему презентации не работают из-за технических проблем?'],[12,'Ekranlar','Расширение и Presenter View.'],[15,'Fayl','Резерв видео, шрифтов и PDF.'],[15,'Vaqt','Репетиция и таймер.'],[10,'Итоги','Три правила и спасибо.']];
+    var P=[[8,'Введение','Представьтесь и назовите тему.'],[15,'Muammo','Почему презентации срываются по техническим причинам?'],[12,'Ekranlar','Расширение и Presenter View.'],[15,'Fayl','Запас: видео, шрифты и PDF.'],[15,'Время','Репетиция и таймер.'],[10,'Итоги','Три правила и благодарность.']];
     var mode='n', i=-1, t0=0, ts=[], iv=null;
     function fmt(s){ return s.toFixed(1); }
-    function show(){ if(i<0||i>=P.length) return; q('.a12-tt').textContent=(i+1)+'. '+P[i][1]+' — reja: '+P[i][0]+' s'; q('.a12-ds').textContent=P[i][2]; }
+    function show(){ if(i<0||i>=P.length) return; q('.a12-tt').textContent=(i+1)+'. '+P[i][1]+' — план: '+P[i][0]+' s'; q('.a12-ds').textContent=P[i][2]; }
     function tick(){ var s=(Date.now()-t0)/1000; q('.a12-big').textContent=fmt(s); var pl=P[Math.min(i,P.length-1)][0]; q('.a12-bar i').style.width=Math.min(100,s/pl*100)+'%'; q('.a12-big').style.color=s>pl+(mode==='b'?1.5:3)?'var(--bad)':'var(--accent)'; }
-    function reset(){ clearInterval(iv); i=-1; ts=[]; q('.a12-go').disabled=false; q('.a12-nx').disabled=true; q('.a12-tt').textContent='Tayyormisiz?'; q('.a12-ds').textContent='Нажмите кнопку «Начать».'; q('.a12-big').textContent='00.0'; q('.a12-big').style.color=''; q('.a12-bar i').style.width='0'; q('.a12-out').innerHTML=''; }
+    function reset(){ clearInterval(iv); i=-1; ts=[]; q('.a12-go').disabled=false; q('.a12-nx').disabled=true; q('.a12-tt').textContent='Вы готовы?'; q('.a12-ds').textContent='Нажмите кнопку «Начать».'; q('.a12-big').textContent='00.0'; q('.a12-big').style.color=''; q('.a12-bar i').style.width='0'; q('.a12-out').innerHTML=''; }
     function finish(){ clearInterval(iv); q('.a12-nx').disabled=true; var tol=mode==='b'?1.5:3, got=0, tot=0, plan=0;
-      var h='<div class="table-wrap"><table><thead><tr><th>Слайд</th><th>План, п.</th><th>Действительное, с</th><th>Разница</th><th></th></tr></thead><tbody>';
+      var h='<div class="table-wrap"><table><thead><tr><th>Слайд</th><th>План, с</th><th>Факт, с</th><th>Разница</th><th></th></tr></thead><tbody>';
       P.forEach(function(p,k){ var d=ts[k]-p[0], ok=Math.abs(d)<=tol; if(ok) got++; tot+=ts[k]; plan+=p[0]; h+='<tr><td>'+(k+1)+'. '+p[1]+'</td><td>'+p[0]+'</td><td>'+fmt(ts[k])+'</td><td>'+(d>0?'+':'')+fmt(d)+'</td><td class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</td></tr>'; });
       var tOk=mode==='b'?Math.abs(tot-plan)<=plan*0.03:Math.abs(tot-plan)<=plan*0.10; if(tOk) got++;
       h+='<tr><td><b>Jami</b></td><td><b>'+plan+'</b></td><td><b>'+fmt(tot)+'</b></td><td>'+(tot-plan>0?'+':'')+fmt(tot-plan)+'</td><td class="'+(tOk?'ok':'no')+'">'+(tOk?'✓':'✗')+'</td></tr></tbody></table></div>';
-      h+='<p style="font-weight:600">Natija: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' Босс побеждён! Время кажется часами.':' Отлично! Попробуйте режим Босса.'):' На красных слайдах скорректируйте скорость/медленность и попробуйте снова.')+'</p>';
-      q('.a12-out').innerHTML=h; q('.a12-tt').textContent='Tugadi'; q('.a12-ds').textContent='Проанализируйте таблицу.';
+      h+='<p style="font-weight:600">Natija: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' — босс побеждён! Вы чувствуете время как часы.':' — отлично! Попробуйте режим «Босс».'):' — на красных слайдах подгоните темп под план и попробуйте снова.')+'</p>';
+      q('.a12-out').innerHTML=h; q('.a12-tt').textContent='Окончено'; q('.a12-ds').textContent='Проанализируйте таблицу.';
       w.querySelector('.w-score').textContent=got+' / '+(P.length+1);
-      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Boss: repetitsiya':'Repetitsiya taymeri'); }
+      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Boss: repetitsiya':'Таймер репетиции'); }
     q('.a12-go').addEventListener('click',function(){ reset(); i=0; t0=Date.now(); this.disabled=true; q('.a12-nx').disabled=false; show(); iv=setInterval(tick,100); });
     q('.a12-nx').addEventListener('click',function(){ ts.push((Date.now()-t0)/1000); i++; if(i>=P.length) return finish(); t0=Date.now(); show(); });
     q('.a12-st').addEventListener('click',reset);
@@ -904,10 +904,10 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Попробуйте на настоящей технике"><script type="application/json">
-  [{"t":"Презентация в одном экране","task":"<p>Откройте PowerPoint на ноутбуке без прожектора. <kbd>Alt</kbd>+<kbd>F5</kbd> Нажмите на кнопку</p>","predict":{"q":"Nima ochiladi?","o":["Режим презентации для тренировки","Hech narsa","Простое слайд-шоу","PowerPoint yopiladi"],"a":0},"result":"На одном экране открывается режим презентации.","why":"Alt+F5 запускает режим презентации независимо от количества экранов Удобный для домашней репетиции.","more":"Попробуйте размеры шрифта таймера и напоминаний."},
-   {"t":"Shriftsiz kompyuter","task":"<p>Создайте слайд на вашем компьютере, используя нестандартный шрифт, сохраните его без вставки и откройте на другом компьютере.</p>","predict":{"q":"Nima bo‘ladi?","o":["Заменять шрифт, может нарушить расположение текста","Ничего не изменится","Fayl ochilmaydi","Преобразовать текст в изображение"],"a":0},"result":"PowerPoint mavjud shrift bilan almashtiradi; satrlar uzunligi o‘zgarib, matn bloklardan chiqib ketishi mumkin.","why":"Файл шрифта должен быть установлен на компьютере или вложен в презентацию.","more":"Сохранить вставленный шрифт и попробовать снова."},
-   {"t":"В качестве ссылки видео","task":"<p>Загрузите видео из Интернета как онлайн-видео и отключите компьютер.</p>","predict":{"q":"Можно ли воспроизводить видео в слайд-шоу?","o":["Нет Необходимо подключение","Да, всегда","Faqat ovozi","Двигается только первый кадр"],"a":0},"result":"Видео не загружается или вы получаете ошибку.","why":"Онлайн-видео не помещается в файл он загружается каждый раз, когда вы его скачиваете.","more":"Загрузить видео в формате MP4 (Insert → Video → This Device)."},
-   {"t":"Takrorlash rejimida F5","task":"<p>Win+P → <b>Повторить ...</b>F5 в PowerPoint .</p>","predict":{"q":"Показывать режим презентатора?","o":["Нет Одно и то же слайд на обоих экранах","Ha, noutbukda","Faqat proyektorda","Ikkalasida eslatmalar"],"a":0},"result":"Это простой слайд-шоу на обоих экранах.","why":"В дублировании есть один экран для системы режим презентации не отображается отдельно без второго экрана.","more":"Win+P → Расширить и перезагрузить F5"}]
+  [{"t":"Presenter View на одном экране","task":"<p>Откройте PowerPoint на ноутбуке без проектора и нажмите <kbd>Alt</kbd>+<kbd>F5</kbd>.</p>","predict":{"q":"Что откроется?","o":["Режим докладчика — для репетиции","Ничего","Только обычное слайд-шоу","PowerPoint закроется"],"a":0},"result":"Режим докладчика открывается на одном экране.","why":"Alt+F5 запускает режим докладчика независимо от числа экранов — удобно для репетиции дома.","more":"Опробуйте таймер и размер шрифта заметок."},
+   {"t":"Компьютер без шрифта","task":"<p>Создайте слайд с нестандартным шрифтом, который есть на вашем компьютере, сохраните без внедрения и откройте на другом компьютере.</p>","predict":{"q":"Что произойдёт?","o":["Шрифт заменится другим, расположение текста может нарушиться","Ничего не изменится","Файл не открывается","Текст превратится в картинку"],"a":0},"result":"PowerPoint заменяет на имеющийся шрифт; длина строк меняется, и текст может выйти за пределы блоков.","why":"Файл шрифта должен быть установлен на компьютере или внедрён в презентацию.","more":"Сохраните с Embed fonts и проверьте снова."},
+   {"t":"Видео по ссылке","task":"<p>Вставьте видео из интернета как онлайн-видео и отключите компьютер от интернета.</p>","predict":{"q":"Будет ли видео воспроизводиться в слайд-шоу?","o":["Нет — нужно подключение","Да, всегда","Только звук","Движется только первый кадр"],"a":0},"result":"Видео не загружается или появляется ошибка.","why":"Онлайн-видео не встраивается в файл — оно каждый раз берётся из интернета.","more":"Вставьте видео в формате MP4 (Insert → Video → This Device)."},
+   {"t":"F5 в режиме «Повторяющийся»","task":"<p>Win+P → <b>Повторяющийся</b>, затем F5 в PowerPoint.</p>","predict":{"q":"Виден ли режим докладчика?","o":["Нет — на обоих экранах один и тот же слайд","Да, на ноутбуке","Только на проекторе","Заметки на обоих"],"a":0},"result":"На обоих экранах обычное слайд-шоу.","why":"В режиме повторения для системы экран один — без второго экрана режим докладчика отдельно не показывается.","more":"Win+P → Расширить и снова F5."}]
   </script></div>
 </section>
 
@@ -916,36 +916,36 @@ code{color:var(--accent)}
   <p class="lead-p">Оба симулятора — задание 1. Дальше — продолжение: от простых к сложным.</p>
 
   <div class="w-kbd" data-title="2. Тренажёр клавиш слайд-шоу"><script type="application/json">
-  [{"d":"Возобновить слайд-шоу","k":"F5"},
+  [{"d":"Начать слайд-шоу с начала","k":"F5"},
    {"d":"Начать с текущего слайда","k":"Shift+F5"},
-   {"d":"Запуск в режиме презентатора","k":"Alt+F5"},
-   {"d":"Ekranni qoraytirish","k":"B"},
-   {"d":"Oq ekran","k":"W"},
+   {"d":"Начать в режиме докладчика","k":"Alt+F5"},
+   {"d":"Затемнить экран","k":"B"},
+   {"d":"Белый экран","k":"W"},
    {"d":"Завершить показ слайдов","k":"Esc"},
-   {"d":"Qalamni yoqish","k":"Ctrl+P"},
-   {"d":"Lazer ko‘rsatkich","k":"Ctrl+L"},
-   {"d":"Удалить вырезки с экрана","k":"E"},
-   {"d":"Панель режимов проекции (Windows)","k":"Win+P"}]
+   {"d":"Включить перо","k":"Ctrl+P"},
+   {"d":"Лазерная указка","k":"Ctrl+L"},
+   {"d":"Стереть нарисованное на экране","k":"E"},
+   {"d":"Панель режимов проецирования (Windows)","k":"Win+P"}]
   </script></div>
 
   <div class="w-match" data-title="3. Проблема → решение" data-desc="Сопоставьте проблему во время презентации с самым правильным решением."><script type="application/json">
-  [["Заметки отображаются аудитории","Display Settings → Swap Presenter Просмотр и показ слайдов"],
-   ["Фонты изменились на другом компьютере","Файл → Параметры → Сохранение → Размещение шрифтов"],
-   ["Черный квадрат вместо видео, нет интернета","Вставить видео как файл MP4"],
-   ["Мало звука из видео","Преобразовать выходное устройство в HDMI или колонку"],
-   ["Не удалось установить панель управления","Проверка батареи и USB-приемника, переключение на клавиатуру"],
-   ["Во время презентации вышло почтовое уведомление","Предварительное включение режима не беспокоить"]]
+  [["Заметки видны аудитории","Display Settings → Swap Presenter View and Slide Show"],
+   ["На другом компьютере изменились шрифты","Файл → Параметры → Сохранение → Внедрить шрифты"],
+   ["Вместо видео чёрный прямоугольник, нет интернета","Вставить видео как файл MP4"],
+   ["Звук видео еле слышен","Переключить устройство вывода на HDMI или колонки"],
+   ["Пульт перестал работать","Проверить батарейку и USB-приёмник, перейти на клавиатуру"],
+   ["Во время презентации всплыло уведомление почты","Заранее включить режим «Не беспокоить»"]]
   </script></div>
 
   <div class="w-order" data-title="4. День презентации" data-desc="Порядок действий после прихода в аудиторию."><script type="application/json">
-  ["Подключить ноутбук","Включить проектор, подключить HDMI и выбрать источник","Win+P → Kengaytirish","Удалить уведомления и закрыть лишние окна","Выберите устройство звука и протестируйте видео","Проверка Presenter View и монитора в PowerPoint","Испытать панель управления и начать с F5"]
+  ["Подключить ноутбук к питанию","Включить проектор, подключить HDMI и выбрать источник","Win+P → Расширить","Отключить уведомления, закрыть лишние окна","Выбрать устройство вывода звука и проверить видео","Проверить в PowerPoint Presenter View и монитор","Проверить пульт и начать по F5"]
   </script></div>
 
   <div class="w-quiz" data-title="5. Пути в PowerPoint" data-desc="4 вопроса."><script type="application/json">
-  [{"q":"Где уменьшение объема мультимедиа?","o":["Сжатие файла → данных → медиа","Qo‘yish → Shakllar","Ko‘rinish → Chizg‘ich","Dizayn → Mavzular"],"a":0,"e":"Файл → Инфо → Компресс-медиа."},
-   {"q":"Команда, записывающая время каждого слайда?","o":["Слайд-шоу → Время репетиций (Rehearse Timings)","Просмотр → Список слов","Animatsiyalar → Panel","Файл → Печать"],"a":0,"e":"Rehearse Timings записывает, сколько времени вы провели на каждом слайде."},
-   {"q":"Где выбрать, на каком мониторе будет показываться слайд-шоу?","o":["Слайдшоу → Мониторы → Монитор","Fayl → Hisob","Qo‘yish → Video","Дизайн → Размер слайда"],"a":0,"e":"Слайд-шоу → Список мониторов в группе Мониторы ."},
-   {"q":"Как создать резервный файл PDF?","o":["Создать файл → Экспорт → PDF/XPS","Qo‘yish → Obyekt","Вид → Образец слайда","Слайд-шоу → Загрузка"],"a":0,"e":"Файл → Экспорт → Создание PDF/XPS."}]
+  [{"q":"Где находится сжатие мультимедиа?","o":["Файл → Сведения → Сжатие мультимедиа","Вставка → Фигуры","Вид → Линейка","Дизайн → Темы"],"a":0,"e":"File → Info → Compress Media."},
+   {"q":"Какая команда записывает время каждого слайда?","o":["Слайд-шоу → Настройка времени (Rehearse Timings)","Рецензирование → Орфография","Анимация → Область","Файл → Печать"],"a":0,"e":"Rehearse Timings сохраняет, сколько вы задержались на каждом слайде."},
+   {"q":"Где выбирается монитор для слайд-шоу?","o":["Слайд-шоу → Мониторы → Монитор","Fayl → Hisob","Вставка → Видео","Дизайн → Размер слайда"],"a":0,"e":"Список Monitor в группе Slide Show → Monitors."},
+   {"q":"Как создать запасную копию в PDF?","o":["Файл → Экспорт → Создать PDF/XPS","Вставка → Объект","Вид → Образец слайдов","Слайд-шоу → Запись"],"a":0,"e":"File → Export → Create PDF/XPS."}]
   </script></div>
 
   <h3>6. Лист технической проверки перед настоящей презентацией</h3>
@@ -961,11 +961,11 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-tf" data-title="7. Дизайн для проекции" data-desc="5 утверждений: читаемость на экране."><script type="application/json">
-  [{"s":"Светлый текст на светлом фоне хорошо читается в проекторе.","a":false,"e":"Proyektor kontrasti monitordan past; yorug‘ xonada kontrast yanada pasayadi. Yuqori kontrastli ranglar tanlang."},
-   {"s":"Чтобы читать с последней строки, используйте большой шрифт.","a":true,"e":"Umumiy tavsiya — taqdimot shriftini taxminan 24 pt dan kichik qilmaslik; zalda o‘zingiz oxirgi qatordan tekshirib ko‘ring."},
-   {"s":"16:9 slaydlar 4:3 proyektorda tepa va pastda qora polosalar bilan ko‘rinadi.","a":true,"e":"Если соотношение сохранено, то он будет сжат по ширине экрана. Если вы заранее знаете соотношение проектора, настроите Дизайн → Размер слайда."},
-   {"s":"Запись всего выступления на слайд означает, что вам не нужен режим презентации.","a":false,"e":"Текст в примечаниях, а слайд - ключевые слова и визуальные эффекты."},
-   {"s":"В аудитории необходимо предварительно проверить высоту звука видео и слайдов.","a":true,"e":"Акустика комнаты и громкоговоритель отличаются без тестирования звук может быть очень низким или высоким."}]
+  [{"s":"На проекторе хорошо читается бледный цветной текст на светлом фоне.","a":false,"e":"Контраст проектора ниже, чем у монитора, а в светлой комнате падает ещё. Выбирайте контрастные цвета."},
+   {"s":"Чтобы было читаемо и с последнего ряда, нужен крупный шрифт.","a":true,"e":"Общая рекомендация — не делать шрифт презентации меньше примерно 24 pt; проверьте сами с последнего ряда."},
+   {"s":"Слайды 16:9 на проекторе 4:3 показываются с чёрными полосами сверху и снизу.","a":true,"e":"При сохранении пропорций слайд вписывается по ширине экрана. Если заранее знаете соотношение проектора, настройте Дизайн → Размер слайда."},
+   {"s":"Писать на слайде весь текст речи — признак того, что режим докладчика не нужен.","a":false,"e":"Текст — в заметках, а на слайде ключевые слова и визуальные элементы."},
+   {"s":"Громкость звука видео и слайдов нужно заранее проверить в аудитории.","a":true,"e":"Акустика комнаты и колонки другие — без проверки звук может быть слишком тихим или громким."}]
   </script></div>
 </section>
 
@@ -998,11 +998,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-bino:</span><b>Конференция</b>Заранее проверить, что в файле, перенесённом на компьютер организаторов, работают шрифты и видео, — профессиональная привычка.</div>
   </div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Режим презентации был на проекторе, а слайд - на ноутбуке.","o":["Display Settings → Swap Presenter Просмотр и показ слайдов","Kabelni almashtirish","Win+P → Takrorlash","Переустановить PowerPoint"],"a":0,"e":"Swap заменяет два экрана одновременно."},
-   {"q":"Как быстро перейти на 12-й слайд во время презентации?","o":["1, 2 va Enter","Ctrl+12","F12","Alt+12"],"a":0,"e":"Перейти на слайд через число + Enter"},
-   {"q":"Кнопка выключения экрана, чтобы привлечь внимание аудитории?","o":["B","Esc","F5","Ctrl+P"],"a":0,"e":"B черный экран, снова B возвращение к слайду."},
-   {"q":"Самый надежный способ заставить видео работать на другом компьютере?","o":["Вставить MP4 видео в файл","Вставить онлайн ссылку","Вставить ссылку в видео на рабочий стол","Преобразовать видео в PDF"],"a":0,"e":"Загруженное видео переносится вместе с файлом."},
-   {"q":"PowerPoint, который отсчитывает время на каждый слайд?","o":["Rehearse Timings","Slide Sorter","Format Painter","Spell Check"],"a":0,"e":"Слайд-шоу → Rehearse Timings."}]
+  [{"q":"Режим докладчика вышел на проектор, а слайд — на ноутбук. Как исправить быстрее всего?","o":["Display Settings → Swap Presenter View and Slide Show","Заменить кабель","Win+P → Повторяющийся","Переустановить PowerPoint"],"a":0,"e":"Swap мгновенно меняет два экрана местами."},
+   {"q":"Как быстро перейти к 12-му слайду во время показа?","o":["1, 2 и Enter","Ctrl+12","F12","Alt+12"],"a":0,"e":"Номер + Enter — переход к слайду."},
+   {"q":"Клавиша, временно отключающая экран, чтобы привлечь внимание аудитории к себе?","o":["B","Esc","F5","Ctrl+P"],"a":0,"e":"B — чёрный экран, повторное B — назад к слайду."},
+   {"q":"Самый надёжный способ, чтобы видео работало на другом компьютере?","o":["Встроить видео MP4 в файл","Вставить онлайн-ссылку","Положить видео на рабочий стол и дать ссылку","Преобразовать видео в PDF"],"a":0,"e":"Встроенное видео переносится вместе с файлом."},
+   {"q":"Какой инструмент PowerPoint измеряет время на каждом слайде?","o":["Rehearse Timings","Slide Sorter","Формат по образцу","Spell Check"],"a":0,"e":"Slide Show → Rehearse Timings."}]
   </script></div>
 </section>
 
@@ -1024,18 +1024,18 @@ code{color:var(--accent)}
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Мультимедийные технические средства и их использование в современной образовательной среде»</b> (6 часов). По своему варианту подготовьте мультимедийную презентацию из 8–10 слайдов (минимум с одним видео- и одним аудиофрагментом) и составьте план её показа на настоящих технических средствах: список устройств, схема подключения, лист технической проверки, таблица репетиции. Хотя бы один раз проверьте презентацию на проекторе или втором экране с Presenter View.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Это 10-минутный урок для школьников на тему \"Как работает компьютер?\".",
-   "Презентация маршрута в день открытых дверей университета (зал, 100 человек).",
+  ["10-минутный урок для школьников на тему «Как работает компьютер?».",
+   "Презентация направления на дне открытых дверей университета (зал, 100 человек).",
    "Результаты научной статьи на семинаре кафедры (графики и таблица).",
-   "Трехминутная презентация вашей идеи инвесторам.",
-   "Урок на расстоянии: презентация в виде видеоконференции с использованием совместного экрана.",
-   "Автоматически вращающаяся презентация (киоск) в музее или выставке.",
-   "Презентация школьных достижений для родительского собрания (с видео).",
+   "3-минутный питч стартап-идеи инвесторам.",
+   "Дистанционное занятие: презентация через демонстрацию экрана в видеоконференции.",
+   "Автоматически повторяющаяся (киоск) презентация в музее или на выставке.",
+   "Презентация достижений школы на родительском собрании (с видео).",
    "Тренинг по информационной безопасности для сотрудников компании.",
-   "Результаты сезона для спортивного клуба (видеозаписи).",
-   "Медицинский колледж: уроки анатомии с рисунками и анимацией.",
-   "7-минутная лекция на студенческой конференции (плотное время).",
-   "Урок-презентация, где ученики работают вместе на интерактивной панели."]
+   "Итоги сезона спортивного клуба (видеофрагменты).",
+   "Медицинский колледж: урок с анатомическими изображениями и анимацией.",
+   "7-минутный доклад на студенческой конференции (строгий регламент).",
+   "Урок-презентация, с которым ученики работают вместе на интерактивной панели."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1267,7 +1267,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1378,7 +1378,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

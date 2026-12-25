@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall what the term means yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Piksel (pixel)","d":"The smallest element of a raster image — a single colored dot. From the words “picture element”."},
+   {"t":"Pixel","d":"The smallest element of a raster image — a single colored dot. From the words “picture element”."},
    {"t":"Ruxsat (resolution)","d":"The number of pixels in an image (width × height), for example 1920×1080. In printing — the dots per inch (DPI)."},
-   {"t":"PPI / DPI","d":"PPI — ekran yoki rasm faylidagi bir dyuymdagi piksellar; DPI — printer bir dyuymga qo‘yadigan bo‘yoq nuqtalari."},
-   {"t":"Color depth (bit depth)","d":"Bitta piksel rangiga ajratilgan bitlar soni. 24 bit (har kanalga 8 bit) — 16,7 mln rang; 10 bit/kanal — HDR video."},
+   {"t":"PPI / DPI","d":"PPI — pixels per inch on a screen or in an image file; DPI — ink dots a printer places per inch."},
+   {"t":"Color depth (bit depth)","d":"The number of bits assigned to one pixel's color. 24 bits (8 bits per channel) — 16.7 million colors; 10 bits/channel — HDR video."},
    {"t":"RGB","d":"An additive model that forms color by adding red, green and blue light. Screens, cameras, projectors."},
    {"t":"CMYK","d":"A subtractive model that forms colors by subtracting with cyan, magenta, yellow and black (key) inks. Print."},
    {"t":"Bitreyt (bitrate)","d":"The amount of data per second of video or audio: Mbit/s, kbit/s. It determines quality and size."},
-   {"t":"Kodek (codec)","d":"Videoni siquvchi/ochuvchi algoritm: H.264 (AVC), H.265 (HEVC), VP9, AV1."},
+   {"t":"Codec","d":"Video compression/decompression algorithm: H.264 (AVC), H.265 (HEVC), VP9, AV1."},
    {"t":"Konteyner","d":"A format that keeps video, audio and subtitle streams and metadata in one file: MP4, MKV, MOV, WebM."},
    {"t":"Artefakt","d":"A distortion that appears as a result of compression or processing: “squares” (blocking), color steps (banding), “noise” at the edges."}
   ]
@@ -734,7 +734,7 @@ code{color:var(--accent)}
     function show(){
       var c=rgb2cmyk(v.r,v.g,v.b), h=hex([v.r,v.g,v.b]);
       w.querySelector('.m09-me').style.background=h;
-      w.querySelector('.m09-o').textContent='RGB  = ('+v.r+', '+v.g+', '+v.b+')\nHEX  = '+h+'\nCMYK ≈ ('+c.join('%, ')+'%)\nYorqinlik (Y) ≈ '+Math.round(0.299*v.r+0.587*v.g+0.114*v.b)+' / 255';
+      w.querySelector('.m09-o').textContent='RGB  = ('+v.r+', '+v.g+', '+v.b+')\nHEX  = '+h+'\nCMYK ≈ ('+c.join('%, ')+'%)\nLuminance (Y) ≈ '+Math.round(0.299*v.r+0.587*v.g+0.114*v.b)+' / 255';
       w.querySelector('.m09-cr').setAttribute('fill','rgb('+v.r+',0,0)');w.querySelector('.m09-cg').setAttribute('fill','rgb(0,'+v.g+',0)');w.querySelector('.m09-cb').setAttribute('fill','rgb(0,0,'+v.b+')');
     }
     function newT(){var P=[[255,140,0],[0,128,128],[255,215,0],[128,0,128],[70,130,180],[220,20,60],[46,139,87],[255,105,180],[139,69,19],[0,191,255]];tgt=P[Math.floor(Math.random()*P.length)];w.querySelector('.m09-tg').style.background=hex(tgt);w.querySelector('.m09-res').textContent='';}
@@ -742,8 +742,8 @@ code{color:var(--accent)}
     w.querySelector('.m09-new').addEventListener('click',newT);
     w.querySelector('.m09-chk').addEventListener('click',function(){
       var d=Math.sqrt(Math.pow(v.r-tgt[0],2)+Math.pow(v.g-tgt[1],2)+Math.pow(v.b-tgt[2],2)), r=w.querySelector('.m09-res');
-      if(d<40) r.innerHTML=':ik-ok: Topdingiz! Farq ≈ '+Math.round(d)+'. Nishon: RGB('+tgt.join(', ')+') = CMYK('+rgb2cmyk(tgt[0],tgt[1],tgt[2]).join('%, ')+'%)';
-      else{var hint=['R','G','B'].map(function(n,i){var x=[v.r,v.g,v.b][i]-tgt[i];return Math.abs(x)<25?n+' ✓':(x>0?n+' ↓':n+' ↑');}).join('  ');r.innerHTML=':ik-ogoh: Hali uzoq (farq ≈ '+Math.round(d)+', kerak &lt; 40). Maslahat: '+hint;}
+      if(d<40) r.innerHTML=':ik-ok: You got it! Difference ≈ '+Math.round(d)+'. Nishon: RGB('+tgt.join(', ')+') = CMYK('+rgb2cmyk(tgt[0],tgt[1],tgt[2]).join('%, ')+'%)';
+      else{var hint=['R','G','B'].map(function(n,i){var x=[v.r,v.g,v.b][i]-tgt[i];return Math.abs(x)<25?n+' ✓':(x>0?n+' ↓':n+' ↑');}).join('  ');r.innerHTML=':ik-ogoh: Still far off (difference ≈ '+Math.round(d)+', required &lt; 40). Tip: '+hint;}
     });
     newT(); build();
   })();
@@ -862,8 +862,8 @@ code{color:var(--accent)}
       var r=g('.m09-r').split('x'), fps=+g('.m09-fps'), cd=+g('.m09-cd'), bpp=+g('.m09-q')*cd, t=Math.max(1,+g('.m09-t')||1)*60, sd=+g('.m09-sd'), up=Math.max(1,+g('.m09-up')||1);
       var br=r[0]*r[1]*fps*bpp, Mbps=br/1e6, MBs=br/8/1e6, size=br*t/8, GB=size/1e9, cardMin=sd*1e9*0.93/(br/8)/60, upMin=br*t/(up*1e6)/60;
       var cls=MBs<=6?'V6':MBs<=10?'V10':MBs<=30?'V30':MBs<=60?'V60':'V90';
-      w.querySelector('.m09-k').innerHTML='<div class="m09-c">Bitreyt<b>'+Mbps.toFixed(1)+' Mbit/s</b></div><div class="m09-c">Write speed<b>'+MBs.toFixed(2)+' MB/s</b></div><div class="m09-c">File size<b>'+(GB<1?(size/1e6).toFixed(0)+' MB':GB.toFixed(2)+' GB')+'</b></div><div class="m09-c">Kartaga sig‘adi<b>≈ '+(cardMin>=120?(cardMin/60).toFixed(1)+' soat':Math.round(cardMin)+' daq')+'</b></div><div class="m09-c">Card class (at least)<b>'+cls+'</b></div><div class="m09-c">Yuklash vaqti<b>≈ '+(upMin>=60?(upMin/60).toFixed(1)+' soat':Math.max(1,Math.round(upMin))+' daq')+'</b></div>';
-      w.querySelector('.m09-n').innerHTML=':ik-info: Hisob: '+r[0]+' × '+r[1]+' × '+fps+' × '+bpp.toFixed(3)+' bpp ≈ '+Mbps.toFixed(1)+' Mbit/s. Kartaning ≈ 7% i fayl tizimiga ketadi deb olindi. Karta sinfi — zaxirasiz minimal; amalda bir pog‘ona yuqorisini oling. Natijalar <b>taxminiy</b>: haqiqiy bitreyt sahna murakkabligi va kamera sozlamalariga bog‘liq.';
+      w.querySelector('.m09-k').innerHTML='<div class="m09-c">Bitreyt<b>'+Mbps.toFixed(1)+' Mbit/s</b></div><div class="m09-c">Write speed<b>'+MBs.toFixed(2)+' MB/s</b></div><div class="m09-c">File size<b>'+(GB<1?(size/1e6).toFixed(0)+' MB':GB.toFixed(2)+' GB')+'</b></div><div class="m09-c">Fits on the card<b>≈ '+(cardMin>=120?(cardMin/60).toFixed(1)+' soat':Math.round(cardMin)+' daq')+'</b></div><div class="m09-c">Card class (at least)<b>'+cls+'</b></div><div class="m09-c">Upload time<b>≈ '+(upMin>=60?(upMin/60).toFixed(1)+' soat':Math.max(1,Math.round(upMin))+' daq')+'</b></div>';
+      w.querySelector('.m09-n').innerHTML=':ik-info: Hisob: '+r[0]+' × '+r[1]+' × '+fps+' × '+bpp.toFixed(3)+' bpp ≈ '+Mbps.toFixed(1)+' Mbit/s. About 7% of the card is assumed to go to the file system. The card class is a minimum with no margin; in practice pick one level higher. The results are <b>approximate</b>: the actual bitrate depends on scene complexity and camera settings.';
     }
     w.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
     calc();
@@ -963,7 +963,7 @@ code{color:var(--accent)}
       try{png=A.toDataURL('image/png');jpg=A.toDataURL('image/jpeg',q);}catch(e){}
       if(jpg){img.src=jpg;}
       var colors=Math.pow(Math.pow(2,bits),3);
-      out.textContent='Samarali ruxsat: '+Math.ceil(320/p)+' × '+Math.ceil(200/p)+' piksel\nRanglar soni: (2^'+bits+')³ = '+colors.toLocaleString('ru-RU')+'\nXom (24 bit) hajm: '+(raw/1024).toFixed(1)+' KB\n'+(png?'PNG (yo‘qotishsiz): '+kb(png)+' KB\nJPEG '+Math.round(q*100)+'%: '+kb(jpg)+' KB  → '+(raw/((jpg.length-jpg.indexOf(',')-1)*3/4)).toFixed(0)+' marta kichik':'The browser did not apply compression.');
+      out.textContent='Samarali ruxsat: '+Math.ceil(320/p)+' × '+Math.ceil(200/p)+' pixels\nNumber of colors: (2^'+bits+')³ = '+colors.toLocaleString('ru-RU')+'\nXom (24 bit) hajm: '+(raw/1024).toFixed(1)+' KB\n'+(png?'PNG (lossless): '+kb(png)+' KB\nJPEG '+Math.round(q*100)+'%: '+kb(jpg)+' KB  → '+(raw/((jpg.length-jpg.indexOf(',')-1)*3/4)).toFixed(0)+' times smaller':'The browser did not apply compression.');
     }
     [P,B,Q].forEach(function(e){e.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,40);});});
     run();
@@ -973,9 +973,9 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="Predict: quality puzzles"><script type="application/json">
   [{"t":"Compressed twice","task":"<p>A student exported a 1080p video after editing, then re-exported it in another program to “shrink” it, and finally uploaded it to Instagram.</p>","predict":{"q":"Which statement about quality is correct?","o":["Quality increases with each export","Artifacts accumulate with every lossy encoding — the worst result","Quality stays the same, only the size changes","Instagram restores the original quality"],"a":1},"result":"The video compressed three times became “blurry” and full of squares.","why":"The platform re-encodes too. You should export from the editor once, with parameters close to the platform’s recommendation."},
-   {"t":"4K telefonda","task":"<p>You are watching a 4K video next to a 1080p video on the screen of a 6-inch phone.</p>","predict":{"q":"How noticeable is the difference?","o":["Very big — always","Often barely noticeable: the screen is small, and bitrate and lighting matter more","4K umuman ko‘rinmaydi","1080p yaxshiroq"],"a":1},"result":"Most viewers did not notice the difference, but the 4K file is several times larger.","why":"The advantage of resolution shows on a large screen, in cropping and in editing."},
-   {"t":"A logo as JPEG","task":"<p>A designer saved a red logo on a white background as JPEG 70% and put it on the website.</p>","predict":{"q":"Nima ko‘rinadi?","o":["Perfectly sharp edges","“Noise” (artifacts) around the letters, no transparent background","The color turns black-and-white","The file is larger than PNG and sharper"],"a":1},"result":"Smudges at the edges, and the background cannot be removed.","why":"JPEG is not designed for sharp boundaries and flat colors. A logo should be SVG or PNG."},
-   {"t":"Qorong‘i xona","task":"<p>In the evening a video was recorded with a smartphone under a dim lamp, with the camera in automatic mode.</p>","predict":{"q":"What does the camera do and what is the result?","o":["Raises the ISO — “grain” and blurry details","Changes nothing","Automatically raises the resolution to 8K","Drops the bitrate to zero"],"a":0},"result":"The video is noisy, and after compression the details “floated away”.","why":"Noise is hard to compress — the bitrate is spent on the noise. The cheapest solution is to add light."}]
+   {"t":"4K telefonda","task":"<p>You are watching a 4K video next to a 1080p video on the screen of a 6-inch phone.</p>","predict":{"q":"How noticeable is the difference?","o":["Very big — always","Often barely noticeable: the screen is small, and bitrate and lighting matter more","4K is not visible at all","1080p is better"],"a":1},"result":"Most viewers did not notice the difference, but the 4K file is several times larger.","why":"The advantage of resolution shows on a large screen, in cropping and in editing."},
+   {"t":"A logo as JPEG","task":"<p>A designer saved a red logo on a white background as JPEG 70% and put it on the website.</p>","predict":{"q":"What is visible?","o":["Perfectly sharp edges","“Noise” (artifacts) around the letters, no transparent background","The color turns black-and-white","The file is larger than PNG and sharper"],"a":1},"result":"Smudges at the edges, and the background cannot be removed.","why":"JPEG is not designed for sharp boundaries and flat colors. A logo should be SVG or PNG."},
+   {"t":"Dark room","task":"<p>In the evening a video was recorded with a smartphone under a dim lamp, with the camera in automatic mode.</p>","predict":{"q":"What does the camera do and what is the result?","o":["Raises the ISO — “grain” and blurry details","Changes nothing","Automatically raises the resolution to 8K","Drops the bitrate to zero"],"a":0},"result":"The video is noisy, and after compression the details “floated away”.","why":"Noise is hard to compress — the bitrate is spent on the noise. The cheapest solution is to add light."}]
   </script></div>
 </section>
 
@@ -1010,23 +1010,23 @@ code{color:var(--accent)}
    {"s":"The letter K in CMYK stands for “blue”.","a":false,"e":"K is key, that is, the black (key plate) ink."},
    {"s":"PNG is a better choice than JPEG for logos and screenshots.","a":true,"e":"It is lossless and keeps sharp edges and transparency."},
    {"s":"Going from 1080p to 4K doubles the number of pixels.","a":false,"e":"Both the width and the height double — the pixels become 4 times as many."},
-   {"s":"H.265 odatda xuddi shu sifatni H.264 dan kichikroq bitreytda beradi.","a":true,"e":"But encoding is more complex and it may not be supported on old devices."}]
+   {"s":"H.265 usually gives the same quality at a lower bitrate than H.264.","a":true,"e":"But encoding is more complex and it may not be supported on old devices."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
-  [{"q":"What is the smallest element of a raster image called?","o":["Piksel","Vektor","Kadr","Codec"],"a":0,"e":"Picture element — pixel."},
+  [{"q":"What is the smallest element of a raster image called?","o":["Pixel","Vektor","Frame","Codec"],"a":0,"e":"Picture element — pixel."},
    {"q":"Which format is suitable for a logo to stay sharp at any size?","o":["SVG","JPEG","GIF","BMP"],"a":0,"e":"SVG — a vector format."},
    {"q":"How many colors can an RGB image with 8 bits per channel have?","o":["≈ 16,7 mln","256","65 536","≈ 1,07 mlrd"],"a":0,"e":"256³ = 16 777 216."},
    {"q":"Which is the main color model for print (the printing industry)?","o":["CMYK","RGB","HSV","YUV"],"a":0,"e":"Inks subtract light — a subtractive model."},
-   {"q":"If an image 3000 pixels wide is printed at 300 PPI, how many inches wide will it be?","o":["10 dyuym","3 dyuym","30 dyuym","100 dyuym"],"a":0,"e":"3000 / 300 = 10 dyuym ≈ 25,4 sm."},
-   {"q":"MP4 nima?","o":["Konteyner formati","Video kodek","Rang modeli","A memory card class"],"a":0,"e":"Ichida H.264/H.265/AV1 va AAC oqimlari bo‘ladi."},
+   {"q":"If an image 3000 pixels wide is printed at 300 PPI, how many inches wide will it be?","o":["10 inches","3 inches","30 inches","100 inches"],"a":0,"e":"3000 / 300 = 10 dyuym ≈ 25,4 sm."},
+   {"q":"What is MP4?","o":["Container format","Video codec","Color model","A memory card class"],"a":0,"e":"Inside are H.264/H.265/AV1 and AAC streams."},
    {"q":"Roughly how much space does an 8-minute video with a 10 Mbit/s bitrate take?","o":["≈ 600 MB","≈ 80 MB","≈ 6 GB","≈ 10 MB"],"a":0,"e":"10 × 480 s / 8 = 600 MB."},
-   {"q":"What is an I-frame in a video codec?","o":["A full frame that does not depend on other frames","A frame that stores the difference from the previous frame","Ovoz kadri","Subtitr kadri"],"a":0,"e":"P and B frames store differences."},
-   {"q":"What is the main reason for steps (banding) in a gradient in the sky?","o":["Insufficient color depth or heavy compression","Yuqori fps","Katta sensor","Vektor format"],"a":0,"e":"Few levels — a smooth transition breaks into steps."},
-   {"q":"What does the V30 mark on a memory card mean?","o":["A guarantee of a write speed of at least 30 MB/s","30 GB sig‘im","30 fps cheklovi","30 years of service life"],"a":0,"e":"Video speed class."}]
+   {"q":"What is an I-frame in a video codec?","o":["A full frame that does not depend on other frames","A frame that stores the difference from the previous frame","Audio frame","Subtitr kadri"],"a":0,"e":"P and B frames store differences."},
+   {"q":"What is the main reason for steps (banding) in a gradient in the sky?","o":["Insufficient color depth or heavy compression","Yuqori fps","Large sensor","Vektor format"],"a":0,"e":"Few levels — a smooth transition breaks into steps."},
+   {"q":"What does the V30 mark on a memory card mean?","o":["A guarantee of a write speed of at least 30 MB/s","30 GB capacity","30 fps cheklovi","30 years of service life"],"a":0,"e":"Video speed class."}]
   </script></div>
 </section>
 
@@ -1055,7 +1055,7 @@ code{color:var(--accent)}
     <li>On your own phone, record the same scene in 2 different modes (for example, 1080p30 and 4K30, or H.264 and HEVC) for 30 seconds each, and compare the file sizes and the look. Send your conclusion to the lesson post on Discord.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Recording university lectures and uploading them to the LMS (90-minute lessons).","Wedding and event video (6 hours of recording, 4K).","A teacher’s webcam for online lessons.","Recording a football match (fast motion, 50/60 fps).","Instagram Reels uchun mahsulot sharhlari (9:16).","Recording a scientific experiment in slow motion.","A face camera for an esports stream.","High-quality digitization of museum exhibits (photo + video).","Mobile reportage for neighborhood (mahalla) news.","A drone video of a city panorama.","A company video interview (2 cameras, an indoor room).","A meeting-room camera for video conferences."]
+  ["Recording university lectures and uploading them to the LMS (90-minute lessons).","Wedding and event video (6 hours of recording, 4K).","A teacher’s webcam for online lessons.","Recording a football match (fast motion, 50/60 fps).","Product reviews for Instagram Reels (9:16).","Recording a scientific experiment in slow motion.","A face camera for an esports stream.","High-quality digitization of museum exhibits (photo + video).","Mobile reportage for neighborhood (mahalla) news.","A drone video of a city panorama.","A company video interview (2 cameras, an indoor room).","A meeting-room camera for video conferences."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1399,7 +1399,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

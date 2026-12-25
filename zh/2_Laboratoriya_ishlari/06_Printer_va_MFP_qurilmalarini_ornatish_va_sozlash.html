@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "安装并配置打印机和MFP设备", "lead": "今天工作室来了一台新的<b>多功能一体机（MFP）</b>：打印机、扫描仪和复印机集于一身。你将通过USB和网络（IP地址）把它添加到Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理<b>打印队列</b>（print queue）：在模拟器和实验室电脑上排除“脱机”、“卡纸”、“队列卡住”等情况。", "duration": "2 个学时（80 分钟）", "goals": ["区分打印机的类型和 MFP 的组成，以及它们的连接方式（USB、Ethernet、Wi-Fi）", "在 Windows 10/11 中自动和手动（按 IP 地址）添加打印机", "选择默认打印机，并正确设置“让 Windows 管理我的默认打印机”选项", "打印测试页，并调整打印设置（双面、份数、每张纸的页数）", "对打印队列中的文档执行暂停、继续、重新启动和取消", "重启 Print Spooler 服务并清除卡死的队列", "计算用纸量和单页成本"], "plan": ["安装并配置打印机和MFP设备"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ztv", "title": "安装并配置打印机和MFP设备", "lead": "今天工作室来了一台新的<b>多功能一体机（MFP）</b>：打印机、扫描仪和复印机集于一身。你将通过USB和网络（IP地址）把它添加到Windows 10/11，打印测试页，调整打印设置，最重要的是学会处理<b>打印队列</b>（print queue）：在模拟器和实验室电脑上排除“脱机”、“卡纸”、“队列卡住”等情况。", "duration": "2课时（80分钟）", "goals": ["区分打印机的类型和 MFP 的组成，以及它们的连接方式（USB、Ethernet、Wi-Fi）", "在 Windows 10/11 中自动和手动（按 IP 地址）添加打印机", "选择默认打印机，并正确设置“让 Windows 管理我的默认打印机”选项", "打印测试页，并调整打印设置（双面、份数、每张纸的页数）", "对打印队列中的文档执行暂停、继续、重新启动和取消", "重启 Print Spooler 服务并清除卡死的队列", "计算用纸量和单页成本"], "plan": ["安装并配置打印机和MFP设备"], "file": "06_Printer_va_MFP_qurilmalarini_ornatish_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -654,10 +654,10 @@ code{color:var(--accent)}
    {"t":"打印队列（print queue）","d":"已发送到打印机但尚未打印的文档列表。每个文档都有状态：排队中、正在打印、已暂停、错误。"},
    {"t":"Print Spooler（后台打印服务）","d":"Windows 服务：先把文档暂存在磁盘上，再依次传给打印机。它一旦卡死，所有打印都会停止。"},
    {"t":"默认打印机（default printer）","d":"“打印”窗口中自动选中的打印机。Windows 可以自己管理它（最近使用的一台），也可以由你固定指定。"},
-   {"t":"双面打印（duplex）","d":"Varaqning ikkala tomoniga chop etish. Avtomatik duplex — printer o‘zi aylantiradi; qo‘lda — varaqlarni o‘zingiz qayta qo‘yasiz."},
+   {"t":"双面打印（duplex）","d":"在纸张两面打印。自动双面——打印机自己翻面；手动双面——需要你自己重新放纸。"},
    {"t":"测试页（test page）","d":"Windows 从打印机属性中打印的特殊页面：确认驱动程序、端口和连接都正常。"},
    {"t":"墨盒/硒鼓寿命（page yield）","d":"墨盒或碳粉大约能打多少页（通常按 5% 覆盖率的标准页计算）。计算单页成本时需要它。"},
-   {"t":"Printer porti","d":"Windows 访问打印机的途径：USB001、TCP/IP 端口（IP 地址）、WSD（在网络中自动发现）。"}
+   {"t":"打印机端口","d":"Windows 访问打印机的途径：USB001、TCP/IP 端口（IP 地址）、WSD（在网络中自动发现）。"}
   ]
   </script></div>
 </section>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
 
   <h3>执行步骤</h3>
   <div class="w-order" data-title="实验顺序" data-desc="安装和设置打印机按什么顺序进行？"><script type="application/json">
-  ["开箱：撕掉运输胶带和保护膜，安装墨盒","装纸、接通电源，并打印打印机自带的测试页（配置页）","通过 USB 或网络连接打印机","把打印机添加到 Windows（自动或按 IP 地址）","从 Windows 打印测试页","设置默认打印机和打印参数","处理队列并完成故障场景","Hisobotni rasmiylashtirish"]
+  ["开箱：撕掉运输胶带和保护膜，安装墨盒","装纸、接通电源，并打印打印机自带的测试页（配置页）","通过 USB 或网络连接打印机","把打印机添加到 Windows（自动或按 IP 地址）","从 Windows 打印测试页","设置默认打印机和打印参数","处理队列并完成故障场景","撰写报告格式"]
   </script></div>
 
   <h3>第 1 步. 开箱和首次启动</h3>
@@ -814,17 +814,17 @@ Running  Spooler   Print Spooler</pre></div>
   (function(){
     var w=document.getElementById('a06-q'); if(!w) return;
     var S=[
-      {nom:'1. Oflayn',txt:'教研室秘书：“我发了两份文档，打印机开着，也有纸，可什么都打不出来。队列窗口的标题上写着些什么。”目标：两份文档都打印出来。',
+      {nom:'1. 脱机',txt:'教研室秘书：“我发了两份文档，打印机开着，也有纸，可什么都打不出来。队列窗口的标题上写着些什么。”目标：两份文档都打印出来。',
        st:{paused:false,offline:true,jam:false,spool:true,manage:false,def:'mfp'},jobs:[['Referat.docx',6,'wait',0],['Jadval.xlsx',2,'wait',0]],target:'Jadval.xlsx',tp:2,goal:function(){ return printed('Referat.docx')&&printed('Jadval.xlsx'); }},
-      {nom:'2. Qog‘oz tiqildi',txt:'Dekanat: «Kurs ishi.pdf (12 bet) 4-betda to‘xtadi, printer ekranida xato. Orqasidagi bilet ham chiqmayapti.» Maqsad: kurs ishi <b>to‘liq</b> (12 bet, boshdan) va bilet chop etilsin, hech biri bekor qilinmasin.',
+      {nom:'2. 卡纸',txt:'院办：“Kurs ishi.pdf（12页）停在第4页，打印机屏幕显示错误。排在后面的票也打不出来。”目标：课程论文要<b>完整</b>打印（12页，从头开始），票也要打出来，任何一个都不能取消。',
        st:{paused:false,offline:false,jam:true,spool:true,manage:false,def:'mfp'},jobs:[['Kurs ishi.pdf',12,'error',4],['Bilet.pdf',1,'wait',0]],target:'Bilet.pdf',tp:1,goal:function(){ return printed('Kurs ishi.pdf',true)&&printed('Bilet.pdf'); }},
-      {nom:'3. Navbat qotdi',txt:'Kecha bekor qilingan «Eski.docx» navbatda «O‘chirilmoqda» holatida osilib qolgan va hech narsa o‘tkazmayapti. Uni yana bekor qilish yordam bermayapti. Maqsad: osilgan hujjat yo‘qolsin, Spooler ishlab tursin va «Diplom.pdf» (8 bet) chop etilsin.',
+      {nom:'3. 打印队列卡住',txt:'昨天取消的“Eski.docx”卡在队列中处于“正在删除”状态，什么都过不去。再次取消也没用。目标：卡住的文档消失，Spooler正常运行，“Diplom.pdf”（8页）打印出来。',
        st:{paused:false,offline:false,jam:false,spool:true,manage:false,def:'mfp'},jobs:[['Eski.docx',3,'deleting',0],['Diplom.pdf',8,'wait',0]],target:'Diplom.pdf',tp:8,goal:function(){ return st.spool&&!jobs.some(function(j){return j.s==='deleting';})&&printed('Diplom.pdf'); }},
-      {nom:'4. Boshqa printerga',txt:'Laborant: «Hujjatni yuborsam, printer jim, lekin fayl saqlash oynasi chiqadi.» Standart printer — Microsoft Print to PDF, Windows uni o‘zi boshqaryapti. Maqsad: Ofis MFP doimiy standart printer bo‘lsin va «Buyruq.docx» unda chop etilsin.',
+      {nom:'4. 换一台打印机',txt:'实验员：“发送文档后打印机没反应，却弹出保存文件窗口。”默认打印机是Microsoft Print to PDF，且由Windows自动管理。目标：把Ofis MFP设为固定的默认打印机，并在上面打印“Buyruq.docx”。',
        st:{paused:false,offline:false,jam:false,spool:true,manage:true,def:'pdf'},jobs:[],target:'Buyruq.docx',tp:2,goal:function(){ return !st.manage&&st.def==='mfp'&&printed('Buyruq.docx'); }}
     ];
     var cur=0, ok=[false,false,false,false], st={}, jobs=[], sel=-1, log=[], seq=0;
-    var N={wait:'Navbatda',printing:'Chop etilmoqda',paused:'To‘xtatilgan',error:'错误——卡纸',deleting:'O‘chirilmoqda…',printed:'Chop etildi'};
+    var N={wait:'排队中',printing:'正在打印',paused:'已暂停',error:'错误——卡纸',deleting:'正在删除……',printed:'已打印'};
     function printed(n,full){ return jobs.some(function(j){ return j.n===n&&j.s==='printed'&&(!full||j.clean); }); }
     function q(s){ return w.querySelector(s); }
     function load(){ var s=S[cur]; st=JSON.parse(JSON.stringify(s.st)); jobs=s.jobs.map(function(j){ return {id:++seq,n:j[0],p:j[1],s:j[2],d:j[3],clean:j[3]===0}; }); sel=-1; log=[]; tabs(); q('.a06-sc').innerHTML='<b>Ssenariy:</b> '+s.txt; q('.a06-msg').textContent=ok[cur]?'这个场景已解决 ✓':'找出故障并修好它。'; draw(); }
@@ -836,13 +836,13 @@ Running  Spooler   Print Spooler</pre></div>
         var c=j.s==='error'?' class="err"':(j.s==='printed'?' class="okc"':'');
         tr.innerHTML='<td>'+j.n+'</td><td'+c+'>'+N[j.s]+'</td><td>'+j.d+' / '+j.p+'</td>';
         tr.addEventListener('click',function(){ sel=i; draw(); }); tb.appendChild(tr); });
-      if(!jobs.length){ var tr=document.createElement('tr'); tr.innerHTML='<td colspan="3" style="color:var(--muted)">Navbat bo‘sh</td>'; tb.appendChild(tr); }
-      var ps=[]; if(!st.spool) ps.push('Spooler ishlamayapti'); if(st.offline) ps.push('Oflayn foydalanish'); if(st.paused) ps.push('To‘xtatilgan'); if(st.jam) ps.push('错误');
-      q('.a06-pst').textContent=ps.length?'— '+ps.join(', '):'— Tayyor';
+      if(!jobs.length){ var tr=document.createElement('tr'); tr.innerHTML='<td colspan="3" style="color:var(--muted)">队列为空</td>'; tb.appendChild(tr); }
+      var ps=[]; if(!st.spool) ps.push('Spooler 未运行'); if(st.offline) ps.push('脱机使用'); if(st.paused) ps.push('已暂停'); if(st.jam) ps.push('错误');
+      q('.a06-pst').textContent=ps.length?'— '+ps.join(', '):'— 就绪';
       w.querySelector('[data-p="paused"]').checked=st.paused; w.querySelector('[data-p="offline"]').checked=st.offline; w.querySelector('[data-p="manage"]').checked=st.manage;
-      q('.a06-def').textContent='Standart printer: '+(st.def==='mfp'?'Ofis MFP':'Microsoft Print to PDF')+(st.manage?' (Windows boshqaradi)':'');
+      q('.a06-def').textContent='默认打印机： '+(st.def==='mfp'?'办公一体机':'Microsoft Print to PDF')+(st.manage?' （由Windows管理）':'');
       q('.a06-lcd').textContent=st.jam?'错误：卡纸。请打开后盖。':'就绪。A4 纸盒：有纸。';
-      q('.a06-svc').textContent='Holat: '+(st.spool?'Ishlamoqda (Running)':'To‘xtatilgan (Stopped)');
+      q('.a06-svc').textContent='Holat: '+(st.spool?'正在运行（Running）':'已停止（Stopped）');
       q('.a06-out').textContent=log.join(' · ');
     }
     function act(a){
@@ -850,10 +850,10 @@ Running  Spooler   Print Spooler</pre></div>
       if(['pause','resume','restart','cancel'].indexOf(a)>=0&&!j){ say('请先选择文档'); draw(); return; }
       if(['pause','resume','restart','cancel','cancelall','send'].indexOf(a)>=0&&!st.spool&&a!=='send'){ say('Spooler 未运行——队列窗口无响应'); draw(); return; }
       switch(a){
-        case 'pause': if(j.s==='wait'||j.s==='printing'){ j.s='paused'; say(j.n+' to‘xtatildi'); } else say('在这个状态下无法暂停'); break;
-        case 'resume': if(j.s==='paused'){ j.s='wait'; say(j.n+' davom ettirildi'); } else if(j.s==='error') say('处于错误状态的文档无法通过“继续”恢复——请重新启动它'); else say('Hujjat to‘xtatilmagan'); break;
+        case 'pause': if(j.s==='wait'||j.s==='printing'){ j.s='paused'; say(j.n+' 已停止'); } else say('在这个状态下无法暂停'); break;
+        case 'resume': if(j.s==='paused'){ j.s='wait'; say(j.n+' 已继续'); } else if(j.s==='error') say('处于错误状态的文档无法通过“继续”恢复——请重新启动它'); else say('文档未暂停'); break;
         case 'restart': if(j.s==='printed'||j.s==='deleting') say('这个文档无法重新启动'); else { j.s='wait'; j.d=0; j.clean=true; say(j.n+' 已从头重新启动'); } break;
-        case 'cancel': if(j.s==='deleting') say(j.n+' 仍是“正在删除…”——队列卡死了'); else if(j.s==='printed') say('已经打印过了'); else { j.s='deleting'; var jj=j; setTimeout(function(){ if(jj.s==='deleting'){ jobs.splice(jobs.indexOf(jj),1); sel=-1; draw(); } },500); say(j.n+' bekor qilinmoqda'); } break;
+        case 'cancel': if(j.s==='deleting') say(j.n+' 仍是“正在删除…”——队列卡死了'); else if(j.s==='printed') say('已经打印过了'); else { j.s='deleting'; var jj=j; setTimeout(function(){ if(jj.s==='deleting'){ jobs.splice(jobs.indexOf(jj),1); sel=-1; draw(); } },500); say(j.n+' 正在取消'); } break;
         case 'cancelall': jobs.forEach(function(x){ if(x.s!=='printed'&&x.s!=='deleting'){ x.s='deleting'; (function(xx){ setTimeout(function(){ var k=jobs.indexOf(xx); if(k>=0&&xx.s==='deleting'){ jobs.splice(k,1); sel=-1; draw(); } },500); })(x); } }); say('正在取消所有文档'); break;
         case 'default': if(st.manage) say('“让 Windows 管理”已开启——不会出现“Set as default”按钮'); else { st.def='mfp'; say('Ofis MFP 已成为默认打印机'); } break;
         case 'send': var s=S[cur]; if(!st.spool){ say('Spooler 未运行——文档未发送'); break; } if(st.def==='pdf'){ say(s.target+' → Microsoft Print to PDF：弹出了“保存文件”窗口，没有出纸'); break; } jobs.push({id:++seq,n:s.target,p:s.tp,s:'wait',d:0,clean:true}); say(s.target+' 已加入 Ofis MFP 队列'); break;
@@ -867,10 +867,10 @@ Running  Spooler   Print Spooler</pre></div>
       draw(); check(false);
     }
     w.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){ act(b.getAttribute('data-a')); }); });
-    w.querySelectorAll('[data-p]').forEach(function(c){ c.addEventListener('change',function(){ var k=c.getAttribute('data-p'); if(!st.spool&&k!=='manage'){ c.checked=st[k]; say('Spooler ishlamayapti'); draw(); return; } st[k]=c.checked; if(k==='manage'&&c.checked) st.def='pdf'; say(c.parentNode.textContent.trim()+': '+(c.checked?'yoqildi':'o‘chirildi')); draw(); }); });
+    w.querySelectorAll('[data-p]').forEach(function(c){ c.addEventListener('change',function(){ var k=c.getAttribute('data-p'); if(!st.spool&&k!=='manage'){ c.checked=st[k]; say('Spooler 未运行'); draw(); return; } st[k]=c.checked; if(k==='manage'&&c.checked) st.def='pdf'; say(c.parentNode.textContent.trim()+': '+(c.checked?'yoqildi':'已删除')); draw(); }); });
     function check(btn){ var g=S[cur].goal(); if(g&&!ok[cur]){ ok[cur]=true; tabs(); }
-      if(g) q('.a06-msg').innerHTML=':ik-ok: Ssenariy hal qilindi! '+(ok.every(Boolean)?'四个场景全部完成——你就是打印机“医生”。':'请继续下一个场景。');
-      else if(btn) q('.a06-msg').innerHTML=':ik-xato: Maqsadga hali erishilmadi. Navbat sarlavhasi, qurilma ekrani va xizmat holatiga qarang.'; }
+      if(g) q('.a06-msg').innerHTML=':ik-ok: 场景问题已解决！ '+(ok.every(Boolean)?'四个场景全部完成——你就是打印机“医生”。':'请继续下一个场景。');
+      else if(btn) q('.a06-msg').innerHTML=':ik-xato: 目标尚未达成。请查看队列标题、设备屏幕和服务状态。'; }
     setInterval(function(){
       if(!st.spool||st.offline||st.paused) return;
       var a=null; for(var i=0;i<jobs.length;i++){ if(jobs[i].s!=='printed'&&jobs[i].s!=='paused'){ a=jobs[i]; break; } }
@@ -930,17 +930,17 @@ Running  Spooler   Print Spooler</pre></div>
     function fm(x){ return Math.round(x).toLocaleString('ru-RU'); }
     function upd(){
       var n=Math.max(1,parseInt(g('n'),10)||1), c=Math.max(1,parseInt(g('c'),10)||1), pps=+g('pps'), dup=g('dup')==='1', sh=sheets(n,c,pps,dup);
-      w.querySelector('[data-o="sheets"]').textContent='Varaq: '+sh+' · sahifa yuzasi: '+(c*Math.ceil(n/pps));
+      w.querySelector('[data-o="sheets"]').textContent='纸张数： '+sh+' · sahifa yuzasi: '+(c*Math.ceil(n/pps));
       var cp=+g('cp')||0, y=Math.max(1,+g('y')||1), pp=+g('pp')||0;
-      if(!cp&&!pp){ w.querySelector('[data-o="cost"]').textContent='Narxlarni kiriting'; return; }
+      if(!cp&&!pp){ w.querySelector('[data-o="cost"]').textContent='请输入价格'; return; }
       var t=cp/y, s=pp/500, tot=c*Math.ceil(n/pps)*t+sh*s;
-      w.querySelector('[data-o="cost"]').textContent='1 sahifa toneri: '+t.toFixed(1)+' so‘m · 1 varaq: '+s.toFixed(1)+' so‘m · jami: '+fm(tot)+' so‘m';
+      w.querySelector('[data-o="cost"]').textContent='1 sahifa toneri: '+t.toFixed(1)+' 苏姆 · 1张： '+s.toFixed(1)+' 苏姆 · 合计： '+fm(tot)+' 苏姆';
     }
     w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
     var A=[sheets(50,3,1,true),sheets(37,2,2,true),sheets(120,1,4,false)];
     w.querySelector('.a06-cc').addEventListener('click',function(){ var ins=w.querySelectorAll('.a06-t input'), ok=0;
       ins.forEach(function(inp,i){ var good=parseInt(inp.value,10)===A[i]; inp.className=good?'y':'n'; if(good) ok++; });
-      w.querySelector('.a06-m').innerHTML=ok===3?':ik-ok: 3 / 3 — to‘g‘ri! Kalkulyatorda ham tekshirib ko‘ring.':':ik-xato: '+ok+' / 3. Formula: tomonlar = ⌈sahifa ÷ varaqdagi sahifa⌉; ikki tomonlamada varaq = ⌈tomonlar ÷ 2⌉; keyin × nusxa.'; });
+      w.querySelector('.a06-m').innerHTML=ok===3?':ik-ok: 3 / 3——正确！也可以在计算器上验证一下。':':ik-xato: '+ok+' / 3。公式：面数 = ⌈页数 ÷ 每张页数⌉；双面时纸张数 = ⌈面数 ÷ 2⌉；再 × 份数。'; });
     upd();
   })();
   </script>
@@ -953,10 +953,10 @@ Running  Spooler   Print Spooler</pre></div>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"Navbat sarlavhasi","task":"<p>队列窗口标题写着：<b>“Ofis MFP — Use Printer Offline”</b>。打印机已开机并在网络中。</p>","predict":{"q":"Hujjatlar chiqadimi?","o":["Ha, darhol","不会——脱机模式下的文档不会发送到打印机","Faqat birinchisi","Faqat qora-oq"],"a":1},"result":"Chiqmaydi","why":"如果勾选了“Use printer offline”，Windows 会把文档留在队列中。","more":"队列窗口 → Printer 菜单 → 取消勾选。"},
-   {"t":"错误与“继续”","task":"<p>文档处于“错误——卡纸”状态。学生取出了卡住的纸，正在队列中为该文档寻找“继续”。</p>","predict":{"q":"最正确的做法是什么？","o":["对文档执行“重新启动”（Restart）","再发送一次文档","Kompyuterni o‘chirish","Drayverni o‘chirish"],"a":0},"result":"Qayta boshlash","why":"Restart 会从头打印文档，队列继续前进。重新发送则会在队列末尾再加一份，第一份仍停留在错误状态。","more":"有些打印机取出纸后会自己继续——但可能留下一页没打完。"},
-   {"t":"IP o‘zgardi","task":"<p>Printer TCP/IP port 192.168.1.50 orqali qo‘shilgan. Router qayta yoqildi, printer endi 192.168.1.73 manzilni oldi.</p>","predict":{"q":"Windows 中会发生什么？","o":["什么都不会改变","打印机显示为 offline，文档留在队列中","打印机会自己找到新地址","计算机的 IP 会改变"],"a":1},"result":"Printer oflayn","why":"TCP/IP 端口访问的是旧地址。没有回应——打印机就是“offline”。","more":"Yechim: printerga statik IP yoki routerda DHCP rezervatsiya; yoki portni yangi IP ga o‘zgartirish (Printer xususiyatlari → Portlar)."},
-   {"t":"Varaqda 4 sahifa","task":"<p>30 张幻灯片，每张纸 4 页，双面，1 份。</p>","predict":{"q":"需要多少张纸？","o":["4","8","15","30"],"a":0},"result":"4 varaq","why":"⌈30 ÷ 4⌉ = 8 tomon; ikki tomonlama ⌈8 ÷ 2⌉ = 4 varaq.","more":"文字会变得很小——2 页或 4 页适合幻灯片，不适合文本。"}]
+  [{"t":"队列标题","task":"<p>队列窗口标题写着：<b>“Ofis MFP — Use Printer Offline”</b>。打印机已开机并在网络中。</p>","predict":{"q":"文档能打出来吗？","o":["是的，立即","不会——脱机模式下的文档不会发送到打印机","仅第一个","仅黑白"],"a":1},"result":"不会出现","why":"如果勾选了“Use printer offline”，Windows 会把文档留在队列中。","more":"队列窗口 → Printer 菜单 → 取消勾选。"},
+   {"t":"错误与“继续”","task":"<p>文档处于“错误——卡纸”状态。学生取出了卡住的纸，正在队列中为该文档寻找“继续”。</p>","predict":{"q":"最正确的做法是什么？","o":["对文档执行“重新启动”（Restart）","再发送一次文档","关闭电脑","卸载驱动"],"a":0},"result":"重新启动","why":"Restart 会从头打印文档，队列继续前进。重新发送则会在队列末尾再加一份，第一份仍停留在错误状态。","more":"有些打印机取出纸后会自己继续——但可能留下一页没打完。"},
+   {"t":"IP变了","task":"<p>打印机是通过TCP/IP端口192.168.1.50添加的。路由器重启后，打印机获得了新地址192.168.1.73。</p>","predict":{"q":"Windows 中会发生什么？","o":["什么都不会改变","打印机显示为 offline，文档留在队列中","打印机会自己找到新地址","计算机的 IP 会改变"],"a":1},"result":"打印机脱机","why":"TCP/IP 端口访问的是旧地址。没有回应——打印机就是“offline”。","more":"解决办法：给打印机设静态IP，或在路由器上做DHCP地址保留；或把端口改成新IP（打印机属性 → 端口）。"},
+   {"t":"每张纸打印 4 页","task":"<p>30 张幻灯片，每张纸 4 页，双面，1 份。</p>","predict":{"q":"需要多少张纸？","o":["4","8","15","30"],"a":0},"result":"4 张纸","why":"⌈30 ÷ 4⌉ = 8 tomon; ikki tomonlama ⌈8 ÷ 2⌉ = 4 varaq.","more":"文字会变得很小——2 页或 4 页适合幻灯片，不适合文本。"}]
   </script></div>
 
   <h3>报告格式</h3>
@@ -985,8 +985,8 @@ Running  Spooler   Print Spooler</pre></div>
   [{"q":"按 IP 地址添加网络打印机的路径是哪个？","o":["Printers & scanners → Add device → Add manually → 按 TCP/IP 地址","设备管理器 → 键盘","Settings → Network → Proxy","控制面板 → 字体"],"a":0,"e":"“Add manually”链接在搜索几秒后出现。"},
    {"q":"测试页从哪里打印？","o":["Printers & scanners → 打印机名称 → Print test page","Word → 文件 → 新建","任务管理器 → 进程","services.msc"],"a":0,"e":"经典方式：Printer properties → General → Test page。"},
    {"q":"重启 Print Spooler 服务要打开哪个工具？","o":["services.msc","msinfo32","dxdiag","devmgmt.msc"],"a":0,"e":"在 Services 窗口中：Print Spooler → Restart。"},
-   {"q":"每次都是最近使用的打印机变成默认打印机。是哪个选项造成的？","o":["“Let Windows manage my default printer”","“Use printer offline”","«Saralash» (Collate)","«Varaqdagi sahifalar»"],"a":0,"e":"要把它关闭，然后在需要的打印机上点击“Set as default”。"},
-   {"q":"怎样做才能让网络中的其他计算机也使用 USB 打印机？","o":["Printer properties → Sharing → “Share this printer”","必须把打印机连到 Wi-Fi","Drayverni o‘chirish","Spooler’ni to‘xtatish"],"a":0,"e":"这样做时，连接打印机的那台计算机必须开着。"}]
+   {"q":"每次都是最近使用的打印机变成默认打印机。是哪个选项造成的？","o":["“Let Windows manage my default printer”","“Use printer offline”","“逐份打印”（Collate）","“每张纸的页数”"],"a":0,"e":"要把它关闭，然后在需要的打印机上点击“Set as default”。"},
+   {"q":"怎样做才能让网络中的其他计算机也使用 USB 打印机？","o":["Printer properties → Sharing → “Share this printer”","必须把打印机连到 Wi-Fi","卸载驱动","停止Spooler"],"a":0,"e":"这样做时，连接打印机的那台计算机必须开着。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. 需要多少张纸？" data-desc="四行：文档页数、份数、每张纸的页数（1、2 或 4）、打印类型（1——单面，2——双面）。按“Varaq: X”的形式输出所需纸张数（Varaq = 纸张）。" data-stdin="50\n3\n1\n2">
@@ -1025,18 +1025,18 @@ print(f"Hafta: {kun // kun_hafta}")
   </script></div>
 
   <div class="w-order" data-title="5. 清除卡死的队列" data-desc="把在真实计算机上执行的步骤排成正确顺序。"><script type="application/json">
-  ["先尝试在队列窗口中用普通方式取消文档","Win+R → services.msc ni ochish","停止 Print Spooler 服务","C:\\Windows\\System32\\spool\\PRINTERS papkasidagi fayllarni o‘chirish","启动 Print Spooler 服务","重新发送需要的文档并打印测试页"]
+  ["先尝试在队列窗口中用普通方式取消文档","Win+R → 打开services.msc","停止 Print Spooler 服务","删除C:\\Windows\\System32\\spool\\PRINTERS文件夹中的文件","启动 Print Spooler 服务","重新发送需要的文档并打印测试页"]
   </script></div>
 
   <div class="w-trials" data-title="6. 根据症状诊断" data-desc="在每种情况下预测原因。"><script type="application/json">
-  [{"t":"Sahifada chiziqlar","task":"<p>激光打印机在每一页的同一位置都留下一条垂直的灰色条纹。</p>","predict":{"q":"最可能的原因？","o":["感光鼓（drum）或墨盒有缺陷/污染","Drayver eskirgan","Wi-Fi 信号弱","纸太白"],"a":0},"result":"感光鼓或墨盒","why":"页面上重复出现的缺陷是机械部件（感光鼓、辊）的标志。软件问题不会产生这样一模一样的条纹。","more":"保养和清洁见实验课 19。"},
-   {"t":"Iyeroglif belgilar","task":"<p>新安装的打印机没有打印文档，而是打出许多页看不懂的字符。</p>","predict":{"q":"Sabab?","o":["选错了驱动程序（别的型号或语言）","Toner tugagan","Qog‘oz nam","显示器分辨率低"],"a":0},"result":"驱动程序不匹配","why":"打印机看不懂收到的命令，把它们当作文本打了出来。","more":"请安装厂商专为该型号提供的驱动程序。"},
-   {"t":"Rangli emas","task":"<p>喷墨打印机打印的彩色图片只有偏红蓝的色调，没有黄色。</p>","predict":{"q":"Nimani tekshirasiz?","o":["黄色墨水的余量和清洗喷嘴","Print Spooler","IP manzil","双面模式"],"a":0},"result":"黄色墨盒/喷嘴","why":"缺少某一种颜色，说明这种颜色的墨水用完了，或者它的喷嘴干了。","more":"打印机服务菜单中的“检查喷嘴”页会显示缺少哪种颜色。"}]
+  [{"t":"页面上有条纹","task":"<p>激光打印机在每一页的同一位置都留下一条垂直的灰色条纹。</p>","predict":{"q":"最可能的原因？","o":["感光鼓（drum）或墨盒有缺陷/污染","驱动程序过旧","Wi-Fi 信号弱","纸太白"],"a":0},"result":"感光鼓或墨盒","why":"页面上重复出现的缺陷是机械部件（感光鼓、辊）的标志。软件问题不会产生这样一模一样的条纹。","more":"保养和清洁见实验课 19。"},
+   {"t":"出现乱码","task":"<p>新安装的打印机没有打印文档，而是打出许多页看不懂的字符。</p>","predict":{"q":"Sabab?","o":["选错了驱动程序（别的型号或语言）","碳粉用尽","纸张受潮","显示器分辨率低"],"a":0},"result":"驱动程序不匹配","why":"打印机看不懂收到的命令，把它们当作文本打了出来。","more":"请安装厂商专为该型号提供的驱动程序。"},
+   {"t":"不是彩色","task":"<p>喷墨打印机打印的彩色图片只有偏红蓝的色调，没有黄色。</p>","predict":{"q":"你会检查什么？","o":["黄色墨水的余量和清洗喷嘴","Print Spooler","IP 地址","双面模式"],"a":0},"result":"黄色墨盒/喷嘴","why":"缺少某一种颜色，说明这种颜色的墨水用完了，或者它的喷嘴干了。","more":"打印机服务菜单中的“检查喷嘴”页会显示缺少哪种颜色。"}]
   </script></div>
 
   <div class="w-tf" data-title="7. 打印设置" data-desc="这些说法正确吗？"><script type="application/json">
-  [{"s":"如果“Collate”打开，3 份会按 1,2,3 · 1,2,3 · 1,2,3 的顺序输出。","a":true,"e":"O‘chiq bo‘lsa: 1,1,1 · 2,2,2 · 3,3,3."},
-   {"s":"范围“1-5, 8”会打印 6 页。","a":true,"e":"1, 2, 3, 4, 5 va 8."},
+  [{"s":"如果“Collate”打开，3 份会按 1,2,3 · 1,2,3 · 1,2,3 的顺序输出。","a":true,"e":"如果关闭：1,1,1 · 2,2,2 · 3,3,3。"},
+   {"s":"范围“1-5, 8”会打印 6 页。","a":true,"e":"1、2、3、4、5 和 8。"},
    {"s":"在 Printing preferences 中设置的双面模式只对一份文档有效。","a":false,"e":"Printing preferences 是默认值，会影响之后所有的文档。针对单份文档，要在 Ctrl+P 窗口中更改。"},
    {"s":"Microsoft Print to PDF 不是真正的打印机，它把文档保存为 PDF 文件。","a":true,"e":"它是虚拟打印机：不会“打印”，而是弹出文件保存窗口。"}]
   </script></div>
@@ -1085,14 +1085,14 @@ print(f"Hafta: {kun // kun_hafta}")
       function build(){ items=shuffle(GOOD.map(function(t){return {t:t,g:true,x:false};}).concat(BAD.map(function(t){return {t:t,g:false,x:false};}))); draw(); w.querySelector('.a06-r').textContent=''; }
       function draw(){ ul.innerHTML=''; items.forEach(function(it,i){ var li=document.createElement('li'); if(it.x) li.className='x';
         var sp=document.createElement('span'); sp.textContent=it.t; var u=document.createElement('button'); u.type='button'; u.textContent='↑'; u.setAttribute('aria-label','返回顶部');
-        var x=document.createElement('button'); x.type='button'; x.textContent=it.x?'↺':'✕'; x.setAttribute('aria-label','Chiqarib tashlash');
+        var x=document.createElement('button'); x.type='button'; x.textContent=it.x?'↺':'✕'; x.setAttribute('aria-label','弹出');
         u.addEventListener('click',function(){ if(i>0){ var t=items[i-1]; items[i-1]=items[i]; items[i]=t; draw(); } });
         x.addEventListener('click',function(){ it.x=!it.x; draw(); });
         li.appendChild(sp); li.appendChild(u); li.appendChild(x); ul.appendChild(li); }); }
       w.querySelector('.a06-bc').addEventListener('click',function(){
         var lis=ul.querySelectorAll('li'), exOk=items.every(function(it){ return it.x===!it.g; }), kept=items.filter(function(it){ return !it.x; }), ord=kept.length===GOOD.length&&kept.every(function(it,i){ return it.t===GOOD[i]; });
         var k=0; items.forEach(function(it,i){ if(it.x){ lis[i].classList.add(it.g?'bad':'good'); } else { lis[i].classList.add(it.g&&GOOD[k]===it.t?'good':'bad'); k++; } });
-        w.querySelector('.a06-r').innerHTML=exOk&&ord?':ik-kubok: Reja mukammal! Ertaga ertalab kafedra chop etadi. +50 XP':(exOk?':ik-ogoh: Ortiqchalar to‘g‘ri topildi, lekin tartibda xato bor (qizil qatorlar).':':ik-xato: Chiqarib tashlanganlar orasida xato bor — zararli 3 ta harakatni toping.');
+        w.querySelector('.a06-r').innerHTML=exOk&&ord?':ik-kubok: 方案完美！明天早上教研室就能打印了。+50 XP':(exOk?':ik-ogoh: 多余的步骤找对了，但顺序有错误（红色行）。':':ik-xato: 剔除的项目中有错误——请找出3个有害操作。');
       });
       w.querySelector('.a06-br').addEventListener('click',build);
       build();
@@ -1113,11 +1113,11 @@ print(f"Hafta: {kun // kun_hafta}")
     <li>纸张数 = 份数 × ⌈⌈页数 ÷ 每张纸的页数⌉ ÷ 面数⌉。</li>
   </ol></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"队列窗口标题写着“Paused”。该怎么办？","o":["在打印机菜单中取消勾选“Pause printing”","Drayverni o‘chirish","重装计算机","Qog‘ozni almashtirish"],"a":0,"e":"整台打印机都被暂停了——文档在队列中等待。"},
-   {"q":"Windows 测试页打印出来了。这能确认什么？","o":["驱动程序、端口和连接工作正常","Kartrij to‘la","Printer rangli","Spooler o‘chirilgan"],"a":0,"e":"测试页检查的是整条路径——从 Windows 到打印机。"},
+  [{"q":"队列窗口标题写着“Paused”。该怎么办？","o":["在打印机菜单中取消勾选“Pause printing”","卸载驱动","重装计算机","更换纸张"],"a":0,"e":"整台打印机都被暂停了——文档在队列中等待。"},
+   {"q":"Windows 测试页打印出来了。这能确认什么？","o":["驱动程序、端口和连接工作正常","墨盒是满的","彩色打印机","Spooler已关闭"],"a":0,"e":"测试页检查的是整条路径——从 Windows 到打印机。"},
    {"q":"如果 Print Spooler 停止了会怎样？","o":["任何程序都无法打印","只是不能彩色打印","打印机运行更快","只有 PDF 打印机能用"],"a":0,"e":"所有打印机（包括虚拟的）都通过 Spooler 工作。"},
    {"q":"25 页的文档，4 份，双面，每张纸 1 页。需要多少张纸？","o":["52","50","100","26"],"a":0,"e":"⌈25 ÷ 2⌉ = 13 varaq × 4 = 52."},
-   {"q":"墨盒价格 K 苏姆，寿命 R 页。一页的碳粉成本怎么计算？","o":["K ÷ R","K × R","R ÷ K","K − R"],"a":0,"e":"Kartrij narxini u chop etadigan sahifalar soniga bo‘lamiz; unga varaq narxi qo‘shiladi."}]
+   {"q":"墨盒价格 K 苏姆，寿命 R 页。一页的碳粉成本怎么计算？","o":["K ÷ R","K × R","R ÷ K","K − R"],"a":0,"e":"用墨盒价格除以它能打印的页数，再加上一张纸的价格。"}]
   </script></div>
 </section>
 
@@ -1347,7 +1347,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1361,7 +1361,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1493,7 +1493,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

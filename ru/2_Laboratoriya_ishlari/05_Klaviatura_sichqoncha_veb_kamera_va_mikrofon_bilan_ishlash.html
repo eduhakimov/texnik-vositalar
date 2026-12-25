@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="9 терминов"><script type="application/json">
   [
    {"t":"Раскладка клавиатуры (keyboard layout / раскладка)","d":"Таблица, определяющая, какие символы закреплены за физическими клавишами: US, русская, узбекская (латиница/кириллица). На одной физической клавиатуре может быть несколько раскладок."},
-   {"t":"Skan-kod va belgi (event.code / event.key)","d":"Скан-код — физическое положение клавиши (например, KeyQ), символ — буква, выводимая по раскладке (q или й). При смене раскладки символ меняется, скан-код — нет."},
+   {"t":"Скан-код и символ (event.code / event.key)","d":"Скан-код — физическое положение клавиши (например, KeyQ), символ — буква, выводимая по раскладке (q или й). При смене раскладки символ меняется, скан-код — нет."},
    {"t":"Rollover и ghosting","d":"Rollover — число клавиш, одновременно регистрируемых правильно (6KRO, NKRO). Ghosting — когда при нажатии нескольких клавиш некоторые «пропадают» или появляется лишний сигнал."},
    {"t":"DPI / CPI","d":"Число отсчётов (точек), которые сенсор мыши отправляет при перемещении на 1 дюйм. 800 DPI — 800 отсчётов на дюйм."},
    {"t":"Скорость указателя (pointer speed)","d":"Настройка Windows: во сколько раз отсчёты, пришедшие от сенсора, умножаются в пиксели экрана. В среднем положении множитель равен 1."},
    {"t":"Повышенная точность установки указателя (Enhance pointer precision)","d":"Ускорение мыши в Windows: чем быстрее двигаете, тем дальше уходит курсор. В офисе удобно, а в дизайне и играх движение становится непредсказуемым."},
-   {"t":"Veb-kamera (webcam)","d":"Видеокамера, подключаемая к компьютеру по USB или встроенная в ноутбук. Основные параметры: разрешение (720p, 1080p), частота кадров (fps), угол обзора, автофокус."},
-   {"t":"Чувствительность микрофона и уровень (input level)","d":"Mikrofon ovozni qanchalik kuchli signalga aylantirishi. Windows’da 0–100 oralig‘ida sozlanadi; juda past bo‘lsa — eshitilmaysiz, juda yuqori bo‘lsa — ovoz «yoriladi» va shovqin ko‘payadi."},
-   {"t":"Ruxsat (permission)","d":"Operatsion tizim yoki brauzer ilovaga kamera/mikrofondan foydalanishga beradigan huquq. Windows’da: Sozlamalar → Maxfiylik va xavfsizlik; brauzerda — manzil qatoridagi qulf belgisi."}
+   {"t":"Веб-камера (webcam)","d":"Видеокамера, подключаемая к компьютеру по USB или встроенная в ноутбук. Основные параметры: разрешение (720p, 1080p), частота кадров (fps), угол обзора, автофокус."},
+   {"t":"Чувствительность микрофона и уровень (input level)","d":"Насколько сильно микрофон превращает звук в сигнал. В Windows настраивается от 0 до 100; слишком низко — вас не слышно, слишком высоко — звук искажается и растёт шум."},
+   {"t":"Ruxsat (permission)","d":"Разрешение, которое ОС или браузер даёт приложению на использование камеры/микрофона. В Windows: Параметры → Конфиденциальность и защита; в браузере — значок замка в адресной строке."}
   ]
   </script></div>
 </section>
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       seen[e.code]=true; if(/^Key|^Digit/.test(e.code)) held[e.code]=true;
       var n=cnt(); if(n>max) max=n;
       if(map[e.code]) map[e.code].className=map[e.code].className.replace(/ seen| down/g,'')+' seen down';
-      q('.a05-key').textContent=e.key===' '?'(probel)':e.key; q('.a05-code').textContent=e.code||'—'; q('.a05-now').textContent=n; q('.a05-max').textContent=max;
+      q('.a05-key').textContent=e.key===' '?'(пробел)':e.key; q('.a05-code').textContent=e.code||'—'; q('.a05-now').textContent=n; q('.a05-max').textContent=max;
       T.forEach(function(t,i){ if(!done[i]&&t[1](e)) done[i]=true; }); mark();
     });
     area.addEventListener('keyup',function(e){ held[e.code]=false; if(map[e.code]) map[e.code].className=map[e.code].className.replace(' down',''); q('.a05-now').textContent=cnt(); });
@@ -838,27 +838,27 @@ code{color:var(--accent)}
     var w=document.getElementById('a05-dpi'); if(!w) return;
     var M=[0,1/32,1/16,1/8,2/8,3/8,4/8,5/8,6/8,7/8,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5];
     var T=[
-      {nom:'1. Ofis PK',txt:'Ширина монитора — 2560 пикселей. Пользователь хочет пересекать экран, двигая мышь на 7–9 см. Чтобы пиксели не «перескакивали», скорость указателя оставьте 10, повышенную точность — выключенной.',px:2560,lo:7,hi:9,dpi:null,needSp:10},
+      {nom:'1. Офисный ПК',txt:'Ширина монитора — 2560 пикселей. Пользователь хочет пересекать экран, двигая мышь на 7–9 см. Чтобы пиксели не «перескакивали», скорость указателя оставьте 10, повышенную точность — выключенной.',px:2560,lo:7,hi:9,dpi:null,needSp:10},
       {nom:'2. 4K dizayner',txt:'Ширина монитора — 3840 пикселей (4K). Дизайнер хочет пересекать экран перемещением на 7,5–9,5 см, скорость 10, ускорение выключено (важна точность до пикселя).',px:3840,lo:7.5,hi:9.5,dpi:null,needSp:10},
-      {nom:'3. Eski sichqoncha',txt:'Sichqoncha faqat 400 DPI (o‘zgarmaydi). Monitor 1920 piksel. Ekranni 7–9 sm da kesib o‘tish kerak. Endi Windows tezligini o‘zgartirishga to‘g‘ri keladi; aniqlikni oshirish o‘chiq.',px:1920,lo:7,hi:9,dpi:400,needSp:null}
+      {nom:'3. Старая мышь',txt:'Мышь только 400 DPI (не меняется). Монитор 1920 пикселей. Экран нужно пересекать за 7–9 см. Теперь придётся менять скорость в Windows; повышенная точность отключена.',px:1920,lo:7,hi:9,dpi:400,needSp:null}
     ];
     var cur=0, ok=[false,false,false];
     function g(k){ return w.querySelector('[data-k="'+k+'"]'); }
     function f(x){ return x.toFixed(1).replace('.',','); }
     function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; T.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
-    function load(){ var t=T[cur]; tabs(); w.querySelector('.a05-task').innerHTML='<b>Topshiriq:</b> '+t.txt; var d=g('dpi'); if(t.dpi){ d.value=String(t.dpi); d.disabled=true; } else d.disabled=false; w.querySelector('.a05-msg').textContent=ok[cur]?'Это задание выполнено ✓':'Настройте и проверьте.'; upd(); }
+    function load(){ var t=T[cur]; tabs(); w.querySelector('.a05-task').innerHTML='<b>Задание:</b> '+t.txt; var d=g('dpi'); if(t.dpi){ d.value=String(t.dpi); d.disabled=true; } else d.disabled=false; w.querySelector('.a05-msg').textContent=ok[cur]?'Это задание выполнено ✓':'Настройте и проверьте.'; upd(); }
     function cm(){ var t=T[cur], m=M[+g('sp').value]; return t.px/(+g('dpi').value*m)*2.54; }
     function upd(){ var sp=+g('sp').value, m=M[sp]; w.querySelector('.a05-sv').textContent=sp; w.querySelector('.a05-mv').textContent=String(+m.toFixed(4)).replace('.',','); w.querySelector('.a05-px').textContent=T[cur].px;
       var c=cm(); w.querySelector('.a05-bar').style.width=Math.min(100,c/15*100)+'%';
-      w.querySelector('.a05-out').textContent='1 sm siljish → '+Math.round(+g('dpi').value/2.54*m)+' px · весь экран → '+f(c)+' sm'+(g('acc').value==='1'?' (tezlanish tufayli o‘zgaruvchan!)':''); }
+      w.querySelector('.a05-out').textContent='1 см перемещения → '+Math.round(+g('dpi').value/2.54*m)+' px · весь экран → '+f(c)+' sm'+(g('acc').value==='1'?' (меняется из-за ускорения!)':''); }
     w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
     w.querySelector('.a05-dc').addEventListener('click',function(){
       var t=T[cur], c=cm(), sp=+g('sp').value, e=[];
       if(g('acc').value!=='0') e.push('повышенная точность (ускорение) должна быть выключена');
-      if(t.needSp&&sp!==t.needSp) e.push('ko‘rsatkich tezligi '+t.needSp+' должна быть — измените DPI');
-      if(c<t.lo-1e-9||c>t.hi+1e-9) e.push('siljish '+f(c)+' sm — talab '+String(t.lo).replace('.',',')+'–'+String(t.hi).replace('.',',')+' sm');
+      if(t.needSp&&sp!==t.needSp) e.push('скорость указателя '+t.needSp+' должна быть — измените DPI');
+      if(c<t.lo-1e-9||c>t.hi+1e-9) e.push('перемещение '+f(c)+' см — требуется '+String(t.lo).replace('.',',')+'–'+String(t.hi).replace('.',',')+' sm');
       var msg=w.querySelector('.a05-msg');
-      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: To‘g‘ri! '+f(c)+' sm. '+(ok.every(Boolean)?'Все три задания выполнены — вы «настройщик» мыши.':'Переходите к следующему заданию.'); }
+      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: Верно! '+f(c)+' sm. '+(ok.every(Boolean)?'Все три задания выполнены — вы «настройщик» мыши.':'Переходите к следующему заданию.'); }
       else msg.innerHTML=':ik-xato: '+e.join('; ')+'.';
     });
     load();
@@ -959,7 +959,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a05-perm'); if(!w) return;
     var S=[
-      {nom:'1. Meet brauzerda',app:'browser',cam:'usb',mic:'usb',txt:'Студент зашёл в Google Meet через Chrome. На столе подключены USB-веб-камера и USB-гарнитура (крышка ноутбука закрыта — встроенные камера и микрофон не используются). Жалоба: «Камера чёрная, и меня тоже не слышно».',
+      {nom:'1. Meet в браузере',app:'browser',cam:'usb',mic:'usb',txt:'Студент зашёл в Google Meet через Chrome. На столе подключены USB-веб-камера и USB-гарнитура (крышка ноутбука закрыта — встроенные камера и микрофон не используются). Жалоба: «Камера чёрная, и меня тоже не слышно».',
        st:{shut:false,hwmic:true,cA:true,cS:true,cD:false,mA:true,mS:true,mD:true,bC:'block',bM:'ask',sC:'int',sM:'arr'}},
       {nom:'2. Классическое приложение Zoom',app:'desktop',cam:'int',mic:'arr',txt:'Программа Zoom, установленная на ноутбуке (классическое приложение), внешних устройств нет — только встроенные камера и массив микрофонов. Жалоба: «Изображение есть, но моего звука нет». Браузер в этом сценарии не участвует.',
        st:{shut:true,hwmic:false,cA:true,cS:true,cD:true,mA:true,mS:true,mD:false,bC:'ask',bM:'ask',sC:'int',sM:'mix'}},
@@ -973,10 +973,10 @@ code{color:var(--accent)}
     function camOK(s){ return v('shut')&&v('cA')&&(s.app==='store'?v('cS'):v('cD'))&&(s.app==='browser'?v('bC')==='allow':true)&&v('sC')===s.cam; }
     function micOK(s){ return v('hwmic')&&v('mA')&&(s.app==='store'?v('mS'):v('mD'))&&(s.app==='browser'?v('bM')==='allow':true)&&v('sM')===s.mic; }
     function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; S.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
-    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Ssenariy:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'Этот сценарий решён ✓':'Nosozlikni toping.'; upd(); }
+    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Ssenariy:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'Этот сценарий решён ✓':'Найдите неисправность.'; upd(); }
     function upd(){ var s=S[cur], c=camOK(s), m=micOK(s); var cam=w.querySelector('.a05-cam'); cam.className='a05-cam'+(c?' on':'');
-      w.querySelector('.a05-ct').textContent=!v('shut')?'Шторка закрыта — чёрное изображение':'Tasvir yo‘q';
-      w.querySelector('.a05-st').innerHTML=(c?':ik-ok: Kamera ishlayapti':':ik-xato: Kamera ishlamayapti')+'<br>'+(m?':ik-ok: Mikrofon ishlayapti':':ik-xato: Mikrofon ishlamayapti'); }
+      w.querySelector('.a05-ct').textContent=!v('shut')?'Шторка закрыта — чёрное изображение':'Нет изображения';
+      w.querySelector('.a05-st').innerHTML=(c?':ik-ok: Камера работает':':ik-xato: Камера не работает')+'<br>'+(m?':ik-ok: Микрофон работает':':ik-xato: Микрофон не работает'); }
     keys.forEach(function(k){ el(k).addEventListener('change',upd); });
     setInterval(function(){ var lv=w.querySelector('.a05-lv'); if(!lv) return; lv.style.width=micOK(S[cur])?(25+Math.random()*55)+'%':'0'; },180);
     w.querySelector('.a05-pc').addEventListener('click',function(){
@@ -985,7 +985,7 @@ code{color:var(--accent)}
       if(!micOK(s)) e.push('микрофон пока не работает');
       if(s.app!=='browser'&&(v('bC')==='allow'||v('bM')==='allow')) e.push('в этом сценарии разрешать доступ браузеру не нужно — оставьте «Спрашивать»');
       if(s.app==='store'&&(v('cD')||v('mD'))) e.push('разрешение для классических приложений в этом сценарии не нужно — ради конфиденциальности оставьте выключенным');
-      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: Ssenariy hal qilindi! '+(ok.every(Boolean)?'Все три сценария выполнены — вы на уровне «техподдержки».':'Переходите к следующему сценарию.'); }
+      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: Сценарий решён! '+(ok.every(Boolean)?'Все три сценария выполнены — вы на уровне «техподдержки».':'Переходите к следующему сценарию.'); }
       else msg.innerHTML=':ik-xato: '+e.join('; ')+'.';
     });
     w.querySelector('.a05-pr').addEventListener('click',load);
@@ -1014,7 +1014,7 @@ code{color:var(--accent)}
     w.querySelector('.a05-go').addEventListener('click',function(){
       stop();
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='Этот браузер или страница не может получить доступ к микрофону (нужно защищённое соединение — https или localhost).'; return; }
-      msg.textContent='Ruxsat so‘ralmoqda…';
+      msg.textContent='Запрашивается разрешение…';
       try{
         navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
           stream=s; var AC=window.AudioContext||window.webkitAudioContext; if(!AC){ msg.textContent='Анализ звука не поддерживается.'; return; }
@@ -1022,7 +1022,7 @@ code{color:var(--accent)}
           var buf=new Uint8Array(an.fftSize), peak=0;
           var tr=s.getAudioTracks()[0]; msg.innerHTML=':ik-ok: Ulandi: '+(tr&&tr.label?tr.label:'mikrofon')+'. Gapiring!';
           (function loop(){ an.getByteTimeDomainData(buf); var m=0; for(var i=0;i<buf.length;i++){ var d=Math.abs(buf[i]-128); if(d>m) m=d; } var p=Math.min(100,m/128*140); peak=Math.max(p,peak*0.97); bar.style.width=peak+'%'; raf=requestAnimationFrame(loop); })();
-        }).catch(function(e){ msg.innerHTML=':ik-ogoh: Mikrofon olinmadi ('+(e&&e.name?e.name:'xato')+'). Проверьте: подключено ли устройство, включены ли разрешение микрофона в Windows и разрешение сайта в браузере.'; });
+        }).catch(function(e){ msg.innerHTML=':ik-ogoh: Не удалось получить доступ к микрофону ('+(e&&e.name?e.name:'xato')+'). Проверьте: подключено ли устройство, включены ли разрешение микрофона в Windows и разрешение сайта в браузере.'; });
       }catch(e){ msg.textContent='Не удалось обратиться к микрофону.'; }
     });
   })();
@@ -1036,9 +1036,9 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Tartib almashdi","task":"<p>Студент хотел набрать в поле пароля «qwerty», но случайно нажал <kbd>Alt</kbd>+<kbd>Shift</kbd>, и раскладка переключилась на русскую.</p>","predict":{"q":"Что будет введено в поле?","o":["qwerty","йцукен","QWERTY","Hech narsa"],"a":1},"result":"йцукен","why":"Физические клавиши те же (KeyQ, KeyW…), но в русской раскладке за ними закреплены й, ц, у, к, е, н.","more":"В поле пароля символы не видны — перед входом посмотрите на надпись ENG/РУС на панели задач."},
-   {"t":"Shift пять раз","task":"<p>Во время игры студент пять раз подряд нажал <kbd>Shift</kbd>.</p>","predict":{"q":"Что может произойти?","o":["Hech narsa","Появится предложение включить «Sticky keys»","Kompyuter o‘chadi","Tartib almashadi"],"a":1},"result":"Окно «Sticky keys» (Залипание клавиш)","why":"Это функция специальных возможностей: для нажатия сочетаний Ctrl, Shift, Alt одной рукой.","more":"Если не нужно: Settings → Accessibility → Keyboard → выключите переключатель Sticky keys."},
-   {"t":"Курсор слишком медленный","task":"<p>Подключили новый 4K-монитор. Мышь 800 DPI, скорость Windows 10. Раньше был монитор 1920 пикселей.</p>","predict":{"q":"Как изменится перемещение, нужное для пересечения экрана?","o":["O‘zgarmaydi","2 barobar oshadi","2 barobar kamayadi","4 barobar oshadi"],"a":1},"result":"Увеличится в 2 раза (с ≈ 6,1 см до ≈ 12,2 см)","why":"Ширина стала 3840 вместо 1920 пикселей, а 1 дюйм по-прежнему даёт 800 пикселей. 3840 ÷ 800 × 2,54 ≈ 12,2 см.","more":"Решение: увеличить DPI до 1600 (скорость остаётся 10)."},
+  [{"t":"Раскладка переключилась","task":"<p>Студент хотел набрать в поле пароля «qwerty», но случайно нажал <kbd>Alt</kbd>+<kbd>Shift</kbd>, и раскладка переключилась на русскую.</p>","predict":{"q":"Что будет введено в поле?","o":["qwerty","йцукен","QWERTY","Ничего"],"a":1},"result":"йцукен","why":"Физические клавиши те же (KeyQ, KeyW…), но в русской раскладке за ними закреплены й, ц, у, к, е, н.","more":"В поле пароля символы не видны — перед входом посмотрите на надпись ENG/РУС на панели задач."},
+   {"t":"Shift пять раз","task":"<p>Во время игры студент пять раз подряд нажал <kbd>Shift</kbd>.</p>","predict":{"q":"Что может произойти?","o":["Ничего","Появится предложение включить «Sticky keys»","Компьютер выключается","Раскладка переключается"],"a":1},"result":"Окно «Sticky keys» (Залипание клавиш)","why":"Это функция специальных возможностей: для нажатия сочетаний Ctrl, Shift, Alt одной рукой.","more":"Если не нужно: Settings → Accessibility → Keyboard → выключите переключатель Sticky keys."},
+   {"t":"Курсор слишком медленный","task":"<p>Подключили новый 4K-монитор. Мышь 800 DPI, скорость Windows 10. Раньше был монитор 1920 пикселей.</p>","predict":{"q":"Как изменится перемещение, нужное для пересечения экрана?","o":["Не меняется","Увеличится в 2 раза","Уменьшится в 2 раза","Увеличится в 4 раза"],"a":1},"result":"Увеличится в 2 раза (с ≈ 6,1 см до ≈ 12,2 см)","why":"Ширина стала 3840 вместо 1920 пикселей, а 1 дюйм по-прежнему даёт 800 пикселей. 3840 ÷ 800 × 2,54 ≈ 12,2 см.","more":"Решение: увеличить DPI до 1600 (скорость остаётся 10)."},
    {"t":"Камера есть, приложение не видит","task":"<p>В приложении «Камера» изображение есть. Но на сайте в браузере сообщение «Камера не найдена».</p>","predict":{"q":"Что вы проверите в первую очередь?","o":["Переустановить драйвер","Разрешение сайта в браузере и разрешение для классических приложений в Windows","Подключить камеру к другому USB-порту","Переустановка Windows"],"a":1},"result":"Разрешения: сайт + desktop apps","why":"Если приложение «Камера» работает, устройство и драйвер в порядке. Проблема в следующих звеньях: разрешение для классических приложений или состояние сайта «Блокировать».","more":"Ещё одна возможная причина: камеру заняла другая программа (например, само приложение «Камера») — закройте её."}]
   </script></div>
 
@@ -1061,15 +1061,15 @@ code{color:var(--accent)}
   <p class="lead-p">7 заданий от простых к сложным, все проверяются автоматически. Три симулятора выше (тестер клавиатуры, лаборатория чувствительности, цепочка разрешений) тоже входят в оценку.</p>
 
   <div class="w-match" data-title="1. Задача и её место в Windows" data-desc="Сопоставьте каждую задачу с правильным местом настройки в Windows 10/11."><script type="application/json">
-  [["Добавить раскладку клавиатуры","Time & language → Language & region"],["Поменять кнопки для левши","Bluetooth & devices → Mouse"],["Выключить ускорение (Enhance pointer precision)","Additional mouse settings → Pointer Options"],["Настроить яркость камеры (Windows 11)","Bluetooth & devices → Cameras"],["Mikrofonni sinash","System → Sound → Input"],["Выключить доступ приложения к микрофону","Privacy & security → Microphone"],["Выключить залипание клавиш","Accessibility → Keyboard"]]
+  [["Добавить раскладку клавиатуры","Time & language → Language & region"],["Поменять кнопки для левши","Bluetooth & devices → Mouse"],["Выключить ускорение (Enhance pointer precision)","Additional mouse settings → Pointer Options"],["Настроить яркость камеры (Windows 11)","Bluetooth & devices → Cameras"],["Проверка микрофона","System → Sound → Input"],["Выключить доступ приложения к микрофону","Privacy & security → Microphone"],["Выключить залипание клавиш","Accessibility → Keyboard"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Клавиатура и мышь" data-desc="5 вопросов по практическим ситуациям."><script type="application/json">
-  [{"q":"Клавиатура полностью перестала работать, но мышь работает. Как вы введёте пароль?","o":["Через экранную клавиатуру (On-Screen Keyboard)","Никак","Правой кнопкой мыши","BIOS orqali"],"a":0,"e":"На экране входа экранную клавиатуру можно открыть и через значок «Специальные возможности»."},
+  [{"q":"Клавиатура полностью перестала работать, но мышь работает. Как вы введёте пароль?","o":["Через экранную клавиатуру (On-Screen Keyboard)","Никак","Правой кнопкой мыши","Через BIOS"],"a":0,"e":"На экране входа экранную клавиатуру можно открыть и через значок «Специальные возможности»."},
    {"q":"Какое сочетание Windows выводит список раскладок?","o":["Win + Space","Win + L","Ctrl + Alt + Del","Win + D"],"a":0,"e":"Win + L — блокировка, Win + D — рабочий стол."},
    {"q":"Мышь 1600 DPI, скорость Windows 10. Подвиньте её на 4 см. Сколько пикселей пройдёт курсор?","o":["≈ 2520","1600","6400","≈ 630"],"a":0,"e":"4 sm ≈ 1,575 dyuym; 1600 × 1,575 ≈ 2520 piksel."},
-   {"q":"Как рекомендуется оставить «Повышенную точность установки указателя» для графического дизайнера?","o":["Выключенной — чтобы движение всегда было одинаковым","Включённой — для более быстрой работы","Farqi yo‘q","Включённой только на сенсорной панели"],"a":0,"e":"Tezlanish kursor yo‘lini tezlikka bog‘laydi; aniq ishda bu xalaqit beradi."},
-   {"q":"При одновременном нажатии 4 клавиш на клавиатуре зарегистрировались только 3. Как называется это явление?","o":["Ghosting / ограничение rollover","Debounce","Input lag","Tartib almashuvi"],"a":0,"e":"Из-за матричного устройства мембранных клавиатур некоторые комбинации «пропадают»."}]
+   {"q":"Как рекомендуется оставить «Повышенную точность установки указателя» для графического дизайнера?","o":["Выключенной — чтобы движение всегда было одинаковым","Включённой — для более быстрой работы","Нет разницы","Включённой только на сенсорной панели"],"a":0,"e":"Ускорение связывает путь курсора со скоростью; в точной работе это мешает."},
+   {"q":"При одновременном нажатии 4 клавиш на клавиатуре зарегистрировались только 3. Как называется это явление?","o":["Ghosting / ограничение rollover","Debounce","Input lag","Переключение раскладки"],"a":0,"e":"Из-за матричного устройства мембранных клавиатур некоторые комбинации «пропадают»."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Расстояние для пересечения экрана" data-desc="Три строки: ширина экрана (пиксели), DPI мыши, множитель указателя Windows (дробное число, например 1.0). Выведите, на сколько см нужно подвинуть мышь, чтобы полностью пересечь экран, с точностью до одного знака в виде «Siljish: X sm» [Перемещение: X см] (1 дюйм = 2.54 см)." data-stdin="1920\n800\n1.0">
@@ -1113,13 +1113,13 @@ else:
   </script></div>
 
   <div class="w-trials" data-title="6. Диагностические сценарии" data-desc="Предскажите причину неисправности по каждому признаку."><script type="application/json">
-  [{"t":"Indikator jim","task":"<p>Sound → Input → «Test your microphone»: когда вы говорите, индикатор вообще не двигается. Выбранное устройство — «Stereo Mix».</p>","predict":{"q":"Sabab?","o":["Выбран не микрофон, а виртуальное устройство, записывающее выходной звук компьютера","Микрофон сгорел","Internet yo‘q","Kamera o‘chiq"],"a":0},"result":"Выбрано не то устройство","why":"Stereo Mix «записывает» звук, идущий на колонки, а не ваш голос.","more":"Выберите из списка гарнитуру или массив микрофонов."},
-   {"t":"Qora kvadrat","task":"<p>Приложение «Камера» открывается, лампочка камеры не горит, вместо изображения чёрный фон и значок камеры, перечёркнутый линией.</p>","predict":{"q":"Какая проверка самая быстрая?","o":["Физическая шторка или выключатель камеры на клавиатуре (F-клавиша)","Windows’ni yangilash","Monitorni almashtirish","Переподключить мышь"],"a":0},"result":"Шторка или аппаратный выключатель","why":"У многих ноутбуков есть кнопка или ползунок, электрически отключающие камеру — тогда система может вообще не видеть камеру.","more":"После этого проверьте разрешение Windows Privacy → Camera."},
-   {"t":"Ovoz «yoriladi»","task":"<p>Одногруппники вас слышат, но голос хрипит и «трескается». Громкость ввода 100, гарнитура очень близко ко рту.</p>","predict":{"q":"Что нужно делать?","o":["Уменьшить громкость ввода и немного отодвинуть микрофон","Ещё увеличить громкость ввода","Kamerani o‘chirish","Изменить расположение"],"a":0},"result":"Darajani pasaytirish","why":"Сигнал превышает предел и «обрезается» (clipping). Обычно достаточно уровня около 60–80 и расстояния в 2–3 пальца.","more":"Эта тема подробнее изучается в лабораторной работе 10 (аудиоустройства)."}]
+  [{"t":"Индикатор молчит","task":"<p>Sound → Input → «Test your microphone»: когда вы говорите, индикатор вообще не двигается. Выбранное устройство — «Stereo Mix».</p>","predict":{"q":"Sabab?","o":["Выбран не микрофон, а виртуальное устройство, записывающее выходной звук компьютера","Микрофон сгорел","Нет Интернета","Камера выключена"],"a":0},"result":"Выбрано не то устройство","why":"Stereo Mix «записывает» звук, идущий на колонки, а не ваш голос.","more":"Выберите из списка гарнитуру или массив микрофонов."},
+   {"t":"Чёрный квадрат","task":"<p>Приложение «Камера» открывается, лампочка камеры не горит, вместо изображения чёрный фон и значок камеры, перечёркнутый линией.</p>","predict":{"q":"Какая проверка самая быстрая?","o":["Физическая шторка или выключатель камеры на клавиатуре (F-клавиша)","Обновить Windows","Заменить монитор","Переподключить мышь"],"a":0},"result":"Шторка или аппаратный выключатель","why":"У многих ноутбуков есть кнопка или ползунок, электрически отключающие камеру — тогда система может вообще не видеть камеру.","more":"После этого проверьте разрешение Windows Privacy → Camera."},
+   {"t":"Звук искажается","task":"<p>Одногруппники вас слышат, но голос хрипит и «трескается». Громкость ввода 100, гарнитура очень близко ко рту.</p>","predict":{"q":"Что нужно делать?","o":["Уменьшить громкость ввода и немного отодвинуть микрофон","Ещё увеличить громкость ввода","Выключить камеру","Изменить расположение"],"a":0},"result":"Понизить уровень","why":"Сигнал превышает предел и «обрезается» (clipping). Обычно достаточно уровня около 60–80 и расстояния в 2–3 пальца.","more":"Эта тема подробнее изучается в лабораторной работе 10 (аудиоустройства)."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Разрешения камеры и микрофона" data-desc="4 вопроса по цепочке разрешений."><script type="application/json">
-  [{"q":"Какой переключатель в Windows важен для видеоурока, открытого через Chrome?","o":["Let desktop apps access your camera","Только список приложений Microsoft Store","Разрешение Location","Bildirishnomalar"],"a":0,"e":"Браузеры — классические приложения Win32."},
+  [{"q":"Какой переключатель в Windows важен для видеоурока, открытого через Chrome?","o":["Let desktop apps access your camera","Только список приложений Microsoft Store","Разрешение Location","Уведомления"],"a":0,"e":"Браузеры — классические приложения Win32."},
    {"q":"Для сайта один раз нажали «Блокировать». Что будет в следующий раз?","o":["Сайт больше не спрашивает — разрешение нужно изменить вручную через значок замка","Каждый раз спрашивает заново","Windows сам даст разрешение","Браузер нужно переустановить"],"a":0,"e":"Браузер запоминает ваше решение."},
    {"q":"Что будет, если «Camera access» выключен?","o":["Ни одно приложение и ни один браузер не смогут использовать камеру","Только браузер не сможет использовать","Только приложения Store не смогут использовать","Камера станет только чёрно-белой"],"a":0,"e":"Это общий переключатель для всего устройства."},
    {"q":"Какой подход наиболее правилен с точки зрения конфиденциальности?","o":["Разрешать только нужным приложениям, остальным оставить выключенным","Разрешить всем","Всегда оставлять всё выключенным","Только отключить драйвер"],"a":0,"e":"Принцип минимальных привилегий: приложение получает только то право, которое нужно для его работы."}]
@@ -1163,21 +1163,21 @@ else:
     (function(){
       var w=document.getElementById('a05-boss'); if(!w) return;
       var Q=[
-        ['«Не могу найти на клавиатуре знак @ — при Shift+2 выходят кавычки».',['Проверить раскладку: в русской раскладке Shift+2 даёт кавычки','Klaviaturani almashtirish','Переустановить драйвер'],0,'Rus tartibida Shift+2 — qo‘shtirnoq; ingliz (US) tartibida — @.'],
+        ['«Не могу найти на клавиатуре знак @ — при Shift+2 выходят кавычки».',['Проверить раскладку: в русской раскладке Shift+2 даёт кавычки','Заменить клавиатуру','Переустановить драйвер'],0,'В русской раскладке Shift+2 даёт кавычку, в английской (US) — @.'],
         ['«Левая кнопка мыши открывает меню, а правая выделяет».',['Переподключить мышь','Вернуть основную кнопку мыши на «Left»','Выставить скорость 10'],1,'Кто-то поменял кнопки для левши: Bluetooth & devices → Mouse → Primary button.'],
         ['«Курсор при медленном движении очень точный, при быстром улетает, в игре не могу попасть в цель».',['Увеличить DPI до 3200','Выключить Enhance pointer precision (ускорение)','Заменить коврик для мыши'],1,'Это признак ускорения: путь курсора стал зависеть от скорости.'],
         ['«В онлайн-тесте в Edge камера не работает, а в приложении «Камера» работает».',['Обновить драйвер камеры','Проверить разрешение камеры для сайта и разрешение для классических приложений','Сменить USB-порт'],1,'Приложение «Камера» работает — значит, устройство и драйвер в порядке, проблема в разрешениях браузера/классических приложений.'],
-        ['«В звонке Telegram меня слышат, но очень далеко и с шумом».',['В Sound → Input выбрать микрофон гарнитуры','Kamerani o‘chirish','Очистить кэш браузера'],0,'Ehtimol noutbukning ichki mikrofon massivi tanlangan; garnitura mikrofoni og‘izga yaqin va shovqinni kamroq oladi.'],
-        ['«На клавиатуре ничего не печатается, а мышь работает. Завтра сдавать!»',['Купить новый компьютер','Kabelni boshqa USB portga ulab, Qurilmalar dispetcherini tekshirish; vaqtincha ekran klaviaturasi','Перенастроить BIOS'],1,'Сначала самое простое: порт/кабель и определение устройства. Чтобы не прерывать работу — экранная клавиатура Win+Ctrl+O.']
+        ['«В звонке Telegram меня слышат, но очень далеко и с шумом».',['В Sound → Input выбрать микрофон гарнитуры','Выключить камеру','Очистить кэш браузера'],0,'Вероятно, выбран встроенный массив микрофонов ноутбука; микрофон гарнитуры ближе ко рту и меньше ловит шум.'],
+        ['«На клавиатуре ничего не печатается, а мышь работает. Завтра сдавать!»',['Купить новый компьютер','Подключить кабель в другой USB-порт и проверить Диспетчер устройств; временно — экранная клавиатура','Перенастроить BIOS'],1,'Сначала самое простое: порт/кабель и определение устройства. Чтобы не прерывать работу — экранная клавиатура Win+Ctrl+O.']
       ];
       var list=w.querySelector('.a05-list');
-      Q.forEach(function(q,i){ var d=document.createElement('div'); d.className='a05-q'; var p=document.createElement('p'); p.innerHTML='<b>'+(i+1)+'.</b> '+q[0]; var s=document.createElement('select'); s.setAttribute('aria-label','Murojaat '+(i+1));
+      Q.forEach(function(q,i){ var d=document.createElement('div'); d.className='a05-q'; var p=document.createElement('p'); p.innerHTML='<b>'+(i+1)+'.</b> '+q[0]; var s=document.createElement('select'); s.setAttribute('aria-label','Обращение '+(i+1));
         var o0=document.createElement('option'); o0.value='-1'; o0.textContent='— выберите первый шаг —'; s.appendChild(o0);
         q[1].forEach(function(t,k){ var o=document.createElement('option'); o.value=k; o.textContent=t; s.appendChild(o); });
         var e=document.createElement('div'); e.className='a05-e'; e.textContent=q[3]; d.appendChild(p); d.appendChild(s); d.appendChild(e); list.appendChild(d); });
       w.querySelector('.a05-bc').addEventListener('click',function(){ var qs=list.querySelectorAll('.a05-q'), ok=0; w.classList.add('shown');
         Q.forEach(function(q,i){ var v=+qs[i].querySelector('select').value; qs[i].className='a05-q '+(v===q[2]?'good':'bad'); if(v===q[2]) ok++; });
-        w.querySelector('.a05-r').innerHTML=ok===Q.length?':ik-kubok: 6 / 6 — siz fakultetning eng yaxshi navbatchisisiz! +50 XP':':ik-ogoh: '+ok+' / '+Q.length+'. Izohlarni o‘qing va qaytadan urinib ko‘ring.'; });
+        w.querySelector('.a05-r').innerHTML=ok===Q.length?':ik-kubok: 6 / 6 — вы лучший дежурный факультета! +50 XP':':ik-ogoh: '+ok+' / '+Q.length+'. Прочитайте пояснения и попробуйте снова.'; });
       w.querySelector('.a05-br').addEventListener('click',function(){ w.classList.remove('shown'); list.querySelectorAll('.a05-q').forEach(function(d){ d.className='a05-q'; d.querySelector('select').value='-1'; }); w.querySelector('.a05-r').textContent=''; });
     })();
     </script>
@@ -1196,11 +1196,11 @@ else:
     <li>Проверка микрофона: System → Sound → Input → устройство → «Test your microphone».</li>
   </ol></div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Где в Windows 11 можно настроить яркость и контраст камеры?","o":["Settings → Bluetooth & devices → Cameras","Settings → Personalization → Background","Control Panel → Fonts","Vazifalar dispetcheri"],"a":0,"e":"Если выбрать камеру, появятся предпросмотр и настройки изображения."},
+  [{"q":"Где в Windows 11 можно настроить яркость и контраст камеры?","o":["Settings → Bluetooth & devices → Cameras","Settings → Personalization → Background","Control Panel → Fonts","Диспетчер задач"],"a":0,"e":"Если выбрать камеру, появятся предпросмотр и настройки изображения."},
    {"q":"Ползунок скорости указателя на 10, мышь 800 DPI. Сколько пикселей пройдёт курсор при перемещении на один дюйм?","o":["800","400","1600","2032"],"a":0,"e":"Множитель 1 — каждый отсчёт равен одному пикселю."},
    {"q":"Какой переключатель управляет разрешением камеры для приложения, установленного из Store?","o":["Let apps access your camera (приложение в списке)","Разрешение для классических приложений","Разрешение сайта в браузере","Bluetooth"],"a":0,"e":"Приложения Store показываются в списке по отдельности."},
    {"q":"Как быстрее всего увидеть, что микрофон работает?","o":["В Sound → Input двигается ли индикатор, когда вы говорите","Увеличив яркость экрана","С помощью тестера клавиатуры","Переименовав устройство"],"a":0,"e":"Если индикатор молчит — сигнал не доходит до ОС."},
-   {"q":"Два монитора одной ширины: 1920 и 3840 пикселей. Как изменить DPI, чтобы сохранить то же ощущение перемещения?","o":["2 barobar oshirasiz","2 barobar kamaytirasiz","O‘zgartirmaysiz","4 barobar oshirasiz"],"a":0,"e":"Пикселей в 2 раза больше — DPI тоже должен быть в 2 раза больше (или множитель)."}]
+   {"q":"Два монитора одной ширины: 1920 и 3840 пикселей. Как изменить DPI, чтобы сохранить то же ощущение перемещения?","o":["Увеличите в 2 раза","Уменьшите в 2 раза","Не измените","Увеличите в 4 раза"],"a":0,"e":"Пикселей в 2 раза больше — DPI тоже должен быть в 2 раза больше (или множитель)."}]
   </script></div>
 </section>
 
@@ -1465,7 +1465,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1576,7 +1576,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

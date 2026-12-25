@@ -654,10 +654,10 @@ code{color:var(--accent)}
    {"t":"Очередь печати (print queue)","d":"Список документов, отправленных на принтер, но ещё не напечатанных. У каждого документа есть состояние: в очереди, печатается, приостановлен, ошибка."},
    {"t":"Print Spooler (служба буферизации)","d":"Служба Windows: временно хранит документы на диске и по очереди передаёт их принтеру. Если зависнет — вся печать остановится."},
    {"t":"Принтер по умолчанию (default printer)","d":"Принтер, который автоматически выбирается в окне «Печать». Windows может управлять им сама (последний использованный) или вы можете задать его жёстко."},
-   {"t":"Двусторонняя печать (duplex)","d":"Varaqning ikkala tomoniga chop etish. Avtomatik duplex — printer o‘zi aylantiradi; qo‘lda — varaqlarni o‘zingiz qayta qo‘yasiz."},
+   {"t":"Двусторонняя печать (duplex)","d":"Печать на обеих сторонах листа. Автоматический дуплекс — принтер переворачивает сам; ручной — вы сами вставляете листы повторно."},
    {"t":"Пробная страница (test page)","d":"Специальная страница, которую Windows печатает из свойств принтера: подтверждает, что драйвер, порт и подключение в порядке."},
    {"t":"Ресурс картриджа (page yield)","d":"Примерно на сколько страниц хватает картриджа или тонера (обычно по стандартной странице с заполнением 5%). Нужен для расчёта стоимости страницы."},
-   {"t":"Printer porti","d":"Путь, по которому Windows обращается к принтеру: USB001, порт TCP/IP (IP-адрес), WSD (автоматически найденный в сети)."}
+   {"t":"Порт принтера","d":"Путь, по которому Windows обращается к принтеру: USB001, порт TCP/IP (IP-адрес), WSD (автоматически найденный в сети)."}
   ]
   </script></div>
 </section>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
 
   <h3>Порядок выполнения</h3>
   <div class="w-order" data-title="Последовательность лабораторной работы" data-desc="В каком порядке выполняется установка и настройка принтера?"><script type="application/json">
-  ["Распаковка: снять транспортные ленты и защитные плёнки, установить картридж","Загрузить бумагу, подключить питание и напечатать собственную пробную страницу принтера (страницу конфигурации)","Подключить принтер по USB или по сети","Добавить принтер в Windows (автоматически или по IP-адресу)","Напечатать пробную страницу из Windows","Настроить принтер по умолчанию и параметры печати","Поработать с очередью и выполнить сценарии неисправностей","Hisobotni rasmiylashtirish"]
+  ["Распаковка: снять транспортные ленты и защитные плёнки, установить картридж","Загрузить бумагу, подключить питание и напечатать собственную пробную страницу принтера (страницу конфигурации)","Подключить принтер по USB или по сети","Добавить принтер в Windows (автоматически или по IP-адресу)","Напечатать пробную страницу из Windows","Настроить принтер по умолчанию и параметры печати","Поработать с очередью и выполнить сценарии неисправностей","Оформление отчёта"]
   </script></div>
 
   <h3>Этап 1. Распаковка и первый запуск</h3>
@@ -814,17 +814,17 @@ Running  Spooler   Print Spooler</pre></div>
   (function(){
     var w=document.getElementById('a06-q'); if(!w) return;
     var S=[
-      {nom:'1. Oflayn',txt:'Секретарь кафедры: «Я отправила два документа, принтер включён, бумага есть, но ничего не печатается. В заголовке окна очереди что-то написано». Цель: оба документа напечатаны.',
+      {nom:'1. Не в сети',txt:'Секретарь кафедры: «Я отправила два документа, принтер включён, бумага есть, но ничего не печатается. В заголовке окна очереди что-то написано». Цель: оба документа напечатаны.',
        st:{paused:false,offline:true,jam:false,spool:true,manage:false,def:'mfp'},jobs:[['Referat.docx',6,'wait',0],['Jadval.xlsx',2,'wait',0]],target:'Jadval.xlsx',tp:2,goal:function(){ return printed('Referat.docx')&&printed('Jadval.xlsx'); }},
-      {nom:'2. Qog‘oz tiqildi',txt:'Dekanat: «Kurs ishi.pdf (12 bet) 4-betda to‘xtadi, printer ekranida xato. Orqasidagi bilet ham chiqmayapti.» Maqsad: kurs ishi <b>to‘liq</b> (12 bet, boshdan) va bilet chop etilsin, hech biri bekor qilinmasin.',
+      {nom:'2. Замятие бумаги',txt:'Деканат: «Kurs ishi.pdf (12 стр.) остановился на 4-й странице, на экране принтера ошибка. Билет, стоящий за ним, тоже не выходит». Цель: курсовая напечатана <b>полностью</b> (12 стр., сначала) и билет тоже, ничего не отменено.',
        st:{paused:false,offline:false,jam:true,spool:true,manage:false,def:'mfp'},jobs:[['Kurs ishi.pdf',12,'error',4],['Bilet.pdf',1,'wait',0]],target:'Bilet.pdf',tp:1,goal:function(){ return printed('Kurs ishi.pdf',true)&&printed('Bilet.pdf'); }},
-      {nom:'3. Navbat qotdi',txt:'Kecha bekor qilingan «Eski.docx» navbatda «O‘chirilmoqda» holatida osilib qolgan va hech narsa o‘tkazmayapti. Uni yana bekor qilish yordam bermayapti. Maqsad: osilgan hujjat yo‘qolsin, Spooler ishlab tursin va «Diplom.pdf» (8 bet) chop etilsin.',
+      {nom:'3. Очередь зависла',txt:'Отменённый вчера «Eski.docx» завис в очереди в состоянии «Удаление» и ничего не пропускает. Повторная отмена не помогает. Цель: зависший документ исчез, Spooler работает, а «Diplom.pdf» (8 стр.) напечатан.',
        st:{paused:false,offline:false,jam:false,spool:true,manage:false,def:'mfp'},jobs:[['Eski.docx',3,'deleting',0],['Diplom.pdf',8,'wait',0]],target:'Diplom.pdf',tp:8,goal:function(){ return st.spool&&!jobs.some(function(j){return j.s==='deleting';})&&printed('Diplom.pdf'); }},
-      {nom:'4. Boshqa printerga',txt:'Laborant: «Hujjatni yuborsam, printer jim, lekin fayl saqlash oynasi chiqadi.» Standart printer — Microsoft Print to PDF, Windows uni o‘zi boshqaryapti. Maqsad: Ofis MFP doimiy standart printer bo‘lsin va «Buyruq.docx» unda chop etilsin.',
+      {nom:'4. На другой принтер',txt:'Лаборант: «Отправляю документ — принтер молчит, а открывается окно сохранения файла». Принтер по умолчанию — Microsoft Print to PDF, им управляет сама Windows. Цель: Ofis MFP стал постоянным принтером по умолчанию и на нём напечатан «Buyruq.docx».',
        st:{paused:false,offline:false,jam:false,spool:true,manage:true,def:'pdf'},jobs:[],target:'Buyruq.docx',tp:2,goal:function(){ return !st.manage&&st.def==='mfp'&&printed('Buyruq.docx'); }}
     ];
     var cur=0, ok=[false,false,false,false], st={}, jobs=[], sel=-1, log=[], seq=0;
-    var N={wait:'Navbatda',printing:'Chop etilmoqda',paused:'To‘xtatilgan',error:'Ошибка — замятие бумаги',deleting:'O‘chirilmoqda…',printed:'Chop etildi'};
+    var N={wait:'В очереди',printing:'Печатается',paused:'Приостановлено',error:'Ошибка — замятие бумаги',deleting:'Удаляется…',printed:'Напечатано'};
     function printed(n,full){ return jobs.some(function(j){ return j.n===n&&j.s==='printed'&&(!full||j.clean); }); }
     function q(s){ return w.querySelector(s); }
     function load(){ var s=S[cur]; st=JSON.parse(JSON.stringify(s.st)); jobs=s.jobs.map(function(j){ return {id:++seq,n:j[0],p:j[1],s:j[2],d:j[3],clean:j[3]===0}; }); sel=-1; log=[]; tabs(); q('.a06-sc').innerHTML='<b>Ssenariy:</b> '+s.txt; q('.a06-msg').textContent=ok[cur]?'Этот сценарий решён ✓':'Найдите неисправность и устраните её.'; draw(); }
@@ -836,13 +836,13 @@ Running  Spooler   Print Spooler</pre></div>
         var c=j.s==='error'?' class="err"':(j.s==='printed'?' class="okc"':'');
         tr.innerHTML='<td>'+j.n+'</td><td'+c+'>'+N[j.s]+'</td><td>'+j.d+' / '+j.p+'</td>';
         tr.addEventListener('click',function(){ sel=i; draw(); }); tb.appendChild(tr); });
-      if(!jobs.length){ var tr=document.createElement('tr'); tr.innerHTML='<td colspan="3" style="color:var(--muted)">Navbat bo‘sh</td>'; tb.appendChild(tr); }
-      var ps=[]; if(!st.spool) ps.push('Spooler ishlamayapti'); if(st.offline) ps.push('Oflayn foydalanish'); if(st.paused) ps.push('To‘xtatilgan'); if(st.jam) ps.push('Ошибка');
-      q('.a06-pst').textContent=ps.length?'— '+ps.join(', '):'— Tayyor';
+      if(!jobs.length){ var tr=document.createElement('tr'); tr.innerHTML='<td colspan="3" style="color:var(--muted)">Очередь пуста</td>'; tb.appendChild(tr); }
+      var ps=[]; if(!st.spool) ps.push('Spooler не работает'); if(st.offline) ps.push('Работать автономно'); if(st.paused) ps.push('Приостановлено'); if(st.jam) ps.push('Ошибка');
+      q('.a06-pst').textContent=ps.length?'— '+ps.join(', '):'— Готово';
       w.querySelector('[data-p="paused"]').checked=st.paused; w.querySelector('[data-p="offline"]').checked=st.offline; w.querySelector('[data-p="manage"]').checked=st.manage;
-      q('.a06-def').textContent='Standart printer: '+(st.def==='mfp'?'Ofis MFP':'Microsoft Print to PDF')+(st.manage?' (Windows boshqaradi)':'');
+      q('.a06-def').textContent='Принтер по умолчанию: '+(st.def==='mfp'?'Офисное МФУ':'Microsoft Print to PDF')+(st.manage?' (управляет Windows)':'');
       q('.a06-lcd').textContent=st.jam?'ОШИБКА: Замятие бумаги. Откройте заднюю крышку.':'Готов. Лоток A4: бумага есть.';
-      q('.a06-svc').textContent='Holat: '+(st.spool?'Ishlamoqda (Running)':'To‘xtatilgan (Stopped)');
+      q('.a06-svc').textContent='Holat: '+(st.spool?'Выполняется (Running)':'Остановлена (Stopped)');
       q('.a06-out').textContent=log.join(' · ');
     }
     function act(a){
@@ -850,10 +850,10 @@ Running  Spooler   Print Spooler</pre></div>
       if(['pause','resume','restart','cancel'].indexOf(a)>=0&&!j){ say('Сначала выберите документ'); draw(); return; }
       if(['pause','resume','restart','cancel','cancelall','send'].indexOf(a)>=0&&!st.spool&&a!=='send'){ say('Spooler не работает — окно очереди не отвечает'); draw(); return; }
       switch(a){
-        case 'pause': if(j.s==='wait'||j.s==='printing'){ j.s='paused'; say(j.n+' to‘xtatildi'); } else say('В этом состоянии приостановить нельзя'); break;
-        case 'resume': if(j.s==='paused'){ j.s='wait'; say(j.n+' davom ettirildi'); } else if(j.s==='error') say('Документ с ошибкой «Продолжить» не восстанавливает — перезапустите его'); else say('Hujjat to‘xtatilmagan'); break;
+        case 'pause': if(j.s==='wait'||j.s==='printing'){ j.s='paused'; say(j.n+' остановлена'); } else say('В этом состоянии приостановить нельзя'); break;
+        case 'resume': if(j.s==='paused'){ j.s='wait'; say(j.n+' возобновлено'); } else if(j.s==='error') say('Документ с ошибкой «Продолжить» не восстанавливает — перезапустите его'); else say('Документ не приостановлен'); break;
         case 'restart': if(j.s==='printed'||j.s==='deleting') say('Этот документ нельзя перезапустить'); else { j.s='wait'; j.d=0; j.clean=true; say(j.n+' перезапущен с начала'); } break;
-        case 'cancel': if(j.s==='deleting') say(j.n+' по-прежнему «Удаляется…» — очередь зависла'); else if(j.s==='printed') say('Уже напечатан'); else { j.s='deleting'; var jj=j; setTimeout(function(){ if(jj.s==='deleting'){ jobs.splice(jobs.indexOf(jj),1); sel=-1; draw(); } },500); say(j.n+' bekor qilinmoqda'); } break;
+        case 'cancel': if(j.s==='deleting') say(j.n+' по-прежнему «Удаляется…» — очередь зависла'); else if(j.s==='printed') say('Уже напечатан'); else { j.s='deleting'; var jj=j; setTimeout(function(){ if(jj.s==='deleting'){ jobs.splice(jobs.indexOf(jj),1); sel=-1; draw(); } },500); say(j.n+' отменяется'); } break;
         case 'cancelall': jobs.forEach(function(x){ if(x.s!=='printed'&&x.s!=='deleting'){ x.s='deleting'; (function(xx){ setTimeout(function(){ var k=jobs.indexOf(xx); if(k>=0&&xx.s==='deleting'){ jobs.splice(k,1); sel=-1; draw(); } },500); })(x); } }); say('Все документы отменяются'); break;
         case 'default': if(st.manage) say('Включено «Windows управляет» — кнопка «Set as default» не появляется'); else { st.def='mfp'; say('Ofis MFP стал принтером по умолчанию'); } break;
         case 'send': var s=S[cur]; if(!st.spool){ say('Spooler не работает — документ не отправлен'); break; } if(st.def==='pdf'){ say(s.target+' → Microsoft Print to PDF: появилось окно «Сохранить файл», бумага не вышла'); break; } jobs.push({id:++seq,n:s.target,p:s.tp,s:'wait',d:0,clean:true}); say(s.target+' добавлен в очередь Ofis MFP'); break;
@@ -867,10 +867,10 @@ Running  Spooler   Print Spooler</pre></div>
       draw(); check(false);
     }
     w.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){ act(b.getAttribute('data-a')); }); });
-    w.querySelectorAll('[data-p]').forEach(function(c){ c.addEventListener('change',function(){ var k=c.getAttribute('data-p'); if(!st.spool&&k!=='manage'){ c.checked=st[k]; say('Spooler ishlamayapti'); draw(); return; } st[k]=c.checked; if(k==='manage'&&c.checked) st.def='pdf'; say(c.parentNode.textContent.trim()+': '+(c.checked?'yoqildi':'o‘chirildi')); draw(); }); });
+    w.querySelectorAll('[data-p]').forEach(function(c){ c.addEventListener('change',function(){ var k=c.getAttribute('data-p'); if(!st.spool&&k!=='manage'){ c.checked=st[k]; say('Spooler не работает'); draw(); return; } st[k]=c.checked; if(k==='manage'&&c.checked) st.def='pdf'; say(c.parentNode.textContent.trim()+': '+(c.checked?'yoqildi':'удалено')); draw(); }); });
     function check(btn){ var g=S[cur].goal(); if(g&&!ok[cur]){ ok[cur]=true; tabs(); }
-      if(g) q('.a06-msg').innerHTML=':ik-ok: Ssenariy hal qilindi! '+(ok.every(Boolean)?'Все четыре сценария выполнены — вы «доктор» принтеров.':'Переходите к следующему сценарию.');
-      else if(btn) q('.a06-msg').innerHTML=':ik-xato: Maqsadga hali erishilmadi. Navbat sarlavhasi, qurilma ekrani va xizmat holatiga qarang.'; }
+      if(g) q('.a06-msg').innerHTML=':ik-ok: Сценарий решён! '+(ok.every(Boolean)?'Все четыре сценария выполнены — вы «доктор» принтеров.':'Переходите к следующему сценарию.');
+      else if(btn) q('.a06-msg').innerHTML=':ik-xato: Цель пока не достигнута. Посмотрите на заголовок очереди, экран устройства и состояние службы.'; }
     setInterval(function(){
       if(!st.spool||st.offline||st.paused) return;
       var a=null; for(var i=0;i<jobs.length;i++){ if(jobs[i].s!=='printed'&&jobs[i].s!=='paused'){ a=jobs[i]; break; } }
@@ -930,17 +930,17 @@ Running  Spooler   Print Spooler</pre></div>
     function fm(x){ return Math.round(x).toLocaleString('ru-RU'); }
     function upd(){
       var n=Math.max(1,parseInt(g('n'),10)||1), c=Math.max(1,parseInt(g('c'),10)||1), pps=+g('pps'), dup=g('dup')==='1', sh=sheets(n,c,pps,dup);
-      w.querySelector('[data-o="sheets"]').textContent='Varaq: '+sh+' · sahifa yuzasi: '+(c*Math.ceil(n/pps));
+      w.querySelector('[data-o="sheets"]').textContent='Листов: '+sh+' · sahifa yuzasi: '+(c*Math.ceil(n/pps));
       var cp=+g('cp')||0, y=Math.max(1,+g('y')||1), pp=+g('pp')||0;
-      if(!cp&&!pp){ w.querySelector('[data-o="cost"]').textContent='Narxlarni kiriting'; return; }
+      if(!cp&&!pp){ w.querySelector('[data-o="cost"]').textContent='Введите цены'; return; }
       var t=cp/y, s=pp/500, tot=c*Math.ceil(n/pps)*t+sh*s;
-      w.querySelector('[data-o="cost"]').textContent='1 sahifa toneri: '+t.toFixed(1)+' so‘m · 1 varaq: '+s.toFixed(1)+' so‘m · jami: '+fm(tot)+' so‘m';
+      w.querySelector('[data-o="cost"]').textContent='1 sahifa toneri: '+t.toFixed(1)+' сум · 1 лист: '+s.toFixed(1)+' сум · всего: '+fm(tot)+' сум';
     }
     w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
     var A=[sheets(50,3,1,true),sheets(37,2,2,true),sheets(120,1,4,false)];
     w.querySelector('.a06-cc').addEventListener('click',function(){ var ins=w.querySelectorAll('.a06-t input'), ok=0;
       ins.forEach(function(inp,i){ var good=parseInt(inp.value,10)===A[i]; inp.className=good?'y':'n'; if(good) ok++; });
-      w.querySelector('.a06-m').innerHTML=ok===3?':ik-ok: 3 / 3 — to‘g‘ri! Kalkulyatorda ham tekshirib ko‘ring.':':ik-xato: '+ok+' / 3. Formula: tomonlar = ⌈sahifa ÷ varaqdagi sahifa⌉; ikki tomonlamada varaq = ⌈tomonlar ÷ 2⌉; keyin × nusxa.'; });
+      w.querySelector('.a06-m').innerHTML=ok===3?':ik-ok: 3 / 3 — верно! Проверьте и на калькуляторе.':':ik-xato: '+ok+' / 3. Формула: стороны = ⌈страницы ÷ страниц на листе⌉; при двусторонней печати листы = ⌈стороны ÷ 2⌉; затем × копии.'; });
     upd();
   })();
   </script>
@@ -953,10 +953,10 @@ Running  Spooler   Print Spooler</pre></div>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Navbat sarlavhasi","task":"<p>В заголовке окна очереди написано: <b>«Ofis MFP — Use Printer Offline»</b>. Принтер включён и в сети.</p>","predict":{"q":"Hujjatlar chiqadimi?","o":["Ha, darhol","Нет — документы в автономном режиме на принтер не отправляются","Faqat birinchisi","Faqat qora-oq"],"a":1},"result":"Chiqmaydi","why":"Если отмечено «Use printer offline», Windows удерживает документы в очереди.","more":"Окно очереди → меню Printer → снимите галочку."},
-   {"t":"Ошибка и «Продолжить»","task":"<p>Документ в состоянии «Ошибка — замятие бумаги». Студент вынул замятый лист и ищет в очереди для документа «Продолжить».</p>","predict":{"q":"Какое действие самое верное?","o":["«Перезапустить» (Restart) документ","Отправить документ ещё раз","Kompyuterni o‘chirish","Drayverni o‘chirish"],"a":0},"result":"Qayta boshlash","why":"Restart печатает документ с начала, и очередь идёт. Повторная отправка добавляет вторую копию в конец очереди, а первый остаётся в состоянии ошибки.","more":"Некоторые принтеры после извлечения листа продолжают сами — но может остаться недопечатанная страница."},
-   {"t":"IP o‘zgardi","task":"<p>Printer TCP/IP port 192.168.1.50 orqali qo‘shilgan. Router qayta yoqildi, printer endi 192.168.1.73 manzilni oldi.</p>","predict":{"q":"Что произойдёт в Windows?","o":["Ничего не изменится","Принтер отображается как offline, документы остаются в очереди","Принтер сам найдёт новый адрес","IP компьютера изменится"],"a":1},"result":"Printer oflayn","why":"Порт TCP/IP обращается к старому адресу. Ответа нет — принтер «offline».","more":"Yechim: printerga statik IP yoki routerda DHCP rezervatsiya; yoki portni yangi IP ga o‘zgartirish (Printer xususiyatlari → Portlar)."},
-   {"t":"Varaqda 4 sahifa","task":"<p>30 слайдов, 4 страницы на листе, двусторонняя печать, 1 копия.</p>","predict":{"q":"Сколько листов нужно?","o":["4","8","15","30"],"a":0},"result":"4 varaq","why":"⌈30 ÷ 4⌉ = 8 tomon; ikki tomonlama ⌈8 ÷ 2⌉ = 4 varaq.","more":"Текст становится очень мелким — 2 или 4 страницы подходят для слайдов, а не для текста."}]
+  [{"t":"Заголовок очереди","task":"<p>В заголовке окна очереди написано: <b>«Ofis MFP — Use Printer Offline»</b>. Принтер включён и в сети.</p>","predict":{"q":"Выходят ли документы?","o":["Да, сразу","Нет — документы в автономном режиме на принтер не отправляются","Только первый","Только чёрно-белая"],"a":1},"result":"Не выводится","why":"Если отмечено «Use printer offline», Windows удерживает документы в очереди.","more":"Окно очереди → меню Printer → снимите галочку."},
+   {"t":"Ошибка и «Продолжить»","task":"<p>Документ в состоянии «Ошибка — замятие бумаги». Студент вынул замятый лист и ищет в очереди для документа «Продолжить».</p>","predict":{"q":"Какое действие самое верное?","o":["«Перезапустить» (Restart) документ","Отправить документ ещё раз","Выключить компьютер","Удалить драйвер"],"a":0},"result":"Перезапуск","why":"Restart печатает документ с начала, и очередь идёт. Повторная отправка добавляет вторую копию в конец очереди, а первый остаётся в состоянии ошибки.","more":"Некоторые принтеры после извлечения листа продолжают сами — но может остаться недопечатанная страница."},
+   {"t":"Изменился IP","task":"<p>Принтер добавлен через TCP/IP-порт 192.168.1.50. Роутер перезагрузили, и принтер получил новый адрес 192.168.1.73.</p>","predict":{"q":"Что произойдёт в Windows?","o":["Ничего не изменится","Принтер отображается как offline, документы остаются в очереди","Принтер сам найдёт новый адрес","IP компьютера изменится"],"a":1},"result":"Принтер не в сети","why":"Порт TCP/IP обращается к старому адресу. Ответа нет — принтер «offline».","more":"Решение: статический IP принтеру или резервирование DHCP на роутере; либо изменить порт на новый IP (Свойства принтера → Порты)."},
+   {"t":"4 страницы на листе","task":"<p>30 слайдов, 4 страницы на листе, двусторонняя печать, 1 копия.</p>","predict":{"q":"Сколько листов нужно?","o":["4","8","15","30"],"a":0},"result":"4 листа","why":"⌈30 ÷ 4⌉ = 8 tomon; ikki tomonlama ⌈8 ÷ 2⌉ = 4 varaq.","more":"Текст становится очень мелким — 2 или 4 страницы подходят для слайдов, а не для текста."}]
   </script></div>
 
   <h3>Форма отчёта</h3>
@@ -985,8 +985,8 @@ Running  Spooler   Print Spooler</pre></div>
   [{"q":"Каков путь добавления сетевого принтера по IP-адресу?","o":["Printers & scanners → Add device → Add manually → по адресу TCP/IP","Диспетчер устройств → Клавиатуры","Settings → Network → Proxy","Панель управления → Шрифты"],"a":0,"e":"Ссылка «Add manually» появляется через несколько секунд после поиска."},
    {"q":"Откуда печатается пробная страница?","o":["Printers & scanners → имя принтера → Print test page","Word → Файл → Создать","Диспетчер задач → Процессы","services.msc"],"a":0,"e":"Классический способ: Printer properties → General → Test page."},
    {"q":"Какое средство открывается для перезапуска службы Print Spooler?","o":["services.msc","msinfo32","dxdiag","devmgmt.msc"],"a":0,"e":"В окне Services: Print Spooler → Restart."},
-   {"q":"Каждый раз принтером по умолчанию становится последний использованный. Какой параметр тому причиной?","o":["«Let Windows manage my default printer»","«Use printer offline»","«Saralash» (Collate)","«Varaqdagi sahifalar»"],"a":0,"e":"Нужно выключить его, а затем нажать «Set as default» на нужном принтере."},
-   {"q":"Что нужно сделать, чтобы USB-принтером могли пользоваться и другие компьютеры сети?","o":["Printer properties → Sharing → «Share this printer»","Принтер обязательно подключить к Wi-Fi","Drayverni o‘chirish","Spooler’ni to‘xtatish"],"a":0,"e":"При этом компьютер, к которому подключён принтер, обязательно должен быть включён."}]
+   {"q":"Каждый раз принтером по умолчанию становится последний использованный. Какой параметр тому причиной?","o":["«Let Windows manage my default printer»","«Use printer offline»","«Разобрать по копиям» (Collate)","«Страниц на листе»"],"a":0,"e":"Нужно выключить его, а затем нажать «Set as default» на нужном принтере."},
+   {"q":"Что нужно сделать, чтобы USB-принтером могли пользоваться и другие компьютеры сети?","o":["Printer properties → Sharing → «Share this printer»","Принтер обязательно подключить к Wi-Fi","Удалить драйвер","Остановить Spooler"],"a":0,"e":"При этом компьютер, к которому подключён принтер, обязательно должен быть включён."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Сколько листов бумаги?" data-desc="Четыре строки: число страниц документа, число копий, страниц на листе (1, 2 или 4), тип печати (1 — односторонняя, 2 — двусторонняя). Выведите нужное число листов в виде «Varaq: X» (Varaq = листы)." data-stdin="50\n3\n1\n2">
@@ -1025,18 +1025,18 @@ print(f"Hafta: {kun // kun_hafta}")
   </script></div>
 
   <div class="w-order" data-title="5. Очистка зависшей очереди" data-desc="Расставьте шаги, выполняемые на настоящем компьютере, в правильном порядке."><script type="application/json">
-  ["Попытаться отменить документ в окне очереди обычным способом","Win+R → services.msc ni ochish","Остановить службу Print Spooler","C:\\Windows\\System32\\spool\\PRINTERS papkasidagi fayllarni o‘chirish","Запустить службу Print Spooler","Отправить нужный документ заново и напечатать пробную страницу"]
+  ["Попытаться отменить документ в окне очереди обычным способом","Win+R → открыть services.msc","Остановить службу Print Spooler","Удалить файлы в папке C:\\Windows\\System32\\spool\\PRINTERS","Запустить службу Print Spooler","Отправить нужный документ заново и напечатать пробную страницу"]
   </script></div>
 
   <div class="w-trials" data-title="6. Диагноз по признаку" data-desc="Предскажите причину в каждом случае."><script type="application/json">
-  [{"t":"Sahifada chiziqlar","task":"<p>Лазерный принтер на каждой странице оставляет в одном и том же месте вертикальную серую полосу.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Дефект/загрязнение барабана (drum) или картриджа","Drayver eskirgan","Слабый сигнал Wi-Fi","Слишком белая бумага"],"a":0},"result":"Барабан или картридж","why":"Повторяющийся дефект на странице — признак механической части (барабан, вал). Программная проблема такой одинаковой полосы не даёт.","more":"Профилактика и чистка — в Лабораторной работе 19."},
-   {"t":"Iyeroglif belgilar","task":"<p>Только что установленный принтер вместо документа печатает много листов непонятных символов.</p>","predict":{"q":"Sabab?","o":["Выбран неверный драйвер (другая модель или язык)","Toner tugagan","Qog‘oz nam","Низкое разрешение монитора"],"a":0},"result":"Драйвер не подходит","why":"Принтер не понимает пришедшие команды и печатает их как текст.","more":"Установите драйвер производителя, предназначенный именно для этой модели."},
-   {"t":"Rangli emas","task":"<p>Струйный принтер печатает цветную картинку только в красновато-синих тонах, жёлтого нет.</p>","predict":{"q":"Nimani tekshirasiz?","o":["Уровень жёлтых чернил и прочистку сопел","Print Spooler","IP manzil","Двусторонний режим"],"a":0},"result":"Жёлтый картридж/сопло","why":"Отсутствие одного цвета — чернила этого цвета закончились или его сопло засохло.","more":"Страница «Проверка сопел» в сервисном меню принтера показывает, какого цвета нет."}]
+  [{"t":"Полосы на странице","task":"<p>Лазерный принтер на каждой странице оставляет в одном и том же месте вертикальную серую полосу.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Дефект/загрязнение барабана (drum) или картриджа","Драйвер устарел","Слабый сигнал Wi-Fi","Слишком белая бумага"],"a":0},"result":"Барабан или картридж","why":"Повторяющийся дефект на странице — признак механической части (барабан, вал). Программная проблема такой одинаковой полосы не даёт.","more":"Профилактика и чистка — в Лабораторной работе 19."},
+   {"t":"Непонятные иероглифы","task":"<p>Только что установленный принтер вместо документа печатает много листов непонятных символов.</p>","predict":{"q":"Sabab?","o":["Выбран неверный драйвер (другая модель или язык)","Тонер закончился","Бумага влажная","Низкое разрешение монитора"],"a":0},"result":"Драйвер не подходит","why":"Принтер не понимает пришедшие команды и печатает их как текст.","more":"Установите драйвер производителя, предназначенный именно для этой модели."},
+   {"t":"Не цветная печать","task":"<p>Струйный принтер печатает цветную картинку только в красновато-синих тонах, жёлтого нет.</p>","predict":{"q":"Что вы проверите?","o":["Уровень жёлтых чернил и прочистку сопел","Print Spooler","IP-адрес","Двусторонний режим"],"a":0},"result":"Жёлтый картридж/сопло","why":"Отсутствие одного цвета — чернила этого цвета закончились или его сопло засохло.","more":"Страница «Проверка сопел» в сервисном меню принтера показывает, какого цвета нет."}]
   </script></div>
 
   <div class="w-tf" data-title="7. Параметры печати" data-desc="Верны ли утверждения?"><script type="application/json">
-  [{"s":"Если «Collate» включено, 3 копии выходят в порядке 1,2,3 · 1,2,3 · 1,2,3.","a":true,"e":"O‘chiq bo‘lsa: 1,1,1 · 2,2,2 · 3,3,3."},
-   {"s":"Диапазон «1-5, 8» напечатает 6 страниц.","a":true,"e":"1, 2, 3, 4, 5 va 8."},
+  [{"s":"Если «Collate» включено, 3 копии выходят в порядке 1,2,3 · 1,2,3 · 1,2,3.","a":true,"e":"Если выключено: 1,1,1 · 2,2,2 · 3,3,3."},
+   {"s":"Диапазон «1-5, 8» напечатает 6 страниц.","a":true,"e":"1, 2, 3, 4, 5 и 8."},
    {"s":"Двусторонний режим, заданный в Printing preferences, действует только на один документ.","a":false,"e":"Printing preferences — значения по умолчанию, они влияют на все следующие документы. Для одного документа меняется в окне Ctrl+P."},
    {"s":"Microsoft Print to PDF — не настоящий принтер, он сохраняет документ в PDF-файл.","a":true,"e":"Это виртуальный принтер: вместо «печати» появляется окно сохранения файла."}]
   </script></div>
@@ -1085,14 +1085,14 @@ print(f"Hafta: {kun // kun_hafta}")
       function build(){ items=shuffle(GOOD.map(function(t){return {t:t,g:true,x:false};}).concat(BAD.map(function(t){return {t:t,g:false,x:false};}))); draw(); w.querySelector('.a06-r').textContent=''; }
       function draw(){ ul.innerHTML=''; items.forEach(function(it,i){ var li=document.createElement('li'); if(it.x) li.className='x';
         var sp=document.createElement('span'); sp.textContent=it.t; var u=document.createElement('button'); u.type='button'; u.textContent='↑'; u.setAttribute('aria-label','Наверх');
-        var x=document.createElement('button'); x.type='button'; x.textContent=it.x?'↺':'✕'; x.setAttribute('aria-label','Chiqarib tashlash');
+        var x=document.createElement('button'); x.type='button'; x.textContent=it.x?'↺':'✕'; x.setAttribute('aria-label','Извлечь');
         u.addEventListener('click',function(){ if(i>0){ var t=items[i-1]; items[i-1]=items[i]; items[i]=t; draw(); } });
         x.addEventListener('click',function(){ it.x=!it.x; draw(); });
         li.appendChild(sp); li.appendChild(u); li.appendChild(x); ul.appendChild(li); }); }
       w.querySelector('.a06-bc').addEventListener('click',function(){
         var lis=ul.querySelectorAll('li'), exOk=items.every(function(it){ return it.x===!it.g; }), kept=items.filter(function(it){ return !it.x; }), ord=kept.length===GOOD.length&&kept.every(function(it,i){ return it.t===GOOD[i]; });
         var k=0; items.forEach(function(it,i){ if(it.x){ lis[i].classList.add(it.g?'bad':'good'); } else { lis[i].classList.add(it.g&&GOOD[k]===it.t?'good':'bad'); k++; } });
-        w.querySelector('.a06-r').innerHTML=exOk&&ord?':ik-kubok: Reja mukammal! Ertaga ertalab kafedra chop etadi. +50 XP':(exOk?':ik-ogoh: Ortiqchalar to‘g‘ri topildi, lekin tartibda xato bor (qizil qatorlar).':':ik-xato: Chiqarib tashlanganlar orasida xato bor — zararli 3 ta harakatni toping.');
+        w.querySelector('.a06-r').innerHTML=exOk&&ord?':ik-kubok: План идеален! Завтра утром кафедра напечатает. +50 XP':(exOk?':ik-ogoh: Лишнее найдено верно, но в порядке есть ошибки (красные строки).':':ik-xato: Среди исключённого есть ошибка — найдите 3 вредных действия.');
       });
       w.querySelector('.a06-br').addEventListener('click',build);
       build();
@@ -1113,11 +1113,11 @@ print(f"Hafta: {kun // kun_hafta}")
     <li>Листов = копии × ⌈⌈страниц ÷ страниц на листе⌉ ÷ сторон⌉.</li>
   </ol></div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"В заголовке окна очереди написано «Paused». Что нужно сделать?","o":["Снять галочку «Pause printing» в меню принтера","Drayverni o‘chirish","Переустановить компьютер","Qog‘ozni almashtirish"],"a":0,"e":"Приостановлен весь принтер — документы ждут в очереди."},
-   {"q":"Пробная страница Windows напечаталась. Что это подтверждает?","o":["Драйвер, порт и подключение работают правильно","Kartrij to‘la","Printer rangli","Spooler o‘chirilgan"],"a":0,"e":"Пробная страница проверяет весь путь — от Windows до принтера."},
+  [{"q":"В заголовке окна очереди написано «Paused». Что нужно сделать?","o":["Снять галочку «Pause printing» в меню принтера","Удалить драйвер","Переустановить компьютер","Заменить бумагу"],"a":0,"e":"Приостановлен весь принтер — документы ждут в очереди."},
+   {"q":"Пробная страница Windows напечаталась. Что это подтверждает?","o":["Драйвер, порт и подключение работают правильно","Картридж полный","Цветной принтер","Spooler выключен"],"a":0,"e":"Пробная страница проверяет весь путь — от Windows до принтера."},
    {"q":"Что произойдёт, если Print Spooler остановлен?","o":["Печатать из любой программы нельзя","Не печатается только цвет","Принтер работает быстрее","Работает только PDF-принтер"],"a":0,"e":"Все принтеры (и виртуальные) работают через Spooler."},
    {"q":"Документ на 25 страниц, 4 копии, двусторонняя печать, 1 страница на листе. Сколько листов?","o":["52","50","100","26"],"a":0,"e":"⌈25 ÷ 2⌉ = 13 varaq × 4 = 52."},
-   {"q":"Картридж стоит K сум, его ресурс — R страниц. Как рассчитывается стоимость тонера одной страницы?","o":["K ÷ R","K × R","R ÷ K","K − R"],"a":0,"e":"Kartrij narxini u chop etadigan sahifalar soniga bo‘lamiz; unga varaq narxi qo‘shiladi."}]
+   {"q":"Картридж стоит K сум, его ресурс — R страниц. Как рассчитывается стоимость тонера одной страницы?","o":["K ÷ R","K × R","R ÷ K","K − R"],"a":0,"e":"Цену картриджа делим на число страниц, которые он печатает; к этому добавляется цена листа."}]
   </script></div>
 </section>
 
@@ -1493,7 +1493,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

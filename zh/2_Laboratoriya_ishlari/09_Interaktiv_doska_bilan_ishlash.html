@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/09_Interaktiv_doska_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/09_Interaktiv_doska_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/09_Interaktiv_doska_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/09_Interaktiv_doska_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/09_Interaktiv_doska_bilan_ishlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "laboratoriya", "num": 9, "prog": "ztv", "title": "交互式白板的使用", "lead": "交互式白板不是“大号触摸屏”，而是一条<b>投影仪 + 传感器 + 电脑 + 软件</b>的链路。今天我们连接它、<b>校准</b>它（否则线条会偏离手指位置），在白板软件中使用笔、记号笔、橡皮和页面——先在浏览器里的迷你白板上，再在教室的真实白板上。", "duration": "2 个学时（80 分钟）", "goals": ["解释交互式白板系统的组成部分及它们之间的连接", "将白板连接到计算机（图像走 HDMI/VGA，传感器走 USB），并在 Windows 中绑定到正确的显示器", "完成 4 点和 9 点校准并评估精度", "在白板软件中使用笔、记号笔、橡皮擦、撤销和页面功能", "区分电阻、电磁、红外和光学技术", "判断交互式白板使用中的主要故障"], "plan": ["交互式白板的使用"], "file": "09_Interaktiv_doska_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "laboratoriya", "num": 9, "prog": "ztv", "title": "交互式白板的使用", "lead": "交互式白板不是“大号触摸屏”，而是一条<b>投影仪 + 传感器 + 电脑 + 软件</b>的链路。今天我们连接它、<b>校准</b>它（否则线条会偏离手指位置），在白板软件中使用笔、记号笔、橡皮和页面——先在浏览器里的迷你白板上，再在教室的真实白板上。", "duration": "2课时（80分钟）", "goals": ["解释交互式白板系统的组成部分及它们之间的连接", "将白板连接到计算机（图像走 HDMI/VGA，传感器走 USB），并在 Windows 中绑定到正确的显示器", "完成 4 点和 9 点校准并评估精度", "在白板软件中使用笔、记号笔、橡皮擦、撤销和页面功能", "区分电阻、电磁、红外和光学技术", "判断交互式白板使用中的主要故障"], "plan": ["交互式白板的使用"], "file": "09_Interaktiv_doska_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"交互式白板 （IWB）","d":"触摸到的表面会被传送给计算机，例如鼠标或笔."},
-   {"t":"交互式平面板 （IFP）","d":"没有投影仪的大型液晶/LED显示屏 + 传感器层.通常包含自己的计算机 （Android或OPS模块）."},
-   {"t":"Kalibrlash (orientatsiya)","d":"将传感器坐标调整为图像坐标：连续触摸屏幕上出现的标记 （4，9或更多）."},
-   {"t":"红外框","d":"在桌面边缘的IQ有发光器和接收器. 指可以阻断光线，并检测坐标. 它支持多触摸."},
-   {"t":"Rezistiv sirt","d":"两个透气层在压力下碰到.它可以处理任何东西，但表面是柔软的并且很容易受到摩擦."},
-   {"t":"Elektromagnit pero","d":"表面下面的线圈可以定位笔，非常精确，但用手指是不行的."},
-   {"t":"超短焦点投影机 （UST）","d":"它靠近桌子的顶部，从几十厘米远处提供更大的图像 - 几乎没有教师的影子."},
-   {"t":"数字墨水 （油墨）","d":"用笔绘制的线条可以存储在桌面应用程序中，导出到PDF或转换为文本."},
-   {"t":"Doska dasturi","d":"页面，笔，标签，形状，文本，图片和出口工具：OpenBoard （免费），SMART Notebook，ActivInspire，微软白板."}
+   {"t":"交互式白板（Interactive Whiteboard，IWB）","d":"触摸表面 + 投影仪 + 计算机。表面上的触摸以鼠标或笔信号的形式传给计算机。"},
+   {"t":"交互式平板（Interactive Flat Panel，IFP）","d":"无需投影仪的大型LCD/LED显示屏 + 触摸层。通常内置计算机（Android或OPS模块）。"},
+   {"t":"Kalibrlash (orientatsiya)","d":"将传感器坐标与画面坐标对齐：依次触摸屏幕上出现的靶点（4个、9个或更多）。"},
+   {"t":"红外框","d":"白板边缘的红外发射器和接收器阵列。手指遮挡光线即可确定坐标。支持多点触控。"},
+   {"t":"电阻式表面","d":"两层导电膜在压力下接触。任何物体都能操作，但表面柔软、易划伤。"},
+   {"t":"Elektromagnit pero","d":"表面下的导线网格检测专用笔的位置。非常精确，但不能用手指操作。"},
+   {"t":"超短焦投影仪（UST）","d":"安装在白板上方很近处，几十厘米距离即可投出大画面——几乎不会出现教师的影子。"},
+   {"t":"数字墨迹（ink）","d":"用笔画出的线条。可保存在白板软件中、导出为PDF或转换为文字。"},
+   {"t":"白板软件","d":"页面、笔、荧光笔、形状、文字、图片和导出工具：OpenBoard（免费）、SMART Notebook、ActivInspire、Microsoft Whiteboard。"}
   ]
   </script></div>
 </section>
@@ -791,7 +791,7 @@ code{color:var(--accent)}
     function calErr(){ var m=0; [[20,20],[620,20],[620,340],[20,340],[320,180],[320,40],[100,300]].forEach(function(p){ var r=map(sense(p)); m=Math.max(m,Math.hypot(r[0]-p[0],r[1]-p[1])); }); return m; }
     function reset(){ newSensor(); C={a:[1,0,0],b:[0,1,0]}; cal=null; calDone=false; lastErr=null;
       pages=[[{tool:'pen',color:'#111827',w:3,pre:true,pts:[[466,170],[478,158],[490,176],[502,160],[514,178],[526,162],[538,176]]}]]; pg=0; used={undo:false};
-      q('.a09-res').textContent=''; MSG.textContent='画一个没有校准的！'; paint(); renderTasks(); }
+      q('.a09-res').textContent=''; MSG.textContent='传感器未校准——画一画试试！'; paint(); renderTasks(); }
     var calDone=false, lastErr=null;
     function solve3(M,v){ // Gauss
       var A=M.map(function(r,i){ return r.concat([v[i]]); }), n=3, i, j, k;
@@ -809,19 +809,19 @@ code{color:var(--accent)}
         C={a:solve3(M,vx),b:solve3(M,vy)};
       }
       lastErr=calErr(); calDone=true;
-      q('.a09-err').textContent='Kalibrlash xatosi: '+lastErr.toFixed(1)+' px ('+cal.n+' nuqta)';
-      MSG.textContent=lastErr<=6?'校准了！这条线现在出现在指针的下面.':'错误很大 重新校准'+(boss&&cal.n===4?' (qiyshiq sensor uchun 9 nuqta kerak)':'')+'.';
+      q('.a09-err').textContent='校准误差： '+lastErr.toFixed(1)+' px ('+cal.n+' 个点）';
+      MSG.textContent=lastErr<=6?'校准完成！现在线条就出现在光标下方。':'误差较大——请重新校准'+(boss&&cal.n===4?' （倾斜的传感器需要9个点）':'')+'.';
     }
     function startCal(n){ var xs=n===4?[.1,.9]:[.1,.5,.9], tg=[]; xs.forEach(function(y){ xs.forEach(function(x){ tg.push([x*W,y*H]); }); });
-      if(n===4) tg=[tg[0],tg[1],tg[3],tg[2]]; cal={n:n,tg:tg,raw:[],i:0}; MSG.textContent='点击标志中心： 1 / '+n; paint(); }
+      if(n===4) tg=[tg[0],tg[1],tg[3],tg[2]]; cal={n:n,tg:tg,raw:[],i:0}; MSG.textContent='请点击靶心：1 / '+n; paint(); }
     function pos(e){ var r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]; }
     function drawStroke(s){ if(s.pts.length<1) return; ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
       ctx.strokeStyle=s.color; ctx.lineWidth=s.w; ctx.globalAlpha=s.tool==='hl'?.38:1; ctx.beginPath(); ctx.moveTo(s.pts[0][0],s.pts[0][1]);
       for(var i=1;i<s.pts.length;i++) ctx.lineTo(s.pts[i][0],s.pts[i][1]); if(s.pts.length===1) ctx.lineTo(s.pts[0][0]+.1,s.pts[0][1]); ctx.stroke(); ctx.restore(); }
     function paint(){ ctx.clearRect(0,0,W,H); ctx.fillStyle='#FBFBFE'; ctx.fillRect(0,0,W,H);
       ctx.strokeStyle='#E5E7EB'; ctx.lineWidth=1; for(var x=40;x<W;x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      if(pg===0){ ctx.fillStyle='#1E1B4B'; ctx.font='700 20px 服装，没有字体'; ctx.fillText('主题： 基尔赫戈夫定律',24,40);
-        ctx.font='600 18px Plus 雅加达 Sans，无字体'; ctx.fillStyle='#DC2626'; ctx.fillText('muhim',WORD.x+8,WORD.y+19);
+      if(pg===0){ ctx.fillStyle='#1E1B4B'; ctx.font='700 20px Outfit, sans-serif'; ctx.fillText('课题：基尔霍夫定律',24,40);
+        ctx.font='600 18px Plus Jakarta Sans, sans-serif'; ctx.fillStyle='#DC2626'; ctx.fillText('muhim',WORD.x+8,WORD.y+19);
         ctx.fillStyle='#6B7280'; ctx.font='12px JetBrains Mono, monospace'; ctx.fillText('xato',486,198);
         DOTS.forEach(function(d,i){ ctx.fillStyle='#2563EB'; ctx.beginPath(); ctx.arc(d[0],d[1],6,0,7); ctx.fill(); ctx.fillStyle='#1E3A8A'; ctx.fillText(['A','B','C'][i],d[0]+9,d[1]-8); }); }
       (pages[pg]||[]).forEach(drawStroke); if(drawing) drawStroke(drawing);
@@ -829,7 +829,7 @@ code{color:var(--accent)}
       q('.a09-pg').textContent='Sahifa '+(pg+1)+' / '+pages.length; }
     function nearStroke(s,p,r){ for(var i=0;i<s.pts.length;i++){ if(Math.hypot(s.pts[i][0]-p[0],s.pts[i][1]-p[1])<=r) return true; } return false; }
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); var p=pos(e);
-      if(cal){ cal.raw.push(sense(p)); cal.i++; if(cal.i>=cal.n){ fit(); cal=null; paint(); renderTasks(); } else { MSG.textContent='点击图标中心： '+(cal.i+1)+' / '+cal.n; paint(); } return; }
+      if(cal){ cal.raw.push(sense(p)); cal.i++; if(cal.i>=cal.n){ fit(); cal=null; paint(); renderTasks(); } else { MSG.textContent='请点击靶心： '+(cal.i+1)+' / '+cal.n; paint(); } return; }
       var m=map(sense(p)); try{ cv.setPointerCapture(e.pointerId); }catch(er){}
       if(tool==='er'){ eraseAt(m); drawing={tool:'er',pts:[]}; return; }
       drawing={tool:tool,color:tool==='hl'?'#FACC15':color,w:tool==='hl'?18:3,pts:[m]}; paint(); });
@@ -846,19 +846,19 @@ code{color:var(--accent)}
     q('.a09-next').addEventListener('click',function(){ if(pg<pages.length-1){ pg++; paint(); } });
     q('.a09-cal4').addEventListener('click',function(){ startCal(4); });
     q('.a09-cal9').addEventListener('click',function(){ startCal(9); });
-    q('.a09-boss').addEventListener('click',function(){ boss=!boss; this.classList.toggle('on',boss); reset(); q('.a09-err').textContent='校准错误： 不为测量'; MSG.textContent=boss?'主持人：传感器安装得很窄. 错误值 ≤ 4 px':'Oddiy rejim.'; });
+    q('.a09-boss').addEventListener('click',function(){ boss=!boss; this.classList.toggle('on',boss); reset(); q('.a09-err').textContent='校准误差：未测量'; MSG.textContent=boss?'Boss关：传感器装歪了。请把误差控制在≤ 4 px。':'普通模式。'; });
     function T(){ var P0=pages[0]||[], tri=P0.some(function(s){ return s.tool==='pen'&&s.color==='#DC2626'&&DOTS.every(function(d){ return nearStroke(s,d,14); }); });
       var hl=P0.some(function(s){ if(s.tool!=='hl') return false; var xs=s.pts.filter(function(p){ return p[1]>=WORD.y-4&&p[1]<=WORD.y+WORD.h+4; }).map(function(p){return p[0];}); if(!xs.length) return false; return Math.min.apply(null,xs)<=WORD.x+16&&Math.max.apply(null,xs)>=WORD.x+WORD.w-10; });
       var era=!P0.some(function(s){ return s.pre; });
       var p2=pages.length>=2&&pages.slice(1).some(function(L){ return L.some(function(s){ return s.color==='#059669'||s.color==='#2563EB'; }); });
       var lim=boss?4:6;
-      return [[calDone&&lastErr!==null&&lastErr<=lim,'校准盘 （误差 ≤ '+lim+' px)'],[tri,'用红色笔将点A，B和C连接成一条直线 （三角形）'],[hl,'用黄色的标记符填写所有"重要"'],[era,'删除错误的行'],[used.undo,'画出多一条线，用Bekor取消'],[p2,'添加一个新页面，用蓝色或绿色笔写入']]; }
+      return [[calDone&&lastErr!==null&&lastErr<=lim,'请校准白板（误差≤ '+lim+' px)'],[tri,'用红笔一笔连接A、B、C三点（三角形）'],[hl,'用黄色荧光笔把“重要”一词完全涂亮'],[era,'用橡皮擦掉标着“错误”的线条'],[used.undo,'画一条多余的线，再用“撤销”取消'],[p2,'新增一页，并用蓝笔或绿笔在上面书写']]; }
     function renderTasks(mark){ var t=T(); q('.a09-tasks').innerHTML=t.map(function(x,i){ return '<div class="'+(mark?(x[0]?'ok':'no'):(x[0]?'ok':''))+'">'+(x[0]?'✓ ':'○ ')+(i+1)+'. '+x[1]+'</div>'; }).join(''); return t; }
     q('.a09-chk').addEventListener('click',function(){ var t=renderTasks(true), got=t.filter(function(x){return x[0];}).length;
-      q('.a09-res').textContent=got+' / 6'+(got===6?(boss?' ，老板被打败了！你已经控制了这颗硬质的传感器.':' ，好了！现在尝试老板模式.'):'');
+      q('.a09-res').textContent=got+' / 6'+(got===6?(boss?' ——Boss被击败了！连歪的传感器也听你指挥了。':' ——太好了！现在试试Boss模式。'):'');
       w.querySelector('.w-score').textContent=got+' / 6';
-      if(window.KG&&KG.setScore) KG.setScore(boss?'a09-boss':'a09-board',got,6,boss?'主持人： 紧传感器':'Mini-doska vazifalari'); });
-    q('.a09-reset').addEventListener('click',function(){ reset(); q('.a09-err').textContent='校准错误： 不为测量'; });
+      if(window.KG&&KG.setScore) KG.setScore(boss?'a09-boss':'a09-board',got,6,boss?'Boss关：歪的传感器':'迷你白板任务'); });
+    q('.a09-reset').addEventListener('click',function(){ reset(); q('.a09-err').textContent='校准误差：未测量'; });
     reset();
   })();
   </script>
@@ -876,10 +876,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="在真实白板上试一试"><script type="application/json">
-  [{"t":"在扩展模式下触摸","task":"<p>在校准板上 Win+P → <b>扩展</b> 选择\"点击\"，然后按一下桌面的中心.</p>","predict":{"q":"标签会出现在哪里？","o":["通常在笔记本电脑屏幕上 ， 传感器连接到显示器1","始终在正确的触点","Hech qayerda","在两个屏幕上同时显示"],"a":0},"result":"在大多数系统中，触摸会在笔记本电脑屏幕上的某个点上动.","why":"Windows 将传感器连接到一个特定的显示屏. 扩展时，板是另一个显示屏，而连接则保持原来的状态.","more":"平板电脑设置 → 通过调整将传感器连接到平板显示屏或返回重复."},
-   {"t":"投影机被移除了","task":"<p>校准后，将投影机 （或屏幕图像） 移动几厘米并重新绘制.</p>","predict":{"q":"Nima bo‘ladi?","o":["线移动过笔尖需要重新校准","什么都不会改变","Doska o‘chadi","只有颜色改变"],"a":0},"result":"这条线在移动方向上偏离了圆珠的尖端.","why":"传感器坐标没有改变，而图像则移动了.","more":"Shu sababli proyektor va doska qattiq mahkamlanadi; har dars boshida tez tekshiruv qiling."},
-   {"t":"阴影和手","task":"<p>在校准时，请立在标记的前面，让你的影子遮住标志.</p>","predict":{"q":"这可能会有什么结果？","o":["如果未明确点击图标中心  ，则会出现校准错误","Kalibrlash tezlashadi","Proyektor o‘chadi","影子不会影响任何东西"],"a":0},"result":"图标变得不见了，点击位置偏离了，错误变得更大.","why":"校准精度取决于每个点的触摸精度.","more":"站在一边，伸出手臂.在UST投影机上，阴影问题是少得多的."},
-   {"t":"用两个手指","task":"<p>在红外框板或面板上 ，用两只手指放大图像 （针缩放）.</p>","predict":{"q":"Ishlaydimi?","o":["如果IQ框架支持多触摸  是","Hech qachon","仅在电磁盘上","只有在 VGA 上"],"a":0},"result":"多触摸IQ框和面板可以检测两种或更多的接触.","why":"IQ ramka bir vaqtda bir nechta to‘silgan nurni aniqlay oladi; elektromagnit doska esa faqat pero bilan ishlaydi.","more":"为了让多个学生同时在纸板上打字， 多触点的数量是一个重要的参数."}]
+  [{"t":"扩展模式下的触摸","task":"<p>在已校准的白板上选择Win+P → <b>扩展</b>，然后触摸白板中心。</p>","predict":{"q":"光标会出现在哪里？","o":["常常在笔记本屏幕上——传感器绑定在1号显示器","总是正好在触摸处","Hech qayerda","同时出现在两个屏幕上"],"a":0},"result":"在许多系统中，触摸会“跑到”笔记本屏幕的对应位置。","why":"Windows把触摸设备绑定到特定显示器。扩展模式下白板是另一个显示器，而绑定关系保持原样。","more":"通过Tablet PC设置 → 设置把传感器绑定到白板显示器，或改回复制模式。"},
+   {"t":"投影仪移位了","task":"<p>校准后把投影仪（或画面）移动几厘米，再画一次。</p>","predict":{"q":"会发生什么？","o":["线条偏离笔尖——需要重新校准","什么都不会改变","白板关机","只有颜色改变"],"a":0},"result":"线条沿移位方向偏离笔尖。","why":"传感器坐标没变，画面却移动了——校准对应关系被破坏。","more":"因此投影仪和白板要牢固固定；每节课开始时快速检查一下。"},
+   {"t":"影子与手","task":"<p>校准时直接站在靶点前，让影子遮住它。</p>","predict":{"q":"可能会有什么后果？","o":["靶心点得不准——校准误差增大","校准变快","投影仪关机","影子毫无影响"],"a":0},"result":"靶点看不见，点击位置偏移——误差变大。","why":"校准精度取决于每个点触摸的准确程度。","more":"请站到侧面伸手点击。超短焦投影仪的阴影问题少得多。"},
+   {"t":"用两根手指","task":"<p>在红外框白板或平板上试着用两根手指放大图片（pinch-zoom）。</p>","predict":{"q":"Ishlaydimi?","o":["如果红外框支持多点触控——可以","从不","只有电磁白板可以","只有接VGA时可以"],"a":0},"result":"支持多点触控的红外框和平板能识别两个及以上触点。","why":"红外框能同时检测多束被遮挡的光线；电磁白板只能用专用笔。","more":"要让多名学生同时在白板上书写，多点触控点数是重要参数。"}]
   </script></div>
 </section>
 
@@ -888,23 +888,23 @@ code{color:var(--accent)}
   <p class="lead-p">迷你白板模拟器中的 6 项任务是第一道题。下面是后续题目，由易到难。</p>
 
   <div class="w-match" data-title="2. 技术 → 特点" data-desc="将每种传感器技术与其最典型的特点配对。"><script type="application/json">
-  [["Rezistiv","在压力下工作，表面柔软且易受摩擦"],
-   ["Elektromagnit","只有使用特殊的笔，它才会非常清晰."],
-   ["红外框","Chetlardagi nurlar to‘ri; barmoq va multitouch"],
-   ["光学式（摄像头）","角落上的摄像头会看到笔或手指"],
-   ["Ultratovush + IQ","可以安装在任何板上的模块，接收电波信号"],
-   ["Interaktiv panel","没有投影机的大屏幕，里面通常是自己的电脑"]]
+  [["Rezistiv","靠压力工作，表面柔软易划伤"],
+   ["Elektromagnit","只能用专用笔，非常精确"],
+   ["红外框","边缘光线网格；支持手指和多点触控"],
+   ["光学式（摄像头）","角落里的摄像头“看到”笔或手指"],
+   ["Ultratovush + IQ","接收笔信号、可装在任意白板上的模块"],
+   ["交互式平板","无需投影仪的大屏，通常内置计算机"]]
   </script></div>
 
   <div class="w-order" data-title="3. 准备顺序" data-desc="将课前准备交互式白板的步骤排序。"><script type="application/json">
-  ["将投影机和笔记本连接到HDMI，选择源","连接 USB 传感器","在设备控制器中检查是否发现传感器","Win+P → 重复，调整权限","校准 （4 或 9 点）","检查角和中心的精度","在桌面应用程序中打开课程文件"]
+  ["用HDMI连接投影仪和笔记本，选择信号源","连接白板的USB传感器线","在设备管理器中检查传感器是否已识别","Win+P → 复制，匹配分辨率","校准（4点或9点）","检查四角和中心的精度","在白板软件中打开课件"]
   </script></div>
 
   <div class="w-quiz" data-title="4. Windows 与白板" data-desc="4 道题：系统设置。"><script type="application/json">
-  [{"q":"在哪里可以手动显示传感器属于什么屏幕？","o":["控制面板 → 平台电脑设置 → 配置","设置 → 自定义 → 背景","任务调度 → 进程","投影仪菜单 → Aspect"],"a":0,"e":"允许您选择 Tablet PC Settings → Display → Setup 的传感器/显示屏."},
-   {"q":"在设备控制器中，板式传感器通常出现在哪个部分？","o":["人工界面设备","Disk drives","Network adapters","Batteries"],"a":0,"e":"传感器屏幕属于HID （人类接口设备） 类的设备，它们是 HID-compliant触摸屏."},
-   {"q":"在桌面应用程序中，什么格式最适合保存画作以供学生共享？","o":["PDF","EXE","BAT","DLL"],"a":0,"e":"PDF istalgan qurilmada ochiladi; dastur formatini esa keyingi tahrir uchun ham saqlab qo‘ying."},
-   {"q":"超短焦点投影机对交互式平面板的主要优势是什么？","o":["老师的影子几乎没有落下 ，眼睛也没有发光","始终允许4K","不需要校准","Ovoz sifatliroq"],"a":0,"e":"这样，UST就靠近投影板的顶部，光线几乎平行地落在投影板上."}]
+  [{"q":"在哪里手动指定传感器属于哪个显示器？","o":["控制面板 → Tablet PC设置 → 设置","设置 → 个性化 → 背景","任务管理器 → 进程","投影仪菜单 → Aspect"],"a":0,"e":"Tablet PC Settings → Display → Setup可以选择触摸／笔显示器。"},
+   {"q":"白板传感器通常出现在设备管理器的哪个类别下？","o":["Human Interface Devices","Disk drives","Network adapters","Batteries"],"a":0,"e":"触摸屏属于HID（人机接口设备）类——“HID-compliant touch screen”。"},
+   {"q":"白板上的内容用什么格式保存便于发给学生？","o":["PDF","EXE","BAT","DLL"],"a":0,"e":"PDF在任何设备上都能打开；软件自有格式也请保留，以便日后编辑。"},
+   {"q":"超短焦投影仪用于交互式白板的主要优点是什么？","o":["几乎没有教师影子，光线也不刺眼","分辨率总是4K","无需校准","音质更好"],"a":0,"e":"超短焦投影仪紧靠白板上方，光线几乎与板面平行投射。"}]
   </script></div>
 
   <h3>5. 真实白板操作：3 页微课</h3>
@@ -919,17 +919,17 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-tf" data-title="6. 维护与安全" data-desc="关于正确使用白板的 5 个说法。"><script type="application/json">
-  [{"s":"交互式平板可以用普通的笔写字，然后用酒精液涂抹.","a":false,"e":"许多板材不适合使用片和强溶剂. 使用制造商推的清洁剂和微纤维纸巾."},
-   {"s":"红外框中的尘埃和微小物体可能会产生\"假触感\".","a":true,"e":"任何遮住框光线的东西都被视为触摸."},
-   {"s":"在电磁板上，你可以用手指画.","a":false,"e":"电磁技术只能使用特殊的钢笔."},
-   {"s":"长时间着投影机的灯光，会伤害眼睛.","a":true,"e":"Doskaga yozayotganda auditoriyaga qaraganda nurga tik qaramang; UST proyektor bu xavfni kamaytiradi."},
-   {"s":"每个月一次，即使投影机被移动.","a":false,"e":"如果投影机或图像移动，则需要立即重新校准."}]
+  [{"s":"可以用普通记号笔在交互式白板上书写，然后用酒精擦掉。","a":false,"e":"许多白板并不适用记号笔和强溶剂。请使用厂商推荐的清洁剂和超细纤维布。"},
+   {"s":"红外框上的灰尘和小物件会造成“误触”。","a":true,"e":"任何遮挡边框光线的东西都会被当作触摸。"},
+   {"s":"电磁白板上可以用手指画图。","a":false,"e":"电磁技术只能用专用笔工作。"},
+   {"s":"长时间站在白板前面对投影光线对眼睛有害。","a":true,"e":"在白板上书写时，转向听众时不要直视光束；超短焦投影仪可降低这一风险。"},
+   {"s":"每月校准一次就够了，即使投影仪移位也一样。","a":false,"e":"投影仪或画面一旦移位，应立即重新校准。"}]
   </script></div>
 
   <div class="w-quiz" data-title="7. 故障诊断" data-desc="3 个问题情景。"><script type="application/json">
-  [{"q":"桌面显示图像，但完全不响应触摸. 第一个检查？","o":["是否连接了USB传感器电缆并显示在设备控制器中","Proyektor fokusi","Win+P 中选了复制","Ruxsat 4K mi"],"a":0,"e":"图像和传感器是独立的道，如果有图像而没有触摸，那么问题就在于传感器."},
-   {"q":"这条线总是从笔尖右出两厘米. 解决方法？","o":["Qayta kalibrlash","Drayverni o‘chirish","增加投影机亮度","选择其他笔颜色"],"a":0,"e":"一直移动表示校准不合适."},
-   {"q":"在日落时分，智商标志会自动显示在板上.","o":["强烈的阳光会阻碍智商传感器闭窗","Lampa eskirgan","电缆太短了","Sahifalar ko‘pligi"],"a":0,"e":"太阳光有红外线的频谱，它会使摄像机."}]
+  [{"q":"白板有画面，但对触摸毫无反应。首先检查什么？","o":["USB传感器线是否接好、设备管理器中能否看到该设备","投影仪焦距","Win+P 中选了复制","Ruxsat 4K mi"],"a":0,"e":"图像和传感器是两条独立通道。有画面而无触摸，问题就在传感器通道。"},
+   {"q":"线条总是出现在笔尖右侧2厘米处。怎么解决？","o":["重新校准","卸载驱动","提高投影仪亮度","换一种画笔颜色"],"a":0,"e":"固定偏移说明校准对应关系已被破坏。"},
+   {"q":"晴天时红外框白板自己“乱点”。原因和解决办法是什么？","o":["强烈阳光干扰红外传感器——拉上窗帘","Lampa eskirgan","线缆太短","页面太多"],"a":0,"e":"阳光中含有红外光谱，会“迷惑”边框的接收器。"}]
   </script></div>
 </section>
 
@@ -962,11 +962,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-globus:</span><b>远程课堂</b>在视频会议中共享白板画面——在家的学生也能实时看到所画内容。</div>
   </div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"交互式平板通过多少主通道连接到计算机？","o":["两个：图像 （HDMI/VGA） 和传感器 （USB）","一个：只有HDMI","一个： 只有USB","三个：HDMI，VGA，LAN 所有这些都是必要的."],"a":0,"e":"图像从电脑传到投影机，触摸坐标从桌面传到计算机."},
-   {"q":"校准可以调整什么？","o":["将传感器坐标转换为图像坐标","Proyektor yorug‘ligini","Ovoz balandligini","Fayl formatini"],"a":0,"e":"校准将触点与图像中的特定位置联系起来."},
-   {"q":"哪些技术不能使用手指？","o":["Elektromagnit","红外框","Rezistiv","Optik"],"a":0,"e":"电磁板只能感知特定的信号."},
-   {"q":"如果图像很粗，那么哪个校准更精确？","o":["9 nuqtali","4 nuqtali","1 nuqtali","不需要校准"],"a":0,"e":"更多的点也可以考虑度和不平衡."},
-   {"q":"黄色的标记符与笔有什么不同？","o":["显示透明和宽下面的文字","Faqat qalinroq","O‘chirib bo‘lmaydi","仅写文本"],"a":0,"e":"标签是半透明的，可以显示出重要的位置."}]
+  [{"q":"交互式白板通过几条主要通道与计算机相连？","o":["两条：图像（HDMI/VGA）和传感器（USB）","一条：仅HDMI","一条：仅USB","三条：HDMI、VGA、LAN——缺一不可"],"a":0,"e":"图像从计算机传到投影仪，触摸坐标从白板传回计算机。"},
+   {"q":"校准对齐的是什么？","o":["传感器坐标与画面坐标","投影仪亮度","音量","文件格式"],"a":0,"e":"校准把触摸点与画面上的准确位置对应起来。"},
+   {"q":"哪种技术不能用手指操作？","o":["Elektromagnit","红外框","Rezistiv","光学"],"a":0,"e":"电磁白板只能感应专用笔的信号。"},
+   {"q":"画面歪斜时，哪种校准更准确？","o":["9 点式","4 点式","1 点式","无需校准"],"a":0,"e":"点数越多，越能把歪斜和不平整也考虑进去。"},
+   {"q":"黄色荧光笔（highlighter）的线条与画笔线条有何不同？","o":["半透明且较宽——下面的文字仍可见","只是更粗","无法擦除","只能写文字"],"a":0,"e":"荧光笔是半透明的，用来突出重点。"}]
   </script></div>
 </section>
 
@@ -988,18 +988,18 @@ code{color:var(--accent)}
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习课题：<b>“交互式白板和交互式平板功能研究”</b>（6 学时）。针对你题号中的场景，依据官方技术数据比较至少 2 款交互式白板和 2 款交互式平板（传感器技术、多点触控点数、尺寸、分辨率、接口、软件、内置计算机）。论证你的选择，并在白板软件中制作 3 页示范课。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["小学一年级：孩子们必须同时在板上写字 （多次触摸很重要）.",
-   "校园大厅： 150个座位，可以从最后一排看到.",
-   "计算机实验室：编码和图表，使用精确的笔.",
-   "农村学校：预算有限，使用现有的投影机和简单的桌子 （可携带模块）.",
-   "会议室：与文件解读和视频会议相结合.",
-   "化学柜：充满灰尘和湿度，窗户是阳光下降的.",
-   "包容性课堂：可调节座椅使用者的高度.",
-   "语言培训中心：使用音频和视频，麦克风和扬声器.",
-   "工程系：展示图纸和CAD文件.",
-   "幼儿园：安全，可持续和简单的界面.",
-   "企业的学习中心：多个房间，一个面板，集中的管理.",
-   "远程学习工作室：把板上写的东西直接传送给直播."]
+  ["小学低年级：孩子们需要同时在白板上书写（多点触控很重要）。",
+   "大学阶梯教室：150座，最后一排也要看得清。",
+   "计算机实验室：代码和电路图，需用笔精确操作。",
+   "乡村学校：预算有限，利用现有投影仪和普通黑板（便携模块）。",
+   "会议室：在文档上批注并与视频会议集成。",
+   "化学实验室：灰尘和湿气多，窗户有阳光直射。",
+   "融合教育教室：可为坐轮椅的学生调节高度。",
+   "语言培训中心：音视频材料，使用麦克风和音箱。",
+   "工程教研室：展示图纸和CAD文件。",
+   "幼儿园：安全、耐用、界面简单。",
+   "企业培训中心：多个房间配同款平板，集中管理。",
+   "远程教学演播室：把白板上的书写内容实时直播。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1196,7 +1196,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1210,7 +1210,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1231,7 +1231,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1342,7 +1342,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

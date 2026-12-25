@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"Juftlash (pairing)","d":"Two Bluetooth devices can recognize each other and exchange encryption keys. it's done once, then the connection is automatic."},
-   {"t":"Juftlash rejimi","d":"The device is visible to others and ready for pairing, typically turned on by pressing a button, with the light quickly extinguished."},
-   {"t":"Numeric Comparison is performed by","d":"Ikkala ekranda 6 xonali raqam chiqadi; mos kelsa — tasdiqlanadi. Telefon va kompyuter uchun."},
-   {"t":"Enter the passkey entry","d":"The computer dials a number, you pick it up on your keyboard and press Enter -- for Bluetooth keyboards."},
-   {"t":"Profile (such as A2DP, HFP, or HID)","d":"The type of task that can be performed over Bluetooth: A2DP stereo music, HFP microphone speaking, HID keyboard/mouse, AVRCP remote control."},
-   {"t":"BLE (Bluetooth Low Energy)","d":"Kam quvvatli Bluetooth (4.0 versiyadan): aqlli soatlar, fitnes bilaguzuklar, sensorlar."},
-   {"t":"SSID","d":"The name of the Wi-Fi network. BSSID is the MAC address of the specific access point."},
-   {"t":"Channel and band","d":"2,4 GHz da kanallar qisman bir-birini qoplaydi (o‘zaro qoplanmaydiganlari — 1, 6, 11); 5 GHz da kanallar ko‘p va keng."},
-   {"t":"Signal level in dBm","d":"Received power: −50 dBm good, −67 dBm good for video calling, −80 dBm weak. Windows shows this as a percentage (%)."},
-   {"t":"WPA2 / WPA3","d":"Wi-Fi security standards. Open network traffic is not encrypted."}
+   {"t":"Juftlash (pairing)","d":"Two Bluetooth devices “getting to know” each other and exchanging encryption keys. Done once; afterwards they connect automatically."},
+   {"t":"Pairing mode","d":"A state in which the device is visible to others and ready to pair. Usually turned on by holding a button; the light blinks fast."},
+   {"t":"Numeric Comparison","d":"A 6-digit number appears on both screens; if they match, you confirm. For phones and computers."},
+   {"t":"Passkey Entry","d":"The computer shows a number, you type it on the keyboard and press Enter. For Bluetooth keyboards."},
+   {"t":"Profile (A2DP, HFP, HID…)","d":"The type of task done over Bluetooth: A2DP — stereo music, HFP — talking with a microphone, HID — keyboard/mouse, AVRCP — remote control."},
+   {"t":"BLE (Bluetooth Low Energy)","d":"Low-power Bluetooth (from version 4.0): smartwatches, fitness bands, sensors."},
+   {"t":"SSID","d":"The name of a Wi-Fi network. BSSID is the MAC address of a specific access point."},
+   {"t":"Channel and band","d":"At 2.4 GHz channels partly overlap (the non-overlapping ones are 1, 6, 11); at 5 GHz channels are many and wide."},
+   {"t":"Signal level (dBm)","d":"Received power: −50 dBm is excellent, −67 dBm is good for video calls, −80 dBm is weak. Windows shows it as a percentage (%)."},
+   {"t":"WPA2 / WPA3","d":"Wi-Fi security standards. In an “Open” network traffic is not encrypted."}
   ]
   </script></div>
 </section>
@@ -728,10 +728,10 @@ code{color:var(--accent)}
     <figcaption><b>Figure 14.1.</b> The 2.4 GHz band: channel centres are 5 MHz apart while the width is about 20 MHz, so neighbouring channels overlap. That is why channels 1, 6 and 11 are recommended in practice.</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"When a Bluetooth device is on, it automatically goes into pairing mode.","a":false,"e":"Many devices switch to the pairing mode separately (by pressing and holding a button)."},
-   {"s":"At 2.4 GHz, channels 1, 6, and 11 are not overlapping.","a":true,"e":"In the 20 MHz band, there's enough space between them."},
-   {"s":"A 5 GHz signal travels through walls better than a 2.4 GHz one.","a":false,"e":"Yuqori chastota to‘siqlarda ko‘proq so‘nadi; 5 GHz tezroq va kamroq tirband, lekin masofasi qisqaroq."},
-   {"s":"If the numbers don't match when you compare a number, you should cancel the pairing.","a":true,"e":"A mismatch could be that you're pairing with another device, or an attack signal."}]
+  [{"s":"If a Bluetooth device is switched on, it is automatically in pairing mode.","a":false,"e":"Many devices enter pairing mode separately (by holding a button)."},
+   {"s":"At 2.4 GHz, channels 1, 6 and 11 do not overlap.","a":true,"e":"At 20 MHz width there is enough spacing between them."},
+   {"s":"A 5 GHz signal passes through walls better than 2.4 GHz.","a":false,"e":"Higher frequencies are attenuated more by obstacles; 5 GHz is faster and less crowded, but has a shorter range."},
+   {"s":"If the numbers do not match during Numeric Comparison, you must cancel pairing.","a":true,"e":"A mismatch may mean you are pairing with a different device or may be a sign of an attack."}]
   </script></div>
 </section>
 
@@ -803,22 +803,22 @@ code{color:var(--accent)}
     var w=document.getElementById('a14-bt'); if(!w) return;
     function q(s){ return w.querySelector(s); }
     function code(){ return String(100000+Math.floor(Math.random()*900000)); }
-    var D, S, M=[['Turn on Bluetooth'],['Switch the mouse to pairing mode and connect'],['Connect the keyboard with a PIN'],['Connect the phone by comparing numbers'],['Reject a foreign pair request'],['Connect the speaker and select Stereo output for music'],['Delete the mouse that is no longer needed (Remove)']];
-    function reset(){ D={mouse:{nm:'Sichqoncha MX-2',t:'Sichqoncha',st:'off',m:'just'},kb:{nm:'Klaviatura K-380',t:'Klaviatura',st:'off',m:'pin'},hp:{nm:'Naushnik Air-5',t:'Naushnik',st:'off',m:'just'},ph:{nm:'Telefon Aziza',t:'Telefon',st:'off',m:'num'}};
+    var D, S, M=[['Turn on Bluetooth'],['Put the mouse into pairing mode and connect it'],['Connect the keyboard with a PIN code'],['Connect the phone by comparing numbers'],['Reject a stranger’s pairing request'],['Connect the headphones and choose the Stereo output for music'],['Remove the mouse you no longer need (Remove)']];
+    function reset(){ D={mouse:{nm:'MX-2 mouse',t:'Mouse',st:'off',m:'just'},kb:{nm:'K-380 keyboard',t:'Keyboard',st:'off',m:'pin'},hp:{nm:'Naushnik Air-5',t:'Naushnik',st:'off',m:'just'},ph:{nm:'Aziza\'s phone',t:'Telefon',st:'off',m:'num'}};
       S={bt:false,done:[0,0,0,0,0,0,0],fail:false,pin:null,ncode:null,pcode:null,popup:false}; q('.a14-res').textContent=''; q('.a14-mod').className='a14-mod'; render(); }
-    function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7 Bluetooth Master! Now repeat on your actual devices.'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missiyalari'); } }
+    function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7 — Bluetooth master! Now repeat it on your real devices.'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missiyalari'); } }
     function render(){
       q('.a14-sw').classList.toggle('on',S.bt);
       var dl=q('.a14-dl'); dl.innerHTML=''; Object.keys(D).forEach(function(k){ var d=D[k]; if(d.st!=='paired') return; var r=document.createElement('div');
-        r.innerHTML='<span><b>'+d.nm+'</b><br><small>'+(S.bt?'Ulangan':'Ulanmagan')+'</small></span><button type="button" class="btn sm" data-rm="'+k+'">O‘chirish</button>'; dl.appendChild(r); });
+        r.innerHTML='<span><b>'+d.nm+'</b><br><small>'+(S.bt?'Ulangan':'Ulanmagan')+'</small></span><button type="button" class="btn sm" data-rm="'+k+'">Remove</button>'; dl.appendChild(r); });
       if(!dl.children.length) dl.innerHTML='<div><small>No paired devices</small></div>';
       dl.querySelectorAll('[data-rm]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.rm; D[k].st='off'; if(k==='hp') audio(); if(k==='mouse'&&S.done[1]) done(6); render(); }); });
       var dv=q('.a14-devs'); dv.innerHTML='';
       Object.keys(D).forEach(function(k){ var d=D[k], c=document.createElement('div'); c.className='a14-d';
         var led=d.st==='pair'?'pair':(d.st==='paired'&&S.bt?'con':'');
-        var h='<b>'+d.nm+'</b><span class="a14-led '+led+'"></span><br><small>'+(d.st==='pair'?'juftlash rejimi':(d.st==='paired'?(S.bt?'ulangan':'kutmoqda'):'yoqilgan'))+'</small>';
-        if(k==='ph') h+='<button type="button" class="btn sm" data-vis>'+(d.st==='pair'?'Ko‘rinadigan: yoqiq':'Open Bluetooth and make it visible')+'</button>'+(S.pcode&&S.cur==='ph'?'<div style="margin-top:6px">Telefon ekranida:<div class="a14-code" style="font-size:1.05rem">'+S.pcode+'</div><button type="button" class="btn sm" data-ok>Juftlash</button></div>':'');
-        else if(d.st!=='paired') h+='<button type="button" class="btn sm a14-hold" data-hold="'+k+'">Juftlash tugmasini bosib turing<i></i></button>';
+        var h='<b>'+d.nm+'</b><span class="a14-led '+led+'"></span><br><small>'+(d.st==='pair'?'pairing mode':(d.st==='paired'?(S.bt?'ulangan':'kutmoqda'):'yoqilgan'))+'</small>';
+        if(k==='ph') h+='<button type="button" class="btn sm" data-vis>'+(d.st==='pair'?'Discoverable: on':'Turn on Bluetooth and make it discoverable')+'</button>'+(S.pcode&&S.cur==='ph'?'<div style="margin-top:6px">On the phone screen:<div class="a14-code" style="font-size:1.05rem">'+S.pcode+'</div><button type="button" class="btn sm" data-ok>Juftlash</button></div>':'');
+        else if(d.st!=='paired') h+='<button type="button" class="btn sm a14-hold" data-hold="'+k+'">Press and hold the pairing button<i></i></button>';
         if(k==='kb'&&S.pin) h+='<input class="inp" data-kbin placeholder="klaviaturada tering + Enter" inputmode="numeric" aria-label="klaviatura PIN">';
         c.innerHTML=h; dv.appendChild(c);
         var hb=c.querySelector('[data-hold]'); if(hb){ var tm=null, t0=0, bar=hb.querySelector('i');
@@ -827,30 +827,30 @@ code{color:var(--accent)}
           hb.addEventListener('pointerup',stop); hb.addEventListener('pointerleave',stop); hb.addEventListener('pointercancel',stop); }
         var vb=c.querySelector('[data-vis]'); if(vb) vb.addEventListener('click',function(){ if(D.ph.st==='off'){ D.ph.st='pair'; render(); } });
         var ok=c.querySelector('[data-ok]'); if(ok) ok.addEventListener('click',function(){ S.phoneOk=true; finishPhone(); });
-        var ki=c.querySelector('[data-kbin]'); if(ki) ki.addEventListener('keydown',function(e){ if(e.key==='Enter'){ if(ki.value.trim()===S.pin){ D.kb.st='paired'; S.pin=null; closeMod(); done(2); render(); } else { ki.value=''; ki.placeholder='Incorrect Re-select'; } } });
+        var ki=c.querySelector('[data-kbin]'); if(ki) ki.addEventListener('keydown',function(e){ if(e.key==='Enter'){ if(ki.value.trim()===S.pin){ D.kb.st='paired'; S.pin=null; closeMod(); done(2); render(); } else { ki.value=''; ki.placeholder='Wrong — type it again'; } } });
       });
       q('.a14-ms').innerHTML=M.map(function(m,i){ return '<div class="'+(S.done[i]?'ok':(i===4&&S.fail?'bad':''))+'">'+(S.done[i]?'✓ ':'○ ')+(i+1)+'. '+m[0]+'</div>'; }).join('');
       w.querySelector('.w-score').textContent=S.done.reduce(function(a,b){return a+b;},0)+' / 7';
     }
-    function audio(){ var so=q('.a14-so'), v=so.value; so.innerHTML='<option value="spk">Noutbuk karnaylari</option>'+(D.hp.st==='paired'?'<option value="hf">Naushnik Air-5 (Hands-Free) is also available</option><option value="st">Air-5 (Stereo) by Naushnik</option>':''); so.value=D.hp.st==='paired'&&(v==='st'||v==='hf')?v:(D.hp.st==='paired'?'hf':'spk'); }
+    function audio(){ var so=q('.a14-so'), v=so.value; so.innerHTML='<option value="spk">Laptop speakers</option>'+(D.hp.st==='paired'?'<option value="hf">Air-5 headphones (Hands-Free)</option><option value="st">Air-5 headphones (Stereo)</option>':''); so.value=D.hp.st==='paired'&&(v==='st'||v==='hf')?v:(D.hp.st==='paired'?'hf':'spk'); }
     q('.a14-so').addEventListener('change',function(){ if(this.value==='st'&&D.hp.st==='paired') done(5); });
-    function mod(h){ var m=q('.a14-mod'); m.innerHTML=h+'<div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-x>Yopish</button></div>'; m.className='a14-mod on'; m.querySelector('[data-x]').addEventListener('click',closeMod); return m; }
+    function mod(h){ var m=q('.a14-mod'); m.innerHTML=h+'<div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-x>Close</button></div>'; m.className='a14-mod on'; m.querySelector('[data-x]').addEventListener('click',closeMod); return m; }
     function closeMod(){ q('.a14-mod').className='a14-mod'; S.pin=null; S.pcode=null; S.cur=null; S.phoneOk=false; S.pcOk=false; render(); }
     function finishPhone(){ if(S.phoneOk&&S.pcOk){ D.ph.st='paired'; closeMod(); done(3); render(); setTimeout(intruder,1500); } else render(); }
     function intruder(){ if(S.done[4]||S.popup) return; S.popup=true; var c=code();
-      var m=mod('<h5>Pairing request</h5><p>«<b>BT-Device-7F is</b>device is about to pair with your computer. <span class="a14-code" style="font-size:1.1rem">'+c+'</span></p><p><small>You\'re not getting any new devices.</small></p><div class="row"><button type="button" class="btn sm" data-a>Allow</button><button type="button" class="btn sm primary" data-r>Denial</button></div>');
-      m.querySelector('[data-a]').addEventListener('click',function(){ S.fail=true; S.popup=false; closeMod(); q('.a14-res').textContent='Dangerous! Accepting an unexpected match request is like giving access to a strange device.'; });
+      var m=mod('<h5>Pairing request</h5><p>The device “<b>BT-Device-7F</b>” wants to pair with your computer. Code: <span class="a14-code" style="font-size:1.1rem">'+c+'</span></p><p><small>You are not connecting any new device.</small></p><div class="row"><button type="button" class="btn sm" data-a>Allow</button><button type="button" class="btn sm primary" data-r>Reject</button></div>');
+      m.querySelector('[data-a]').addEventListener('click',function(){ S.fail=true; S.popup=false; closeMod(); q('.a14-res').textContent='Dangerous! Accepting a pairing request you did not expect means giving a stranger’s device access. Try again with “Start over”.'; });
       m.querySelector('[data-r]').addEventListener('click',function(){ S.popup=false; done(4); closeMod(); }); }
     q('.a14-sw').addEventListener('click',function(){ S.bt=!S.bt; if(S.bt) done(0); render(); });
-    q('.a14-add').addEventListener('click',function(){ if(!S.bt){ mod('<h5>Add a device</h5><p>Turn on Bluetooth first.</p>'); return; }
+    q('.a14-add').addEventListener('click',function(){ if(!S.bt){ mod('<h5>Add device</h5><p>Turn on Bluetooth first.</p>'); return; }
       var list=Object.keys(D).filter(function(k){ return D[k].st==='pair'; });
-      var m=mod('<h5>Adding a device › Bluetooth</h5><p><small>Check that the device is in pairing mode.</small></p>'+(list.length?list.map(function(k){ return '<div class="a14-tg"><span><b>'+D[k].nm+'</b><br><small>'+D[k].t+'</small></span><button type="button" class="btn sm" data-p="'+k+'">Tanlash</button></div>'; }).join(''):'<p>Nothing found. Switch the device to pairing mode (press and hold).</p>'));
+      var m=mod('<h5>Add device › Bluetooth</h5><p><small>Check that the device is in pairing mode.</small></p>'+(list.length?list.map(function(k){ return '<div class="a14-tg"><span><b>'+D[k].nm+'</b><br><small>'+D[k].t+'</small></span><button type="button" class="btn sm" data-p="'+k+'">Select</button></div>'; }).join(''):'<p>Nothing found. Put the device into pairing mode (hold the button).</p>'));
       m.querySelectorAll('[data-p]').forEach(function(b){ b.addEventListener('click',function(){ pair(b.dataset.p); }); }); });
     function pair(k){ var d=D[k];
       if(d.m==='just'){ d.st='paired'; closeMod(); if(k==='mouse') done(1); if(k==='hp') audio(); render(); return; }
-      if(d.m==='pin'){ S.pin=code(); render(); mod('<h5>'+d.nm+'</h5><p>Select the following PIN on your keyboard and press Enter:</p><div class="a14-code">'+S.pin+'</div><p><small>(o‘ngdagi klaviatura maydoniga kiriting)</small></p>'); return; }
+      if(d.m==='pin'){ S.pin=code(); render(); mod('<h5>'+d.nm+'</h5><p>Type the following PIN on the keyboard and press Enter:</p><div class="a14-code">'+S.pin+'</div><p><small>(type it into the keyboard field on the right)</small></p>'); return; }
       if(d.m==='num'){ var c=code(); S.pcode=c; S.cur='ph'; S.phoneOk=false; S.pcOk=false;
-        var m=mod('<h5>'+d.nm+'</h5><p>Check that the PIN on your phone matches:</p><div class="a14-code">'+c+'</div><div class="row"><button type="button" class="btn sm primary" data-y>Connect ...</button><button type="button" class="btn sm" data-n>Cancelled</button></div><p><small>Click Pair when you\'re on the phone.</small></p>');
+        var m=mod('<h5>'+d.nm+'</h5><p>Check that the PIN on your phone matches this one:</p><div class="a14-code">'+c+'</div><div class="row"><button type="button" class="btn sm primary" data-y>Connect</button><button type="button" class="btn sm" data-n>Cancel</button></div><p><small>Also tap “Pair” on the phone.</small></p>');
         m.querySelector('[data-y]').addEventListener('click',function(){ S.pcOk=true; this.disabled=true; this.textContent='Tasdiqlandi'; finishPhone(); });
         m.querySelector('[data-n]').addEventListener('click',closeMod); S.pcode=c; S.cur='ph'; renderKeepMod(); } }
     function renderKeepMod(){ render(); }
@@ -910,9 +910,9 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   <script>
   (function(){
     var w=document.getElementById('a14-ch'); if(!w) return;
-    var R=[{ctx:'The smart sockets in the office and an old printer only support 2.4 GHz.',n:[[1,-45,'Uzum-Office'],[1,-60,'TP-Link_77'],[6,-50,'Kafe_WiFi'],[11,-80,'Home_5']],g5:false},
-      {ctx:'The IoT sensors in the lab only operate at 2.4 GHz, so choose from channel 111.',n:[[6,-40,'ADU-Lab'],[7,-55,'Printer-Direct'],[11,-50,'Dekanat'],[1,-85,'Mehmon']],g5:false},
-      {ctx:'The laptops and phones of the department staff also support 5 GHz, so it\'s very portable.',n:[[1,-50,'Net-1'],[6,-48,'Net-2'],[11,-52,'Net-3'],[3,-70,'Old-AP'],[9,-75,'Repeater']],g5:true}];
+    var R=[{ctx:'The office smart plugs and old printer support only 2.4 GHz. Choose from channels 1–11.',n:[[1,-45,'Uzum-Office'],[1,-60,'TP-Link_77'],[6,-50,'Kafe_WiFi'],[11,-80,'Home_5']],g5:false},
+      {ctx:'The IoT sensors in the lab work only at 2.4 GHz. Choose from channels 1–11.',n:[[6,-40,'ADU-Lab'],[7,-55,'Printer-Direct'],[11,-50,'Dekanat'],[1,-85,'Mehmon']],g5:false},
+      {ctx:'The department staff’s laptops and phones also support 5 GHz. The airwaves are very crowded.',n:[[1,-50,'Net-1'],[6,-48,'Net-2'],[11,-52,'Net-3'],[3,-70,'Old-AP'],[9,-75,'Repeater']],g5:true}];
     var PEN=[0.7,1.0,0.8,0.5,0.2], r=0, pick=[null,null,null], res=[0,0,0];
     function score(ch,set){ if(ch==='g5') return 0; var s=0; set.forEach(function(n){ var d=Math.abs(n[0]-ch); if(d<5) s+=PEN[d]*(n[1]+100); }); return s; }
     function best(set,g5){ var m=Infinity, b=[]; var opts=[1,2,3,4,5,6,7,8,9,10,11]; if(g5) opts.push('g5'); opts.forEach(function(c){ var s=score(c,set); if(s<m-1e-9){ m=s; b=[c]; } else if(Math.abs(s-m)<1e-9) b.push(c); }); return b; }
@@ -923,18 +923,18 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
       var cols=['#94A3B8','#60A5FA','#F472B6','#FBBF24','#34D399'];
       Rr.n.forEach(function(n,i){ g+=bump(n[0],n[1],cols[i%cols.length],n[2]+' '+n[1],false); });
       var p=pick[r]; if(p&&p!=='g5') g+=bump(p,-40,'#A78BFA','SIZ',true);
-      if(p==='g5') g+='<text x="600" y="40" text-anchor="end" fill="#A78BFA" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">SIZ → 5 GHz, channel 36</text>';
+      if(p==='g5') g+='<text x="600" y="40" text-anchor="end" fill="#A78BFA" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">YOU → 5 GHz, channel 36</text>';
       w.querySelector('.a14-sp').innerHTML=g; w.querySelector('.a14-ctx').textContent=(r+1)+'-raund. '+Rr.ctx;
       var pk=w.querySelector('.a14-pick'), opts=[1,2,3,4,5,6,7,8,9,10,11]; if(Rr.g5) opts.push('g5');
       pk.innerHTML=opts.map(function(c){ return '<button type="button" data-c="'+c+'" class="'+(String(p)===String(c)?'on':'')+'">'+(c==='g5'?'5 GHz':c)+'</button>'; }).join('');
       pk.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ pick[r]=b.dataset.c==='g5'?'g5':+b.dataset.c; w.querySelector('.a14-res').textContent=''; draw(); }); });
-      w.querySelector('.a14-sc').textContent='Xalaqit ko‘rsatkichi: '+(p===null?'—':score(p,Rr.n).toFixed(1)+' (kichik — yaxshi)');
+      w.querySelector('.a14-sc').textContent='Interference level: '+(p===null?'—':score(p,Rr.n).toFixed(1)+' (lower is better)');
       w.querySelectorAll('.a14-rd button').forEach(function(b){ b.classList.toggle('on',+b.dataset.r===r); }); }
     w.querySelectorAll('.a14-rd button').forEach(function(b){ b.addEventListener('click',function(){ r=+b.dataset.r; w.querySelector('.a14-res').textContent=''; draw(); }); });
-    w.querySelector('.a14-chk').addEventListener('click',function(){ var p=pick[r], Rr=R[r], b=best(Rr.n,Rr.g5); if(p===null){ w.querySelector('.a14-res').textContent='First select a channel.'; return; }
+    w.querySelector('.a14-chk').addEventListener('click',function(){ var p=pick[r], Rr=R[r], b=best(Rr.n,Rr.g5); if(p===null){ w.querySelector('.a14-res').textContent='Choose a channel first.'; return; }
       var ok=b.map(String).indexOf(String(p))>=0; res[r]=ok?1:0;
-      w.querySelector('.a14-res').textContent=ok?'✓ To‘g‘ri! '+(p==='g5'?'5 GHz band is the best way to avoid 2.4 GHz.':'This channel has the least interference.'):'There\'s a better option. Note the adjacent channels that are partially overlapping'+(Rr.g5?' Or think about a different range.':'.');
-      var g=res[0]+res[1]+res[2]; w.querySelector('.w-score').textContent=g+' / 3'; if(window.KG&&KG.setScore) KG.setScore('a14-ch',g,3,'Select the Wi-Fi channel'); });
+      w.querySelector('.a14-res').textContent=ok?'✓ Correct! '+(p==='g5'?'5 GHz is the best way to escape a crowded 2.4 GHz band.':'This channel has the least interference.'):'✗ There is a better option. Watch out for partly overlapping neighboring channels'+(Rr.g5?' or consider the other band.':'.');
+      var g=res[0]+res[1]+res[2]; w.querySelector('.w-score').textContent=g+' / 3'; if(window.KG&&KG.setScore) KG.setScore('a14-ch',g,3,'Choosing a Wi-Fi channel'); });
     draw();
   })();
   </script>
@@ -949,10 +949,10 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on real devices"><script type="application/json">
-  [{"t":"Speaker and microphone","task":"<p>Play music on your Bluetooth headset, then start recording from the headset microphone in Windows Voice Recorder app.</p>","predict":{"q":"How does the quality of music change?","o":["The neck is like a phone.","Yaxshilanadi","O‘zgarmaydi","Music will turn off permanently and won ' t return"],"a":0},"result":"Often the quality drops dramatically.","why":"When a microphone is needed, the classic Bluetooth headset switches to an HFP profile: two-way but narrow frequency range audio.","more":"Pause the recording and select Stereo output again. Try using a separate microphone (laptop or USB) and speaker's combination of Stereo output for better sound in video calls."},
-   {"t":"Distance and Wall","task":"<p><code>netsh wlan show interfaces</code> Write the value of Signal on the side of the router, then behind two walls.</p>","predict":{"q":"How does the signal change at 5 GHz?","o":["Decreases more strongly than 2.4 GHz","Umuman o‘zgarmaydi","Ko‘tariladi","Only the velocity changes, not the signal."],"a":0},"result":"Through the walls, the 5 GHz signal is significantly slowed down, and so are connection speeds.","why":"High-frequency radio waves dissipate more easily in obstacles.","more":"Connect to a 2.4 GHz network in the same location and compare."},
-   {"t":"Qo‘shni tarmoqlar","task":"<p><code>netsh wlan show networks mode=bssid</code> ni ishga tushiring va har bir tarmoqning kanalini yozing.</p>","predict":{"q":"What channels do you expect to see the most at 2.4 GHz?","o":["1, 6 va 11","Faqat 13","Faqat 3 va 8","Hammasi teng"],"a":0},"result":"The most frequently seen clusters are around 1, 6, 11 (which routers automatically pick from).","why":"These three channels don't overlap the recommended plan.","more":"Compare this result to the rounds in a channel simulator."},
-   {"t":"Delete and Repair Device","task":"<p>Disconnect the problematic Bluetooth device with Remove device and pair it again.</p>","predict":{"q":"Why does this often work?","o":["Old keys and settings will be removed and reconciled","The driver will turn off and not return","Bluetooth version increases","Batareya to‘ladi"],"a":0},"result":"Many of the disconnection and unplugging problems will go away.","why":"If the pairing information becomes inconsistent on both sides (for example, if a device is connected to another computer), re-pairing refreshes them.","more":"If that doesn't work, update the device driver for Device Manager → Bluetooth adapter."}]
+  [{"t":"Headphones and microphone","task":"<p>Play music on Bluetooth headphones, then start recording from the headphone microphone in the Windows “Sound Recorder” app.</p>","predict":{"q":"How does the music quality change?","o":["It becomes muffled, like over a phone","Yaxshilanadi","Does not change","The music cuts off completely and never returns"],"a":0},"result":"Quality often drops noticeably.","why":"When the microphone is needed, a classic Bluetooth headset switches to the HFP profile: two-way but narrow-band audio.","more":"Stop recording and select the Stereo output again. For good sound in video calls, try a separate microphone (laptop or USB) combined with the headphones’ Stereo output."},
+   {"t":"Distance and walls","task":"<p><code>Note the Signal value from netsh wlan show interfaces</code> near the router, then behind two walls.</p>","predict":{"q":"How does the signal change at 5 GHz?","o":["It drops more sharply than at 2.4 GHz","It does not change at all","It goes up","Only the speed changes, not the signal"],"a":0},"result":"Through walls the 5 GHz signal weakens noticeably, and the link speed drops too.","why":"High-frequency radio waves are attenuated more by obstacles.","more":"Connect to the 2.4 GHz network at the same spot and compare."},
+   {"t":"Neighboring networks","task":"<p><code>Run netsh wlan show networks mode=bssid</code> and write down the channel of each network.</p>","predict":{"q":"Which channels do you expect to be most common at 2.4 GHz?","o":["1, 6 and 11","Only 13","Only 3 and 8","All are equal"],"a":0},"result":"Usually you see clustering around 1, 6, 11 (routers automatically pick from these).","why":"These three channels do not overlap — the recommended plan.","more":"Compare the result with the rounds in the channel simulator."},
+   {"t":"“Remove device” and re-pairing","task":"<p>Delete a problematic (dropping) Bluetooth device with Remove device and pair it again.</p>","predict":{"q":"Why does this help in many cases?","o":["Old keys and settings are erased and negotiated afresh","The driver is deleted and never comes back","The Bluetooth version goes up","The battery gets charged"],"a":0},"result":"Many dropout and “won’t connect” problems disappear.","why":"If pairing data gets out of sync between the two sides (e.g. the device was connected to another computer), re-pairing refreshes it.","more":"If that does not help, update the Bluetooth adapter driver in Device Manager."}]
   </script></div>
 </section>
 
@@ -961,23 +961,23 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   <p class="lead-p">The two simulators are tasks 1 and 2. The following tasks continue from them, from easy to hard.</p>
 
   <div class="w-match" data-title="3. Bluetooth profile → purpose" data-desc="Match each profile with the task it performs."><script type="application/json">
-  [["A2DP","High quality stereo music streaming"],
-   ["HFP / HSP","Speaking with a microphone (set)"],
-   ["HID","Keyboard, mouse and gamepad"],
-   ["AVRCP","Performance management: pause, next track"],
-   ["OPP / file transfer","Send a file (fsquirt in windows)"],
-   ["BLE","Low-power sensors and smart watches"]]
+  [["A2DP","High-quality stereo music streaming"],
+   ["HFP / HSP","Talking with a microphone (headset)"],
+   ["HID","Keyboard, mouse, gamepad"],
+   ["AVRCP","Playback control: pause, next track"],
+   ["OPP / file transfer","Sending files (fsquirt in Windows)"],
+   ["BLE","Low-power sensors and smartwatches"]]
   </script></div>
 
   <div class="w-quiz" data-title="4. Read the netsh output" data-desc="4 questions about the netsh wlan show interfaces output above."><script type="application/json">
-  [{"q":"What bandwidth and channel does the laptop use?","o":["5 GHz, 36-kanal","2,4 GHz, 6-kanal","6 GHz, 1-kanal","Aniqlab bo‘lmaydi"],"a":0,"e":"The band is 5 GHz, channel 36."},
-   {"q":"What generation of Wi-Fi are you using?","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
-   {"q":"The signal is 86% -- how many dBm?","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
-   {"q":"How is network security?","o":["WPA2-Personal and CCMP (AES) encryption","Ochiq tarmoq","WEP","Shifrlash yo‘q"],"a":0,"e":"Authentication: WPA2-Personal, Cipher: CCMP."}]
+  [{"q":"Which band and channel is the laptop working on?","o":["5 GHz, channel 36","2.4 GHz, channel 6","6 GHz, channel 1","It cannot be determined"],"a":0,"e":"Band: 5 GHz, Channel: 36."},
+   {"q":"Which Wi-Fi generation is being used?","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
+   {"q":"About how many dBm is an 86% signal?","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
+   {"q":"What is the network security?","o":["WPA2-Personal, CCMP (AES) encryption","Ochiq tarmoq","WEP","No encryption"],"a":0,"e":"Authentication: WPA2-Personal, Cipher: CCMP."}]
   </script></div>
 
   <div class="w-order" data-title="5. The headset won’t connect" data-desc="Put the steps for troubleshooting a Bluetooth headset in order from the simplest to the most complex."><script type="application/json">
-  ["Check the charge and ignition of the washing machine","Verify that Bluetooth is enabled on the computer","Disconnect the speaker from another (telephone) connection","Switching the washer to pairing mode (press and hold)","Remove and re-add old pairs on the computer","Update the Bluetooth adapter driver in the device manager"]
+  ["Check that the headphones are charged and switched on","Check that Bluetooth is on on the computer","Disconnect the headphones from another (phone) connection","Put the headphones into pairing mode (hold the button)","Remove the old pairing on the computer and add the device again","Update the Bluetooth adapter driver in Device Manager"]
   </script></div>
 
   <h3>6. On a real computer</h3>
@@ -992,11 +992,11 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   </ul>
 
   <div class="w-tf" data-title="7. Security" data-desc="5 statements."><script type="application/json">
-  [{"s":"Avoid accessing internet banking and personal cabinets on public Wi-Fi, or use a VPN.","a":true,"e":"On an open network, traffic is transmitted over the radio unencrypted."},
-   {"s":"It's safer to have Bluetooth always hidden and visible.","a":false,"e":"Kerak bo‘lmaganda o‘chiring; ko‘rinadiganlik faqat juftlash paytida kerak."},
-   {"s":"A home router should use WPA2 or WPA3 and a complex password.","a":true,"e":"An open or outdated WEP network is an open door for neighbors and strangers."},
-   {"s":"Opening a Bluetooth file from an unknown device is safe because it's coming from nearby.","a":false,"e":"Close range is not a safety factor."},
-   {"s":"You can turn off stored Wi-Fi networks in Windows by going to Settings → Network and Internet → Wi-Fi → Manage Specific Networks.","a":true,"e":"Manage known networks → Forget: It is useful to forget unused networks."}]
+  [{"s":"On public Wi-Fi (open networks) it is best to avoid online banking and personal accounts, or use a VPN.","a":true,"e":"On an open network, traffic travels over the radio unencrypted."},
+   {"s":"It is safer to keep Bluetooth always on and discoverable.","a":false,"e":"Turn it off when not needed; discoverability is needed only during pairing."},
+   {"s":"A home router should use WPA2 or WPA3 with a strong password.","a":true,"e":"An open or outdated WEP network is an open door for neighbors and strangers."},
+   {"s":"Opening a Bluetooth file from an unknown device is safe because it comes from close range.","a":false,"e":"Close range is no guarantee of safety. Reject files you did not expect."},
+   {"s":"Saved Wi-Fi networks in Windows can be removed via Settings → Network and internet → Wi-Fi → Manage known networks.","a":true,"e":"Manage known networks → Forget: it is useful to forget networks you do not use."}]
   </script></div>
 </section>
 
@@ -1031,18 +1031,18 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
     <script>
     (function(){
       var w=document.getElementById('a14-boss'); if(!w) return;
-      var O=['Weak signal: router is far away or has many obstacles','Channel band: you need another channel or 5 GHz','Wi-Fi radio programmatically disabled (airplane mode or Wi-Fi button)','Open network: data not encrypted','IP manzil DHCP’dan olinmagan (169.254.x.x)'];
-      var C=[['The Internet is very slow, and there are only a couple of tacos in my room.','Radio type : 802.11n\nBand       : 2.4 GHz\nChannel    : 6\nReceive rate (Mbps) : 26\nSignal     : 28%',0],
-        ['"I\'m sitting next to the router, and it has a great signal, but at night, the video gets really cold".','Band    : 2.4 GHz\nChannel : 1\nSignal  : 95%\n(show networks: atrofda 1-kanalda 14 ta tarmoq)',1],
-        ['Wi-Fi list not showing at all.','There is 1 interface on the system:\n    Name          : Wi-Fi\n    State         : disconnected\n    Radio status  : Hardware On\n                    Software Off',2],
-        ['I\'ve got free Wi-Fi at the hotel, and I want to access a banking app.','SSID           : Hotel_Free\nAuthentication : Open\nCipher         : None\nSignal         : 80%',3],
-        ['It says it\'s connected, the signal is 90%, but no website is opening.','Wireless LAN adapter Wi-Fi:\n   Autoconfiguration IPv4 Address : 169.254.23.117\n   Subnet Mask : 255.255.0.0\n   Default Gateway :',4]];
+      var O=['Weak signal: the router is far away or there are many obstacles','Crowded channel: another channel or 5 GHz is needed','The Wi-Fi radio is switched off in software (airplane mode or the Wi-Fi button)','Open network: data is not encrypted','No IP address obtained from DHCP (169.254.x.x)'];
+      var C=[['“The internet is very slow, I get only one or two “bars” in my room.”','Radio type : 802.11n\nBand       : 2.4 GHz\nChannel    : 6\nReceive rate (Mbps) : 26\nSignal     : 28%',0],
+        ['“I sit next to the router, the signal is excellent, but videos freeze in the evenings.”','Band    : 2.4 GHz\nChannel : 1\nSignal  : 95%\n(show networks: 14 networks around on channel 1)',1],
+        ['“The Wi-Fi list does not show up at all.”','There is 1 interface on the system:\n    Name          : Wi-Fi\n    State         : disconnected\n    Radio status  : Hardware On\n                    Software Off',2],
+        ['“I connected to free hotel Wi-Fi and want to open my banking app.”','SSID           : Hotel_Free\nAuthentication : Open\nCipher         : None\nSignal         : 80%',3],
+        ['“It says connected, signal 90%, but no website opens.”','Wireless LAN adapter Wi-Fi:\n   Autoconfiguration IPv4 Address : 169.254.23.117\n   Subnet Mask : 255.255.0.0\n   Default Gateway :',4]];
       var box=w.querySelector('.a14-cs');
-      C.forEach(function(c,i){ var d=document.createElement('div'); d.className='a14-c'; d.innerHTML='<b>'+(i+1)+'.</b> '+c[0]+'<pre>'+c[1]+'</pre><select class="inp" aria-label="sabab"><option value="">— sababni tanlang —</option>'+O.map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select>'; box.appendChild(d); });
+      C.forEach(function(c,i){ var d=document.createElement('div'); d.className='a14-c'; d.innerHTML='<b>'+(i+1)+'.</b> '+c[0]+'<pre>'+c[1]+'</pre><select class="inp" aria-label="sabab"><option value="">— choose a cause —</option>'+O.map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select>'; box.appendChild(d); });
       w.querySelector('.a14-chk').addEventListener('click',function(){ var got=0;
         box.querySelectorAll('.a14-c').forEach(function(d,i){ var ok=d.querySelector('select').value===String(C[i][2]); d.className='a14-c '+(ok?'ok':'no'); if(ok) got++; });
-        w.querySelector('.a14-res').textContent=got===5?'5 / 5 you are the wireless networking doctor of the department!':got+' / 5. Har bir parchadagi kalit qatorga qarang: Signal, Channel, Radio status, Authentication, IPv4.';
-        if(window.KG&&KG.setScore) KG.setScore('a14-boss',got,5,'Boss: Wi-Fi is detected'); });
+        w.querySelector('.a14-res').textContent=got===5?'5 / 5 — you are the department’s wireless network “doctor”!':got+' / 5. Look at the key line in each fragment: Signal, Channel, Radio status, Authentication, IPv4.';
+        if(window.KG&&KG.setScore) KG.setScore('a14-boss',got,5,'Boss: Wi-Fi diagnostics'); });
     })();
     </script>
   </div>
@@ -1056,11 +1056,11 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
     <div><span class="e">:ik-qalqon:</span><b>Cafés and airports</b>Use your banking app on open Wi-Fi only via mobile data or a VPN.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"How does a Bluetooth keyboard usually pair?","o":["Collect the PIN on your keyboard and press Enter","Raqamni solishtirish","QR kod","No password, automatically always"],"a":0,"e":"Passkey Entry is a natural method for a device with a keyboard."},
-   {"q":"What output is selected for music on a Bluetooth headset?","o":["Stereo (A2DP)","Hands-Free (HFP)","Laptop speakers","HDMI"],"a":0,"e":"Stereo is high quality, output only."},
-   {"q":"Canals that don't overlap at 2.4 GHz?","o":["1, 6, 11","1, 2, 3","5, 10, 13","Barchasi qoplanmaydi"],"a":0,"e":"The channel spacing is 5 MHz, the bandwidth ≈ 20 MHz."},
-   {"q":"A command to display the current Wi-Fi channel and signal?","o":["netsh wlan show interfaces","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"show the interfaces SSID, Band, Channel, Signal, and frequencies."},
-   {"q":"Wi-Fi ulangan, IP esa 169.254.x.x. Sabab?","o":["The address is not from the DHCP server","Signal too strong","Kanal 36","WPA3 ishlatilmoqda"],"a":0,"e":"169.254.x.x — APIPA: DHCP javob bermaganda Windows o‘zi beradigan manzil."}]
+  [{"q":"Which method is usually used to pair a Bluetooth keyboard?","o":["Typing the on-screen PIN on the keyboard and pressing Enter","Numeric Comparison","QR kod","No password, always automatic"],"a":0,"e":"Passkey Entry is the natural method for a device that has a keyboard."},
+   {"q":"Which output do you choose for music on Bluetooth headphones?","o":["Stereo (A2DP)","Hands-Free (HFP)","Laptop speakers","HDMI"],"a":0,"e":"Stereo — high quality, output only."},
+   {"q":"Which 2.4 GHz channels do not overlap?","o":["1, 6, 11","1, 2, 3","5, 10, 13","Not everything is covered"],"a":0,"e":"Channel spacing is 5 MHz, width ≈ 20 MHz."},
+   {"q":"Which command shows the current Wi-Fi channel and signal?","o":["netsh wlan show interfaces","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"show interfaces — SSID, Band, Channel, Signal, speeds."},
+   {"q":"Wi-Fi is connected, but the IP is 169.254.x.x. Why?","o":["No address was obtained from the DHCP server","The signal is very strong","Channel 36","WPA3 ishlatilmoqda"],"a":0,"e":"169.254.x.x is APIPA: the address Windows assigns itself when DHCP does not respond."}]
   </script></div>
 </section>
 
@@ -1082,18 +1082,18 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Operating principles and practical use of Wi-Fi and Bluetooth technologies”</b> (4 hours). Draw up a wireless connection plan for the place or task in your variant: which devices connect via Bluetooth and which via Wi-Fi, a band and channel plan, security settings. In at least one place, study the surrounding networks with <code>netsh wlan show networks mode=bssid</code> and justify your choice of channel.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["The student housing attic: 20 rooms, lots of adjoining networks.",
-   "Department office: 8 staff, a network printer and Bluetooth connectivity.",
-   "Computer Lab: 25 laptops are watching video lessons at the same time.",
-   "A small cafe: a separate branch and cash terminal for guests.",
-   "Home: smart sockets and cameras (2.4 GHz only), TVs, and laptops.",
-   "A conference room: wireless microphones, Bluetooth speakers and 100 guest devices.",
-   "Gym: fitness bracelets (BLE) and trainers.",
-   "The library: a study hall, a quiet place, with many users.",
-   "A school classroom: an interactive panel, tablets and a documentary camera.",
-   "The warehouse: scanners and large spaces, metal shelves.",
-   "The clinic's reception: confidential information, the guest network should be segregated.",
-   "Game club: low latency required, wireless gamepads."]
+  ["A dormitory floor: 20 rooms, many neighboring networks.",
+   "Department office: 8 staff, a network printer, Bluetooth headsets.",
+   "Computer lab: 25 laptops watching a video lesson at the same time.",
+   "A small cafe: a separate guest network and a cash register terminal.",
+   "Home: smart plugs and cameras (2.4 GHz only), a TV and laptops.",
+   "Conference hall: wireless microphones, a Bluetooth remote and 100 guest devices.",
+   "Gym: fitness bands (BLE) and exercise machines.",
+   "Library: a reading room, a quiet place, many users.",
+   "School classroom: an interactive panel, tablets and a document camera.",
+   "Warehouse: scanners, long distances, metal shelving.",
+   "Clinic reception: confidential data, the guest network must be separated.",
+   "Gaming club: low latency required, wireless gamepads."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1325,7 +1325,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1436,7 +1436,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

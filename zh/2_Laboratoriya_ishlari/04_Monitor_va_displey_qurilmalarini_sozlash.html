@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/04_Monitor_va_displey_qurilmalarini_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ztv", "title": "配置显示器和显示设备", "lead": "第四次实验课是<b>“屏幕试驾”</b>。显示器开箱、接好线——现在要正确设置：原生（native）分辨率、最高刷新率、缩放、方向、双屏模式、夜间模式和色彩校准。你将在浏览器中仿真的Windows 10/11 <span class=\"menu\">设置 → 系统 → 屏幕</span>窗口里解决四个真实情境，捕捉“坏点”，然后在真实显示器上把一切重做一遍。", "duration": "2 个学时（80 分钟）", "goals": ["解释显示器的原生分辨率、刷新率和像素密度之间的关系", "按准确路径在 Windows 10/11 中设置分辨率、缩放、方向和刷新率", "根据情景从 Win+P 模式（Duplicate、Extend、Second screen only）中选出合适的一种", "计算缩放后的“工作区”并说明所选缩放比例的理由", "使用 Night light、ClearType 和色彩校准（dccw）工具", "借助测试图像找出坏点和亮点（卡死像素）"], "plan": ["配置显示器和显示设备"], "file": "04_Monitor_va_displey_qurilmalarini_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ztv", "title": "配置显示器和显示设备", "lead": "第四次实验课是<b>“屏幕试驾”</b>。显示器开箱、接好线——现在要正确设置：原生（native）分辨率、最高刷新率、缩放、方向、双屏模式、夜间模式和色彩校准。你将在浏览器中仿真的Windows 10/11 <span class=\"menu\">设置 → 系统 → 屏幕</span>窗口里解决四个真实情境，捕捉“坏点”，然后在真实显示器上把一切重做一遍。", "duration": "2课时（80分钟）", "goals": ["解释显示器的原生分辨率、刷新率和像素密度之间的关系", "按准确路径在 Windows 10/11 中设置分辨率、缩放、方向和刷新率", "根据情景从 Win+P 模式（Duplicate、Extend、Second screen only）中选出合适的一种", "计算缩放后的“工作区”并说明所选缩放比例的理由", "使用 Night light、ClearType 和色彩校准（dccw）工具", "借助测试图像找出坏点和亮点（卡死像素）"], "plan": ["配置显示器和显示设备"], "file": "04_Monitor_va_displey_qurilmalarini_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -652,7 +652,7 @@ code{color:var(--accent)}
    {"t":"原生分辨率（native resolution）","d":"面板上真实的像素数量。只有在这个分辨率下，图像的每个像素才恰好对应屏幕的一个像素——画面最清晰。"},
    {"t":"缩放（Scale）","d":"文字、图标和窗口的放大百分比（100%、125%、150%……）。它不改变分辨率，只改变元素的大小。"},
    {"t":"刷新率（refresh rate）","d":"屏幕每秒刷新画面的次数（Hz）。系统会选择显示器、线缆和显卡共同支持的最大值。"},
-   {"t":"Yo‘nalish (orientation)","d":"横向（landscape）为水平，纵向（portrait）为垂直。竖放的显示器适合看代码、文档和信息流。"},
+   {"t":"方向（orientation）","d":"横向（landscape）为水平，纵向（portrait）为垂直。竖放的显示器适合看代码、文档和信息流。"},
    {"t":"多显示器模式（Win+P）","d":"PC screen only、Duplicate、Extend、Second screen only。"},
    {"t":"夜间模式（Night light）","d":"Windows 的一项功能：晚上把屏幕色调调得更暖（偏黄），减少蓝光。"},
    {"t":"面板类型（IPS、VA、TN、OLED）","d":"显示面板的技术：影响视角、对比度、色彩和响应时间。"},
@@ -680,7 +680,7 @@ code{color:var(--accent)}
   [{"s":"如果文字显得太小，最正确的做法是降低分辨率。","a":false,"e":"降低分辨率会让画面变模糊。应保持原生分辨率，并增大缩放。"},
    {"s":"“LED 显示器”通常指带 LED 背光的 LCD 显示器。","a":true,"e":"每个像素自己发光的屏幕才是 OLED。“LED”字样指的是背光。"},
    {"s":"在 Duplicate 模式下，可以在两块屏幕上打开不同的窗口。","a":false,"e":"Duplicate 时两块屏幕显示同一画面。想要不同窗口，请用 Extend。"},
-   {"s":"OLED 屏幕的黑色比 LCD 更深。","a":true,"e":"OLED da qora piksel umuman yorug‘lik chiqarmaydi; LCD da orqa yoritish biroz o‘tib turadi."}]
+   {"s":"OLED 屏幕的黑色比 LCD 更深。","a":true,"e":"OLED的黑色像素完全不发光；LCD则会有少量背光透出。"}]
   </script></div>
 </section>
 
@@ -773,28 +773,28 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a04-disp'); if(!w) return;
     var S=[
-      {nom:'1. O‘yin monitori',task:'<b>客户：</b>27″ QHD 显示器（原生 2560×1440，规格书上为 165 Hz），用 DisplayPort 连接，坐在离屏幕约 70 cm 处。要求：画面最清晰，最大限度流畅，文字略大一些（125%），保持普通的横向放置。',nat:'2560x1440',res:['2560x1440','1920x1080','1600x900','1280x720'],hz:[60,100,120,144,165],d:27,
+      {nom:'1. 游戏显示器',task:'<b>客户：</b>27″ QHD 显示器（原生 2560×1440，规格书上为 165 Hz），用 DisplayPort 连接，坐在离屏幕约 70 cm 处。要求：画面最清晰，最大限度流畅，文字略大一些（125%），保持普通的横向放置。',nat:'2560x1440',res:['2560x1440','1920x1080','1600x900','1280x720'],hz:[60,100,120,144,165],d:27,
         req:{res:'2560x1440',hz:'165',scale:'125',or:'l'}},
-      {nom:'2. Proyektor',task:'<b>客户：</b>一位老师把笔记本连到了教室投影仪（原生 1024×768）。要求：投影仪和笔记本上显示<b>相同</b>的画面，为投影仪选用清晰的分辨率。缩放——100%。',nat:'1024x768',res:['1920x1080','1366x768','1280x800','1024x768'],hz:[60],d:80,
+      {nom:'2. 投影仪',task:'<b>客户：</b>一位老师把笔记本连到了教室投影仪（原生 1024×768）。要求：投影仪和笔记本上显示<b>相同</b>的画面，为投影仪选用清晰的分辨率。缩放——100%。',nat:'1024x768',res:['1920x1080','1366x768','1280x800','1024x768'],hz:[60],d:80,
         req:{mode:'dup',res:'1024x768',scale:'100'}},
-      {nom:'3. Vertikal monitor',task:'<b>客户：</b>一位开发者给笔记本接了一台额外的 24″ FHD 显示器（1920×1080，75 Hz），并把它在支架上旋转了 90°。要求：笔记本屏幕和显示器上显示<b>不同</b>的窗口，显示器竖放，最高刷新率，原生分辨率。',nat:'1920x1080',res:['1920x1080','1680x1050','1280x1024','1024x768'],hz:[50,60,75],d:24,
+      {nom:'3. 竖屏显示器',task:'<b>客户：</b>一位开发者给笔记本接了一台额外的 24″ FHD 显示器（1920×1080，75 Hz），并把它在支架上旋转了 90°。要求：笔记本屏幕和显示器上显示<b>不同</b>的窗口，显示器竖放，最高刷新率，原生分辨率。',nat:'1920x1080',res:['1920x1080','1680x1050','1280x1024','1024x768'],hz:[50,60,75],d:24,
         req:{mode:'ext',or:'p',hz:'75',res:'1920x1080'}},
       {nom:'4. Kechki ish',task:'<b>客户：</b>14″ 笔记本，原生 2880×1800，90 Hz。晚上写文档。要求：原生分辨率，工作区为 <b>1440×900</b> 个“逻辑像素”（让文字读起来像在 FHD 屏幕上一样），最高刷新率，减少蓝光。',nat:'2880x1800',res:['2880x1800','1920x1200','1680x1050','1440x900'],hz:[60,90],d:14,
         req:{res:'2880x1800',scale:'200',hz:'90',night:true}}
     ];
     var cur=0, done=[false,false,false,false], st=S.map(function(s){ return {mode:'pc',scale:'100',res:s.res[1],or:'l',hz:String(s.hz[0]),night:false}; });
-    var NM={mode:'模式',scale:'Masshtab',res:'分辨率',or:'方向',hz:'Chastota',night:'夜间模式'};
+    var NM={mode:'模式',scale:'缩放',res:'分辨率',or:'方向',hz:'刷新率',night:'夜间模式'};
     function q(k){ return w.querySelector('[data-k="'+k+'"]'); }
     function load(){
       var s=S[cur], t=st[cur];
       w.querySelector('.a04-task').innerHTML=s.task;
-      q('res').innerHTML=s.res.map(function(r){ return '<option value="'+r+'">'+r.replace('x','×')+(r===s.nat?' (Tavsiya etiladi)':'')+'</option>'; }).join('');
+      q('res').innerHTML=s.res.map(function(r){ return '<option value="'+r+'">'+r.replace('x','×')+(r===s.nat?' （推荐）':'')+'</option>'; }).join('');
       q('hz').innerHTML=s.hz.map(function(h){ return '<option>'+h+'</option>'; }).join('');
       q('mode').value=t.mode; q('scale').value=t.scale; q('res').value=t.res; q('or').value=t.or; q('hz').value=t.hz; q('night').checked=t.night;
       tabs(); draw();
     }
     function tabs(){ var b=w.querySelector('.a04-tabs'); b.innerHTML='';
-      S.forEach(function(s,i){ var e=document.createElement('button'); e.type='button'; e.textContent=s.nom; e.className=(i===cur?'on':'')+(done[i]?' ok':''); e.addEventListener('click',function(){ cur=i; load(); w.querySelector('.a04-msg').textContent=done[i]?'此订单已完成 ✓':'Sozlamalarni o‘zgartiring.'; }); b.appendChild(e); }); }
+      S.forEach(function(s,i){ var e=document.createElement('button'); e.type='button'; e.textContent=s.nom; e.className=(i===cur?'on':'')+(done[i]?' ok':''); e.addEventListener('click',function(){ cur=i; load(); w.querySelector('.a04-msg').textContent=done[i]?'此订单已完成 ✓':'请修改设置。'; }); b.appendChild(e); }); }
     function read(){ var t=st[cur]; t.mode=q('mode').value; t.scale=q('scale').value; t.res=q('res').value; t.or=q('or').value; t.hz=q('hz').value; t.night=q('night').checked; }
     function draw(){
       read(); var s=S[cur], t=st[cur], r=t.res.split('x'), W=+r[0], H=+r[1], sc=+t.scale/100, port=t.or==='p';
@@ -806,16 +806,16 @@ code{color:var(--accent)}
       var h=''; for(var i=0;i<n;i++) h+='<span class="a04-win" style="font-size:'+fs.toFixed(1)+'px">Oyna '+(i+1)+'</span>';
       scr.innerHTML='<div style="font:600 '+fs.toFixed(1)+'px var(--f-body)">Ish stoli</div>'+h;
       w.querySelector('.a04-night').style.display=t.night?'block':'none';
-      var md={pc:'faqat noutbuk',dup:'两块屏幕显示相同内容',ext:'两块屏幕——不同窗口',sec:'仅外接屏幕'}[t.mode];
-      w.querySelector('.a04-info').textContent=(nat?'tiniq':'模糊：分辨率不是原生的')+' · ish maydoni '+effW+'×'+effH+' · '+t.hz+' Hz · '+md;
+      var md={pc:'仅笔记本',dup:'两块屏幕显示相同内容',ext:'两块屏幕——不同窗口',sec:'仅外接屏幕'}[t.mode];
+      w.querySelector('.a04-info').textContent=(nat?'tiniq':'模糊：分辨率不是原生的')+' · 工作区 '+effW+'×'+effH+' · '+t.hz+' Hz · '+md;
     }
     ['mode','scale','res','or','hz','night'].forEach(function(k){ q(k).addEventListener('change',draw); q(k).addEventListener('input',draw); });
     w.querySelector('.a04-chk').addEventListener('click',function(){
       read(); var s=S[cur], t=st[cur], bad=[];
       Object.keys(s.req).forEach(function(k){ if(String(t[k])!==String(s.req[k])) bad.push(NM[k]); });
       var m=w.querySelector('.a04-msg');
-      if(!bad.length){ done[cur]=true; tabs(); m.innerHTML=':ik-ok: Buyurtma bajarildi! '+(done.every(Boolean)?'':'Keyingisini tanlang.'); }
-      else m.innerHTML=':ik-xato: Mijoz rozi emas. Qayta ko‘ring: '+bad.join(', ')+'.'+(bad.indexOf('Masshtab')>=0&&cur===3?' Maslahat: 2880 ÷ masshtab = 1440.':'');
+      if(!bad.length){ done[cur]=true; tabs(); m.innerHTML=':ik-ok: 订单完成！ '+(done.every(Boolean)?'':'请选择下一个。'); }
+      else m.innerHTML=':ik-xato: 客户不满意。请重新检查： '+bad.join(', ')+'.'+(bad.indexOf('缩放')>=0&&cur===3?' 提示：2880 ÷ 缩放比例 = 1440。':'');
       if(done.every(Boolean)) w.querySelector('.a04-badge').style.display='block';
     });
     load();
@@ -861,7 +861,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a04-px'); if(!w) return;
     var cv=w.querySelector('canvas'), cx=cv.getContext('2d'), msg=w.querySelector('.a04-pm'), fs=w.querySelector('.a04-fs');
-    var C=[['#ffffff','Oq'],['#000000','Qora'],['#ff0000','Qizil'],['#00ff00','Yashil'],['#0000ff','Ko‘k'],['#808080','Kulrang']];
+    var C=[['#ffffff','Oq'],['#000000','黑色'],['#ff0000','红色'],['#00ff00','绿色'],['#0000ff','蓝色'],['#808080','灰色']];
     var col=0, D=[{x:57+Math.floor(Math.random()*90),y:30+Math.floor(Math.random()*120),t:'dead',f:false},{x:180+Math.floor(Math.random()*110),y:30+Math.floor(Math.random()*120),t:'stuck',f:false}], pick=-1;
     function draw(){ cx.fillStyle=C[col][0]; cx.fillRect(0,0,320,180);
       D.forEach(function(d){ cx.fillStyle=d.t==='dead'?'#000':'#ff0000'; cx.fillRect(d.x,d.y,2,2); if(d.f){ cx.strokeStyle=col===1?'#fff':'#000'; cx.lineWidth=1; cx.strokeRect(d.x-5,d.y-5,12,12); } }); }
@@ -869,13 +869,13 @@ code{color:var(--accent)}
     C.forEach(function(c,i){ var b=document.createElement('button'); b.type='button'; b.style.background=c[0]; b.title=c[1]; b.setAttribute('aria-label',c[1]+' fon'); b.addEventListener('click',function(){ col=i; draw(); }); bx.appendChild(b); });
     cv.addEventListener('click',function(e){ var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)*320/r.width, y=(e.clientY-r.top)*180/r.height; pick=-1;
       D.forEach(function(d,i){ if(Math.abs(x-d.x-1)<=9&&Math.abs(y-d.y-1)<=9) pick=i; });
-      if(pick<0) msg.innerHTML=':ik-xato: Bu yerda nuqson yo‘q. Boshqa fon rangini sinab ko‘ring.';
-      else msg.innerHTML=':ik-qidiruv: Nuqson topildi! Endi uning turini tanlab, «Javob» ni bosing.'; });
+      if(pick<0) msg.innerHTML=':ik-xato: 这里没有缺陷。换一种背景颜色试试。';
+      else msg.innerHTML=':ik-qidiruv: 找到缺陷了！现在选择它的类型，然后点击“回答”。'; });
     w.querySelector('.a04-pc').addEventListener('click',function(){
       if(pick<0){ msg.textContent='请先点击屏幕上的缺陷。'; return; }
       var v=w.querySelector('.a04-type').value, d=D[pick];
-      if(v===d.t){ d.f=true; draw(); msg.innerHTML=':ik-ok: To‘g‘ri — '+(d.t==='dead'?'坏点：浅色背景上的黑点。':'亮点：黑色背景上发亮的红点。')+(D[0].f&&D[1].f?' 两个缺陷都找到了！把它们写进验收单。':' 还有一个缺陷。'); pick=-1; }
-      else msg.innerHTML=':ik-xato: Turi noto‘g‘ri. U qaysi fonda ko‘rindi — shunga e’tibor bering.'; });
+      if(v===d.t){ d.f=true; draw(); msg.innerHTML=':ik-ok: 正确—— '+(d.t==='dead'?'坏点：浅色背景上的黑点。':'亮点：黑色背景上发亮的红点。')+(D[0].f&&D[1].f?' 两个缺陷都找到了！把它们写进验收单。':' 还有一个缺陷。'); pick=-1; }
+      else msg.innerHTML=':ik-xato: 类型不对。注意它是在哪种背景上显现的。'; });
     var fc=0;
     function fsShow(){ fs.style.background=C[fc][0]; }
     w.querySelector('.a04-full').addEventListener('click',function(){ fc=0; fsShow(); fs.style.display='block';
@@ -896,10 +896,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"Ruxsatni pasaytirish","task":"<p>在 27″ QHD 显示器上，学生觉得文字太小，于是把分辨率从 2560×1440 降到了 1920×1080。</p>","predict":{"q":"结果会怎样？","o":["文字又大又清晰","文字变大了，但模糊","什么都不会改变","Monitor o‘chadi"],"a":1},"result":"文字变大，但变模糊","why":"1920 个像素被“拉伸”到 2560 个物理像素上——非整数比例需要插值。","more":"正确的解决办法：2560×1440 + 缩放 125%。"},
-   {"t":"HDMI 与 165 Hz","task":"<p>显示器规格书上写着：“165Hz (DP), 144Hz (HDMI)”。线缆是 HDMI。列表中的最大值会是多少？</p>","predict":{"q":"预期的最大 Hz？","o":["165","144（或更低）","240","30"],"a":1},"result":"144 Hz gacha","why":"HDMI orqali monitor 144 Hz dan ko‘p qabul qilmaydi; eski kabel yoki port bo‘lsa — undan ham kam.","more":"要达到 165 Hz，请使用 DisplayPort 线缆。"},
-   {"t":"Duplicate 与不同分辨率","task":"<p>笔记本（1920×1080）以“Duplicate”模式连接到投影仪（原生 1024×768）。</p>","predict":{"q":"Windows 会选择什么分辨率？","o":["两者都适用的通用分辨率","各用各自的原生分辨率","Faqat 4K","Ruxsat o‘zgarmaydi"],"a":0},"result":"通用的（通常较小的）分辨率","why":"Duplicate 时，同一画面会发送到两块屏幕，所以会选择两者都支持的分辨率。笔记本屏幕可能会略显模糊。","more":"投影仪的使用——见实验课 8。"},
-   {"t":"Masshtab hisobi","task":"<p>3840×2160 (4K) monitor, masshtab 150%.</p>","predict":{"q":"工作区是多少？","o":["3840×2160","2560×1440","1920×1080","5760×3240"],"a":1},"result":"2560×1440","why":"3840 ÷ 1,5 = 2560; 2160 ÷ 1,5 = 1440.","more":"窗口按 QHD 屏幕的方式排布，却以 4K 的清晰度绘制。"}]
+  [{"t":"降低分辨率","task":"<p>在 27″ QHD 显示器上，学生觉得文字太小，于是把分辨率从 2560×1440 降到了 1920×1080。</p>","predict":{"q":"结果会怎样？","o":["文字又大又清晰","文字变大了，但模糊","什么都不会改变","显示器关闭"],"a":1},"result":"文字变大，但变模糊","why":"1920 个像素被“拉伸”到 2560 个物理像素上——非整数比例需要插值。","more":"正确的解决办法：2560×1440 + 缩放 125%。"},
+   {"t":"HDMI 与 165 Hz","task":"<p>显示器规格书上写着：“165Hz (DP), 144Hz (HDMI)”。线缆是 HDMI。列表中的最大值会是多少？</p>","predict":{"q":"预期的最大 Hz？","o":["165","144（或更低）","240","30"],"a":1},"result":"最高 144 Hz","why":"该显示器通过HDMI最多接收144 Hz；线缆或端口较旧时更低。","more":"要达到 165 Hz，请使用 DisplayPort 线缆。"},
+   {"t":"Duplicate 与不同分辨率","task":"<p>笔记本（1920×1080）以“Duplicate”模式连接到投影仪（原生 1024×768）。</p>","predict":{"q":"Windows 会选择什么分辨率？","o":["两者都适用的通用分辨率","各用各自的原生分辨率","仅4K","分辨率不变"],"a":0},"result":"通用的（通常较小的）分辨率","why":"Duplicate 时，同一画面会发送到两块屏幕，所以会选择两者都支持的分辨率。笔记本屏幕可能会略显模糊。","more":"投影仪的使用——见实验课 8。"},
+   {"t":"缩放计算","task":"<p>3840×2160（4K）显示器，缩放 150%。</p>","predict":{"q":"工作区是多少？","o":["3840×2160","2560×1440","1920×1080","5760×3240"],"a":1},"result":"2560×1440","why":"3840 ÷ 1,5 = 2560; 2160 ÷ 1,5 = 1440.","more":"窗口按 QHD 屏幕的方式排布，却以 4K 的清晰度绘制。"}]
   </script></div>
 
   <h3>报告格式</h3>
@@ -954,17 +954,17 @@ print(f"Nisbat: {w // g}:{h // g}")
   </script></div>
 
   <div class="w-quiz" data-title="5. Windows 路径" data-desc="所需设置在哪里？"><script type="application/json">
-  [{"q":"在 Windows 11 中，刷新率在哪里选择？","o":["System → Display → Advanced display","Tizim → Ovoz","Shaxsiylashtirish → Fon","Bluetooth & devices → Mouse"],"a":0,"e":"“Choose a refresh rate”列表。"},
-   {"q":"有多台显示器时，怎么知道哪一台是“1”？","o":["Display 窗口中的“Identify”按钮","Win+L","Vazifalar dispetcheri","Fayl boshqaruvchisi"],"a":0,"e":"每块屏幕上都会出现一个大数字。"},
+  [{"q":"在 Windows 11 中，刷新率在哪里选择？","o":["System → Display → Advanced display","系统 → 声音","个性化 → 背景","Bluetooth & devices → Mouse"],"a":0,"e":"“Choose a refresh rate”列表。"},
+   {"q":"有多台显示器时，怎么知道哪一台是“1”？","o":["Display 窗口中的“Identify”按钮","Win+L","任务管理器","文件管理器"],"a":0,"e":"每块屏幕上都会出现一个大数字。"},
    {"q":"怎样打开 ClearType 文字调节器？","o":["Win+R → cttune","Win+R → dccw","Win+R → devmgmt.msc","Win+R → msinfo32"],"a":0,"e":"cttune — ClearType Text Tuner; dccw — rang kalibrlash."},
-   {"q":"第二台显示器已连接，但 Windows 看不到它。Display 窗口中该点哪个按钮？","o":["Aniqlash (Detect)","Aniqlash (Identify)","夜间模式","HDR"],"a":0,"e":"Detect 会重新搜索已连接的显示器。Identify 会显示编号。"},
-   {"q":"怎样让屏幕在晚上工作时自动变暖？","o":["Display → Night light → 计划","Masshtabni 200% qilish","Ruxsatni pasaytirish","把方向设为 Portrait"],"a":0,"e":"Night light 计划可按时间或日落时开启。"}]
+   {"q":"第二台显示器已连接，但 Windows 看不到它。Display 窗口中该点哪个按钮？","o":["检测（Detect）","识别（Identify）","夜间模式","HDR"],"a":0,"e":"Detect 会重新搜索已连接的显示器。Identify 会显示编号。"},
+   {"q":"怎样让屏幕在晚上工作时自动变暖？","o":["Display → Night light → 计划","把缩放设为200%","降低分辨率","把方向设为 Portrait"],"a":0,"e":"Night light 计划可按时间或日落时开启。"}]
   </script></div>
 
   <div class="w-trials" data-title="6. 工作室里的问题" data-desc="找出每个投诉的原因。"><script type="application/json">
-  [{"t":"“显示器提示无信号”","task":"<p>电脑在运行，显示器已开机，屏幕上显示“No signal”。线缆插在 DisplayPort 上，而显示器菜单里的输入源是 HDMI1。</p>","predict":{"q":"该怎么做？","o":["在 OSD 中把输入源改为 DisplayPort","Ruxsatni oshirish","关闭 Night light","重新安装 Windows"],"a":0},"result":"修正输入源（Input source）","why":"显示器在等待另一个接口的信号。许多显示器会自动搜索，但这个功能可能被关闭了。","more":"此外，台式机上请检查线缆是否插在显卡上。"},
-   {"t":"一切都“又大又模糊”","task":"<p>刚装好的 Windows：分辨率列表里只有 1024×768 和 800×600。</p>","predict":{"q":"最可能的原因？","o":["没有安装显卡驱动（运行的是基本显示适配器）","Monitor buzilgan","线缆太长","Masshtab 100%"],"a":0},"result":"Drayver yo‘q","why":"没有驱动时，Windows 使用简化的“基本显示适配器”，可能不提供高分辨率。","more":"驱动程序的使用——见实验课 17。"},
-   {"t":"鼠标从“错误的一边”穿过去","task":"<p>Extend 模式。显示器在桌上位于笔记本左边，但鼠标却从右边缘移到它上面。</p>","predict":{"q":"该怎么做？","o":["在 Display 窗口的示意图中把显示器拖到笔记本的左边","必须把桌上的显示器移到右边","切换到 Duplicate 模式","Masshtabni o‘zgartirish"],"a":0},"result":"调整示意图中的摆放位置","why":"Windows 不知道屏幕的实际摆放位置——需要你在示意图中告诉它。","more":"别忘了点“Apply”。"}]
+  [{"t":"“显示器提示无信号”","task":"<p>电脑在运行，显示器已开机，屏幕上显示“No signal”。线缆插在 DisplayPort 上，而显示器菜单里的输入源是 HDMI1。</p>","predict":{"q":"该怎么做？","o":["在 OSD 中把输入源改为 DisplayPort","提高分辨率","关闭 Night light","重新安装 Windows"],"a":0},"result":"修正输入源（Input source）","why":"显示器在等待另一个接口的信号。许多显示器会自动搜索，但这个功能可能被关闭了。","more":"此外，台式机上请检查线缆是否插在显卡上。"},
+   {"t":"一切都“又大又模糊”","task":"<p>刚装好的 Windows：分辨率列表里只有 1024×768 和 800×600。</p>","predict":{"q":"最可能的原因？","o":["没有安装显卡驱动（运行的是基本显示适配器）","显示器损坏","线缆太长","缩放 100%"],"a":0},"result":"没有驱动","why":"没有驱动时，Windows 使用简化的“基本显示适配器”，可能不提供高分辨率。","more":"驱动程序的使用——见实验课 17。"},
+   {"t":"鼠标从“错误的一边”穿过去","task":"<p>Extend 模式。显示器在桌上位于笔记本左边，但鼠标却从右边缘移到它上面。</p>","predict":{"q":"该怎么做？","o":["在 Display 窗口的示意图中把显示器拖到笔记本的左边","必须把桌上的显示器移到右边","切换到 Duplicate 模式","更改缩放"],"a":0},"result":"调整示意图中的摆放位置","why":"Windows 不知道屏幕的实际摆放位置——需要你在示意图中告诉它。","more":"别忘了点“Apply”。"}]
   </script></div>
 </section>
 
@@ -1010,7 +1010,7 @@ print(f"Nisbat: {w // g}:{h // g}")
       w.querySelector('.a04-bc').addEventListener('click',function(){
         var ok=0, out=[];
         Object.keys(R).forEach(function(k){ var v=w.querySelector('[data-b="'+k+'"]').value; if(v===R[k][0]){ ok++; out.push('✓ '+R[k][1]); } else out.push('✗ '+R[k][1]); });
-        w.querySelector('.a04-br').innerHTML=(ok===5?':ik-kubok: 5 / 5 — konferensiya tayyor! +50 XP\n':':ik-ogoh: '+ok+' / 5. Izohlarni o‘qing:\n')+out.join('\n');
+        w.querySelector('.a04-br').innerHTML=(ok===5?':ik-kubok: 5 / 5 — 会议准备就绪！+50 XP\n':':ik-ogoh: '+ok+' / 5。请阅读说明：\n')+out.join('\n');
       });
     })();
     </script>
@@ -1029,11 +1029,11 @@ print(f"Nisbat: {w // g}:{h // g}")
     <li>坏点在浅色背景上可见，亮点在黑色背景上可见。</li>
   </ol></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"27″ QHD 显示器上文字太小。最正确的解决办法是？","o":["分辨率保持 2560×1440，缩放 125%","Ruxsat 1920×1080","Ruxsat 1280×720","Yo‘nalishni o‘zgartirish"],"a":0,"e":"原生分辨率保持清晰，缩放则放大元素。"},
-   {"q":"显示器是 165 Hz，但列表中最高只有 60 Hz。你首先检查什么？","o":["线缆和接口类型，然后是显卡驱动","Tungi yorug‘likni","Ovoz sozlamalarini","鼠标 DPI"],"a":0,"e":"刷新率是三方协议：显示器、线缆/接口、显卡。"},
-   {"q":"哪种技术没有背光？","o":["OLED","IPS","VA","QLED"],"a":0,"e":"OLED pikseli o‘zi yorug‘lik chiqaradi; qolganlari LCD + orqa yoritish."},
+  [{"q":"27″ QHD 显示器上文字太小。最正确的解决办法是？","o":["分辨率保持 2560×1440，缩放 125%","Ruxsat 1920×1080","Ruxsat 1280×720","更改方向"],"a":0,"e":"原生分辨率保持清晰，缩放则放大元素。"},
+   {"q":"显示器是 165 Hz，但列表中最高只有 60 Hz。你首先检查什么？","o":["线缆和接口类型，然后是显卡驱动","夜间模式","声音设置","鼠标 DPI"],"a":0,"e":"刷新率是三方协议：显示器、线缆/接口、显卡。"},
+   {"q":"哪种技术没有背光？","o":["OLED","IPS","VA","QLED"],"a":0,"e":"OLED像素自身发光；其余都是LCD加背光。"},
    {"q":"3840×2160 的屏幕，缩放 200%。工作区是多少？","o":["1920×1080","3840×2160","2560×1440","7680×4320"],"a":0,"e":"3840 ÷ 2 = 1920; 2160 ÷ 2 = 1080."},
-   {"q":"在哪种背景上最容易看到红色亮点？","o":["Qora","Oq","Qizil","Sariq"],"a":0,"e":"黑色背景上发亮的彩色点非常显眼。"}]
+   {"q":"在哪种背景上最容易看到红色亮点？","o":["黑色","Oq","红色","黄色"],"a":0,"e":"黑色背景上发亮的彩色点非常显眼。"}]
   </script></div>
 </section>
 
@@ -1263,7 +1263,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1277,7 +1277,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

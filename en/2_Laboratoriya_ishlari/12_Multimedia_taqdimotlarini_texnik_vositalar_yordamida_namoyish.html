@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Presenter View:","d":"The presenter's screen: the current and next slide, notes, timer, pencil, and pointer tools while the audience only sees the slide."},
-   {"t":"Slide show","d":"Full screen presentation mode. F5 from the beginning, Shift+F5 from current slide."},
-   {"t":"The Rehearse Timings are","d":"PowerPoint har bir slaydda qancha turganingizni yozib oladi; keyin avtomatik o‘tish uchun ishlatish mumkin."},
-   {"t":"Presented by (pult, clicker)","d":"Wireless remote control: sends keyboard keys (usually PgUp/PgDn) to the computer via a USB receiver."},
-   {"t":"Embed fonts","d":"Saves fonts inside a file to prevent the font from being swapped on another computer."},
-   {"t":"Compress the media","d":"Reducing the size of uploaded video and audio makes the file lightweight and portable."},
-   {"t":"Qora ekran (B)","d":"In a slide show, B (or the dot) temporarily dims the screen so that audience attention returns to you."},
-   {"t":"Backup","d":"PDF copy, flash drive and cloud file, backup adapter plan B."}
+   {"t":"Presenter View","d":"The speaker's screen: current and next slide, notes, timer, pen and pointer tools. The audience sees only the slide."},
+   {"t":"Slide Show","d":"Full-screen presentation mode. F5 — from the start, Shift+F5 — from the current slide."},
+   {"t":"Rehearse Timings","d":"PowerPoint records how long you stay on each slide; it can then be used for automatic advancing."},
+   {"t":"Presenter remote (clicker)","d":"A wireless remote: through a USB receiver it sends keyboard keys (usually PgUp/PgDn) to the computer."},
+   {"t":"Embed fonts","d":"Saving fonts inside the file so that they are not substituted on another computer."},
+   {"t":"Compress Media","d":"Reducing the size of embedded video and audio — the file becomes light and portable."},
+   {"t":"Black screen (B)","d":"B (or period) during a slide show temporarily blacks out the screen. The audience's attention returns to you."},
+   {"t":"Backup","d":"A PDF copy, a flash drive and a file in the cloud, a spare adapter — plan B."}
   ]
   </script></div>
 </section>
@@ -723,10 +723,10 @@ code{color:var(--accent)}
     <tr><td>End the slide show</td><td><kbd>Esc</kbd></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Presenter mode requires a Repeat mode in Win+P.","a":false,"e":"Expand: the two screens should show different images."},
-   {"s":"Many wireless desktops send simple keyboard keys to the computer.","a":true,"e":"Most of them are PgUp/PgDn, but some also have B, F5/Esc."},
-   {"s":"Placing fonts in a file prevents the font from being swapped on another computer.","a":true,"e":"File → Settings → Saving → Embed fonts in the file"},
-   {"s":"B ends the presentation completely.","a":false,"e":"B ekranni vaqtincha qoraytiradi; yana B yoki istalgan tugma bilan slaydga qaytiladi. Tugatish — Esc."}]
+  [{"s":"Presenter View needs Duplicate mode in Win+P.","a":false,"e":"Extend is needed: the two screens must show different pictures."},
+   {"s":"Many wireless remotes send ordinary keyboard keys to the computer.","a":true,"e":"Usually PgUp/PgDn, some also B, F5/Esc. That is why they work without drivers."},
+   {"s":"Embedding fonts in the file prevents them from being substituted on another computer.","a":true,"e":"File → Options → Save → “Embed fonts in the file” (Embed fonts in the file)."},
+   {"s":"The B key ends the presentation completely.","a":false,"e":"B blacks out the screen temporarily; press B again or any key to return to the slide. Esc ends it."}]
   </script></div>
 </section>
 
@@ -794,43 +794,43 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-pv'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var SL=[['Modern technical means','12-laboratoriya ishi'],['Reja','connect · file · time'],['Presenter View','two screens, two tasks'],['Klaviatura','F5, B, raqam+Enter'],['Video and audio','HDMI audio and compression'],['Shriftlar','faylga joylash'],['Backup','PDF, flash, and cloud'],['Repetitsiya','vaqtni boshqarish'],['Savollar','rahmat!']];
-    var NT=['Say hello, summarize the topic in a sentence.','The three parts: screens, file, time.','Win+P → Expand. I have the notes only.','Number + Enter is the fastest navigation.','The audio is output via HDMI to the projector.','Embed fonts safe on another computer.','PDF — reja B.','A timeline for each slide.','B to the questions, darkening the screen.'];
+    var SL=[['Modern technical tools','Lab work 12'],['Plan','connect · file · time'],['Presenter View','two screens, two jobs'],['Keyboard','F5, B, raqam+Enter'],['Video and sound','HDMI audio, compression'],['Fonts','placing it in a file'],['Backup','PDF, flash drive, cloud'],['Repetitsiya','time management'],['Questions','thank you!']];
+    var NT=['Say hello and state the topic in one sentence.','3 parts: screens, file, time.','Win+P → Extend. The notes are only for me.','Number + Enter — the fastest navigation.','Make the sound go out to the projector over HDMI.','Embed fonts — safe on another computer.','PDF is plan B.','A time plan for each slide.','Black out the screen with B for questions.'];
     var M=[['Start the presentation from the beginning (F5)',function(e,s){ return e==='start1'; }],
-      ['Move forward to slide 3 (→, N, Space or PgDn)',function(e,s){ return s.show&&s.i===2; }],
-      ['The question is: turn the screen black (B)',function(e,s){ return e==='black'; }],
-      ['Go back to the slide after answering (again B)',function(e,s){ return e==='unblack'; }],
-      ['Go directly to slide 7 (7 + Enter)',function(e,s){ return e==='goto'&&s.i===6; }],
-      ['Finish the presentation (Esc)',function(e,s){ return e==='end'; }],
-      ['Start from the same slide (Shift+F5)',function(e,s){ return e==='startcur'&&s.i===6; }]];
+      ['Go forward to slide 3 (→, N, Space or PgDn)',function(e,s){ return s.show&&s.i===2; }],
+      ['A question is asked: black out the screen (B)',function(e,s){ return e==='black'; }],
+      ['After the answer return to the slide (B again)',function(e,s){ return e==='unblack'; }],
+      ['Jump straight to slide 7 (7 + Enter)',function(e,s){ return e==='goto'&&s.i===6; }],
+      ['End the presentation (Esc)',function(e,s){ return e==='end'; }],
+      ['Start again from this slide (Shift+F5)',function(e,s){ return e==='startcur'&&s.i===6; }]];
     var S, t0=0, tmr=null, active=false, buf='';
     function reset(){ S={show:false,i:0,scr:'',m:0}; buf=''; t0=0; clearInterval(tmr); tmr=null; q('.a12-res').textContent=''; draw(); }
-    function sl(el,i,big){ if(i>=SL.length){ el.innerHTML='Taqdimot oxiri'; return; } el.innerHTML=SL[i][0]+'<small>'+(i+1)+' / '+SL.length+' · '+SL[i][1]+'</small>'; }
+    function sl(el,i,big){ if(i>=SL.length){ el.innerHTML='End of the presentation'; return; } el.innerHTML=SL[i][0]+'<small>'+(i+1)+' / '+SL.length+' · '+SL[i][1]+'</small>'; }
     function draw(){ var cur=q('.a12-cur'), nx=q('.a12-nx'), au=q('.a12-aud');
-      if(S.show){ sl(cur,S.i); sl(nx,S.i+1); q('.a12-nt').textContent='Eslatma: '+NT[S.i]; q('.a12-cnt').textContent='Slayd '+(S.i+1)+' / '+SL.length+(buf?'  → '+buf:'');
-        au.className='a12-sl a12-aud'+(S.scr==='b'?' blk':(S.scr==='w'?' wht':'')); if(S.scr) au.innerHTML=S.scr==='b'?'(qora ekran)':'(oq ekran)'; else sl(au,S.i); }
-      else { cur.innerHTML='Powerpoint and<small>editing mode '+(S.i+1)+'-slayd tanlangan</small>'; nx.innerHTML='—'; q('.a12-nt').textContent='F5 from the beginning, Shift+F5 from the current slide.'; q('.a12-cnt').textContent='Tahrirlash rejimi'; au.className='a12-sl and a12-aud edit'; au.innerHTML='Desktop (enlarged)'; }
+      if(S.show){ sl(cur,S.i); sl(nx,S.i+1); q('.a12-nt').textContent='Note: '+NT[S.i]; q('.a12-cnt').textContent='Slide '+(S.i+1)+' / '+SL.length+(buf?'  → '+buf:'');
+        au.className='a12-sl a12-aud'+(S.scr==='b'?' blk':(S.scr==='w'?' wht':'')); if(S.scr) au.innerHTML=S.scr==='b'?'(black screen)':'(white screen)'; else sl(au,S.i); }
+      else { cur.innerHTML='PowerPoint<small>editing mode · '+(S.i+1)+'-slide selected</small>'; nx.innerHTML='—'; q('.a12-nt').textContent='F5 — from the start, Shift+F5 — from the current slide.'; q('.a12-cnt').textContent='Editing mode'; au.className='a12-sl a12-aud edit'; au.innerHTML='Desktop (extended)'; }
       q('.a12-ms').innerHTML=M.map(function(m,k){ return '<div class="'+(k<S.m?'ok':(k===S.m?'cur':''))+'">'+(k<S.m?'✓ ':(k===S.m?'▸ ':'○ '))+(k+1)+'. '+m[0]+'</div>'; }).join('');
       w.querySelector('.w-score').textContent=S.m+' / '+M.length; }
     function tick(){ var s=Math.floor((Date.now()-t0)/1000); q('.a12-tm').textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2); }
-    function ev(e,lab){ q('.a12-log').textContent='Oxirgi amal: '+lab; if(S.m<M.length&&M[S.m][1](e,S)){ S.m++; if(S.m===M.length){ q('.a12-res').textContent='7 / 7 You\'ve run the slide show without a mouse!'; if(window.KG&&KG.setScore) KG.setScore('a12-pv',7,7,'Presenter View missions'); } } draw(); }
+    function ev(e,lab){ q('.a12-log').textContent='Last action: '+lab; if(S.m<M.length&&M[S.m][1](e,S)){ S.m++; if(S.m===M.length){ q('.a12-res').textContent='7 / 7 — you controlled the slide show without a mouse! Now repeat it in PowerPoint.'; if(window.KG&&KG.setScore) KG.setScore('a12-pv',7,7,'Presenter View missions'); } } draw(); }
     function key(k,shift){
-      if(k==='F5'&&!shift){ S.show=true; S.i=0; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('start1','F5 — boshidan'); }
-      if((k==='F5'&&shift)||k==='ShiftF5'){ S.show=true; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('startcur','Shift+F5 from current slide'); }
-      if(!S.show) return ev('none','(slayd-shou boshlanmagan)');
+      if(k==='F5'&&!shift){ S.show=true; S.i=0; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('start1','F5 — from the start'); }
+      if((k==='F5'&&shift)||k==='ShiftF5'){ S.show=true; S.scr=''; t0=Date.now(); clearInterval(tmr); tmr=setInterval(tick,500); return ev('startcur','Shift+F5 — from the current slide'); }
+      if(!S.show) return ev('none','(the slide show has not started)');
       if(/^[0-9]$/.test(k)){ buf+=k; return draw(); }
-      if(k==='Enter'&&buf){ var n=parseInt(buf,10); buf=''; if(n>=1&&n<=SL.length){ S.i=n-1; S.scr=''; return ev('goto',n+' + Enter'); } return ev('none','no such slide'); }
-      if(S.scr&&(k==='b'||k==='B'||k==='.')&&S.scr==='b'){ S.scr=''; return ev('unblack','B — slaydga qaytish'); }
-      if(S.scr&&(k==='w'||k==='W'||k===',')&&S.scr==='w'){ S.scr=''; return ev('unwhite','W — slaydga qaytish'); }
-      if(k==='b'||k==='B'||k==='.'){ S.scr='b'; return ev('black','B — qora ekran'); }
-      if(k==='w'||k==='W'||k===','){ S.scr='w'; return ev('white','W — oq ekran'); }
-      if(['ArrowRight','n','N',' ','PageDown','Enter','ArrowDown'].indexOf(k)>=0){ if(S.scr){ S.scr=''; return ev('unblack','qaytish'); } if(S.i<SL.length-1) S.i++; return ev('next','keyingi slayd'); }
-      if(['ArrowLeft','p','P','PageUp','Backspace','ArrowUp'].indexOf(k)>=0){ if(S.i>0) S.i--; S.scr=''; return ev('prev','oldingi slayd'); }
-      if(k==='Escape'){ S.show=false; S.scr=''; clearInterval(tmr); return ev('end','Esc — tugatish'); }
+      if(k==='Enter'&&buf){ var n=parseInt(buf,10); buf=''; if(n>=1&&n<=SL.length){ S.i=n-1; S.scr=''; return ev('goto',n+' + Enter'); } return ev('none','there is no such slide'); }
+      if(S.scr&&(k==='b'||k==='B'||k==='.')&&S.scr==='b'){ S.scr=''; return ev('unblack','B — return to the slide'); }
+      if(S.scr&&(k==='w'||k==='W'||k===',')&&S.scr==='w'){ S.scr=''; return ev('unwhite','W — return to the slide'); }
+      if(k==='b'||k==='B'||k==='.'){ S.scr='b'; return ev('black','B — black screen'); }
+      if(k==='w'||k==='W'||k===','){ S.scr='w'; return ev('white','W — white screen'); }
+      if(['ArrowRight','n','N',' ','PageDown','Enter','ArrowDown'].indexOf(k)>=0){ if(S.scr){ S.scr=''; return ev('unblack','qaytish'); } if(S.i<SL.length-1) S.i++; return ev('next','next slide'); }
+      if(['ArrowLeft','p','P','PageUp','Backspace','ArrowUp'].indexOf(k)>=0){ if(S.i>0) S.i--; S.scr=''; return ev('prev','previous slide'); }
+      if(k==='Escape'){ S.show=false; S.scr=''; clearInterval(tmr); return ev('end','Esc — end'); }
     }
     w.addEventListener('keydown',function(e){ if(e.target.tagName==='INPUT') return; var k=e.key; var known=/^(F5|ArrowRight|ArrowLeft|ArrowUp|ArrowDown|PageUp|PageDown|Enter|Escape|Backspace| |[0-9]|[bBwWnNpP.,])$/.test(k); if(!known) return; e.preventDefault(); key(k,e.shiftKey); });
-    w.addEventListener('focusin',function(){ if(!active){ active=true; q('.a12-log').textContent='The keyboard is active: press the buttons.'; } });
-    w.addEventListener('focusout',function(e){ if(!w.contains(e.relatedTarget)){ active=false; q('.a12-log').textContent='Keyboard not active Click on the simulator.'; } });
+    w.addEventListener('focusin',function(){ if(!active){ active=true; q('.a12-log').textContent='The keyboard is active: press the keys.'; } });
+    w.addEventListener('focusout',function(e){ if(!w.contains(e.relatedTarget)){ active=false; q('.a12-log').textContent='The keyboard is inactive — click on the simulator.'; } });
     q('.a12-act').addEventListener('click',function(){ w.focus(); });
     w.querySelectorAll('.a12-btns [data-k]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.k; if(k==='Go'){ var v=q('.a12-go').value.replace(/\D/g,''); q('.a12-go').value=''; buf=v; key('Enter',false); } else key(k,false); }); });
     q('.a12-rs').addEventListener('click',reset);
@@ -872,21 +872,21 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a12-rh'); if(!w) return;
     function q(s){ return w.querySelector(s); }
-    var P=[[8,'Kirish','Introduce yourself and tell them what the topic is.'],[15,'Muammo','Why do presentations break down technically?'],[12,'Ekranlar','Expansion and Presenter View'],[15,'Fayl','It has video, font and PDF backup.'],[15,'Vaqt','Rehearsal and timing.'],[10,'Summary','Three rules and thank you.']];
+    var P=[[8,'Introduction','Introduce yourself and state the topic.'],[15,'Muammo','Why do presentations fail for technical reasons?'],[12,'Ekranlar','Extend and Presenter View.'],[15,'Fayl','Backing up video, fonts and PDF.'],[15,'Time','Rehearsal and timer.'],[10,'Summary','Three rules and thank you.']];
     var mode='n', i=-1, t0=0, ts=[], iv=null;
     function fmt(s){ return s.toFixed(1); }
-    function show(){ if(i<0||i>=P.length) return; q('.a12-tt').textContent=(i+1)+'. '+P[i][1]+' — reja: '+P[i][0]+' s'; q('.a12-ds').textContent=P[i][2]; }
+    function show(){ if(i<0||i>=P.length) return; q('.a12-tt').textContent=(i+1)+'. '+P[i][1]+' — plan: '+P[i][0]+' s'; q('.a12-ds').textContent=P[i][2]; }
     function tick(){ var s=(Date.now()-t0)/1000; q('.a12-big').textContent=fmt(s); var pl=P[Math.min(i,P.length-1)][0]; q('.a12-bar i').style.width=Math.min(100,s/pl*100)+'%'; q('.a12-big').style.color=s>pl+(mode==='b'?1.5:3)?'var(--bad)':'var(--accent)'; }
-    function reset(){ clearInterval(iv); i=-1; ts=[]; q('.a12-go').disabled=false; q('.a12-nx').disabled=true; q('.a12-tt').textContent='Tayyormisiz?'; q('.a12-ds').textContent='Press the Start button.'; q('.a12-big').textContent='00.0'; q('.a12-big').style.color=''; q('.a12-bar i').style.width='0'; q('.a12-out').innerHTML=''; }
+    function reset(){ clearInterval(iv); i=-1; ts=[]; q('.a12-go').disabled=false; q('.a12-nx').disabled=true; q('.a12-tt').textContent='Are you ready?'; q('.a12-ds').textContent='Press the Start button.'; q('.a12-big').textContent='00.0'; q('.a12-big').style.color=''; q('.a12-bar i').style.width='0'; q('.a12-out').innerHTML=''; }
     function finish(){ clearInterval(iv); q('.a12-nx').disabled=true; var tol=mode==='b'?1.5:3, got=0, tot=0, plan=0;
-      var h='<div class="table-wrap"><table><thead><tr><th>The slide</th><th>Plan, s</th><th>True, s</th><th>Difference</th><th></th></tr></thead><tbody>';
+      var h='<div class="table-wrap"><table><thead><tr><th>Slide</th><th>Plan, s</th><th>Actual, s</th><th>Difference</th><th></th></tr></thead><tbody>';
       P.forEach(function(p,k){ var d=ts[k]-p[0], ok=Math.abs(d)<=tol; if(ok) got++; tot+=ts[k]; plan+=p[0]; h+='<tr><td>'+(k+1)+'. '+p[1]+'</td><td>'+p[0]+'</td><td>'+fmt(ts[k])+'</td><td>'+(d>0?'+':'')+fmt(d)+'</td><td class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</td></tr>'; });
       var tOk=mode==='b'?Math.abs(tot-plan)<=plan*0.03:Math.abs(tot-plan)<=plan*0.10; if(tOk) got++;
       h+='<tr><td><b>Jami</b></td><td><b>'+plan+'</b></td><td><b>'+fmt(tot)+'</b></td><td>'+(tot-plan>0?'+':'')+fmt(tot-plan)+'</td><td class="'+(tOk?'ok':'no')+'">'+(tOk?'✓':'✗')+'</td></tr></tbody></table></div>';
-      h+='<p style="font-weight:600">Natija: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' The boss is defeated!':' Great! Try the Boss mode.'):' Adjust the speed/slow to plan on red slides and try again.')+'</p>';
-      q('.a12-out').innerHTML=h; q('.a12-tt').textContent='Tugadi'; q('.a12-ds').textContent='Analyze the table.';
+      h+='<p style="font-weight:600">Natija: '+got+' / '+(P.length+1)+(got===P.length+1?(mode==='b'?' — Boss defeated! You feel time like a clock.':' — excellent! Try Boss mode.'):' — bring the pace on the red slides into line with the plan and try again.')+'</p>';
+      q('.a12-out').innerHTML=h; q('.a12-tt').textContent='It is over'; q('.a12-ds').textContent='Analyze the table.';
       w.querySelector('.w-score').textContent=got+' / '+(P.length+1);
-      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Boss: repetitsiya':'Repetitsiya taymeri'); }
+      if(window.KG&&KG.setScore) KG.setScore(mode==='b'?'a12-boss':'a12-rh',got,P.length+1,mode==='b'?'Boss: repetitsiya':'Rehearsal timer'); }
     q('.a12-go').addEventListener('click',function(){ reset(); i=0; t0=Date.now(); this.disabled=true; q('.a12-nx').disabled=false; show(); iv=setInterval(tick,100); });
     q('.a12-nx').addEventListener('click',function(){ ts.push((Date.now()-t0)/1000); i++; if(i>=P.length) return finish(); t0=Date.now(); show(); });
     q('.a12-st').addEventListener('click',reset);
@@ -904,10 +904,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on real equipment"><script type="application/json">
-  [{"t":"Presenter View on one screen","task":"<p>You can open a PowerPoint on your laptop without a projector. <kbd>Alt</kbd>+<kbd>F5</kbd> You can click on it.</p>","predict":{"q":"Nima ochiladi?","o":["Presenter mode for training","Hech narsa","Simple slideshow only","PowerPoint yopiladi"],"a":0},"result":"The presenter mode opens on one screen.","why":"Alt+F5 activates presenter mode regardless of the number of screens convenient for home rehearsal.","more":"Try the font size for timers and reminders."},
-   {"t":"Shriftsiz kompyuter","task":"<p>Create a slide with the font that you already have on your computer, but is not standard, save the font without pasting it and open it on another computer.</p>","predict":{"q":"Nima bo‘ladi?","o":["The font is changed, the text may be misplaced","Nothing changes","Fayl ochilmaydi","Convert text to an image"],"a":0},"result":"PowerPoint mavjud shrift bilan almashtiradi; satrlar uzunligi o‘zgarib, matn bloklardan chiqib ketishi mumkin.","why":"The font file must be installed on your computer or attached to the presentation.","more":"Save it with an embedded font and try again."},
-   {"t":"As a video link","task":"<p>Play a video from the web as an online video and then disconnect your computer from the internet.</p>","predict":{"q":"Does the slide show play video?","o":["No Connection required","Yes, always","Faqat ovozi","Only the first frame moves"],"a":0},"result":"The video won't load or you get an error.","why":"An online video is not loaded into a file it's downloaded every time.","more":"Send the video as an MP4 (Insert → Video → This Device)."},
-   {"t":"Takrorlash rejimida F5","task":"<p>Win+P → <b>Repeat after</b>, then F5 in PowerPoint .</p>","predict":{"q":"Is the presenter mode displayed?","o":["No Same slide on both screens","Ha, noutbukda","Faqat proyektorda","Ikkalasida eslatmalar"],"a":0},"result":"It's a simple slideshow on both screens.","why":"There is one screen for the system in a replay The presenter mode cannot be displayed separately without a second screen.","more":"Win+P → Expand and redo F5"}]
+  [{"t":"Presenter View on a single screen","task":"<p>Open PowerPoint on a laptop without a projector and press <kbd>Alt</kbd>+<kbd>F5</kbd>.</p>","predict":{"q":"What opens?","o":["Presenter View — for practicing","Nothing","Only an ordinary slide show","PowerPoint closes"],"a":0},"result":"Presenter View opens on a single screen.","why":"Alt+F5 starts Presenter View regardless of the number of screens — handy for rehearsing at home.","more":"Try out the timer and the notes font size."},
+   {"t":"A computer without the font","task":"<p>Create a slide with a non-standard font that your computer has, save without embedding it and open on another computer.</p>","predict":{"q":"What happens?","o":["The font is replaced by another and the text layout may break","Nothing changes","The file does not open","The text turns into a picture"],"a":0},"result":"PowerPoint substitutes an available font; line lengths change and text may spill out of its boxes.","why":"The font file must be installed on the computer or embedded in the presentation.","more":"Save with Embed fonts and test again."},
+   {"t":"Video as a link","task":"<p>Insert a video from the internet as an online video and disconnect the computer from the internet.</p>","predict":{"q":"Will the video play in the slide show?","o":["No — a connection is needed","Yes, always","Only its sound","Only the first frame moves"],"a":0},"result":"The video does not load or an error appears.","why":"An online video is not embedded in the file — it is fetched from the internet every time.","more":"Insert the video as MP4 (Insert → Video → This Device)."},
+   {"t":"F5 in Duplicate mode","task":"<p>Win+P → <b>Duplicate</b>, then F5 in PowerPoint.</p>","predict":{"q":"Is Presenter View visible?","o":["No — the same slide on both screens","Yes, on the laptop","Only on the projector","Notes on both"],"a":0},"result":"An ordinary slide show on both screens.","why":"In Duplicate the system has one screen — Presenter View is not shown separately without a second screen.","more":"Win+P → Extend and F5 again."}]
   </script></div>
 </section>
 
@@ -918,34 +918,34 @@ code{color:var(--accent)}
   <div class="w-kbd" data-title="2. Slide show key trainer"><script type="application/json">
   [{"d":"Start the slide show from the beginning","k":"F5"},
    {"d":"Start from the current slide","k":"Shift+F5"},
-   {"d":"Launch in presenter mode","k":"Alt+F5"},
-   {"d":"Ekranni qoraytirish","k":"B"},
-   {"d":"Oq ekran","k":"W"},
+   {"d":"Start in Presenter View","k":"Alt+F5"},
+   {"d":"Black out the screen","k":"B"},
+   {"d":"White screen","k":"W"},
    {"d":"End the slide show","k":"Esc"},
-   {"d":"Qalamni yoqish","k":"Ctrl+P"},
-   {"d":"Lazer ko‘rsatkich","k":"Ctrl+L"},
-   {"d":"Delete the lines on screen","k":"E"},
+   {"d":"Turn on the pen","k":"Ctrl+P"},
+   {"d":"Laser pointer","k":"Ctrl+L"},
+   {"d":"Erase the drawings on screen","k":"E"},
    {"d":"Projection modes panel (Windows)","k":"Win+P"}]
   </script></div>
 
   <div class="w-match" data-title="3. Problem → solution" data-desc="Match each problem during a presentation with the most suitable solution."><script type="application/json">
-  [["Notes are visible to the audience","Display Settings → Swap Presenter View and Slide Show"],
-   ["Fonts changed on another computer","File → Settings → Saving → Placing fonts"],
-   ["Black rectangle in place of video, no internet","Embed the video as an MP4 file"],
-   ["The video barely sounds","Switch output device to HDMI or speaker"],
-   ["The console failed","Check battery and USB receiver, switch to keyboard"],
-   ["During the presentation , a postal notice was issued","Pre-activate the Do Not Disturb mode"]]
+  [["The notes are visible to the audience","Display Settings → Swap Presenter View and Slide Show"],
+   ["Fonts changed on another computer","File → Options → Save → Embed fonts"],
+   ["A black rectangle instead of the video, no internet","Insert the video as an MP4 file"],
+   ["The video sound is barely audible","Switch the output device to HDMI or speakers"],
+   ["The remote stopped working","Check the battery and USB receiver, switch to the keyboard"],
+   ["A mail notification popped up during the presentation","Turn on Do not disturb mode beforehand"]]
   </script></div>
 
   <div class="w-order" data-title="4. Presentation day" data-desc="The order of actions after arriving in the classroom."><script type="application/json">
-  ["Connect the laptop to power","Turn on the projector, connect HDMI and select a source","Win+P → Kengaytirish","Delete notifications and close unnecessary windows","Select a voice device and test the video","Checking Presenter View and Monitor in PowerPoint","Test the console and start with F5"]
+  ["Connect the laptop to power","Switch on the projector, connect HDMI and choose the source","Win+P → Extend","Turn off notifications, close unneeded windows","Choose the audio output device and test the video","Check Presenter View and the monitor in PowerPoint","Test the remote and start with F5"]
   </script></div>
 
   <div class="w-quiz" data-title="5. PowerPoint paths" data-desc="4 questions."><script type="application/json">
-  [{"q":"Where's the media size reduction?","o":["File → data → media is compressed","Qo‘yish → Shakllar","Ko‘rinish → Chizg‘ich","Dizayn → Mavzular"],"a":0,"e":"File → Info → Compress Media. Compress media is the name of a file format."},
-   {"q":"A command that records the time for each slide?","o":["Slide show → Rehearse Timings","Preview → Spelling","Animatsiyalar → Panel","File → Printing"],"a":0,"e":"Rehearse Timings keeps track of how long you've been on each slide."},
-   {"q":"Where do I choose which monitor the slide show will be on?","o":["Slideshow → Monitors → Monitor","Fayl → Hisob","Qo‘yish → Video","Design → Slide size"],"a":0,"e":"Slide Show → List of monitors in the group Monitors"},
-   {"q":"How to create a PDF backup?","o":["File is exported to create PDF / XPS","Qo‘yish → Obyekt","Appearance → Sample slide","Slide show → Download"],"a":0,"e":"File → Export → Create PDF/XPS."}]
+  [{"q":"Where is media compression?","o":["File → Info → Compress Media","Insert → Shapes","View → Ruler","Design → Themes"],"a":0,"e":"File → Info → Compress Media."},
+   {"q":"The command that records the time of each slide?","o":["Slide Show → Rehearse Timings","Review → Spelling","Animations → Pane","File → Print"],"a":0,"e":"Rehearse Timings saves how long you stayed on each slide."},
+   {"q":"Where do you choose which monitor shows the slide show?","o":["Slide Show → Monitors → Monitor","Fayl → Hisob","Insert → Video","Design → Slide Size"],"a":0,"e":"The Monitor list in the Slide Show → Monitors group."},
+   {"q":"How is a PDF backup created?","o":["File → Export → Create PDF/XPS","Insert → Object","View → Slide Master","Slide Show → Record"],"a":0,"e":"File → Export → Create PDF/XPS."}]
   </script></div>
 
   <h3>6. Technical checklist before a real presentation</h3>
@@ -961,11 +961,11 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-tf" data-title="7. Design for projection" data-desc="5 statements: readability on screen."><script type="application/json">
-  [{"s":"Light text on a light background reads well in the projector.","a":false,"e":"Proyektor kontrasti monitordan past; yorug‘ xonada kontrast yanada pasayadi. Yuqori kontrastli ranglar tanlang."},
-   {"s":"You should use a large font to make the last line readable.","a":true,"e":"Umumiy tavsiya — taqdimot shriftini taxminan 24 pt dan kichik qilmaslik; zalda o‘zingiz oxirgi qatordan tekshirib ko‘ring."},
-   {"s":"16:9 slaydlar 4:3 proyektorda tepa va pastda qora polosalar bilan ko‘rinadi.","a":true,"e":"If the ratio is kept, it will be scaled to the width of the screen. If you already know the projector ratio, adjust Design → Slide Size."},
-   {"s":"Write the entire speech to a slide indicates that you don't need presenter mode.","a":false,"e":"Text is in the footnotes, and slides are keywords and visuals."},
-   {"s":"The audio of the video and slide sounds are tested in the audience beforehand.","a":true,"e":"The room acoustics and the speaker are different without testing, the sound can be very low or high."}]
+  [{"s":"Pale colored text on a pale background reads well on a projector.","a":false,"e":"A projector's contrast is lower than a monitor's and drops further in a bright room. Choose high-contrast colors."},
+   {"s":"A large font must be used so that it is readable even from the last row.","a":true,"e":"The general advice is not to make the presentation font smaller than about 24 pt; check from the last row in the hall yourself."},
+   {"s":"16:9 slides show on a 4:3 projector with black bars at the top and bottom.","a":true,"e":"With the ratio preserved, the slide is fitted to the screen width. If you know the projector's ratio in advance, set Design → Slide Size to match."},
+   {"s":"Writing the whole speech on a slide is a sign that Presenter View is not needed.","a":false,"e":"The text goes in the notes; the slide has keywords and visuals."},
+   {"s":"The loudness of video and slide sounds must be tested in the hall beforehand.","a":true,"e":"Room acoustics and speakers differ — without a test the sound may be too quiet or too loud."}]
   </script></div>
 </section>
 
@@ -998,11 +998,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-bino:</span><b>Conference</b>Checking in advance that fonts and video work in the file copied to the organisers' computer is a professional habit.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The presentation mode was on the projector, and the slide came out on the laptop.","o":["Display Settings → Swap Presenter View and Slide Show","Kabelni almashtirish","Win+P → Takrorlash","Reinstalling the PowerPoint"],"a":0,"e":"Swap swaps two screens at once."},
-   {"q":"Quickly go to slide 12 during a slideshow?","o":["1, 2 va Enter","Ctrl+12","F12","Alt+12"],"a":0,"e":"Jump to the slide."},
-   {"q":"A pause button to get the audience's attention?","o":["B","Esc","F5","Ctrl+P"],"a":0,"e":"B black screen, then back to the B slide."},
-   {"q":"What's the most reliable way to make a video work on another computer?","o":["Insert MP4 video into a file","Inserting an online link","Put the video on your desktop and link to it","Convert the video to PDF"],"a":0,"e":"The uploaded video moves along with the file."},
-   {"q":"A PowerPoint tool that tracks the time spent on each slide?","o":["Rehearse Timings","Slide Sorter","Format Painter","Spell Check"],"a":0,"e":"Slide Show → Rehearse Timings This is a slideshow."}]
+  [{"q":"Presenter View appeared on the projector and the slide on the laptop. The quickest fix?","o":["Display Settings → Swap Presenter View and Slide Show","Replacing the cable","Win+P → Duplicate","Reinstall PowerPoint"],"a":0,"e":"Swap exchanges the two screens instantly."},
+   {"q":"Jumping quickly to slide 12 during a slide show?","o":["1, 2 and Enter","Ctrl+12","F12","Alt+12"],"a":0,"e":"Number + Enter jumps to the slide."},
+   {"q":"The key that temporarily turns the screen off to draw the audience's attention to yourself?","o":["B","Esc","F5","Ctrl+P"],"a":0,"e":"B — black screen, B again — back to the slide."},
+   {"q":"The most reliable way to make the video work on another computer?","o":["Embed the MP4 video in the file","Insert an online link","Put the video on the desktop and link to it","Convert the video to PDF"],"a":0,"e":"An embedded video travels with the file."},
+   {"q":"The PowerPoint tool that measures the time spent on each slide?","o":["Rehearse Timings","Slide Sorter","Format Painter","Spell Check"],"a":0,"e":"Slide Show → Rehearse Timings."}]
   </script></div>
 </section>
 
@@ -1024,18 +1024,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Multimedia technical devices and their use in the modern educational environment”</b> (6 hours). According to your variant, prepare an 8–10-slide multimedia presentation (with at least one video and one audio clip) and draw up a plan for showing it with real technical devices: device list, connection diagram, technical checklist, rehearsal table. Test the presentation at least once on a projector or second screen with Presenter View.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["A 10-minute lesson for high school students on \"How does a computer work?\"",
-   "Presentation of the course at a university open day (hall, 100 people).",
-   "Results of the scientific article (graphs and table) in the seminar of the department .",
-   "A three-minute pitch to investors about your startup idea.",
-   "Distance learning: video conferencing through screen sharing.",
-   "A kiosk presentation in a museum or exhibition.",
-   "Presentation of school achievements for the parents ' meeting (with videos).",
-   "Information security training for company employees.",
-   "Season results for the sports club (video tapes).",
-   "Medical school: a class with anatomical drawings and animations.",
-   "7 minute presentation at a student conference (full time).",
-   "A class presentation where students work together on an interactive panel."]
+  ["A 10-minute lesson for school pupils on “How does a computer work?”.",
+   "A programme presentation at the university open day (hall, 100 people).",
+   "Research article results at a department seminar (charts and a table).",
+   "A 3-minute startup pitch to investors.",
+   "A remote lesson: presenting via screen sharing in a video conference.",
+   "A self-running (kiosk) presentation at a museum or exhibition.",
+   "A school achievements presentation for a parents' meeting (with videos).",
+   "Information security training for company staff.",
+   "Season results for a sports club (video highlights).",
+   "Medical college: a lesson with anatomical pictures and animations.",
+   "A 7-minute talk at a student conference (strict timing).",
+   "A lesson presentation worked on together with pupils on an interactive panel."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1267,7 +1267,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1378,7 +1378,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"Juftlash (pairing)","d":"Два устройства Bluetooth могут распознавать друг друга и обмениваться ключами шифрования."},
-   {"t":"Juftlash rejimi","d":"Устройство видно другим и готово к подключению. Обычно включается с помощью нажатия на кнопку, лампочка быстро выключается."},
-   {"t":"Сравнение цифр (Numeric Comparison)","d":"Ikkala ekranda 6 xonali raqam chiqadi; mos kelsa — tasdiqlanadi. Telefon va kompyuter uchun."},
-   {"t":"Введите пароль Passkey Entry","d":"Он показывает номер, вы нажимаете на клавиатуру и нажимаете Enter."},
-   {"t":"Профиль (A2DP, HFP, HID...)","d":"Вид задач, выполняемых через Bluetooth: A2DP стерео музыка, HFP разговорный микрофон, HID клавиатура/мышь, AVRCP пульт управления."},
-   {"t":"BLE (Bluetooth Low Energy)","d":"Kam quvvatli Bluetooth (4.0 versiyadan): aqlli soatlar, fitnes bilaguzuklar, sensorlar."},
-   {"t":"SSID","d":"Имя сети Wi-Fi. BSSID MAC адрес конкретной точки доступа."},
-   {"t":"Канал и диапазон","d":"2,4 GHz da kanallar qisman bir-birini qoplaydi (o‘zaro qoplanmaydiganlari — 1, 6, 11); 5 GHz da kanallar ko‘p va keng."},
-   {"t":"Уровень сигнала (дБм)","d":"Приемная мощность: −50 дБм хорошая, −67 дБм хороший для видеозвонков, −80 дБм слабая. Windows показывает в процентах (%)."},
-   {"t":"WPA2 / WPA3","d":"Стандарты безопасности Wi-Fi. Трафик в Открытой сети не шифруется."}
+   {"t":"Juftlash (pairing)","d":"Два Bluetooth-устройства «знакомятся» и обмениваются ключами шифрования. Делается один раз, дальше подключение автоматическое."},
+   {"t":"Режим сопряжения","d":"Состояние, в котором устройство видно другим и готово к сопряжению. Обычно включается удержанием кнопки, индикатор быстро мигает."},
+   {"t":"Сравнение чисел (Numeric Comparison)","d":"На обоих экранах появляется 6-значное число; если совпадают — подтверждаете. Для телефонов и компьютеров."},
+   {"t":"Ввод PIN-кода (Passkey Entry)","d":"Компьютер показывает число, вы набираете его на клавиатуре и нажимаете Enter. Для Bluetooth-клавиатур."},
+   {"t":"Профиль (A2DP, HFP, HID…)","d":"Тип задачи по Bluetooth: A2DP — стереомузыка, HFP — разговор с микрофоном, HID — клавиатура/мышь, AVRCP — управление с пульта."},
+   {"t":"BLE (Bluetooth Low Energy)","d":"Bluetooth с низким энергопотреблением (с версии 4.0): умные часы, фитнес-браслеты, датчики."},
+   {"t":"SSID","d":"Имя сети Wi-Fi. BSSID — MAC-адрес конкретной точки доступа."},
+   {"t":"Канал и диапазон","d":"На 2,4 ГГц каналы частично перекрываются (не пересекаются 1, 6, 11); на 5 ГГц каналов много и они широкие."},
+   {"t":"Уровень сигнала (dBm)","d":"Принимаемая мощность: −50 dBm — отлично, −67 dBm — хорошо для видеозвонков, −80 dBm — слабо. Windows показывает в процентах (%)."},
+   {"t":"WPA2 / WPA3","d":"Стандарты безопасности Wi-Fi. В «открытой» (Open) сети трафик не шифруется."}
   ]
   </script></div>
 </section>
@@ -728,10 +728,10 @@ code{color:var(--accent)}
     <figcaption><b>Рис. 14.1.</b> Диапазон 2,4 ГГц: центры каналов расположены через 5 МГц, а ширина около 20 МГц — соседние каналы перекрываются. Поэтому на практике рекомендуют каналы 1, 6 и 11.</figcaption>
   </figure>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Когда устройство Bluetooth включено, оно автоматически входит в режим сопряжения.","a":false,"e":"Многие устройства переходят в режим сопряжения самостоятельно (нажатием на кнопку)."},
-   {"s":"На 2,4 ГГц каналы 1, 6 и 11 не перекрываются.","a":true,"e":"В диапазоне 20 МГц между ними достаточное расстояние."},
-   {"s":"Сигнал 5 ГГц лучше проходит сквозь стены, чем сигнал 2,4 ГГц.","a":false,"e":"Yuqori chastota to‘siqlarda ko‘proq so‘nadi; 5 GHz tezroq va kamroq tirband, lekin masofasi qisqaroq."},
-   {"s":"Если вы сравниваете цифры, но они не совпадают, то вам нужно отменить паровку.","a":true,"e":"Несовместимость может быть связана с другим устройством или является признаком атаки."}]
+  [{"s":"Если Bluetooth-устройство включено, оно автоматически находится в режиме сопряжения.","a":false,"e":"Многие устройства переходят в режим сопряжения отдельно (удержанием кнопки)."},
+   {"s":"На 2,4 ГГц каналы 1, 6 и 11 не перекрываются.","a":true,"e":"При ширине 20 МГц между ними достаточный интервал."},
+   {"s":"Сигнал 5 ГГц проходит через стены лучше, чем 2,4 ГГц.","a":false,"e":"Высокая частота сильнее затухает на препятствиях; 5 ГГц быстрее и свободнее, но дальность меньше."},
+   {"s":"Если при сравнении чисел они не совпадают, сопряжение нужно отменить.","a":true,"e":"Несовпадение может означать, что вы сопрягаетесь с другим устройством, или быть признаком атаки."}]
   </script></div>
 </section>
 
@@ -803,22 +803,22 @@ code{color:var(--accent)}
     var w=document.getElementById('a14-bt'); if(!w) return;
     function q(s){ return w.querySelector(s); }
     function code(){ return String(100000+Math.floor(Math.random()*900000)); }
-    var D, S, M=[['Включите Bluetooth'],['Переключить мышь в паре и подключиться'],['Подключить клавиатуру с помощью PIN-кода'],['Соединить телефон по номеру'],['Отказаться от запроса на соединение'],['Подключить громкоговоритель и выбрать выход стерео для музыки'],['Удалить мышь , которая больше не нужна (Remove)']];
-    function reset(){ D={mouse:{nm:'Sichqoncha MX-2',t:'Sichqoncha',st:'off',m:'just'},kb:{nm:'Klaviatura K-380',t:'Klaviatura',st:'off',m:'pin'},hp:{nm:'Naushnik Air-5',t:'Naushnik',st:'off',m:'just'},ph:{nm:'Telefon Aziza',t:'Telefon',st:'off',m:'num'}};
+    var D, S, M=[['Включите Bluetooth'],['Переведите мышь в режим сопряжения и подключите'],['Подключите клавиатуру с помощью PIN-кода'],['Подключите телефон, сравнив числа'],['Отклоните чужой запрос на сопряжение'],['Подключите наушники и выберите для музыки выход Stereo'],['Удалите ненужную больше мышь (Remove)']];
+    function reset(){ D={mouse:{nm:'Мышь MX-2',t:'Мышь',st:'off',m:'just'},kb:{nm:'Клавиатура K-380',t:'Клавиатура',st:'off',m:'pin'},hp:{nm:'Naushnik Air-5',t:'Naushnik',st:'off',m:'just'},ph:{nm:'Телефон Азизы',t:'Telefon',st:'off',m:'num'}};
       S={bt:false,done:[0,0,0,0,0,0,0],fail:false,pin:null,ncode:null,pcode:null,popup:false}; q('.a14-res').textContent=''; q('.a14-mod').className='a14-mod'; render(); }
-    function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7 Мастер Bluetooth! Теперь повторяйте на ваших реальных устройствах.'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missiyalari'); } }
+    function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7 — мастер Bluetooth! Теперь повторите на настоящих устройствах.'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missiyalari'); } }
     function render(){
       q('.a14-sw').classList.toggle('on',S.bt);
       var dl=q('.a14-dl'); dl.innerHTML=''; Object.keys(D).forEach(function(k){ var d=D[k]; if(d.st!=='paired') return; var r=document.createElement('div');
-        r.innerHTML='<span><b>'+d.nm+'</b><br><small>'+(S.bt?'Ulangan':'Ulanmagan')+'</small></span><button type="button" class="btn sm" data-rm="'+k+'">O‘chirish</button>'; dl.appendChild(r); });
-      if(!dl.children.length) dl.innerHTML='<div><small>Нет сопряженных устройств</small></div>';
+        r.innerHTML='<span><b>'+d.nm+'</b><br><small>'+(S.bt?'Ulangan':'Ulanmagan')+'</small></span><button type="button" class="btn sm" data-rm="'+k+'">Удалить</button>'; dl.appendChild(r); });
+      if(!dl.children.length) dl.innerHTML='<div><small>Нет сопряжённых устройств</small></div>';
       dl.querySelectorAll('[data-rm]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.rm; D[k].st='off'; if(k==='hp') audio(); if(k==='mouse'&&S.done[1]) done(6); render(); }); });
       var dv=q('.a14-devs'); dv.innerHTML='';
       Object.keys(D).forEach(function(k){ var d=D[k], c=document.createElement('div'); c.className='a14-d';
         var led=d.st==='pair'?'pair':(d.st==='paired'&&S.bt?'con':'');
-        var h='<b>'+d.nm+'</b><span class="a14-led '+led+'"></span><br><small>'+(d.st==='pair'?'juftlash rejimi':(d.st==='paired'?(S.bt?'ulangan':'kutmoqda'):'yoqilgan'))+'</small>';
-        if(k==='ph') h+='<button type="button" class="btn sm" data-vis>'+(d.st==='pair'?'Ko‘rinadigan: yoqiq':'Открыть Bluetooth и сделать его видимым')+'</button>'+(S.pcode&&S.cur==='ph'?'<div style="margin-top:6px">Telefon ekranida:<div class="a14-code" style="font-size:1.05rem">'+S.pcode+'</div><button type="button" class="btn sm" data-ok>Juftlash</button></div>':'');
-        else if(d.st!=='paired') h+='<button type="button" class="btn sm a14-hold" data-hold="'+k+'">Juftlash tugmasini bosib turing<i></i></button>';
+        var h='<b>'+d.nm+'</b><span class="a14-led '+led+'"></span><br><small>'+(d.st==='pair'?'режим сопряжения':(d.st==='paired'?(S.bt?'ulangan':'kutmoqda'):'yoqilgan'))+'</small>';
+        if(k==='ph') h+='<button type="button" class="btn sm" data-vis>'+(d.st==='pair'?'Видимость: включена':'Включить Bluetooth и сделать видимым')+'</button>'+(S.pcode&&S.cur==='ph'?'<div style="margin-top:6px">На экране телефона:<div class="a14-code" style="font-size:1.05rem">'+S.pcode+'</div><button type="button" class="btn sm" data-ok>Juftlash</button></div>':'');
+        else if(d.st!=='paired') h+='<button type="button" class="btn sm a14-hold" data-hold="'+k+'">Удерживайте кнопку сопряжения<i></i></button>';
         if(k==='kb'&&S.pin) h+='<input class="inp" data-kbin placeholder="klaviaturada tering + Enter" inputmode="numeric" aria-label="klaviatura PIN">';
         c.innerHTML=h; dv.appendChild(c);
         var hb=c.querySelector('[data-hold]'); if(hb){ var tm=null, t0=0, bar=hb.querySelector('i');
@@ -827,30 +827,30 @@ code{color:var(--accent)}
           hb.addEventListener('pointerup',stop); hb.addEventListener('pointerleave',stop); hb.addEventListener('pointercancel',stop); }
         var vb=c.querySelector('[data-vis]'); if(vb) vb.addEventListener('click',function(){ if(D.ph.st==='off'){ D.ph.st='pair'; render(); } });
         var ok=c.querySelector('[data-ok]'); if(ok) ok.addEventListener('click',function(){ S.phoneOk=true; finishPhone(); });
-        var ki=c.querySelector('[data-kbin]'); if(ki) ki.addEventListener('keydown',function(e){ if(e.key==='Enter'){ if(ki.value.trim()===S.pin){ D.kb.st='paired'; S.pin=null; closeMod(); done(2); render(); } else { ki.value=''; ki.placeholder='Неверная переотборка'; } } });
+        var ki=c.querySelector('[data-kbin]'); if(ki) ki.addEventListener('keydown',function(e){ if(e.key==='Enter'){ if(ki.value.trim()===S.pin){ D.kb.st='paired'; S.pin=null; closeMod(); done(2); render(); } else { ki.value=''; ki.placeholder='Неверно — введите ещё раз'; } } });
       });
       q('.a14-ms').innerHTML=M.map(function(m,i){ return '<div class="'+(S.done[i]?'ok':(i===4&&S.fail?'bad':''))+'">'+(S.done[i]?'✓ ':'○ ')+(i+1)+'. '+m[0]+'</div>'; }).join('');
       w.querySelector('.w-score').textContent=S.done.reduce(function(a,b){return a+b;},0)+' / 7';
     }
-    function audio(){ var so=q('.a14-so'), v=so.value; so.innerHTML='<option value="spk">Noutbuk karnaylari</option>'+(D.hp.st==='paired'?'<option value="hf">Наушник Air-5 (без рук)</option><option value="st">Наушник Air-5 (Стерео)</option>':''); so.value=D.hp.st==='paired'&&(v==='st'||v==='hf')?v:(D.hp.st==='paired'?'hf':'spk'); }
+    function audio(){ var so=q('.a14-so'), v=so.value; so.innerHTML='<option value="spk">Динамики ноутбука</option>'+(D.hp.st==='paired'?'<option value="hf">Наушники Air-5 (Hands-Free)</option><option value="st">Наушники Air-5 (Stereo)</option>':''); so.value=D.hp.st==='paired'&&(v==='st'||v==='hf')?v:(D.hp.st==='paired'?'hf':'spk'); }
     q('.a14-so').addEventListener('change',function(){ if(this.value==='st'&&D.hp.st==='paired') done(5); });
-    function mod(h){ var m=q('.a14-mod'); m.innerHTML=h+'<div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-x>Yopish</button></div>'; m.className='a14-mod on'; m.querySelector('[data-x]').addEventListener('click',closeMod); return m; }
+    function mod(h){ var m=q('.a14-mod'); m.innerHTML=h+'<div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-x>Закрыть</button></div>'; m.className='a14-mod on'; m.querySelector('[data-x]').addEventListener('click',closeMod); return m; }
     function closeMod(){ q('.a14-mod').className='a14-mod'; S.pin=null; S.pcode=null; S.cur=null; S.phoneOk=false; S.pcOk=false; render(); }
     function finishPhone(){ if(S.phoneOk&&S.pcOk){ D.ph.st='paired'; closeMod(); done(3); render(); setTimeout(intruder,1500); } else render(); }
     function intruder(){ if(S.done[4]||S.popup) return; S.popup=true; var c=code();
-      var m=mod('<h5>Запрос на сопоставление</h5><p>«<b>BT-Device-7F</b>собирается соединиться с вашим компьютером. <span class="a14-code" style="font-size:1.1rem">'+c+'</span></p><p><small>Вы не загружаете новые устройства.</small></p><div class="row"><button type="button" class="btn sm" data-a>Разрешить</button><button type="button" class="btn sm primary" data-r>Отказаться</button></div>');
-      m.querySelector('[data-a]').addEventListener('click',function(){ S.fail=true; S.popup=false; closeMod(); q('.a14-res').textContent='Опасно! Принять неожиданное приглашение на знакомство - это как дать доступ к чужой системе.'; });
+      var m=mod('<h5>Запрос на сопряжение</h5><p>Устройство «<b>BT-Device-7F</b>» хочет выполнить сопряжение с вашим компьютером. Код: <span class="a14-code" style="font-size:1.1rem">'+c+'</span></p><p><small>Вы не подключаете никакого нового устройства.</small></p><div class="row"><button type="button" class="btn sm" data-a>Разрешить</button><button type="button" class="btn sm primary" data-r>Отклонить</button></div>');
+      m.querySelector('[data-a]').addEventListener('click',function(){ S.fail=true; S.popup=false; closeMod(); q('.a14-res').textContent='Опасно! Принять неожиданный запрос на сопряжение — значит дать доступ чужому устройству. Попробуйте снова через «Заново».'; });
       m.querySelector('[data-r]').addEventListener('click',function(){ S.popup=false; done(4); closeMod(); }); }
     q('.a14-sw').addEventListener('click',function(){ S.bt=!S.bt; if(S.bt) done(0); render(); });
     q('.a14-add').addEventListener('click',function(){ if(!S.bt){ mod('<h5>Добавить устройство</h5><p>Сначала включите Bluetooth.</p>'); return; }
       var list=Object.keys(D).filter(function(k){ return D[k].st==='pair'; });
-      var m=mod('<h5>Добавить устройство › Bluetooth</h5><p><small>Убедитесь, что устройство в паре.</small></p>'+(list.length?list.map(function(k){ return '<div class="a14-tg"><span><b>'+D[k].nm+'</b><br><small>'+D[k].t+'</small></span><button type="button" class="btn sm" data-p="'+k+'">Tanlash</button></div>'; }).join(''):'<p>Ничего не найдено . Включите устройство в парежный режим (нажмите и удержите кнопку).</p>'));
+      var m=mod('<h5>Добавить устройство › Bluetooth</h5><p><small>Убедитесь, что устройство в режиме сопряжения.</small></p>'+(list.length?list.map(function(k){ return '<div class="a14-tg"><span><b>'+D[k].nm+'</b><br><small>'+D[k].t+'</small></span><button type="button" class="btn sm" data-p="'+k+'">Выбрать</button></div>'; }).join(''):'<p>Ничего не найдено. Переведите устройство в режим сопряжения (удерживайте кнопку).</p>'));
       m.querySelectorAll('[data-p]').forEach(function(b){ b.addEventListener('click',function(){ pair(b.dataset.p); }); }); });
     function pair(k){ var d=D[k];
       if(d.m==='just'){ d.st='paired'; closeMod(); if(k==='mouse') done(1); if(k==='hp') audio(); render(); return; }
-      if(d.m==='pin'){ S.pin=code(); render(); mod('<h5>'+d.nm+'</h5><p>Введите на клавиатуре следующий PIN- код и нажмите Enter:</p><div class="a14-code">'+S.pin+'</div><p><small>(o‘ngdagi klaviatura maydoniga kiriting)</small></p>'); return; }
+      if(d.m==='pin'){ S.pin=code(); render(); mod('<h5>'+d.nm+'</h5><p>Наберите на клавиатуре следующий PIN-код и нажмите Enter:</p><div class="a14-code">'+S.pin+'</div><p><small>(введите в поле клавиатуры справа)</small></p>'); return; }
       if(d.m==='num'){ var c=code(); S.pcode=c; S.cur='ph'; S.phoneOk=false; S.pcOk=false;
-        var m=mod('<h5>'+d.nm+'</h5><p>Проверьте , соответствует ли PIN-код вашего телефона:</p><div class="a14-code">'+c+'</div><div class="row"><button type="button" class="btn sm primary" data-y>Присоединить</button><button type="button" class="btn sm" data-n>Отменить</button></div><p><small>Нажмите на Подключение и по телефону.</small></p>');
+        var m=mod('<h5>'+d.nm+'</h5><p>Убедитесь, что PIN на телефоне совпадает с этим:</p><div class="a14-code">'+c+'</div><div class="row"><button type="button" class="btn sm primary" data-y>Подключить</button><button type="button" class="btn sm" data-n>Отмена</button></div><p><small>На телефоне тоже нажмите «Сопрячь».</small></p>');
         m.querySelector('[data-y]').addEventListener('click',function(){ S.pcOk=true; this.disabled=true; this.textContent='Tasdiqlandi'; finishPhone(); });
         m.querySelector('[data-n]').addEventListener('click',closeMod); S.pcode=c; S.cur='ph'; renderKeepMod(); } }
     function renderKeepMod(){ render(); }
@@ -910,9 +910,9 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   <script>
   (function(){
     var w=document.getElementById('a14-ch'); if(!w) return;
-    var R=[{ctx:'Умные розетки в офисе и старый принтер поддерживают только 2,4 ГГц.',n:[[1,-45,'Uzum-Office'],[1,-60,'TP-Link_77'],[6,-50,'Kafe_WiFi'],[11,-80,'Home_5']],g5:false},
-      {ctx:'Лабораторные датчики IoT работают только на частоте 2,4 ГГц.',n:[[6,-40,'ADU-Lab'],[7,-55,'Printer-Direct'],[11,-50,'Dekanat'],[1,-85,'Mehmon']],g5:false},
-      {ctx:'Ноутбуки и телефоны сотрудников кафедры поддерживают частоту 5 ГГц.',n:[[1,-50,'Net-1'],[6,-48,'Net-2'],[11,-52,'Net-3'],[3,-70,'Old-AP'],[9,-75,'Repeater']],g5:true}];
+    var R=[{ctx:'Умные розетки и старый принтер в офисе поддерживают только 2,4 ГГц. Выберите из каналов 1–11.',n:[[1,-45,'Uzum-Office'],[1,-60,'TP-Link_77'],[6,-50,'Kafe_WiFi'],[11,-80,'Home_5']],g5:false},
+      {ctx:'IoT-датчики в лаборатории работают только на 2,4 ГГц. Выберите из каналов 1–11.',n:[[6,-40,'ADU-Lab'],[7,-55,'Printer-Direct'],[11,-50,'Dekanat'],[1,-85,'Mehmon']],g5:false},
+      {ctx:'Ноутбуки и телефоны сотрудников кафедры поддерживают и 5 ГГц. Эфир сильно загружен.',n:[[1,-50,'Net-1'],[6,-48,'Net-2'],[11,-52,'Net-3'],[3,-70,'Old-AP'],[9,-75,'Repeater']],g5:true}];
     var PEN=[0.7,1.0,0.8,0.5,0.2], r=0, pick=[null,null,null], res=[0,0,0];
     function score(ch,set){ if(ch==='g5') return 0; var s=0; set.forEach(function(n){ var d=Math.abs(n[0]-ch); if(d<5) s+=PEN[d]*(n[1]+100); }); return s; }
     function best(set,g5){ var m=Infinity, b=[]; var opts=[1,2,3,4,5,6,7,8,9,10,11]; if(g5) opts.push('g5'); opts.forEach(function(c){ var s=score(c,set); if(s<m-1e-9){ m=s; b=[c]; } else if(Math.abs(s-m)<1e-9) b.push(c); }); return b; }
@@ -923,18 +923,18 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
       var cols=['#94A3B8','#60A5FA','#F472B6','#FBBF24','#34D399'];
       Rr.n.forEach(function(n,i){ g+=bump(n[0],n[1],cols[i%cols.length],n[2]+' '+n[1],false); });
       var p=pick[r]; if(p&&p!=='g5') g+=bump(p,-40,'#A78BFA','SIZ',true);
-      if(p==='g5') g+='<text x="600" y="40" text-anchor="end" fill="#A78BFA" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">SIZ → 5 ГГц, канал 36</text>';
+      if(p==='g5') g+='<text x="600" y="40" text-anchor="end" fill="#A78BFA" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">ВЫ → 5 ГГц, канал 36</text>';
       w.querySelector('.a14-sp').innerHTML=g; w.querySelector('.a14-ctx').textContent=(r+1)+'-raund. '+Rr.ctx;
       var pk=w.querySelector('.a14-pick'), opts=[1,2,3,4,5,6,7,8,9,10,11]; if(Rr.g5) opts.push('g5');
       pk.innerHTML=opts.map(function(c){ return '<button type="button" data-c="'+c+'" class="'+(String(p)===String(c)?'on':'')+'">'+(c==='g5'?'5 GHz':c)+'</button>'; }).join('');
       pk.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ pick[r]=b.dataset.c==='g5'?'g5':+b.dataset.c; w.querySelector('.a14-res').textContent=''; draw(); }); });
-      w.querySelector('.a14-sc').textContent='Xalaqit ko‘rsatkichi: '+(p===null?'—':score(p,Rr.n).toFixed(1)+' (kichik — yaxshi)');
+      w.querySelector('.a14-sc').textContent='Уровень помех: '+(p===null?'—':score(p,Rr.n).toFixed(1)+' (чем меньше, тем лучше)');
       w.querySelectorAll('.a14-rd button').forEach(function(b){ b.classList.toggle('on',+b.dataset.r===r); }); }
     w.querySelectorAll('.a14-rd button').forEach(function(b){ b.addEventListener('click',function(){ r=+b.dataset.r; w.querySelector('.a14-res').textContent=''; draw(); }); });
-    w.querySelector('.a14-chk').addEventListener('click',function(){ var p=pick[r], Rr=R[r], b=best(Rr.n,Rr.g5); if(p===null){ w.querySelector('.a14-res').textContent='Выберите канал.'; return; }
+    w.querySelector('.a14-chk').addEventListener('click',function(){ var p=pick[r], Rr=R[r], b=best(Rr.n,Rr.g5); if(p===null){ w.querySelector('.a14-res').textContent='Сначала выберите канал.'; return; }
       var ok=b.map(String).indexOf(String(p))>=0; res[r]=ok?1:0;
-      w.querySelector('.a14-res').textContent=ok?'✓ To‘g‘ri! '+(p==='g5'?'5 ГГц - лучший способ избежать 2,4 ГГц.':'Это канал с наименьшим количеством помех.'):'Есть лучший вариант. Обратите внимание на соседние каналы, которые частично перекрываются'+(Rr.g5?' Или другой диапазон.':'.');
-      var g=res[0]+res[1]+res[2]; w.querySelector('.w-score').textContent=g+' / 3'; if(window.KG&&KG.setScore) KG.setScore('a14-ch',g,3,'Выбрать канал Wi-Fi'); });
+      w.querySelector('.a14-res').textContent=ok?'✓ Верно! '+(p==='g5'?'5 ГГц — лучший способ уйти от перегруженного 2,4 ГГц.':'На этом канале помех меньше всего.'):'✗ Есть вариант лучше. Обратите внимание на частично перекрывающиеся соседние каналы'+(Rr.g5?' или подумайте о другом диапазоне.':'.');
+      var g=res[0]+res[1]+res[2]; w.querySelector('.w-score').textContent=g+' / 3'; if(window.KG&&KG.setScore) KG.setScore('a14-ch',g,3,'Выбор канала Wi-Fi'); });
     draw();
   })();
   </script>
@@ -949,10 +949,10 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Попробуйте на настоящих устройствах"><script type="application/json">
-  [{"t":"Громкоговоритель и микрофон","task":"<p>Играйте музыку на Bluetooth-связке, а затем начинайте запись с микрофона в приложении Windows \"Голосовой рекордер\".</p>","predict":{"q":"Как изменится качество музыки?","o":["Головокружение, как в телефоне","Yaxshilanadi","O‘zgarmaydi","Музыка полностью отключится и не вернется"],"a":0},"result":"Зачастую это приводит к значительному снижению качества.","why":"Когда требуется микрофон, классический Bluetooth-связный переключается на HFP: двусторонний звук с узким диапазоном частот.","more":"Прекратите запись и снова выберите Stereo output. Попробуйте использовать отдельный микрофон (ноутбук или USB) в сочетании с Stereo-выходом громкоговорителя для лучшего звучания при видеозвонке."},
-   {"t":"Расстояние и стенка","task":"<p><code>netsh wlan show interfaces</code> Напишите значение Signal на стороне маршрутизатора, а затем за двумя стенами.</p>","predict":{"q":"Как изменится сигнал при 5 ГГц?","o":["Снижается сильнее , чем при 2,4 ГГц","Umuman o‘zgarmaydi","Ko‘tariladi","Только скорость меняется, а не сигнал."],"a":0},"result":"Через стены сигнал частоты 5 ГГц значительно снижается, а скорость соединения падает.","why":"Высокочастотные радиоволны проникают больше в барьеры.","more":"Сравните, подключившись к сети 2,4 ГГц в том же месте."},
-   {"t":"Qo‘shni tarmoqlar","task":"<p><code>netsh wlan show networks mode=bssid</code> ni ishga tushiring va har bir tarmoqning kanalini yozing.</p>","predict":{"q":"Какие каналы вы ожидаете наиболее часто на 2,4 ГГц?","o":["1, 6 va 11","Faqat 13","Faqat 3 va 8","Hammasi teng"],"a":0},"result":"Чаще всего скопление появляется около 1, 6, 11 (рутеры автоматически выбирают из них).","why":"Эти три канала не перекрывают друг друга рекомендуемый план.","more":"Сравните результат с раундами в симуляторе канализации."},
-   {"t":"Удалить устройство и перепаряться","task":"<p>Отключите проблемное устройство Bluetooth с помощью системы Remove device и снова соедините его.</p>","predict":{"q":"Почему это часто помогает?","o":["Старые ключи и настройки будут удалены, а затем перенастроены","Драйвер выключен и не возвращается","Увеличение версии Bluetooth","Batareya to‘ladi"],"a":0},"result":"Многие проблемы с отключениями и не подключением исчезнут.","why":"Если данные пары становятся несовместимыми с обеих сторон (например, устройство подключено к другому компьютеру), перепаривание обновляет их.","more":"Если это не помогает, Диспетчер устройств → Обновление драйвера адаптера Bluetooth."}]
+  [{"t":"Наушники и микрофон","task":"<p>Включите музыку в Bluetooth-наушниках, затем начните запись с микрофона наушников в приложении Windows «Запись голоса».</p>","predict":{"q":"Как изменится качество музыки?","o":["Становится глухим, как по телефону","Yaxshilanadi","Не меняется","Музыка полностью пропадает и не возвращается"],"a":0},"result":"Часто качество заметно падает.","why":"Когда нужен микрофон, классическая Bluetooth-гарнитура переходит в профиль HFP: двусторонний, но узкополосный звук.","more":"Остановите запись и снова выберите выход Stereo. Для хорошего звука в видеозвонке попробуйте отдельный микрофон (ноутбука или USB) вместе с выходом Stereo наушников."},
+   {"t":"Расстояние и стены","task":"<p><code>Запишите значение Signal из netsh wlan show interfaces</code> рядом с роутером, затем за двумя стенами.</p>","predict":{"q":"Как меняется сигнал на 5 ГГц?","o":["Падает сильнее, чем на 2,4 ГГц","Совсем не изменится","Повышается","Меняется только скорость, не сигнал"],"a":0},"result":"Через стены сигнал 5 ГГц заметно слабеет, падает и скорость соединения.","why":"Высокочастотные радиоволны сильнее затухают на препятствиях.","more":"В том же месте подключитесь к сети 2,4 ГГц и сравните."},
+   {"t":"Соседние сети","task":"<p><code>Запустите netsh wlan show networks mode=bssid</code> и запишите канал каждой сети.</p>","predict":{"q":"Какие каналы, по-вашему, будут чаще всего на 2,4 ГГц?","o":["1, 6 и 11","Только 13","Только 3 и 8","Все равны"],"a":0},"result":"Чаще всего видно скопление около 1, 6, 11 (роутеры автоматически выбирают из них).","why":"Эти три канала не перекрываются — рекомендуемый план.","more":"Сравните результат с раундами в симуляторе каналов."},
+   {"t":"«Удаление устройства» и повторное сопряжение","task":"<p>Удалите проблемное (отключающееся) Bluetooth-устройство командой Remove device и выполните сопряжение заново.</p>","predict":{"q":"Почему это часто помогает?","o":["Старые ключи и настройки стираются и согласуются заново","Драйвер удаляется и не возвращается","Версия Bluetooth повышается","Батарея заряжается"],"a":0},"result":"Многие обрывы и проблемы «не подключается» исчезают.","why":"Если данные сопряжения на двух сторонах перестали совпадать (например, устройство подключали к другому компьютеру), повторное сопряжение их обновит.","more":"Не помогло — обновите драйвер Bluetooth-адаптера в Диспетчере устройств."}]
   </script></div>
 </section>
 
@@ -961,23 +961,23 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   <p class="lead-p">Два симулятора — это задания 1 и 2. Ниже продолжение, от простого к сложному.</p>
 
   <div class="w-match" data-title="3. Профиль Bluetooth → задача" data-desc="Сопоставьте профиль с задачей, которую он выполняет."><script type="application/json">
-  [["A2DP","Передача стерео музыки высокого качества"],
-   ["HFP / HSP","Разговор с микрофоном (настройка)"],
+  [["A2DP","Передача стереомузыки высокого качества"],
+   ["HFP / HSP","Разговор с микрофоном (гарнитура)"],
    ["HID","Клавиатура, мышь, геймпад"],
-   ["AVRCP","Управление исполнением: пауза, следующий трек"],
-   ["Передача OPP / файлов","Отправка файла (fsquirt в Windows)"],
-   ["BLE","Низкомощные датчики и умные часы"]]
+   ["AVRCP","Управление воспроизведением: пауза, следующий трек"],
+   ["OPP / передача файлов","Отправка файлов (fsquirt в Windows)"],
+   ["BLE","Датчики с низким энергопотреблением и умные часы"]]
   </script></div>
 
   <div class="w-quiz" data-title="4. Прочитайте результат netsh" data-desc="4 вопроса по результату команды netsh wlan show interfaces, приведённому выше."><script type="application/json">
-  [{"q":"На каком диапазоне и канале работает ноутбук?","o":["5 GHz, 36-kanal","2,4 GHz, 6-kanal","6 GHz, 1-kanal","Aniqlab bo‘lmaydi"],"a":0,"e":"Диапазон: 5 ГГц, канал: 36."},
+  [{"q":"В каком диапазоне и на каком канале работает ноутбук?","o":["5 ГГц, 36-й канал","2,4 ГГц, 6-й канал","6 ГГц, 1-й канал","Определить невозможно"],"a":0,"e":"Band: 5 GHz, Channel: 36."},
    {"q":"Какое поколение Wi-Fi используется?","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
-   {"q":"Сигнал 86% это примерно сколько дБм?","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
-   {"q":"Какова сетевая безопасность?","o":["Шифрование WPA2-Personal, CCMP (AES)","Ochiq tarmoq","WEP","Shifrlash yo‘q"],"a":0,"e":"Аутентификация: WPA2-Personal, шифрование: CCMP."}]
+   {"q":"Примерно сколько dBm составляет сигнал 86%?","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
+   {"q":"Какая защита у сети?","o":["WPA2-Personal, шифрование CCMP (AES)","Ochiq tarmoq","WEP","Без шифрования"],"a":0,"e":"Authentication: WPA2-Personal, Cipher: CCMP."}]
   </script></div>
 
   <div class="w-order" data-title="5. Наушники не подключаются" data-desc="Расположите шаги по устранению проблемы с Bluetooth-наушниками от простых к сложным."><script type="application/json">
-  ["Проверка заряда и включенности насоса","Проверить , включен ли Bluetooth на компьютере","Отключить подключатель от другого (телефонного) соединения","Переключение подключателя в режим сцепления (нажатие и удержание кнопки)","Удалить и добавить старые пары на компьютере","Обновление драйвера адаптера Bluetooth в диспетчере устройств"]
+  ["Проверить заряд наушников и включены ли они","Проверить, включён ли Bluetooth на компьютере","Отключить наушники от другого подключения (телефона)","Перевести наушники в режим сопряжения (удерживать кнопку)","Удалить старую пару на компьютере (Remove) и добавить заново","Обновить драйвер Bluetooth-адаптера в Диспетчере устройств"]
   </script></div>
 
   <h3>6. На настоящем компьютере</h3>
@@ -992,11 +992,11 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   </ul>
 
   <div class="w-tf" data-title="7. Безопасность" data-desc="5 утверждений."><script type="application/json">
-  [{"s":"Лучше всего избегать доступа к интернет-банкингу и личным кабинетам на общедоступном Wi-Fi или использовать VPN.","a":true,"e":"В открытой сети трафик передается по радио без шифрования."},
-   {"s":"Безопаснее, если Bluetooth будет всегда незаметным и видимым.","a":false,"e":"Kerak bo‘lmaganda o‘chiring; ko‘rinadiganlik faqat juftlash paytida kerak."},
-   {"s":"Домашний маршрутизатор должен использовать WPA2 или WPA3 и сложный пароль.","a":true,"e":"Открытая или устаревшая WEP-сеть является открытой дверью для соседей и посторонних."},
-   {"s":"Открывать файл Bluetooth с неизвестного устройства безопасно, потому что он находится поблизости.","a":false,"e":"Близкое расстояние не является гарантией безопасности. Отклоните неожиданные файлы."},
-   {"s":"Вы можете отключить сохраненные сети Wi-Fi в Windows, перейдя в Настройки → Сеть и Интернет → Wi-Fi → Управление определенными сетями .","a":true,"e":"Manage known networks → Forget: полезно забыть неиспользуемые сети."}]
+  [{"s":"В общественном Wi-Fi (открытой сети) лучше не заходить в интернет-банк и личные кабинеты или пользоваться VPN.","a":true,"e":"В открытой сети трафик передаётся по радио без шифрования."},
+   {"s":"Безопаснее держать Bluetooth всегда включённым и видимым.","a":false,"e":"Выключайте, когда не нужен; видимость требуется только во время сопряжения."},
+   {"s":"На домашнем роутере нужно использовать WPA2 или WPA3 и сложный пароль.","a":true,"e":"Открытая или устаревшая WEP-сеть — открытая дверь для соседей и посторонних."},
+   {"s":"Открывать Bluetooth-файл от неизвестного устройства безопасно, ведь он приходит с близкого расстояния.","a":false,"e":"Близкое расстояние не гарантирует безопасность. Отклоняйте неожиданные файлы."},
+   {"s":"Сохранённые сети Wi-Fi в Windows можно удалить через Параметры → Сеть и Интернет → Wi-Fi → Управление известными сетями.","a":true,"e":"Manage known networks → Forget: полезно «забывать» неиспользуемые сети."}]
   </script></div>
 </section>
 
@@ -1031,18 +1031,18 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
     <script>
     (function(){
       var w=document.getElementById('a14-boss'); if(!w) return;
-      var O=['Слабый сигнал: маршрутизатор удален или имеет много препятствий','Каталог каналов: нужен другой канал или 5 ГГц','Радио Wi-Fi отключено программным образом (режим самолета или кнопка Wi-Fi)','Открытая сеть: данные не шифруются','IP manzil DHCP’dan olinmagan (169.254.x.x)'];
-      var C=[['Интернет очень медленный, и в моей комнате только один-два кота.','Radio type : 802.11n\nBand       : 2.4 GHz\nChannel    : 6\nReceive rate (Mbps) : 26\nSignal     : 28%',0],
-        ['Я сижу рядом с роутером, сигнал отличный, но вечером видео затухает.','Band    : 2.4 GHz\nChannel : 1\nSignal  : 95%\n(show networks: atrofda 1-kanalda 14 ta tarmoq)',1],
-        ['Список Wi-Fi не отображается.','There is 1 interface on the system:\n    Name          : Wi-Fi\n    State         : disconnected\n    Radio status  : Hardware On\n                    Software Off',2],
-        ['Я подключился к бесплатному Wi-Fi в отеле, хочу зайти на банковское приложение.','SSID           : Hotel_Free\nAuthentication : Open\nCipher         : None\nSignal         : 80%',3],
-        ['Он говорит, что он подключен, сигнал 90%, но ни один сайт не открывается.','Wireless LAN adapter Wi-Fi:\n   Autoconfiguration IPv4 Address : 169.254.23.117\n   Subnet Mask : 255.255.0.0\n   Default Gateway :',4]];
+      var O=['Слабый сигнал: роутер далеко или много препятствий','Канал перегружен: нужен другой канал или 5 ГГц','Радиомодуль Wi-Fi отключён программно (режим «в самолёте» или кнопка Wi-Fi)','Открытая сеть: данные не шифруются','IP-адрес не получен от DHCP (169.254.x.x)'];
+      var C=[['«Интернет очень медленный, в моей комнате всего одна-две «палочки».»','Radio type : 802.11n\nBand       : 2.4 GHz\nChannel    : 6\nReceive rate (Mbps) : 26\nSignal     : 28%',0],
+        ['«Сижу рядом с роутером, сигнал отличный, но вечером видео зависает.»','Band    : 2.4 GHz\nChannel : 1\nSignal  : 95%\n(show networks: вокруг 14 сетей на канале 1)',1],
+        ['«Список Wi-Fi вообще не появляется.»','There is 1 interface on the system:\n    Name          : Wi-Fi\n    State         : disconnected\n    Radio status  : Hardware On\n                    Software Off',2],
+        ['«Подключился к бесплатному Wi-Fi в гостинице и хочу войти в банковское приложение.»','SSID           : Hotel_Free\nAuthentication : Open\nCipher         : None\nSignal         : 80%',3],
+        ['«Пишет, что подключено, сигнал 90%, но ни один сайт не открывается.»','Wireless LAN adapter Wi-Fi:\n   Autoconfiguration IPv4 Address : 169.254.23.117\n   Subnet Mask : 255.255.0.0\n   Default Gateway :',4]];
       var box=w.querySelector('.a14-cs');
-      C.forEach(function(c,i){ var d=document.createElement('div'); d.className='a14-c'; d.innerHTML='<b>'+(i+1)+'.</b> '+c[0]+'<pre>'+c[1]+'</pre><select class="inp" aria-label="sabab"><option value="">— sababni tanlang —</option>'+O.map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select>'; box.appendChild(d); });
+      C.forEach(function(c,i){ var d=document.createElement('div'); d.className='a14-c'; d.innerHTML='<b>'+(i+1)+'.</b> '+c[0]+'<pre>'+c[1]+'</pre><select class="inp" aria-label="sabab"><option value="">— выберите причину —</option>'+O.map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select>'; box.appendChild(d); });
       w.querySelector('.a14-chk').addEventListener('click',function(){ var got=0;
         box.querySelectorAll('.a14-c').forEach(function(d,i){ var ok=d.querySelector('select').value===String(C[i][2]); d.className='a14-c '+(ok?'ok':'no'); if(ok) got++; });
-        w.querySelector('.a14-res').textContent=got===5?'5 / 5 Вы - врач беспроводной сети в кафедре!':got+' / 5. Har bir parchadagi kalit qatorga qarang: Signal, Channel, Radio status, Authentication, IPv4.';
-        if(window.KG&&KG.setScore) KG.setScore('a14-boss',got,5,'Диагностика Wi-Fi'); });
+        w.querySelector('.a14-res').textContent=got===5?'5 / 5 — вы «доктор» беспроводной сети кафедры!':got+' / 5. Смотрите на ключевую строку в каждом фрагменте: Signal, Channel, Radio status, Authentication, IPv4.';
+        if(window.KG&&KG.setScore) KG.setScore('a14-boss',got,5,'Босс: диагностика Wi-Fi'); });
     })();
     </script>
   </div>
@@ -1056,11 +1056,11 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
     <div><span class="e">:ik-qalqon:</span><b>Кафе и аэропорт</b>Банковское приложение в открытой Wi-Fi-сети — только через мобильный интернет или VPN.</div>
   </div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Как обычно соединяется клавиатура Bluetooth?","o":["Собрать экранный ПИН на клавиатуре и нажать Enter","Raqamni solishtirish","QR kod","Без пароля, автоматически всегда"],"a":0,"e":"Passkey Entry - естественный способ для устройства с клавиатурой."},
-   {"q":"Какой выходной сигнал будет использоваться для музыки в Bluetooth наушниках?","o":["Stereo (A2DP)","Hands-Free (HFP)","Динамики ноутбука","HDMI"],"a":0,"e":"Стерео высокое качество, только выход."},
-   {"q":"Не перекрывающиеся каналы на 2,4 ГГц?","o":["1, 6, 11","1, 2, 3","5, 10, 13","Barchasi qoplanmaydi"],"a":0,"e":"Диапазон канала 5 МГц, ширина ≈ 20 МГц."},
-   {"q":"Команда, показывающая текущий канал и сигнал Wi-Fi?","o":["netsh wlan show interfaces","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"show interfaces SSID, Band, Channel, Signal, частоты."},
-   {"q":"Wi-Fi ulangan, IP esa 169.254.x.x. Sabab?","o":["Адрес не извлечен с сервера DHCP","Сигнал слишком сильный","Kanal 36","WPA3 ishlatilmoqda"],"a":0,"e":"169.254.x.x — APIPA: DHCP javob bermaganda Windows o‘zi beradigan manzil."}]
+  [{"q":"Каким способом обычно сопрягают Bluetooth-клавиатуру?","o":["Набрать PIN с экрана на клавиатуре и нажать Enter","Сравнение чисел","QR kod","Без пароля, всегда автоматически"],"a":0,"e":"Passkey Entry — естественный способ для устройства с клавиатурой."},
+   {"q":"Какой выход выбирают для музыки в Bluetooth-наушниках?","o":["Стерео (A2DP)","Hands-Free (HFP)","Динамики ноутбука","HDMI"],"a":0,"e":"Stereo — высокое качество, только вывод."},
+   {"q":"Какие каналы на 2,4 ГГц не перекрываются?","o":["1, 6, 11","1, 2, 3","5, 10, 13","Покрывается не всё"],"a":0,"e":"Шаг каналов 5 МГц, ширина ≈ 20 МГц."},
+   {"q":"Какая команда показывает текущий канал и сигнал Wi-Fi?","o":["netsh wlan show interfaces","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"show interfaces — SSID, Band, Channel, Signal, скорости."},
+   {"q":"Wi-Fi подключён, а IP — 169.254.x.x. Причина?","o":["Адрес не получен от DHCP-сервера","Сигнал очень сильный","Канал 36","WPA3 ishlatilmoqda"],"a":0,"e":"169.254.x.x — APIPA: адрес, который Windows назначает сама, когда DHCP не отвечает."}]
   </script></div>
 </section>
 
@@ -1082,18 +1082,18 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Принцип работы и практическое применение технологий Wi-Fi и Bluetooth»</b> (4 часа). Составьте план беспроводных подключений для места или задачи из вашего варианта: какие устройства подключаются по Bluetooth, а какие по Wi-Fi, план диапазонов и каналов, настройки безопасности. Хотя бы в одном месте изучите окружающие сети командой <code>netsh wlan show networks mode=bssid</code> и обоснуйте выбор канала.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Студенческий жилой массив: 20 комнат, много смежных сетей.",
-   "Офис: 8 сотрудников, сетевой принтер и Bluetooth.",
-   "Компьютерная лаборатория: 25 ноутбуков одновременно смотрят видеоуроки.",
-   "Маленькое кафе: отдельная сеть и кассовый терминал для гостей.",
-   "Дом: умные розетки и камеры (только 2,4 ГГц), телевизоры и ноутбуки.",
-   "Конференц-зал: беспроводные микрофоны, Bluetooth и 100 гостевых устройств.",
-   "Спортивный зал: фитнес-браслеты и тренажеры.",
+  ["Этаж общежития: 20 комнат, много соседних сетей.",
+   "Офис кафедры: 8 сотрудников, сетевой принтер, Bluetooth-гарнитуры.",
+   "Компьютерный класс: 25 ноутбуков одновременно смотрят видеоурок.",
+   "Небольшое кафе: отдельная сеть для гостей и кассовый терминал.",
+   "Дом: умные розетки и камеры (только 2,4 ГГц), телевизор и ноутбуки.",
+   "Конференц-зал: беспроводные микрофоны, Bluetooth-пульт и 100 устройств гостей.",
+   "Спортзал: фитнес-браслеты (BLE) и тренажёры.",
    "Библиотека: читальный зал, тихое место, много пользователей.",
-   "Школьный класс: интерактивная панель, планшеты и документальная камера.",
-   "Хранилище: сканеры и большие расстояния, металлические полки.",
-   "Приемная клиники: конфиденциальная информация, сеть гостей должна быть изолирована.",
-   "Игровой клуб: низкая задержка, беспроводные гимпады."]
+   "Школьный класс: интерактивная панель, планшеты и документ-камера.",
+   "Склад: сканеры, большие расстояния, металлические стеллажи.",
+   "Регистратура клиники: конфиденциальные данные, гостевая сеть должна быть отделена.",
+   "Игровой клуб: нужна низкая задержка, беспроводные геймпады."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1325,7 +1325,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1436,7 +1436,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

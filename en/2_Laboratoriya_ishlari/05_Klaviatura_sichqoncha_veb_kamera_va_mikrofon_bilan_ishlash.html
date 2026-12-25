@@ -650,14 +650,14 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
    {"t":"Keyboard layout (keyboard layout / раскладка)","d":"A table that defines which characters are assigned to the physical keys: US, Russian, Uzbek (Latin/Cyrillic). One physical keyboard can have several layouts."},
-   {"t":"Skan-kod va belgi (event.code / event.key)","d":"The scan code is the physical position of the key (for example, KeyQ); the character is the letter produced under the layout (q or й). When the layout changes, the character changes, the scan code does not."},
+   {"t":"Scan code and character (event.code / event.key)","d":"The scan code is the physical position of the key (for example, KeyQ); the character is the letter produced under the layout (q or й). When the layout changes, the character changes, the scan code does not."},
    {"t":"Rollover and ghosting","d":"Rollover is the number of keys registered correctly at the same time (6KRO, NKRO). Ghosting is when, with several keys pressed, some \"disappear\" or an extra signal appears."},
    {"t":"DPI / CPI","d":"The number of counts (dots) the mouse sensor sends per 1 inch of movement. 800 DPI means 800 counts per inch."},
    {"t":"Pointer speed (pointer speed)","d":"A Windows setting: how the counts coming from the sensor are multiplied into screen pixels. At the middle value the multiplier equals 1."},
    {"t":"Enhance pointer precision (Enhance pointer precision)","d":"Mouse acceleration in Windows: the faster you move, the farther the cursor goes. Convenient in the office; in design work and games the movement becomes unpredictable."},
-   {"t":"Veb-kamera (webcam)","d":"A video camera connected to the computer by USB or built into the laptop. Main parameters: resolution (720p, 1080p), frame rate (fps), field of view, autofocus."},
-   {"t":"Microphone sensitivity and input level (input level)","d":"Mikrofon ovozni qanchalik kuchli signalga aylantirishi. Windows’da 0–100 oralig‘ida sozlanadi; juda past bo‘lsa — eshitilmaysiz, juda yuqori bo‘lsa — ovoz «yoriladi» va shovqin ko‘payadi."},
-   {"t":"Ruxsat (permission)","d":"Operatsion tizim yoki brauzer ilovaga kamera/mikrofondan foydalanishga beradigan huquq. Windows’da: Sozlamalar → Maxfiylik va xavfsizlik; brauzerda — manzil qatoridagi qulf belgisi."}
+   {"t":"Webcam","d":"A video camera connected to the computer by USB or built into the laptop. Main parameters: resolution (720p, 1080p), frame rate (fps), field of view, autofocus."},
+   {"t":"Microphone sensitivity and input level (input level)","d":"How strongly the microphone turns sound into a signal. In Windows it is set from 0 to 100; too low — you are not heard, too high — the sound distorts and noise grows."},
+   {"t":"Ruxsat (permission)","d":"The permission the operating system or browser gives an app to use the camera/microphone. In Windows: Settings → Privacy and security; in a browser: the lock icon in the address bar."}
   ]
   </script></div>
 </section>
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       seen[e.code]=true; if(/^Key|^Digit/.test(e.code)) held[e.code]=true;
       var n=cnt(); if(n>max) max=n;
       if(map[e.code]) map[e.code].className=map[e.code].className.replace(/ seen| down/g,'')+' seen down';
-      q('.a05-key').textContent=e.key===' '?'(probel)':e.key; q('.a05-code').textContent=e.code||'—'; q('.a05-now').textContent=n; q('.a05-max').textContent=max;
+      q('.a05-key').textContent=e.key===' '?'(space)':e.key; q('.a05-code').textContent=e.code||'—'; q('.a05-now').textContent=n; q('.a05-max').textContent=max;
       T.forEach(function(t,i){ if(!done[i]&&t[1](e)) done[i]=true; }); mark();
     });
     area.addEventListener('keyup',function(e){ held[e.code]=false; if(map[e.code]) map[e.code].className=map[e.code].className.replace(' down',''); q('.a05-now').textContent=cnt(); });
@@ -838,27 +838,27 @@ code{color:var(--accent)}
     var w=document.getElementById('a05-dpi'); if(!w) return;
     var M=[0,1/32,1/16,1/8,2/8,3/8,4/8,5/8,6/8,7/8,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5];
     var T=[
-      {nom:'1. Ofis PK',txt:'The monitor is 2560 pixels wide. The user wants to cross the screen by moving the mouse 7–9 cm. To keep pixels from "jumping", leave the pointer speed at 10 and keep pointer precision enhancement off.',px:2560,lo:7,hi:9,dpi:null,needSp:10},
+      {nom:'1. Office PC',txt:'The monitor is 2560 pixels wide. The user wants to cross the screen by moving the mouse 7–9 cm. To keep pixels from "jumping", leave the pointer speed at 10 and keep pointer precision enhancement off.',px:2560,lo:7,hi:9,dpi:null,needSp:10},
       {nom:'2. 4K dizayner',txt:'The monitor is 3840 pixels wide (4K). The designer wants to cross the screen with a 7.5–9.5 cm movement, speed 10, acceleration off (pixel precision matters).',px:3840,lo:7.5,hi:9.5,dpi:null,needSp:10},
-      {nom:'3. Eski sichqoncha',txt:'Sichqoncha faqat 400 DPI (o‘zgarmaydi). Monitor 1920 piksel. Ekranni 7–9 sm da kesib o‘tish kerak. Endi Windows tezligini o‘zgartirishga to‘g‘ri keladi; aniqlikni oshirish o‘chiq.',px:1920,lo:7,hi:9,dpi:400,needSp:null}
+      {nom:'3. An old mouse',txt:'The mouse is fixed at 400 DPI. The monitor is 1920 pixels wide. You must cross the screen in 7–9 cm. Now you have to change the Windows pointer speed; enhanced precision is off.',px:1920,lo:7,hi:9,dpi:400,needSp:null}
     ];
     var cur=0, ok=[false,false,false];
     function g(k){ return w.querySelector('[data-k="'+k+'"]'); }
     function f(x){ return x.toFixed(1).replace('.',','); }
     function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; T.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
-    function load(){ var t=T[cur]; tabs(); w.querySelector('.a05-task').innerHTML='<b>Topshiriq:</b> '+t.txt; var d=g('dpi'); if(t.dpi){ d.value=String(t.dpi); d.disabled=true; } else d.disabled=false; w.querySelector('.a05-msg').textContent=ok[cur]?'This task is done ✓':'Adjust and check.'; upd(); }
+    function load(){ var t=T[cur]; tabs(); w.querySelector('.a05-task').innerHTML='<b>Task:</b> '+t.txt; var d=g('dpi'); if(t.dpi){ d.value=String(t.dpi); d.disabled=true; } else d.disabled=false; w.querySelector('.a05-msg').textContent=ok[cur]?'This task is done ✓':'Adjust and check.'; upd(); }
     function cm(){ var t=T[cur], m=M[+g('sp').value]; return t.px/(+g('dpi').value*m)*2.54; }
     function upd(){ var sp=+g('sp').value, m=M[sp]; w.querySelector('.a05-sv').textContent=sp; w.querySelector('.a05-mv').textContent=String(+m.toFixed(4)).replace('.',','); w.querySelector('.a05-px').textContent=T[cur].px;
       var c=cm(); w.querySelector('.a05-bar').style.width=Math.min(100,c/15*100)+'%';
-      w.querySelector('.a05-out').textContent='1 sm siljish → '+Math.round(+g('dpi').value/2.54*m)+' px · whole screen → '+f(c)+' sm'+(g('acc').value==='1'?' (tezlanish tufayli o‘zgaruvchan!)':''); }
+      w.querySelector('.a05-out').textContent='1 cm of movement → '+Math.round(+g('dpi').value/2.54*m)+' px · whole screen → '+f(c)+' sm'+(g('acc').value==='1'?' (varies because of acceleration!)':''); }
     w.querySelectorAll('[data-k]').forEach(function(e){ e.addEventListener('input',upd); e.addEventListener('change',upd); });
     w.querySelector('.a05-dc').addEventListener('click',function(){
       var t=T[cur], c=cm(), sp=+g('sp').value, e=[];
       if(g('acc').value!=='0') e.push('pointer precision enhancement (acceleration) must be off');
-      if(t.needSp&&sp!==t.needSp) e.push('ko‘rsatkich tezligi '+t.needSp+' must be — change the DPI');
-      if(c<t.lo-1e-9||c>t.hi+1e-9) e.push('siljish '+f(c)+' sm — talab '+String(t.lo).replace('.',',')+'–'+String(t.hi).replace('.',',')+' sm');
+      if(t.needSp&&sp!==t.needSp) e.push('pointer speed '+t.needSp+' must be — change the DPI');
+      if(c<t.lo-1e-9||c>t.hi+1e-9) e.push('movement '+f(c)+' cm — required '+String(t.lo).replace('.',',')+'–'+String(t.hi).replace('.',',')+' sm');
       var msg=w.querySelector('.a05-msg');
-      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: To‘g‘ri! '+f(c)+' sm. '+(ok.every(Boolean)?'All three tasks done — you are a mouse "tuner".':'Move on to the next task.'); }
+      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: Correct! '+f(c)+' sm. '+(ok.every(Boolean)?'All three tasks done — you are a mouse "tuner".':'Move on to the next task.'); }
       else msg.innerHTML=':ik-xato: '+e.join('; ')+'.';
     });
     load();
@@ -959,7 +959,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a05-perm'); if(!w) return;
     var S=[
-      {nom:'1. Meet brauzerda',app:'browser',cam:'usb',mic:'usb',txt:'A student joined Google Meet in Chrome. A USB webcam and a USB headset are connected to the desk (the laptop lid is closed — the built-in camera and microphone are not used). Complaint: "The camera is black, and nobody can hear me either."',
+      {nom:'1. Meet in the browser',app:'browser',cam:'usb',mic:'usb',txt:'A student joined Google Meet in Chrome. A USB webcam and a USB headset are connected to the desk (the laptop lid is closed — the built-in camera and microphone are not used). Complaint: "The camera is black, and nobody can hear me either."',
        st:{shut:false,hwmic:true,cA:true,cS:true,cD:false,mA:true,mS:true,mD:true,bC:'block',bM:'ask',sC:'int',sM:'arr'}},
       {nom:'2. Zoom desktop app',app:'desktop',cam:'int',mic:'arr',txt:'The Zoom program installed on the laptop (a desktop app), no external devices — only the built-in camera and microphone array. Complaint: "There is an image, but no sound from me." The browser is not involved in this scenario.',
        st:{shut:true,hwmic:false,cA:true,cS:true,cD:true,mA:true,mS:true,mD:false,bC:'ask',bM:'ask',sC:'int',sM:'mix'}},
@@ -973,10 +973,10 @@ code{color:var(--accent)}
     function camOK(s){ return v('shut')&&v('cA')&&(s.app==='store'?v('cS'):v('cD'))&&(s.app==='browser'?v('bC')==='allow':true)&&v('sC')===s.cam; }
     function micOK(s){ return v('hwmic')&&v('mA')&&(s.app==='store'?v('mS'):v('mD'))&&(s.app==='browser'?v('bM')==='allow':true)&&v('sM')===s.mic; }
     function tabs(){ var t=w.querySelector('.a05-tabs'); t.innerHTML=''; S.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.textContent=x.nom; b.className=(i===cur?'on':'')+(ok[i]?' ok':''); b.addEventListener('click',function(){ cur=i; load(); }); t.appendChild(b); }); }
-    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Ssenariy:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'This scenario is solved ✓':'Nosozlikni toping.'; upd(); }
+    function load(){ tabs(); set(S[cur].st); w.querySelector('.a05-sc').innerHTML='<b>Ssenariy:</b> '+S[cur].txt; w.querySelector('.a05-msg').textContent=ok[cur]?'This scenario is solved ✓':'Find the fault.'; upd(); }
     function upd(){ var s=S[cur], c=camOK(s), m=micOK(s); var cam=w.querySelector('.a05-cam'); cam.className='a05-cam'+(c?' on':'');
-      w.querySelector('.a05-ct').textContent=!v('shut')?'Shutter closed — black image':'Tasvir yo‘q';
-      w.querySelector('.a05-st').innerHTML=(c?':ik-ok: Kamera ishlayapti':':ik-xato: Kamera ishlamayapti')+'<br>'+(m?':ik-ok: Mikrofon ishlayapti':':ik-xato: Mikrofon ishlamayapti'); }
+      w.querySelector('.a05-ct').textContent=!v('shut')?'Shutter closed — black image':'No picture';
+      w.querySelector('.a05-st').innerHTML=(c?':ik-ok: The camera is working':':ik-xato: The camera is not working')+'<br>'+(m?':ik-ok: The microphone is working':':ik-xato: The microphone is not working'); }
     keys.forEach(function(k){ el(k).addEventListener('change',upd); });
     setInterval(function(){ var lv=w.querySelector('.a05-lv'); if(!lv) return; lv.style.width=micOK(S[cur])?(25+Math.random()*55)+'%':'0'; },180);
     w.querySelector('.a05-pc').addEventListener('click',function(){
@@ -985,7 +985,7 @@ code{color:var(--accent)}
       if(!micOK(s)) e.push('the microphone is not working yet');
       if(s.app!=='browser'&&(v('bC')==='allow'||v('bM')==='allow')) e.push('in this scenario there is no need to allow the browser — leave it on "Ask"');
       if(s.app==='store'&&(v('cD')||v('mD'))) e.push('permission for desktop apps is not needed in this scenario — leave it off for privacy');
-      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: Ssenariy hal qilindi! '+(ok.every(Boolean)?'All three scenarios done — you are at the "tech support" level.':'Move on to the next scenario.'); }
+      if(!e.length){ ok[cur]=true; tabs(); msg.innerHTML=':ik-ok: Scenario solved! '+(ok.every(Boolean)?'All three scenarios done — you are at the "tech support" level.':'Move on to the next scenario.'); }
       else msg.innerHTML=':ik-xato: '+e.join('; ')+'.';
     });
     w.querySelector('.a05-pr').addEventListener('click',load);
@@ -1014,7 +1014,7 @@ code{color:var(--accent)}
     w.querySelector('.a05-go').addEventListener('click',function(){
       stop();
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='This browser or page cannot access the microphone (a secure connection — https or localhost — is required).'; return; }
-      msg.textContent='Ruxsat so‘ralmoqda…';
+      msg.textContent='Requesting permission…';
       try{
         navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
           stream=s; var AC=window.AudioContext||window.webkitAudioContext; if(!AC){ msg.textContent='Audio analysis is not supported.'; return; }
@@ -1022,7 +1022,7 @@ code{color:var(--accent)}
           var buf=new Uint8Array(an.fftSize), peak=0;
           var tr=s.getAudioTracks()[0]; msg.innerHTML=':ik-ok: Ulandi: '+(tr&&tr.label?tr.label:'mikrofon')+'. Gapiring!';
           (function loop(){ an.getByteTimeDomainData(buf); var m=0; for(var i=0;i<buf.length;i++){ var d=Math.abs(buf[i]-128); if(d>m) m=d; } var p=Math.min(100,m/128*140); peak=Math.max(p,peak*0.97); bar.style.width=peak+'%'; raf=requestAnimationFrame(loop); })();
-        }).catch(function(e){ msg.innerHTML=':ik-ogoh: Mikrofon olinmadi ('+(e&&e.name?e.name:'xato')+'). Check: is the device connected, and are the Windows microphone permission and the site permission in the browser turned on.'; });
+        }).catch(function(e){ msg.innerHTML=':ik-ogoh: Could not get the microphone ('+(e&&e.name?e.name:'xato')+'). Check: is the device connected, and are the Windows microphone permission and the site permission in the browser turned on.'; });
       }catch(e){ msg.textContent='Could not access the microphone.'; }
     });
   })();
@@ -1036,9 +1036,9 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Tartib almashdi","task":"<p>A student wanted to type \"qwerty\" into the password field, but accidentally pressed <kbd>Alt</kbd>+<kbd>Shift</kbd> and the layout switched to Russian.</p>","predict":{"q":"What will be typed in the field?","o":["qwerty","йцукен","QWERTY","Hech narsa"],"a":1},"result":"йцукен","why":"The physical keys are the same (KeyQ, KeyW…), but in the Russian layout they are assigned й, ц, у, к, е, н.","more":"The password field does not show the characters — before logging in, look at the ENG/РУС label on the taskbar."},
-   {"t":"Shift five times","task":"<p>During a game the student pressed <kbd>Shift</kbd> 5 times in a row.</p>","predict":{"q":"What could happen?","o":["Hech narsa","An offer to turn on \"Sticky keys\" appears","Kompyuter o‘chadi","Tartib almashadi"],"a":1},"result":"The Sticky keys window","why":"This is an accessibility feature: for pressing Ctrl, Shift, Alt combinations with one hand.","more":"If you do not need it: Settings → Accessibility → Keyboard → turn off the Sticky keys toggle."},
-   {"t":"Cursor too slow","task":"<p>A new 4K monitor was connected. The mouse is 800 DPI, the Windows speed is 10. Earlier there was a 1920-pixel monitor.</p>","predict":{"q":"How does the movement needed to cross the screen change?","o":["O‘zgarmaydi","2 barobar oshadi","2 barobar kamayadi","4 barobar oshadi"],"a":1},"result":"It doubles (from ≈ 6.1 cm to ≈ 12.2 cm)","why":"The width went from 1920 to 3840 pixels, and 1 inch still gives 800 pixels. 3840 ÷ 800 × 2.54 ≈ 12.2 cm.","more":"Solution: raise the DPI to 1600 (the speed stays at 10)."},
+  [{"t":"The layout changed","task":"<p>A student wanted to type \"qwerty\" into the password field, but accidentally pressed <kbd>Alt</kbd>+<kbd>Shift</kbd> and the layout switched to Russian.</p>","predict":{"q":"What will be typed in the field?","o":["qwerty","йцукен","QWERTY","Nothing"],"a":1},"result":"йцукен","why":"The physical keys are the same (KeyQ, KeyW…), but in the Russian layout they are assigned й, ц, у, к, е, н.","more":"The password field does not show the characters — before logging in, look at the ENG/РУС label on the taskbar."},
+   {"t":"Shift five times","task":"<p>During a game the student pressed <kbd>Shift</kbd> 5 times in a row.</p>","predict":{"q":"What can happen?","o":["Nothing","An offer to turn on \"Sticky keys\" appears","The computer shuts down","The layout switches"],"a":1},"result":"The Sticky keys window","why":"This is an accessibility feature: for pressing Ctrl, Shift, Alt combinations with one hand.","more":"If you do not need it: Settings → Accessibility → Keyboard → turn off the Sticky keys toggle."},
+   {"t":"Cursor too slow","task":"<p>A new 4K monitor was connected. The mouse is 800 DPI, the Windows speed is 10. Earlier there was a 1920-pixel monitor.</p>","predict":{"q":"How does the movement needed to cross the screen change?","o":["Does not change","Doubles","Halves","Quadruples"],"a":1},"result":"It doubles (from ≈ 6.1 cm to ≈ 12.2 cm)","why":"The width went from 1920 to 3840 pixels, and 1 inch still gives 800 pixels. 3840 ÷ 800 × 2.54 ≈ 12.2 cm.","more":"Solution: raise the DPI to 1600 (the speed stays at 10)."},
    {"t":"The camera is there, the app does not see it","task":"<p>The Camera app shows an image. But a website in the browser says \"Camera not found\".</p>","predict":{"q":"Where do you check first?","o":["Reinstall the driver","The site permission in the browser and the desktop apps permission in Windows","Plug the camera into another USB port","Reinstalling Windows"],"a":1},"result":"Permissions: site + desktop apps","why":"If the Camera app works, the device and driver are fine. The problem is in the later links: the desktop apps permission or the site's \"Block\" state.","more":"Another possible reason: the camera is busy with another program (for example, the Camera app itself) — close it."}]
   </script></div>
 
@@ -1061,15 +1061,15 @@ code{color:var(--accent)}
   <p class="lead-p">7 tasks from easy to hard, all checked automatically. The three simulators above (keyboard tester, sensitivity lab, permissions chain) also count toward the grade.</p>
 
   <div class="w-match" data-title="1. Task and its place in Windows" data-desc="Match each task to the correct place to configure it in Windows 10/11."><script type="application/json">
-  [["Add a keyboard layout","Time & language → Language & region"],["Swap buttons for a left-handed user","Bluetooth & devices → Mouse"],["Turn off acceleration (Enhance pointer precision)","Additional mouse settings → Pointer Options"],["Adjust camera brightness (Windows 11)","Bluetooth & devices → Cameras"],["Mikrofonni sinash","System → Sound → Input"],["Turn off an app's access to the microphone","Privacy & security → Microphone"],["Turn off Sticky keys","Accessibility → Keyboard"]]
+  [["Add a keyboard layout","Time & language → Language & region"],["Swap buttons for a left-handed user","Bluetooth & devices → Mouse"],["Turn off acceleration (Enhance pointer precision)","Additional mouse settings → Pointer Options"],["Adjust camera brightness (Windows 11)","Bluetooth & devices → Cameras"],["Testing the microphone","System → Sound → Input"],["Turn off an app's access to the microphone","Privacy & security → Microphone"],["Turn off Sticky keys","Accessibility → Keyboard"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Keyboard and mouse" data-desc="5 questions on practical situations."><script type="application/json">
-  [{"q":"The keyboard stopped working completely, but the mouse works. How do you enter the password?","o":["Through the On-Screen Keyboard","There is no way","With the right mouse button","BIOS orqali"],"a":0,"e":"On the sign-in screen you can also open the on-screen keyboard through the Accessibility icon."},
+  [{"q":"The keyboard stopped working completely, but the mouse works. How do you enter the password?","o":["Through the On-Screen Keyboard","There is no way","With the right mouse button","Through the BIOS"],"a":0,"e":"On the sign-in screen you can also open the on-screen keyboard through the Accessibility icon."},
    {"q":"Which Windows shortcut brings up the list of layouts?","o":["Win + Space","Win + L","Ctrl + Alt + Del","Win + D"],"a":0,"e":"Win + L is lock, Win + D is the desktop."},
    {"q":"The mouse is 1600 DPI, the Windows speed is 10. Move it 4 cm. How many pixels does the cursor travel?","o":["≈ 2520","1600","6400","≈ 630"],"a":0,"e":"4 sm ≈ 1,575 dyuym; 1600 × 1,575 ≈ 2520 piksel."},
-   {"q":"For a graphic designer, how is it recommended to leave \"Enhance pointer precision\"?","o":["Off — so the movement is always the same","On — to work faster","Farqi yo‘q","On only for the touchpad"],"a":0,"e":"Tezlanish kursor yo‘lini tezlikka bog‘laydi; aniq ishda bu xalaqit beradi."},
-   {"q":"When 4 keys were pressed at once on the keyboard, only 3 were registered. What is this phenomenon called?","o":["Ghosting / rollover limit","Debounce","Input lag","Tartib almashuvi"],"a":0,"e":"Because of the matrix layout of membrane keyboards, some combinations \"disappear\"."}]
+   {"q":"For a graphic designer, how is it recommended to leave \"Enhance pointer precision\"?","o":["Off — so the movement is always the same","On — to work faster","It makes no difference","On only for the touchpad"],"a":0,"e":"Acceleration ties the cursor's path to speed; this gets in the way of precise work."},
+   {"q":"When 4 keys were pressed at once on the keyboard, only 3 were registered. What is this phenomenon called?","o":["Ghosting / rollover limit","Debounce","Input lag","Layout switching"],"a":0,"e":"Because of the matrix layout of membrane keyboards, some combinations \"disappear\"."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Distance to cross the screen" data-desc="Three lines: screen width (pixels), mouse DPI, the Windows pointer multiplier (a fraction, for example 1.0). Print how many cm the mouse must be moved to cross the screen fully, to one decimal place, in the form &quot;Siljish: X sm&quot; [Movement: X cm] (1 inch = 2.54 cm)." data-stdin="1920\n800\n1.0">
@@ -1113,13 +1113,13 @@ else:
   </script></div>
 
   <div class="w-trials" data-title="6. Diagnostic scenarios" data-desc="Predict the cause of the fault from each sign."><script type="application/json">
-  [{"t":"Indikator jim","task":"<p>Sound → Input → \"Test your microphone\": when you speak, the indicator does not move at all. The selected device is \"Stereo Mix\".</p>","predict":{"q":"Sabab?","o":["A virtual device that records the computer's output sound is selected, not the microphone","The microphone is burnt out","Internet yo‘q","Kamera o‘chiq"],"a":0},"result":"The wrong device is selected","why":"Stereo Mix \"records\" the sound going to the speakers, not your voice.","more":"Choose the headset or the microphone array from the list."},
-   {"t":"Qora kvadrat","task":"<p>The Camera app opens, the camera light does not come on, and instead of an image there is a black background and a camera icon with a line through it.</p>","predict":{"q":"What is the quickest check?","o":["The physical shutter or the camera switch on the keyboard (F-key)","Windows’ni yangilash","Monitorni almashtirish","Reconnect the mouse"],"a":0},"result":"Shutter or hardware switch","why":"Many laptops have a button or slider that cuts power to the camera — then the system may not see the camera at all.","more":"After that, check the Windows Privacy → Camera permission."},
-   {"t":"Ovoz «yoriladi»","task":"<p>Classmates can hear you, but your voice sounds hoarse and \"distorted\". The input volume is 100, the headset is very close to the mouth.</p>","predict":{"q":"What should be done?","o":["Lower the input volume and move the microphone slightly away","Raise the input volume even more","Kamerani o‘chirish","Rearrange"],"a":0},"result":"Darajani pasaytirish","why":"The signal exceeds the limit and gets \"clipped\" (clipping). A level around 60–80 and a distance of 2–3 fingers is usually enough.","more":"This topic is studied more deeply in Lab work 10 (audio devices)."}]
+  [{"t":"The indicator stays still","task":"<p>Sound → Input → \"Test your microphone\": when you speak, the indicator does not move at all. The selected device is \"Stereo Mix\".</p>","predict":{"q":"Sabab?","o":["A virtual device that records the computer's output sound is selected, not the microphone","The microphone is burnt out","No Internet","The camera is off"],"a":0},"result":"The wrong device is selected","why":"Stereo Mix \"records\" the sound going to the speakers, not your voice.","more":"Choose the headset or the microphone array from the list."},
+   {"t":"Black square","task":"<p>The Camera app opens, the camera light does not come on, and instead of an image there is a black background and a camera icon with a line through it.</p>","predict":{"q":"What is the quickest check?","o":["The physical shutter or the camera switch on the keyboard (F-key)","Update Windows","Replace the monitor","Reconnect the mouse"],"a":0},"result":"Shutter or hardware switch","why":"Many laptops have a button or slider that cuts power to the camera — then the system may not see the camera at all.","more":"After that, check the Windows Privacy → Camera permission."},
+   {"t":"The sound distorts","task":"<p>Classmates can hear you, but your voice sounds hoarse and \"distorted\". The input volume is 100, the headset is very close to the mouth.</p>","predict":{"q":"What should be done?","o":["Lower the input volume and move the microphone slightly away","Raise the input volume even more","Turn off the camera","Rearrange"],"a":0},"result":"Lower the level","why":"The signal exceeds the limit and gets \"clipped\" (clipping). A level around 60–80 and a distance of 2–3 fingers is usually enough.","more":"This topic is studied more deeply in Lab work 10 (audio devices)."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Camera and microphone permissions" data-desc="4 questions on the chain of permissions."><script type="application/json">
-  [{"q":"For a video lesson opened through Chrome, which toggle in Windows matters?","o":["Let desktop apps access your camera","Only the list of Microsoft Store apps","The Location permission","Bildirishnomalar"],"a":0,"e":"Browsers are Win32 desktop apps."},
+  [{"q":"For a video lesson opened through Chrome, which toggle in Windows matters?","o":["Let desktop apps access your camera","Only the list of Microsoft Store apps","The Location permission","Notifications"],"a":0,"e":"Browsers are Win32 desktop apps."},
    {"q":"\"Block\" was pressed once for a site. What happens next time?","o":["The site does not ask again — the permission must be changed by hand through the lock icon","It asks again every time","Windows grants permission itself","The browser has to be reinstalled"],"a":0,"e":"The browser remembers your decision."},
    {"q":"What happens when \"Camera access\" is off?","o":["No app or browser can use the camera","Only the browser cannot use it","Only Store apps cannot use it","The camera becomes black and white only"],"a":0,"e":"This is the common toggle for the whole device."},
    {"q":"Which approach is best from the privacy point of view?","o":["Give permission only to the apps that need it and leave the rest off","Allow everyone","Leave everything off all the time","Only turn off the driver"],"a":0,"e":"The principle of least privilege: an app gets only the right its work needs."}]
@@ -1163,21 +1163,21 @@ else:
     (function(){
       var w=document.getElementById('a05-boss'); if(!w) return;
       var Q=[
-        ['"I can\'t find the @ character on the keyboard — Shift+2 gives a double quote."',['Check the layout: in the Russian layout Shift+2 gives a double quote','Klaviaturani almashtirish','Reinstall the driver'],0,'Rus tartibida Shift+2 — qo‘shtirnoq; ingliz (US) tartibida — @.'],
+        ['"I can\'t find the @ character on the keyboard — Shift+2 gives a double quote."',['Check the layout: in the Russian layout Shift+2 gives a double quote','Replace the keyboard','Reinstall the driver'],0,'In the Russian layout Shift+2 gives a quotation mark; in the English (US) layout — @.'],
         ['"The left mouse button opens the menu, and the right one selects."',['Reconnect the mouse','Set the primary mouse button back to "Left"','Set the speed to 10'],1,'Someone swapped the buttons for a left-handed user: Bluetooth & devices → Mouse → Primary button.'],
         ['"When the cursor moves slowly it is very precise, when fast it flies away; I can\'t hit targets in the game."',['Raise the DPI to 3200','Turn off Enhance pointer precision (acceleration)','Replace the mouse pad'],1,'This is the sign of acceleration: the cursor path has come to depend on speed.'],
         ['"In an online test in Edge the camera doesn\'t work, but in the Camera app it does."',['Update the camera driver','Check the site\'s camera permission and the desktop apps permission','Change the USB port'],1,'The Camera app works — so the device and driver are fine; the problem is in the browser/desktop permissions.'],
-        ['"In a Telegram call they hear me, but very far away and with noise."',['In Sound → Input choose the headset microphone','Kamerani o‘chirish','Clear the browser cache'],0,'Ehtimol noutbukning ichki mikrofon massivi tanlangan; garnitura mikrofoni og‘izga yaqin va shovqinni kamroq oladi.'],
-        ['"Nothing types on the keyboard, but the mouse works. The assignment is due tomorrow!"',['Buy a new computer','Kabelni boshqa USB portga ulab, Qurilmalar dispetcherini tekshirish; vaqtincha ekran klaviaturasi','Reconfigure the BIOS'],1,'Simplest first: port/cable and device detection. To keep working — the Win+Ctrl+O on-screen keyboard.']
+        ['"In a Telegram call they hear me, but very far away and with noise."',['In Sound → Input choose the headset microphone','Turn off the camera','Clear the browser cache'],0,'The laptop\'s built-in microphone array is probably selected; a headset microphone is close to the mouth and picks up less noise.'],
+        ['"Nothing types on the keyboard, but the mouse works. The assignment is due tomorrow!"',['Buy a new computer','Plug the cable into another USB port and check Device Manager; meanwhile use the on-screen keyboard','Reconfigure the BIOS'],1,'Simplest first: port/cable and device detection. To keep working — the Win+Ctrl+O on-screen keyboard.']
       ];
       var list=w.querySelector('.a05-list');
-      Q.forEach(function(q,i){ var d=document.createElement('div'); d.className='a05-q'; var p=document.createElement('p'); p.innerHTML='<b>'+(i+1)+'.</b> '+q[0]; var s=document.createElement('select'); s.setAttribute('aria-label','Murojaat '+(i+1));
+      Q.forEach(function(q,i){ var d=document.createElement('div'); d.className='a05-q'; var p=document.createElement('p'); p.innerHTML='<b>'+(i+1)+'.</b> '+q[0]; var s=document.createElement('select'); s.setAttribute('aria-label','Ticket '+(i+1));
         var o0=document.createElement('option'); o0.value='-1'; o0.textContent='— choose the first step —'; s.appendChild(o0);
         q[1].forEach(function(t,k){ var o=document.createElement('option'); o.value=k; o.textContent=t; s.appendChild(o); });
         var e=document.createElement('div'); e.className='a05-e'; e.textContent=q[3]; d.appendChild(p); d.appendChild(s); d.appendChild(e); list.appendChild(d); });
       w.querySelector('.a05-bc').addEventListener('click',function(){ var qs=list.querySelectorAll('.a05-q'), ok=0; w.classList.add('shown');
         Q.forEach(function(q,i){ var v=+qs[i].querySelector('select').value; qs[i].className='a05-q '+(v===q[2]?'good':'bad'); if(v===q[2]) ok++; });
-        w.querySelector('.a05-r').innerHTML=ok===Q.length?':ik-kubok: 6 / 6 — siz fakultetning eng yaxshi navbatchisisiz! +50 XP':':ik-ogoh: '+ok+' / '+Q.length+'. Izohlarni o‘qing va qaytadan urinib ko‘ring.'; });
+        w.querySelector('.a05-r').innerHTML=ok===Q.length?':ik-kubok: 6 / 6 — you are the best person on duty in the faculty! +50 XP':':ik-ogoh: '+ok+' / '+Q.length+'. Read the explanations and try again.'; });
       w.querySelector('.a05-br').addEventListener('click',function(){ w.classList.remove('shown'); list.querySelectorAll('.a05-q').forEach(function(d){ d.className='a05-q'; d.querySelector('select').value='-1'; }); w.querySelector('.a05-r').textContent=''; });
     })();
     </script>
@@ -1196,11 +1196,11 @@ else:
     <li>Microphone test: System → Sound → Input → device → "Test your microphone".</li>
   </ol></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Where in Windows 11 can you adjust camera brightness and contrast?","o":["Settings → Bluetooth & devices → Cameras","Settings → Personalization → Background","Control Panel → Fonts","Vazifalar dispetcheri"],"a":0,"e":"When you select a camera, the preview and image settings appear."},
+  [{"q":"Where in Windows 11 can you adjust camera brightness and contrast?","o":["Settings → Bluetooth & devices → Cameras","Settings → Personalization → Background","Control Panel → Fonts","Task Manager"],"a":0,"e":"When you select a camera, the preview and image settings appear."},
    {"q":"The pointer speed slider is at 10, the mouse is 800 DPI. For a one-inch movement, how many pixels does the cursor travel?","o":["800","400","1600","2032"],"a":0,"e":"Multiplier 1 — every count is one pixel."},
    {"q":"Which toggle controls camera permission for an app installed from the Store?","o":["Let apps access your camera (the app in the list)","Desktop apps permission","The site permission in the browser","Bluetooth"],"a":0,"e":"Store apps are shown separately in the list."},
    {"q":"What is the fastest way to see that the microphone works?","o":["In Sound → Input, does the indicator move when you speak","By raising the screen brightness","With the keyboard tester","By renaming the device"],"a":0,"e":"If the indicator is silent, the signal is not reaching the OS."},
-   {"q":"Two monitors of the same width: 1920 and 3840 pixels. How do you change the DPI to keep the same movement feel?","o":["2 barobar oshirasiz","2 barobar kamaytirasiz","O‘zgartirmaysiz","4 barobar oshirasiz"],"a":0,"e":"There are 2 times more pixels — DPI must also be 2 times higher (or the multiplier)."}]
+   {"q":"Two monitors of the same width: 1920 and 3840 pixels. How do you change the DPI to keep the same movement feel?","o":["Double it","Halve it","Leave it unchanged","Quadruple it"],"a":0,"e":"There are 2 times more pixels — DPI must also be 2 times higher (or the multiplier)."}]
   </script></div>
 </section>
 
@@ -1465,7 +1465,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1576,7 +1576,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -651,13 +651,13 @@ code{color:var(--accent)}
   [
    {"t":"Технический параметр (specification / характеристика)","d":"Измеряемое свойство устройства: число + единица. Например, «16 GB» (объём ОЗУ), «144 Hz» (частота обновления экрана)."},
    {"t":"Технический паспорт (datasheet, spec sheet)","d":"Список параметров, который предоставляет производитель: в коробке, в руководстве, на официальном сайте. Карточка магазина — его сокращённая, иногда ошибочно скопированная версия."},
-   {"t":"Тактовая частота (clock speed, GHz)","d":"Protsessor bir soniyada bajaradigan takt (sikl) soni. 3,2 GHz = 3,2 milliard takt/s. «Base» — kafolatlangan, «Boost / Turbo» — qisqa muddatli maksimal."},
-   {"t":"Ядро и поток (core / thread)","d":"Yadro — mustaqil hisoblovchi blok. Oqim — yadro bir vaqtda yuritadigan buyruqlar zanjiri. «8C/16T» = 8 yadro, 16 oqim."},
+   {"t":"Тактовая частота (clock speed, GHz)","d":"Количество тактов (циклов), которые процессор выполняет за секунду. 3,2 ГГц = 3,2 млрд тактов/с. «Base» — гарантированная частота, «Boost / Turbo» — кратковременный максимум."},
+   {"t":"Ядро и поток (core / thread)","d":"Ядро — самостоятельный вычислительный блок. Поток — цепочка команд, которую ядро выполняет одновременно. «8C/16T» = 8 ядер, 16 потоков."},
    {"t":"Оперативная память (RAM, GB, MT/s)","d":"Быстрая память, в которой находятся работающие программы и данные. Задаётся объёмом (GB), типом (DDR4, DDR5, LPDDR5) и скоростью (MT/s)."},
-   {"t":"GB и GiB","d":"Ishlab chiqaruvchi 1 GB = 10⁹ bayt deb hisoblaydi, Windows esa 1 GiB = 2³⁰ bayt bilan sanab, uni «GB» deb yozadi. Shuning uchun 512 GB ≈ 476,8 GiB."},
+   {"t":"ГБ и ГиБ","d":"Производитель считает, что 1 ГБ = 10⁹ байт, а Windows считает в 1 ГиБ = 2³⁰ байт и пишет это как «ГБ». Поэтому 512 ГБ ≈ 476,8 ГиБ."},
    {"t":"Разрешение экрана и PPI","d":"Разрешение — число пикселей по горизонтали × по вертикали (1920×1080). PPI — число пикселей на дюйм: пиксели по диагонали ÷ диагональ (дюймы)."},
    {"t":"Частота обновления (refresh rate, Hz)","d":"Сколько раз в секунду экран обновляет картинку. 60 Hz — обычная, 120–165 Hz — для плавной прокрутки и игр."},
-   {"t":"Ёмкость батареи (мА·ч и Вт·ч)","d":"mAh — zaryad miqdori, Wh — energiya. Wh = mAh × V ÷ 1000. Noutbuklarda Wh, telefonlarda mAh yoziladi; solishtirish uchun Wh to‘g‘riroq."}
+   {"t":"Ёмкость батареи (мА·ч и Вт·ч)","d":"mAh — количество заряда, Wh — энергия. Wh = mAh × V ÷ 1000. У ноутбуков указывают Wh, у телефонов — mAh; для сравнения правильнее Wh."}
   ]
   </script></div>
 </section>
@@ -679,7 +679,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">О языке меню</span><p>На лабораторных компьютерах интерфейс Windows может быть на английском или русском языке. Поэтому пути даются с английскими названиями, как они написаны в интерфейсе: <b>Settings</b> (Параметры), <b>System</b> (Система), <b>About</b> (О системе), <b>Task Manager</b> (Task Manager), <b>Performance</b> (Производительность).</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Частота «Boost» — это частота, на которой процессор работает всегда.","a":false,"e":"Boost — кратковременная максимальная частота, когда позволяют температура и питание. Гарантирована базовая (base) частота."},
-   {"s":"При одной и той же диагонали чем больше разрешение, тем больше PPI.","a":true,"e":"PPI = diagonaldagi piksellar ÷ diagonal. Diagonal o‘zgarmasa, piksel ko‘paysa — zichlik oshadi."},
+   {"s":"При одной и той же диагонали чем больше разрешение, тем больше PPI.","a":true,"e":"PPI = пиксели по диагонали ÷ диагональ. При той же диагонали чем больше пикселей, тем выше плотность."},
    {"s":"Батарея телефона на 5000 mAh больше батареи ноутбука на 56 Wh.","a":false,"e":"5000 mAh × 3,85 V ≈ 19,3 Wh. Батарея ноутбука по энергии почти в 3 раза больше."},
    {"s":"Объём диска, который показывает Windows, меньше указанного в паспорте — это нормально.","a":true,"e":"Windows считает в «гигабайтах» по 2³⁰ байт, да ещё и раздел восстановления занимает место."}]
   </script></div>
@@ -770,12 +770,12 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
   (function(){
     var w=document.getElementById('a01-spec'); if(!w) return;
     var D=[
-      {nom:'Noutbuk «Studio 15»',box:'<b>STUDIO 15 · Model SX15-2026</b>\nCPU: 8-Core (4P+4E) / 12 Threads, Base 2.0 GHz, Max Turbo up to 4.4 GHz, 12 MB Cache\nMemory: 16GB (2×8GB) DDR4-3200, 2 slots (both occupied), max 32GB\nStorage: 512GB PCIe NVMe M.2 SSD (1 free M.2 slot)\nDisplay: 15.6" FHD 1920×1080, IPS, 144Hz, 300 nits, 45% NTSC\nGraphics: discrete GPU, 4GB GDDR6\nBattery: 3-cell, 54Wh Li-ion · Adapter 135W\nPorts: 1× USB-C 3.2 Gen2, 2× USB-A 3.2 Gen1, HDMI 2.0, RJ-45, 3.5mm combo\nWeight: 1.9 kg',
-       f:[['Yadrolar soni','8',0,'«8-Core» — yadro.'],['Oqimlar soni','12',0,'«Threads» — потоки, в Windows это «логические процессоры».'],['Макс. частота, GHz','4.4',0.01,'«Max Turbo» — максимальная (boost) частота.'],['Объём ОЗУ, GB','16',0,'2×8 GB — jami 16.'],['Число свободных слотов ОЗУ','0',0,'«2 slots (both occupied)» — оба заняты, свободных слотов нет.'],['Частота обновления экрана, Hz','144',0,'«144Hz».'],['PPI экрана (до целого)','141',1,'√(1920²+1080²) ≈ 2202,9 piksel ÷ 15,6 ≈ 141.'],['Batareya, Wh','54',0,'«54Wh».']]},
-      {nom:'Smartfon «Nova 7»',box:'<b>NOVA 7 · 8GB + 256GB</b>\nEkran: 6.7" AMOLED, 2400×1080 FHD+, 120Hz, 1300 nit (peak)\nChipset: 8 yadroli, 2.8 GHz gacha, 4 nm\nRAM: 8 GB LPDDR4X + «Virtual RAM» 8 GB\nROM: 256 GB UFS 3.1 (microSD yo‘q)\nKamera: 50 MP (asosiy) + 8 MP (keng burchak) + 2 MP; old 16 MP\nBatareya: 5000 mAh (typ.), 3.85 V, 33 W tez zaryad\nAloqa: 5G, Wi-Fi 6, Bluetooth 5.3, NFC, USB Type-C 2.0\nOg‘irligi: 190 g',
-       f:[['Физическая ОЗУ, GB','8',0,'«Virtual RAM» — место, взятое с диска, а не физическая память. Физическая ОЗУ — 8 GB.'],['Встроенная память, GB','256',0,'ROM 256 GB.'],['Частота обновления экрана, Hz','120',0,'«120Hz».'],['Batareya, mAh','5000',0,'«5000 mAh».'],['Энергия батареи, Wh (1 знак после запятой)','19.3',0.06,'5000 × 3,85 ÷ 1000 = 19,25 ≈ 19,3 Wh.'],['PPI экрана (до целого)','393',1,'√(2400²+1080²) ≈ 2631,8 ÷ 6,7 ≈ 393.'],['Основная камера, MP','50',0,'Самое большое число — основная камера.'],['Версия USB (число)','2.0',0.01,'«USB Type-C 2.0» — ulagich shakli C, tezligi esa USB 2.0 darajasida.']]},
+      {nom:'Ноутбук «Studio 15»',box:'<b>STUDIO 15 · Model SX15-2026</b>\nCPU: 8-Core (4P+4E) / 12 Threads, Base 2.0 GHz, Max Turbo up to 4.4 GHz, 12 MB Cache\nMemory: 16GB (2×8GB) DDR4-3200, 2 slots (both occupied), max 32GB\nStorage: 512GB PCIe NVMe M.2 SSD (1 free M.2 slot)\nDisplay: 15.6" FHD 1920×1080, IPS, 144Hz, 300 nits, 45% NTSC\nGraphics: discrete GPU, 4GB GDDR6\nBattery: 3-cell, 54Wh Li-ion · Adapter 135W\nPorts: 1× USB-C 3.2 Gen2, 2× USB-A 3.2 Gen1, HDMI 2.0, RJ-45, 3.5mm combo\nWeight: 1.9 kg',
+       f:[['Количество ядер','8',0,'«8-Core» — это ядра.'],['Количество потоков','12',0,'«Threads» — потоки, в Windows это «логические процессоры».'],['Макс. частота, GHz','4.4',0.01,'«Max Turbo» — максимальная (boost) частота.'],['Объём ОЗУ, GB','16',0,'2×8 GB — jami 16.'],['Число свободных слотов ОЗУ','0',0,'«2 slots (both occupied)» — оба заняты, свободных слотов нет.'],['Частота обновления экрана, Hz','144',0,'«144Hz».'],['PPI экрана (до целого)','141',1,'√(1920²+1080²) ≈ 2202,9 пикселя ÷ 15,6 ≈ 141.'],['Батарея, Вт·ч','54',0,'«54Wh».']]},
+      {nom:'Смартфон «Nova 7»',box:'<b>NOVA 7 · 8GB + 256GB</b>\nЭкран: 6.7" AMOLED, 2400×1080 FHD+, 120 Гц, 1300 нит (пик)\nЧипсет: 8 ядер, до 2,8 ГГц, 4 нм\nRAM: 8 ГБ LPDDR4X + «Virtual RAM» 8 ГБ\nROM: 256 ГБ UFS 3.1 (без microSD)\nКамера: 50 МП (основная) + 8 МП (широкоугольная) + 2 МП; фронтальная 16 МП\nБатарея: 5000 мА·ч (typ.), 3,85 В, быстрая зарядка 33 Вт\nСвязь: 5G, Wi-Fi 6, Bluetooth 5.3, NFC, USB Type-C 2.0\nВес: 190 г',
+       f:[['Физическая ОЗУ, GB','8',0,'«Virtual RAM» — место, взятое с диска, а не физическая память. Физическая ОЗУ — 8 GB.'],['Встроенная память, GB','256',0,'ROM 256 GB.'],['Частота обновления экрана, Hz','120',0,'«120Hz».'],['Батарея, мА·ч','5000',0,'«5000 mAh».'],['Энергия батареи, Wh (1 знак после запятой)','19.3',0.06,'5000 × 3,85 ÷ 1000 = 19,25 ≈ 19,3 Wh.'],['PPI экрана (до целого)','393',1,'√(2400²+1080²) ≈ 2631,8 ÷ 6,7 ≈ 393.'],['Основная камера, MP','50',0,'Самое большое число — основная камера.'],['Версия USB (число)','2.0',0.01,'«USB Type-C 2.0» — форма разъёма C, а скорость на уровне USB 2.0.']]},
       {nom:'Monitor «View 27Q»',box:'<b>VIEW 27Q · 27″ QHD Gaming Monitor</b>\nPanel: IPS, 16:9, 2560×1440 (QHD)\nRefresh rate: 165Hz (DP), 144Hz (HDMI)\nResponse time: 1ms (GtG)\nBrightness: 350 cd/m² (typ.)\nColor: 99% sRGB, 8-bit (6-bit + FRC)\nPorts: 2× HDMI 2.0, 1× DisplayPort 1.4, 3.5mm audio out\nPower: 40W (typ.), VESA 100×100',
-       f:[['Диагональ, дюймы','27',0,'27″.'],['Gorizontal piksellar','2560',0,'2560×1440 — первое число по горизонтали.'],['Макс. Hz по DP','165',0,'165Hz (DP).'],['Макс. Hz по HDMI','144',0,'144Hz (HDMI) — выбор кабеля важен!'],['Yorqinlik, nit','350',0,'1 cd/m² = 1 nit.'],['Время отклика, мс','1',0,'«1ms (GtG)».'],['PPI экрана (до целого)','109',1,'√(2560²+1440²) ≈ 2937,2 ÷ 27 ≈ 108,8 ≈ 109.'],['Диагональ, см (до целого)','69',1,'27 × 2,54 = 68,58 ≈ 69 sm.']]}
+       f:[['Диагональ, дюймы','27',0,'27″.'],['Пиксели по горизонтали','2560',0,'2560×1440 — первое число по горизонтали.'],['Макс. Hz по DP','165',0,'165Hz (DP).'],['Макс. Hz по HDMI','144',0,'144Hz (HDMI) — выбор кабеля важен!'],['Яркость, нит','350',0,'1 cd/m² = 1 nit.'],['Время отклика, мс','1',0,'«1ms (GtG)».'],['PPI экрана (до целого)','109',1,'√(2560²+1440²) ≈ 2937,2 ÷ 27 ≈ 108,8 ≈ 109.'],['Диагональ, см (до целого)','69',1,'27 × 2,54 = 68,58 ≈ 69 sm.']]}
     ];
     var cur=0, done=[false,false,false];
     var tabs=w.querySelector('.a01-tabs'), box=w.querySelector('.a01-box'), form=w.querySelector('.a01-f'), msg=w.querySelector('.a01-msg');
@@ -794,8 +794,8 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
     w.querySelector('.a01-chk').addEventListener('click',function(){
       save(); var ins=form.querySelectorAll('input'), ok=0, bad=[];
       D[cur].f.forEach(function(f,k){ var v=num(ins[k].value), good=!isNaN(v)&&Math.abs(v-num(f[1]))<=f[2]+1e-9; ins[k].className=good?'y':'n'; if(good) ok++; else bad.push(f[0]); });
-      if(ok===D[cur].f.length){ done[cur]=true; render(); form.querySelectorAll('input').forEach(function(i){ i.className='y'; }); msg.innerHTML=':ik-ok: Pasport to‘g‘ri to‘ldirildi. '+(done.every(Boolean)?'':'Откройте следующее устройство.'); }
-      else msg.innerHTML=':ik-xato: '+ok+' / '+D[cur].f.length+'. Qayta qarang: '+bad.join(', ')+'.';
+      if(ok===D[cur].f.length){ done[cur]=true; render(); form.querySelectorAll('input').forEach(function(i){ i.className='y'; }); msg.innerHTML=':ik-ok: Паспорт заполнен верно. '+(done.every(Boolean)?'':'Откройте следующее устройство.'); }
+      else msg.innerHTML=':ik-xato: '+ok+' / '+D[cur].f.length+'. Посмотрите ещё раз: '+bad.join(', ')+'.';
       if(done.every(Boolean)) w.querySelector('.a01-badge').style.display='block';
     });
     w.querySelector('.a01-hint').addEventListener('click',function(){
@@ -860,7 +860,7 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
     function f(x,n){ return x.toFixed(n).replace('.',','); }
     function upd(){
       var gb=parseFloat(g('gb')), gib=gb*1e9/Math.pow(2,30);
-      w.querySelector('[data-o="gb"]').textContent=(gb>=1000?(gb/1000)+' TB':gb+' GB')+' → '+f(gib,1)+' «GB» ('+f(100-gib/gb*100,1)+'% «yo‘qoldi»)';
+      w.querySelector('[data-o="gb"]').textContent=(gb>=1000?(gb/1000)+' TB':gb+' GB')+' → '+f(gib,1)+' «GB» ('+f(100-gib/gb*100,1)+'% «потеряно»)';
       var mah=parseFloat(g('mah'))||0, v=parseFloat(g('v'));
       w.querySelector('[data-o="wh"]').textContent=mah+' mAh × '+String(v).replace('.',',')+' V = '+f(mah*v/1000,1)+' Wh';
       var r=g('res').split('x'), W=+r[0], H=+r[1], D=parseFloat(g('dd'))||1, d=Math.sqrt(W*W+H*H);
@@ -879,10 +879,10 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Объём нового SSD","task":"<p>В компьютер установили новый SSD с паспортным объёмом <b>1 TB</b> и отформатировали. <span class=\"menu\">Сколько он покажет в Settings → System → Storage</span>?</p>","predict":{"q":"Taxminan qancha?","o":["1000 GB","≈ 931 GB","≈ 1024 GB","≈ 900 GB"],"a":1},"result":"≈ 931 GB (на самом деле 931,3 GiB)","why":"10¹² байт ÷ 2³⁰ ≈ 931,3. Windows пишет эти GiB как «GB».","more":"Разделы и служебные данные файловой системы «съедят» ещё несколько GB."},
-   {"t":"16 GB, но «доступно» меньше","task":"<p>На ноутбуке в окне <span class=\"menu\">About</span>: «Установленная ОЗУ 16,0 ГБ (доступно 15,7 ГБ)». Видеокарта встроена в процессор (integrated).</p>","predict":{"q":"Куда делись 0,3 GB?","o":["Virus egallagan","Зарезервированы для оборудования и встроенной графики","Modul nosoz","Ограничены лицензией Windows"],"a":1},"result":"Зарезервировано аппаратно (Hardware reserved)","why":"O‘rnatilgan grafika o‘z xotirasiga ega emas — RAM ning bir qismini oladi; BIOS/UEFI va qurilmalar ham manzil maydonidan joy band qiladi.","more":"В Task Manager → Memory точное значение указано в строке «Hardware reserved»."},
-   {"t":"Экран 144 Hz работает на 60 Hz","task":"<p>Новый ноутбук на 144 Hz. В <span class=\"menu\">Advanced display</span>: «Desktop mode: 1920×1080, 60 Hz».</p>","predict":{"q":"Наиболее вероятная причина?","o":["Ekran nosoz","Частота обновления в настройках установлена на 60 Hz","Windows не поддерживает 144 Hz","RAM yetmaydi"],"a":1},"result":"Настройка осталась на 60 Hz","why":"Многие устройства включаются на 60 Hz для экономии энергии, или не установлен драйвер. Нужно выбрать 144 Hz в списке «Choose a refresh rate».","more":"Это мы настроим на практике в лабораторной работе 4."},
-   {"t":"Batareya eskirishi","task":"<p>В отчёте о батарее: DESIGN CAPACITY 54 000 mWh, FULL CHARGE CAPACITY 45 900 mWh.</p>","predict":{"q":"Сколько процентов износа (wear)?","o":["15%","85%","8,5%","45%"],"a":0,"e":""},"result":"15%","why":"(54 000 − 45 900) ÷ 54 000 × 100 = 15%. Batareya zavod sig‘imining 85% ini saqlab qolgan.","more":"Odatda 20% gacha eskirish — me’yor; 40% dan oshsa, avtonom ishlash sezilarli qisqaradi."}]
+  [{"t":"Объём нового SSD","task":"<p>В компьютер установили новый SSD с паспортным объёмом <b>1 TB</b> и отформатировали. <span class=\"menu\">Сколько он покажет в Settings → System → Storage</span>?</p>","predict":{"q":"Примерно сколько?","o":["1000 GB","≈ 931 GB","≈ 1024 GB","≈ 900 GB"],"a":1},"result":"≈ 931 GB (на самом деле 931,3 GiB)","why":"10¹² байт ÷ 2³⁰ ≈ 931,3. Windows пишет эти GiB как «GB».","more":"Разделы и служебные данные файловой системы «съедят» ещё несколько GB."},
+   {"t":"16 GB, но «доступно» меньше","task":"<p>На ноутбуке в окне <span class=\"menu\">About</span>: «Установленная ОЗУ 16,0 ГБ (доступно 15,7 ГБ)». Видеокарта встроена в процессор (integrated).</p>","predict":{"q":"Куда делись 0,3 GB?","o":["Захвачено вирусом","Зарезервированы для оборудования и встроенной графики","Неисправный модуль","Ограничены лицензией Windows"],"a":1},"result":"Зарезервировано аппаратно (Hardware reserved)","why":"У встроенной графики нет своей памяти — она берёт часть ОЗУ; BIOS/UEFI и устройства тоже занимают часть адресного пространства.","more":"В Task Manager → Memory точное значение указано в строке «Hardware reserved»."},
+   {"t":"Экран 144 Hz работает на 60 Hz","task":"<p>Новый ноутбук на 144 Hz. В <span class=\"menu\">Advanced display</span>: «Desktop mode: 1920×1080, 60 Hz».</p>","predict":{"q":"Наиболее вероятная причина?","o":["Неисправный экран","Частота обновления в настройках установлена на 60 Hz","Windows не поддерживает 144 Hz","Не хватает ОЗУ"],"a":1},"result":"Настройка осталась на 60 Hz","why":"Многие устройства включаются на 60 Hz для экономии энергии, или не установлен драйвер. Нужно выбрать 144 Hz в списке «Choose a refresh rate».","more":"Это мы настроим на практике в лабораторной работе 4."},
+   {"t":"Износ батареи","task":"<p>В отчёте о батарее: DESIGN CAPACITY 54 000 mWh, FULL CHARGE CAPACITY 45 900 mWh.</p>","predict":{"q":"Сколько процентов износа (wear)?","o":["15%","85%","8,5%","45%"],"a":0,"e":""},"result":"15%","why":"(54 000 − 45 900) ÷ 54 000 × 100 = 15 %. Батарея сохранила 85 % заводской ёмкости.","more":"Обычно износ до 20 % — норма; свыше 40 % время автономной работы заметно сокращается."}]
   </script></div>
 
   <h3>Форма отчёта</h3>
@@ -904,14 +904,14 @@ PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, Size</pre><
   <p class="lead-p">7 заданий от лёгких к сложным. Каждое проверяется автоматически. Три устройства в симуляторе распаковки тоже идут в зачёт — если вы их ещё не открыли, вернитесь выше.</p>
 
   <div class="w-match" data-title="1. Параметр и его единица" data-desc="Сопоставьте каждому параметру его единицу измерения."><script type="application/json">
-  [["Тактовая частота процессора","GHz"],["RAM tezligi","MT/s"],["Ekran yorqinligi","nit (cd/m²)"],["Частота обновления экрана","Hz"],["Энергия батареи ноутбука","Wh"],["Заряд батареи телефона","mAh"],["Piksel zichligi","PPI"],["Время отклика монитора","ms"]]
+  [["Тактовая частота процессора","GHz"],["Скорость ОЗУ","MT/s"],["Яркость экрана","nit (cd/m²)"],["Частота обновления экрана","Hz"],["Энергия батареи ноутбука","Wh"],["Заряд батареи телефона","mAh"],["Плотность пикселей","PPI"],["Время отклика монитора","ms"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Какой параметр, где?" data-desc="Куда вы пойдёте в Windows 10/11, чтобы найти нужный параметр?"><script type="application/json">
-  [{"q":"Где вы увидите число <b>логических процессоров</b> (потоков) процессора?","o":["Task Manager → Performance → CPU","Settings → System → Display","Control Panel → Sound","Sozlamalar → Shaxsiylashtirish"],"a":0,"e":"В таблице внизу раздела CPU: Cores и Logical processors."},
+  [{"q":"Где вы увидите число <b>логических процессоров</b> (потоков) процессора?","o":["Task Manager → Performance → CPU","Settings → System → Display","Control Panel → Sound","Параметры → Персонализация"],"a":0,"e":"В таблице внизу раздела CPU: Cores и Logical processors."},
    {"q":"Где можно узнать, сколько слотов занимают модули ОЗУ?","o":["Task Manager → Performance → Memory → «Slots used»","Settings → System → About","Device Manager → Keyboards","File Explorer → This PC"],"a":0,"e":"«Slots used: 2 of 2» — оба слота заняты, для расширения придётся заменить модуль."},
-   {"q":"Где быстрее всего увидеть, SSD это или HDD?","o":["Task Manager → Performance → Disk → «Type»","Sozlamalar → Tarmoq","Control Panel → Mouse","«Корзина» на рабочем столе"],"a":0,"e":"Type: SSD или HDD. В PowerShell: Get-PhysicalDisk → MediaType."},
-   {"q":"Где находятся <b>текущие</b> частота обновления и глубина цвета монитора?","o":["Settings → System → Display → Advanced display","Settings → Bluetooth & devices → Mouse","msconfig → Yuklash","Task Manager → Processes"],"a":0,"e":"В блоке «Display information» указаны режим рабочего стола, глубина цвета и формат цвета."},
+   {"q":"Где быстрее всего увидеть, SSD это или HDD?","o":["Task Manager → Performance → Disk → «Type»","Параметры → Сеть","Control Panel → Mouse","«Корзина» на рабочем столе"],"a":0,"e":"Type: SSD или HDD. В PowerShell: Get-PhysicalDisk → MediaType."},
+   {"q":"Где находятся <b>текущие</b> частота обновления и глубина цвета монитора?","o":["Settings → System → Display → Advanced display","Settings → Bluetooth & devices → Mouse","msconfig → Загрузка","Task Manager → Processes"],"a":0,"e":"В блоке «Display information» указаны режим рабочего стола, глубина цвета и формат цвета."},
    {"q":"Как узнать заводскую и текущую ёмкость батареи ноутбука?","o":["powercfg /batteryreport в cmd","ipconfig /all","Settings → Time & language","diskmgmt.msc"],"a":0,"e":"Строки DESIGN CAPACITY и FULL CHARGE CAPACITY в отчёте."}]
   </script></div>
 
@@ -967,9 +967,9 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
   </script></div>
 
   <div class="w-trials" data-title="7. Ловушки в карточках" data-desc="Что неверно или вводит в заблуждение в каждом объявлении?"><script type="application/json">
-  [{"t":"«16 GB xotira»","task":"<p>Объявление на OLX: «Ноутбук, 16 GB памяти, очень быстрый!». Другой информации нет.</p>","predict":{"q":"В чём главная проблема?","o":["16 GB — это ОЗУ или диск, неизвестно","16 GB — это слишком много","В ноутбуке не бывает памяти","Никаких проблем нет"],"a":0},"result":"Единица есть, а названия параметра нет","why":"Слово «память» используют и для ОЗУ, и для постоянной памяти. Диск на 16 GB — очень мало, 16 GB ОЗУ — хорошо.","more":"Спросите у продавца точно: «Сколько GB ОЗУ, сколько GB SSD?»"},
-   {"t":"«Virtual RAM 16 GB»","task":"<p>В карточке телефона крупными буквами: «RAM 8+8 GB».</p>","predict":{"q":"Сколько на самом деле физической ОЗУ?","o":["16 GB","8 GB","4 GB","Aniqlab bo‘lmaydi"],"a":1},"result":"8 GB","why":"Вторая «8» — виртуальная (расширенная) ОЗУ, выделяемая из встроенной памяти. Она намного медленнее физической ОЗУ.","more":"Bu marketing yozuvi; solishtirishda faqat fizik RAM ni oling."},
-   {"t":"«4K noutbuk»","task":"<p>В карточке: «Ноутбук для просмотра видео 4K, экран 15,6″ 1920×1080».</p>","predict":{"q":"Ekran 4K mi?","o":["Ha","Нет, это Full HD","Только через HDMI","4K = 1920×1080"],"a":1},"result":"Нет — 1920×1080 это Full HD","why":"4K UHD — это 3840×2160. Ноутбук может воспроизводить видео 4K, но экран показывает его в сниженном разрешении.","more":"В рекламе слово «4K» может относиться не к экрану, а к формату видео."}]
+  [{"t":"«16 ГБ памяти»","task":"<p>Объявление на OLX: «Ноутбук, 16 GB памяти, очень быстрый!». Другой информации нет.</p>","predict":{"q":"В чём главная проблема?","o":["16 GB — это ОЗУ или диск, неизвестно","16 GB — это слишком много","В ноутбуке не бывает памяти","Никаких проблем нет"],"a":0},"result":"Единица есть, а названия параметра нет","why":"Слово «память» используют и для ОЗУ, и для постоянной памяти. Диск на 16 GB — очень мало, 16 GB ОЗУ — хорошо.","more":"Спросите у продавца точно: «Сколько GB ОЗУ, сколько GB SSD?»"},
+   {"t":"«Virtual RAM 16 GB»","task":"<p>В карточке телефона крупными буквами: «RAM 8+8 GB».</p>","predict":{"q":"Сколько на самом деле физической ОЗУ?","o":["16 GB","8 GB","4 GB","Определить невозможно"],"a":1},"result":"8 GB","why":"Вторая «8» — виртуальная (расширенная) ОЗУ, выделяемая из встроенной памяти. Она намного медленнее физической ОЗУ.","more":"Это маркетинговая надпись; при сравнении берите только физическую ОЗУ."},
+   {"t":"«4K-ноутбук»","task":"<p>В карточке: «Ноутбук для просмотра видео 4K, экран 15,6″ 1920×1080».</p>","predict":{"q":"Экран 4K?","o":["Ha","Нет, это Full HD","Только через HDMI","4K = 1920×1080"],"a":1},"result":"Нет — 1920×1080 это Full HD","why":"4K UHD — это 3840×2160. Ноутбук может воспроизводить видео 4K, но экран показывает его в сниженном разрешении.","more":"В рекламе слово «4K» может относиться не к экрану, а к формату видео."}]
   </script></div>
 </section>
 
@@ -1017,19 +1017,19 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
         ['«12 ядер — идеально для многозадачности!»',true,'В паспорте 6 ядер / 12 потоков. 12 — это число потоков, а не ядер.'],
         ['«Разгоняется до 4,6 GHz»',false,'Верно: 2,5 GHz — базовая, 4,6 GHz — boost (максимальная) частота.'],
         ['«ОЗУ позже легко увеличить до 32 GB — второй слот свободен»',true,'По паспорту ОЗУ распаяна и слот один — ни заменить, ни добавить нельзя.'],
-        ['«В Windows диск показывает примерно 476 GB — это нормально»',false,'To‘g‘ri: 512 × 10⁹ ÷ 2³⁰ ≈ 476,8.'],
-        ['«Ekran 4K sifatda!»',true,'2880×1800 — 4K emas (4K UHD = 3840×2160). Lekin bu yuqori zichlikdagi yaxshi ekran: ≈ 243 PPI.'],
-        ['«Заряжается и от зарядки телефона (USB-C PD 65 W)»',false,'Agar zaryadlagich USB Power Delivery ni qo‘llasa va quvvati yetarli bo‘lsa — mumkin; kamroq quvvatli bo‘lsa, sekinroq zaryadlanadi.'],
+        ['«В Windows диск показывает примерно 476 GB — это нормально»',false,'Верно: 512 × 10⁹ ÷ 2³⁰ ≈ 476,8.'],
+        ['«Экран в качестве 4K!»',true,'2880×1800 — это не 4K (4K UHD = 3840×2160). Но это хороший экран с высокой плотностью: ≈ 243 PPI.'],
+        ['«Заряжается и от зарядки телефона (USB-C PD 65 W)»',false,'Можно, если зарядное устройство поддерживает USB Power Delivery и его мощности достаточно; при меньшей мощности зарядка будет медленнее.'],
         ['«Батарея 70 Wh — это больше, чем у внешнего аккумулятора на 18 000 mAh!»',false,'18 000 mAh × 3,85 V ≈ 69,3 Wh. Примерно поровну — утверждение почти верно, лишь слегка преувеличено.'],
         ['«OLED 90 Hz — плавнее, чем игровой монитор 144 Hz»',true,'Плавность определяет частота обновления: 90 Hz &lt; 144 Hz. OLED выигрывает в цвете и контрасте, а не в Hz.']
       ];
       var ol=w.querySelector('ol'), sel=[];
-      C.forEach(function(c,i){ var li=document.createElement('li'); li.innerHTML='<span class="a01-n">'+(i+1)+'</span><div>'+c[0]+'<div class="a01-ex">'+(c[1]?'Noto‘g‘ri: ':'To‘g‘ri: ')+c[2]+'</div></div>';
+      C.forEach(function(c,i){ var li=document.createElement('li'); li.innerHTML='<span class="a01-n">'+(i+1)+'</span><div>'+c[0]+'<div class="a01-ex">'+(c[1]?'Неверно: ':'Верно: ')+c[2]+'</div></div>';
         li.addEventListener('click',function(){ if(w.classList.contains('shown')) return; sel[i]=!sel[i]; li.classList.toggle('sel',!!sel[i]); }); ol.appendChild(li); });
       w.querySelector('.a01-bc').addEventListener('click',function(){
         var lis=ol.querySelectorAll('li'), ok=0; w.classList.add('shown');
         C.forEach(function(c,i){ var s=!!sel[i]; lis[i].classList.add(s===c[1]?'good':'wrong'); if(s===c[1]) ok++; });
-        w.querySelector('.a01-r').innerHTML=(ok===8?':ik-kubok: 8 / 8 — siz sotuvchidan ko‘ra yaxshiroq bilasiz! +50 XP':':ik-ogoh: '+ok+' / 8 to‘g‘ri. Izohlarni o‘qing va qaytadan urinib ko‘ring.');
+        w.querySelector('.a01-r').innerHTML=(ok===8?':ik-kubok: 8 / 8 — вы разбираетесь лучше продавца! +50 XP':':ik-ogoh: '+ok+' / 8 верно. Прочитайте пояснения и попробуйте снова.');
       });
       w.querySelector('.a01-br').addEventListener('click',function(){ sel=[]; w.classList.remove('shown'); ol.querySelectorAll('li').forEach(function(li){ li.className=''; }); w.querySelector('.a01-r').textContent=''; });
     })();
@@ -1049,11 +1049,11 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
     <li>PPI = √(W² + H²) ÷ диагональ.</li>
   </ol></div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"В Task Manager «Cores: 6, Logical processors: 12». Что это значит?","o":["6 ядер, каждое выполняет 2 потока","12 yadro","6 ta protsessor","12 GHz chastota"],"a":0,"e":"Каждое ядро выполняет два потока (SMT / Hyper-Threading) — всего 12 логических процессоров."},
-   {"q":"Какая команда создаёт HTML-отчёт о батарее ноутбука?","o":["powercfg /batteryreport","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"Hisobot joriy papkada battery-report.html nomi bilan saqlanadi."},
-   {"q":"Два внешних аккумулятора: 10 000 mAh (3,7 V) и 37 Wh. Какой хранит больше энергии?","o":["Оба равны — 37 Wh","10 000 mAh li","37 Wh li","Solishtirib bo‘lmaydi"],"a":0,"e":"10 000 × 3,7 ÷ 1000 = 37 Wh."},
+  [{"q":"В Task Manager «Cores: 6, Logical processors: 12». Что это значит?","o":["6 ядер, каждое выполняет 2 потока","12 ядер","6 процессоров","Частота 12 ГГц"],"a":0,"e":"Каждое ядро выполняет два потока (SMT / Hyper-Threading) — всего 12 логических процессоров."},
+   {"q":"Какая команда создаёт HTML-отчёт о батарее ноутбука?","o":["powercfg /batteryreport","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"Отчёт сохраняется в текущей папке под именем battery-report.html."},
+   {"q":"Два внешних аккумулятора: 10 000 mAh (3,7 V) и 37 Wh. Какой хранит больше энергии?","o":["Оба равны — 37 Wh","10 000 mAh li","37 Wh li","Сравнить нельзя"],"a":0,"e":"10 000 × 3,7 ÷ 1000 = 37 Wh."},
    {"q":"Экран 14″, 2880×1800. Каков примерно PPI?","o":["≈ 243","≈ 206","≈ 128","≈ 320"],"a":0,"e":"√(2880² + 1800²) ≈ 3396,2; 3396,2 ÷ 14 ≈ 242,6."},
-   {"q":"В паспорте монитора «165Hz (DP), 144Hz (HDMI)». У компьютера есть только выход HDMI. Какую частоту можно ожидать?","o":["144 Hz gacha","165 Hz","Не больше 60 Hz","240 Hz"],"a":0,"e":"HDMI orqali monitor 144 Hz gacha qo‘llaydi; 165 Hz faqat DisplayPort orqali."}]
+   {"q":"В паспорте монитора «165Hz (DP), 144Hz (HDMI)». У компьютера есть только выход HDMI. Какую частоту можно ожидать?","o":["До 144 Гц","165 Hz","Не больше 60 Hz","240 Hz"],"a":0,"e":"По HDMI монитор поддерживает до 144 Гц; 165 Гц — только по DisplayPort."}]
   </script></div>
 </section>
 
@@ -1077,7 +1077,7 @@ print(f"Diagonal: {d * 2.54:.1f} sm")
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Офисные ноутбуки: модель среднего класса 5 лет назад и сегодня — сравните по процессору (ядра/потоки, частота), типу ОЗУ, типу диска и батарее (Wh).",
    "Смартфоны: три модели бюджетного, среднего и флагманского классов — экран (разрешение, Hz, PPI), RAM/ROM, батарея (mAh и Wh), мощность зарядки.",
-   "Monitorlar: 24″ FHD 75 Hz, 27″ QHD 165 Hz va 32″ 4K 60 Hz — PPI, yangilanish, javob vaqti, portlar; kim uchun qaysi biri?",
+   "Мониторы: 24″ FHD 75 Гц, 27″ QHD 165 Гц и 32″ 4K 60 Гц — PPI, частота обновления, время отклика, порты; кому какой?",
    "Накопители: HDD, SATA SSD и NVMe SSD — объём, скорость чтения/записи, ресурс (TBW), объём, видимый в Windows.",
    "Поколения оперативной памяти: DDR3, DDR4, DDR5 — скорость (MT/s), напряжение, ёмкость модуля, совместимые платформы.",
    "Планшеты: планшет среднего класса из двух разных экосистем — экран, память, батарея, возможности стилуса и клавиатуры.",
@@ -1429,7 +1429,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

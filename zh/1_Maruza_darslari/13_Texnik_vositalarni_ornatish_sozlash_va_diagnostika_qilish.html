@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/13_Texnik_vositalarni_ornatish_sozlash_va_diagnostika_qilish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/1_Maruza_darslari/13_Texnik_vositalarni_ornatish_sozlash_va_diagnostika_qilish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/1_Maruza_darslari/13_Texnik_vositalarni_ornatish_sozlash_va_diagnostika_qilish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/1_Maruza_darslari/13_Texnik_vositalarni_ornatish_sozlash_va_diagnostika_qilish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/1_Maruza_darslari/13_Texnik_vositalarni_ornatish_sozlash_va_diagnostika_qilish.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "ztv", "title": "安装、配置和诊断技术设备", "lead": "新打印机开箱、接好线——电脑却把它显示为“未知设备”。教研室来了台新投影仪——有画面没声音。技术人员真正的工作正是从这里开始的。本课你将在模拟器中练习从安装设备到交付使用的各个阶段、驱动程序的处理，以及不靠“猜”而用系统方法查找故障。", "duration": "2 个学时（80 分钟）", "goals": ["按正确顺序完成安装技术设备并使其投入使用的各个阶段", "说明驱动程序的作用、来源以及Windows中处理驱动程序的工具", "读懂设备管理器中的状态图标和错误代码，并选择合适的措施", "配置设备参数（分辨率、默认设备、电源模式）", "运用系统化的故障查找方法（症状 → 假设 → 测试 → 排除 → 记录）", "按用途选择硬件和软件诊断工具"], "plan": ["学习安装技术设备并使其做好使用准备的阶段", "探讨设备驱动程序的安装、设置及技术参数配置方法", "介绍识别和诊断设备主要故障的工具"], "file": "13_Texnik_vositalarni_ornatish_sozlash_va_diagnostika_qilish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "ztv", "title": "安装、配置和诊断技术设备", "lead": "新打印机开箱、接好线——电脑却把它显示为“未知设备”。教研室来了台新投影仪——有画面没声音。技术人员真正的工作正是从这里开始的。本课你将在模拟器中练习从安装设备到交付使用的各个阶段、驱动程序的处理，以及不靠“猜”而用系统方法查找故障。", "duration": "2课时（80分钟）", "goals": ["按正确顺序完成安装技术设备并使其投入使用的各个阶段", "说明驱动程序的作用、来源以及Windows中处理驱动程序的工具", "读懂设备管理器中的状态图标和错误代码，并选择合适的措施", "配置设备参数（分辨率、默认设备、电源模式）", "运用系统化的故障查找方法（症状 → 假设 → 测试 → 排除 → 记录）", "按用途选择硬件和软件诊断工具"], "plan": ["学习安装技术设备并使其做好使用准备的阶段", "探讨设备驱动程序的安装、设置及技术参数配置方法", "介绍识别和诊断设备主要故障的工具"], "file": "13_Texnik_vositalarni_ornatish_sozlash_va_diagnostika_qilish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -654,16 +654,16 @@ code{color:var(--accent)}
   <p class="lead-p">先试着自己回忆术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Drayver (driver)","d":"教操作系统如何与某个具体设备“对话”的专用程序。没有驱动程序，操作系统能识别设备，但无法完全控制它。"},
+   {"t":"驱动程序（driver）","d":"教操作系统如何与某个具体设备“对话”的专用程序。没有驱动程序，操作系统能识别设备，但无法完全控制它。"},
    {"t":"即插即用（Plug and Play，PnP）","d":"连接设备时，操作系统自动识别设备并找到、安装合适驱动程序的技术。"},
-   {"t":"设备管理器（Device Manager）","d":"Windows’dagi barcha qurilmalar, ularning holati va drayverlari ko‘rsatiladigan vosita. Ishga tushirish: devmgmt.msc yoki Win+X menyusi."},
+   {"t":"设备管理器（Device Manager）","d":"显示Windows中所有设备及其状态和驱动程序的工具。启动方式：devmgmt.msc或Win+X菜单。"},
    {"t":"数字签名驱动程序","d":"经制造商和Microsoft验证并以数字签名确认的驱动程序。未签名的驱动程序可能存在风险。"},
    {"t":"回退驱动程序（Roll Back Driver）","d":"更新后出现问题时，将驱动程序恢复到上一版本的功能。"},
    {"t":"Konfiguratsiya","d":"根据工作条件调整设备参数：分辨率、频率、默认设备、端口、电源模式等。"},
    {"t":"Diagnostika","d":"检查设备技术状态并查明故障原因的过程。"},
    {"t":"POST","d":"Power-On Self-Test——计算机开机时BIOS/UEFI执行的初始自检。出现错误时，会通过蜂鸣声（beep）或指示灯提示。"},
    {"t":"S.M.A.R.T.","d":"硬盘和SSD的自我监控系统：错误、重新分配的扇区、通电时长及其他指标。"},
-   {"t":"事件查看器（Event Viewer）","d":"Windows tizim, ilova va xavfsizlik hodisalarini (xatolar, ogohlantirishlar) vaqt bo‘yicha yozib boruvchi jurnal. Ishga tushirish: eventvwr.msc."}
+   {"t":"事件查看器（Event Viewer）","d":"按时间记录Windows系统、应用程序和安全事件（错误、警告）的日志。启动方式：eventvwr.msc。"}
   ]
   </script></div>
 </section>
@@ -710,7 +710,7 @@ code{color:var(--accent)}
 
   <div class="w-tf" data-title="快速检测：主题 13.1"><script type="application/json">
   [{"s":"建议在保修期结束前保留设备的包装。","a":true,"e":"原厂包装在按保修退货或运输时能保护设备。"},
-   {"s":"启动打印机之前不必取下运输固定件。","a":false,"e":"Fiksatorlar mexanizmni bloklaydi; ularni qoldirib yoqish qurilmani shikastlashi mumkin."},
+   {"s":"启动打印机之前不必取下运输固定件。","a":false,"e":"固定件会锁住机构；不取下就开机可能损坏设备。"},
    {"s":"记录阶段使后续诊断和维护更容易。","a":true,"e":"可以知道在什么时候安装了什么配置和驱动程序。"},
    {"s":"静电只在冬天、且只在有明显“啪”声时才危险。","a":false,"e":"即使是你感觉不到的微弱放电，也可能损坏敏感的芯片。"}]
   </script></div>
@@ -821,15 +821,15 @@ usbhub       USB Hub Driver         Kernel
   <script>
   (function(){
     var w=document.getElementById('m13-dm'); if(!w) return;
-    var A=[['upd','Drayverni yangilash'],['rb','回退（Roll Back）'],['en','Qurilmani yoqish'],['rs','卸载并重新扫描硬件'],['no','什么都不做']];
+    var A=[['upd','更新驱动程序'],['rb','回退（Roll Back）'],['en','打开设备'],['rs','卸载并重新扫描硬件'],['no','什么都不做']];
     var D0=[
-      {c:'Displey adapterlari',n:'视频适配器（集成）',s:'ok',st:'This device is working properly.\nQurilma to‘g‘ri ishlayapti.',note:'用户投诉：“昨天驱动程序更新后，屏幕闪烁，分辨率降到了1024×768。”',a:'rb',why:'问题从更新后开始——最快最安全的办法是回到之前正常的驱动程序。'},
-      {c:'Tarmoq adapterlari',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\nQurilma o‘chirilgan.',note:'投诉：“Wi-Fi列表完全出不来。”',a:'en',why:'Code 22——设备只是被禁用了。启用即可。'},
-      {c:'Boshqa qurilmalar',n:'Noma’lum qurilma',s:'warn',st:'The drivers for this device are not installed. (Code 28)\nQurilma uchun drayverlar o‘rnatilmagan.',note:'Uskuna ID: USB\\VID_xxxx&PID_yyyy — yangi ulangan hujjat skaneri.',a:'upd',why:'Code 28——没有驱动程序。需通过硬件ID确定制造商，并安装官方驱动程序。'},
-      {c:'Kameralar',n:'USB veb-kamera',s:'warn',st:'Windows has stopped this device because it has reported problems. (Code 43)\nQurilma muammo haqida xabar bergani uchun Windows uni to‘xtatdi.',note:'投诉：“摄像头通过USB集线器连接，有时能用。”',a:'rs',why:'Code 43 ko‘pincha ulanish yoki quvvat muammosi. Qurilmani o‘chirib, to‘g‘ridan-to‘g‘ri kompyuter portiga ulang va qayta skanerlang; takrorlansa — kabel yoki kamerani tekshiring.'},
-      {c:'打印队列',n:'激光打印机（USB）',s:'warn',st:'This device cannot start. (Code 10)\nQurilmani ishga tushirib bo‘lmaydi.',note:'打印机使用Windows安装的通用驱动程序连接。',a:'upd',why:'遇到Code 10，第一步是安装或更新制造商提供的匹配驱动程序。'},
-      {c:'Klaviaturalar',n:'HID klaviatura',s:'ok',st:'This device is working properly.\nQurilma to‘g‘ri ishlayapti.',note:'Shikoyat yo‘q.',a:'no',why:'不要动正常工作的设备——“改进”有时会带来问题。'},
-      {c:'Disk qurilmalari',n:'NVMe SSD 512 GB',s:'ok',st:'This device is working properly.\nQurilma to‘g‘ri ishlayapti.',note:'Shikoyat yo‘q. S.M.A.R.T. holati: yaxshi.',a:'no',why:'没有问题——无需做任何事。'}
+      {c:'Displey adapterlari',n:'视频适配器（集成）',s:'ok',st:'This device is working properly.\n设备运转正常。',note:'用户投诉：“昨天驱动程序更新后，屏幕闪烁，分辨率降到了1024×768。”',a:'rb',why:'问题从更新后开始——最快最安全的办法是回到之前正常的驱动程序。'},
+      {c:'Tarmoq adapterlari',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\n设备已被禁用。',note:'投诉：“Wi-Fi列表完全出不来。”',a:'en',why:'Code 22——设备只是被禁用了。启用即可。'},
+      {c:'其他设备',n:'未知设备',s:'warn',st:'The drivers for this device are not installed. (Code 28)\n未安装该设备的驱动程序。',note:'硬件ID：USB\\VID_xxxx&PID_yyyy——新连接的文档扫描仪。',a:'upd',why:'Code 28——没有驱动程序。需通过硬件ID确定制造商，并安装官方驱动程序。'},
+      {c:'Kameralar',n:'USB 网络摄像头',s:'warn',st:'Windows has stopped this device because it has reported problems. (Code 43)\n由于设备报告了问题，Windows已将其停止。',note:'投诉：“摄像头通过USB集线器连接，有时能用。”',a:'rs',why:'Code 43通常是连接或供电问题。关闭设备，直接插到电脑端口上并重新扫描；如果再次出现，请检查线缆或摄像头。'},
+      {c:'打印队列',n:'激光打印机（USB）',s:'warn',st:'This device cannot start. (Code 10)\n该设备无法启动。',note:'打印机使用Windows安装的通用驱动程序连接。',a:'upd',why:'遇到Code 10，第一步是安装或更新制造商提供的匹配驱动程序。'},
+      {c:'Klaviaturalar',n:'HID 键盘',s:'ok',st:'This device is working properly.\n设备运转正常。',note:'没有故障反映。',a:'no',why:'不要动正常工作的设备——“改进”有时会带来问题。'},
+      {c:'磁盘驱动器',n:'NVMe SSD 512 GB',s:'ok',st:'This device is working properly.\n设备运转正常。',note:'没有故障反映。S.M.A.R.T.状态：良好。',a:'no',why:'没有问题——无需做任何事。'}
     ];
     var D, sel=-1, ok=0, err=0;
     function reset(){ D=D0.map(function(d){ var x={}; for(var k in d) x[k]=d[k]; x.done=false; return x; }); sel=-1; ok=0; err=0; draw(); w.querySelector('.m13-prop').innerHTML='<p style="color:var(--muted)">从左侧列表中选择设备。</p>'; fb('有问题的设备用黄色“!”或箭头标记。有些问题没有图标——请读用户的投诉！'); }
@@ -840,12 +840,12 @@ usbhub       USB Hub Driver         Kernel
       t.innerHTML=h;
       [].forEach.call(t.querySelectorAll('.m13-dev'),function(b){ b.addEventListener('click',function(){ sel=+b.dataset.i; draw(); prop(); }); });
       var tot=D.length, dn=D.filter(function(d){return d.done;}).length;
-      w.querySelector('.m13-sc').textContent='hal qilindi: '+dn+'/'+tot+' · xato: '+err;
+      w.querySelector('.m13-sc').textContent='已解决： '+dn+'/'+tot+' · 错误： '+err;
     }
     function prop(){
       var d=D[sel], p=w.querySelector('.m13-prop');
-      var h='<b>'+d.n+'</b> — Xususiyatlar<div class="m13-st">Qurilma holati:\n'+d.st+'</div><p style="margin:.3rem 0">'+d.note+'</p>';
-      if(d.done) h+='<p style="color:var(--ok)">:ik-ok: Bu qurilma bilan ish yakunlangan.</p>';
+      var h='<b>'+d.n+'</b> — 属性<div class="m13-st">设备状态：\n'+d.st+'</div><p style="margin:.3rem 0">'+d.note+'</p>';
+      if(d.done) h+='<p style="color:var(--ok)">:ik-ok: 这台设备的处理已完成。</p>';
       else { h+='<div class="m13-acts">'; A.forEach(function(a){ h+='<button type="button" class="btn sm" data-a="'+a[0]+'">'+a[1]+'</button>'; }); h+='</div>'; }
       p.innerHTML=h;
       [].forEach.call(p.querySelectorAll('[data-a]'),function(b){ b.addEventListener('click',function(){ act(b.dataset.a); }); });
@@ -854,15 +854,15 @@ usbhub       USB Hub Driver         Kernel
     function act(a){
       var d=D[sel];
       if(a===d.a){
-        d.done=true; if(d.s!=='ok'||d.a==='rb'){ d.s='ok'; d.st='This device is working properly.\nQurilma to‘g‘ri ishlayapti.'; }
-        fb(':ik-ok: <b>To‘g‘ri!</b> '+d.why);
+        d.done=true; if(d.s!=='ok'||d.a==='rb'){ d.s='ok'; d.st='This device is working properly.\n设备运转正常。'; }
+        fb(':ik-ok: <b>正确！</b> '+d.why);
       } else {
         err++;
         var m={upd:'更新驱动程序在这里没有帮助，或没有必要。',rb:'回退只对更新后出现的问题才有意义。',en:'设备并未被禁用——启用不会改变任何事。',rs:'在这种情况下，卸载设备解决不了根本原因。',no:'有问题——不能忽略。'};
-        fb(':ik-xato: <b>Bu harakat mos emas.</b> '+m[a]+' 请重新阅读状态代码和投诉。');
+        fb(':ik-xato: <b>这个操作不合适。</b> '+m[a]+' 请重新阅读状态代码和投诉。');
       }
       draw(); prop();
-      if(D.every(function(x){return x.done;})) fb(':ik-kubok: <b>Barcha qurilmalar tartibda!</b> Xatolar soni: '+err+'. '+(err===0?'完美的诊断！<span class="xp">+30 XP</span>':'请再试一次，争取不出错。'));
+      if(D.every(function(x){return x.done;})) fb(':ik-kubok: <b>所有设备都正常了！</b>错误次数： '+err+'. '+(err===0?'完美的诊断！<span class="xp">+30 XP</span>':'请再试一次，争取不出错。'));
     }
     w.querySelector('.m13-reset').addEventListener('click',reset);
     reset();
@@ -882,8 +882,8 @@ usbhub       USB Hub Driver         Kernel
   </tbody></table></div>
 
   <div class="w-quiz" data-title="驱动程序与配置"><script type="application/json">
-  [{"q":"显卡驱动程序更新后游戏无法运行。首先做什么？","o":["回退驱动程序（Roll Back）","重新安装 Windows","Videokartani almashtirish","从不明网站下载另一个驱动程序"],"a":0,"e":"问题与更新有关——最简单安全的一步是回到之前的版本。"},
-   {"q":"设备管理器中的“Code 28”表示什么？","o":["Drayver o‘rnatilmagan","设备已关闭","设备运行正常","Disk to‘lgan"],"a":0,"e":"Code 28——驱动程序未安装。"},
+  [{"q":"显卡驱动程序更新后游戏无法运行。首先做什么？","o":["回退驱动程序（Roll Back）","重新安装 Windows","更换显卡","从不明网站下载另一个驱动程序"],"a":0,"e":"问题与更新有关——最简单安全的一步是回到之前的版本。"},
+   {"q":"设备管理器中的“Code 28”表示什么？","o":["未安装驱动程序","设备已关闭","设备运行正常","磁盘已满"],"a":0,"e":"Code 28——驱动程序未安装。"},
    {"q":"如何确定“未知设备”的制造商？","o":["通过硬件ID（VID/PID或VEN/DEV）","看设备的颜色","重启电脑","调整屏幕亮度"],"a":0,"e":"硬件ID中的VID/VEN是制造商代码。"}]
   </script></div>
 </section>
@@ -958,15 +958,15 @@ usbhub       USB Hub Driver         Kernel
       L_vd_pw:{l:'检查显示器的电源线和按钮。有时显示器停留在睡眠模式——按任意键。'},
       L_vd_in:{l:'输入源不对。在显示器菜单中选择实际连接的端口，或开启自动搜索。'},
       L_vd_port:{l:'装有独立显卡的电脑，画面通常只从独立显卡的接口输出。把线缆接到显卡上。'},
-      L_vd_cab:{l:'Aybdor — eski kabel yoki monitor. Uni almashtiring; kabelni hujjatda «nosoz» deb belgilang.'},
-      L_vd_gpu:{l:'Ehtimoliy sabab — videokarta yoki drayver. Boshqa chiqishni sinab ko‘ring, xavfsiz rejimda drayverni qayta o‘rnating; davom etsa — videokartani ustaxonada tekshirtiring.'},
+      L_vd_cab:{l:'问题出在旧线缆或显示器上。更换它；并在记录中把线缆标为“故障”。'},
+      L_vd_gpu:{l:'可能原因是显卡或驱动。换一个输出接口试试，在安全模式下重装驱动；如果仍未解决，请把显卡送修检查。'},
       pr:{t:'打印机不打印',r:'pr1'},
       pr1:{q:'打印机显示屏或指示灯显示错误了吗（缺纸、碳粉、卡纸）？',y:'L_pr_err',n:'pr2'},
       pr2:{q:'电脑的打印队列里是否有文档“卡住”？',y:'L_pr_q',n:'pr3'},
       pr3:{q:'打印机能自己打印出测试页吗？',y:'pr4',n:'L_pr_hw'},
       pr4:{q:'电脑上默认的正是这台打印机，并且处于“联机”状态吗？',y:'L_pr_drv',n:'L_pr_def'},
       L_pr_err:{l:'打印机自己说明了原因：装纸、按说明取出卡住的纸、更换墨盒或碳粉。'},
-      L_pr_q:{l:'Navbatni tozalang: barcha hujjatlarni bekor qiling; kerak bo‘lsa «Chop etish navbati» (Print Spooler) xizmatini qayta ishga tushiring.'},
+      L_pr_q:{l:'清空队列：取消所有文档；必要时重新启动“打印后台处理程序”（Print Spooler）服务。'},
       L_pr_hw:{l:'问题出在打印机本身（机构、墨盒、电路板）。请联系维修中心。'},
       L_pr_def:{l:'文档被发送到了另一台打印机（例如虚拟PDF打印机），或者打印机“脱机”。把需要的打印机设为默认，并检查连接（USB/网络）。'},
       L_pr_drv:{l:'打印机和连接都正常——很可能是驱动程序。重新安装制造商的官方驱动程序，并从电脑打印测试页。'},
@@ -975,8 +975,8 @@ usbhub       USB Hub Driver         Kernel
       us2:{q:'设备在另一台电脑上能工作吗？',y:'us3',n:'L_us_dev'},
       us3:{q:'它在设备管理器中显示为黄色“!”或“未知设备”吗？',y:'L_us_drv',n:'L_us_pwr'},
       L_us_port:{l:'原来的端口或USB集线器有故障或供电不足。把集线器换成带电源适配器的型号，或在文档中标记该端口。'},
-      L_us_dev:{l:'Qurilmaning o‘zi yoki kabeli nosoz. Kabelni almashtirib ko‘ring; davom etsa — qurilma ta’mirga.'},
-      L_us_drv:{l:'Drayver muammosi. Holat kodini o‘qing: Code 28 — drayver o‘rnating; Code 43 — qurilmani o‘chirib qayta skanerlang.'},
+      L_us_dev:{l:'设备本身或其线缆有故障。试着更换线缆；如果仍未解决，就把设备送修。'},
+      L_us_drv:{l:'驱动问题。请看状态代码：Code 28——安装驱动；Code 43——关闭设备后重新扫描。'},
       L_us_pwr:{l:'系统根本看不到设备：检查USB控制器驱动程序、BIOS/UEFI中的USB设置或节能模式。'}
     };
     var syms=['pw','vd','pr','us'], log=[];
@@ -984,11 +984,11 @@ usbhub       USB Hub Driver         Kernel
     syms.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=T[k].t; b.dataset.k=k; b.addEventListener('click',function(){ [].forEach.call(sb.children,function(x){x.classList.remove('on');}); b.classList.add('on'); log=['Alomat: '+T[k].t]; show(T[k].r); }); sb.appendChild(b); });
     function show(id){
       var n=T[id], box=w.querySelector('.m13-node');
-      if(n.l){ box.className='m13-node leaf'; box.innerHTML='<div class="m13-q">:ik-yechim: Xulosa</div><p style="margin:0">'+n.l+'</p><div class="row" style="margin-top:10px"><button type="button" class="btn sm m13-again">:ik-takror: Boshqa alomat</button></div>'; log.push('Xulosa: '+n.l);
+      if(n.l){ box.className='m13-node leaf'; box.innerHTML='<div class="m13-q">:ik-yechim: 结论</div><p style="margin:0">'+n.l+'</p><div class="row" style="margin-top:10px"><button type="button" class="btn sm m13-again">:ik-takror: 换一个故障现象</button></div>'; log.push('Xulosa: '+n.l);
         box.querySelector('.m13-again').addEventListener('click',function(){ box.className='m13-node'; box.innerHTML='<p style="margin:0;color:var(--muted)">请从上方选择症状。</p>'; log=[]; w.querySelector('.m13-log').textContent=''; [].forEach.call(sb.children,function(x){x.classList.remove('on');}); }); }
-      else { box.className='m13-node'; box.innerHTML='<div class="m13-q">:ik-savol: '+n.q+'</div><div class="row"><button type="button" class="btn sm primary" data-g="y">Ha</button><button type="button" class="btn sm" data-g="n">Yo‘q</button></div>';
-        [].forEach.call(box.querySelectorAll('[data-g]'),function(b){ b.addEventListener('click',function(){ var g=b.dataset.g; log.push((log.length)+'. '+n.q+' → '+(g==='y'?'Ha':'Yo‘q')); show(g==='y'?n.y:n.n); }); }); }
-      w.querySelector('.m13-log').textContent=log.length?'Diagnostika jurnali:\n'+log.join('\n'):'';
+      else { box.className='m13-node'; box.innerHTML='<div class="m13-q">:ik-savol: '+n.q+'</div><div class="row"><button type="button" class="btn sm primary" data-g="y">是</button><button type="button" class="btn sm" data-g="n">否</button></div>';
+        [].forEach.call(box.querySelectorAll('[data-g]'),function(b){ b.addEventListener('click',function(){ var g=b.dataset.g; log.push((log.length)+'. '+n.q+' → '+(g==='y'?'Ha':'否')); show(g==='y'?n.y:n.n); }); }); }
+      w.querySelector('.m13-log').textContent=log.length?'诊断日志：\n'+log.join('\n'):'';
     }
   })();
   </script>
@@ -1044,7 +1044,7 @@ usbhub       USB Hub Driver         Kernel
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"即使没有驱动程序，操作系统也能识别设备，但无法使用它的全部功能。","a":true,"e":"例如“未知设备”，或受通用驱动程序限制的功能。"},
-   {"s":"Code 22表示没有找到该设备的驱动程序。","a":false,"e":"Code 22 — qurilma o‘chirilgan; drayver yo‘qligi — Code 28."},
+   {"s":"Code 22表示没有找到该设备的驱动程序。","a":false,"e":"Code 22表示设备被禁用；缺少驱动是Code 28。"},
    {"s":"硬件ID中的VID或VEN表示制造商代码。","a":true,"e":"PID/DEV则是设备型号代码。"},
    {"s":"风扇和散热器上的灰尘可能导致电脑自己关机。","a":true,"e":"过热保护会关闭系统。"},
    {"s":"诊断时同时尽可能多地更改东西，结果会更快。","a":false,"e":"为了知道哪个更改起了作用，请一次只改一个。"}]
@@ -1056,14 +1056,14 @@ usbhub       USB Hub Driver         Kernel
   <div class="w-quiz" data-title="讲座 13 结业测试"><script type="application/json">
   [{"q":"使技术设备投入使用的正确准备顺序是哪个？","o":["验收 → 场地 → 连接 → 驱动 → 配置 → 测试 → 文档","驱动 → 验收 → 测试 → 连接","配置 → 验收 → 文档 → 连接","测试 → 驱动 → 场地 → 验收"],"a":0,"e":"每个阶段都建立在前一个阶段之上。"},
    {"q":"驱动程序的主要作用是什么？","o":["把操作系统的命令转换为具体设备能理解的命令","保护设备免受电流伤害","清除电脑中的病毒","提高网速"],"a":0,"e":"驱动程序是操作系统与设备之间的翻译。"},
-   {"q":"驱动程序最可靠的来源是哪个？","o":["Windows Update 或厂商官方网站","Forumdagi arxiv","不明的“驱动包”程序","朋友发来的文件"],"a":0,"e":"官方的、有签名的来源。"},
+   {"q":"驱动程序最可靠的来源是哪个？","o":["Windows Update 或厂商官方网站","论坛上的压缩包","不明的“驱动包”程序","朋友发来的文件"],"a":0,"e":"官方的、有签名的来源。"},
    {"q":"启动设备管理器的命令是什么？","o":["devmgmt.msc","eventvwr.msc","dxdiag","chkdsk"],"a":0,"e":"Device Manager — devmgmt.msc."},
-   {"q":"“Code 43”提示表示什么情况？","o":["因设备报告了问题，Windows将其停止","设备已关闭","Drayver o‘rnatilmagan","设备运行正常"],"a":0,"e":"多半是连接、供电或硬件问题。"},
-   {"q":"驱动程序更新后屏幕开始闪烁。第一步措施是什么？","o":["回退驱动程序","Monitorni almashtirish","BIOS’ni yangilash","Diskni formatlash"],"a":0,"e":"问题与更新有关。"},
-   {"q":"诊断方法的第一阶段是什么？","o":["收集信息（症状、时间、之前的更改）","Qurilmani ochish","Qismlarni almashtirish","重新安装操作系统"],"a":0,"e":"先要有准确的症状和背景。"},
-   {"q":"Windows中检查内存（RAM）的内置工具是什么？","o":["mdsched.exe (Windows xotira diagnostikasi)","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic。"},
-   {"q":"电脑能开机，但显示器没有画面。最先检查什么？","o":["显示器是否开启以及是否选对了输入源","Videokartani almashtirish","Protsessorni tekshirish","重新安装操作系统"],"a":0,"e":"Oddiydan murakkabga."},
-   {"q":"把可疑线缆换成确定正常的线缆来检验的方法叫什么？","o":["“已知正常部件”替换法","Orqaga qaytarish","Plug and Play","Hujjatlashtirish"],"a":0,"e":"如果问题随部件转移——就是这个部件的问题。"}]
+   {"q":"“Code 43”提示表示什么情况？","o":["因设备报告了问题，Windows将其停止","设备已关闭","未安装驱动程序","设备运行正常"],"a":0,"e":"多半是连接、供电或硬件问题。"},
+   {"q":"驱动程序更新后屏幕开始闪烁。第一步措施是什么？","o":["回退驱动程序","更换显示器","更新BIOS","格式化磁盘"],"a":0,"e":"问题与更新有关。"},
+   {"q":"诊断方法的第一阶段是什么？","o":["收集信息（症状、时间、之前的更改）","拆开设备","更换部件","重新安装操作系统"],"a":0,"e":"先要有准确的症状和背景。"},
+   {"q":"Windows中检查内存（RAM）的内置工具是什么？","o":["mdsched.exe（Windows 内存诊断）","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic。"},
+   {"q":"电脑能开机，但显示器没有画面。最先检查什么？","o":["显示器是否开启以及是否选对了输入源","更换显卡","检查处理器","重新安装操作系统"],"a":0,"e":"从简单到复杂。"},
+   {"q":"把可疑线缆换成确定正常的线缆来检验的方法叫什么？","o":["“已知正常部件”替换法","回退","Plug and Play","Hujjatlashtirish"],"a":0,"e":"如果问题随部件转移——就是这个部件的问题。"}]
   </script></div>
 </section>
 
@@ -1093,7 +1093,7 @@ usbhub       USB Hub Driver         Kernel
     <li>在你自己的电脑上打开 <code>devmgmt.msc</code>、<code>msinfo32</code> 和 <code>perfmon /rel</code> 并分析状态；附屏幕截图写一份1页的报告。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["激光打印机（通过USB和网络）","喷墨多功能一体机（扫描仪 + 打印机）","Multimedia proyektor","Interaktiv panel","USB veb-kamera","笔记本电脑（Wi-Fi和电池问题）","台式电脑（无法开机和过热）","带平板扫描仪的文档数字化工作站","外接显示器（HDMI/DisplayPort）","Bluetooth garnitura","视频会议室系统（摄像头 + 扬声电话）","通过网络连接的IP摄像头"]
+  ["激光打印机（通过USB和网络）","喷墨多功能一体机（扫描仪 + 打印机）","多媒体投影仪","交互式平板","USB 网络摄像头","笔记本电脑（Wi-Fi和电池问题）","台式电脑（无法开机和过热）","带平板扫描仪的文档数字化工作站","外接显示器（HDMI/DisplayPort）","蓝牙耳麦","视频会议室系统（摄像头 + 扬声电话）","通过网络连接的IP摄像头"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1291,7 +1291,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1305,7 +1305,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1437,7 +1437,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

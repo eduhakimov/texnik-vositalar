@@ -657,12 +657,12 @@ code{color:var(--accent)}
    {"t":"Input device","d":"A device that converts information from the outside world (a press, motion, sound, light) into a digital signal a computer can process."},
    {"t":"Output device","d":"A device that converts digital data into a form a human can perceive (an image, text, sound, vibration, an object)."},
    {"t":"Rezistiv sensor","d":"A touch panel in which, when pressed, two conductive layers touch each other and the coordinates of the point are determined from the change in resistance (voltage)."},
-   {"t":"Projected capacitive sensor (PCAP)","d":"Shaffof elektrodlar setkasi; barmoq yaqinlashganda elektrodlar orasidagi sig‘im o‘zgaradi. Smartfon va planshetlardagi asosiy texnologiya, multitachni qo‘llaydi."},
+   {"t":"Projected capacitive sensor (PCAP)","d":"A grid of transparent electrodes; when a finger comes near, the capacitance between the electrodes changes. The main technology in smartphones and tablets; supports multitouch."},
    {"t":"Multitach (multi-touch)","d":"The ability of a screen to detect several touch points separately at the same time (zooming with two fingers, rotating)."},
-   {"t":"Graphics tablet","d":"Maxsus qalam bilan chizish va yozish uchun kiritish qurilmasi; qalam o‘rni, bosim kuchi va qiyaligini aniqlaydi."},
+   {"t":"Graphics tablet","d":"An input device for drawing and writing with a special pen; it detects the pen's position, pressure and tilt."},
    {"t":"Pixel density (PPI)","d":"The number of pixels per inch of the screen. The higher it is, the smoother the image and the less visible the pixels."},
    {"t":"OLED","d":"An organic light-emitting diode display in which every subpixel emits light itself: there is no backlight, and black is true black."},
-   {"t":"RGB and CMYK","d":"RGB — yorug‘lik qo‘shiladigan (ekranlar) rang modeli; CMYK — bo‘yoq yorug‘likni yutadigan (printerlar) rang modeli."},
+   {"t":"RGB and CMYK","d":"RGB is the additive color model, where light is added (screens); CMYK is the model where ink absorbs light (printers)."},
    {"t":"Haptic feedback (haptics)","d":"Responding through the sense of touch by vibration or force: a phone's vibration, a gamepad, the «click» feel of a touch panel."}
   ]
   </script></div>
@@ -701,7 +701,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Device and its main indicator"><script type="application/json">
-  [["Projector","yorqinlik, lyumen"],["Graphics tablet","pen pressure levels"],["Printer","pages per minute and cost per page"],["Scanner","optical resolution, dpi"],["Touchscreen","number of simultaneous touch points"],["Shtrix-kod o‘quvchi","supported code types (1D/2D)"]]
+  [["Projector","brightness, lumens"],["Graphics tablet","pen pressure levels"],["Printer","pages per minute and cost per page"],["Scanner","optical resolution, dpi"],["Touchscreen","number of simultaneous touch points"],["Barcode reader","supported code types (1D/2D)"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 4.1"><script type="application/json">
@@ -786,11 +786,11 @@ code{color:var(--accent)}
       if(!T.length){ out.innerHTML='Click the area — a finger is placed.'; return; }
       if(mode==='mutual'){
         T.forEach(function(t){ dot(t.x,t.y,'real'); });
-        out.innerHTML=':ik-ok: Aniqlangan nuqtalar: <b>'+T.length+'</b> — '+T.map(function(t){return '('+t.x.toFixed(1)+'; '+t.y.toFixed(1)+')';}).join(', ')+'. Har bir kesishma alohida o‘lchangani uchun ikki barmoq ham aniq ajratiladi.';
+        out.innerHTML=':ik-ok: Detected points: <b>'+T.length+'</b> — '+T.map(function(t){return '('+t.x.toFixed(1)+'; '+t.y.toFixed(1)+')';}).join(', ')+'. Because each intersection is measured separately, both fingers are clearly distinguished.';
       } else {
         var px=T.map(function(t){return t.x;}), py=T.map(function(t){return t.y;}), gh=0;
         px.forEach(function(x,i){ py.forEach(function(y,j){ if(i===j) dot(x,y,'real'); else { dot(x,y,'ghost'); gh++; } }); });
-        out.innerHTML=T.length===1?':ik-info: Bitta barmoq: qator va ustun cho‘qqilari kesishgan joy — nuqta aniq. Yon chiziqlardagi to‘q sariq ustunlar — har bir elektrod signali.':':ik-ogoh: Ikki barmoq: 2 ta qator va 2 ta ustun «yondi» — kontroller <b>4 ta nomzod</b> nuqtani ko‘radi, ulardan '+gh+' of them are <b>fake («ghosts»)</b>. There is no way to tell which ones are real. That is why mutual capacitance is used for multitouch.';
+        out.innerHTML=T.length===1?':ik-info: One finger: the point is where the row and column peaks cross — it is exact. The orange bars on the side lines are the signals of each electrode.':':ik-ogoh: Two fingers: 2 rows and 2 columns “lit up” — the controller sees <b>4 candidate</b> points, of which '+gh+' of them are <b>fake («ghosts»)</b>. There is no way to tell which ones are real. That is why mutual capacitance is used for multitouch.';
       }
     }
     pad.addEventListener('click',function(e){
@@ -804,8 +804,8 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="Predict, then check in the simulator"><script type="application/json">
-  [{"t":"Self capacitance, two fingers on a diagonal","task":"<p>In the «Self capacitance» mode, place one finger at the top left and the other at the bottom right corner.</p>","predict":{"q":"How many candidate points does the controller see?","o":["2","3","4","8"],"a":2},"result":"4: 2 real + 2 «ghosts».","why":"2 qator × 2 ustun = 4 kesishma. Faqat qator va ustun signallari bo‘lsa, qaysi juftlik haqiqiyligi noma’lum."},
-   {"t":"The same situation, mutual mode","task":"<p>Now switch to the «Mutual capacitance» mode.</p>","predict":{"q":"Natija?","o":["Another 4 points","Exactly 2 points","Bitta nuqta","Hech narsa"],"a":1},"result":"Exactly 2 points.","why":"Every intersection is measured separately — capacitance changes only under the fingers, so there are no «ghosts»."}]
+  [{"t":"Self capacitance, two fingers on a diagonal","task":"<p>In the «Self capacitance» mode, place one finger at the top left and the other at the bottom right corner.</p>","predict":{"q":"How many candidate points does the controller see?","o":["2","3","4","8"],"a":2},"result":"4: 2 real + 2 «ghosts».","why":"2 rows × 2 columns = 4 intersections. With only row and column signals, it is unknown which pair is real."},
+   {"t":"The same situation, mutual mode","task":"<p>Now switch to the «Mutual capacitance» mode.</p>","predict":{"q":"Natija?","o":["Another 4 points","Exactly 2 points","A single point","Nothing"],"a":1},"result":"Exactly 2 points.","why":"Every intersection is measured separately — capacitance changes only under the fingers, so there are no «ghosts»."}]
   </script></div>
 
   <h3>Graphics tablet</h3>
@@ -885,17 +885,17 @@ code{color:var(--accent)}
     var d=w.querySelector('.m04-d'), x=w.querySelector('.m04-w'), y=w.querySelector('.m04-h'), pre=w.querySelector('.m04-pre');
     function upd(){
       var D=+d.value, W=+x.value, H=+y.value, n=w.querySelector('.m04-n');
-      if(!(D>0&&W>0&&H>0)){ n.innerHTML=':ik-ogoh: Musbat qiymatlar kiriting.'; return; }
+      if(!(D>0&&W>0&&H>0)){ n.innerHTML=':ik-ogoh: Enter positive values.'; return; }
       var ppi=Math.sqrt(W*W+H*H)/D, mm=25.4/ppi, cm=3438/ppi*2.54;
       w.querySelector('.m04-o1').textContent=Math.round(ppi);
       w.querySelector('.m04-o2').textContent=mm.toFixed(3);
       w.querySelector('.m04-o3').textContent=Math.round(cm);
       w.querySelector('.m04-o4').textContent=(W*H/1e6).toFixed(2);
       var t;
-      if(cm<35) t=':ik-telefon: Juda zich ekran: qo‘lda tutiladigan masofada ham piksellar ko‘rinmaydi — smartfonlar uchun xos.';
-      else if(cm<80) t=':ik-noutbuk: Stol yoki tizza masofasi (50–80 sm) uchun mos: matn silliq.';
-      else if(cm<200) t=':ik-kompyuter: Yaqindan qaralsa piksellar sezilishi mumkin; bunday ekranga odatda uzoqroqdan qaraladi.';
-      else t=':ik-bino: Katta ekran — auditoriya yoki xona masofasidan qarashga mo‘ljallangan; yaqindan piksellar ko‘rinadi.';
+      if(cm<35) t=':ik-telefon: Very dense screen: pixels are invisible even at hand-held distance — typical of smartphones.';
+      else if(cm<80) t=':ik-noutbuk: Suitable for desk or lap distance (50–80 cm): text is smooth.';
+      else if(cm<200) t=':ik-kompyuter: Pixels may be noticeable up close; such a screen is usually viewed from farther away.';
+      else t=':ik-bino: Large screen — meant to be viewed from a lecture hall or room distance; pixels are visible up close.';
       n.innerHTML=t;
     }
     pre.addEventListener('change',function(){ if(!pre.value) return; var v=pre.value.split(','); d.value=v[0]; x.value=v[1]; y.value=v[2]; upd(); });
@@ -956,7 +956,7 @@ code{color:var(--accent)}
    {"s":"An OLED display has a backlight.","a":false,"e":"OLED subpixels emit light themselves, so black is true black."},
    {"s":"QLED is a technology belonging to the LCD family.","a":true,"e":"QLED is an LCD with a backlight + a layer of quantum dots."},
    {"s":"An EMR tablet pen always needs a battery.","a":false,"e":"An EMR pen takes its energy from the tablet's field — it works without a battery."},
-   {"s":"A printer prints white with a separate white ink.","a":false,"e":"Oddiy printerda oq — qog‘ozning o‘z rangi; bo‘yoq qo‘yilmaydi."}]
+   {"s":"A printer prints white with a separate white ink.","a":false,"e":"On an ordinary printer white is the paper's own color; no ink is applied."}]
   </script></div>
 </section>
 
@@ -987,13 +987,13 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Specialist's view</span><p>When choosing a new interface, look not at how «exciting» it is but at <b>the task, the user and the environment</b>: voice control works badly in a noisy workshop; a capacitive screen is no good for a worker in gloves; a biometric system that handles personal data must meet protection requirements (Lecture 14).</p></div>
 
   <div class="w-match" data-title="Situation and the most suitable technology"><script type="application/json">
-  [["A surgeon with busy hands flipping through images","Voice or touchless gesture"],["A user with limited hand movement controlling a computer","Eye tracking"],["Frequently changing price tags on a shop shelf","Electronic ink (e-ink)"],["Silently notifying that a message arrived on a smartphone","Haptika (tebranish)"],["Training of future pilots","VR trenajyor"],["An industrial panel used in winter with gloves","Resistive touchscreen"]]
+  [["A surgeon with busy hands flipping through images","Voice or touchless gesture"],["A user with limited hand movement controlling a computer","Eye tracking"],["Frequently changing price tags on a shop shelf","Electronic ink (e-ink)"],["Silently notifying that a message arrived on a smartphone","Haptics (vibration)"],["Training of future pilots","VR trenajyor"],["An industrial panel used in winter with gloves","Resistive touchscreen"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 4.3"><script type="application/json">
   [{"s":"An e-ink screen uses almost no power when the image does not change.","a":true,"e":"That is why e-books work for weeks without charging."},
    {"s":"Brain-computer interfaces have replaced the keyboard in all offices today.","a":false,"e":"They are mainly at the research and medical rehabilitation stage."},
-   {"s":"Background blur in a video call is often done with the help of artificial intelligence.","a":true,"e":"Model odam siluetini fondan ajratadi; zamonaviy qurilmalarda bu NPU da bajarilishi mumkin."}]
+   {"s":"Background blur in a video call is often done with the help of artificial intelligence.","a":true,"e":"The model separates a person's silhouette from the background; on modern devices this can run on the NPU."}]
   </script></div>
 </section>
 
@@ -1025,7 +1025,7 @@ code{color:var(--accent)}
     <div><span class="e">:ik-hujjat:</span><b>Print shop</b>If the designer does not convert the file to CMYK, the printed colours turn dull.</div>
   </div>
   <div class="w-order" data-title="The light path in an LCD" data-desc="Arrange the layers the light passes through from the LED backlight to your eye."><script type="application/json">
-  ["LED backlight","Orqa qutblagich","Liquid crystal layer","Rang filtrlari (R, G, B)","Old qutblagich","Foydalanuvchi ko‘zi"]
+  ["LED backlight","Rear polarizer","Liquid crystal layer","Color filters (R, G, B)","Old qutblagich","The user's eye"]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"The self-capacitance method gives «ghost» points with two fingers.","a":true,"e":"Because there are only row and column signals, 4 candidates appear."},
@@ -1039,15 +1039,15 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
-  [{"q":"What is the main function of an input device?","o":["Converting a physical quantity into a digital signal","Converting digital data into ink","Storing data for a long time","Supplying the computer with electricity"],"a":0,"e":"Analog-raqamli o‘zgartirish."},
-   {"q":"Which main technology provides multitouch in smartphones?","o":["Projected capacitive (mutual capacitance)","Rezistiv","Surface acoustic wave","Magnit lenta"],"a":0,"e":"Every intersection is measured separately — several fingers are told apart exactly."},
-   {"q":"Which touchscreen works easily with gloves on?","o":["Rezistiv","Oddiy sig‘imli","Faqat OLED","Hech biri"],"a":0,"e":"A resistive screen responds to pressure."},
+  [{"q":"What is the main function of an input device?","o":["Converting a physical quantity into a digital signal","Converting digital data into ink","Storing data for a long time","Supplying the computer with electricity"],"a":0,"e":"Analog-to-digital conversion."},
+   {"q":"Which main technology provides multitouch in smartphones?","o":["Projected capacitive (mutual capacitance)","Rezistiv","Surface acoustic wave","Magnetic tape"],"a":0,"e":"Every intersection is measured separately — several fingers are told apart exactly."},
+   {"q":"Which touchscreen works easily with gloves on?","o":["Rezistiv","Ordinary capacitive","OLED only","Hech biri"],"a":0,"e":"A resistive screen responds to pressure."},
    {"q":"Which statement about an EMR graphics tablet pen is correct?","o":["It takes energy from the tablet's field and can work without a battery","It works only via Bluetooth","Its position is detected only when it touches the screen","Bosimni sezmaydi"],"a":0,"e":"The resonant circuit in the pen responds to the tablet's field."},
    {"q":"On which display is black «true black» because the pixel is switched off?","o":["OLED","LCD (LED backlit)","QLED","Mini-LED"],"a":0,"e":"An OLED has no backlight — when a pixel is off, there is no light either."},
    {"q":"A 24″ monitor, 1920×1080. About what is the PPI?","o":["≈92","≈141","≈220","≈46"],"a":0,"e":"√(1920² + 1080²) ≈ 2203 ÷ 24 ≈ 92."},
-   {"q":"In which colour model does a monitor work?","o":["RGB — qo‘shiluvchi","CMYK — ayiriluvchi","Faqat oq-qora","HSL — the print-shop model"],"a":0,"e":"Ekran yorug‘lik chiqaradi: R + G + B = oq."},
-   {"q":"What is the essence of «Mini-LED» technology?","o":["An LCD with a multi-zone backlight of tiny LEDs","Self-emitting organic pixels","Elektron siyoh","Proyeksion tasvir"],"a":0,"e":"Local dimming raises the contrast."},
-   {"q":"Which input method is most suitable for a user working with busy hands?","o":["Ovozli boshqaruv","Mexanik klaviatura","Graphics tablet","Rezistiv ekran"],"a":0,"e":"Voice is a natural interface that needs no hands."},
+   {"q":"In which colour model does a monitor work?","o":["RGB is additive","CMYK — subtractive","Black and white only","HSL — the print-shop model"],"a":0,"e":"The screen emits light: R + G + B = white."},
+   {"q":"What is the essence of «Mini-LED» technology?","o":["An LCD with a multi-zone backlight of tiny LEDs","Self-emitting organic pixels","Electronic ink","Projected image"],"a":0,"e":"Local dimming raises the contrast."},
+   {"q":"Which input method is most suitable for a user working with busy hands?","o":["Voice control","Mechanical keyboard","Graphics tablet","Resistive screen"],"a":0,"e":"Voice is a natural interface that needs no hands."},
    {"q":"Which type of screen uses almost no power in price tags and e-books?","o":["Electronic ink (e-ink)","OLED","Mini-LED","CRT"],"a":0,"e":"E-ink needs no energy to hold the image."}]
   </script></div>
 </section>
@@ -1078,7 +1078,7 @@ code{color:var(--accent)}
     <li>In 5–6 sentences, justify for which task this technology is best suited and for which it is not.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["IPS LCD — office monitor 24″, 1920×1080","VA LCD — gaming monitor 27″, 2560×1440","TN LCD — budget monitor 21.5″, 1920×1080","OLED — smartfon 6,5″, 1080×2400","OLED — televizor 55″, 3840×2160","QLED — televizor 65″, 3840×2160","Mini-LED — laptop screen 16″, 3456×2234","Mini-LED — designer monitor 32″, 3840×2160","LCD — interactive panel 75″, 3840×2160","LCD — interactive panel 86″, 3840×2160","OLED — laptop screen 14″, 2880×1800","MicroLED — large display wall (general analysis, 4K, 110″)"]
+  ["IPS LCD — office monitor 24″, 1920×1080","VA LCD — gaming monitor 27″, 2560×1440","TN LCD — budget monitor 21.5″, 1920×1080","OLED — 6.5″ smartphone, 1080×2400","OLED — 55″ TV, 3840×2160","QLED — 65″ TV, 3840×2160","Mini-LED — laptop screen 16″, 3456×2234","Mini-LED — designer monitor 32″, 3840×2160","LCD — interactive panel 75″, 3840×2160","LCD — interactive panel 86″, 3840×2160","OLED — laptop screen 14″, 2880×1800","MicroLED — large display wall (general analysis, 4K, 110″)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1422,7 +1422,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

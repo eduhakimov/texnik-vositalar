@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="9 терминов"><script type="application/json">
   [
-   {"t":"Выходное устройство (Output / Playback)","d":"Звуковое устройство: динамик, наушник, монитор или проектор через HDMI, колонка Bluetooth."},
-   {"t":"Устройство ввода (Input / Recording)","d":"Звукозаписывающее устройство: встроенный микрофон, USB-микрофон, микрофон в комплекте с линейным входом."},
-   {"t":"3,5 мм ТРС / ТРРС","d":"Мини-чек. TRS 3 контакт (стерио выход), TRRS 4 контакт (стерео + микрофон, на гарнитурных телефонах и ноутбуках)."},
-   {"t":"КЛР и фантомная мощность","d":"3-контактный симметричный разъем профессиональных микрофонов. Конденсатор для микшера или аудиоинтерфейс дает фантомную мощность +48 В."},
-   {"t":"dBFS","d":"Цифровой уровень: 0 dBFS максимально допустимое значение. Все реальные уровни отрицательные: −6, −12, −40 dBFS..."},
-   {"t":"Klipping (clipping)","d":"Сигнал превышает 0 dBFS, пики . Прозвучало задержка, деформация. После записи не поддается восстановлению."},
-   {"t":"Частота дискретирования (sample rate)","d":"Количество записей в секунду: 44,1 кГц (музыка, CD), 48 кГц (видео)."},
-   {"t":"Разрешение (бит depth)","d":"Каждый образец имеет 16 или 24 бита точности, каждый бит добавляет около 6 дБ в теоретический динамический диапазон."},
-   {"t":"Соотношение сигнал/шум (SNR)","d":"Разница в уровнях полезного сигнала и фонового шума (дБ). приближение микрофона увеличивает SNR, а у усилителя нет."}
+   {"t":"Устройство вывода (Output / Playback)","d":"Устройство, воспроизводящее звук: динамик, наушники, монитор или проектор по HDMI, Bluetooth-колонка."},
+   {"t":"Устройство ввода (Input / Recording)","d":"Устройство, записывающее звук: встроенный микрофон, USB-микрофон, микрофон гарнитуры, линейный вход."},
+   {"t":"3,5 мм TRS / TRRS","d":"Мини-джек. TRS — 3 контакта (стереовыход), TRRS — 4 контакта (стерео + микрофон, в телефонах и ноутбуках с гарнитурой)."},
+   {"t":"XLR и фантомное питание","d":"Симметричный 3-контактный разъём профессиональных микрофонов. Для конденсаторного микрофона микшер или аудиоинтерфейс подаёт фантомное питание +48 В."},
+   {"t":"dBFS","d":"Цифровая шкала уровня: 0 dBFS — максимально возможное значение. Все реальные уровни отрицательны: −6, −12, −40 dBFS…"},
+   {"t":"Клиппинг (clipping)","d":"Сигнал превышает 0 dBFS, и пики «срезаются». На слух — хрип, искажения. После записи исправить нельзя."},
+   {"t":"Частота дискретизации (sample rate)","d":"Число отсчётов в секунду: 44,1 кГц (музыка, CD), 48 кГц (видео). Максимальная записываемая частота — её половина."},
+   {"t":"Разрядность (bit depth)","d":"Точность каждого отсчёта: 16 или 24 бита. Каждый бит добавляет к теоретическому динамическому диапазону около 6 дБ."},
+   {"t":"Отношение сигнал/шум (SNR)","d":"Разница уровней полезного сигнала и фонового шума (дБ). Приближение микрофона повышает SNR, а усилитель — нет."}
   ]
   </script></div>
 </section>
@@ -706,10 +706,10 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0">Цифровой звук</h4><p style="margin:0">Самая высокая записываемая частота — половина частоты дискретизации (частота Найквиста): 48 кГц → 24 кГц. Несжатый поток PCM: <b>частота × разрядность × каналы</b>. 48 кГц, 16 бит, стерео → 1536 кбит/с.</p></div>
   </div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Ключ 3,5 мм вход микрофона.","a":true,"e":"Традиционный цветовой код компьютерных разъемов: зеленый выход, розовый микрофон, синий вход с полосой."},
-   {"s":"Уровень -3 dBFS ниже (плотнее) −12 dBFS .","a":false,"e":"Чем ближе к нулю, тем выше: −3 dBFS на 9 дБ выше, чем −12 dBFS."},
-   {"s":"Запись с клипом может быть полностью исправлена в приложении, уменьшив громкость.","a":false,"e":"Если вы пересекаете вершины, то потеряете информацию."},
-   {"s":"Также через кабель HDMI передается звук.","a":true,"e":"Поэтому в списке выходных устройств появится монитор или проектор с подключением HDMI."}]
+  [{"s":"Розовое гнездо 3,5 мм — микрофонный вход.","a":true,"e":"Традиционная цветовая маркировка гнёзд компьютера: зелёный — выход, розовый — микрофон, синий — линейный вход."},
+   {"s":"Уровень −3 dBFS тише, чем −12 dBFS.","a":false,"e":"Чем ближе к 0, тем громче: −3 dBFS на 9 дБ громче −12 dBFS."},
+   {"s":"Запись с клиппингом можно потом полностью исправить в программе, уменьшив громкость.","a":false,"e":"Данные срезанных пиков потеряны. Понижение уровня не убирает искажения, а лишь делает их тише."},
+   {"s":"По кабелю HDMI передаётся и звук.","a":true,"e":"Поэтому подключённый по HDMI монитор или проектор появляется в списке устройств вывода."}]
   </script></div>
 </section>
 
@@ -762,7 +762,7 @@ code{color:var(--accent)}
     var w=document.getElementById('a10-lr'); if(!w) return;
     var AC=window.AudioContext||window.webkitAudioContext, ac=null, osc=null, gn=null, pn=null, st=w.querySelector('.a10-st');
     var tst=null;
-    if(!AC){ st.textContent='Этот браузер не поддерживает Web Audio попробуйте в другом.'; }
+    if(!AC){ st.textContent='Этот браузер не поддерживает Web Audio — выполните тест в другом браузере.'; }
     function vol(){ return +w.querySelector('.a10-v').value/100; }
     function lamp(p){ w.querySelector('.a10-L').classList.toggle('on',p!==null&&p<=0); w.querySelector('.a10-R').classList.toggle('on',p!==null&&p>=0); }
     function stop(){ if(osc){ try{ gn.gain.setTargetAtTime(0,ac.currentTime,0.02); osc.stop(ac.currentTime+0.1); }catch(e){} osc=null; } lamp(null); }
@@ -773,12 +773,12 @@ code{color:var(--accent)}
       gn.gain.setTargetAtTime(vol(),ac.currentTime,0.02); osc.start(); lamp(p);
       if(dur){ var o=osc; setTimeout(function(){ if(osc===o) stop(); },dur); } }
     w.querySelector('.a10-v').addEventListener('input',function(){ w.querySelector('.a10-vo').textContent=this.value+'%'; if(gn&&osc) gn.gain.setTargetAtTime(vol(),ac.currentTime,0.02); });
-    w.querySelectorAll('.a10-pl').forEach(function(b){ b.addEventListener('click',function(){ play(+b.dataset.p); st.textContent=b.dataset.p==='0'?'Два канала: голос должен звучать в "главном центре".':(b.dataset.p==='-1'?'Только левый канал: звук только в левом ухе.':'Только правый канал: звук только в правом ухе.'); }); });
-    w.querySelector('.a10-stop').addEventListener('click',function(){ stop(); st.textContent='To‘xtatildi.'; });
+    w.querySelectorAll('.a10-pl').forEach(function(b){ b.addEventListener('click',function(){ play(+b.dataset.p); st.textContent=b.dataset.p==='0'?'Оба канала: звук должен слышаться «в центре головы».':(b.dataset.p==='-1'?'Только левый канал: звук только в левом ухе.':'Только правый канал: звук только в правом ухе.'); }); });
+    w.querySelector('.a10-stop').addEventListener('click',function(){ stop(); st.textContent='Остановлено.'; });
     function ans(on){ w.querySelectorAll('.a10-ans').forEach(function(b){ b.disabled=!on; }); }
-    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Natija: '+g+' / 6. '+(g===6?'Каналы правильно подключены.':(g<=1?'Может быть, у вас перевернутый вверх дном или сменены каналы!':'Попробуйте ещё раз, немного громче.'));
-        w.querySelector('.w-score').textContent=g+' / 6'; if(window.KG&&KG.setScore) KG.setScore('a10-lr',g,6,'Chap-o‘ng testi'); tst=null; return; }
-      tst.cur=Math.random()<.5?-1:1; tst.i++; st.textContent='Signal '+tst.i+' / 6 — qaysi tomonda eshitdingiz?'; play(tst.cur,700); lamp(null); ans(true); }
+    function next(){ if(tst.i>=6){ ans(false); var g=tst.ok; st.textContent='Natija: '+g+' / 6. '+(g===6?'Каналы подключены правильно.':(g<=1?'Вероятно, наушники надеты наоборот (L/R) или каналы перепутаны!':'Проверьте ещё раз, немного увеличив громкость.'));
+        w.querySelector('.w-score').textContent=g+' / 6'; if(window.KG&&KG.setScore) KG.setScore('a10-lr',g,6,'Тест «лево — право»'); tst=null; return; }
+      tst.cur=Math.random()<.5?-1:1; tst.i++; st.textContent='Signal '+tst.i+' / 6 — с какой стороны вы услышали?'; play(tst.cur,700); lamp(null); ans(true); }
     w.querySelector('.a10-test').addEventListener('click',function(){ if(!AC) return; tst={i:0,ok:0,cur:0}; next(); });
     w.querySelectorAll('.a10-ans').forEach(function(b){ b.addEventListener('click',function(){ if(!tst) return; ans(false); if(+b.dataset.a===tst.cur) tst.ok++; setTimeout(next,350); }); });
   })();
@@ -828,20 +828,20 @@ code{color:var(--accent)}
     var w=document.getElementById('a10-mix'); if(!w) return;
     var DIST={10:-26,30:-32,100:-42}, NOISE=-70, sc='dars', CH=[];
     function mk(){ CH = sc==='dars' ? [
-        {id:'mic',nm:'Mikrofon',sub:'nutq',mic:true,dist:100,boost:0,f:0,mute:false},
+        {id:'mic',nm:'Микрофон',sub:'nutq',mic:true,dist:100,boost:0,f:0,mute:false},
         {id:'mus',nm:'Fon musiqasi',sub:'pleyer',src:-8,f:0,mute:false},
-        {id:'sys',nm:'Tizim ovozlari',sub:'bildirishnomalar',src:-4,f:0,mute:false},
-        {id:'mst',nm:'Master',sub:'umumiy chiqish',master:true,f:0}]
+        {id:'sys',nm:'Системные звуки',sub:'bildirishnomalar',src:-4,f:0,mute:false},
+        {id:'mst',nm:'Master',sub:'общий выход',master:true,f:0}]
       : [
-        {id:'m1',nm:'Mikrofon 1',sub:'boshlovchi',mic:true,dist:30,boost:0,f:0,mute:false},
-        {id:'m2',nm:'Mikrofon 2',sub:'mehmon',mic:true,dist:100,boost:0,f:0,mute:false},
+        {id:'m1',nm:'Микрофон 1',sub:'boshlovchi',mic:true,dist:30,boost:0,f:0,mute:false},
+        {id:'m2',nm:'Микрофон 2',sub:'mehmon',mic:true,dist:100,boost:0,f:0,mute:false},
         {id:'mus',nm:'Fon musiqasi',sub:'intro/fon',src:-6,f:0,mute:false},
-        {id:'sys',nm:'Tizim ovozlari',sub:'bildirishnomalar',src:-4,f:0,mute:false},
-        {id:'mst',nm:'Master',sub:'umumiy chiqish',master:true,f:0}];
+        {id:'sys',nm:'Системные звуки',sub:'bildirishnomalar',src:-4,f:0,mute:false},
+        {id:'mst',nm:'Master',sub:'общий выход',master:true,f:0}];
       var box=w.querySelector('.a10-chs'); box.innerHTML='';
       CH.forEach(function(c,i){ var d=document.createElement('div'); d.className='a10-ch';
         var h='<div class="a10-nm">'+c.nm+'<small>'+c.sub+'</small></div><div><div class="a10-ct">';
-        if(c.mic) h+='<label>Расстояние <select class="inp" data-k="dist"><option value="10">10 см</option><option value="30">30 см</option><option value="100">1 м</option></select></label><label>Загрузка <select class="inp" data-k="boost"><option value="0">0 дБ</option><option value="10">+ 10 дБ</option><option value="20">+ 20 дБ</option><option value="30">+ 30 дБ</option></select></label>';
+        if(c.mic) h+='<label>Расстояние <select class="inp" data-k="dist"><option value="10">10 см</option><option value="30">30 см</option><option value="100">1 м</option></select></label><label>Boost <select class="inp" data-k="boost"><option value="0">0 дБ</option><option value="10">+10 дБ</option><option value="20">+20 дБ</option><option value="30">+30 дБ</option></select></label>';
         h+='<input type="range" data-k="f" min="-40" max="'+(c.master?6:12)+'" value="0" aria-label="'+c.nm+' fader"><span class="a10-fv">0 dB</span>';
         if(!c.master) h+='<label><input type="checkbox" data-k="mute"> Mute</label>';
         h+='</div><div class="a10-m"><i></i><b></b></div><div class="a10-rd"><span class="a10-pk"></span><span class="a10-sn"></span></div></div>';
@@ -855,30 +855,30 @@ code{color:var(--accent)}
     function fmt(v){ return v===-Infinity?'−∞':(v>0?'+':'')+v.toFixed(1); }
     function pos(db){ return Math.max(0,Math.min(100,(db+60)/60*100)); }
     function upd(){ CH.forEach(function(c){ var p=c.master?master():peak(c); c.el.querySelector('.a10-fv').textContent=(c.f>0?'+':'')+c.f+' dB'; c.el.querySelector('b').style.left=pos(p)+'%';
-        c.el.querySelector('.a10-pk').textContent='Nominal cho‘qqi: '+fmt(p)+' dBFS'+(p>0?'  KLIPPING!':'');
-        c.el.querySelector('.a10-sn').textContent=c.mic?('SNR: '+(DIST[c.dist]-NOISE)+' dB · shovqin: '+fmt(NOISE+c.boost+c.f)+' dBFS'):''; c.nom=p; });
+        c.el.querySelector('.a10-pk').textContent='Номинальный пик: '+fmt(p)+' dBFS'+(p>0?'  KLIPPING!':'');
+        c.el.querySelector('.a10-sn').textContent=c.mic?('SNR: '+(DIST[c.dist]-NOISE)+' дБ · шум: '+fmt(NOISE+c.boost+c.f)+' dBFS'):''; c.nom=p; });
       crit(false); }
     function get(id){ for(var i=0;i<CH.length;i++) if(CH[i].id===id) return CH[i]; }
     function rules(){ var m=master(), sys=get('sys'), mus=get('mus'), R=[];
       if(sc==='dars'){ var mic=get('mic'), mp=peak(mic), mu=peak(mus);
-        R.push([mp>=-12&&mp<=-6,'Пик речи в диапазоне -12...−6 dBFS']);
-        R.push([!mic.mute&&DIST[mic.dist]-NOISE>=35,'Соотношение сигнал/шум ≥ 35 дБ (микрофон достаточно близко)']);
-        R.push([!mus.mute&&mu<=mp-15&&mu>=mp-30,'Фонная музыка звучит, но на 1530 дБ ниже речи']);
-        R.push([sys.mute,'Невозможно записать системные уведомления (Mute)']);
-        R.push([m<=-1,'Нет клипинга при мастер- выходе (≤ −1 dBFS)']);
+        R.push([mp>=-12&&mp<=-6,'Пик речи в диапазоне −12…−6 dBFS']);
+        R.push([!mic.mute&&DIST[mic.dist]-NOISE>=35,'Отношение сигнал/шум ≥ 35 дБ (микрофон достаточно близко)']);
+        R.push([!mus.mute&&mu<=mp-15&&mu>=mp-30,'Фоновая музыка слышна, но на 15–30 дБ тише речи']);
+        R.push([sys.mute,'Системные уведомления не попадают в запись (Mute)']);
+        R.push([m<=-1,'На мастер-выходе нет клиппинга (≤ −1 dBFS)']);
       } else { var a=get('m1'), b=get('m2'), pa=peak(a), pb=peak(b), mu2=peak(mus), avg=(pa+pb)/2;
-        R.push([pa>=-12&&pa<=-6&&pb>=-12&&pb<=-6,'Оба пика речи в диапазоне от −12...−6 dBFS']);
+        R.push([pa>=-12&&pa<=-6&&pb>=-12&&pb<=-6,'Оба пика речи в диапазоне −12…−6 dBFS']);
         R.push([Math.abs(pa-pb)<=2,'Разница уровней двух микрофонов ≤ 2 дБ']);
-        R.push([!a.mute&&!b.mute&&DIST[a.dist]-NOISE>=35&&DIST[b.dist]-NOISE>=35,'СНР ≥ 35 дБ на обоих микрофонах']);
-        R.push([!mus.mute&&mu2<=avg-15&&mu2>=avg-24,'Фонная музыка ниже речи на 1524 дБ']);
-        R.push([sys.mute&&m<=-1,'Системные звуки отключены , и master ≤ −1 dBFS']); }
+        R.push([!a.mute&&!b.mute&&DIST[a.dist]-NOISE>=35&&DIST[b.dist]-NOISE>=35,'SNR ≥ 35 дБ на обоих микрофонах']);
+        R.push([!mus.mute&&mu2<=avg-15&&mu2>=avg-24,'Фоновая музыка на 15–24 дБ тише речи']);
+        R.push([sys.mute&&m<=-1,'Системные звуки выключены и master ≤ −1 dBFS']); }
       return R; }
     function crit(mark){ var R=rules(); w.querySelector('.a10-crit').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':(mark?'no':''))+'">'+(r[0]?'✓ ':'○ ')+r[1]+'</div>'; }).join(''); return R; }
     w.querySelectorAll('.a10-sc button').forEach(function(b){ b.addEventListener('click',function(){ sc=b.dataset.s; w.querySelectorAll('.a10-sc button').forEach(function(x){ x.classList.toggle('on',x===b); }); w.querySelector('.a10-res').textContent=''; mk(); }); });
     w.querySelector('.a10-chk').addEventListener('click',function(){ var R=crit(true), got=R.filter(function(r){return r[0];}).length;
-      w.querySelector('.a10-res').textContent=got+' / '+R.length+(got===R.length?(sc==='boss'?' Подкаст готов к вещанию!':' Отличная работа! Теперь попробуйте сценарий Босса.'):'');
+      w.querySelector('.a10-res').textContent=got+' / '+R.length+(got===R.length?(sc==='boss'?' — подкаст готов к эфиру! Босс побеждён.':' — отличная запись! Теперь попробуйте сценарий «Босс».'):'');
       w.querySelector('.w-score').textContent=got+' / '+R.length;
-      if(window.KG&&KG.setScore) KG.setScore(sc==='boss'?'a10-boss':'a10-mix',got,R.length,sc==='boss'?'Boss: микшер подкастов':'Микшер: онлайн-уроки'); });
+      if(window.KG&&KG.setScore) KG.setScore(sc==='boss'?'a10-boss':'a10-mix',got,R.length,sc==='boss'?'Босс: микшер подкаста':'Микшер: онлайн-занятие'); });
     var t=0; setInterval(function(){ if(!CH.length) return; t++; var live={};
       CH.forEach(function(c){ if(c.master) return; var p=c.nom, v;
         if(p===-Infinity) v=-Infinity; else if(c.mic) v=(Math.random()<.18?NOISE+(c.boost||0)+c.f:p-Math.random()*9);
@@ -901,10 +901,10 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Попробуйте на своём компьютере"><script type="application/json">
-  [{"t":"Монитор с подключением HDMI","task":"<p>Подключите компьютер к монитору без динамика через HDMI.Перейти в список Настройки → Система → Звук → Выход.</p>","predict":{"q":"Что будет отображаться в списке?","o":["Новое выходное устройство с названием Monitor","Ничего не изменится","Удалить список микрофонов","Только устройства Bluetooth"],"a":0},"result":"Часто выходит новое устройство с названием монитор (или Digital Audio (HDMI)), и иногда Windows делает его автоматически стандартом.","why":"HDMI также передает звук. Если на мониторе нет динамика, то звучит как-то так: отсутствует звук нужно перенастроить выход.","more":"Подключите наушник к выходу 3,5 мм монитора и послушайте звук, поступающий через HDMI."},
-   {"t":"Boost +30 dB","task":"<p>В настройках микрофона вы можете установить максимальное значение Microphone Boost и записать 10 секунд в тихой комнате.</p>","predict":{"q":"Что звучит на записи?","o":["Ощущаемый фоновый шум (шивка)","Mutlaq jimlik","Ovoz tezlashadi","Aks-sado yo‘qoladi"],"a":0},"result":"В тишине слышится писк, компьютерный вентилятор и шум комнаты.","why":"Вместе с сигналом усиления усиливает шум самого микрофона и усилителя.","more":"Верните усиление на 0 или +10 дБ, приблизите микрофон и сравните разницу."},
-   {"t":"Klipping","task":"<p>В Audacity настройте максимальный входный звук и говорите громко в микрофон.</p>","predict":{"q":"Как выглядит волна?","o":["Пункты сплошные вычеркнутые, Audacity может пометить их красным","Слишком тонкая линия","Ничего не записывать","Волна увеличивается вдвое"],"a":0},"result":"To‘lqin yuqori va pastki chegaraga «yopishadi»; View → Show Clipping yoqilsa, qirqilgan joylar qizil chiziq bilan ko‘rinadi.","why":"Значение выше 0 dBFS не может быть записано в цифровом формате отсекаются вершины.","more":"Перепишите уровень вниз, чтобы достичь пика примерно -12...−6 дБФС."},
-   {"t":"Гарнитура и ТРС","task":"<p>Подключите компьютерную гарнитуру с двумя отдельными карманами (зеленым и розовым) к единому комбинированному 3,5 мм ящику ноутбука только зеленым карманом.</p>","predict":{"q":"Nima ishlaydi?","o":["Настройка работает, микрофон в гарнитуре отсутствует","Работают оба","Ни один из них не работает","Работает только микрофон"],"a":0},"result":"Это звучит, но микрофон не подключен.","why":"В TRRS-клетках микрофон поступает через четвертый контакт. Чтобы соединить два джека в один TRRS, требуется адаптер splitter.","more":"Обратная ситуация: если подключить комплект TRRS только к зеленой ячейке компьютера, то микрофон не будет работать."}]
+  [{"t":"Монитор, подключённый по HDMI","task":"<p>Подключите компьютер по HDMI к монитору без динамиков. Откройте список Параметры → Система → Звук → Вывод.</p>","predict":{"q":"Что появится в списке?","o":["Новое устройство вывода с названием монитора","Ничего не изменится","Список микрофонов исчезнет","Только Bluetooth-устройства"],"a":0},"result":"Обычно появляется новое устройство с названием монитора (или «Digital Audio (HDMI)»), и иногда Windows сама делает его устройством по умолчанию.","why":"HDMI передаёт и звук. Если у монитора нет динамиков, звук будто «пропадает» — нужно заново выбрать выход.","more":"Подключите наушники к выходу 3,5 мм монитора и послушайте звук, пришедший по HDMI."},
+   {"t":"Boost +30 dB","task":"<p>В свойствах микрофона выставьте Microphone Boost на максимум и запишите 10 секунд в тихой комнате.</p>","predict":{"q":"Что слышно на записи?","o":["Заметный фоновый шум (шипение)","Полная тишина","Голос ускоряется","Эхо исчезает"],"a":0},"result":"Даже в тишине слышны шипение, вентилятор компьютера и комнатные шумы.","why":"Boost вместе с сигналом усиливает и собственный шум микрофона и усилителя.","more":"Верните Boost на 0 или +10 дБ, приблизьте микрофон и сравните."},
+   {"t":"Klipping","task":"<p>В Audacity выставьте входной уровень на максимум и громко говорите в микрофон.</p>","predict":{"q":"Как выглядит форма волны?","o":["Пики плоско «срезаны», Audacity может отметить их красным","Очень тонкая линия","Ничего не записывается","Волна становится вдвое длиннее"],"a":0},"result":"Волна «прилипает» к верхней и нижней границе; если включить View → Show Clipping, срезанные участки видны красными линиями.","why":"Значение выше 0 dBFS в цифровом формате записать нельзя — пики срезаются.","more":"Понизьте уровень, запишите заново и добейтесь, чтобы пик был примерно −12…−6 dBFS."},
+   {"t":"Гарнитура и TRRS","task":"<p>Подключите компьютерную гарнитуру с двумя отдельными джеками (зелёным и розовым) к единственному комбинированному гнезду 3,5 мм ноутбука только зелёным джеком.</p>","predict":{"q":"Что работает?","o":["Наушники работают, микрофон гарнитуры — нет","Работают оба","Ничего не работает","Работает только микрофон"],"a":0},"result":"Звук слышен, но микрофон не подключён.","why":"В гнезде TRRS микрофон идёт по четвёртому контакту. Чтобы объединить два джека в один TRRS, нужен переходник-«сплиттер».","more":"Обратный случай: если подключить TRRS-гарнитуру только в зелёное (TRS) гнездо компьютера, микрофон работать не будет."}]
   </script></div>
 </section>
 
@@ -913,11 +913,11 @@ code{color:var(--accent)}
   <p class="lead-p">Стереотест и микшер — первые два задания. Дальше — продолжение: от простых к сложным.</p>
 
   <div class="w-match" data-title="3. Разъём → задача" data-desc="Сопоставьте каждый разъём или гнездо с его назначением."><script type="application/json">
-  [["3,5 мм зеленый улей","Башник или колонка (стерио выход)"],
-   ["3,5 мм розовая ячейка","Аналоговый микрофонный вход"],
-   ["Ячейка ТРС 3,5 мм","Гарнитура: наушник + микрофон в одном джеке"],
-   ["XLR","Профессиональный микрофон, симметричный сигнал, фантомная мощность"],
-   ["Optik S/PDIF","Домашний кинотеатр с цифровым звуком через освещение"],
+  [["Зелёное гнездо 3,5 мм","Наушники или колонки (стереовыход)"],
+   ["Розовое гнездо 3,5 мм","Аналоговый микрофонный вход"],
+   ["Гнездо TRRS 3,5 мм","Гарнитура: наушники + микрофон в одном джеке"],
+   ["XLR","Профессиональный микрофон, симметричный сигнал, фантомное питание"],
+   ["Оптический S/PDIF","Цифровой звук на домашний кинотеатр по свету"],
    ["USB","Микрофон или гарнитура с собственной звуковой картой"]]
   </script></div>
 
@@ -936,30 +936,30 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a10-calc'); if(!w) return;
-    var Q=[['а) Увеличение амплитуды в два раза.',6.02,'dB'],
-      ['b) Объем увеличился на +20 дБ.',10,'marta'],
-      ['c) Дискреционная частота 48 кГц. Какова максимальная записываемая частота?',24,'kHz'],
-      ['d) 48 кГц, 16 бит стерео ПЦМ - сколько кибит/с?',1536,'kbit/s'],
-      ['e) Сколько МБ в минуту занимает 44,1 кГц, 16 бит стерео файл WAV?',10.584,'MB'],
-      ['f) Сколько дБ составляет теоретический динамический диапазон 24-битного диска?',144.5,'dB']];
+    var Q=[['а) Амплитуда выросла в 2 раза. На сколько дБ поднялся уровень?',6.02,'dB'],
+      ['б) Уровень вырос на +20 дБ. Во сколько раз выросла амплитуда?',10,'marta'],
+      ['в) Частота дискретизации 48 кГц. Какая максимальная записываемая частота в кГц?',24,'kHz'],
+      ['г) Какой поток у стерео PCM 48 кГц, 16 бит в кбит/с?',1536,'kbit/s'],
+      ['д) Сколько МБ в минуту занимает стерео WAV 44,1 кГц, 16 бит?',10.584,'MB'],
+      ['е) Каков примерно теоретический динамический диапазон 24-битной записи в дБ?',144.5,'dB']];
     var box=w.querySelector('.a10-qs');
-    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a10-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="javob"><span class="a10-k"></span>'; box.appendChild(d); });
+    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a10-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+x[2]+'" aria-label="ответ"><span class="a10-k"></span>'; box.appendChild(d); });
     w.querySelector('.a10-chk').addEventListener('click',function(){ var got=0;
       box.querySelectorAll('.a10-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')), ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=0.02*Q[i][1]+0.05; var k=d.querySelector('.a10-k'); k.textContent=ok?'✓':'✗'; k.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a10-res').textContent=got+' / '+Q.length+(got===Q.length?' — zo‘r!':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
-      if(window.KG&&KG.setScore) KG.setScore('a10-calc',got,Q.length,'Audio kalkulyator'); });
+      w.querySelector('.a10-res').textContent=got+' / '+Q.length+(got===Q.length?' — здорово!':''); w.querySelector('.w-score').textContent=got+' / '+Q.length;
+      if(window.KG&&KG.setScore) KG.setScore('a10-calc',got,Q.length,'Аудиокалькулятор'); });
   })();
   </script>
 
   <div class="w-order" data-title="5. Перед занятием в Zoom" data-desc="Расположите по порядку шаги подготовки звука перед видеозанятием."><script type="application/json">
-  ["Подключение гарнитуры и размещение микрофона на расстоянии 1030 см от устья","Конфиденциальность → Проверка разрешений микрофона","Настройки → Выбор устройства ввода и вывода звука","Настройка уровня с помощью тестирования микрофона","Удалить уведомления (режим \" Не беспокоиться \")","Выберите и протестируйте эти устройства в настройках звука Zoom"]
+  ["Подключить гарнитуру и расположить микрофон в 10–30 см ото рта","Проверить Конфиденциальность → разрешения микрофона","Выбрать устройства ввода и вывода в Параметры → Звук","Настроить уровень через «Проверить микрофон»","Отключить уведомления (режим «Не беспокоить»)","В настройках звука Zoom выбрать те же устройства и проверить"]
   </script></div>
 
   <div class="w-quiz" data-title="6. Пути в Windows" data-desc="4 вопроса: где это находится?"><script type="application/json">
-  [{"q":"Команда, открывающая классическое окно \"Звук\"?","o":["mmsys.cpl","devmgmt.msc","ncpa.cpl","dxdiag"],"a":0,"e":"Win+R → mmsys.cpl: Ijro, Yozish, Tovushlar, Aloqa yorliqlari."},
-   {"q":"Где настраивается индивидуальная громкость приложений?","o":["Микшер объема (Volume mixer)","Qurilmalar dispetcheri","Displey sozlamalari","Vazifalar rejalashtiruvchisi"],"a":0,"e":"Sozlamalar → Tizim → Tovush → Ovoz miksheri; har bir ilova uchun alohida slayder va qurilma tanlovi."},
-   {"q":"Браузер не видит микрофон, а устройство работает в настройках.","o":["Конфиденциальность и безопасность → Разрешения микрофона и браузера на сайт","Drayverni o‘chirish","Kolonkani almashtirish","Ruxsatni 4K qilish"],"a":0,"e":"Если разрешение на уровне приложения закрыто, приложение не сможет получить доступ к устройству даже если оно работает."},
-   {"q":"Левая колонка выше, чем правая.","o":["mmsys.cpl → Ijro → Xususiyatlar → Sathlar → Balans","Aloqa yorlig‘ida","Maxfiylik sozlamalarida","Proyektor menyusida"],"a":0,"e":"Кнопка баланса позволяет настроить левый и правый каналы отдельно."}]
+  [{"q":"Какая команда открывает классическое окно «Звук»?","o":["mmsys.cpl","devmgmt.msc","ncpa.cpl","dxdiag"],"a":0,"e":"Win+R → mmsys.cpl: вкладки «Воспроизведение», «Запись», «Звуки», «Связь»."},
+   {"q":"Где настраивается отдельная громкость приложений?","o":["Микшер громкости (Volume mixer)","Диспетчер устройств","Настройки дисплея","Планировщик заданий"],"a":0,"e":"Параметры → Система → Звук → Микшер громкости; для каждого приложения свой ползунок и выбор устройства."},
+   {"q":"Браузер не видит микрофон, а в Параметрах устройство работает. Что проверить сначала?","o":["Конфиденциальность и защита → разрешения микрофона и разрешение сайта в браузере","Удалить драйвер","Заменить колонку","Установить разрешение 4K"],"a":0,"e":"Если разрешение на уровне приложений закрыто, приложение не получит доступ, даже если устройство работает."},
+   {"q":"Левая колонка громче правой. Где это исправить?","o":["mmsys.cpl → Воспроизведение → Свойства → Уровни → Баланс","На вкладке «Связь»","В настройках конфиденциальности","В меню проектора"],"a":0,"e":"Кнопка «Баланс» позволяет отдельно настроить левый и правый каналы."}]
   </script></div>
 
   <h3>7. На настоящем компьютере</h3>
@@ -1003,11 +1003,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-chat:</span><b>Онлайн-общение</b>Большинство проблем «вас не слышно» в Zoom/Teams — из-за неверно выбранного устройства ввода.</div>
   </div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Практическая цель для пикового уровня в записи речи?","o":["Taxminan −12…−6 dBFS","0 dBFS","+6 dBFS","−50 dBFS"],"a":0,"e":"Это дает запас от клипинга и намного больше, чем шум."},
-   {"q":"Микрофон слабый, есть фоновый шум.","o":["Приблизить микрофон к рту","Увеличить громкость до + 30 дБ","Увеличить мастер до + 6 дБ","Увеличить частоту дискретизации"],"a":0,"e":"Расстояние улучшает SNR, а усиление увеличивает шум."},
-   {"q":"Максимальная частота, записываемая в 44,1 кГц дискретной записи?","o":["22,05 kHz","44,1 kHz","88,2 kHz","11 kHz"],"a":0,"e":"Частота Найкиста половина частоты дискреции."},
-   {"q":"Какой разъем работает с симметричным сигналом и призрачной мощностью?","o":["XLR","3,5 mm TRS","Optik S/PDIF","USB-A"],"a":0,"e":"XLR профессиональный разъем микрофонов."},
-   {"q":"Как изменится площадь при уменьшении амплитуды в 2 раза?","o":["Taxminan −6 dB","−2 dB","−20 dB","+6 dB"],"a":0,"e":"20·log10(0,5) ≈ −6,02 dB."}]
+  [{"q":"Практический ориентир пикового уровня при записи речи?","o":["Примерно −12…−6 dBFS","0 dBFS","+6 dBFS","−50 dBFS"],"a":0,"e":"Это оставляет запас от клиппинга и намного выше шума."},
+   {"q":"Микрофон слышно тихо, есть и фоновый шум. Первый шаг?","o":["Приблизить микрофон ко рту","Поставить Boost +30 дБ","Поставить Master +6 дБ","Повысить частоту дискретизации"],"a":0,"e":"Расстояние улучшает SNR, а boost усиливает и шум."},
+   {"q":"Максимальная частота, записываемая при дискретизации 44,1 кГц?","o":["22,05 kHz","44,1 kHz","88,2 kHz","11 kHz"],"a":0,"e":"Частота Найквиста — половина частоты дискретизации."},
+   {"q":"Какой разъём работает с симметричным сигналом и фантомным питанием?","o":["XLR","3,5 mm TRS","Оптический S/PDIF","USB-A"],"a":0,"e":"XLR — разъём профессиональных микрофонов."},
+   {"q":"Если амплитуда уменьшится в 2 раза, как изменится уровень?","o":["Примерно −6 дБ","−2 dB","−20 dB","+6 dB"],"a":0,"e":"20·log10(0,5) ≈ −6,02 dB."}]
   </script></div>
 </section>
 
@@ -1029,18 +1029,18 @@ code{color:var(--accent)}
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Аудиотехнические средства: изучение микрофона, акустической системы, наушников и звуковых карт»</b> (6 часов). Для задачи из вашего варианта подберите подходящий аудиокомплект (микрофон, наушники или акустическую систему, при необходимости аудиоинтерфейс); сведите в таблицу официальные технические параметры каждого устройства (тип, диаграмма направленности, диапазон частот, чувствительность, подключение, дискретизация и разрядность). Сделайте одну образцовую запись, измерьте её пиковый уровень и проанализируйте результат.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Комплекс онлайн-уроков для студентов (упаковка, дешевый вариант).",
-   "Студия видеоуроков для учителя (USB-микрофон, монитор с наушником).",
-   "Подкастная студия на двоих (2 микрофона XLR, аудиоинтерфейс).",
-   "Зал заседаний университета (стольные микрофоны и колонки).",
-   "Мероприятие на открытом воздухе (беспроводной микрофон, портативная акустика).",
-   "Лаборатория изучения языков (15 гарнитур для студентов).",
-   "Домашняя студия записи для музыкального исполнителя (конденсаторный микрофон, фантомная мощность).",
-   "Оператор Call-центра (шумподавляющий гарнитур).",
-   "Блогер Telegram/YouTube: мобильная запись (микрофон для смартфона).",
-   "Кинозал или домашний кинотеатр (многоканальная акустическая система, оптическое/HDMI соединение).",
-   "Контролер дистанционного экзамена (хорошо слышимый, надежный гарнитур).",
-   "Студенческий клуб радио-студии (микшер, 3 микрофона, динамики монитора)."]
+  ["Комплект для онлайн-занятий студента (гарнитура, недорогой вариант).",
+   "Студия видеоуроков преподавателя (USB-микрофон, мониторные наушники).",
+   "Студия подкаста на двоих (2 XLR-микрофона, аудиоинтерфейс).",
+   "Зал заседаний университета (настольные микрофоны и колонки).",
+   "Мероприятие под открытым небом (беспроводной микрофон, портативная акустика).",
+   "Лингафонный кабинет (15 гарнитур для студентов).",
+   "Домашняя студия звукозаписи для музыканта (конденсаторный микрофон, фантомное питание).",
+   "Оператор колл-центра (гарнитура с шумоподавлением).",
+   "Telegram/YouTube-блогер: мобильная запись (микрофон для смартфона).",
+   "Кинозал или домашний кинотеатр (многоканальная акустическая система, оптическое/HDMI-подключение).",
+   "Дистанционный прокторинг экзаменов (надёжная гарнитура с хорошей слышимостью).",
+   "Студенческий радиоклуб (микшер, 3 микрофона, мониторные колонки)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1383,7 +1383,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

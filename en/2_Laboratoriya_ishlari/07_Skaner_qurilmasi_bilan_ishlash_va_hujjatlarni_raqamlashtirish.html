@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Scanner (scanner / scanner)","d":"An input device that converts an image on paper, photographs or film into a digital image by reading it with a light sensor."},
-   {"t":"Flatbed scanner","d":"The paper is placed face down on the glass, with the sensor frame passing underneath it -- convenient for books, photos, thick documents."},
-   {"t":"ADF (Automatic Document Feeder) is used","d":"Automatic document scanner: automatically pulls and scans a collection of sheets one at a time."},
-   {"t":"Dupleks skanerlash","d":"Scan both sides of a sheet in one pass (or rotate automatically) resulting in each sheet 2 pages."},
-   {"t":"Optical access (DPI or PPI)","d":"The number of dots that the sensor reads in one inch (2.54 cm) long. 300 dpi approximately 2480 pixels on an A4 sheet. Interpolated Allowed Programmed Delete Dots, not true accuracy."},
-   {"t":"Color mode and depth","d":"Black and white 1 bit/pixel, gray 8 bits (256 degrees), color 24 bits (8 bits for each R, G, B channel)."},
-   {"t":"OCR (Optical Character Recognition)","d":"Optical character recognition: converting the letters in an image into text that can be edited and searched."},
-   {"t":"Searchable PDF (PDF that can be searched)","d":"A PDF with an invisible text layer overlaid on the page image: looks like a scan, but Ctrl+F lets you search and copy the text."},
-   {"t":"WIA and TWAIN","d":"Standards for programs to \"talk\" with the scanner (driver interfaces). Windows' own tools use WIA, and many professional applications use TWAIN."}
+   {"t":"Scanner (scanner)","d":"An input device that reads a paper document, photo or film image with a light sensor and turns it into a digital picture."},
+   {"t":"Flatbed scanner","d":"The document is placed face down on the glass and the sensor carriage moves under it. Handy for books, photos and thick documents."},
+   {"t":"ADF (Automatic Document Feeder)","d":"Automatic document feeder: it pulls in a stack of sheets one after another and scans them. For multi-page documents."},
+   {"t":"Duplex scanning","d":"Scanning both sides of a sheet in one pass (or with automatic flipping). As a result each sheet gives 2 pages."},
+   {"t":"Optical resolution (DPI / PPI)","d":"The number of points the sensor reads per inch (2.54 cm). 300 dpi is about 2480 pixels across an A4 sheet. “Interpolated” resolution means dots “drawn in” by software, not real detail."},
+   {"t":"Color mode and depth","d":"Black and white — 1 bit/pixel, grayscale — 8 bits (256 levels), color — 24 bits (8 bits for each of the R, G, B channels)."},
+   {"t":"OCR (Optical Character Recognition)","d":"Optical character recognition: turning letters in a picture into editable, searchable text."},
+   {"t":"Searchable PDF","d":"A PDF with an invisible text layer over the page image: it looks like a scan, but you can search with Ctrl+F and copy the text."},
+   {"t":"WIA and TWAIN","d":"Standards (driver interfaces) by which programs “talk” to a scanner. Windows' own tools use WIA, many professional programs use TWAIN."}
   ]
   </script></div>
 </section>
@@ -677,10 +677,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Formats in brief</span><p><b>BMP</b>: uncompressed, very large. <b>TIFF</b>: an archive format, uncompressed or losslessly compressed, can be multi-page. <b>PNG</b>: compresses without losing quality. <b>JPEG</b>: compresses strongly at the cost of quality and does not support 1-bit black-and-white mode. <b>PDF</b>: a document container holding a JPEG or, for black and white, a specially compressed image; it can be multi-page and keep an OCR text layer.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Increasing the DPI from 300 to 600 doubles the size of the uncompressed file.","a":false,"e":"The pixels increase twice in both width and height: four times in total."},
-   {"s":"A black-and-white (1 bit) scan is 24 times smaller (uncut) than a color (24 bit) scan .","a":true,"e":"Bir xil piksellar sonida bitlar 24 ÷ 1 = 24 baravar kam."},
-   {"s":"The 19200 dpi interpolation record of the scanner indicates its true accuracy.","a":false,"e":"Actual resolution optical resolution. Interpolation approximate pixels added by the application, not providing new detail."},
-   {"s":"In a searchable PDF, the page appears as an image but text can be searched.","a":true,"e":"The OCR result is superimposed on the image as an invisible text layer."}]
+  [{"s":"If we raise DPI from 300 to 600, the uncompressed file size doubles.","a":false,"e":"Pixels double both in width and in height: 4 times in total."},
+   {"s":"A black-and-white (1-bit) scan is 24 times smaller than a color (24-bit) scan (uncompressed).","a":true,"e":"With the same number of pixels there are 24 ÷ 1 = 24 times fewer bits."},
+   {"s":"A scanner's “19200 dpi interpolation” label states its real resolution.","a":false,"e":"Real detail is the optical resolution. Interpolation is approximate pixels added by software; it gives no new detail."},
+   {"s":"In a searchable PDF the page looks like a picture, yet the text can be searched.","a":true,"e":"The OCR result is placed over the picture as an invisible text layer."}]
   </script></div>
 </section>
 
@@ -703,7 +703,7 @@ code{color:var(--accent)}
 
   <h3>Procedure</h3>
   <div class="w-order" data-title="Lab work sequence" data-desc="In what order is a document digitised? Put the stages in the correct order."><script type="application/json">
-  ["Cleaning of the scanner glass and preparation of documents (removal of scraps)","Connect the scanner and check Settings → Printers and Scanners","Determine the task: read, OCR, print or archive","Select the DPI, color mode and format","Set the preview and scan area","Scan and check the result (turn, blank page, read)","Compile a multi-page PDF and perform OCR if needed","Name the file according to a rule and save it in the desired folder"]
+  ["Clean the scanner glass and prepare the document (remove paper clips)","Connect the scanner and check it in Settings → Printers and scanners","Define the task: reading, OCR, printing or archiving","Choose DPI, color mode and format","Preview and mark the scan area","Scan and check the result (rotation, blank page, readability)","Assemble a multi-page PDF and run OCR if needed","Name the file by the rule and save it in the right folder"]
   </script></div>
 
   <h3>Stage 1. Connect and check the scanner</h3>
@@ -788,7 +788,7 @@ code{color:var(--accent)}
       var p=g('p').split('x'), mmW=parseFloat(p[0]), mmH=parseFloat(p[1]), d=+g('d'), b=+g('b'), f=g('f');
       var W=Math.round(mmW/25.4*d), H=Math.round(mmH/25.4*d), raw=W*H*b/8, warn='', k=1, bb=b;
       if(f==='png') k=(b===1?0.15:0.5);
-      if(f==='jpg'){ if(b===1){ bb=8; warn='JPEG does not support 1-bit black and white mode image is saved as gray (8 bits), file enlarges.'; } k=0.1; }
+      if(f==='jpg'){ if(b===1){ bb=8; warn='JPEG does not support 1-bit black-and-white mode — the picture is saved as grayscale (8 bits) and the file gets bigger.'; } k=0.1; }
       if(f==='pdf') k=0.1;
       var est=W*H*bb/8*k;
       w.querySelector('[data-o="px"]').textContent=W+' × '+H;
@@ -796,8 +796,8 @@ code{color:var(--accent)}
       w.querySelector('[data-o="raw"]').textContent=mb(raw);
       w.querySelector('[data-o="est"]').textContent='≈ '+mb(est);
       w.querySelector('[data-o="arc"]').textContent='≈ '+mb(est*100);
-      if(!warn && d>=1200) warn='1200 dpi for a small original (slide, stamp, miniature photo) only.';
-      if(!warn && d<=75) warn='75 dpi for quick preview only: small text may not be readable.';
+      if(!warn && d>=1200) warn='1200 dpi is only for small originals (slide, stamp, small photo). It is excessive for a document.';
+      if(!warn && d<=75) warn='75 dpi is only for quick viewing: small text may be unreadable.';
       w.querySelector('.a07-w').innerHTML=warn?':ik-ogoh: '+warn:'';
       w.querySelector('.a07-bar i').style.width=Math.min(100,Math.log10(Math.max(est,1e3)/1e3)/Math.log10(1e5)*100)+'%';
       var pg=w.querySelector('.a07-pg'), sc=130/Math.max(mmW,mmH); pg.style.width=mmW*sc+'px'; pg.style.height=mmH*sc+'px';
@@ -833,21 +833,21 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a07-sc'); if(!w) return;
     var S=[
-      {t:'<b>1 OCR is the process.</b> To convert a page of text (A4) from the library book to Word, you need a searchable file.',mm:[210,297],
+      {t:'<b>1. OCR.</b> You need a searchable file to move one page (A4) of text from a library book into Word.',mm:[210,297],
        ok:function(d,b,f){ return d===300&&b!==24&&f==='pdf'; },
-       x:'For OCR, 300 dpi is the optimal balance: fewer characters are "lost", more increase time and volume, with almost no improvement in resolution.'},
-      {t:'<b>2. Oila arxivi.</b> Buvining eski 10×15 sm fotosuratini saqlash; keyinchalik uni 20×30 sm qilib chop etish rejalashtirilgan.',mm:[100,150],
+       x:'300 dpi is the best balance for OCR: with less, letters “break”; with more, time and size grow while accuracy barely improves. Color is not needed (grayscale or black and white); the result is a searchable PDF.'},
+      {t:'<b>2. Family archive.</b> Preserve grandmother\'s old 10×15 cm photo; it is to be printed later at 20×30 cm.',mm:[100,150],
        ok:function(d,b,f){ return d>=600&&b===24&&(f==='bmp'||f==='png'); },
-       x:'To print at 2x magnification and 300 dpi, the scan must be at least 600 dpi. Color (even if the old photo is yellowish color information is required for later editing), lossless format: TIFF or PNG.'},
-      {t:'<b>The portal.</b> You need to upload a two-page extension (≈ A5) of the passport. Requirement: color JPEG, file size not exceeding 1 MB, data must be clearly readable.',mm:[148,210],
+       x:'To print at 2× size at 300 dpi, the scan must be at least 600 dpi. Color (even if the old photo has yellowed, the color data will be needed for later editing) and a lossless format: TIFF or PNG.'},
+      {t:'<b>3. Portal.</b> Upload a two-page passport spread (≈ A5). Requirement: color JPEG, file size no more than 1 MB, the data clearly readable.',mm:[148,210],
        ok:function(d,b,f,e){ return d>=150&&d<=200&&b===24&&f==='jpg'&&e<=1e6; },
-       x:'150–200 dpi rangli JPEG ≈ 0,3–0,6 MB — talabga sig‘adi va matn o‘qiladi. 300 dpi da ≈ 1,3 MB — chegaradan oshadi; 75 dpi da mayda yozuv o‘qilmaydi.'},
-      {t:'<b>4. Drawing of the figure.</b> E-mail the A4 drawing (black lines only) of Engineering Graphics to your teacher.',mm:[210,297],
+       x:'A 150–200 dpi color JPEG ≈ 0.3–0.6 MB — fits the requirement and the text is readable. At 300 dpi ≈ 1.3 MB — over the limit; at 75 dpi small print is unreadable.'},
+      {t:'<b>4. Drawing.</b> Send an A4 drawing (black lines only) for “Engineering graphics” to the teacher by e-mail.',mm:[210,297],
        ok:function(d,b,f){ return d>=300&&d<=600&&b===1&&(f==='pdf'||f==='bmp'); },
-       x:'For thinner lines, the 300600 dpi black-and-white (1 bit) file is small and the lines are crisp. Format: PDF (or TIFF). JPEG does not support black-and-whites and leaves a noise around the line.'},
-      {t:'<b>5 - Check the box.</b> Attach a store check (80×200 mm) to the mission report: the document is read on screen in accounting.',mm:[80,200],
+       x:'For thin lines 300–600 dpi black and white (1 bit) — a small file with crisp lines. Format: PDF (or TIFF). JPEG does not support black and white and leaves “noise” around lines.'},
+      {t:'<b>5. Receipt.</b> Attach a shop receipt (80×200 mm) to a business trip report: accounting will read the document on screen.',mm:[80,200],
        ok:function(d,b,f){ return d>=200&&d<=300&&b===8&&(f==='pdf'||f==='jpg'); },
-       x:'The thermal edge is blurry: gray mode (8 bits) preserves the blurry text better than black and white. 200300 dpi, PDF or JPEG size several hundred KB.'}
+       x:'A thermal receipt is faint: grayscale (8 bits) preserves faint print better than black and white. 200–300 dpi, PDF or JPEG — a few hundred KB.'}
     ];
     var list=w.querySelector('.a07-list');
     function est(s,d,b,f){ var W=Math.round(s.mm[0]/25.4*d), H=Math.round(s.mm[1]/25.4*d), bb=b, k=1; if(f==='png') k=(b===1?0.15:0.5); if(f==='jpg'){ if(b===1) bb=8; k=0.1; } if(f==='pdf') k=0.1; return W*H*bb/8*k; }
@@ -856,8 +856,8 @@ code{color:var(--accent)}
       var r=document.createElement('div'); r.className='a07-row';
       r.innerHTML='<div class="a07-t">'+s.t+'</div><div class="a07-s">'+
         '<select data-q="d" aria-label="DPI"><option value="">DPI…</option><option>75</option><option>150</option><option>200</option><option>300</option><option>600</option><option>1200</option></select>'+
-        '<select data-q="b" aria-label="Rang"><option value="">The color...</option><option value="1">Black and white</option><option value="8">Brownish</option><option value="24">Colored</option></select>'+
-        '<select data-q="f" aria-label="Format"><option value="">The format...</option><option value="bmp">TIFF or BMP</option><option value="png">PNG</option><option value="jpg">JPEG</option><option value="pdf">PDF</option></select>'+
+        '<select data-q="b" aria-label="Rang"><option value="">Color…</option><option value="1">Black and white</option><option value="8">Grayscale</option><option value="24">Color</option></select>'+
+        '<select data-q="f" aria-label="Format"><option value="">Format…</option><option value="bmp">TIFF / BMP</option><option value="png">PNG</option><option value="jpg">JPEG</option><option value="pdf">PDF</option></select>'+
         '<span class="a07-e">—</span></div><div class="a07-x"></div>';
       list.appendChild(r);
       r.querySelectorAll('select').forEach(function(sel){ sel.addEventListener('change',function(){ var v=vals(r); r.querySelector('.a07-e').textContent=(v.d&&v.b&&v.f)?'≈ '+mb(est(s,v.d,v.b,v.f)):'—'; }); });
@@ -868,7 +868,7 @@ code{color:var(--accent)}
       S.forEach(function(s,i){ var v=vals(rows[i]), good=!!(v.d&&v.b&&v.f)&&s.ok(v.d,v.b,v.f,est(s,v.d,v.b,v.f));
         rows[i].className='a07-row '+(good?'y':'n'); if(good) ok++;
         rows[i].querySelector('.a07-x').innerHTML=(good?':ik-ok: ':':ik-xato: ')+s.x; });
-      w.querySelector('.a07-tot').innerHTML=ok===S.length?':ik-kubok: 5 / 5 — siz skanerlash bo‘yicha maslahatchi bo‘la olasiz!':':ik-ogoh: '+ok+' / '+S.length+' That\'s right. Rearrange the red situations by commentary.';
+      w.querySelector('.a07-tot').innerHTML=ok===S.length?':ik-kubok: 5 / 5 — you can be a scanning consultant!':':ik-ogoh: '+ok+' / '+S.length+' correct. Readjust the red situations according to the explanation.';
     });
   })();
   </script>
@@ -905,19 +905,19 @@ code{color:var(--accent)}
         var sh=document.createElement('div'); sh.className='a07-sh'; sh.style.transform='rotate('+p.r+'deg)';
         if(p.n){ sh.innerHTML='<b>'+p.n+'-bet</b><i style="top:32px"></i><i style="top:44px"></i><i style="top:56px"></i><i style="top:68px;right:30px"></i><small>'+p.n+'/5</small>'; }
         var bt=document.createElement('div'); bt.className='a07-btns';
-        [['◀',function(){ if(i>0){ var t=P[i-1]; P[i-1]=P[i]; P[i]=t; } },'Chapga'],['▶',function(){ if(i<P.length-1){ var t=P[i+1]; P[i+1]=P[i]; P[i]=t; } },'O‘ngga'],['90°',function(){ p.r=(p.r+90)%360; },'Burish'],['✕',function(){ P.splice(i,1); },'O‘chirish']].forEach(function(a){
+        [['◀',function(){ if(i>0){ var t=P[i-1]; P[i-1]=P[i]; P[i]=t; } },'To the left'],['▶',function(){ if(i<P.length-1){ var t=P[i+1]; P[i+1]=P[i]; P[i]=t; } },'To the right'],['90°',function(){ p.r=(p.r+90)%360; },'Burish'],['✕',function(){ P.splice(i,1); },'Delete']].forEach(function(a){
           var b=document.createElement('button'); b.type='button'; b.textContent=a[0]; b.setAttribute('aria-label',a[2]+' '+(i+1)); b.addEventListener('click',function(){ if(!c.isConnected||P[i]!==p) return; a[1](); draw(); }); bt.appendChild(b); });
         c.appendChild(sh); c.appendChild(bt); box.appendChild(c);
       });
     }
     w.querySelector('.a07-save').addEventListener('click',function(){
       var e=[];
-      if(P.some(function(p){ return !p.n; })) e.push('There is still a blank page');
-      if(P.filter(function(p){ return p.n; }).length<5) e.push('Click Scan again when the desired page has been deleted');
-      if(P.some(function(p){ return p.r!==0; })) e.push('there is a page turned');
+      if(P.some(function(p){ return !p.n; })) e.push('there is still a blank page');
+      if(P.filter(function(p){ return p.n; }).length<5) e.push('a needed page was deleted — press “Rescan”');
+      if(P.some(function(p){ return p.r!==0; })) e.push('there is a rotated page');
       var ord=P.filter(function(p){ return p.n; }).map(function(p){ return p.n; }).join(',');
-      if(ord!=='1,2,3,4,5') e.push('tartib: '+ord.replace(/,/g,' → '));
-      msg.innerHTML=e.length?':ik-xato: PDF hali tayyor emas: '+e.join('; ')+'.':':ik-ok: shartnoma.pdf saqlandi: 5 sahifa, to‘g‘ri tartibda. Endi OCR ni yoqib, qidiriladigan PDF qiling!';
+      if(ord!=='1,2,3,4,5') e.push('order: '+ord.replace(/,/g,' → '));
+      msg.innerHTML=e.length?':ik-xato: The PDF is not ready yet: '+e.join('; ')+'.':':ik-ok: shartnoma.pdf saved: 5 pages in the right order. Now turn on OCR and make a searchable PDF!';
     });
     w.querySelector('.a07-reset').addEventListener('click',init);
     init();
@@ -932,10 +932,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Double the DPI","task":"<p>A4 document in color BMP at 300 dpi <b>26,1 MB or more</b>What if the same document was scanned at 600 dpi?</p>","predict":{"q":"What's the approximate volume?","o":["≈ 52 MB","≈ 104 MB","≈ 26 MB","≈ 39 MB"],"a":1},"result":"≈ 104,4 MB","why":"Kenglik ham, balandlik ham 2 baravar piksel oladi: 2 × 2 = 4 baravar.","more":"So that's four times as much space and time in 600 dpi versus every probability."},
-   {"t":"Qora-oq JPEG","task":"<p>The student is in Windows Scan <b>Black and white</b> and the <b>JPEG</b> format is selected.</p>","predict":{"q":"Nima bo‘ladi?","o":["Minimum file output","The image will be saved as a grey JPEG or the application offers another format","Skaner ishlamaydi","The file will be colored"],"a":1},"result":"1-bit mode not available in JPEG","why":"JPEG can only store gray and color images. PDF, TIFF or PNG are more accurate for black-and-white documents.","more":"This results in a file that is larger than expected and creates compression noise around the lines."},
-   {"t":"OCR and lower permissions","task":"<p>The page was scanned at 75 dpi and OCRed.</p>","predict":{"q":"What will the result be?","o":["Mukammal matn","Multiple errors: character recognition is incorrect","OCR makes the image colorful","The file comes out empty"],"a":1},"result":"Ko‘p xatolar","why":"Bir harfga juda kam piksel to‘g‘ri keladi; tanish dasturi «e» ni «c» bilan, «rn» ni «m» bilan adashtiradi.","more":"The typical recommendation for OCR is 300 dpi."},
-   {"t":"Qiyshiq varaq","task":"<p>The document was scanned by inserting it into the glass at a 5° angle. <b>Deskew</b> is pressed.</p>","predict":{"q":"What does Deskew do?","o":["Rotate the page","Rangni o‘chiradi","Increases DPI","Delete the blank page"],"a":0},"result":"Automatically correct difficulty","why":"The program finds the orientation of the text lines and turns the page back to that angle.","more":"A straight sheet is still better: the curve blurs the image a bit."}]
+  [{"t":"DPI twice as high","task":"<p>An A4 document as a 300 dpi color BMP is <b>26.1 MB</b>. What if the same document is scanned at 600 dpi?</p>","predict":{"q":"About how big will it be?","o":["≈ 52 MB","≈ 104 MB","≈ 26 MB","≈ 39 MB"],"a":1},"result":"≈ 104,4 MB","why":"Both width and height get twice the pixels: 2 × 2 = 4 times.","more":"So “600 dpi just in case” means 4 times more space and time."},
+   {"t":"Black-and-white JPEG","task":"<p>A student chose <b>Black and white</b> mode and <b>JPEG</b> format in Windows Scan.</p>","predict":{"q":"What happens?","o":["The smallest file results","The picture is saved as a grayscale JPEG, or the program offers another format","The scanner does not work","The file will be in color"],"a":1},"result":"JPEG has no 1-bit mode","why":"JPEG can store only grayscale and color images. For a black-and-white document PDF, TIFF or PNG is better.","more":"As a result the file is bigger than expected and compression “noise” appears around lines."},
+   {"t":"OCR and low resolution","task":"<p>A book page was scanned at 75 dpi and OCR was run.</p>","predict":{"q":"What will the result be?","o":["Mukammal matn","Many errors: letters are recognized wrongly","OCR makes the picture color","The file comes out empty"],"a":1},"result":"Many errors","why":"Too few pixels fall on each letter; the recognition program confuses “e” with “c” and “rn” with “m”.","more":"The usual recommendation for OCR is 300 dpi."},
+   {"t":"Skewed sheet","task":"<p>A document was scanned lying 5° skewed on the glass. <b>Deskew</b> was pressed in NAPS2.</p>","predict":{"q":"What does Deskew do?","o":["Straightens the page by rotating it","Removes the color","Increases the DPI","Deletes the blank page"],"a":0},"result":"The skew is corrected automatically","why":"The program finds the direction of the text lines and rotates the page back by that angle.","more":"A correctly placed sheet is still better: rotation blurs the image slightly."}]
   </script></div>
 
   <h3>Report format</h3>
@@ -957,15 +957,15 @@ code{color:var(--accent)}
   <p class="lead-p">7 tasks from easy to hard, all checked automatically. The “Settings selection trainer” and the “NAPS2 simulator” above also count as tasks.</p>
 
   <div class="w-match" data-title="1. Scanner type and its purpose" data-desc="Match each device with the task that suits it best."><script type="application/json">
-  [["Planshetli skaner","Cover of a book, thick document, photo"],["Document scanner with ADF","Quickly digitize an archive with hundreds of pages"],["Dupleks rejim","Scan both sides of the sheet in one pass"],["MFP (multifunctional device)","Print, copy and scan in the office on one device"],["Scanner of the slide","Digitize old negatives and slides in high DPI"],["Smartphone scanner app","Quick copy of a document without scanner"]]
+  [["Flatbed scanner","Book page, thick document, photograph"],["Document scanner with ADF","Quickly digitizing an archive of hundreds of sheets"],["Duplex mode","Scanning both sides of a sheet in one pass"],["MFP (multifunction device)","Printing, copying and scanning in one device in the office"],["Film (slide) scanner","Digitizing old negatives and slides at high DPI"],["Smartphone scanner app","A quick document copy where there is no scanner"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Windows tools" data-desc="Questions about the menus and settings of scanning tools."><script type="application/json">
-  [{"q":"In Windows Scan, which item is changed to use the scanner over ADF?","o":["Source → Feeder","File type is","Color mode →","Save file to"],"a":0,"e":"Source: Flatbed glass, Feeder automatic feeder."},
-   {"q":"How quickly do you run Windows Fax and Scan?","o":["Win+R → wfs","Win+R → msinfo32","Win+R → dxdiag","Win+R → ncpa.cpl"],"a":0,"e":"wfs Windows Fax and Scan. Select the scan mode below to scan."},
-   {"q":"Where does Windows Scan typically store scans?","o":["Rasmlar\\Scans papkasiga","Ish stoliga","C:\\Windows ga","Yuklanmalar\\Temp ga"],"a":0,"e":"You can change the folder in Save file to."},
-   {"q":"In which section of the Device Manager is the scanner?","o":["Imaging devices","Displey adapterlari","Tarmoq adapterlari","Disk qurilmalari"],"a":0,"e":"Some MFPs also provide a separate entry in the Printers or Software devices section."},
-   {"q":"Which tool is best for creating a searchable PDF with multiple pages?","o":["NAPS2 (with OCR enabled)","Windows Fax and Scan","Paint","Bloknot"],"a":0,"e":"Windows Fax and Scan har bir sahifani alohida rasm qilib saqlaydi; NAPS2 bitta PDF ga yig‘adi va OCR qiladi."}]
+  [{"q":"Which item do you change to use the scanner via the ADF in the Windows Scan app?","o":["Source → Feeder","File type → PDF","Color mode → Color","Save file to"],"a":0,"e":"Source: Flatbed — the glass, Feeder — the automatic feeder."},
+   {"q":"How do you quickly launch Windows Fax and Scan?","o":["Win+R → wfs","Win+R → msinfo32","Win+R → dxdiag","Win+R → ncpa.cpl"],"a":0,"e":"wfs — Windows Fax and Scan. To scan, choose the Scan mode at the bottom."},
+   {"q":"Where does Windows Scan save scans by default?","o":["To the Pictures\\Scans folder","Ish stoliga","C:\\Windows ga","To Downloads\\Temp"],"a":0,"e":"You can change the folder under “Save file to”."},
+   {"q":"Which section of Device Manager is the scanner in?","o":["Imaging devices","Displey adapterlari","Tarmoq adapterlari","Disk drives"],"a":0,"e":"Some MFPs also have separate entries under “Printers” or “Software devices”."},
+   {"q":"Which tool suits creating a multi-page searchable PDF?","o":["NAPS2 (with OCR enabled)","Windows Fax and Scan","Paint","Bloknot"],"a":0,"e":"Windows Fax and Scan saves each page as a separate image; NAPS2 combines them into one PDF and runs OCR."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. Size of a scan file" data-desc="Four lines: original width (mm), height (mm), DPI, colour depth (bits: 1, 8 or 24). Make the pixel dimensions integers with round() and print «Piksel: WxH», then print the uncompressed size (1 MB = 10⁶ bytes) to one decimal place as «Hajm: X MB»." data-stdin="210\n297\n300\n24">
@@ -1012,20 +1012,20 @@ else:
   </script></div>
 
   <div class="w-order" data-title="5. Searchable PDF with OCR" data-desc="Put in order the steps for getting a searchable PDF from a paper document in NAPS2."><script type="application/json">
-  ["Creating a profile: driver (WIA/TWAIN), Feeder, A4, 300 dpi, gray color is used to create the profile","Put the sheets in ADF and click Scan","Sort pages and turn the page backwards","Delete blank pages and Deskew","Enable OCR and select the document language","Save PDF and name the file by rule","Open the PDF and use Ctrl+F to search for a word"]
+  ["Create a profile: driver (WIA/TWAIN), Feeder, A4, 300 dpi, grayscale","Put the sheets into the ADF and press the Scan button","Put the pages in order and rotate an upside-down page","Delete blank pages and apply Deskew","Turn on OCR and choose the document language","Save PDF and name the file by the rule","Open the PDF and check by searching for a word with Ctrl+F"]
   </script></div>
 
   <div class="w-quiz" data-title="6. Choose the format" data-desc="The most suitable file format for each case."><script type="application/json">
-  [{"q":"It's a 12-page contract, and it should be sent in one file.","o":["PDF","JPEG","BMP","PNG"],"a":0,"e":"PDF is a multi-page document container."},
-   {"q":"An archival copy of a unique photo for the museum should not lose quality at all.","o":["TIFF","JPEG (low quality)","GIF","Faqat PDF"],"a":0,"e":"Stores TIFF uncompressed or compressed without loss of quality archive standard."},
-   {"q":"Send the scanned photo to a friend via messenger.","o":["JPEG","TIFF","BMP","Siqilmagan PDF"],"a":0,"e":"JPEG small size, no visible loss."},
-   {"q":"A black and white electrical schematic, the lines should be clear, the volume small.","o":["PDF or TIFF (1 bit)","JPEG","BMP 24 bit","GIF animatsiya"],"a":0,"e":"1 bitli tasvir maxsus siqiladi va juda kichik bo‘ladi; JPEG chiziq atrofida shovqin beradi."}]
+  [{"q":"A 12-page contract that must be sent as a single file.","o":["PDF","JPEG","BMP","PNG"],"a":0,"e":"PDF is a container for a multi-page document."},
+   {"q":"An archive copy of a rare photo for a museum — no quality must be lost at all.","o":["TIFF","JPEG (low quality)","GIF","PDF only"],"a":0,"e":"TIFF stores uncompressed or losslessly compressed — the archive standard."},
+   {"q":"Sending a scanned photo to a friend in a messenger.","o":["JPEG","TIFF","BMP","Uncompressed PDF"],"a":0,"e":"JPEG — small size with no visible loss."},
+   {"q":"A black-and-white circuit diagram: lines must stay crisp and the size small.","o":["PDF or TIFF (1 bit)","JPEG","BMP 24 bit","GIF animation"],"a":0,"e":"A 1-bit image is compressed with special methods and becomes very small; JPEG adds noise around lines."}]
   </script></div>
 
   <div class="w-trials" data-title="7. Fault diagnosis" data-desc="Find the cause from the symptom."><script type="application/json">
-  [{"t":"Vertical line on each screen","task":"<p>On a tablet scanner, there's a thin vertical line in the same place on all of the scans.</p>","predict":{"q":"Most likely cause?","o":["Smudge on glass or sensor window","DPI too high","Format noto‘g‘ri","USB cable length"],"a":0},"result":"Dust or dust in glass","why":"As the frame moves, the sensor cuts a single point of light across its entire length -- which is especially common in ADF scanners -- where there's a narrow strip of glass.","more":"Cover the bottle with a dry, soft cloth."},
-   {"t":"Scanner not listed","task":"<p>The MFP prints, but Windows Scan says No scanners were detected.</p>","predict":{"q":"What will be checked first?","o":["Whether the scanner part driver/full package is installed","Monitor kabeli","Klaviatura tili","Ekran ruxsati"],"a":0,"e":""},"result":"Skaner drayveri","why":"Ko‘p MFP larda Windows avtomatik faqat printer drayverini o‘rnatadi; skaner qismi uchun ishlab chiqaruvchining to‘liq paketi kerak bo‘ladi.","more":"Working with drivers Lab 17."},
-   {"t":"ADF tiqildi","task":"<p>The ADF stopped at the second sheet and issued a Paper jam message.</p>","predict":{"q":"Most likely cause?","o":["The sheets are stapled or embossed","DPI past","PDF format","Kulrang rejim"],"a":0},"result":"Varaqlar tayyorlanmagan","why":"A staple, a scraper, or sticky or twisted sheets are used to stitch the conveyor rollers.","more":"Separate the sheets into yelpig before stacking and align the edges."}]
+  [{"t":"A vertical line on every scan","task":"<p>On a flatbed scanner every scan has a thin vertical line in the same place.</p>","predict":{"q":"Most likely cause?","o":["A spot or dust on the glass or sensor window","DPI is too high","Wrong format","The USB cable is long"],"a":0},"result":"A spot or dust on the glass","why":"As the carriage moves, the sensor “draws” a spot at one point along the whole length. This is especially common in ADF scanners, which have a narrow glass strip.","more":"Wipe the glass with a dry soft cloth."},
+   {"t":"The scanner is not in the list","task":"<p>The MFP prints, but Windows Scan says “No scanners were detected”.</p>","predict":{"q":"What should be checked first?","o":["Whether the driver / full software package for the scanner part is installed","Monitor cable","Keyboard language","Screen resolution"],"a":0,"e":""},"result":"Scanner driver","why":"On many MFPs Windows automatically installs only the printer driver; the scanner part needs the manufacturer's full package.","more":"Working with drivers is covered in Lab work 17."},
+   {"t":"ADF tiqildi","task":"<p>The ADF stopped at the second sheet and reported “Paper jam”.</p>","predict":{"q":"Most likely cause?","o":["The sheets are stapled or crumpled","DPI past","PDF format","Grayscale mode"],"a":0},"result":"The sheets were not prepared","why":"Staples, paper clips, stuck or bent sheets jam the feed rollers.","more":"Fan the sheets apart before loading the stack and even out the edges."}]
   </script></div>
 </section>
 
@@ -1075,23 +1075,23 @@ else:
     <script>
     (function(){
       var w=document.getElementById('a07-boss'); if(!w) return;
-      var D=[['Black and white photographs of the department team in the 1990s (10x15)','B','Photo archive high DPI and TIFF with no loss of quality. Black-and-white photo also has gray tones, so 1-bit Chart is not suitable.'],
-        ['140-page manual of the educational method (unbound sheets)','A','Ko‘p varaq — ADF; keyin qidirish kerak — OCR, 300 dpi kulrang.'],
-        ['Hand-drawn electrical schematic of the laboratory stand','C','Thin black lines 1-bit high DPI, PDF.'],
-        ['Rector \' s order with colored seal and signature (2 pages)','D','Muhr va imzo rangi muhim — rangli; ekranda o‘qish uchun 200 dpi yetarli.'],
-        ['Minutes of meetings of the department (60 unbound sheets, text)','A','Text, multi-page, search OCR profile is used.'],
-        ['Diplomas and honorary badges received by students (color blanks)','D','The official form is in color color PDF, 200 dpi.']];
+      var D=[['Black-and-white photos of the department staff from the 1990s (10×15)','B','A photo archive — high DPI and lossless TIFF. A black-and-white photo also has shades of gray, so 1-bit “Drawing” does not fit.'],
+        ['The manuscript of a 140-page study guide (loose sheets)','A','Many sheets — ADF; it must be searched later — OCR, 300 dpi grayscale.'],
+        ['A hand-drawn circuit diagram of a lab test bench','C','Thin black lines — 1-bit high DPI, PDF.'],
+        ['The rector\'s order with a color seal and signature (2 pages)','D','The color of the seal and signature matters — color; 200 dpi is enough for on-screen reading.'],
+        ['Minutes of department meetings (60 loose sheets, text)','A','Text, many pages, search — the OCR profile.'],
+        ['Diplomas and certificates of honor received by students (color forms)','D','A color official form — color PDF, 200 dpi.']];
       var box=w.querySelector('.a07-docs');
       D.forEach(function(d,i){ var r=document.createElement('div'); r.className='a07-d';
         r.innerHTML='<span>'+(i+1)+'. '+d[0]+'</span><select aria-label="Profil '+(i+1)+'"><option value="">Profil…</option><option>A</option><option>B</option><option>C</option><option>D</option></select>'; box.appendChild(r); });
       w.querySelector('.a07-bc').addEventListener('click',function(){
         var rows=box.querySelectorAll('.a07-d'), ok=0, ex=[];
-        D.forEach(function(d,i){ var v=rows[i].querySelector('select').value, g=v===d[1]; rows[i].className='a07-d '+(g?'y':'n'); if(g) ok++; else ex.push((i+1)+'-hujjat: '+d[2]); });
+        D.forEach(function(d,i){ var v=rows[i].querySelector('select').value, g=v===d[1]; rows[i].className='a07-d '+(g?'y':'n'); if(g) ok++; else ex.push((i+1)+'-document: '+d[2]); });
         var nm=w.querySelector('.a07-name').value.trim(), nok=nm==='2026-11-14_sertifikat_abdullayev.pdf';
-        var html=(ok===6?':ik-ok: Profillar: 6 / 6.':':ik-xato: Profillar: '+ok+' / 6.')+(ex.length?'<br>'+ex.join('<br>'):'');
-        if(nok) html+='<br>:ik-ok: Fayl nomi to‘g‘ri.';
-        else { var why=[]; if(/[A-Z]/.test(nm)) why.push('there is a capital letter'); if(/\s/.test(nm)) why.push('there is space'); if(!/\.pdf$/.test(nm)) why.push('.pdf kengaytmasi yo‘q'); if(!/^2026-11-14_/.test(nm)) why.push('the date should start in YYYY-MM-DD'); html+='<br>:ik-xato: Fayl nomi qoidaga mos emas'+(why.length?': '+why.join(', '):'')+'.'; }
-        if(ok===6&&nok) html+='<br>:ik-kubok: Arxiv rejasi tasdiqlandi! +50 XP';
+        var html=(ok===6?':ik-ok: Profiles: 6 / 6.':':ik-xato: Profiles: '+ok+' / 6.')+(ex.length?'<br>'+ex.join('<br>'):'');
+        if(nok) html+='<br>:ik-ok: The file name is correct.';
+        else { var why=[]; if(/[A-Z]/.test(nm)) why.push('there is a capital letter'); if(/\s/.test(nm)) why.push('there is a space'); if(!/\.pdf$/.test(nm)) why.push('.pdf kengaytmasi yo‘q'); if(!/^2026-11-14_/.test(nm)) why.push('the date must come first as YYYY-MM-DD'); html+='<br>:ik-xato: The file name does not follow the rule'+(why.length?': '+why.join(', '):'')+'.'; }
+        if(ok===6&&nok) html+='<br>:ik-kubok: The archive plan is approved! +50 XP';
         w.querySelector('.a07-r').innerHTML=html;
       });
     })();
@@ -1111,11 +1111,11 @@ else:
     <li>File name: date_type_surname; do not leave personal scans on a shared computer.</li>
   </ol></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the approximate pixel size of an A4 sheet scanned at 200 dpi?","o":["1654 × 2339","2480 × 3508","827 × 1169","3307 × 4677"],"a":0,"e":"210 ÷ 25,4 × 200 ≈ 1654; 297 ÷ 25,4 × 200 ≈ 2339."},
-   {"q":"What is the best setting for OCR text?","o":["300 dpi, grey or brown","75 dpi, colored, JPEG","1200 dpi, colored BMP","150 dpi, black and white GIF"],"a":0,"e":"300 dpi is the balance between familiarity and volume."},
-   {"q":"The same document in gray (8 bit) mode is 8.7 MB (unleashed).","o":["≈ 26,1 MB","≈ 17,4 MB","≈ 8,7 MB","≈ 69,6 MB"],"a":0,"e":"24 ÷ 8 = 3 baravar."},
-   {"q":"The optical resolution of the scanner is 1200 dpi, and the interpolation is 9600 dpi.","o":["1200 dpi","9600 dpi","10 800 dpi","Ikkalasi ham"],"a":0,"e":"Interpolation does not add new detail."},
-   {"q":"10 sheets scanned in duplex mode, 3 of which have blank backs. How many useful pages are left in the PDF?","o":["17","20","10","13"],"a":0,"e":"10 × 2 = 20 sahifa, 3 bo‘sh sahifa o‘chiriladi — 17."}]
+  [{"q":"About what pixel size does an A4 sheet scanned at 200 dpi have?","o":["1654 × 2339","2480 × 3508","827 × 1169","3307 × 4677"],"a":0,"e":"210 ÷ 25,4 × 200 ≈ 1654; 297 ÷ 25,4 × 200 ≈ 2339."},
+   {"q":"Which setting is best for OCR of text?","o":["300 dpi, grayscale, PDF","75 dpi, color, JPEG","1200 dpi, color, BMP","150 dpi, black and white, GIF"],"a":0,"e":"300 dpi is the balance between recognition accuracy and size."},
+   {"q":"The same document in grayscale (8-bit) mode is 8.7 MB (uncompressed). How much will it be in color mode?","o":["≈ 26,1 MB","≈ 17,4 MB","≈ 8,7 MB","≈ 69,6 MB"],"a":0,"e":"24 ÷ 8 = 3 baravar."},
+   {"q":"A scanner says “optical resolution 1200 dpi, interpolation 9600 dpi”. Which of them is the real resolution?","o":["1200 dpi","9600 dpi","10 800 dpi","Both of them"],"a":0,"e":"Interpolation adds no new detail."},
+   {"q":"In duplex mode 10 sheets were scanned, and the back side of 3 of them is blank. How many useful pages remain in the PDF?","o":["17","20","10","13"],"a":0,"e":"10 × 2 = 20 pages, 3 blank pages are deleted — 17."}]
   </script></div>
 </section>
 
@@ -1137,18 +1137,18 @@ else:
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Comparative analysis of printers, scanners and MFPs”</b> (4 hours). In Lab work 6 you looked at the printer and MFP side; this time focus on the <b>scanning capabilities</b>. Choose at least 3 devices according to your variant, take their parameters from official sources (optical resolution, colour depth, speed, ADF capacity, duplex, interface, supported formats and software), make a comparison table and give a recommendation for the task.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Tablet scanners for the home: two low-cost models from different manufacturers and one mid-range model with optical access, interface, software.",
-   "Duplex document scanners with ADF for the office: speed (page/minute), ADF capacity, recommended daily load, OCR software.",
-   "MFPs for a small office: scanner part (tablet + ADF, duplex), network scan (to email, folder), comparison with the printer part.",
-   "Scanners for photo archiving: a tablet photo scanner and a film (slide) scanner optical resolution, color depth, film adapter.",
-   "Portable scanners: a hand-held scanner, mobile sheet scanner and smartphone app quality, speed and convenience.",
-   "Book scanners for the library (top-up) and a simple tablet scanner book backbone saving, speed, quality.",
-   "Departmental archive project: Select a scanner for the 5000-page archives time estimate, file size (DPI and format), storage location.",
-   "Smartphone scanner apps (at least 3 of them): perspective correction, OCR, export to PDF, storage in the cloud and privacy settings.",
-   "A scanner and MFP for a service center that works with official documents: ID card scan, security, speed.",
-   "A method of partial scanning for engineering drawings with wide format (A3 and larger) scanners and an A4 scanner.",
-   "A comparison of scanning software: Windows Scan, Windows Fax and Scan, NAPS2 and the manufacturer's software Table of contents.",
-   "A multifunctional solution for the school: a low-cost MFP and separate scanner + printer combination price range, consumables, quality of scanning."]
+  ["Flatbed scanners for home: cheap models from two different manufacturers and one mid-range model — optical resolution, interface, software.",
+   "Duplex document scanners with ADF for the office: speed (pages/minute), ADF capacity, recommended daily load, OCR software.",
+   "MFPs for a small office: the scanner part (flatbed + ADF, duplex), network scanning (to e-mail, to a folder), comparison with the printer part.",
+   "Scanners for a photo archive: a flatbed photo scanner and a film (slide) scanner — optical resolution, color depth, film adapter.",
+   "Portable scanners: handheld (pen) scanner, mobile sheet-fed scanner and smartphone app — quality, speed, convenience.",
+   "Book scanners for a library (overhead) and an ordinary flatbed scanner — protecting the book spine, speed, quality.",
+   "Department archive project: choose a scanner for a 5,000-page archive — time estimate, file size (by DPI and format), storage.",
+   "Smartphone scanner apps (at least 3): perspective correction, OCR, PDF export, cloud saving and privacy terms.",
+   "Scanners and MFPs for a service center working with official documents: ID card scanning, security, speed.",
+   "Wide-format (A3 and larger) scanners for engineering drawings and the method of scanning in parts with an A4 scanner.",
+   "Comparison of scanning programs: Windows Scan, Windows Fax and Scan, NAPS2 and manufacturer software — a feature table.",
+   "A “multifunction” solution for a school: a cheap MFP versus a separate scanner + printer — price class, consumables, scan quality."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1491,7 +1491,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

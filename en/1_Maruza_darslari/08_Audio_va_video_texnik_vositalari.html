@@ -653,11 +653,11 @@ code{color:var(--accent)}
    {"t":"ADC / DAC","d":"An analog-to-digital converter (turns the signal into numbers) and a digital-to-analog converter (turns the numbers back into a signal). The heart of a sound card."},
    {"t":"Sampling rate (sample rate)","d":"How many times per second the signal is measured: 44.1 kHz (CD), 48 kHz (video), 96 kHz (studio)."},
    {"t":"Bit depth","d":"How many bits each measurement is recorded with: 16 bit — 65,536 levels, 24 bit — 16.7 million levels. It determines the dynamic range."},
-   {"t":"Naykvist chastotasi","d":"Half of the sampling rate. To record a signal without distortion, the highest frequency in it must be below this."},
+   {"t":"Nyquist frequency","d":"Half of the sampling rate. To record a signal without distortion, the highest frequency in it must be below this."},
    {"t":"Aliasing","d":"A signal above the Nyquist frequency being recorded wrongly, as a lower “false” frequency."},
    {"t":"dBFS","d":"Digital signal level: 0 dBFS — the highest possible value. Anything above it is clipping."},
-   {"t":"Kliping (clipping)","d":"The signal exceeding the allowed limit so that its peaks are “cut off”. A hoarse, distorted sound."},
-   {"t":"Fantom quvvat (+48 V)","d":"A constant voltage that powers a condenser microphone through the XLR cable. It is supplied from an audio interface or mixer."},
+   {"t":"Clipping","d":"The signal exceeding the allowed limit so that its peaks are “cut off”. A hoarse, distorted sound."},
+   {"t":"Phantom power (+48 V)","d":"A constant voltage that powers a condenser microphone through the XLR cable. It is supplied from an audio interface or mixer."},
    {"t":"Polar pattern","d":"A microphone’s sensitivity to sound coming from different directions: circular (omni), heart-shaped (cardioid), figure-eight (figure-8)."},
    {"t":"White balance","d":"The camera adapting to the color of the light: the color temperature (Kelvin) is adjusted so that a white object looks white."}
   ]
@@ -718,7 +718,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m08-pol'); if(!w) return;
-    var P={omni:['Aylana (omni)',1,0,'Barcha tomondan bir xil. Davra suhbati, xona atmosferasi; lekin shovqinni ham yozadi.'],card:['Kardioid',0.5,0.5,'Records the front, hardly hears the rear (zero at 180°). Vocals, podcasts, stage — the most common.'],sup:['Superkardioid',0.37,0.63,'Torroq, yon shovqinni kamroq oladi; orqada kichik «quloqcha» bor. Sahna, kino (pushka mikrofonlar).'],fig8:['Sakkizsimon (figure-8)',0,1,'Front and back equal, the sides (90°) silent. Two-person interviews, studio techniques.']};
+    var P={omni:['Omnidirectional',1,0,'The same from all sides. Round-table talk, room atmosphere; but it records noise too.'],card:['Kardioid',0.5,0.5,'Records the front, hardly hears the rear (zero at 180°). Vocals, podcasts, stage — the most common.'],sup:['Superkardioid',0.37,0.63,'Narrower, picks up less side noise; has a small rear lobe. Stage, film (shotgun microphones).'],fig8:['Sakkizsimon (figure-8)',0,1,'Front and back equal, the sides (90°) silent. Two-person interviews, studio techniques.']};
     var cur='card', svg=w.querySelector('svg'), A=w.querySelector('.m08-a'), bb=w.querySelector('.m08-b');
     Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=P[k][0];b.setAttribute('data-k',k);b.addEventListener('click',function(){cur=k;draw();});bb.appendChild(b);});
     function draw(){
@@ -733,7 +733,7 @@ code{color:var(--accent)}
         '<line x1="0" y1="0" x2="'+sx.toFixed(1)+'" y2="'+sy.toFixed(1)+'" stroke="#FB923C" stroke-width="2" stroke-dasharray="4 4"/><circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="9" fill="#FB923C"/>';
       var r=Math.abs(p[1]+p[2]*Math.cos(t)), db=r>0.001?20*Math.log10(r):-60;
       w.querySelector('.m08-av').textContent=a;
-      w.querySelector('.m08-o').textContent=p[0]+'\nBurchak '+a+'° da sezgirlik: '+(r*100).toFixed(0)+'% ('+(db<=-40?'≈ jim':db.toFixed(1)+' dB')+')\n'+p[3];
+      w.querySelector('.m08-o').textContent=p[0]+'\nBurchak '+a+'° sensitivity: '+(r*100).toFixed(0)+'% ('+(db<=-40?'≈ jim':db.toFixed(1)+' dB')+')\n'+p[3];
     }
     A.addEventListener('input',draw); draw();
   })();
@@ -760,7 +760,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Device and its purpose"><script type="application/json">
-  [["Audio interfeys","connects an XLR microphone, provides phantom power and an ADC"],["Sabvufer","produces low-frequency (bass) sounds"],["Dinamik mikrofon","recording vocals on a noisy stage"],["Petlichka","a small microphone worn on the lecturer’s clothing"],["Video capture card","brings an HDMI signal into the computer over USB"],["Hujjat-kamera","shows a book lying on the desk on the screen"]]
+  [["Audio interface","connects an XLR microphone, provides phantom power and an ADC"],["Sabvufer","produces low-frequency (bass) sounds"],["Dynamic microphone","recording vocals on a noisy stage"],["Petlichka","a small microphone worn on the lecturer’s clothing"],["Video capture card","brings an HDMI signal into the computer over USB"],["Document camera","shows a book lying on the desk on the screen"]]
   </script></div>
 </section>
 
@@ -823,18 +823,18 @@ code{color:var(--accent)}
         if(i===0)cx.moveTo(X,Y); else {cx.lineTo(X,py);cx.lineTo(X,Y);} px=X;py=Y;}
       cx.lineTo(Wd,py);cx.stroke();
       for(var j=0;j<=n;j++){var t3=j/fs, r3=amp*Math.sin(2*Math.PI*f*t3), X3=t3/win*Wd;cx.fillStyle='#FB923C';cx.beginPath();cx.arc(X3,mid-Math.max(-1.25,Math.min(1.25,r3))*sc,3.5,0,7);cx.fill();}
-      cx.fillStyle='rgba(130,124,158,.9)';cx.font='12px sans-serif';cx.fillText('2 ms oyna · '+n+' ta namuna',8,Ht-8);
+      cx.fillStyle='rgba(130,124,158,.9)';cx.font='12px sans-serif';cx.fillText('2 ms window · '+n+' samples',8,Ht-8);
       var ny=fs/2, msg='', al=Math.abs(f-Math.round(f/fs)*fs);
-      if(f>=ny) msg=':ik-ogoh: ALIASING! '+f+' Hz > Naykvist ('+ny+' Hz). Yozuvda u '+Math.round(al)+' Hz.';
-      else if(f>ny*0.8) msg=':ik-info: Naykvist chegarasiga yaqin: har davrga 2–3 ta namuna, filtrlash qiyinlashadi.';
-      else msg=':ik-ok: Teorema bajarilgan: har davrga ≈ '+(fs/f).toFixed(1)+' ta namuna.';
+      if(f>=ny) msg=':ik-ogoh: ALIASING! '+f+' Hz > Naykvist ('+ny+' Hz). In the recording it '+Math.round(al)+' Hz.';
+      else if(f>ny*0.8) msg=':ik-info: Close to the Nyquist limit: 2–3 samples per period, filtering gets harder.';
+      else msg=':ik-ok: The theorem is satisfied: per period ≈ '+(fs/f).toFixed(1)+' samples.';
       var pk=gdb; var peak=(20*Math.log10(amp)).toFixed(1);
-      out.textContent='Naykvist chastotasi = '+fs+' / 2 = '+ny+' Hz\nKvantlash darajalari = 2^'+bits+' = '+Math.pow(2,bits)+'; nazariy SNR ≈ '+(6.02*bits+1.76).toFixed(1)+' dB\nCho‘qqi darajasi ≈ '+peak+' dBFS'+(clip?'  → CLIPPING: the peaks are cut off!':'')+'\n';
-      out.innerHTML=out.innerHTML+msg+(clip?'<br>:ik-xato: Gain ni pasaytiring: nutq yozuvida cho‘qqilar taxminan −12…−6 dBFS atrofida bo‘lsa, zaxira yetarli.':'');
+      out.textContent='Naykvist chastotasi = '+fs+' / 2 = '+ny+' Hz\nKvantlash darajalari = 2^'+bits+' = '+Math.pow(2,bits)+'; nazariy SNR ≈ '+(6.02*bits+1.76).toFixed(1)+' dB\nPeak level ≈ '+peak+' dBFS'+(clip?'  → CLIPPING: the peaks are cut off!':'')+'\n';
+      out.innerHTML=out.innerHTML+msg+(clip?'<br>:ik-xato: Lower the gain: in speech recording, peaks around −12…−6 dBFS leave enough headroom.':'');
     }
     [FR,FS,BD,G].forEach(function(e){e.addEventListener('input',draw);e.addEventListener('change',draw);});
     w.querySelector('.m08-play').addEventListener('click',function(){
-      if(busy) return; var C=window.AudioContext||window.webkitAudioContext; if(!C){out.textContent+='\nBrauzeringiz Web Audio ni qo‘llamaydi.';return;}
+      if(busy) return; var C=window.AudioContext||window.webkitAudioContext; if(!C){out.textContent+='\nYour browser does not support Web Audio.';return;}
       try{ if(!ac) ac=new C(); if(ac.state==='suspended') ac.resume(); }catch(e){return;}
       var f=Math.min(freq(),ac.sampleRate/2-100), fs=+FS.value, bits=+BD.value, amp=Math.pow(10,(+G.value)/20), sr=ac.sampleRate, N=Math.floor(sr*1.5), buf=ac.createBuffer(1,N,sr), d=buf.getChannelData(0), hold=0, nextT=0;
       for(var i=0;i<N;i++){var t=i/sr; if(t>=nextT){hold=q(amp*Math.sin(2*Math.PI*freq()*nextT),bits);nextT+=1/fs;} var env=Math.min(1,t/0.03,(1.5-t)/0.05); d[i]=hold*0.18*env;}
@@ -881,7 +881,7 @@ code{color:var(--accent)}
       var pcm=fs*b*c, rows=[['WAV (PCM)',pcm],['FLAC (≈55%)',pcm*0.55],['MP3 320 kbit/s',320000],['AAC 256 kbit/s',256000],['MP3 128 kbit/s',128000],['Opus 32 kbit/s (speech)',32000]];
       var mx=pcm;
       w.querySelector('.m08-rows').innerHTML=rows.map(function(r){var sz=r[1]*t/8;return '<div class="m08-r"><span>'+r[0]+'</span><div class="m08-t"><i style="width:'+Math.max(0.6,Math.min(100,r[1]/mx*100))+'%"></i></div><b>'+fm(sz)+'</b></div>';}).join('');
-      w.querySelector('.m08-sum').textContent='PCM bitreyt = '+fs+' × '+b+' × '+c+' = '+pcm.toLocaleString('ru-RU')+' bit/s ≈ '+(pcm/1000).toFixed(0)+' kbit/s\nHajm = bitreyt × '+t.toFixed(0)+' s / 8 = '+fm(pcm*t/8)+'\nMP3 320 ga nisbatan WAV ≈ '+(pcm/320000).toFixed(1)+' barobar katta.\nFLAC hajmi — taxminiy: musiqaga qarab o‘zgaradi.';
+      w.querySelector('.m08-sum').textContent='PCM bitreyt = '+fs+' × '+b+' × '+c+' = '+pcm.toLocaleString('ru-RU')+' bit/s ≈ '+(pcm/1000).toFixed(0)+' kbit/s\nHajm = bitreyt × '+t.toFixed(0)+' s / 8 = '+fm(pcm*t/8)+'\nWAV compared with MP3 320 ≈ '+(pcm/320000).toFixed(1)+' times larger.\nThe FLAC size is approximate: it varies with the music.';
     }
     w.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
     calc();
@@ -949,10 +949,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Three-point lighting</span><p>Classic video lighting: <b>the key light</b> — on the face from an angle of 30–45°; <b>the fill light</b> — from the opposite side, weaker, softens the shadow; <b>the back light</b> — separates the person from the background. Sitting facing a window at home is the cheapest “key light”.</p></div>
 
   <div class="w-trials" data-title="Predict: problems in a recording"><script type="application/json">
-  [{"t":"G‘o‘ng‘illash","task":"<p>Noutbuk zaryadlovchiga ulangan, tashqi kolonkada doimiy past «g‘o‘ng» ovoz eshitiladi; zaryadlovchi uzilsa — yo‘qoladi.</p>","predict":{"q":"Most likely cause?","o":["Kolonka buzilgan","A ground loop: the devices have formed a current loop through different grounding points","The sampling rate is low","Bluetooth xalaqiti"],"a":1},"result":"Plugging all devices into one power strip or installing a ground loop isolator got rid of the problem.","why":"The 50 Hz mains frequency and its harmonics “leak” into the audio line."},
-   {"t":"Chiyillash","task":"<p>The microphone was turned on in the auditorium, the speakers are in the hall, and the lecturer walked up to a speaker.</p>","predict":{"q":"Nima bo‘ladi?","o":["Ovoz tiniqlashadi","Acoustic feedback: a loud squeal","Nothing changes","The microphone turns off"],"a":1},"result":"A loud squeal (feedback).","why":"The speaker’s sound returns to the microphone and is amplified again — the loop closes. Place the speakers in front of the microphone and point the back of a cardioid microphone toward the speaker."},
-   {"t":"Sariq yuz","task":"<p>The camera’s white balance is locked to “Daylight”, while the room is lit by warm-colored incandescent lamps.</p>","predict":{"q":"What will the colors look like in the video?","o":["Juda ko‘k","With a yellow-orange cast","Oq-qora","To‘g‘ri"],"a":1},"result":"Tasvir sariqroq chiqdi; oq balansi ≈ 3000 K ga o‘rnatilgach, oq devor oq bo‘ldi.","why":"The camera assumed the light was daylight and did not correct its warm color."},
-   {"t":"Garnitura mikrofoni","task":"<p>A 4-contact (TRRS) phone headset was plugged into a computer’s 3-contact (TRS) jack meant only for headphones.</p>","predict":{"q":"Nima ishlaydi?","o":["Hammasi ishlaydi","The headphones work, the microphone doesn’t (or the sound is odd)","Nothing works and the computer breaks","Only the microphone works"],"a":1},"result":"There is listening, no microphone.","why":"A TRS jack has no microphone contact. You need a splitter adapter (TRRS → 2 × TRS) or a USB headset."}]
+  [{"t":"Humming","task":"<p>The laptop is connected to its charger, and a constant low hum is heard in the external speaker; unplug the charger and it disappears.</p>","predict":{"q":"Most likely cause?","o":["The speaker is broken","A ground loop: the devices have formed a current loop through different grounding points","The sampling rate is low","Bluetooth xalaqiti"],"a":1},"result":"Plugging all devices into one power strip or installing a ground loop isolator got rid of the problem.","why":"The 50 Hz mains frequency and its harmonics “leak” into the audio line."},
+   {"t":"Chiyillash","task":"<p>The microphone was turned on in the auditorium, the speakers are in the hall, and the lecturer walked up to a speaker.</p>","predict":{"q":"What happens?","o":["The sound becomes clearer","Acoustic feedback: a loud squeal","Nothing changes","The microphone turns off"],"a":1},"result":"A loud squeal (feedback).","why":"The speaker’s sound returns to the microphone and is amplified again — the loop closes. Place the speakers in front of the microphone and point the back of a cardioid microphone toward the speaker."},
+   {"t":"Yellow faces","task":"<p>The camera’s white balance is locked to “Daylight”, while the room is lit by warm-colored incandescent lamps.</p>","predict":{"q":"What will the colors look like in the video?","o":["Too blue","With a yellow-orange cast","Black and white","Correct"],"a":1},"result":"The picture came out yellowish; after setting white balance to ≈ 3000 K, the white wall looked white.","why":"The camera assumed the light was daylight and did not correct its warm color."},
+   {"t":"Headset microphone","task":"<p>A 4-contact (TRRS) phone headset was plugged into a computer’s 3-contact (TRS) jack meant only for headphones.</p>","predict":{"q":"What works?","o":["Everything works","The headphones work, the microphone doesn’t (or the sound is odd)","Nothing works and the computer breaks","Only the microphone works"],"a":1},"result":"There is listening, no microphone.","why":"A TRS jack has no microphone contact. You need a splitter adapter (TRRS → 2 × TRS) or a USB headset."}]
   </script></div>
 </section>
 
@@ -983,26 +983,26 @@ code{color:var(--accent)}
     <div><span class="e">:ik-video:</span><b>Course-project video</b>A lavalier for good sound, facing a window for the picture, and a locked white balance.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"A dynamic microphone needs phantom power to work.","a":false,"e":"Dinamik mikrofon o‘zi tok hosil qiladi; fantom quvvat kondensator mikrofonlarga kerak."},
+  [{"s":"A dynamic microphone needs phantom power to work.","a":false,"e":"A dynamic microphone generates its own current; phantom power is needed by condenser microphones."},
    {"s":"A cardioid microphone hardly records sound coming from behind (180°).","a":true,"e":"r(180°) = 0,5 − 0,5 = 0."},
    {"s":"The bitrate of mono 48 kHz / 24 bit audio is 1152 kbit/s.","a":true,"e":"48 000 × 24 × 1 = 1 152 000 bit/s."},
-   {"s":"XLR is a balanced connection, resistant to noise on long cables.","a":true,"e":"Ikki signal simi qarama-qarshi fazada; xalaqit ayirishda yo‘qoladi."},
-   {"s":"For 25 fps video, setting the shutter to 1/1000 s shows motion most naturally.","a":false,"e":"Juda qisqa zatvorda harakat «uzuq-uzuq» ko‘rinadi; odatda 1/50 s tanlanadi."}]
+   {"s":"XLR is a balanced connection, resistant to noise on long cables.","a":true,"e":"The two signal wires are in opposite phase; interference cancels out on subtraction."},
+   {"s":"For 25 fps video, setting the shutter to 1/1000 s shows motion most naturally.","a":false,"e":"With a very short shutter motion looks choppy; 1/50 s is usually chosen."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
-  [{"q":"What function does an ADC perform?","o":["Converts an analog signal into digital form","Converts a digital signal into analog","Ovozni kuchaytiradi","Videoni siqadi"],"a":0,"e":"Analog-to-Digital Converter."},
-   {"q":"According to the Nyquist theorem, what must the sampling rate be to record sound up to 20 kHz?","o":["More than 40 kHz","More than 10 kHz","Equal to 20 kHz","Ahamiyati yo‘q"],"a":0,"e":"f_d > 2 × 20 kHz; shuning uchun 44,1 va 48 kHz."},
-   {"q":"Aliasing nima?","o":["A frequency above Nyquist being recorded as a false low frequency","Cutting off of the signal peaks","Ovozning aks-sadosi","Faylning siqilishi"],"a":0,"e":"Cutting off of the peaks is clipping."},
+  [{"q":"What function does an ADC perform?","o":["Converts an analog signal into digital form","Converts a digital signal into analog","Amplifies the sound","Compresses the video"],"a":0,"e":"Analog-to-Digital Converter."},
+   {"q":"According to the Nyquist theorem, what must the sampling rate be to record sound up to 20 kHz?","o":["More than 40 kHz","More than 10 kHz","Equal to 20 kHz","It does not matter"],"a":0,"e":"f_d > 2 × 20 kHz; hence 44.1 and 48 kHz."},
+   {"q":"What is aliasing?","o":["A frequency above Nyquist being recorded as a false low frequency","Cutting off of the signal peaks","The echo of a sound","Compression of a file"],"a":0,"e":"Cutting off of the peaks is clipping."},
    {"q":"How many quantization levels does 16-bit audio have?","o":["65 536","16","256","1024"],"a":0,"e":"2^16 = 65 536."},
    {"q":"What is the bitrate of stereo, 48 kHz, 16 bit PCM audio?","o":["1536 kbit/s","768 kbit/s","128 kbit/s","3072 kbit/s"],"a":0,"e":"48 000 × 16 × 2 = 1 536 000 bit/s."},
-   {"q":"Which microphone requires phantom power (+48 V)?","o":["Kondensator (XLR)","Dinamik","Any USB microphone","Hech qaysi"],"a":0,"e":"USB condenser microphones get power from USB."},
+   {"q":"Which microphone requires phantom power (+48 V)?","o":["Kondensator (XLR)","Dinamik","Any USB microphone","None of them"],"a":0,"e":"USB condenser microphones get power from USB."},
    {"q":"Which choice is best for vocals on a noisy stage?","o":["A cardioid dynamic microphone","An omnidirectional (omni) condenser microphone","A figure-eight ribbon microphone","A laptop’s built-in microphone"],"a":0,"e":"It picks up little rear and side noise, and is rugged."},
-   {"q":"At roughly what level are the peaks recommended to be in a speech recording?","o":["−12…−6 dBFS","Above 0 dBFS","−60 dBFS","Aniq +6 dBFS"],"a":0,"e":"It leaves a reserve against clipping."},
-   {"q":"What is the approximate color temperature of daylight?","o":["5500–6500 K","1000 K","2700 K","20 000 K"],"a":0,"e":"Cho‘g‘lanma lampa ≈ 2700–3200 K."},
+   {"q":"At roughly what level are the peaks recommended to be in a speech recording?","o":["−12…−6 dBFS","Above 0 dBFS","−60 dBFS","Exactly +6 dBFS"],"a":0,"e":"It leaves a reserve against clipping."},
+   {"q":"What is the approximate color temperature of daylight?","o":["5500–6500 K","1000 K","2700 K","20 000 K"],"a":0,"e":"An incandescent lamp ≈ 2700–3200 K."},
    {"q":"Which connector carries TV sound to a soundbar digitally, using light?","o":["Optical S/PDIF (Toslink)","XLR","3,5 mm TRS","VGA"],"a":0,"e":"An optical cable is not sensitive to electrical interference."}]
   </script></div>
 </section>
@@ -1032,7 +1032,7 @@ code{color:var(--accent)}
     <li>Record 30 seconds of speech in Audacity or another editor: the peaks should be at −12…−6 dBFS; reduce the noise, and compare the WAV and MP3 sizes. Send the result and a screenshot to the lesson post on Discord.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["A two-person podcast studio (a small room, a noisy street).","A sound reinforcement system for a large lecture hall (150 seats).","A home workspace of a teacher who records video lessons.","An esports streamer: game sound + commentary + chat.","A broadcast studio for the university radio.","An open-air event: speech and music (300 people).","A language-learning center: an auditorium for listening-comprehension classes.","A home studio for a guitarist and a vocalist.","An office meeting room for online meetings (10 people).","A music school classroom: piano recording.","A mobile reporter: an audio kit that connects to a smartphone.","Uy kinoteatri: 5.1 akustik tizim."]
+  ["A two-person podcast studio (a small room, a noisy street).","A sound reinforcement system for a large lecture hall (150 seats).","A home workspace of a teacher who records video lessons.","An esports streamer: game sound + commentary + chat.","A broadcast studio for the university radio.","An open-air event: speech and music (300 people).","A language-learning center: an auditorium for listening-comprehension classes.","A home studio for a guitarist and a vocalist.","An office meeting room for online meetings (10 people).","A music school classroom: piano recording.","A mobile reporter: an audio kit that connects to a smartphone.","Home theater: a 5.1 speaker system."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1376,7 +1376,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

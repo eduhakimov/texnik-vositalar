@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/17_Qurilma_drayverlarini_ornatish_va_yangilash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ztv", "title": "安装与更新设备驱动程序", "lead": "接上新打印机——不打印。Windows一更新——Wi‑Fi没了。这类情况大多“祸首”是<b>驱动程序</b>。今天你将使用设备管理器（Device Manager）、Windows Update中的可选驱动和<code>pnputil</code>：学会按Hardware ID识别未知设备，安装、更新、回退和卸载驱动，并在模拟器中“治好”6台带黄色标记的设备。", "duration": "2 个学时（80 分钟）", "goals": ["打开设备管理器，看懂黄色三角、向下箭头和“其他设备”标记", "根据错误代码（Code 10、22、28、43、52）判断故障原因", "根据 Hardware ID（VEN/DEV、VID/PID）查出未知设备的制造商", "通过自动方式、Windows Update 可选更新和制造商安装包安装驱动", "在更新出问题后回退驱动（Roll Back），并彻底卸载后重新安装", "在改动前创建还原点，并用 pnputil 和 PowerShell 检查结果"], "plan": ["安装与更新设备驱动程序"], "file": "17_Qurilma_drayverlarini_ornatish_va_yangilash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ztv", "title": "安装与更新设备驱动程序", "lead": "接上新打印机——不打印。Windows一更新——Wi‑Fi没了。这类情况大多“祸首”是<b>驱动程序</b>。今天你将使用设备管理器（Device Manager）、Windows Update中的可选驱动和<code>pnputil</code>：学会按Hardware ID识别未知设备，安装、更新、回退和卸载驱动，并在模拟器中“治好”6台带黄色标记的设备。", "duration": "2课时（80分钟）", "goals": ["打开设备管理器，看懂黄色三角、向下箭头和“其他设备”标记", "根据错误代码（Code 10、22、28、43、52）判断故障原因", "根据 Hardware ID（VEN/DEV、VID/PID）查出未知设备的制造商", "通过自动方式、Windows Update 可选更新和制造商安装包安装驱动", "在更新出问题后回退驱动（Roll Back），并彻底卸载后重新安装", "在改动前创建还原点，并用 pnputil 和 PowerShell 检查结果"], "plan": ["安装与更新设备驱动程序"], "file": "17_Qurilma_drayverlarini_ornatish_va_yangilash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Drayver (driver)","d":"操作系统与设备之间的\"翻译器\".通常是一个包含.inf， .sys和.cat文件的包."},
-   {"t":"设备管理器（Device Manager）","d":"Windows’ning barcha qurilmalar, ularning holati va drayverlarini ko‘rsatuvchi vositasi: Win+X → Qurilmalar dispetcheri yoki devmgmt.msc."},
-   {"t":"Hardware ID","d":"Qurilmaning identifikatori: PCI\\VEN_8086&DEV_… yoki USB\\VID_046D&PID_…. VEN/VID — ishlab chiqaruvchi, DEV/PID — model."},
-   {"t":"错误代码 （Code NN）","d":"设备状态字段中的数字： 10未启动， 22关闭， 28没有安装驱动程序， 43报告了设备故障，52不验证数字签名."},
-   {"t":"Roll Back Driver","d":"将驱动程序恢复到之前的版本. 只要您已存储了此前的驱动程序，则该驱动程序将会被激活."},
-   {"t":"Ixtiyoriy yangilanishlar","d":"在 Windows Update 部分，可以手动选择不会自动安装的驱动程序更新."},
-   {"t":"驱动程序存储和pnputil","d":"驱动程序商店是 Windows 安装的驱动程序包存储的地方. pnputil 是指令行处理它们的工具."},
-   {"t":"Raqamli imzo","d":"确保驱动程序软件包是经制人签名的，并且未被修改.如果没有签名的话，现代Windows通常不会加载驱动程序."}
+   {"t":"驱动程序（driver）","d":"操作系统与设备之间的“翻译”程序。通常是由 .inf、.sys 和 .cat 文件组成的软件包。"},
+   {"t":"设备管理器（Device Manager）","d":"Windows 中显示所有设备及其状态和驱动的工具：Win+X → 设备管理器，或 devmgmt.msc。"},
+   {"t":"Hardware ID","d":"设备标识符：PCI\\VEN_8086&DEV_… 或 USB\\VID_046D&PID_…。VEN/VID 是厂商，DEV/PID 是型号。"},
+   {"t":"错误代码（Code NN）","d":"设备状态栏中的数字：10——无法启动，22——已禁用，28——未安装驱动，43——设备报告了问题，52——无法验证数字签名。"},
+   {"t":"Roll Back Driver","d":"把驱动退回到上一版本。仅当系统中保留了旧驱动时可用。"},
+   {"t":"可选更新","d":"Windows Update 中的一个部分：不会自动安装的驱动更新在此手动选择。"},
+   {"t":"Driver Store 与 pnputil","d":"Driver Store 是 Windows 存放已安装驱动包的地方。pnputil 是在命令行中管理它们的工具。"},
+   {"t":"数字签名","d":"保证驱动包由厂商签名且未被改动。现代 Windows 通常不加载未签名的驱动。"}
   ]
   </script></div>
 </section>
@@ -680,10 +680,10 @@ code{color:var(--accent)}
     <tr><td>52</td><td>无法验证数字签名</td><td>驱动未签名或被改动过</td><td>卸载驱动，安装官方已签名版本</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"一个向下射线装置，当然是有故障的.","a":false,"e":"箭头表示该设备是手动关闭的 （代码 22）. 只需写下就可以了."},
-   {"s":"硬件ID中的 VEN_8086 表示设备是英特尔公司的.","a":true,"e":"8086是英特尔的PCI开发代码. 10DE是NVIDIA，1002是AMD，10EC是Realtek."},
-   {"s":"按\"重置驱动器\"一直在启动.","a":false,"e":"如果前一个驱动程序存储在 Driver Store 中，则该驱动程序只会被激活. 在新安装的设备上它将以灰色显示."},
-   {"s":"一个带有 43 号码的 USB 设备通常表示电缆，端口或电源问题.","a":true,"e":"设备本身报告了一个\"错误\".请先检查物理部件."}]
+  [{"s":"带向下箭头的设备一定是坏了。","a":false,"e":"箭头表示设备被手动禁用（Code 22）。点“启用”即可。"},
+   {"s":"Hardware ID 中的 VEN_8086 表明该设备来自 Intel 公司。","a":true,"e":"8086 是 Intel 的 PCI 厂商代码。10DE 为 NVIDIA，1002 为 AMD，10EC 为 Realtek。"},
+   {"s":"“回退驱动程序”按钮总是可用的。","a":false,"e":"只有 Driver Store 中保留了旧驱动时才可用。新安装的设备上它是灰色的。"},
+   {"s":"USB 设备出现 Code 43，往往说明线缆、接口或供电有问题。","a":true,"e":"是设备自己报告了“错误”。先检查物理部分。"}]
   </script></div>
 </section>
 
@@ -790,26 +790,26 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
   (function(){
     var W=document.getElementById('a17-dm'); if(!W) return;
     var A={
-      upd:'更新 → 自动查找驱动程序',
-      wu:'Windows Update → 任意更新 → 此设备的驱动程序',
-      oem:'在厂家网站上浏览驱动程序 → Browse my computer',
-      rb:'返回之前的驱动程序',
-      en:'启动设备',
-      dis:'关闭设备',
-      un:'删除 + 删除 → 安装正式签名的驱动程序',
-      phy:'物理：其他端口/电缆 → 扫描硬件变化'
+      upd:'更新驱动程序 → 自动搜索',
+      wu:'Windows Update → 可选更新 → 该设备的驱动',
+      oem:'从厂商网站下载驱动 → “Browse my computer”',
+      rb:'回退到旧驱动（Roll Back）',
+      en:'启用设备（Enable）',
+      dis:'禁用设备（Disable）',
+      un:'卸载并删除驱动 → 安装官方签名驱动',
+      phy:'物理处理：换接口/线缆 → 扫描检测硬件改动'
     };
     function D(){ return [
       {c:'音频输入和输出',n:'Speakers (Realtek(R) Audio)',s:'ok'},
-      {c:'Displey adapterlari',n:'微软的基本显示适配器',s:'ok',bad:1,code:'—',st:'设备正常工作.',prov:'Microsoft',date:'21.06.2006',ver:'10.0.x',sig:'Microsoft Windows',hw:'PCI\\VEN_8086&DEV_…&SUBSYS_…',note:'屏幕分辨率仅为 1024×768，无法调整亮度. 这是一个 Windows 的备份通用驱动程序：没有安装有效的图形驱动器.',fix:['wu','oem'],why:'安装了英特尔 （VEN_8086） 图形驱动器：解析度为1920×1080，可以调整亮度.'},
-      {c:'Kameralar',n:'Integrated Camera',s:'d',bad:1,code:'22',st:'这个设备已关闭. （代码22）',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\VID_…&PID_…&MI_00',note:'学生说："摄像头不起作用". 最近有人为了隐私而把摄像头关掉了.',fix:['en'],why:'设备启动了，摄像头正在运行.'},
+      {c:'Displey adapterlari',n:'Microsoft Basic Display Adapter',s:'ok',bad:1,code:'—',st:'设备运转正常。',prov:'Microsoft',date:'21.06.2006',ver:'10.0.x',sig:'Microsoft Windows',hw:'PCI\\VEN_8086&DEV_…&SUBSYS_…',note:'屏幕分辨率只有 1024×768，亮度无法调节。这是 Windows 的“备用”通用驱动：没有安装真正的显卡驱动。',fix:['wu','oem'],why:'已安装 Intel（VEN_8086）显卡驱动：分辨率 1920×1080，亮度可调。'},
+      {c:'Kameralar',n:'Integrated Camera',s:'d',bad:1,code:'22',st:'此设备已被禁用。(Code 22)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\VID_…&PID_…&MI_00',note:'学生说“摄像头不能用”。最近有人为保护隐私禁用了摄像头。',fix:['en'],why:'设备已启用——摄像头正常工作。'},
       {c:'Klaviaturalar',n:'Standard PS/2 Keyboard',s:'ok'},
       {c:'Sichqonchalar',n:'HID-compliant mouse',s:'ok'},
-      {c:'Tarmoq adapterlari',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'无法启动此设备. （代码 10）',prov:'Intel',date:'kecha o‘rnatilgan',ver:'最新版本 （Windows 更新）',sig:'微软Windows硬件兼容性编辑器',hw:'PCI\\VEN_8086&DEV_…',note:'昨晚通过Windows Update安装了一个新的驱动程序. Wi-Fi一直正常运行. 启用了"重置至旧驱动程序".',fix:['rb'],why:'恢复到原始驱动程序 Wi-Fi 重建. 请记录并等待制造商修复的版本.'},
+      {c:'Tarmoq adapterlari',n:'Intel(R) Wi‑Fi 6 AX201 160MHz',s:'w',bad:1,code:'10',st:'该设备无法启动。(Code 10)',prov:'Intel',date:'昨天安装',ver:'新版本（Windows Update）',sig:'Microsoft Windows Hardware Compatibility Publisher',hw:'PCI\\VEN_8086&DEV_…',note:'昨晚通过 Windows Update 安装了新驱动。此前 Wi‑Fi 一直正常。“回退驱动程序”按钮可用。',fix:['rb'],why:'已回退到旧驱动——Wi‑Fi 恢复。记入日志，等厂商发布修复版本。'},
       {c:'Tarmoq adapterlari',n:'Realtek PCIe GbE Family Controller',s:'ok'},
-      {c:'Bluetooth',n:'一般的蓝牙适配器',s:'w',bad:1,code:'52',st:'Windows 无法验证此设备所需的驱动程序的数字签名. （代码 52）',prov:'noma’lum',date:'—',ver:'1.0.0.1',sig:'没有数字签名',hw:'USB\\VID_8087&PID_…',note:'用户通过论坛链接下载安装驱动程序. VID_8087  英特尔USB设备代码',fix:['un'],why:'删除未签名的驱动程序，安装正式签名的驱动器 Bluetooth 正在运行.'},
-      {c:'其他设备',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'此设备没有安装的驱动程序. （代码 28）',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'Windows qayta o‘rnatilgandan keyin paydo bo‘lgan. VEN_8086 — Intel; bu ko‘pincha chipset tarkibidagi boshqaruv interfeysi. Avtomatik qidirish «drayver topilmadi» degan.',fix:['oem','wu'],why:'安装了笔记本电脑厂商的芯片组/管理界面驱动器 设备已转到相关类别.'},
-      {c:'USB kontrollerlari',n:'Unknown USB Device (Device Descriptor Request Failed)',s:'w',bad:1,code:'43',st:'Windows 已停止此设备，因为它报告了一个问题. （代码 43）',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',note:'外部磁盘连接到前面板上的端口. 电缆曲了. 该设备还没有完成自我介绍 （描述器）.',fix:['phy'],why:'磁盘通过新电缆连接到后台端口 外部磁盘被检测出来.'},
+      {c:'Bluetooth',n:'Generic Bluetooth Adapter',s:'w',bad:1,code:'52',st:'Windows 无法验证此设备所需驱动程序的数字签名。(Code 52)',prov:'未知',date:'—',ver:'1.0.0.1',sig:'没有数字签名',hw:'USB\\VID_8087&PID_…',note:'用户图“快”，从论坛链接下载驱动并装上了。VID_8087 是 Intel USB 设备的代码。',fix:['un'],why:'已删除未签名驱动，安装官方签名驱动——蓝牙恢复正常。'},
+      {c:'其他设备',n:'PCI Simple Communications Controller',s:'w',bad:1,code:'28',st:'该设备的驱动程序未安装。(Code 28)',prov:'—',date:'—',ver:'—',sig:'—',hw:'PCI\\VEN_8086&DEV_…&CC_0780',note:'重装 Windows 后出现。VEN_8086 是 Intel；通常是芯片组中的管理接口。自动搜索结果为“未找到驱动”。',fix:['oem','wu'],why:'已安装笔记本厂商的芯片组/管理接口驱动——设备归入了应属的类别。'},
+      {c:'USB kontrollerlari',n:'Unknown USB Device (Device Descriptor Request Failed)',s:'w',bad:1,code:'43',st:'由于该设备报告了问题，Windows 已将其停止。(Code 43)',prov:'Microsoft',date:'—',ver:'10.0.x',sig:'Microsoft Windows',hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',note:'外接硬盘插在前面板接口上，线缆被折弯了。设备连自我识别（描述符）都没完成。',fix:['phy'],why:'用新线把硬盘接到后面板接口——外接硬盘识别成功。'},
       {c:'USB kontrollerlari',n:'USB Root Hub (USB 3.0)',s:'ok'}
     ]; }
     var devs, sel=-1, mist=0, fixed=0, total=0, log;
@@ -822,32 +822,32 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
       t.innerHTML=h;
     }
     function panel(){
-      var p=document.getElementById('a17-p'); if(sel<0){ p.innerHTML='在左边选择设备. 黄色是！ 问题，灰色是↓ 关闭了. 但请检查没有标记的设备！'; return; }
+      var p=document.getElementById('a17-p'); if(sel<0){ p.innerHTML='在左侧选择设备。黄色“!”表示有问题，灰色“↓”表示已禁用。但没有标记的设备也要检查！'; return; }
       var d=devs[sel];
-      var rows=[['Holat',d.st||'设备正常工作.'],['Drayver ta’minotchisi',d.prov||'ishlab chiqaruvchi'],['Drayver sanasi',d.date||'—'],['Versiya',d.ver||'—'],['Raqamli imzo',d.sig||'微软Windows硬件兼容性编辑器'],['Hardware Ids',d.hw||'—']];
+      var rows=[['Holat',d.st||'设备运转正常。'],['驱动程序提供商',d.prov||'制造商'],['驱动程序日期',d.date||'—'],['版本',d.ver||'—'],['数字签名',d.sig||'Microsoft Windows Hardware Compatibility Publisher'],['Hardware Ids',d.hw||'—']];
       var h='<b>'+d.n+'</b><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</table>';
-      if(d.note) h+='<p style="margin:8px 0 0"><b>Izoh:</b> '+d.note+'</p>';
-      if(d.done) h+='<p style="margin:8px 0 0;color:var(--ok)"><b>:ik-ok: Tuzatilgan.</b> '+d.why+'</p>';
+      if(d.note) h+='<p style="margin:8px 0 0"><b>说明：</b> '+d.note+'</p>';
+      if(d.done) h+='<p style="margin:8px 0 0;color:var(--ok)"><b>:ik-ok: 已修复。</b> '+d.why+'</p>';
       h+='<div class="a17-acts">'+Object.keys(A).map(function(k){return '<button type="button" class="btn sm" data-a="'+k+'">'+A[k]+'</button>';}).join('')+'</div>';
       p.innerHTML=h;
     }
     function stat(){ var s=document.getElementById('a17-st'); var win=fixed===total&&mist<=2;
-      s.innerHTML='Tuzatildi: '+fixed+' / '+total+' · xatolar: '+mist+(fixed===total?(win?' — :ik-kubok: a’lo, klinika yopildi!':' 已修复所有错误，但仍有大量的错误.请再次尝试.'):'');
+      s.innerHTML='Tuzatildi: '+fixed+' / '+total+' · 错误数： '+mist+(fixed===total?(win?' —— :ik-kubok: 太棒了，诊所可以下班了！':' ——全部修好了，但错误较多。请再试一次。'):'');
       s.style.color=fixed===total?(win?'var(--ok)':'var(--warn)'):'var(--text)'; }
     function L(m){ log.innerHTML+='<br>'+m; log.scrollTop=log.scrollHeight; }
     W.addEventListener('click',function(e){
       var b=e.target.closest('.a17-dev'); if(b){ sel=+b.dataset.i; tree(); panel(); return; }
       var a=e.target.closest('[data-a]'); if(!a||sel<0) return; var k=a.dataset.a, d=devs[sel];
-      if(d.done){ L(':ik-info: '+d.n+' allaqachon tuzatilgan.'); return; }
-      if(d.bad && d.fix.indexOf(k)>=0){ d.done=1; d.s='ok'; d.st='设备正常工作.'; fixed++; L(':ik-ok: '+d.n+': «'+A[k]+'» — '+d.why); }
+      if(d.done){ L(':ik-info: '+d.n+' 已经修复过了。'); return; }
+      if(d.bad && d.fix.indexOf(k)>=0){ d.done=1; d.s='ok'; d.st='设备运转正常。'; fixed++; L(':ik-ok: '+d.n+': «'+A[k]+'» — '+d.why); }
       else if(d.bad){ mist++;
-        var m={upd:'自动搜索： 最好的驱动程序已经安装. 还有问题.',dis:'关闭设备隐藏了问题，而不是解决它.',un:'设备被移除了，然后在扫描后又出现了.',rb:'重置至上一个驱动程序按已关闭 没有上一个驱动程序',en:'设备已处于启用状态。',phy:'换了一个端口和一个电缆，没有任何变化.问题在于软件.',wu:'随意更新对这个设备来说并不是什么新鲜事.',oem:'网站没有为此设备提供其他驱动程序或结果.'}[k];
-        if(d.code==='10'&&k==='upd') m='自动检索再次选择了新的 （有问题的） 驱动程序.剩下的代码是10.';
-        if(d.code==='43'&&k==='un') m='已删除并扫描再次发生Code 43. 设备本身出现错误：请检查物理部件.';
-        if(d.code==='52'&&k==='upd') m='自动检索选择了那个没有签名的包.你必须先删除它.';
+        var m={upd:'自动搜索：“已安装最佳驱动程序”。问题依旧。',dis:'设备被禁用了——这只是掩盖问题，并没有解决。',un:'卸载设备并扫描后，它又以同样的状态出现。',rb:'“回退驱动程序”按钮不可用——没有旧驱动。',en:'设备已处于启用状态。',phy:'换了接口和线缆——毫无变化。问题出在软件上。',wu:'可选更新中没有针对该设备的新内容。',oem:'网站没有为该设备提供其他驱动，或提供的驱动无效。'}[k];
+        if(d.code==='10'&&k==='upd') m='自动搜索又选了同一个新（有问题的）驱动。Code 10 依旧。';
+        if(d.code==='43'&&k==='un') m='卸载并重新扫描——还是 Code 43。设备自身在报错：请检查物理部分。';
+        if(d.code==='52'&&k==='upd') m='自动搜索选了同一个未签名的包。必须先把它删除。';
         L(':ik-yoq: '+d.n+': «'+A[k]+'» — '+m); }
-      else { if(k==='dis'||k==='un'){ mist++; L(':ik-ogoh: '+d.n+' ，我知道它在工作！'+A[k]+'不必要且危险的操作 （错误+1）.'); }
-        else L(':ik-info: '+d.n+' 没有任何变化.'); }
+      else { if(k==='dis'||k==='un'){ mist++; L(':ik-ogoh: '+d.n+' 本来运行正常！“'+A[k]+'”是多余且危险的操作（错误 +1）。设备已恢复。'); }
+        else L(':ik-info: '+d.n+' 运转正常，该操作没有带来任何变化。'); }
       tree(); panel(); stat();
     });
     document.getElementById('a17-rs').addEventListener('click',reset);
@@ -857,10 +857,10 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"删除并重新连接","task":"<p>你已经从设备控制器中删除了正在运行的 USB 鼠标 （没有移动驱动器的标记）. 然后你将鼠标取出并重新连接.</p>","predict":{"q":"Nima bo‘ladi?","o":["永远不会再使用鼠标","Windows 将重新检测它并自动安装驱动程序","Kompyuter o‘chadi","仅在重新安装 Windows 的情况下工作"],"a":1},"result":"在几秒钟内，老鼠就会重新启动.","why":"默认的 HID 驱动程序包含在 Windows 中.重新连接或扫描设备更改将重置您的设备.","more":"因此 ，当驱动程序卡时 ， 删除 + 重复扫描是简单而安全的方法 （对于 USB 设备）."},
-   {"t":"自动搜索的方法","task":"<p>点击了\"自动搜索卡驱动器\". 答案是：\"你已经安装了适合你的设备的最佳驱动程序. \"</p>","predict":{"q":"这意味着什么？","o":["已安装了全球最新的驱动程序","没有什么比这更好，只是","Videokarta buzuq","不需要驱动程序"],"a":1},"result":"只有局部选择才是最好的.","why":"这个按主要从计算机上的驱动程序中进行选择. 最新版本可以在制造商网站或自选更新中找到.","more":"图形驱动程序通常由NVIDIA/AMD/Intel的官方工具更新."},
-   {"t":"滚回灰色","task":"<p>新购买的 Web 摄像头第一次连接并错误运行. 在驱动程序标签下，按\"重置到旧驱动程序\"为灰色.</p>","predict":{"q":"Nega?","o":["没有管理员权限","这个设备从来没有上一个驱动程序","Kamera buzuq","没有 Windows 许可证"],"a":1},"result":"没有上一个版本可以恢复.","why":"只有当驱动程序更新后，并且旧的软件包被保存时才会回滚.","more":"在这种情况下：厂商的驱动程序，删除并重新安装或其他USB端口."},
-   {"t":"快速驱动程序","task":"<p>一名学生从网上安装了一个免费的软件，它可以一键更新所有驱动程序. 他更换了23个驱动程序.</p>","predict":{"q":"最大的风险是什么？","o":["计算机加速","不兼容或没有签名的驱动程序，广告/恶意软件，不稳定","没有任何风险","只有屏幕的颜色改变"],"a":1},"result":"蓝屏幕，故障设备和多余的软件.","why":"Rasmiy bo‘lmagan manbalar drayverni qurilmangizga moslab tekshirmaydi; ba’zilari qo‘shimcha dasturlar o‘rnatadi.","more":"规则是：Windows Update + 计算机/设备制造商 + 恢复点."}]
+  [{"t":"卸载后重新连接","task":"<p>你在设备管理器中“卸载”了正常工作的 USB 鼠标（未勾选删除驱动）。然后拔下鼠标又插上。</p>","predict":{"q":"会发生什么？","o":["鼠标从此再也不能用","Windows 重新识别它并自动安装驱动","电脑关机","只有重装 Windows 后才能用"],"a":1},"result":"几秒钟后鼠标恢复工作。","why":"标准 HID 驱动是 Windows 自带的。重新插拔或“扫描检测硬件改动”即可重装设备。","more":"因此当驱动“犯糊涂”时，“卸载 + 重新扫描”是简单安全的办法（针对 USB 设备）。"},
+   {"t":"自动搜索的“谎言”","task":"<p>对显卡点了“自动搜索驱动程序”。回答是：“已为设备安装最佳驱动程序”。</p>","predict":{"q":"这说明什么？","o":["装的是全世界最新的驱动","只是本机（Driver Store）里没有更好的","显卡损坏","不需要驱动"],"a":1},"result":"这只表示它是本地可选项中最好的。","why":"这个按钮主要在电脑已有的驱动中挑选。新版本可能在厂商网站或可选更新里。","more":"显卡驱动通常由 NVIDIA/AMD/Intel 的官方工具更新。"},
+   {"t":"Roll Back 呈灰色","task":"<p>新买的摄像头第一次连接就出错。“驱动程序”选项卡中的“回退驱动程序”按钮是灰色的。</p>","predict":{"q":"为什么？","o":["没有管理员权限","这个设备从来没有过旧驱动","摄像头损坏","没有 Windows 许可证"],"a":1},"result":"没有“上一版本”可回退。","why":"只有更新过驱动且保留了旧包时，Roll Back 才可用。","more":"这种情况下：装厂商驱动、卸载重装，或换个 USB 接口。"},
+   {"t":"“极速”驱动软件","task":"<p>一名学生装了个网上的免费软件，号称“一键更新所有驱动”。它换掉了 23 个驱动。</p>","predict":{"q":"最大的风险是什么？","o":["电脑会变快","不兼容或未签名驱动、广告/恶意软件、系统不稳定","没有任何风险","只有屏幕颜色会变"],"a":1},"result":"很可能出现蓝屏、设备失灵和多余的软件。","why":"非官方来源不会针对你的设备测试驱动；有些还会捆绑安装其他软件。","more":"规则：Windows Update + 电脑/设备厂商 + 还原点。"}]
   </script></div>
 </section>
 
@@ -873,25 +873,25 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
 
   <h3>任务 2：代码 → 措施</h3>
   <div class="w-match" data-title="把错误代码与首要措施配对"><script type="application/json">
-  [["Code 22","Qurilmani yoqish"],
+  [["Code 22","打开设备"],
    ["Code 28","按 Hardware ID 查找并安装驱动程序"],
-   ["代码 10 （更新后）","恢复到以前的驱动程序"],
-   ["Code 43 (USB)","另一个端口或电缆，然后重新扫描"],
-   ["Code 52","删除未签名的驱动程序并安装正式签名的版本"],
-   ["Code 45","显示隐藏设备并删除不需要的arvoh"]]
+   ["Code 10（更新后出现）","回退到旧驱动"],
+   ["Code 43 (USB)","换接口或线缆，再重新扫描"],
+   ["Code 52","删除未签名驱动，安装官方签名版本"],
+   ["Code 45","显示隐藏设备，删除多余的“幽灵”设备"]]
   </script></div>
 
   <h3>任务 3：为未知设备查找驱动的步骤</h3>
   <div class="w-order" data-title="排列步骤顺序" data-desc="“其他设备”中有一个 Code 28 设备。"><script type="application/json">
-  ["创建恢复点","设备特性 → 详细信息 → 设备标识","通过VEN/VID代码识别制造商","检查可选的Windows Update驱动程序","无法找到 ，请从计算机或设备制造商的网站下载驱动程序","安装驱动程序并检查设备状态","记录结果"]
+  ["创建还原点","设备属性 → 详细信息 → 硬件 ID","根据 VEN/VID 代码确认厂商","检查 Windows Update 的可选驱动","找不到时——从电脑或设备厂商网站下载驱动","安装驱动并检查设备状态","把结果记入日志"]
   </script></div>
 
   <h3>任务 4：Hardware ID 侦探</h3>
   <div class="w-quiz" data-title="读标识符"><script type="application/json">
-  [{"q":"<code>PCI\\VEN_10DE&amp;DEV_…</code> — bu qurilma qaysi ishlab chiqaruvchiniki?","o":["NVIDIA","Intel","Realtek","Logitech"],"a":0,"e":"10DE  是 NVIDIA 的 PCI 生产者代码."},
-   {"q":"<code>USB\\VID_046D&amp;PID_…</code> qurilma qaysi kompaniyaniki?","o":["Logitech","AMD","Intel","Microsoft"],"a":0,"e":"VID_046D — Logitech."},
-   {"q":"在硬件ID中 <code>DEV_</code> 或根据 <code>PID_</code> 这段经文的意思是什么？","o":["设备型号 （产品代码）","Drayver versiyasi","Seriya raqami","生产日期"],"a":0,"e":"公司的产品，而DEV/PID则是它的具体产品."},
-   {"q":"Qurilma <code>PCI\\VEN_10EC</code> bilan boshlanadi va «Boshqa qurilmalar»da. Drayverni qayerdan qidirish to‘g‘riroq?","o":["从笔记本或Realtek的官方页面","自选的论坛链接","Torrent saytidan","不需要驱动程序"],"a":0,"e":"10EC是Realtek. 在笔记本电脑上，你最好先看一下这款笔记本电脑的制造商页面，因为它已经为此型号进行了测试."}]
+  [{"q":"<code>PCI\\VEN_10DE&amp;DEV_…</code>——这是哪家厂商的设备？","o":["NVIDIA","Intel","Realtek","Logitech"],"a":0,"e":"10DE 是 NVIDIA 的 PCI 厂商代码。"},
+   {"q":"<code>USB\\VID_046D&amp;PID_…</code> 是哪家公司的设备？","o":["Logitech","AMD","Intel","Microsoft"],"a":0,"e":"VID_046D — Logitech."},
+   {"q":"Hardware ID 中的 <code>DEV_</code> 或 <code>PID_</code> 部分表示什么？","o":["设备型号（产品代码）","驱动程序版本","序列号","生产日期"],"a":0,"e":"VEN/VID 代表公司，DEV/PID 代表它的具体产品。"},
+   {"q":"某设备以 <code>PCI\\VEN_10EC</code> 开头，列在“其他设备”下。到哪里找驱动更合适？","o":["笔记本厂商或 Realtek 的官方页面","随便找个论坛链接","种子下载网站","不需要驱动"],"a":0,"e":"10EC 是 Realtek。笔记本应首选笔记本厂商页面——那里的驱动针对该型号测试过。"}]
   </script></div>
 
   <h3>任务 5：审查自己的电脑</h3>
@@ -913,7 +913,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
 <section class="sec" data-toc="实验步骤与报告" data-sub="报告">
   <h2>实验步骤与报告格式</h2>
   <div class="w-order" data-title="实验步骤" data-desc="把实验阶段按正确顺序排列。"><script type="application/json">
-  ["创建恢复点","在设备调度器分析设备状态","下载问题设备的错误代码和硬件ID","从官方来源选择相应的驱动程序","安装，更新或退回驱动程序","重新检查设备的状态和功能","结果记录在期刊和报告中"]
+  ["创建还原点","在设备管理器中分析各设备状态","记录问题设备的错误代码和 Hardware ID","从官方来源选择合适的驱动","安装、更新或回退驱动","再次检查设备状态和功能","把结果写入日志和报告"]
   </script></div>
   <p><b>报告</b>文件：<code>Lab17_Familiya_Guruh.pdf</code>。内容：</p>
   <ul class="checklist">
@@ -946,7 +946,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
     <p>教研室实验室的 12 台相同电脑重装了 Windows 11。每台上：显卡显示为“Microsoft Basic Display Adapter”，“其他设备”中有 2 个 Code 28 设备，打印机用通用驱动无法双面打印。有网络，但很慢。<span class="xp">+50 XP</span></p>
     <p><b>任务：</b>为 12 台电脑制定驱动安装方案。把步骤按正确顺序排列，做到安全又快速，不必每台电脑单独联网下载。</p>
     <div class="w-order" data-title="12 台电脑，一个方案"><script type="application/json">
-    ["通过硬件ID来查找一个计算机上的所有所需设备","从官方页面下载计算机模型驱动程序包一次","将数据包放入网络文件或存储器并检查文件完整性","在第一台计算机上创建恢复点，安装和测试驱动程序","使用 pnputil / add-driver ... / install 安装经过测试的驱动程序到其他计算机","用 Get-PnpDevice 检查每个电脑是否有问题设备","记录结果在库存期刊中"]
+    ["在一台电脑上按 Hardware ID 确认所有需要的设备","从官方页面一次性下载该电脑型号的驱动包","把驱动包放到网络文件夹或 U 盘，并校验文件完整性","在第一台电脑上创建还原点，安装并测试驱动","用 pnputil /add-driver … /install 把测试通过的驱动装到其余电脑","在每台电脑上用 Get-PnpDevice 确认没有问题设备","把结果记入资产台账"]
     </script></div>
   </div>
 </section>
@@ -954,11 +954,11 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"如何快速打开设备控制器？","o":["Win+X → Qurilmalar dispetcheri yoki devmgmt.msc","Ctrl+Alt+Del → 锁定","Win+L","Win+D"],"a":0,"e":"Win+X menyusi yoki Win+R oynasiga devmgmt.msc."},
-   {"q":"在Windows更新后，Wi-Fi无法在Code 10上运行. 如何解决？","o":["恢复到以前的驱动程序","重新安装 Windows","关闭设备","Routerni almashtirish"],"a":0,"e":"更新后出现的问题，回滚是最快和安全的解决方案."},
-   {"q":"在Windows 11中，哪里有可选的驱动程序更新？","o":["Windows Update → 附加设置 → 可选更新","控制面板 → 字体","任务管理 → 启动","Explorer → Ko‘rinish"],"a":0,"e":"驱动程序更新在此处手动选择."},
-   {"q":"什么是52号码？","o":["无法检查驱动器数字签名","设备已关闭","Qurilma ulanmagan","驱动程序非常新"],"a":0,"e":"没有签名或修改过的驱动程序包."},
-   {"q":"在 Driver Store 中列出安装的驱动程序包？","o":["pnputil /enum-drivers","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"pnputil /enum-drivers — oemNN.inf paketlarini ko‘rsatadi."}]
+  [{"q":"打开设备管理器的快捷方式是？","o":["Win+X → 设备管理器或devmgmt.msc","Ctrl+Alt+Del → 锁定","Win+L","Win+D"],"a":0,"e":"Win+X 菜单，或在 Win+R 框中输入 devmgmt.msc。"},
+   {"q":"Windows 更新后 Wi‑Fi 报 Code 10 不能用了。首先该做什么？","o":["回退到旧驱动","重新安装 Windows","禁用该设备","更换路由器"],"a":0,"e":"问题出现在更新之后——Roll Back 是最快最安全的办法。"},
+   {"q":"Windows 11 中可选驱动更新在哪里？","o":["Windows 更新 → 高级选项 → 可选更新","控制面板 → 字体","任务管理器 → 启动","资源管理器 → 查看"],"a":0,"e":"驱动更新在此部分手动选择。"},
+   {"q":"Code 52 表示什么？","o":["无法验证驱动的数字签名","设备已关闭","设备未连接","驱动版本太新"],"a":0,"e":"未签名或被改动过的驱动包。"},
+   {"q":"哪条命令能列出 Driver Store 中已安装的驱动包？","o":["pnputil /enum-drivers","ipconfig /all","chkdsk /f","sfc /scannow"],"a":0,"e":"pnputil /enum-drivers 显示 oemNN.inf 驱动包。"}]
   </script></div>
 </section>
 
@@ -980,7 +980,7 @@ PS&gt; driverquery /v /fo table | more         # yuklangan drayverlar</pre></div
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“现代技术设备的诊断与故障识别方法”</b>（8 学时；与第 17、18 次实验课一起完成）。本部分为<b>与驱动有关的故障</b>。针对你所在变体中的设备，准备：驱动来源、安装方法、典型错误代码和表现、诊断与修复算法（流程图）。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["激光打印机 （USB和网络连接） 驱动程序和排队问题.","清洁地重置并将离散显卡驱动程序回来.","笔记本电脑Wi-Fi适配器更新后出现的问题.","USB 网络摄像头通用 （UVC） 驱动程序和制造商的软件之间的区别.","音频 （Realtek或其他） 声损失和与驱动器相关的原因.","蓝牙适配器对接和驱动程序问题.","这是一个MFP （打印机 + 扫描仪） 扫描器部分的驱动程序和TWAIN/WIA.","图形平板压力敏感和驱动器的设置.","USB-Ethernet或USB-C接口驱动器和电源问题.","外部USB驱动器的诊断  43码和 10码.","交互式面板或传感器屏幕传感器驱动和校准.","实验室计算机 （10+台）  大众安装驱动程序 （pnputil）."]
+  ["激光打印机（USB 和网络连接）——驱动与打印队列问题。","独立显卡——驱动的全新重装与回退。","笔记本 Wi‑Fi 适配器——更新后的问题。","USB 摄像头——通用（UVC）驱动与厂商软件的区别。","声卡（Realtek 或其他）——没有声音及与驱动相关的原因。","蓝牙适配器——配对与驱动问题。","多功能一体机（打印 + 扫描）——扫描部分的驱动与 TWAIN/WIA。","数位板——压感与驱动设置。","USB‑Ethernet 或 USB‑C 扩展坞——驱动与供电问题。","外接 USB 硬盘——Code 43 和 Code 10 的诊断。","交互式大屏或触摸屏——触控驱动与校准。","实验室电脑（10 台以上）——批量安装驱动方案（pnputil）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1177,7 +1177,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1191,7 +1191,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1212,7 +1212,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1323,7 +1323,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

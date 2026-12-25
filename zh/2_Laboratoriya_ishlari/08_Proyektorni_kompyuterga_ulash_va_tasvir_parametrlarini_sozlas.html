@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/08_Proyektorni_kompyuterga_ulash_va_tasvir_parametrlarini_sozlas.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/08_Proyektorni_kompyuterga_ulash_va_tasvir_parametrlarini_sozlas.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/08_Proyektorni_kompyuterga_ulash_va_tasvir_parametrlarini_sozlas.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/08_Proyektorni_kompyuterga_ulash_va_tasvir_parametrlarini_sozlas.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/08_Proyektorni_kompyuterga_ulash_va_tasvir_parametrlarini_sozlas.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "laboratoriya", "num": 8, "prog": "ztv", "title": "将投影仪连接到计算机并配置图像参数", "lead": "离答辩只剩5分钟，投影仪却显示“No Signal”……今天我们给投影仪“开箱”，连接电脑，设置<b>Win+P</b>模式、分辨率和宽高比、<b>keystone</b>（梯形校正）、变焦和对焦——先在模拟器中，再在教室的真实投影仪上。", "duration": "2 个学时（80 分钟）", "goals": ["识别投影仪和笔记本的接口，选择合适的线缆或转接头", "在投影仪上选择信号源，并在 Windows 中通过 Win+P 和“屏幕”设置启用第二屏幕", "根据情况正确选择复制（Duplicate）和扩展（Extend）模式", "使分辨率和宽高比与投影仪的原生分辨率匹配", "利用梯形校正、变焦和对焦把画面调成端正清晰的矩形", "根据投射比（throw ratio）计算距离和幕布尺寸", "查找“No Signal”、画面拉伸或模糊等故障的原因"], "plan": ["将投影仪连接到计算机并配置图像参数"], "file": "08_Proyektorni_kompyuterga_ulash_va_tasvir_parametrlarini_sozlas.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "laboratoriya", "num": 8, "prog": "ztv", "title": "将投影仪连接到计算机并配置图像参数", "lead": "离答辩只剩5分钟，投影仪却显示“No Signal”……今天我们给投影仪“开箱”，连接电脑，设置<b>Win+P</b>模式、分辨率和宽高比、<b>keystone</b>（梯形校正）、变焦和对焦——先在模拟器中，再在教室的真实投影仪上。", "duration": "2课时（80分钟）", "goals": ["识别投影仪和笔记本的接口，选择合适的线缆或转接头", "在投影仪上选择信号源，并在 Windows 中通过 Win+P 和“屏幕”设置启用第二屏幕", "根据情况正确选择复制（Duplicate）和扩展（Extend）模式", "使分辨率和宽高比与投影仪的原生分辨率匹配", "利用梯形校正、变焦和对焦把画面调成端正清晰的矩形", "根据投射比（throw ratio）计算距离和幕布尺寸", "查找“No Signal”、画面拉伸或模糊等故障的原因"], "plan": ["将投影仪连接到计算机并配置图像参数"], "file": "08_Proyektorni_kompyuterga_ulash_va_tasvir_parametrlarini_sozlas.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"来源 / 输入","d":"投影机表示它从哪个输入处接收信号：HDMI 1， HDMI 2，计算机 （VGA），USB，LAN.错误的源头是No Signal最常见的原因."},
-   {"t":"Win+P","d":"在 Windows 中的投影模式面板： 只有电脑屏幕，重复，扩展，仅用于第二个屏幕."},
-   {"t":"Takrorlash (Duplicate)","d":"两个屏幕都显示相同的图像.这很简单，但两台设备必须共享权限."},
-   {"t":"Kengaytirish (Extend)","d":"投影机是桌面的延伸. 这正是Presenter View所需要的模式."},
-   {"t":"原始分辨率","d":"投影机矩阵的实际像素数量 （例如，WXGA 1280×800）.如果信号在这个分辨率下传输，图像将是最清晰的."},
-   {"t":"方面比 （aspect ratio）","d":"Tasvir eni va bo‘yi nisbati: 4:3, 16:10, 16:9. Noto‘g‘ri tanlansa, doira tuxumsimon bo‘lib qoladi."},
-   {"t":"基石 （调整）","d":"当投影机垂直于屏幕时，它会纠正形. 数字键盘将部分像素\"丢失\"."},
-   {"t":"投射率 （抛出比）","d":"Masofaning tasvir eniga nisbati: TR = D / W. TR = 1,5 bo‘lsa, 3 m masofada tasvir eni 2 m bo‘ladi."},
-   {"t":"ANSI lumen","d":"这是一个标准的投影灯照明单位.在明亮的房间和更大的屏幕上，你需要更多的流光量."}
+   {"t":"信号源（Source / Input）","d":"指投影仪从哪个输入端接收信号：HDMI 1、HDMI 2、Computer（VGA）、USB、LAN。信号源选错是出现“No Signal”最常见的原因。"},
+   {"t":"Win+P","d":"Windows的投影模式面板：仅电脑屏幕、复制、扩展、仅第二屏幕。"},
+   {"t":"复制（Duplicate）","d":"两个屏幕显示相同画面。很方便，但分辨率必须是两台设备都支持的。"},
+   {"t":"扩展（Extend）","d":"投影仪成为桌面的延伸。演示者视图（Presenter View）需要的正是这种模式。"},
+   {"t":"原生分辨率（native resolution）","d":"投影仪芯片的实际像素数（例如WXGA 1280×800）。信号以该分辨率输入时画面最清晰。"},
+   {"t":"宽高比（aspect ratio）","d":"画面宽与高之比：4:3、16:10、16:9。选错的话，圆会变成椭圆。"},
+   {"t":"梯形校正（Keystone）","d":"校正投影仪斜对幕布时产生的梯形。数字梯形校正会“丢掉”一部分像素。"},
+   {"t":"投射比（throw ratio）","d":"距离与画面宽度之比：TR = D / W。TR = 1.5时，3米距离处画面宽2米。"},
+   {"t":"ANSI lumen","d":"投影仪亮度的标准单位。明亮的房间和大幕布需要更多流明。"}
   ]
   </script></div>
 </section>
@@ -730,10 +730,10 @@ code{color:var(--accent)}
     <figcaption><b>图 8.1</b> 实验连接示意：笔记本 → 线缆 → 投影仪 → 幕布。投射距离 D 从镜头量到幕布；W 为画面宽度。</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"如果投影机说\"没有信号\"，首先要更换电缆.","a":false,"e":"首先，我们检查最简单和快速的原因：投影机是否选择了正确的源码，笔记本电脑上是否有Win+P启动第二个屏幕."},
-   {"s":"在Win+P中，需要在Presenter 模式下进行扩展.","a":true,"e":"在重复模式下，这两个屏幕都是一样的，所以你不是唯一看到的提醒."},
-   {"s":"数字键盘不会影响图像的清晰度.","a":false,"e":"数字键盘将图像压缩到一个较小的矩阵中，使得 pixels 能够被重新计算，从而使微文本变得更加模糊."},
-   {"s":"投射比为1.5，从3米远的距离提供2米宽的图像.","a":true,"e":"W = D / TR = 3 / 1,5 = 2 m."}]
+  [{"s":"投影仪显示“No Signal”时，首先应该更换线缆。","a":false,"e":"先检查最简单、最快的原因：投影仪上信号源是否选对，笔记本上是否用Win+P启用了第二屏幕。"},
+   {"s":"演示者视图需要在Win+P中选择“扩展”。","a":true,"e":"复制模式下两个屏幕相同，因此无法只让自己看到备注。"},
+   {"s":"数字梯形校正对画面清晰度毫无影响。","a":false,"e":"数字梯形校正把画面“压缩”到芯片的较小区域——像素重新计算，小字会略微模糊。"},
+   {"s":"投射比1.5的投影仪在3米处投出2米宽的画面。","a":true,"e":"W = D / TR = 3 / 1,5 = 2 m."}]
   </script></div>
 </section>
 
@@ -805,35 +805,35 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a08-winp'); if(!w) return;
-    var NOM={pc:'仅显示屏',dup:'Takrorlash',ext:'Kengaytirish',sec:'只有第二个屏幕'};
+    var NOM={pc:'仅电脑屏幕',dup:'Takrorlash',ext:'扩展方式',sec:'仅第二屏幕'};
     var m1=w.querySelector('.a08-m1'), m2=w.querySelector('.a08-m2'), note=w.querySelector('.a08-note');
-    var PRES='<b>3-slayd</b><span>Keyingi: 4<br>Eslatma: grafikni izohlang<br>00:04:12</span>';
+    var PRES='<b>第3张幻灯片</b><span>下一张：4<br>备注：讲解图表<br>00:04:12</span>';
     function show(m){
       w.querySelectorAll('.a08-fly button').forEach(function(b){ b.classList.toggle('on',b.dataset.m===m); });
-      if(m==='pc'){ m1.className='a08-mon desk a08-m1 没有'; m1.innerHTML='Ish stoli'; m2.className='a08月号a08m2'; m2.innerHTML='No Signal'; note.textContent='没有信号传送到投影机上. 这很适合私人作品：观众看不到任何东西.'; }
-      if(m==='dup'){ m1.className='a08月份的幻灯片a08-m1'; m1.innerHTML='3-slayd'; m2.className='a08月份的幻灯片'; m2.innerHTML='3-slayd'; note.textContent='两个屏幕的图像是完全相同的. 权限为两者共同选择，通常适用于低权限设备.'; }
-      if(m==='ext'){ m1.className='a08-mon 压力 a08-m1'; m1.innerHTML=PRES; m2.className='a08月份的幻灯片'; m2.innerHTML='3-slayd'; note.textContent='Proyektor — ish stolining davomi. Noutbukda taqdimotchi rejimi: eslatmalar, keyingi slayd va taymer; auditoriya faqat slaydni ko‘radi.'; }
-      if(m==='sec'){ m1.className='a08月 off a08m1'; m1.innerHTML='(o‘chiq)'; m2.className='a08-mon 桌面 a08m2'; m2.innerHTML='Ish stoli'; note.textContent='笔记本电脑将屏幕关闭，整个图像只在投影机上. 这很有用当笔记本电脑的屏幕坏了或者房间需要黑暗时.'; }
+      if(m==='pc'){ m1.className='a08-mon desk a08-m1'; m1.innerHTML='桌面'; m2.className='a08-mon nosig a08-m2'; m2.innerHTML='No Signal'; note.textContent='不向投影仪发送信号。适合处理私事：听众什么也看不到。'; }
+      if(m==='dup'){ m1.className='a08-mon slide a08-m1'; m1.innerHTML='第3张幻灯片'; m2.className='a08-mon slide a08-m2'; m2.innerHTML='第3张幻灯片'; note.textContent='两个屏幕画面完全相同。分辨率取两者通用值——往往迁就分辨率较低的设备。'; }
+      if(m==='ext'){ m1.className='a08-mon pres a08-m1'; m1.innerHTML=PRES; m2.className='a08-mon slide a08-m2'; m2.innerHTML='第3张幻灯片'; note.textContent='投影仪是桌面的延伸。笔记本上是演示者视图：备注、下一张幻灯片和计时器；听众只看到幻灯片。'; }
+      if(m==='sec'){ m1.className='a08-mon off a08-m1'; m1.innerHTML='（已关闭）'; m2.className='a08-mon desk a08-m2'; m2.innerHTML='桌面'; note.textContent='笔记本屏幕关闭，画面只在投影仪上。当笔记本屏幕损坏或大厅需要保持黑暗时很有用。'; }
     }
     w.querySelectorAll('.a08-fly button').forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.m); }); });
     var SC=[
-      ['演讲者会向观众展示这些幻灯片，然后让他们看下一个幻灯片.','ext'],
-      ['老师正在教学生如何在 Excel 中编写公式，让他们和老师看到相同的屏幕.','dup'],
-      ['Noutbuk ekrani yorilgan, tasvir umuman ko‘rinmaydi; ishni faqat proyektor orqali davom ettirish kerak.','sec'],
-      ['演示结束了.你不想让观众看到你的私人邮件，','pc'],
-      ['电影之夜：在放映机上，不要让笔记本电脑屏幕的光线扰乱黑暗的房间.','sec'],
-      ['视频教程：你需要在笔记本电脑上控制一个缩放窗口，而投影机只能容纳一些文件.','ext']
+      ['讲课者向听众展示幻灯片，自己需要看到备注和下一张幻灯片。','ext'],
+      ['教师演示如何在Excel中写公式：教师和学生必须看到完全相同的画面。','dup'],
+      ['笔记本屏幕裂了，完全看不到画面；只能通过投影仪继续工作。','sec'],
+      ['演示结束了。你想查看Telegram里的私人消息——不能让听众看到。','pc'],
+      ['电影之夜：影片在投影仪上播放，笔记本屏幕的光不应在黑暗的大厅里分散注意力。','sec'],
+      ['视频课：你在笔记本上操作Zoom窗口，投影仪上只应显示共享文档。','ext']
     ];
     var box=w.querySelector('.a08-sc');
     SC.forEach(function(s,i){
       var l=document.createElement('label');
-      l.innerHTML='<span>'+(i+1)+'. '+s[0]+'</span><select class="inp"><option value="">— rejimni tanlang —</option><option value="pc">'+NOM.pc+'</option><option value="dup">'+NOM.dup+'</option><option value="ext">'+NOM.ext+'</option><option value="sec">'+NOM.sec+'</option></select>';
+      l.innerHTML='<span>'+(i+1)+'. '+s[0]+'</span><select class="inp"><option value="">— 请选择模式 —</option><option value="pc">'+NOM.pc+'</option><option value="dup">'+NOM.dup+'</option><option value="ext">'+NOM.ext+'</option><option value="sec">'+NOM.sec+'</option></select>';
       box.appendChild(l);
     });
     w.querySelector('.a08-chk').addEventListener('click',function(){
       var got=0;
       box.querySelectorAll('label').forEach(function(l,i){ var v=l.querySelector('select').value; var ok=v===SC[i][1]; if(ok) got++; l.className=v?(ok?'ok':'no'):'no'; });
-      w.querySelector('.a08-res').textContent=got+' / '+SC.length+(got===SC.length?' ，好了！现在在真正的笔记本电脑上重复.':' 在模拟器中再次使用红色标记.');
+      w.querySelector('.a08-res').textContent=got+' / '+SC.length+(got===SC.length?' ——太好了！现在到真实的笔记本上再做一遍。':' ——请在模拟器中重新查看标红的项目。');
       w.querySelector('.w-score').textContent=got+' / '+SC.length;
       if(window.KG&&KG.setScore) KG.setScore('a08-winp',got,SC.length,'Win+P vaziyatlari');
     });
@@ -919,13 +919,13 @@ code{color:var(--accent)}
     q('.a08-ar').addEventListener('change',draw);
     q('.a08-chk').addEventListener('click',function(){
       var r=draw(), got=r.filter(Boolean).length, msg=[];
-      if(!r[0]) msg.push('梯形剩余 比较上边和下边长');
-      if(!r[1]) msg.push('图像不符合框框放大');
-      if(!r[2]) msg.push('图像白 将焦点转向两侧并找到顶部');
-      if(!r[3]) msg.push('doira tuxumsimon — manba 16:9, aspect ham shunday bo‘lsin');
-      q('.a08-res').textContent=got===4?'4 / 4 图像是理想的！现在在真实投影机上重复.':got+' / 4: '+msg.join('; ')+'.';
+      if(!r[0]) msg.push('仍有梯形——比较上下两边的长度');
+      if(!r[1]) msg.push('画面与边框不符——调变焦');
+      if(!r[2]) msg.push('画面模糊——向两个方向调焦找到最清晰点');
+      if(!r[3]) msg.push('圆呈椭圆——信号源是16:9，宽高比也应如此');
+      q('.a08-res').textContent=got===4?'4 / 4——画面完美！现在到真实投影仪上再做一遍。':got+' / 4: '+msg.join('; ')+'.';
       w.querySelector('.w-score').textContent=got+' / 4';
-      if(window.KG&&KG.setScore) KG.setScore('a08-ks',got,4,'Proyektor geometriyasi');
+      if(window.KG&&KG.setScore) KG.setScore('a08-ks',got,4,'投影几何');
     });
     q('.a08-new').addEventListener('click',fresh);
     fresh();
@@ -943,10 +943,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="在真实投影仪上试一试"><script type="application/json">
-  [{"t":"重复模式和权限","task":"<p>笔记本电脑1920×1080，投影机XGA （1024×768）. 在\"设置 → 显示\"中，选择Win+P → 重复并监视权限.</p>","predict":{"q":"什么是 Windows 的权限？","o":["两个屏幕共享，通常是较低的分辨率 （例如 1024×768）","笔记本 1920×1080，投影机 1024×768 分开","Har doim 3840×2160","权限不变，投影机会自行缩小"],"a":0},"result":"Takrorlash rejimida ikkala displey bir xil tasvirni ko‘rsatadi, shuning uchun Windows ikkalasi qo‘llaydigan umumiy ruxsatni tanlaydi; noutbuk ekranida tasvir cho‘zilgan yoki chetlari qora bo‘lishi mumkin.","why":"同一个图像将被传输到两个设备上. 只有在扩展模式下才能为每个屏幕赋予其自然权限.","more":"进入扩展模式，为每个显示器提供单独的权限并比较文本清晰度."},
-   {"t":"鼠标在扩展过程中会去哪里？","task":"<p>Win+P → 扩展. 设置 → 在显示器中将 2 个显示器变成图表中的 1 <b>左边的</b> 按一下\"动手\"，然后将鼠标移到右边.</p>","predict":{"q":"鼠标在投影机上移动了吗？","o":["没有 现在可以从左边移动到投影机","是的，它总是通过右边","没有滑鼠","屏幕将会交换"],"a":0},"result":"鼠标现在只能从笔记本电脑屏幕的左边移动到投影机上.","why":"显示图中的位置决定了指针在哪个边缘移动. 方便地将图调整为实际位置.","more":"也可以尝试将屏幕上下移动."},
-   {"t":"焦点和键盘的顺序","task":"<p>首先是完善焦点，然后将垂直键盘变为15个.请注意屏幕边缘的小文字.</p>","predict":{"q":"Nima bo‘ladi?","o":["边缘的清晰度会有所下降 ，需要重新调整焦点","什么都不会改变","图片将会消失","Ranglar o‘zgaradi"],"a":0},"result":"关键字和变焦可以改变图像的尺寸和位置，并将像素计算回来.","why":"焦点取决于镜头到屏幕的距离和图像的大小，所以对焦总是最后调整.","more":"检查焦点在中心和边缘的位置：平价镜头通常会让边缘变得稍微粗."},
-   {"t":"VGA 连接器是空的","task":"<p>在 VGA 电缆的投影机上，放松连接器螺丝并稍微紧连接器 （请小心！）.</p>","predict":{"q":"屏幕上看到的是什么？","o":["颜色会变淡 （粉红/绿色） 或图像会显微","Ovoz yo‘qoladi","扩展到 4K","Hech narsa"],"a":0},"result":"很多时候，一个颜色通道会失去连接：图像变成粉红色，绿色或蓝色，或者信号断裂.","why":"VGA模拟信号是红色，绿色和蓝色的，并且通过单独的电源进行同步.如果一个电源断了，那么这个颜色就会消失.","more":"Ulagich vintlarini doim burab qo‘ying; kabelni tortib emas, ulagichidan ushlab chiqaring."}]
+  [{"t":"复制模式与分辨率","task":"<p>笔记本1920×1080，投影仪XGA（1024×768）。选择Win+P → 复制，并在设置 → 屏幕中观察分辨率。</p>","predict":{"q":"Windows建议什么分辨率？","o":["两个屏幕通用的、通常较低的分辨率（例如1024×768）","笔记本1920×1080，投影仪单独设1024×768","始终是3840×2160","分辨率不变，投影仪自行缩小"],"a":0},"result":"复制模式下两个显示器显示同一画面，所以Windows选择两者都支持的分辨率；笔记本屏幕上画面可能被拉伸或出现黑边。","why":"同一画面原样发送到两台设备。只有在扩展模式下才能让每个屏幕使用各自的原生分辨率。","more":"切换到扩展模式，为每个显示器单独设置分辨率，并比较文字清晰度。"},
+   {"t":"扩展模式下鼠标跑到哪里去？","task":"<p>Win+P → 扩展。在设置 → 屏幕的示意图中把2号显示器拖到1号显示器的<b>左侧</b>，点击“应用”。然后把鼠标移到右边缘。</p>","predict":{"q":"鼠标会移到投影仪屏幕上吗？","o":["不会——现在要从左边缘才能移到投影仪","会，总是从右边缘过去","鼠标根本过不去","屏幕互换"],"a":0},"result":"现在鼠标只能从笔记本屏幕左边缘移到投影仪。","why":"显示器示意图中的排列决定光标从哪个边缘穿过。让示意图与实际摆放一致会很方便。","more":"也试试把屏幕上下排列。"},
+   {"t":"调焦与梯形校正的顺序","task":"<p>先把焦距调到最佳，再把垂直梯形校正改变15个单位。观察屏幕边缘的小字。</p>","predict":{"q":"会发生什么？","o":["边缘清晰度略有下降——需要重新调焦","什么都不会改变","画面消失","颜色改变"],"a":0},"result":"梯形校正和变焦会改变画面大小和位置，像素重新计算——小字可能变模糊。","why":"焦距取决于镜头到幕布的距离和画面大小。因此调焦总是放在最后。","more":"分别检查中心和边缘的焦点：廉价镜头边缘略模糊是正常的。"},
+   {"t":"VGA接头松动","task":"<p>在使用VGA线的投影仪上，拧松接头螺丝，把接头稍微倾斜（小心！）。</p>","predict":{"q":"屏幕上会观察到什么？","o":["颜色失真（偏粉／偏绿）或画面闪烁","声音消失","分辨率提高到4K","什么都没有"],"a":0},"result":"常见情况是某个颜色通道接触不良：画面偏粉、偏绿或偏蓝，或信号时断时续。","why":"VGA是模拟信号：红、绿、蓝和同步信号经由各自独立的针脚传输。某个针脚断开，对应颜色就会消失。","more":"请始终拧紧接头螺丝；拔线时捏住接头，不要拽线。"}]
   </script></div>
 </section>
 
@@ -955,16 +955,16 @@ code{color:var(--accent)}
   <p class="lead-p">7 道任务由易到难。计算题请用小数作答（小数点或逗号均可），允许 ±2% 的误差。</p>
 
   <div class="w-match" data-title="1. 现象 → 原因" data-desc="把教室里遇到的情况与最可能的原因配对。"><script type="application/json">
-  [["No Signal显示，有线连接","在投影机上选择了其他源或在Win+P 只显示PC屏"],
-   ["图像的顶部比底部更宽","需要修复垂直斜率的基石或位置"],
-   ["圆形像蛋，人们画","面积不符合源"],
-   ["整幅图像是一个平面粘土","Fokus sozlanmagan"],
-   ["图像是粉色或绿色的","VGA 连接器是空的 ，或者触点受损了"],
-   ["图像大于屏幕，边缘落到墙上","错误的放大或投影距离"]]
+  [["屏幕显示“No Signal”，线已接好","投影仪选了其他信号源，或Win+P设为“仅电脑屏幕”"],
+   ["画面上部比下部宽","垂直倾斜——需调整梯形校正或摆放位置"],
+   ["圆变成椭圆，人被“拉长”","宽高比（Aspect）与信号源不符"],
+   ["整个画面均匀发虚","未对焦"],
+   ["画面偏粉或偏绿","VGA接头松动或针脚损坏"],
+   ["画面比幕布大，边缘投到墙上","变焦或投影仪距离不对"]]
   </script></div>
 
   <div class="w-order" data-title="2. 连接顺序" data-desc="将投影仪连接到笔记本并进行设置的步骤按正确顺序排列。"><script type="application/json">
-  ["查找笔记本电脑和投影机的端口，并选择接线或适配器","Proyektorni yoqish","连接电缆 （如果是 VGA ，则螺丝）","在投影机上选择正确的 Source 输入","在笔记本上使用 Win+P 选择模式","在显示设置中调整权限和扩展","通过键盘和放大来校正几何","Fokusni sozlash"]
+  ["确认笔记本和投影仪的端口，选择线缆或转接头","打开投影仪","连接线缆（VGA要拧紧螺丝）","在投影仪上用Source选择正确的输入端","在笔记本上用Win+P选择模式","在显示设置中调整分辨率和缩放","用梯形校正和变焦修正几何形状","调整焦距"]
   </script></div>
 
   <h3>3. 投影计算器</h3>
@@ -984,38 +984,38 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a08-calc'); if(!w) return;
     var Q=[
-      ['a) TR = 1,5. Ekran eni 2,4 m bo‘lishi uchun proyektor ekrandan necha metrda turishi kerak?',3.6,'m'],
-      ['b) TR = 1,2, masofa 3,6 m. Tasvir eni necha metr bo‘ladi?',3.0,'m'],
-      ['c) (b) dagi tasvir 16:9 bo‘lsa, uning balandligi necha metr?',1.6875,'m'],
-      ['d) Ekran eni 2 m (16:9). Diagonali necha dyuym? (butun songacha)',90.3,'dyuym'],
-      ['e） 投影机给出了4.2米到2.8米宽的图像.它的TR值是多少？',1.5,''],
-      ['f) Qisqa fokusli (short throw) proyektor, TR = 0,5. 2 m enli tasvir uchun masofa necha metr?',1.0,'m']
+      ['a) TR = 1.5。要使画面宽2.4米，投影仪应离幕布几米？',3.6,'m'],
+      ['b) TR = 1.2，距离3.6米。画面宽几米？',3.0,'m'],
+      ['c) 如果(b)中的画面是16:9，它高几米？',1.6875,'m'],
+      ['d) 屏幕宽 2 m（16:9）。对角线是多少英寸？（精确到整数）',90.3,'dyuym'],
+      ['e) 投影仪在4.2米处投出2.8米宽的画面。它的TR是多少？',1.5,''],
+      ['f) 短焦（short throw）投影仪，TR = 0.5。2米宽的画面需要多远距离？',1.0,'m']
     ];
     var box=w.querySelector('.a08-qs');
-    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a08-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+(x[2]||'son')+'" aria-label="javob"><span class="a08-m"></span>'; box.appendChild(d); });
+    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a08-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+(x[2]||'son')+'" aria-label="答案"><span class="a08-m"></span>'; box.appendChild(d); });
     w.querySelector('.a08-chk').addEventListener('click',function(){
       var got=0;
       box.querySelectorAll('.a08-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=Math.max(0.02*Q[i][1],0.01)+(i===3?0.7:0); d.querySelector('.a08-m').textContent=ok?'✓':'✗'; d.querySelector('.a08-m').style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a08-res').textContent=got+' / '+Q.length+(got===Q.length?' — barakalla!':' — formulani qayta ko‘ring: D = TR × W.');
+      w.querySelector('.a08-res').textContent=got+' / '+Q.length+(got===Q.length?' — barakalla!':' ——请再看公式：D = TR × W。');
       w.querySelector('.w-score').textContent=got+' / '+Q.length;
-      if(window.KG&&KG.setScore) KG.setScore('a08-calc',got,Q.length,'Proyeksiya kalkulyatori');
+      if(window.KG&&KG.setScore) KG.setScore('a08-calc',got,Q.length,'投影计算器');
     });
   })();
   </script>
 
   <div class="w-quiz" data-title="4. 分辨率与比例" data-desc="4 道题：投影仪分辨率的选择。"><script type="application/json">
-  [{"q":"投影机是WXGA. 我最喜欢的输出权限是什么？","o":["1280×800","1920×1080","1024×768","3840×2160"],"a":0,"e":"WXGA  1280×800. 在自然容量中，每个计算机像素都与矩阵中的一个像素相对应."},
-   {"q":"1024×768的比例是什么？","o":["4:3","16:9","16:10","21:9"],"a":0,"e":"1024/768 = 1,333 = 4/3."},
-   {"q":"Full HD video 4:3 proyektorda nisbat saqlangan holda ko‘rsatilsa, nima bo‘ladi?","o":["顶部和底部出现黑色图标","左边是黑色的","Tasvir cho‘ziladi","Video ko‘rinmaydi"],"a":0,"e":"16:9 tasvir 4:3 ekranga eni bo‘yicha sig‘diriladi — bo‘yi kamroq bo‘lgani uchun tepa-past bo‘sh qoladi (letterbox)."},
-   {"q":"在重复模式下，幻灯片上的文字会变得模糊. 如何解决这个问题？","o":["切换到扩展模式，让投影机自然放宽","将焦点旋转到最大","将键盘设置为 30","Proyektorni o‘chirib-yoqish"],"a":0,"e":"Takrorlashda umumiy ruxsat proyektorning tabiiy ruxsatiga mos kelmasligi mumkin; Kengaytirishda har ekran o‘z ruxsatida ishlaydi."}]
+  [{"q":"投影仪是WXGA。电脑输出设为哪种分辨率最好？","o":["1280×800","1920×1080","1024×768","3840×2160"],"a":0,"e":"WXGA是1280×800。用原生分辨率时，电脑的每个像素对应芯片上的一个像素。"},
+   {"q":"1024×768的宽高比是多少？","o":["4:3","16:9","16:10","21:9"],"a":0,"e":"1024/768 = 1,333 = 4/3."},
+   {"q":"在4:3投影仪上保持比例播放Full HD视频会怎样？","o":["上下出现黑条","左右出现黑条","画面被拉伸","视频不显示"],"a":0,"e":"16:9画面按宽度适配4:3幕布——由于高度较小，上下留白（letterbox）。"},
+   {"q":"复制模式下幻灯片文字发虚。最佳解决办法是什么？","o":["切换到扩展模式，给投影仪设原生分辨率","把焦距旋到最大","把梯形校正设为30","关闭投影仪再打开"],"a":0,"e":"复制模式下的通用分辨率可能与投影仪原生分辨率不符；扩展模式下每个屏幕用各自的分辨率。"}]
   </script></div>
 
   <div class="w-tf" data-title="5. 安全与保养" data-desc="关于正确使用投影仪的 5 个说法。"><script type="application/json">
-  [{"s":"建议在关闭灯光投影机后立即切断电源.","a":false,"e":"关闭风扇会使灯冷却.立即切断可能导致灯和内部部件变热."},
-   {"s":"直接看镜头对眼睛来说是有害的.","a":true,"e":"投影灯太亮了，所以在演讲中不要站在照明路线上看着观众."},
-   {"s":"如果投影机短时间运行，可以用纸张或袋子堵住通风孔.","a":false,"e":"必须保持通风开放，否则投影机会发热并自动关闭."},
-   {"s":"空气过器需要定期清理.","a":true,"e":"Changlangan filtr sovitishni yomonlashtiradi; ko‘p proyektorlar menyuda filtr tozalash eslatmasini ko‘rsatadi."},
-   {"s":"虽然Eco模式可以延长灯具的使用寿命，但是图像会变得更模糊一些.","a":true,"e":"在Eco模式下，灯泡使用的功率会降低光度，寿命和噪声也会提高."}]
+  [{"s":"建议灯泡投影仪关机后立即拔掉电源。","a":false,"e":"关机后风扇会为灯泡降温。立即断电可能导致灯泡和内部部件过热。"},
+   {"s":"直视镜头对眼睛有害。","a":true,"e":"投影光线非常强。演示时不要站在光路中面向听众。"},
+   {"s":"如果投影仪只短时间工作，可以用纸或包遮住散热孔。","a":false,"e":"散热孔必须始终畅通，否则投影仪会过热并自我保护关机。"},
+   {"s":"空气滤网需要定期清洁。","a":true,"e":"滤网积尘会使散热变差；许多投影仪会在菜单中提示清洁滤网。"},
+   {"s":"节能（Eco）模式能延长灯泡寿命，但画面会略暗。","a":true,"e":"在节能模式下灯泡以较低功率工作——亮度降低，寿命和噪声表现改善。"}]
   </script></div>
 
   <h3>6. 真机操作：Windows 显示设置</h3>
@@ -1031,9 +1031,9 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-quiz" data-title="7. 复杂情景" data-desc="3 个问题情景：找出原因。"><script type="application/json">
-  [{"q":"连接了USB-C→HDMI适配器，但Windows根本没有看到第二个屏幕.最可能的原因是什么？","o":["笔记本电脑的 USB- C端口不支持 DP Alt Mode 的图像输出","投影机的焦点不正确","在 Win+P 中选择扩展","Aspect 4:3 qo‘yilgan"],"a":0,"e":"不是所有的 USB-C 端口都能播放视频.请检查端口旁的 DP 或 Thunderbolt 标志，以及笔记本电脑使用说明书."},
-   {"q":"现在，你看了这个视频，你会发现它在投影机上播放着幻灯片，但是录像的声音来自你的笔记本电脑，而不是投影机扬声器.","o":["在音频设置中选择HDMI （投影机） 作为输出设备","连接VGA电缆","Keystone’ni tuzatish","Ruxsatni pasaytirish"],"a":0,"e":"在设置 → 系统 → 音频 → 输出中，选择投影机设备. VGA 不提供声音."},
-   {"q":"在放大模式下，PowerPoint 将幻灯片显示在笔记本电脑的屏幕上，而演讲模式则显示在投影机上. 如何解决这个问题？","o":["在 PowerPoint 中 ， 交换演示模式和幻灯片展示 （Swap） 或幻灯片展示 → 在显示器上选择投影机","在Win+P中选择重复","Proyektorni o‘chirish","Fokusni sozlash"],"a":0,"e":"您可以通过使用Slide Show → Monitor，或在演示模式中的显示设置 → Swap来切换 PowerPoint 幻灯片的显示器."}]
+  [{"q":"接了USB-C → HDMI转接头，但Windows完全检测不到第二屏幕。最可能的原因是什么？","o":["笔记本的USB-C端口不支持视频输出（DP Alt Mode）","投影仪焦距不对","Win+P中选了“扩展”","Aspect设成了4:3"],"a":0,"e":"并非所有USB-C端口都能输出视频。请查看端口旁是否有DP或Thunderbolt标志，并查阅笔记本说明书。"},
+   {"q":"幻灯片在投影仪上显示，但视频声音从笔记本发出，而不是投影仪扬声器。你怎么办？","o":["在声音设置中把输出设备选为HDMI（投影仪）","连接VGA线","调整梯形校正","降低分辨率"],"a":0,"e":"HDMI也传输声音。在设置 → 系统 → 声音 → 输出（Output）中选择投影仪设备。VGA不传输声音。"},
+   {"q":"扩展模式下PowerPoint把幻灯片显示在笔记本屏幕上，演示者视图却在投影仪上。如何解决？","o":["在PowerPoint中点击“交换演示者视图和幻灯片放映”（Swap），或在Slide Show → Monitor中选择投影仪","在Win+P中选择“复制”","关闭投影仪","调整焦距"],"a":0,"e":"可以通过Slide Show → Monitor或演示者视图中的Display Settings → Swap来更换幻灯片放映所在的显示器。"}]
   </script></div>
 </section>
 
@@ -1078,8 +1078,8 @@ code{color:var(--accent)}
         w.querySelectorAll('.a08-q').forEach(function(d,i){ var f=d.querySelector('input,select'), ok;
           if(typeof A[i]==='number'){ var v=parseFloat(f.value.replace(',','.')); ok=!isNaN(v)&&Math.abs(v-A[i])<=0.02*A[i]; } else ok=f.value===A[i];
           var m=d.querySelector('.a08-m'); m.textContent=ok?'✓':'✗'; m.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-        w.querySelector('.a08-res').textContent=got===6?'6 / 6 ，你看上去像个工程师.':got+' / 6. Maslahat: D = TR × W; 16:10 da H = W × 10 / 16; WUXGA = 1920×1200.';
-        if(window.KG&&KG.setScore) KG.setScore('a08-boss',got,6,'主持人： 301 号楼的项目');
+        w.querySelector('.a08-res').textContent=got===6?'6 / 6——项目完成！你像真正的工程师一样完成了计算。':got+' / 6. Maslahat: D = TR × W; 16:10 da H = W × 10 / 16; WUXGA = 1920×1200.';
+        if(window.KG&&KG.setScore) KG.setScore('a08-boss',got,6,'Boss关：301教室项目');
       });
     })();
     </script>
@@ -1094,11 +1094,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-video:</span><b>电影之夜</b>“仅第二屏幕”加上暗下来的大厅：笔记本屏幕的光不会打扰任何人。</div>
   </div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在Win+P的哪个模式下，笔记本电脑屏幕会关闭？","o":["只有第二个屏幕","Takrorlash","Kengaytirish","仅显示屏"],"a":0,"e":"只有第二屏模式 （Second screen only） 只能将图像放到投影机上."},
+  [{"q":"Win+P的哪种模式会关闭笔记本屏幕？","o":["仅第二屏幕","Takrorlash","扩展方式","仅电脑屏幕"],"a":0,"e":"在“仅第二屏幕”（Second screen only）模式下，画面只输出到投影仪。"},
    {"q":"TR = 2,0, ekran eni 1,5 m. Masofa?","o":["3,0 m","0,75 m","1,5 m","3,5 m"],"a":0,"e":"D = TR × W = 2,0 × 1,5 = 3,0 m."},
-   {"q":"在调整投影机时，何时调整焦点？","o":["在关键字和缩放之后，最后面","Birinchi bo‘lib","在启动投影机之前","永远不要自动"],"a":0,"e":"随着几何和尺寸的变化，焦点也会改变."},
-   {"q":"没有信号. 我们首先要检查的是什么？","o":["在投影机上选择的源 （Source）","Lampa soati","Havo filtri","投影机软件版本"],"a":0,"e":"最快，最常见的原因是选择了另一个输入."},
-   {"q":"哪个电缆可以传输声音？","o":["HDMI","VGA","Ikkalasi ham","Hech biri"],"a":0,"e":"HDMI raqamli tasvir va ovozni birga uzatadi; VGA faqat analog tasvir."}]
+   {"q":"调试投影仪时什么时候调焦？","o":["在梯形校正和变焦之后，放在最后","最先","打开投影仪之前","从不——它是自动的"],"a":0,"e":"几何形状和大小一变，焦距也随之改变。"},
+   {"q":"出现“No Signal”。首先检查什么？","o":["投影仪上选定的信号源（Source）","灯泡使用时数","空气滤网","投影仪固件版本"],"a":0,"e":"最快可查、也最常见的原因是选了别的输入端。"},
+   {"q":"哪种线缆也能传输声音？","o":["HDMI","VGA","两者都能","Hech biri"],"a":0,"e":"HDMI同时传输数字图像和声音；VGA只传模拟图像。"}]
   </script></div>
 </section>
 
@@ -1120,18 +1120,18 @@ code{color:var(--accent)}
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习课题：<b>“现代投影仪类型及其技术参数比较分析”</b>（4 学时）。针对你题号中的房间，依据厂商官方技术规格书比较至少 <b>3 台投影仪</b>（不同技术或价位）：技术（LCD/DLP/LCoS）、光源、分辨率、亮度（ANSI 流明）、对比度、TR、输入接口、噪声。计算所需距离和画面尺寸。在结论中论证最合适的型号。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["小小的讲座室 （12人），屏幕宽度为1.8米，窗户很多，投影机放在桌子上.",
-   "一个200人座的演讲厅，屏幕宽度为4米，安装在天花板上，距离78米.",
-   "学校课堂：有交互式桌面，投影机在桌面的顶部 （短焦或超短焦）.",
-   "计算机实验室：显示微小的代码和表格，屏幕宽度为2.5米.",
-   "家庭影院：黑暗房间，距离3米，视频质量很重要.",
-   "携带式投影机：企业家向客户做演示，重量和启动时间很重要.",
-   "博物馆展览：需要全天不间断的工作，维护较少 （激光照明源）.",
-   "运动场：远距离，有白天照明，屏幕宽度为5米.",
-   "Kafedra majlislar xonasi: 16:10 ekran, simsiz ulanish (Wi-Fi/Miracast) talab qilinadi.",
-   "开放式电影之夜 （社区活动）：大画面，动力源.",
-   "医学院：解剖学图片，颜色精确度很重要，房间的亮度也适合.",
-   "启动枢纽：经常连接各种笔记本电脑 （HDMI，USB-C），自动源检索和自动键盘是重要的."]
+  ["小型研讨室（12人），幕布宽1.8米，窗户多，投影仪放在桌上。",
+   "200座阶梯教室，幕布宽4米，吊顶安装，距离7–8米。",
+   "配交互式白板的中小学教室，投影仪装在白板上方（短焦或超短焦）。",
+   "计算机实验室：展示小号代码和表格，幕布宽2.5米。",
+   "家庭影院：暗室，距离3米，看重视频画质。",
+   "便携投影仪：创业者向客户做演示，重量和开机时间很重要。",
+   "博物馆展览：全天连续运行，维护要少（激光光源）。",
+   "体育馆：距离远，有日光，幕布宽5米。",
+   "教研室会议室：16:10幕布，需要无线连接（Wi-Fi/Miracast）。",
+   "露天电影之夜（社区活动）：大画面、移动电源。",
+   "医学院校：解剖图片，颜色准确性重要，房间亮度中等。",
+   "创业孵化中心：经常接不同笔记本（HDMI、USB-C），自动搜索信号源和自动梯形校正很重要。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1328,7 +1328,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1342,7 +1342,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1363,7 +1363,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1474,7 +1474,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

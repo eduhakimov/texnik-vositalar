@@ -654,16 +654,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте вспомнить значение термина сами, затем нажмите на карточку и проверьте.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Drayver (driver)","d":"Специальная программа, которая учит операционную систему «разговаривать» с конкретным устройством. Без драйвера ОС распознаёт устройство, но не может полностью им управлять."},
+   {"t":"Драйвер (driver)","d":"Специальная программа, которая учит операционную систему «разговаривать» с конкретным устройством. Без драйвера ОС распознаёт устройство, но не может полностью им управлять."},
    {"t":"Plug and Play (PnP)","d":"Технология, при которой ОС автоматически определяет подключённое устройство, находит и устанавливает подходящий драйвер."},
-   {"t":"Диспетчер устройств (Device Manager)","d":"Windows’dagi barcha qurilmalar, ularning holati va drayverlari ko‘rsatiladigan vosita. Ishga tushirish: devmgmt.msc yoki Win+X menyusi."},
+   {"t":"Диспетчер устройств (Device Manager)","d":"Средство, показывающее все устройства в Windows, их состояние и драйверы. Запуск: devmgmt.msc или меню Win+X."},
    {"t":"Драйвер с цифровой подписью","d":"Драйвер, проверенный производителем и Microsoft и подтверждённый цифровой подписью. Драйверы без подписи могут быть опасны."},
    {"t":"Откат драйвера (Roll Back Driver)","d":"Функция возврата драйвера к предыдущей версии, если после обновления возникла проблема."},
    {"t":"Konfiguratsiya","d":"Подстройка параметров устройства под условия работы: разрешение, частота, устройство по умолчанию, порт, режим питания и другое."},
    {"t":"Diagnostika","d":"Процесс проверки технического состояния устройства и выявления причины неисправности."},
    {"t":"POST","d":"Power-On Self-Test — начальная самопроверка, которую BIOS/UEFI выполняет при включении компьютера. При ошибке сообщает о ней звуковым сигналом (beep) или индикатором."},
    {"t":"S.M.A.R.T.","d":"Система самонаблюдения жёстких дисков и SSD: ошибки, переназначенные секторы, наработка в часах и другие показатели."},
-   {"t":"Журнал событий (Event Viewer)","d":"Windows tizim, ilova va xavfsizlik hodisalarini (xatolar, ogohlantirishlar) vaqt bo‘yicha yozib boruvchi jurnal. Ishga tushirish: eventvwr.msc."}
+   {"t":"Журнал событий (Event Viewer)","d":"Журнал, в котором Windows по времени фиксирует события системы, приложений и безопасности (ошибки, предупреждения). Запуск: eventvwr.msc."}
   ]
   </script></div>
 </section>
@@ -710,7 +710,7 @@ code{color:var(--accent)}
 
   <div class="w-tf" data-title="Быстрая проверка: тема 13.1"><script type="application/json">
   [{"s":"Упаковку устройства рекомендуется хранить до окончания гарантийного срока.","a":true,"e":"Заводская упаковка защищает устройство при возврате по гарантии или транспортировке."},
-   {"s":"Перед запуском принтера снимать транспортные фиксаторы необязательно.","a":false,"e":"Fiksatorlar mexanizmni bloklaydi; ularni qoldirib yoqish qurilmani shikastlashi mumkin."},
+   {"s":"Перед запуском принтера снимать транспортные фиксаторы необязательно.","a":false,"e":"Фиксаторы блокируют механизм; если включить, не убрав их, устройство можно повредить."},
    {"s":"Этап документирования облегчает последующую диагностику и обслуживание.","a":true,"e":"Становится известно, когда и какие настройки и драйверы были установлены."},
    {"s":"Статическое электричество опасно только зимой и только при ощутимом «щелчке».","a":false,"e":"Даже слабые разряды, которых вы не чувствуете, могут повредить чувствительную микросхему."}]
   </script></div>
@@ -821,15 +821,15 @@ usbhub       USB Hub Driver         Kernel
   <script>
   (function(){
     var w=document.getElementById('m13-dm'); if(!w) return;
-    var A=[['upd','Drayverni yangilash'],['rb','Откатить (Roll Back)'],['en','Qurilmani yoqish'],['rs','Удалить и повторно сканировать оборудование'],['no','Ничего не делать']];
+    var A=[['upd','Обновить драйвер'],['rb','Откатить (Roll Back)'],['en','Включить устройство'],['rs','Удалить и повторно сканировать оборудование'],['no','Ничего не делать']];
     var D0=[
-      {c:'Displey adapterlari',n:'Видеоадаптер (встроенный)',s:'ok',st:'This device is working properly.\nQurilma to‘g‘ri ishlayapti.',note:'Жалоба пользователя: «После вчерашнего обновления драйвера экран мерцает, а разрешение упало до 1024×768».',a:'rb',why:'Проблема началась после обновления — самое быстрое и безопасное решение: вернуться к прежнему рабочему драйверу.'},
-      {c:'Tarmoq adapterlari',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\nQurilma o‘chirilgan.',note:'Жалоба: «Список Wi-Fi вообще не появляется».',a:'en',why:'Code 22 — устройство просто отключено. Достаточно включить.'},
-      {c:'Boshqa qurilmalar',n:'Noma’lum qurilma',s:'warn',st:'The drivers for this device are not installed. (Code 28)\nQurilma uchun drayverlar o‘rnatilmagan.',note:'Uskuna ID: USB\\VID_xxxx&PID_yyyy — yangi ulangan hujjat skaneri.',a:'upd',why:'Code 28 — драйвера нет. Нужно определить производителя по ID оборудования и установить официальный драйвер.'},
-      {c:'Kameralar',n:'USB veb-kamera',s:'warn',st:'Windows has stopped this device because it has reported problems. (Code 43)\nQurilma muammo haqida xabar bergani uchun Windows uni to‘xtatdi.',note:'Жалоба: «Камера подключена через USB-хаб, иногда работает».',a:'rs',why:'Code 43 ko‘pincha ulanish yoki quvvat muammosi. Qurilmani o‘chirib, to‘g‘ridan-to‘g‘ri kompyuter portiga ulang va qayta skanerlang; takrorlansa — kabel yoki kamerani tekshiring.'},
-      {c:'Очереди печати',n:'Лазерный принтер (USB)',s:'warn',st:'This device cannot start. (Code 10)\nQurilmani ishga tushirib bo‘lmaydi.',note:'Принтер подключён с универсальным драйвером, установленным Windows.',a:'upd',why:'При Code 10 первый шаг — установить или обновить подходящий драйвер производителя.'},
-      {c:'Klaviaturalar',n:'HID klaviatura',s:'ok',st:'This device is working properly.\nQurilma to‘g‘ri ishlayapti.',note:'Shikoyat yo‘q.',a:'no',why:'Не трогайте работающее устройство — «улучшение» иногда приводит к проблемам.'},
-      {c:'Disk qurilmalari',n:'NVMe SSD 512 GB',s:'ok',st:'This device is working properly.\nQurilma to‘g‘ri ishlayapti.',note:'Shikoyat yo‘q. S.M.A.R.T. holati: yaxshi.',a:'no',why:'Проблем нет — ничего делать не нужно.'}
+      {c:'Displey adapterlari',n:'Видеоадаптер (встроенный)',s:'ok',st:'This device is working properly.\nУстройство работает нормально.',note:'Жалоба пользователя: «После вчерашнего обновления драйвера экран мерцает, а разрешение упало до 1024×768».',a:'rb',why:'Проблема началась после обновления — самое быстрое и безопасное решение: вернуться к прежнему рабочему драйверу.'},
+      {c:'Tarmoq adapterlari',n:'Wi-Fi adapter',s:'off',st:'This device is disabled. (Code 22)\nУстройство отключено.',note:'Жалоба: «Список Wi-Fi вообще не появляется».',a:'en',why:'Code 22 — устройство просто отключено. Достаточно включить.'},
+      {c:'Другие устройства',n:'Неизвестное устройство',s:'warn',st:'The drivers for this device are not installed. (Code 28)\nДрайверы для устройства не установлены.',note:'ИД оборудования: USB\\VID_xxxx&PID_yyyy — только что подключённый сканер документов.',a:'upd',why:'Code 28 — драйвера нет. Нужно определить производителя по ID оборудования и установить официальный драйвер.'},
+      {c:'Kameralar',n:'USB веб-камера',s:'warn',st:'Windows has stopped this device because it has reported problems. (Code 43)\nWindows остановила устройство, так как оно сообщило о неполадке.',note:'Жалоба: «Камера подключена через USB-хаб, иногда работает».',a:'rs',why:'Code 43 часто означает проблему подключения или питания. Выключите устройство, подключите напрямую к порту компьютера и выполните сканирование заново; если повторится — проверьте кабель или камеру.'},
+      {c:'Очереди печати',n:'Лазерный принтер (USB)',s:'warn',st:'This device cannot start. (Code 10)\nЗапуск устройства невозможен.',note:'Принтер подключён с универсальным драйвером, установленным Windows.',a:'upd',why:'При Code 10 первый шаг — установить или обновить подходящий драйвер производителя.'},
+      {c:'Klaviaturalar',n:'HID-клавиатура',s:'ok',st:'This device is working properly.\nУстройство работает нормально.',note:'Жалоб нет.',a:'no',why:'Не трогайте работающее устройство — «улучшение» иногда приводит к проблемам.'},
+      {c:'Дисковые устройства',n:'NVMe SSD 512 GB',s:'ok',st:'This device is working properly.\nУстройство работает нормально.',note:'Жалоб нет. Состояние S.M.A.R.T.: хорошее.',a:'no',why:'Проблем нет — ничего делать не нужно.'}
     ];
     var D, sel=-1, ok=0, err=0;
     function reset(){ D=D0.map(function(d){ var x={}; for(var k in d) x[k]=d[k]; x.done=false; return x; }); sel=-1; ok=0; err=0; draw(); w.querySelector('.m13-prop').innerHTML='<p style="color:var(--muted)">Выберите устройство в списке слева.</p>'; fb('Проблемные устройства отмечены жёлтым «!» или стрелкой. Некоторые проблемы без значка — читайте жалобу пользователя!'); }
@@ -840,12 +840,12 @@ usbhub       USB Hub Driver         Kernel
       t.innerHTML=h;
       [].forEach.call(t.querySelectorAll('.m13-dev'),function(b){ b.addEventListener('click',function(){ sel=+b.dataset.i; draw(); prop(); }); });
       var tot=D.length, dn=D.filter(function(d){return d.done;}).length;
-      w.querySelector('.m13-sc').textContent='hal qilindi: '+dn+'/'+tot+' · xato: '+err;
+      w.querySelector('.m13-sc').textContent='решено: '+dn+'/'+tot+' · ошибка: '+err;
     }
     function prop(){
       var d=D[sel], p=w.querySelector('.m13-prop');
-      var h='<b>'+d.n+'</b> — Xususiyatlar<div class="m13-st">Qurilma holati:\n'+d.st+'</div><p style="margin:.3rem 0">'+d.note+'</p>';
-      if(d.done) h+='<p style="color:var(--ok)">:ik-ok: Bu qurilma bilan ish yakunlangan.</p>';
+      var h='<b>'+d.n+'</b> — Свойства<div class="m13-st">Состояние устройства:\n'+d.st+'</div><p style="margin:.3rem 0">'+d.note+'</p>';
+      if(d.done) h+='<p style="color:var(--ok)">:ik-ok: Работа с этим устройством завершена.</p>';
       else { h+='<div class="m13-acts">'; A.forEach(function(a){ h+='<button type="button" class="btn sm" data-a="'+a[0]+'">'+a[1]+'</button>'; }); h+='</div>'; }
       p.innerHTML=h;
       [].forEach.call(p.querySelectorAll('[data-a]'),function(b){ b.addEventListener('click',function(){ act(b.dataset.a); }); });
@@ -854,15 +854,15 @@ usbhub       USB Hub Driver         Kernel
     function act(a){
       var d=D[sel];
       if(a===d.a){
-        d.done=true; if(d.s!=='ok'||d.a==='rb'){ d.s='ok'; d.st='This device is working properly.\nQurilma to‘g‘ri ishlayapti.'; }
-        fb(':ik-ok: <b>To‘g‘ri!</b> '+d.why);
+        d.done=true; if(d.s!=='ok'||d.a==='rb'){ d.s='ok'; d.st='This device is working properly.\nУстройство работает нормально.'; }
+        fb(':ik-ok: <b>Верно!</b> '+d.why);
       } else {
         err++;
         var m={upd:'Обновление драйвера здесь не поможет или излишне.',rb:'Откат имеет смысл только при проблеме, возникшей после обновления.',en:'Устройство не отключено — включение ничего не изменит.',rs:'Удаление устройства в этом случае не устраняет основную причину.',no:'Проблема есть — её нельзя игнорировать.'};
-        fb(':ik-xato: <b>Bu harakat mos emas.</b> '+m[a]+' Перечитайте код состояния и жалобу.');
+        fb(':ik-xato: <b>Это действие не подходит.</b> '+m[a]+' Перечитайте код состояния и жалобу.');
       }
       draw(); prop();
-      if(D.every(function(x){return x.done;})) fb(':ik-kubok: <b>Barcha qurilmalar tartibda!</b> Xatolar soni: '+err+'. '+(err===0?'Безупречная диагностика! <span class="xp">+30 XP</span>':'Попробуйте пройти ещё раз без ошибок.'));
+      if(D.every(function(x){return x.done;})) fb(':ik-kubok: <b>Все устройства в порядке!</b> Количество ошибок: '+err+'. '+(err===0?'Безупречная диагностика! <span class="xp">+30 XP</span>':'Попробуйте пройти ещё раз без ошибок.'));
     }
     w.querySelector('.m13-reset').addEventListener('click',reset);
     reset();
@@ -882,8 +882,8 @@ usbhub       USB Hub Driver         Kernel
   </tbody></table></div>
 
   <div class="w-quiz" data-title="Драйвер и настройка"><script type="application/json">
-  [{"q":"После обновления драйвера видеокарты игры перестали работать. Что делается в первую очередь?","o":["Откат драйвера (Roll Back)","Переустановка Windows","Videokartani almashtirish","Загрузка другого драйвера с неизвестного сайта"],"a":0,"e":"Проблема связана с обновлением — самый простой и безопасный шаг: вернуться к предыдущей версии."},
-   {"q":"Что означает «Code 28» в диспетчере устройств?","o":["Drayver o‘rnatilmagan","Устройство выключено","Устройство работает нормально","Disk to‘lgan"],"a":0,"e":"Code 28 — драйверы не установлены."},
+  [{"q":"После обновления драйвера видеокарты игры перестали работать. Что делается в первую очередь?","o":["Откат драйвера (Roll Back)","Переустановка Windows","Заменить видеокарту","Загрузка другого драйвера с неизвестного сайта"],"a":0,"e":"Проблема связана с обновлением — самый простой и безопасный шаг: вернуться к предыдущей версии."},
+   {"q":"Что означает «Code 28» в диспетчере устройств?","o":["Не установлен драйвер","Устройство выключено","Устройство работает нормально","Диск переполнен"],"a":0,"e":"Code 28 — драйверы не установлены."},
    {"q":"Как определить производителя «Неизвестного устройства»?","o":["По ИД оборудования (VID/PID или VEN/DEV)","По цвету устройства","Перезагрузив компьютер","Изменив яркость экрана"],"a":0,"e":"VID/VEN в ID оборудования — код производителя."}]
   </script></div>
 </section>
@@ -958,15 +958,15 @@ usbhub       USB Hub Driver         Kernel
       L_vd_pw:{l:'Проверьте кабель питания и кнопку монитора. Иногда монитор остаётся в спящем режиме — нажмите любую клавишу.'},
       L_vd_in:{l:'Неверный источник сигнала. Выберите в меню монитора именно подключённый порт или включите автоматический поиск.'},
       L_vd_port:{l:'На компьютере с дискретной видеокартой изображение обычно выводится только через её порты. Подключите кабель к видеокарте.'},
-      L_vd_cab:{l:'Aybdor — eski kabel yoki monitor. Uni almashtiring; kabelni hujjatda «nosoz» deb belgilang.'},
-      L_vd_gpu:{l:'Ehtimoliy sabab — videokarta yoki drayver. Boshqa chiqishni sinab ko‘ring, xavfsiz rejimda drayverni qayta o‘rnating; davom etsa — videokartani ustaxonada tekshirtiring.'},
+      L_vd_cab:{l:'Виноват старый кабель или монитор. Замените его; кабель отметьте в документе как «неисправный».'},
+      L_vd_gpu:{l:'Вероятная причина — видеокарта или драйвер. Попробуйте другой выход, переустановите драйвер в безопасном режиме; если не поможет — проверьте видеокарту в мастерской.'},
       pr:{t:'Принтер не печатает',r:'pr1'},
       pr1:{q:'Показывает ли дисплей или индикаторы принтера ошибку (бумага, тонер, замятие)?',y:'L_pr_err',n:'pr2'},
       pr2:{q:'Не «зависли» ли документы в очереди печати на компьютере?',y:'L_pr_q',n:'pr3'},
       pr3:{q:'Печатает ли принтер тестовую страницу со своей панели?',y:'pr4',n:'L_pr_hw'},
       pr4:{q:'Выбран ли на компьютере именно этот принтер по умолчанию и в состоянии «в сети»?',y:'L_pr_drv',n:'L_pr_def'},
       L_pr_err:{l:'Принтер сам сообщает причину: загрузите бумагу, достаньте замятый лист по инструкции, замените картридж или тонер.'},
-      L_pr_q:{l:'Navbatni tozalang: barcha hujjatlarni bekor qiling; kerak bo‘lsa «Chop etish navbati» (Print Spooler) xizmatini qayta ishga tushiring.'},
+      L_pr_q:{l:'Очистите очередь: отмените все документы; при необходимости перезапустите службу «Диспетчер печати» (Print Spooler).'},
       L_pr_hw:{l:'Проблема в самом принтере (механизм, картридж, плата). Обратитесь в сервисный центр.'},
       L_pr_def:{l:'Документ уходит на другой принтер (например, виртуальный PDF) или принтер «не в сети». Выберите нужный принтер по умолчанию и проверьте подключение (USB/сеть).'},
       L_pr_drv:{l:'Принтер и подключение в порядке — вероятно, драйвер. Переустановите официальный драйвер производителя и напечатайте тестовую страницу с компьютера.'},
@@ -975,8 +975,8 @@ usbhub       USB Hub Driver         Kernel
       us2:{q:'Работает ли устройство на другом компьютере?',y:'us3',n:'L_us_dev'},
       us3:{q:'Отображается ли оно в диспетчере устройств с жёлтым «!» или как «Неизвестное устройство»?',y:'L_us_drv',n:'L_us_pwr'},
       L_us_port:{l:'Исходный порт или USB-хаб неисправен или мощности не хватает. Замените хаб моделью с адаптером питания или отметьте порт в документации.'},
-      L_us_dev:{l:'Qurilmaning o‘zi yoki kabeli nosoz. Kabelni almashtirib ko‘ring; davom etsa — qurilma ta’mirga.'},
-      L_us_drv:{l:'Drayver muammosi. Holat kodini o‘qing: Code 28 — drayver o‘rnating; Code 43 — qurilmani o‘chirib qayta skanerlang.'},
+      L_us_dev:{l:'Неисправно само устройство или его кабель. Попробуйте заменить кабель; если не поможет — устройство в ремонт.'},
+      L_us_drv:{l:'Проблема с драйвером. Прочитайте код состояния: Code 28 — установите драйвер; Code 43 — выключите устройство и выполните сканирование заново.'},
       L_us_pwr:{l:'Система не видит устройство вообще: проверьте драйверы USB-контроллера, настройки USB в BIOS/UEFI или режим энергосбережения.'}
     };
     var syms=['pw','vd','pr','us'], log=[];
@@ -984,11 +984,11 @@ usbhub       USB Hub Driver         Kernel
     syms.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=T[k].t; b.dataset.k=k; b.addEventListener('click',function(){ [].forEach.call(sb.children,function(x){x.classList.remove('on');}); b.classList.add('on'); log=['Alomat: '+T[k].t]; show(T[k].r); }); sb.appendChild(b); });
     function show(id){
       var n=T[id], box=w.querySelector('.m13-node');
-      if(n.l){ box.className='m13-node leaf'; box.innerHTML='<div class="m13-q">:ik-yechim: Xulosa</div><p style="margin:0">'+n.l+'</p><div class="row" style="margin-top:10px"><button type="button" class="btn sm m13-again">:ik-takror: Boshqa alomat</button></div>'; log.push('Xulosa: '+n.l);
+      if(n.l){ box.className='m13-node leaf'; box.innerHTML='<div class="m13-q">:ik-yechim: Вывод</div><p style="margin:0">'+n.l+'</p><div class="row" style="margin-top:10px"><button type="button" class="btn sm m13-again">:ik-takror: Другой симптом</button></div>'; log.push('Xulosa: '+n.l);
         box.querySelector('.m13-again').addEventListener('click',function(){ box.className='m13-node'; box.innerHTML='<p style="margin:0;color:var(--muted)">Выберите симптом выше.</p>'; log=[]; w.querySelector('.m13-log').textContent=''; [].forEach.call(sb.children,function(x){x.classList.remove('on');}); }); }
-      else { box.className='m13-node'; box.innerHTML='<div class="m13-q">:ik-savol: '+n.q+'</div><div class="row"><button type="button" class="btn sm primary" data-g="y">Ha</button><button type="button" class="btn sm" data-g="n">Yo‘q</button></div>';
-        [].forEach.call(box.querySelectorAll('[data-g]'),function(b){ b.addEventListener('click',function(){ var g=b.dataset.g; log.push((log.length)+'. '+n.q+' → '+(g==='y'?'Ha':'Yo‘q')); show(g==='y'?n.y:n.n); }); }); }
-      w.querySelector('.m13-log').textContent=log.length?'Diagnostika jurnali:\n'+log.join('\n'):'';
+      else { box.className='m13-node'; box.innerHTML='<div class="m13-q">:ik-savol: '+n.q+'</div><div class="row"><button type="button" class="btn sm primary" data-g="y">Да</button><button type="button" class="btn sm" data-g="n">Нет</button></div>';
+        [].forEach.call(box.querySelectorAll('[data-g]'),function(b){ b.addEventListener('click',function(){ var g=b.dataset.g; log.push((log.length)+'. '+n.q+' → '+(g==='y'?'Ha':'Нет')); show(g==='y'?n.y:n.n); }); }); }
+      w.querySelector('.m13-log').textContent=log.length?'Журнал диагностики:\n'+log.join('\n'):'';
     }
   })();
   </script>
@@ -1044,7 +1044,7 @@ usbhub       USB Hub Driver         Kernel
   </script></div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"Даже без драйвера ОС может распознать устройство, но не может использовать все его возможности.","a":true,"e":"Например, «Неизвестное устройство» или функции, ограниченные универсальным драйвером."},
-   {"s":"Code 22 означает, что драйвер для устройства не найден.","a":false,"e":"Code 22 — qurilma o‘chirilgan; drayver yo‘qligi — Code 28."},
+   {"s":"Code 22 означает, что драйвер для устройства не найден.","a":false,"e":"Code 22 — устройство отключено; отсутствие драйвера — это Code 28."},
    {"s":"VID или VEN в ID оборудования обозначает код производителя.","a":true,"e":"PID/DEV — код модели устройства."},
    {"s":"Пыль на вентиляторе и радиаторе может стать причиной самопроизвольного выключения компьютера.","a":true,"e":"Защита от перегрева отключает систему."},
    {"s":"При диагностике изменение как можно большего числа вещей одновременно даёт более быстрый результат.","a":false,"e":"Чтобы знать, какое изменение подействовало, меняйте по одному."}]
@@ -1056,14 +1056,14 @@ usbhub       USB Hub Driver         Kernel
   <div class="w-quiz" data-title="Итоговый тест по лекции 13"><script type="application/json">
   [{"q":"Каков правильный порядок подготовки технического средства к использованию?","o":["Приёмка → место → подключение → драйвер → настройка → проверка → документ","Драйвер → приёмка → проверка → подключение","Настройка → приёмка → документ → подключение","Проверка → драйвер → место → приёмка"],"a":0,"e":"Каждый этап опирается на предыдущий."},
    {"q":"Какова основная задача драйвера?","o":["Преобразовывать команды ОС в команды, понятные конкретному устройству","Защищать устройство от тока","Очищать компьютер от вирусов","Увеличение скорости интернета"],"a":0,"e":"Драйвер — переводчик между ОС и устройством."},
-   {"q":"Какой источник драйвера самый надёжный?","o":["Windows Update или официальный сайт производителя","Forumdagi arxiv","Программа — неизвестный «пакет драйверов»","Файл, присланный другом"],"a":0,"e":"Официальные, подписанные источники."},
+   {"q":"Какой источник драйвера самый надёжный?","o":["Windows Update или официальный сайт производителя","Архив на форуме","Программа — неизвестный «пакет драйверов»","Файл, присланный другом"],"a":0,"e":"Официальные, подписанные источники."},
    {"q":"Какая команда запускает диспетчер устройств?","o":["devmgmt.msc","eventvwr.msc","dxdiag","chkdsk"],"a":0,"e":"Device Manager — devmgmt.msc."},
-   {"q":"О каком состоянии говорит сообщение «Code 43»?","o":["Windows остановила устройство, так как оно сообщило о проблеме","Устройство выключено","Drayver o‘rnatilmagan","Устройство работает нормально"],"a":0,"e":"Чаще всего проблема подключения, питания или оборудования."},
-   {"q":"После обновления драйвера экран начал мерцать. Первая мера?","o":["Откатить драйвер","Monitorni almashtirish","BIOS’ni yangilash","Diskni formatlash"],"a":0,"e":"Проблема связана с обновлением."},
-   {"q":"Первый этап методики диагностики?","o":["Сбор информации (симптом, время, прежние изменения)","Qurilmani ochish","Qismlarni almashtirish","Переустановка ОС"],"a":0,"e":"Сначала — точный симптом и контекст."},
-   {"q":"Встроенное средство Windows для проверки оперативной памяти?","o":["mdsched.exe (Windows xotira diagnostikasi)","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic."},
-   {"q":"Компьютер включается, но на мониторе нет изображения. Что проверяется в первую очередь?","o":["Включён ли монитор и выбран ли правильный источник сигнала","Videokartani almashtirish","Protsessorni tekshirish","Переустановка ОС"],"a":0,"e":"Oddiydan murakkabga."},
-   {"q":"Как называется метод проверки заменой подозрительного кабеля заведомо рабочим?","o":["Метод замены «заведомо рабочей деталью»","Orqaga qaytarish","Plug and Play","Hujjatlashtirish"],"a":0,"e":"Если проблема переезжает вместе с деталью — виновата эта деталь."}]
+   {"q":"О каком состоянии говорит сообщение «Code 43»?","o":["Windows остановила устройство, так как оно сообщило о проблеме","Устройство выключено","Не установлен драйвер","Устройство работает нормально"],"a":0,"e":"Чаще всего проблема подключения, питания или оборудования."},
+   {"q":"После обновления драйвера экран начал мерцать. Первая мера?","o":["Откатить драйвер","Заменить монитор","Обновить BIOS","Форматирование диска"],"a":0,"e":"Проблема связана с обновлением."},
+   {"q":"Первый этап методики диагностики?","o":["Сбор информации (симптом, время, прежние изменения)","Вскрыть устройство","Заменить детали","Переустановка ОС"],"a":0,"e":"Сначала — точный симптом и контекст."},
+   {"q":"Встроенное средство Windows для проверки оперативной памяти?","o":["mdsched.exe (диагностика памяти Windows)","sfc /scannow","driverquery","msinfo32"],"a":0,"e":"Windows Memory Diagnostic."},
+   {"q":"Компьютер включается, но на мониторе нет изображения. Что проверяется в первую очередь?","o":["Включён ли монитор и выбран ли правильный источник сигнала","Заменить видеокарту","Проверить процессор","Переустановка ОС"],"a":0,"e":"От простого к сложному."},
+   {"q":"Как называется метод проверки заменой подозрительного кабеля заведомо рабочим?","o":["Метод замены «заведомо рабочей деталью»","Откатить назад","Plug and Play","Hujjatlashtirish"],"a":0,"e":"Если проблема переезжает вместе с деталью — виновата эта деталь."}]
   </script></div>
 </section>
 
@@ -1093,7 +1093,7 @@ usbhub       USB Hub Driver         Kernel
     <li>Откройте на своём компьютере <code>devmgmt.msc</code>, <code>msinfo32</code> и <code>perfmon /rel</code> и проанализируйте состояние; напишите отчёт на 1 страницу со снимками экрана.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Лазерный принтер (по USB и по сети)","Струйное МФУ (сканер + принтер)","Multimedia proyektor","Interaktiv panel","USB veb-kamera","Ноутбук (проблемы с Wi-Fi и батареей)","Настольный компьютер (не включается и перегревается)","Станция оцифровки документов с планшетным сканером","Внешний монитор (HDMI/DisplayPort)","Bluetooth garnitura","Система видеоконференц-зала (камера + спикерфон)","IP-камера, подключённая по сети"]
+  ["Лазерный принтер (по USB и по сети)","Струйное МФУ (сканер + принтер)","Мультимедийный проектор","Интерактивная панель","USB веб-камера","Ноутбук (проблемы с Wi-Fi и батареей)","Настольный компьютер (не включается и перегревается)","Станция оцифровки документов с планшетным сканером","Внешний монитор (HDMI/DisplayPort)","Bluetooth-гарнитура","Система видеоконференц-зала (камера + спикерфон)","IP-камера, подключённая по сети"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1437,7 +1437,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

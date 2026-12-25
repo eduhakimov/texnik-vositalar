@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-vositalar/en/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-vositalar/ru/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-vositalar/zh/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-vositalar/2_Laboratoriya_ishlari/14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html">
 </head>
 <body data-prog="ztv">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "连接并配置Bluetooth和Wi-Fi设备", "lead": "耳机连不上，连上了声音也像“打电话”一样发闷；Wi-Fi到了晚上还变慢。今天我们在Windows蓝牙设备的<b>配对模拟器</b>中连接鼠标、键盘（PIN）、手机（数字比对）和耳机，拒绝陌生请求，然后用<b>netsh</b>分析Wi-Fi，在拥挤的电波环境中选出最佳信道。", "duration": "2 个学时（80 分钟）", "goals": ["掌握在 Windows 10/11 中添加、连接、断开和删除蓝牙设备的方法", "区分配对方式（Just Works、输入 PIN、数字比对）并安全使用", "解释蓝牙配置文件（A2DP、HFP、HID、AVRCP）以及耳机上“Stereo / Hands-Free”的区别", "连接 Wi-Fi 网络，并通过“设置”和 netsh wlan 命令读取其属性", "根据 2.4 和 5 GHz 频段、信道和信号强度评估连接质量", "诊断并排除无线连接的常见故障"], "plan": ["连接并配置Bluetooth和Wi-Fi设备"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ztv", "title": "连接并配置Bluetooth和Wi-Fi设备", "lead": "耳机连不上，连上了声音也像“打电话”一样发闷；Wi-Fi到了晚上还变慢。今天我们在Windows蓝牙设备的<b>配对模拟器</b>中连接鼠标、键盘（PIN）、手机（数字比对）和耳机，拒绝陌生请求，然后用<b>netsh</b>分析Wi-Fi，在拥挤的电波环境中选出最佳信道。", "duration": "2课时（80分钟）", "goals": ["掌握在 Windows 10/11 中添加、连接、断开和删除蓝牙设备的方法", "区分配对方式（Just Works、输入 PIN、数字比对）并安全使用", "解释蓝牙配置文件（A2DP、HFP、HID、AVRCP）以及耳机上“Stereo / Hands-Free”的区别", "连接 Wi-Fi 网络，并通过“设置”和 netsh wlan 命令读取其属性", "根据 2.4 和 5 GHz 频段、信道和信号强度评估连接质量", "诊断并排除无线连接的常见故障"], "plan": ["连接并配置Bluetooth和Wi-Fi设备"], "file": "14_Bluetooth_va_Wi_Fi_qurilmalarini_ulash_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">▣</span><span>现代技术设备及其使用</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"Juftlash (pairing)","d":"两个蓝牙设备可以互相识别并交换密钥.这只需要做一次，然后连接就会自动完成."},
-   {"t":"Juftlash rejimi","d":"设备已经可见并且准备好被合，通常只需按下一个键即可启动."},
-   {"t":"数字比较 （Numeric Comparison）","d":"Ikkala ekranda 6 xonali raqam chiqadi; mos kelsa — tasdiqlanadi. Telefon va kompyuter uchun."},
-   {"t":"输入密码 （Passkey Entry）","d":"电脑会显示一个数字，你就需要在键盘上按Enter."},
-   {"t":"配置文件 （A2DP，HFP，HID...）","d":"通过蓝牙完成的任务类型：A2DP立体声音乐，HFP麦克风对话，HID键盘/鼠标，AVRCP远程控制."},
-   {"t":"BLE (Bluetooth Low Energy)","d":"Kam quvvatli Bluetooth (4.0 versiyadan): aqlli soatlar, fitnes bilaguzuklar, sensorlar."},
-   {"t":"SSID","d":"Wi-Fi 网络名称. BSSID  是特定接入点的 MAC 地址."},
-   {"t":"频道和范围","d":"2,4 GHz da kanallar qisman bir-birini qoplaydi (o‘zaro qoplanmaydiganlari — 1, 6, 11); 5 GHz da kanallar ko‘p va keng."},
-   {"t":"信号水平 （dBm）","d":"接收功率： -50 dBm 很好， -67 dBm 适合视频通话， -80 dBm 弱. Windows 表示为百分比 （%）."},
-   {"t":"WPA2 / WPA3","d":"无线网络的安全标准. 开放式网络流量不会被加密."}
+   {"t":"Juftlash (pairing)","d":"两个蓝牙设备相互“认识”并交换加密密钥。只需做一次，之后自动连接。"},
+   {"t":"配对模式","d":"设备对他人可见、随时可以配对的状态。通常长按按钮开启，指示灯快速闪烁。"},
+   {"t":"数字比较（Numeric Comparison）","d":"两块屏幕上显示 6 位数字；一致则确认。用于手机和电脑。"},
+   {"t":"输入 PIN 码（Passkey Entry）","d":"电脑显示一串数字，在键盘上输入后按 Enter。用于蓝牙键盘。"},
+   {"t":"配置文件（A2DP、HFP、HID…）","d":"通过蓝牙执行的任务类型：A2DP——立体声音乐，HFP——带麦克风通话，HID——键盘/鼠标，AVRCP——遥控操作。"},
+   {"t":"BLE (Bluetooth Low Energy)","d":"低功耗蓝牙（自 4.0 版起）：智能手表、健身手环、传感器。"},
+   {"t":"SSID","d":"Wi-Fi 网络的名称。BSSID 是具体接入点的 MAC 地址。"},
+   {"t":"信道与频段","d":"2.4 GHz 的信道部分重叠（互不重叠的是 1、6、11）；5 GHz 的信道多而且宽。"},
+   {"t":"信号强度（dBm）","d":"接收功率：−50 dBm 极好，−67 dBm 适合视频通话，−80 dBm 较弱。Windows 以百分比（%）显示。"},
+   {"t":"WPA2 / WPA3","d":"Wi-Fi 安全标准。“开放”（Open）网络中的流量不加密。"}
   ]
   </script></div>
 </section>
@@ -728,10 +728,10 @@ code{color:var(--accent)}
     <figcaption><b>图 14.1</b> 2.4 GHz 频段：信道中心间隔 5 MHz，而带宽约 20 MHz，相邻信道相互重叠。因此实际中推荐使用 1、6、11 信道。</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"当蓝牙设备打开时，它会自动进入配对模式.","a":false,"e":"许多设备可以单独切换到合模式 （按下按）."},
-   {"s":"在2.4 GHz， 1，6 和 11 频道不会相互覆盖.","a":true,"e":"在20MHz的频谱中，它们之间有足够的距离."},
-   {"s":"5GHz的信号能更好地穿过墙壁，而不是2.4GHz.","a":false,"e":"Yuqori chastota to‘siqlarda ko‘proq so‘nadi; 5 GHz tezroq va kamroq tirband, lekin masofasi qisqaroq."},
-   {"s":"如果数字不匹配，我们应该取消对应.","a":true,"e":"不兼容 可能是您正在与其他设备配对，或是一个攻击的标志."}]
+  [{"s":"只要蓝牙设备开着，它就自动处于配对模式。","a":false,"e":"很多设备需要单独操作（长按按钮）才进入配对模式。"},
+   {"s":"在 2.4 GHz 中，信道 1、6、11 互不重叠。","a":true,"e":"在 20 MHz 带宽下，它们之间间隔足够。"},
+   {"s":"5 GHz 信号的穿墙能力比 2.4 GHz 强。","a":false,"e":"高频信号遇到障碍物衰减更大；5 GHz 更快、更不拥挤，但覆盖距离更短。"},
+   {"s":"数字比较时如果两边数字不一致，应取消配对。","a":true,"e":"不一致可能说明你正在和另一台设备配对，也可能是攻击的迹象。"}]
   </script></div>
 </section>
 
@@ -803,22 +803,22 @@ code{color:var(--accent)}
     var w=document.getElementById('a14-bt'); if(!w) return;
     function q(s){ return w.querySelector(s); }
     function code(){ return String(100000+Math.floor(Math.random()*900000)); }
-    var D, S, M=[['打开蓝牙'],['将鼠标置于配对模式并连接'],['使用PIN码连接键盘'],['通过对比号码连接电话'],['拒绝陌生匹配请求'],['连接播放器并选择立体声输出'],['删除不再需要的鼠标 （Remove）']];
-    function reset(){ D={mouse:{nm:'Sichqoncha MX-2',t:'Sichqoncha',st:'off',m:'just'},kb:{nm:'Klaviatura K-380',t:'Klaviatura',st:'off',m:'pin'},hp:{nm:'Naushnik Air-5',t:'Naushnik',st:'off',m:'just'},ph:{nm:'Telefon Aziza',t:'Telefon',st:'off',m:'num'}};
+    var D, S, M=[['打开蓝牙'],['让鼠标进入配对模式并连接'],['用 PIN 码连接键盘'],['通过比较数字连接手机'],['拒绝陌生设备的配对请求'],['连接耳机，并为音乐选择 Stereo 输出'],['删除不再需要的鼠标（Remove）']];
+    function reset(){ D={mouse:{nm:'MX-2 鼠标',t:'鼠标',st:'off',m:'just'},kb:{nm:'K-380 键盘',t:'键盘',st:'off',m:'pin'},hp:{nm:'Naushnik Air-5',t:'Naushnik',st:'off',m:'just'},ph:{nm:'Aziza 的手机',t:'Telefon',st:'off',m:'num'}};
       S={bt:false,done:[0,0,0,0,0,0,0],fail:false,pin:null,ncode:null,pcode:null,popup:false}; q('.a14-res').textContent=''; q('.a14-mod').className='a14-mod'; render(); }
-    function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7 蓝牙大师！现在在您的真实设备上重复.'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missiyalari'); } }
+    function done(i){ if(!S.done[i]){ S.done[i]=1; var n=S.done.reduce(function(a,b){return a+b;},0); if(n===7){ q('.a14-res').textContent='7 / 7——蓝牙高手！现在在真实设备上再做一遍吧。'; } if(window.KG&&KG.setScore) KG.setScore('a14-bt',n,7,'Bluetooth missiyalari'); } }
     function render(){
       q('.a14-sw').classList.toggle('on',S.bt);
       var dl=q('.a14-dl'); dl.innerHTML=''; Object.keys(D).forEach(function(k){ var d=D[k]; if(d.st!=='paired') return; var r=document.createElement('div');
-        r.innerHTML='<span><b>'+d.nm+'</b><br><small>'+(S.bt?'Ulangan':'Ulanmagan')+'</small></span><button type="button" class="btn sm" data-rm="'+k+'">O‘chirish</button>'; dl.appendChild(r); });
-      if(!dl.children.length) dl.innerHTML='<div><small>没有配对的设备</small></div>';
+        r.innerHTML='<span><b>'+d.nm+'</b><br><small>'+(S.bt?'Ulangan':'Ulanmagan')+'</small></span><button type="button" class="btn sm" data-rm="'+k+'">删除</button>'; dl.appendChild(r); });
+      if(!dl.children.length) dl.innerHTML='<div><small>没有已配对的设备</small></div>';
       dl.querySelectorAll('[data-rm]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.rm; D[k].st='off'; if(k==='hp') audio(); if(k==='mouse'&&S.done[1]) done(6); render(); }); });
       var dv=q('.a14-devs'); dv.innerHTML='';
       Object.keys(D).forEach(function(k){ var d=D[k], c=document.createElement('div'); c.className='a14-d';
         var led=d.st==='pair'?'pair':(d.st==='paired'&&S.bt?'con':'');
-        var h='<b>'+d.nm+'</b><span class="a14-led '+led+'"></span><br><small>'+(d.st==='pair'?'juftlash rejimi':(d.st==='paired'?(S.bt?'ulangan':'kutmoqda'):'yoqilgan'))+'</small>';
-        if(k==='ph') h+='<button type="button" class="btn sm" data-vis>'+(d.st==='pair'?'Ko‘rinadigan: yoqiq':'打开蓝牙并使其可见')+'</button>'+(S.pcode&&S.cur==='ph'?'<div style="margin-top:6px">Telefon ekranida:<div class="a14-code" style="font-size:1.05rem">'+S.pcode+'</div><button type="button" class="btn sm" data-ok>Juftlash</button></div>':'');
-        else if(d.st!=='paired') h+='<button type="button" class="btn sm a14-hold" data-hold="'+k+'">Juftlash tugmasini bosib turing<i></i></button>';
+        var h='<b>'+d.nm+'</b><span class="a14-led '+led+'"></span><br><small>'+(d.st==='pair'?'配对模式':(d.st==='paired'?(S.bt?'ulangan':'kutmoqda'):'yoqilgan'))+'</small>';
+        if(k==='ph') h+='<button type="button" class="btn sm" data-vis>'+(d.st==='pair'?'可被发现：开':'打开蓝牙并设为可被发现')+'</button>'+(S.pcode&&S.cur==='ph'?'<div style="margin-top:6px">手机屏幕上：<div class="a14-code" style="font-size:1.05rem">'+S.pcode+'</div><button type="button" class="btn sm" data-ok>Juftlash</button></div>':'');
+        else if(d.st!=='paired') h+='<button type="button" class="btn sm a14-hold" data-hold="'+k+'">请按住配对按钮<i></i></button>';
         if(k==='kb'&&S.pin) h+='<input class="inp" data-kbin placeholder="klaviaturada tering + Enter" inputmode="numeric" aria-label="klaviatura PIN">';
         c.innerHTML=h; dv.appendChild(c);
         var hb=c.querySelector('[data-hold]'); if(hb){ var tm=null, t0=0, bar=hb.querySelector('i');
@@ -827,30 +827,30 @@ code{color:var(--accent)}
           hb.addEventListener('pointerup',stop); hb.addEventListener('pointerleave',stop); hb.addEventListener('pointercancel',stop); }
         var vb=c.querySelector('[data-vis]'); if(vb) vb.addEventListener('click',function(){ if(D.ph.st==='off'){ D.ph.st='pair'; render(); } });
         var ok=c.querySelector('[data-ok]'); if(ok) ok.addEventListener('click',function(){ S.phoneOk=true; finishPhone(); });
-        var ki=c.querySelector('[data-kbin]'); if(ki) ki.addEventListener('keydown',function(e){ if(e.key==='Enter'){ if(ki.value.trim()===S.pin){ D.kb.st='paired'; S.pin=null; closeMod(); done(2); render(); } else { ki.value=''; ki.placeholder='错误的重新选择'; } } });
+        var ki=c.querySelector('[data-kbin]'); if(ki) ki.addEventListener('keydown',function(e){ if(e.key==='Enter'){ if(ki.value.trim()===S.pin){ D.kb.st='paired'; S.pin=null; closeMod(); done(2); render(); } else { ki.value=''; ki.placeholder='错误——请重新输入'; } } });
       });
       q('.a14-ms').innerHTML=M.map(function(m,i){ return '<div class="'+(S.done[i]?'ok':(i===4&&S.fail?'bad':''))+'">'+(S.done[i]?'✓ ':'○ ')+(i+1)+'. '+m[0]+'</div>'; }).join('');
       w.querySelector('.w-score').textContent=S.done.reduce(function(a,b){return a+b;},0)+' / 7';
     }
-    function audio(){ var so=q('.a14-so'), v=so.value; so.innerHTML='<option value="spk">Noutbuk karnaylari</option>'+(D.hp.st==='paired'?'<option value="hf">纳什尼克空气-5 （无手）</option><option value="st">音频显示器 Air-5</option>':''); so.value=D.hp.st==='paired'&&(v==='st'||v==='hf')?v:(D.hp.st==='paired'?'hf':'spk'); }
+    function audio(){ var so=q('.a14-so'), v=so.value; so.innerHTML='<option value="spk">笔记本扬声器</option>'+(D.hp.st==='paired'?'<option value="hf">Air-5 耳机 (Hands-Free)</option><option value="st">Air-5 耳机 (Stereo)</option>':''); so.value=D.hp.st==='paired'&&(v==='st'||v==='hf')?v:(D.hp.st==='paired'?'hf':'spk'); }
     q('.a14-so').addEventListener('change',function(){ if(this.value==='st'&&D.hp.st==='paired') done(5); });
-    function mod(h){ var m=q('.a14-mod'); m.innerHTML=h+'<div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-x>Yopish</button></div>'; m.className='a14-mod on'; m.querySelector('[data-x]').addEventListener('click',closeMod); return m; }
+    function mod(h){ var m=q('.a14-mod'); m.innerHTML=h+'<div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-x>关闭</button></div>'; m.className='a14-mod on'; m.querySelector('[data-x]').addEventListener('click',closeMod); return m; }
     function closeMod(){ q('.a14-mod').className='a14-mod'; S.pin=null; S.pcode=null; S.cur=null; S.phoneOk=false; S.pcOk=false; render(); }
     function finishPhone(){ if(S.phoneOk&&S.pcOk){ D.ph.st='paired'; closeMod(); done(3); render(); setTimeout(intruder,1500); } else render(); }
     function intruder(){ if(S.done[4]||S.popup) return; S.popup=true; var c=code();
-      var m=mod('<h5>匹配查询</h5><p>«<b>在BT-Device-7F</b>设备正在与您的计算机配对.代码： <span class="a14-code" style="font-size:1.1rem">'+c+'</span></p><p><small>你没有学习任何新设备.</small></p><div class="row"><button type="button" class="btn sm" data-a>允许使用</button><button type="button" class="btn sm primary" data-r>拒绝</button></div>');
-      m.querySelector('[data-a]').addEventListener('click',function(){ S.fail=true; S.popup=false; closeMod(); q('.a14-res').textContent='危险！接受一个你不期望的求婚请求意味着让你进入陌生的设备.'; });
+      var m=mod('<h5>配对请求</h5><p>设备“<b>BT-Device-7F</b>”想与你的电脑配对。代码：<span class="a14-code" style="font-size:1.1rem">'+c+'</span></p><p><small>你并没有在连接任何新设备。</small></p><div class="row"><button type="button" class="btn sm" data-a>允许</button><button type="button" class="btn sm primary" data-r>拒绝</button></div>');
+      m.querySelector('[data-a]').addEventListener('click',function(){ S.fail=true; S.popup=false; closeMod(); q('.a14-res').textContent='危险！接受意料之外的配对请求，等于让陌生设备获得访问权。点“重新开始”再试一次。'; });
       m.querySelector('[data-r]').addEventListener('click',function(){ S.popup=false; done(4); closeMod(); }); }
     q('.a14-sw').addEventListener('click',function(){ S.bt=!S.bt; if(S.bt) done(0); render(); });
-    q('.a14-add').addEventListener('click',function(){ if(!S.bt){ mod('<h5>添加一个设备</h5><p>首先要打开蓝牙.</p>'); return; }
+    q('.a14-add').addEventListener('click',function(){ if(!S.bt){ mod('<h5>添加设备</h5><p>请先打开蓝牙。</p>'); return; }
       var list=Object.keys(D).filter(function(k){ return D[k].st==='pair'; });
-      var m=mod('<h5>连接设备 › Bluetooth</h5><p><small>检查设备是否已进入合模式.</small></p>'+(list.length?list.map(function(k){ return '<div class="a14-tg"><span><b>'+D[k].nm+'</b><br><small>'+D[k].t+'</small></span><button type="button" class="btn sm" data-p="'+k+'">Tanlash</button></div>'; }).join(''):'<p>没有发现任何东西. 请将设备置于配对模式 （按住按）.</p>'));
+      var m=mod('<h5>添加设备 › Bluetooth</h5><p><small>请确认设备处于配对模式。</small></p>'+(list.length?list.map(function(k){ return '<div class="a14-tg"><span><b>'+D[k].nm+'</b><br><small>'+D[k].t+'</small></span><button type="button" class="btn sm" data-p="'+k+'">选择</button></div>'; }).join(''):'<p>未找到任何设备。请让设备进入配对模式（长按按钮）。</p>'));
       m.querySelectorAll('[data-p]').forEach(function(b){ b.addEventListener('click',function(){ pair(b.dataset.p); }); }); });
     function pair(k){ var d=D[k];
       if(d.m==='just'){ d.st='paired'; closeMod(); if(k==='mouse') done(1); if(k==='hp') audio(); render(); return; }
-      if(d.m==='pin'){ S.pin=code(); render(); mod('<h5>'+d.nm+'</h5><p>在键盘上搜索下面的PIN码并按Enter：</p><div class="a14-code">'+S.pin+'</div><p><small>(o‘ngdagi klaviatura maydoniga kiriting)</small></p>'); return; }
+      if(d.m==='pin'){ S.pin=code(); render(); mod('<h5>'+d.nm+'</h5><p>在键盘上输入以下 PIN 码，然后按 Enter：</p><div class="a14-code">'+S.pin+'</div><p><small>（请在右侧的键盘输入框中输入）</small></p>'); return; }
       if(d.m==='num'){ var c=code(); S.pcode=c; S.cur='ph'; S.phoneOk=false; S.pcOk=false;
-        var m=mod('<h5>'+d.nm+'</h5><p>检查您的手机PIN是否与：</p><div class="a14-code">'+c+'</div><div class="row"><button type="button" class="btn sm primary" data-y>连接</button><button type="button" class="btn sm" data-n>取消使用</button></div><p><small>在手机上，点击"合".</small></p>');
+        var m=mod('<h5>'+d.nm+'</h5><p>请确认手机上的 PIN 码与下面一致：</p><div class="a14-code">'+c+'</div><div class="row"><button type="button" class="btn sm primary" data-y>连接</button><button type="button" class="btn sm" data-n>取消</button></div><p><small>在手机上也点击“配对”。</small></p>');
         m.querySelector('[data-y]').addEventListener('click',function(){ S.pcOk=true; this.disabled=true; this.textContent='Tasdiqlandi'; finishPhone(); });
         m.querySelector('[data-n]').addEventListener('click',closeMod); S.pcode=c; S.cur='ph'; renderKeepMod(); } }
     function renderKeepMod(){ render(); }
@@ -910,9 +910,9 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   <script>
   (function(){
     var w=document.getElementById('a14-ch'); if(!w) return;
-    var R=[{ctx:'办公室里的智能插座和旧的打印机只支持2.4 GHz.请选择频道111.',n:[[1,-45,'Uzum-Office'],[1,-60,'TP-Link_77'],[6,-50,'Kafe_WiFi'],[11,-80,'Home_5']],g5:false},
-      {ctx:'我们实验室的物联网传感器只能在2.4GHz频率上工作.',n:[[6,-40,'ADU-Lab'],[7,-55,'Printer-Direct'],[11,-50,'Dekanat'],[1,-85,'Mehmon']],g5:false},
-      {ctx:'工作人员的笔记本电脑和手机也支持5千兆赫.',n:[[1,-50,'Net-1'],[6,-48,'Net-2'],[11,-52,'Net-3'],[3,-70,'Old-AP'],[9,-75,'Repeater']],g5:true}];
+    var R=[{ctx:'办公室的智能插座和旧打印机只支持 2.4 GHz。请从信道 1–11 中选择。',n:[[1,-45,'Uzum-Office'],[1,-60,'TP-Link_77'],[6,-50,'Kafe_WiFi'],[11,-80,'Home_5']],g5:false},
+      {ctx:'实验室的 IoT 传感器只能在 2.4 GHz 上工作。请从信道 1–11 中选择。',n:[[6,-40,'ADU-Lab'],[7,-55,'Printer-Direct'],[11,-50,'Dekanat'],[1,-85,'Mehmon']],g5:false},
+      {ctx:'教研室员工的笔记本和手机也支持 5 GHz。无线环境非常拥挤。',n:[[1,-50,'Net-1'],[6,-48,'Net-2'],[11,-52,'Net-3'],[3,-70,'Old-AP'],[9,-75,'Repeater']],g5:true}];
     var PEN=[0.7,1.0,0.8,0.5,0.2], r=0, pick=[null,null,null], res=[0,0,0];
     function score(ch,set){ if(ch==='g5') return 0; var s=0; set.forEach(function(n){ var d=Math.abs(n[0]-ch); if(d<5) s+=PEN[d]*(n[1]+100); }); return s; }
     function best(set,g5){ var m=Infinity, b=[]; var opts=[1,2,3,4,5,6,7,8,9,10,11]; if(g5) opts.push('g5'); opts.forEach(function(c){ var s=score(c,set); if(s<m-1e-9){ m=s; b=[c]; } else if(Math.abs(s-m)<1e-9) b.push(c); }); return b; }
@@ -923,18 +923,18 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
       var cols=['#94A3B8','#60A5FA','#F472B6','#FBBF24','#34D399'];
       Rr.n.forEach(function(n,i){ g+=bump(n[0],n[1],cols[i%cols.length],n[2]+' '+n[1],false); });
       var p=pick[r]; if(p&&p!=='g5') g+=bump(p,-40,'#A78BFA','SIZ',true);
-      if(p==='g5') g+='<text x="600" y="40" text-anchor="end" fill="#A78BFA" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">SIZ → 5 GHz，通道36</text>';
+      if(p==='g5') g+='<text x="600" y="40" text-anchor="end" fill="#A78BFA" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">你 → 5 GHz，36 信道</text>';
       w.querySelector('.a14-sp').innerHTML=g; w.querySelector('.a14-ctx').textContent=(r+1)+'-raund. '+Rr.ctx;
       var pk=w.querySelector('.a14-pick'), opts=[1,2,3,4,5,6,7,8,9,10,11]; if(Rr.g5) opts.push('g5');
       pk.innerHTML=opts.map(function(c){ return '<button type="button" data-c="'+c+'" class="'+(String(p)===String(c)?'on':'')+'">'+(c==='g5'?'5 GHz':c)+'</button>'; }).join('');
       pk.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ pick[r]=b.dataset.c==='g5'?'g5':+b.dataset.c; w.querySelector('.a14-res').textContent=''; draw(); }); });
-      w.querySelector('.a14-sc').textContent='Xalaqit ko‘rsatkichi: '+(p===null?'—':score(p,Rr.n).toFixed(1)+' (kichik — yaxshi)');
+      w.querySelector('.a14-sc').textContent='干扰指数： '+(p===null?'—':score(p,Rr.n).toFixed(1)+' （越小越好）');
       w.querySelectorAll('.a14-rd button').forEach(function(b){ b.classList.toggle('on',+b.dataset.r===r); }); }
     w.querySelectorAll('.a14-rd button').forEach(function(b){ b.addEventListener('click',function(){ r=+b.dataset.r; w.querySelector('.a14-res').textContent=''; draw(); }); });
-    w.querySelector('.a14-chk').addEventListener('click',function(){ var p=pick[r], Rr=R[r], b=best(Rr.n,Rr.g5); if(p===null){ w.querySelector('.a14-res').textContent='首先选择一个频道.'; return; }
+    w.querySelector('.a14-chk').addEventListener('click',function(){ var p=pick[r], Rr=R[r], b=best(Rr.n,Rr.g5); if(p===null){ w.querySelector('.a14-res').textContent='请先选择信道。'; return; }
       var ok=b.map(String).indexOf(String(p))>=0; res[r]=ok?1:0;
-      w.querySelector('.a14-res').textContent=ok?'✓ To‘g‘ri! '+(p==='g5'?'5GHz频段是避免2.4 GHz的最佳方式.':'这条道的干扰最小.'):'有一个更好的选择. 注意邻近的部分覆盖频道'+(Rr.g5?' 想象一下不同的范围.':'.');
-      var g=res[0]+res[1]+res[2]; w.querySelector('.w-score').textContent=g+' / 3'; if(window.KG&&KG.setScore) KG.setScore('a14-ch',g,3,'选择Wi-Fi通道'); });
+      w.querySelector('.a14-res').textContent=ok?'✓ 正确！ '+(p==='g5'?'5 GHz 是避开拥挤的 2.4 GHz 的最佳办法。':'该信道干扰最小。'):'✗ 还有更好的选择。请注意部分重叠的相邻信道'+(Rr.g5?' 或者考虑换一个频段。':'.');
+      var g=res[0]+res[1]+res[2]; w.querySelector('.w-score').textContent=g+' / 3'; if(window.KG&&KG.setScore) KG.setScore('a14-ch',g,3,'选择 Wi-Fi 信道'); });
     draw();
   })();
   </script>
@@ -949,10 +949,10 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="在真实设备上试一试"><script type="application/json">
-  [{"t":"扬声器和麦克风","task":"<p>在蓝牙耳机上播放音乐，然后在 Windows 语音记录器应用程序中从耳机麦克风开始录制.</p>","predict":{"q":"音乐的质量会发生什么变化？","o":["子就像电话里的那样","Yaxshilanadi","O‘zgarmaydi","音乐将完全关闭并不会返回"],"a":0},"result":"质量通常会下降.","why":"当需要麦克风时，传统的蓝牙耳机会转换为HFP：双向但频率范围狭窄的声音.","more":"暂停录制并重新选择立体声输出.尝试单独的麦克风 （笔记本电脑或USB） 和音箱的立体声输出组合，以获得更好的视频通话声音."},
-   {"t":"距离和墙","task":"<p><code>netsh wlan show interfaces</code> 在路由器旁边，然后在两面墙后面写下信号的值.</p>","predict":{"q":"在5GHz时，信号的变化是什么？","o":["比2.4GHz下降得更大","Umuman o‘zgarmaydi","Ko‘tariladi","只有速度变化，而不是信号."],"a":0},"result":"通过墙壁传输的5GHz信号会显著减弱，连接速度也会下降.","why":"高频无线电波在障碍物中更容易消失.","more":"在同一位置连接到2.4GHz网络并进行比较."},
-   {"t":"Qo‘shni tarmoqlar","task":"<p><code>netsh wlan show networks mode=bssid</code> ni ishga tushiring va har bir tarmoqning kanalini yozing.</p>","predict":{"q":"在2.4 GHz，你希望看到哪些频道？","o":["1, 6 va 11","Faqat 13","Faqat 3 va 8","Hammasi teng"],"a":0},"result":"通常会在 1，6，11 周围聚集 （路由器自动选择这些）.","why":"这三种道是不重叠的.","more":"通过模拟道的轮回，比较结果."},
-   {"t":"删除设备并重新配对","task":"<p>关闭问题蓝牙设备并将其与Remove device重新配对.</p>","predict":{"q":"这通常是为什么有效的？","o":["旧的密钥和设置将被删除，重新调整","驱动器将关闭并不会返回","增加蓝牙版本","Batareya to‘ladi"],"a":0},"result":"很多断开和不连接的问题都消失了.","why":"如果配对数据在两端都不匹配 （例如，设备连接到另一个计算机），重新配对将它们更新.","more":"如果没有效果，请更新设备调节器 → 蓝牙插件驱动程序."}]
+  [{"t":"耳机与麦克风","task":"<p>在蓝牙耳机上播放音乐，然后在 Windows“录音机”应用中用耳机麦克风开始录音。</p>","predict":{"q":"音乐音质会发生什么变化？","o":["变得沉闷，像打电话一样","Yaxshilanadi","保持不变","音乐彻底中断且不再恢复"],"a":0},"result":"音质常常明显下降。","why":"需要麦克风时，传统蓝牙耳机会切换到 HFP 配置文件：声音双向传输，但频带很窄。","more":"停止录音，重新选择 Stereo 输出。视频通话想要好音质，可以试试独立麦克风（笔记本或 USB 麦克风）搭配耳机的 Stereo 输出。"},
+   {"t":"距离与墙壁","task":"<p><code>记录 netsh wlan show interfaces</code> 中的 Signal 值：先在路由器旁，再隔两堵墙。</p>","predict":{"q":"5 GHz 的信号会怎样变化？","o":["比 2.4 GHz 衰减得更厉害","完全不变","信号会增强","只有速度变化，信号不变"],"a":0},"result":"隔墙后 5 GHz 信号明显减弱，连接速度也随之下降。","why":"高频无线电波遇到障碍物衰减更大。","more":"在同一位置连接 2.4 GHz 网络进行对比。"},
+   {"t":"邻近网络","task":"<p><code>运行 netsh wlan show networks mode=bssid</code>，记下每个网络的信道。</p>","predict":{"q":"你预计 2.4 GHz 中哪些信道最常见？","o":["1、6 和 11","只有 13","只有 3 和 8","全部相同"],"a":0},"result":"通常会看到集中在 1、6、11 附近（路由器会自动从中选择）。","why":"这三个信道互不重叠，是推荐的规划方案。","more":"把结果与信道模拟器中的各轮结果进行比较。"},
+   {"t":"“删除设备”与重新配对","task":"<p>用 Remove device 删除有问题（经常断连）的蓝牙设备，然后重新配对。</p>","predict":{"q":"为什么这在很多情况下管用？","o":["旧密钥和设置被清除并重新协商","驱动程序被删除且无法恢复","蓝牙版本会提高","电池会充满"],"a":0},"result":"许多断连和“连不上”的问题会消失。","why":"如果两端的配对信息不一致（例如设备曾连过另一台电脑），重新配对会把它更新。","more":"如果无效——在设备管理器中更新蓝牙适配器驱动。"}]
   </script></div>
 </section>
 
@@ -962,22 +962,22 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
 
   <div class="w-match" data-title="3. 蓝牙配置文件 → 用途" data-desc="把每个配置文件与它完成的任务配对。"><script type="application/json">
   [["A2DP","高音质立体声音乐传输"],
-   ["HFP / HSP","用麦克风说话 （附带）"],
-   ["HID","键盘，鼠标和游戏板"],
-   ["AVRCP","执行控制：暂停，下一个曲目"],
-   ["OPP / 文件传输","文件发送 （Windows 的 fsquirt）"],
+   ["HFP / HSP","带麦克风通话（耳麦）"],
+   ["HID","键盘、鼠标、游戏手柄"],
+   ["AVRCP","播放控制：暂停、下一曲"],
+   ["OPP / 文件传输","发送文件（Windows 中用 fsquirt）"],
    ["BLE","低功耗传感器和智能手表"]]
   </script></div>
 
   <div class="w-quiz" data-title="4. 读懂 netsh 的输出" data-desc="根据上面 netsh wlan show interfaces 的输出回答 4 个问题。"><script type="application/json">
-  [{"q":"笔记本电脑在哪个频段和频道上工作？","o":["5 GHz, 36-kanal","2,4 GHz, 6-kanal","6 GHz, 1-kanal","Aniqlab bo‘lmaydi"],"a":0,"e":"频段为5 GHz，通道为36."},
-   {"q":"您使用的是哪一代Wi-Fi？","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
-   {"q":"信号的86%大约是多少dBm？","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
-   {"q":"网络安全如何？","o":["使用 WPA2 个人，CCMP （AES） 加密","Ochiq tarmoq","WEP","Shifrlash yo‘q"],"a":0,"e":"验证：WPA2-个人，加密：CCMP."}]
+  [{"q":"笔记本工作在哪个频段和信道？","o":["5 GHz，36 信道","2.4 GHz，6 信道","6 GHz，1 信道","无法确定"],"a":0,"e":"Band: 5 GHz, Channel: 36."},
+   {"q":"正在使用哪一代 Wi-Fi？","o":["Wi-Fi 6 (802.11ax)","Wi-Fi 4","Wi-Fi 5","Wi-Fi 7"],"a":0,"e":"Radio type: 802.11ax."},
+   {"q":"86% 的信号大约是多少 dBm？","o":["≈ −57 dBm","≈ −86 dBm","≈ −14 dBm","≈ −100 dBm"],"a":0,"e":"86 ≈ 2 × (dBm + 100) → dBm ≈ −57."},
+   {"q":"网络的安全类型是什么？","o":["WPA2-Personal，CCMP (AES) 加密","Ochiq tarmoq","WEP","没有加密"],"a":0,"e":"Authentication: WPA2-Personal, Cipher: CCMP."}]
   </script></div>
 
   <div class="w-order" data-title="5. 耳机连不上" data-desc="把排除蓝牙耳机故障的步骤按从简单到复杂的顺序排列。"><script type="application/json">
-  ["检查水是否充电和打开","检查电脑是否启用了蓝牙","切断其他 （电话） 连接","调整连接方式 （按住按）","在计算机上删除旧对并重新添加","在设备管理器中更新蓝牙适配器驱动程序"]
+  ["检查耳机电量以及是否已开机","检查电脑上的蓝牙是否已打开","断开耳机与其他设备（手机）的连接","让耳机进入配对模式（长按按钮）","在电脑上删除旧配对（Remove）后重新添加","在设备管理器中更新蓝牙适配器驱动"]
   </script></div>
 
   <h3>6. 真实计算机操作</h3>
@@ -992,11 +992,11 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   </ul>
 
   <div class="w-tf" data-title="7. 安全" data-desc="5 个说法。"><script type="application/json">
-  [{"s":"避免在公共Wi-Fi （开放网络） 上访问互联网银行和私人柜台，或者使用VPN.","a":true,"e":"开放网络中的通信是无线电传输的，没有加密."},
-   {"s":"让蓝牙始终隐蔽和可见更安全.","a":false,"e":"Kerak bo‘lmaganda o‘chiring; ko‘rinadiganlik faqat juftlash paytida kerak."},
-   {"s":"家庭路由器必须使用WPA2或WPA3以及复杂的密码.","a":true,"e":"开放或过时的WEP网络对邻居和陌生人来说是一个门."},
-   {"s":"打开来自未知设备的蓝牙文件是安全的，因为它来自附近.","a":false,"e":"近距离不是安全的保证. 拒绝未预期的文件"},
-   {"s":"在 Windows 中，您可以在设置 → 网络和互联网 → Wi-Fi → 特定网络管理中关闭存储的 Wi-Fi 网络.","a":true,"e":"管理已知网络 → 忘记： 有助于忘记未使用的网络."}]
+  [{"s":"在公共 Wi-Fi（开放网络）上最好不要登录网银和个人账户，或者使用 VPN。","a":true,"e":"在开放网络中，流量以未加密方式通过无线电传输。"},
+   {"s":"蓝牙始终开启并可被发现更安全。","a":false,"e":"不用时应关闭；只有配对时才需要可被发现。"},
+   {"s":"家用路由器应使用 WPA2 或 WPA3 和复杂密码。","a":true,"e":"开放网络或过时的 WEP 网络，等于向邻居和陌生人敞开大门。"},
+   {"s":"打开陌生设备发来的蓝牙文件是安全的，因为它来自近距离。","a":false,"e":"距离近并不代表安全。不在预期中的文件应拒收。"},
+   {"s":"Windows 中保存的 Wi-Fi 网络可通过 设置 → 网络和 Internet → Wi-Fi → 管理已知网络 删除。","a":true,"e":"Manage known networks → Forget：忘记不再使用的网络很有好处。"}]
   </script></div>
 </section>
 
@@ -1031,18 +1031,18 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
     <script>
     (function(){
       var w=document.getElementById('a14-boss'); if(!w) return;
-      var O=['信号弱：路由器远或有多个干扰','频道带：需要另一个频道或5 GHz','无线电已被软件关闭 （飞机模式或 Wi-Fi 按）','开放的网络：数据不会被加密','IP manzil DHCP’dan olinmagan (169.254.x.x)'];
-      var C=[['互联网速度很慢，我房间里只有一个或两个子.','Radio type : 802.11n\nBand       : 2.4 GHz\nChannel    : 6\nReceive rate (Mbps) : 26\nSignal     : 28%',0],
-        ['我坐在路由器旁边，信号很好，但晚上视频会变暗.','Band    : 2.4 GHz\nChannel : 1\nSignal  : 95%\n(show networks: atrofda 1-kanalda 14 ta tarmoq)',1],
-        ['没有Wi-Fi列表.','There is 1 interface on the system:\n    Name          : Wi-Fi\n    State         : disconnected\n    Radio status  : Hardware On\n                    Software Off',2],
-        ['我在酒店连接到免费Wi-Fi，我想访问银行应用程序.','SSID           : Hotel_Free\nAuthentication : Open\nCipher         : None\nSignal         : 80%',3],
-        ['表示已连接，信号率为90%，但没有任何网站被打开.','Wireless LAN adapter Wi-Fi:\n   Autoconfiguration IPv4 Address : 169.254.23.117\n   Subnet Mask : 255.255.0.0\n   Default Gateway :',4]];
+      var O=['信号弱：路由器太远或障碍物太多','信道拥挤：需要换信道或用 5 GHz','Wi-Fi 无线功能被软件关闭（飞行模式或 Wi-Fi 按钮）','开放网络：数据不加密','未从 DHCP 获得 IP 地址 (169.254.x.x)'];
+      var C=[['“网速很慢，我房间里只有一两格信号。”','Radio type : 802.11n\nBand       : 2.4 GHz\nChannel    : 6\nReceive rate (Mbps) : 26\nSignal     : 28%',0],
+        ['“我就坐在路由器旁，信号极好，可一到晚上视频就卡。”','Band    : 2.4 GHz\nChannel : 1\nSignal  : 95%\n(show networks: 周围 1 信道上有 14 个网络)',1],
+        ['“Wi-Fi 列表根本不显示。”','There is 1 interface on the system:\n    Name          : Wi-Fi\n    State         : disconnected\n    Radio status  : Hardware On\n                    Software Off',2],
+        ['“我连上了酒店的免费 Wi-Fi，想打开银行应用。”','SSID           : Hotel_Free\nAuthentication : Open\nCipher         : None\nSignal         : 80%',3],
+        ['“显示已连接，信号 90%，可是任何网站都打不开。”','Wireless LAN adapter Wi-Fi:\n   Autoconfiguration IPv4 Address : 169.254.23.117\n   Subnet Mask : 255.255.0.0\n   Default Gateway :',4]];
       var box=w.querySelector('.a14-cs');
-      C.forEach(function(c,i){ var d=document.createElement('div'); d.className='a14-c'; d.innerHTML='<b>'+(i+1)+'.</b> '+c[0]+'<pre>'+c[1]+'</pre><select class="inp" aria-label="sabab"><option value="">— sababni tanlang —</option>'+O.map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select>'; box.appendChild(d); });
+      C.forEach(function(c,i){ var d=document.createElement('div'); d.className='a14-c'; d.innerHTML='<b>'+(i+1)+'.</b> '+c[0]+'<pre>'+c[1]+'</pre><select class="inp" aria-label="sabab"><option value="">— 请选择原因 —</option>'+O.map(function(o,k){ return '<option value="'+k+'">'+o+'</option>'; }).join('')+'</select>'; box.appendChild(d); });
       w.querySelector('.a14-chk').addEventListener('click',function(){ var got=0;
         box.querySelectorAll('.a14-c').forEach(function(d,i){ var ok=d.querySelector('select').value===String(C[i][2]); d.className='a14-c '+(ok?'ok':'no'); if(ok) got++; });
-        w.querySelector('.a14-res').textContent=got===5?'5 / 5 你是该部门的无线网络医生！':got+' / 5. Har bir parchadagi kalit qatorga qarang: Signal, Channel, Radio status, Authentication, IPv4.';
-        if(window.KG&&KG.setScore) KG.setScore('a14-boss',got,5,'主管： 检查 Wi-Fi'); });
+        w.querySelector('.a14-res').textContent=got===5?'5 / 5——你就是教研室的无线网络“医生”！':got+' / 5。注意每段中的关键行：Signal、Channel、Radio status、Authentication、IPv4。';
+        if(window.KG&&KG.setScore) KG.setScore('a14-boss',got,5,'Boss 关：Wi-Fi 诊断'); });
     })();
     </script>
   </div>
@@ -1056,11 +1056,11 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
     <div><span class="e">:ik-qalqon:</span><b>咖啡馆和机场</b>在开放Wi-Fi环境下，银行应用只应通过移动数据或VPN使用。</div>
   </div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"蓝牙键盘通常是如何配对的？","o":["在键盘上搜集屏幕PIN并点击Enter","Raqamni solishtirish","QR kod","没有密码，总是自动"],"a":0,"e":"对于具有键盘的设备来说，Passkey Entry 是一种自然的方式."},
-   {"q":"在蓝牙耳机上，音乐的输出是什么？","o":["Stereo (A2DP)","Hands-Free (HFP)","笔记本扬声器","HDMI"],"a":0,"e":"立体声是高质量的，只有输出."},
-   {"q":"2.4GHz的频道没有覆盖？","o":["1, 6, 11","1, 2, 3","5, 10, 13","Barchasi qoplanmaydi"],"a":0,"e":"频道范围为5 MHz，宽度约为20 MHz."},
-   {"q":"命令显示当前Wi-Fi的频道和信号？","o":["netsh wlan show interfaces","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"显示接口：SSID，频段，通道，信号和频率."},
-   {"q":"Wi-Fi ulangan, IP esa 169.254.x.x. Sabab?","o":["这个地址不是从DHCP服务器获取的","信号非常强","Kanal 36","WPA3 ishlatilmoqda"],"a":0,"e":"169.254.x.x — APIPA: DHCP javob bermaganda Windows o‘zi beradigan manzil."}]
+  [{"q":"蓝牙键盘通常用哪种方式配对？","o":["在键盘上输入屏幕上的 PIN 码并按 Enter","数字比较","QR kod","无需密码，总是自动完成"],"a":0,"e":"Passkey Entry 是带键盘设备的自然选择。"},
+   {"q":"用蓝牙耳机听音乐应选哪个输出？","o":["立体声（A2DP）","Hands-Free (HFP)","笔记本扬声器","HDMI"],"a":0,"e":"Stereo——高音质，仅输出。"},
+   {"q":"2.4 GHz 中哪些信道互不重叠？","o":["1, 6, 11","1, 2, 3","5, 10, 13","无法全部覆盖"],"a":0,"e":"信道间隔 5 MHz，带宽 ≈ 20 MHz。"},
+   {"q":"哪条命令能显示当前的 Wi-Fi 信道和信号？","o":["netsh wlan show interfaces","ipconfig /flushdns","ping 8.8.8.8","tracert"],"a":0,"e":"show interfaces——SSID、Band、Channel、Signal、速率。"},
+   {"q":"Wi-Fi 已连接，但 IP 是 169.254.x.x。原因是什么？","o":["未从 DHCP 服务器获得地址","信号非常强","36 信道","WPA3 ishlatilmoqda"],"a":0,"e":"169.254.x.x 是 APIPA：DHCP 无响应时 Windows 自行分配的地址。"}]
   </script></div>
 </section>
 
@@ -1082,18 +1082,18 @@ C:\&gt; netsh wlan show drivers                 &lt;- adapter qo‘llaydigan sta
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“Wi-Fi 和蓝牙技术的工作原理与实际应用”</b>（4 学时）。针对你所在变体中的场所或任务制定无线连接方案：哪些设备用蓝牙、哪些用 Wi-Fi 连接，频段和信道规划，安全设置。至少在一个地点用 <code>netsh wlan show networks mode=bssid</code> 查看周围的网络，并说明你选择信道的理由。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["学生宿舍楼层：20个房间，许多邻居.",
-   "办公室：有8名员工，一个网络打印机和蓝牙设备.",
-   "计算机实验室： 25台笔记本电脑可以同时播放视频.",
-   "小咖啡馆：一个独立的网路和客户端.",
-   "家庭：智能插座和摄像头 （2.4 GHz），电视和笔记本电脑.",
-   "会议室：无线麦克风，蓝牙电话和100个客户端设备.",
-   "体育场：健身带和运动器.",
-   "图书馆：一个教室，安静的空间.",
-   "互动面板，平板电脑和摄像头.",
-   "仓库：扫描仪和超长距离，金属货架.",
-   "诊所的接待室：必须有机密信息，客户网络.",
-   "游戏俱乐部：需要较低的延迟，无线板."]
+  ["学生宿舍楼层：20 个房间，邻近网络很多。",
+   "教研室办公室：8 名员工、网络打印机、蓝牙耳麦。",
+   "计算机实验室：25 台笔记本同时观看视频课。",
+   "小咖啡馆：独立的顾客网络和收银终端。",
+   "家庭：智能插座和摄像头（仅支持 2.4 GHz）、电视和笔记本。",
+   "会议厅：无线麦克风、蓝牙遥控器和 100 台来宾设备。",
+   "健身房：健身手环（BLE）和健身器械。",
+   "图书馆：阅览室，安静场所，用户很多。",
+   "学校教室：交互式大屏、平板和实物展台。",
+   "仓库：扫描枪、距离远、金属货架。",
+   "诊所接待处：数据保密，访客网络必须隔离。",
+   "游戏俱乐部：要求低延迟，使用无线手柄。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1290,7 +1290,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1304,7 +1304,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1325,7 +1325,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1436,7 +1436,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

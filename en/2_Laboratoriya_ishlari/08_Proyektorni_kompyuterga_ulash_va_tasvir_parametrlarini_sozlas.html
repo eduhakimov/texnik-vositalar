@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Source / Input is","d":"Indicates which input the projector is receiving a signal from: HDMI 1, HDMI 2, Computer (VGA), USB, LAN."},
-   {"t":"Win+P","d":"Projection modes panel in Windows: PC only, Replay, Expand, Second screen only."},
-   {"t":"Takrorlash (Duplicate)","d":"It's easy, but you need to share permissions on both devices."},
-   {"t":"Kengaytirish (Extend)","d":"The projector is an extension of the desktop, and that's exactly what Presenter View needs."},
-   {"t":"Native resolution","d":"The number of actual pixels in the projector matrix (e.g., WXGA 1280×800). When a signal is given at this resolution, the image will be clearest."},
-   {"t":"Aspect ratio","d":"Tasvir eni va bo‘yi nisbati: 4:3, 16:10, 16:9. Noto‘g‘ri tanlansa, doira tuxumsimon bo‘lib qoladi."},
-   {"t":"Keystone (trapezoidal correction)","d":"Correcting the trapezoid that occurs when the projector is perpendicular to the screen. The digital keystone \"loses\" some of the pixels."},
-   {"t":"Throw ratio","d":"Masofaning tasvir eniga nisbati: TR = D / W. TR = 1,5 bo‘lsa, 3 m masofada tasvir eni 2 m bo‘ladi."},
-   {"t":"ANSI lumen","d":"A standard unit of projector brightness. You need more lumens in a bright room and on a large screen."}
+   {"t":"Source (Source / Input)","d":"Tells which input the projector takes the signal from: HDMI 1, HDMI 2, Computer (VGA), USB, LAN. A wrong source is the most common cause of “No Signal”."},
+   {"t":"Win+P","d":"The projection modes panel in Windows: PC screen only, Duplicate, Extend, Second screen only."},
+   {"t":"Duplicate","d":"The same picture on both screens. Convenient, but the resolution must be common to both devices."},
+   {"t":"Extend","d":"The projector becomes an extension of the desktop. This is the mode needed for Presenter View."},
+   {"t":"Native resolution (native resolution)","d":"The actual number of pixels of the projector's matrix (for example, WXGA 1280×800). The picture is sharpest when the signal is at this resolution."},
+   {"t":"Aspect ratio (aspect ratio)","d":"The ratio of the picture's width to height: 4:3, 16:10, 16:9. If chosen wrongly, a circle becomes egg-shaped."},
+   {"t":"Keystone (trapezoid correction)","d":"Correcting the trapezoid that appears when the projector is at an angle to the screen. Digital keystone “loses” some of the pixels."},
+   {"t":"Throw ratio","d":"The ratio of distance to picture width: TR = D / W. With TR = 1.5 the picture at 3 m is 2 m wide."},
+   {"t":"ANSI lumen","d":"The standard unit of projector brightness. A bright room and a large screen need more lumens."}
   ]
   </script></div>
 </section>
@@ -730,10 +730,10 @@ code{color:var(--accent)}
     <figcaption><b>Figure 8.1.</b> Laboratory setup: laptop → cable → projector → screen. The throw distance D is measured from the lens to the screen; W is the image width.</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If the projector says No Signal, first thing you need to do is change the cable.","a":false,"e":"First, the simplest and quickest causes are checked: whether the correct source is selected on the projector, or if a second screen with Win+P is enabled on the laptop."},
-   {"s":"For Presenter View, you need Upgrade in Win+P.","a":true,"e":"In the replay mode, both displays are identical, so you're not the only one who sees the reminders."},
-   {"s":"The digital keystone has no effect on image sharpness.","a":false,"e":"The digital keystone plugs the image into a smaller part of the matrix, and the pixels are recalculated, blurring the fine text."},
-   {"s":"A projector with a throw ratio of 1.5 produces an image 2 m wide from 3 m away.","a":true,"e":"W = D / TR = 3 / 1,5 = 2 m."}]
+  [{"s":"If a projector says “No Signal”, the first thing to do is replace the cable.","a":false,"e":"First check the simplest and quickest causes: is the right source selected on the projector, is the second screen turned on with Win+P on the laptop."},
+   {"s":"Presenter View needs “Extend” in Win+P.","a":true,"e":"In Duplicate mode both screens are the same, so you cannot see the notes privately."},
+   {"s":"Digital keystone has no effect at all on picture sharpness.","a":false,"e":"Digital keystone “squeezes” the picture into a smaller part of the matrix — pixels are recalculated and small text blurs a little."},
+   {"s":"A projector with a throw ratio of 1.5 gives a 2 m wide picture from 3 m.","a":true,"e":"W = D / TR = 3 / 1,5 = 2 m."}]
   </script></div>
 </section>
 
@@ -805,35 +805,35 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a08-winp'); if(!w) return;
-    var NOM={pc:'Computer screen only',dup:'Takrorlash',ext:'Kengaytirish',sec:'Second screen only'};
+    var NOM={pc:'PC screen only',dup:'Takrorlash',ext:'Extension',sec:'Second screen only'};
     var m1=w.querySelector('.a08-m1'), m2=w.querySelector('.a08-m2'), note=w.querySelector('.a08-note');
-    var PRES='<b>3-slayd</b><span>Keyingi: 4<br>Eslatma: grafikni izohlang<br>00:04:12</span>';
+    var PRES='<b>Slide 3</b><span>Next: 4<br>Note: explain the chart<br>00:04:12</span>';
     function show(m){
       w.querySelectorAll('.a08-fly button').forEach(function(b){ b.classList.toggle('on',b.dataset.m===m); });
-      if(m==='pc'){ m1.className='a08-month desk a08-m1'; m1.innerHTML='Ish stoli'; m2.className='a08-month number a08-m2'; m2.innerHTML='No Signal'; note.textContent='There\'s no signal to the projector, which is convenient for private work: the audience doesn\'t see anything.'; }
-      if(m==='dup'){ m1.className='slide a08-month a08-m1'; m1.innerHTML='3-slayd'; m2.className='a08-month slide a08 - m2'; m2.innerHTML='3-slayd'; note.textContent='Both displays have exactly the same image, and permissions are selected as common to both typically matches a device with lower permissions.'; }
-      if(m==='ext'){ m1.className='a08-monthly press a08-m1'; m1.innerHTML=PRES; m2.className='a08-month slide a08 - m2'; m2.innerHTML='3-slayd'; note.textContent='Proyektor — ish stolining davomi. Noutbukda taqdimotchi rejimi: eslatmalar, keyingi slayd va taymer; auditoriya faqat slaydni ko‘radi.'; }
-      if(m==='sec'){ m1.className='a08-mon off a08-m1'; m1.innerHTML='(o‘chiq)'; m2.className='a08-mon desk with a08 m2'; m2.innerHTML='Ish stoli'; note.textContent='The laptop turns off the screen, so that all of the image is on the projector.'; }
+      if(m==='pc'){ m1.className='a08-mon desk a08-m1'; m1.innerHTML='Desktop'; m2.className='a08-mon nosig a08-m2'; m2.innerHTML='No Signal'; note.textContent='No signal is sent to the projector. Handy for private work: the audience sees nothing.'; }
+      if(m==='dup'){ m1.className='a08-mon slide a08-m1'; m1.innerHTML='Slide 3'; m2.className='a08-mon slide a08-m2'; m2.innerHTML='Slide 3'; note.textContent='Exactly the same picture on both screens. A common resolution is chosen — often it adapts to the lower-resolution device.'; }
+      if(m==='ext'){ m1.className='a08-mon pres a08-m1'; m1.innerHTML=PRES; m2.className='a08-mon slide a08-m2'; m2.innerHTML='Slide 3'; note.textContent='The projector is an extension of the desktop. On the laptop is presenter view: notes, next slide and timer; the audience sees only the slide.'; }
+      if(m==='sec'){ m1.className='a08-mon off a08-m1'; m1.innerHTML='(off)'; m2.className='a08-mon desk a08-m2'; m2.innerHTML='Desktop'; note.textContent='The laptop screen goes off and the whole picture is only on the projector. Useful if the laptop screen is broken or the hall must be dark.'; }
     }
     w.querySelectorAll('.a08-fly button').forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.m); }); });
     var SC=[
-      ['The speaker shows the slides to the audience, and he has to see the notes and then the next slide.','ext'],
-      ['A teacher is showing how to write a formula in Excel so that he and his students see exactly the same screen.','dup'],
-      ['Noutbuk ekrani yorilgan, tasvir umuman ko‘rinmaydi; ishni faqat proyektor orqali davom ettirish kerak.','sec'],
-      ['The presentation is over. You don\'t want your private messages on Telegram to be seen by the audience.','pc'],
-      ['Movie night: the movie is on a projector, so that the light from your laptop screen doesn\'t distract you in a dark room.','sec'],
-      ['Video Tutor: You can use your laptop to control the Zoom window, and you only need a shared document on the projector.','ext']
+      ['The lecturer shows slides to the audience while needing to see notes and the next slide.','ext'],
+      ['The teacher shows how to write a formula in Excel: both they and the students must see exactly the same screen.','dup'],
+      ['The laptop screen is cracked and shows nothing; work has to continue only through the projector.','sec'],
+      ['The presentation is over. You want to look at your private Telegram messages — the audience must not see them.','pc'],
+      ['Movie night: the film is on the projector, and the light of the laptop screen should not distract in the dark hall.','sec'],
+      ['Video lesson: you control the Zoom window on the laptop, and the projector should show only the shared document.','ext']
     ];
     var box=w.querySelector('.a08-sc');
     SC.forEach(function(s,i){
       var l=document.createElement('label');
-      l.innerHTML='<span>'+(i+1)+'. '+s[0]+'</span><select class="inp"><option value="">— rejimni tanlang —</option><option value="pc">'+NOM.pc+'</option><option value="dup">'+NOM.dup+'</option><option value="ext">'+NOM.ext+'</option><option value="sec">'+NOM.sec+'</option></select>';
+      l.innerHTML='<span>'+(i+1)+'. '+s[0]+'</span><select class="inp"><option value="">— choose a mode —</option><option value="pc">'+NOM.pc+'</option><option value="dup">'+NOM.dup+'</option><option value="ext">'+NOM.ext+'</option><option value="sec">'+NOM.sec+'</option></select>';
       box.appendChild(l);
     });
     w.querySelector('.a08-chk').addEventListener('click',function(){
       var got=0;
       box.querySelectorAll('label').forEach(function(l,i){ var v=l.querySelector('select').value; var ok=v===SC[i][1]; if(ok) got++; l.className=v?(ok?'ok':'no'):'no'; });
-      w.querySelector('.a08-res').textContent=got+' / '+SC.length+(got===SC.length?' OK! Now repeat on the real laptop.':' Repeat the red ones in the simulator.');
+      w.querySelector('.a08-res').textContent=got+' / '+SC.length+(got===SC.length?' — excellent! Now repeat it on a real laptop.':' — go over the ones marked in red in the simulator again.');
       w.querySelector('.w-score').textContent=got+' / '+SC.length;
       if(window.KG&&KG.setScore) KG.setScore('a08-winp',got,SC.length,'Win+P vaziyatlari');
     });
@@ -919,13 +919,13 @@ code{color:var(--accent)}
     q('.a08-ar').addEventListener('change',draw);
     q('.a08-chk').addEventListener('click',function(){
       var r=draw(), got=r.filter(Boolean).length, msg=[];
-      if(!r[0]) msg.push('trapezoidal residual compare the lengths of upper and lower edges');
-      if(!r[1]) msg.push('image does not fit the frame zoom');
-      if(!r[2]) msg.push('Find the peak by rotating image blind focus in two directions');
-      if(!r[3]) msg.push('doira tuxumsimon — manba 16:9, aspect ham shunday bo‘lsin');
-      q('.a08-res').textContent=got===4?'4 / 4 image ideal! Now repeat on the real projector.':got+' / 4: '+msg.join('; ')+'.';
+      if(!r[0]) msg.push('a trapezoid remains — compare the lengths of the top and bottom edges');
+      if(!r[1]) msg.push('the picture does not fit the frame — zoom');
+      if(!r[2]) msg.push('the picture is blurry — turn focus both ways to find the peak');
+      if(!r[3]) msg.push('the circle is egg-shaped — the source is 16:9, set the aspect the same');
+      q('.a08-res').textContent=got===4?'4 / 4 — the picture is ideal! Now repeat it on a real projector.':got+' / 4: '+msg.join('; ')+'.';
       w.querySelector('.w-score').textContent=got+' / 4';
-      if(window.KG&&KG.setScore) KG.setScore('a08-ks',got,4,'Proyektor geometriyasi');
+      if(window.KG&&KG.setScore) KG.setScore('a08-ks',got,4,'Projector geometry');
     });
     q('.a08-new').addEventListener('click',fresh);
     fresh();
@@ -943,10 +943,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Try it on a real projector"><script type="application/json">
-  [{"t":"Repeat mode and permissions","task":"<p>Notebook 1920×1080, projector XGA (1024×768). Select Win+P → Repeat and follow the permissions in Settings → Display.</p>","predict":{"q":"What type of access does Windows offer?","o":["Common to both screens, usually lower resolution (e.g., 1024×768)","1920×1080 for notebook , 1024×768 for projector separately","Har doim 3840×2160","Allowance does not change, projector shrinks itself"],"a":0},"result":"Takrorlash rejimida ikkala displey bir xil tasvirni ko‘rsatadi, shuning uchun Windows ikkalasi qo‘llaydigan umumiy ruxsatni tanlaydi; noutbuk ekranida tasvir cho‘zilgan yoki chetlari qora bo‘lishi mumkin.","why":"The same image is transmitted to both devices in the same way. You can only give each screen its native permission when you're in Expand mode.","more":"Switch to Expansion mode, give each display separate permissions and compare text resolution."},
-   {"t":"Where does the mouse go in the expansion?","task":"<p>Win+P → Expand. Settings → Display 2 as display 1 in the schematic <b>left</b> Now move the mouse to the right edge.</p>","predict":{"q":"Did the mouse move to the projector screen?","o":["No now switches to the left edge of the projector","Yes, it always passes to the right","Mouse does not move at all","The screens will be swapped"],"a":0},"result":"The mouse now only moves from the left edge of the laptop screen to the projector.","why":"The position in the display scheme determines which edge the cursor will go through. It's easy to adjust the map to its actual location.","more":"Try moving the screens up and down as well."},
-   {"t":"Focus and keystone order","task":"<p>First perfect the focus, then change the vertical keystone to 15 units.</p>","predict":{"q":"Nima bo‘ladi?","o":["The edges will be a little darker You may need to re-focus","Nothing changes","The image will fade","Ranglar o‘zgaradi"],"a":0},"result":"Keystone and zoom change the size and position of an image, recalculate pixels fine text may be blurred.","why":"The focus is dependent on the distance from the lens to the screen and the size of the image, so it's always set at the very end.","more":"Check the focus separately at the center and edges: it's natural for low-cost lenses to have slightly curved edges."},
-   {"t":"VGA connector is empty","task":"<p>On a VGA cable projector, release the connector screws and tighten the connector slightly (be careful!).</p>","predict":{"q":"What's on the screen?","o":["Colors are distorted (pink/green tone) or image is blurred","Ovoz yo‘qoladi","Increase to 4K","Hech narsa"],"a":0},"result":"Often one color channel loses contact: the image becomes pink, green or blue, or the signal is interrupted.","why":"VGA analogue signals are red, green and blue, and the synchronization is done through separate contacts, so if one of them breaks, that color will be lost.","more":"Ulagich vintlarini doim burab qo‘ying; kabelni tortib emas, ulagichidan ushlab chiqaring."}]
+  [{"t":"Duplicate mode and resolution","task":"<p>Laptop 1920×1080, projector XGA (1024×768). Choose Win+P → Duplicate and watch the resolution in Settings → Display.</p>","predict":{"q":"What resolution does Windows offer?","o":["A common, usually lower, resolution for both screens (for example 1024×768)","1920×1080 for the laptop and 1024×768 for the projector separately","Always 3840×2160","The resolution does not change; the projector downscales by itself"],"a":0},"result":"In Duplicate mode both displays show the same picture, so Windows picks a resolution both support; on the laptop screen the picture may be stretched or have black borders.","why":"One picture is sent identically to both devices. Giving each screen its native resolution is possible only in Extend mode.","more":"Switch to Extend mode, set a separate resolution for each display and compare text sharpness."},
+   {"t":"Where does the mouse go in Extend mode?","task":"<p>Win+P → Extend. In Settings → Display drag display 2 in the diagram to the <b>left</b> of display 1 and press “Apply”. Now move the mouse to the right edge.</p>","predict":{"q":"Does the mouse move to the projector screen?","o":["No — now you move to the projector from the left edge","Yes, it always moves from the right edge","The mouse does not move across at all","The screens swap places"],"a":0},"result":"The mouse now moves to the projector only from the left edge of the laptop screen.","why":"The arrangement in the display diagram determines which edge the cursor crosses. It is convenient to match the diagram to the real layout.","more":"Also try arranging the screens one above the other."},
+   {"t":"The order of focus and keystone","task":"<p>First get the focus perfect, then change vertical keystone by 15 units. Look at the small text at the screen edges.</p>","predict":{"q":"What happens?","o":["Sharpness at the edges gets slightly worse — the focus has to be readjusted","Nothing changes","The picture goes off","The colors change"],"a":0},"result":"Keystone and zoom change the picture's size and position, pixels are recalculated — small text may blur.","why":"Focus depends on the distance from the lens to the screen and on the picture size. So focus is always adjusted last.","more":"Check focus separately at the center and edges: on cheap lenses slightly softer edges are normal."},
+   {"t":"The VGA connector is loose","task":"<p>On a projector with a VGA cable, loosen the connector screws and tilt the connector slightly (be careful!).</p>","predict":{"q":"What do you observe on the screen?","o":["Colors distort (pink/green tint) or the picture flickers","The sound disappears","The resolution rises to 4K","Nothing"],"a":0},"result":"Often one color channel loses contact: the picture turns pinkish, greenish or bluish, or the signal cuts in and out.","why":"VGA is an analog signal: red, green, blue and sync go through separate pins. If one pin loses contact, that color disappears.","more":"Always screw in the connector screws; unplug the cable by holding the connector, not by pulling the cable."}]
   </script></div>
 </section>
 
@@ -955,16 +955,16 @@ code{color:var(--accent)}
   <p class="lead-p">7 tasks from easy to hard. In calculation tasks enter the answer as a decimal (point or comma); an error of ±2% is allowed.</p>
 
   <div class="w-match" data-title="1. Symptom → cause" data-desc="Match each situation met in the classroom with its most likely cause."><script type="application/json">
-  [["No Signal on the screen, cable connected","Other source selected on projector or in Win+P Only PC screen"],
-   ["The top of the image is wider than the bottom","Vertical slope keystone or placement needs to be corrected"],
-   ["The circle is egg-shaped, the people are drawn","Aspect does not match the source"],
-   ["The whole image is a flat sheet","Fokus sozlanmagan"],
-   ["Image in pink or green","The VGA connector is empty or the contact is damaged"],
-   ["The image is larger than the screen, and its edges are coming down to the wall","Incorrect zoom or projector distance"]]
+  [["“No Signal” on the screen, cable connected","Another source is selected on the projector, or Win+P is set to “PC screen only”"],
+   ["The top of the picture is wider than the bottom","Vertical tilt — correct keystone or the placement"],
+   ["A circle is egg-shaped, people look “stretched”","The aspect ratio (Aspect) does not match the source"],
+   ["The whole picture is evenly blurry","Focus is not adjusted"],
+   ["The picture has a pink or green tint","The VGA connector is loose or a pin is damaged"],
+   ["The picture is bigger than the screen, the edges fall on the wall","Wrong zoom or projector distance"]]
   </script></div>
 
   <div class="w-order" data-title="2. Connection order" data-desc="Put in the correct order the steps for connecting a projector to a laptop and setting it up."><script type="application/json">
-  ["Locate the ports for laptop and projector, select cable or adapter","Proyektorni yoqish","Connecting the cable (if VGA twist screws)","Select the correct source entry on the projector","Select mode with Win+P on notebook","Configure permissions and scaling in display settings","Geometry correction with keystone and zoom","Fokusni sozlash"]
+  ["Identify the laptop and projector ports and choose a cable or adapter","Switch on the projector","Connect the cable (with VGA — tighten the screws)","Choose the right input via Source on the projector","Choose the mode with Win+P on the laptop","Adjust resolution and scale in display settings","Correct the geometry with keystone and zoom","Adjusting the focus"]
   </script></div>
 
   <h3>3. Projection calculator</h3>
@@ -984,38 +984,38 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a08-calc'); if(!w) return;
     var Q=[
-      ['a) TR = 1,5. Ekran eni 2,4 m bo‘lishi uchun proyektor ekrandan necha metrda turishi kerak?',3.6,'m'],
-      ['b) TR = 1,2, masofa 3,6 m. Tasvir eni necha metr bo‘ladi?',3.0,'m'],
-      ['c) (b) dagi tasvir 16:9 bo‘lsa, uning balandligi necha metr?',1.6875,'m'],
-      ['d) Ekran eni 2 m (16:9). Diagonali necha dyuym? (butun songacha)',90.3,'dyuym'],
-      ['e) The projector is giving a picture that\'s 4.2 meters wide by 2.8 meters wide.',1.5,''],
-      ['f) Qisqa fokusli (short throw) proyektor, TR = 0,5. 2 m enli tasvir uchun masofa necha metr?',1.0,'m']
+      ['a) TR = 1.5. How many meters from the screen must the projector stand for a 2.4 m wide picture?',3.6,'m'],
+      ['b) TR = 1.2, distance 3.6 m. How many meters wide will the picture be?',3.0,'m'],
+      ['c) If the picture in (b) is 16:9, how many meters high is it?',1.6875,'m'],
+      ['d) Screen width is 2 m (16:9). What is the diagonal in inches? (to the nearest whole number)',90.3,'dyuym'],
+      ['e) A projector gives a 2.8 m wide picture from 4.2 m. What is its TR?',1.5,''],
+      ['f) A short-throw projector with TR = 0.5. How many meters is the distance for a 2 m wide picture?',1.0,'m']
     ];
     var box=w.querySelector('.a08-qs');
-    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a08-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+(x[2]||'son')+'" aria-label="javob"><span class="a08-m"></span>'; box.appendChild(d); });
+    Q.forEach(function(x){ var d=document.createElement('div'); d.className='a08-q'; d.innerHTML='<span>'+x[0]+'</span><input class="inp" inputmode="decimal" placeholder="'+(x[2]||'son')+'" aria-label="answer"><span class="a08-m"></span>'; box.appendChild(d); });
     w.querySelector('.a08-chk').addEventListener('click',function(){
       var got=0;
       box.querySelectorAll('.a08-q').forEach(function(d,i){ var v=parseFloat(d.querySelector('input').value.replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-Q[i][1])<=Math.max(0.02*Q[i][1],0.01)+(i===3?0.7:0); d.querySelector('.a08-m').textContent=ok?'✓':'✗'; d.querySelector('.a08-m').style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-      w.querySelector('.a08-res').textContent=got+' / '+Q.length+(got===Q.length?' — barakalla!':' — formulani qayta ko‘ring: D = TR × W.');
+      w.querySelector('.a08-res').textContent=got+' / '+Q.length+(got===Q.length?' — barakalla!':' — check the formula again: D = TR × W.');
       w.querySelector('.w-score').textContent=got+' / '+Q.length;
-      if(window.KG&&KG.setScore) KG.setScore('a08-calc',got,Q.length,'Proyeksiya kalkulyatori');
+      if(window.KG&&KG.setScore) KG.setScore('a08-calc',got,Q.length,'Projection calculator');
     });
   })();
   </script>
 
   <div class="w-quiz" data-title="4. Resolution and ratio" data-desc="4 questions: choosing a projector resolution."><script type="application/json">
-  [{"q":"The projector is WXGA. What permission do you want the computer to output?","o":["1280×800","1920×1080","1024×768","3840×2160"],"a":0,"e":"WXGA 1280×800.In natural resolution, each computer pixel corresponds to one pixel of the matrix."},
-   {"q":"What is the ratio of 1024 by 768?","o":["4:3","16:9","16:10","21:9"],"a":0,"e":"1024/768 = 1,333 = 4/3."},
-   {"q":"Full HD video 4:3 proyektorda nisbat saqlangan holda ko‘rsatilsa, nima bo‘ladi?","o":["Black poles appear at the top and bottom","Black polishes left and right","Tasvir cho‘ziladi","Video ko‘rinmaydi"],"a":0,"e":"16:9 tasvir 4:3 ekranga eni bo‘yicha sig‘diriladi — bo‘yi kamroq bo‘lgani uchun tepa-past bo‘sh qoladi (letterbox)."},
-   {"q":"When the slide is in replay mode, the text on the slide will be blurred.","o":["Switching to expansion mode and giving the projector natural access","Rotate focus to maximum","Set Keystone to 30","Proyektorni o‘chirib-yoqish"],"a":0,"e":"Takrorlashda umumiy ruxsat proyektorning tabiiy ruxsatiga mos kelmasligi mumkin; Kengaytirishda har ekran o‘z ruxsatida ishlaydi."}]
+  [{"q":"The projector is WXGA. Which resolution is best to set on the computer output?","o":["1280×800","1920×1080","1024×768","3840×2160"],"a":0,"e":"WXGA is 1280×800. At native resolution each computer pixel corresponds to one matrix pixel."},
+   {"q":"Which aspect ratio does 1024×768 have?","o":["4:3","16:9","16:10","21:9"],"a":0,"e":"1024/768 = 1,333 = 4/3."},
+   {"q":"What happens if Full HD video is shown on a 4:3 projector with the ratio preserved?","o":["Black bars appear at the top and bottom","Black bars on the left and right","The picture is stretched","The video does not show"],"a":0,"e":"A 16:9 picture is fitted to a 4:3 screen by width — being less tall, it leaves empty space above and below (letterbox)."},
+   {"q":"In Duplicate mode text on a slide is blurry. The best solution?","o":["Switch to Extend and give the projector its native resolution","Turn focus to the maximum","Set keystone to 30","Switch the projector off and on"],"a":0,"e":"In Duplicate the common resolution may not match the projector's native one; in Extend each screen works at its own resolution."}]
   </script></div>
 
   <div class="w-tf" data-title="5. Safety and maintenance" data-desc="5 statements about treating a projector properly."><script type="application/json">
-  [{"s":"It is recommended to disconnect the projector lamp from its power source immediately after turning it off.","a":false,"e":"The fan cools the lamp after you turn it off, and disconnecting it immediately can cause the lamp to overheat and damage internal parts."},
-   {"s":"Looking directly at the lens is harmful to your eyes.","a":true,"e":"The projector light is too bright, so don't stand in the beam and look at the audience during a presentation."},
-   {"s":"The air vents can be blocked with paper or a bag if the projector is running for short periods of time.","a":false,"e":"The ventilation must be kept open at all times, otherwise the projector will overheat and turn itself off to protect itself."},
-   {"s":"The air filter needs to be cleaned periodically.","a":true,"e":"Changlangan filtr sovitishni yomonlashtiradi; ko‘p proyektorlar menyuda filtr tozalash eslatmasini ko‘rsatadi."},
-   {"s":"The Eco mode extends the lamp's life, but the image is a bit blurry.","a":true,"e":"In Eco mode, the lamp uses less power reduced brightness, improved service life and noise."}]
+  [{"s":"It is recommended to unplug a lamp projector from power immediately after switching it off.","a":false,"e":"After switching off, the fan cools the lamp. Unplugging immediately may overheat the lamp and internal parts."},
+   {"s":"Looking straight into the lens is harmful to the eyes.","a":true,"e":"The projector light is very bright. During a presentation do not stand in the beam and look at the audience."},
+   {"s":"Ventilation openings may be covered with paper or a bag if the projector works only for a short time.","a":false,"e":"Ventilation must always be open, otherwise the projector overheats and switches itself off to protect itself."},
+   {"s":"The air filter must be cleaned from time to time.","a":true,"e":"A dusty filter worsens cooling; many projectors show a filter-cleaning reminder in the menu."},
+   {"s":"Eco mode extends lamp life, but the picture becomes a little dimmer.","a":true,"e":"In Eco mode the lamp runs at lower power — brightness drops, lifetime and noise improve."}]
   </script></div>
 
   <h3>6. On a real computer: Windows display settings</h3>
@@ -1031,9 +1031,9 @@ code{color:var(--accent)}
   </ul>
 
   <div class="w-quiz" data-title="7. Complex situations" data-desc="3 problem situations: find the cause."><script type="application/json">
-  [{"q":"The USB-C → HDMI adapter is connected, but Windows doesn't see the second screen at all.","o":["The USB-C port of the notebook does not support DP Alt Mode","Wrong focus on projector","Expand selected in Win+P","Aspect 4:3 qo‘yilgan"],"a":0,"e":"Not all USB-C ports can play video. Check the DP or Thunderbolt icon next to the port, and check your laptop's manual."},
-   {"q":"The slides are coming out on the projector, but the video is being played from your laptop, not the speaker of the projector.","o":["Select HDMI (projector) as the output device in audio settings","Connect the VGA cable","Keystone’ni tuzatish","Ruxsatni pasaytirish"],"a":0,"e":"HDMI also transmits audio. Select the projector device in Settings → System → Sound → Output, whereas VGA does not transmit sound."},
-   {"q":"PowerPoint displays the slides in Expansion Mode on your laptop screen, and in Presentation Mode on your projector.","o":["Swap Presentation Mode and Slide Show in PowerPoint (Swap) or Slide Show → Select the projector on the monitor","Select Repeat on Win+P","Proyektorni o‘chirish","Fokusni sozlash"],"a":0,"e":"You can switch which monitor your PowerPoint slideshow will be on by using the Slide Show → Monitor tab or Display Settings → Swap in presenter mode."}]
+  [{"q":"A USB-C → HDMI adapter is connected, but Windows does not see a second screen at all. The most likely cause?","o":["The laptop's USB-C port does not support video output (DP Alt Mode)","The focus on the projector is wrong","Extend is selected in Win+P","Aspect is set to 4:3"],"a":0,"e":"Not all USB-C ports can output video. Look for a DP or Thunderbolt mark next to the port, or check the laptop manual."},
+   {"q":"The slides show on the projector, but the video's sound comes from the laptop, not the projector speaker. What do you do?","o":["Choose HDMI (projector) as the output device in sound settings","Connect a VGA cable","Correct the keystone","Lower the resolution"],"a":0,"e":"HDMI carries sound too. In Settings → System → Sound → Output choose the projector device. VGA carries no sound."},
+   {"q":"In Extend mode PowerPoint shows the slides on the laptop screen and presenter view on the projector. How do you fix it?","o":["Use Swap (“Swap Presenter View and Slide Show”) in PowerPoint, or choose the projector under Slide Show → Monitor","Choose Duplicate in Win+P","Switch off the projector","Adjusting the focus"],"a":0,"e":"The monitor for the PowerPoint slide show can be changed via Slide Show → Monitor or Display Settings → Swap in presenter view."}]
   </script></div>
 </section>
 
@@ -1078,8 +1078,8 @@ code{color:var(--accent)}
         w.querySelectorAll('.a08-q').forEach(function(d,i){ var f=d.querySelector('input,select'), ok;
           if(typeof A[i]==='number'){ var v=parseFloat(f.value.replace(',','.')); ok=!isNaN(v)&&Math.abs(v-A[i])<=0.02*A[i]; } else ok=f.value===A[i];
           var m=d.querySelector('.a08-m'); m.textContent=ok?'✓':'✗'; m.style.color=ok?'var(--ok)':'var(--bad)'; if(ok) got++; });
-        w.querySelector('.a08-res').textContent=got===6?'6 / 6 The design is ready! You\'re like a real engineer.':got+' / 6. Maslahat: D = TR × W; 16:10 da H = W × 10 / 16; WUXGA = 1920×1200.';
-        if(window.KG&&KG.setScore) KG.setScore('a08-boss',got,6,'Boss: Project for Hall 301');
+        w.querySelector('.a08-res').textContent=got===6?'6 / 6 — the project is ready! You calculated like a real engineer.':got+' / 6. Maslahat: D = TR × W; 16:10 da H = W × 10 / 16; WUXGA = 1920×1200.';
+        if(window.KG&&KG.setScore) KG.setScore('a08-boss',got,6,'Boss: the Room 301 project');
       });
     })();
     </script>
@@ -1094,11 +1094,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-video:</span><b>Movie night</b>“Second screen only” and a dark hall: the light of the laptop screen distracts no one.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In which mode of Win+P does the laptop turn off its screen?","o":["Second screen only","Takrorlash","Kengaytirish","Computer screen only"],"a":0,"e":"In Second screen only mode, the image is projected onto the projector only."},
+  [{"q":"In which Win+P mode does the laptop screen go off?","o":["Second screen only","Takrorlash","Extension","PC screen only"],"a":0,"e":"In “Second screen only” mode the picture goes only to the projector."},
    {"q":"TR = 2,0, ekran eni 1,5 m. Masofa?","o":["3,0 m","0,75 m","1,5 m","3,5 m"],"a":0,"e":"D = TR × W = 2,0 × 1,5 = 3,0 m."},
-   {"q":"When is the focus set during projector tuning?","o":["After keystone and zoom, at the very end","Birinchi bo‘lib","Before turning on the projector","Never automatically"],"a":0,"e":"As the geometry and size change, so does the focus."},
-   {"q":"The first thing to check?","o":["Selected source on projector","Lampa soati","Havo filtri","Version of the projector software"],"a":0,"e":"The quickest and most common reason is that another entry was selected."},
-   {"q":"Which cable carries sound?","o":["HDMI","VGA","Ikkalasi ham","Hech biri"],"a":0,"e":"HDMI raqamli tasvir va ovozni birga uzatadi; VGA faqat analog tasvir."}]
+   {"q":"When is focus adjusted while setting up a projector?","o":["After keystone and zoom, at the very end","First of all","Before switching the projector on","Never — it is automatic"],"a":0,"e":"If the geometry and size change, the focus changes too."},
+   {"q":"“No Signal” appears. What is checked first?","o":["The source (Source) selected on the projector","Lamp hours","Air filter","The projector firmware version"],"a":0,"e":"The quickest and most common cause is that another input is selected."},
+   {"q":"Which cable carries sound too?","o":["HDMI","VGA","Both of them","Hech biri"],"a":0,"e":"HDMI carries digital picture and sound together; VGA only analog picture."}]
   </script></div>
 </section>
 
@@ -1120,18 +1120,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Modern types of projectors and a comparative analysis of their technical parameters”</b> (4 hours). For the room in your variant, compare at least <b>3 projectors</b> (of different technology or price class) using the manufacturers’ official data sheets: technology (LCD/DLP/LCoS), light source, resolution, brightness (ANSI lumens), contrast, TR, inputs, noise. Calculate the required distance and image size. Justify the most suitable model in your conclusion.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["A small seminar room (12 people), a screen width of 1.8 m, many windows, the projector stands on a table.",
-   "A 200-seat auditorium with a screen width of 4 m, ceiling mounted, distance 78 m.",
-   "School class: with an interactive board, a projector on top of the board (short-focus or ultra short-focus).",
-   "Computer lab: small code and tables are displayed, a screen width of 2.5 m.",
-   "Home theater: darkroom, 3m away, video quality is important.",
-   "A portable projector: the entrepreneur is giving a presentation to customers, weight and start-up time are important.",
-   "The museum exposition: continuous work throughout the day, maintenance should be low (laser light source).",
-   "Gym: a large distance, daylight, screen width of 5 m.",
-   "Kafedra majlislar xonasi: 16:10 ekran, simsiz ulanish (Wi-Fi/Miracast) talab qilinadi.",
-   "Open-air movie night (a neighborhood event): large image, a source of moving power.",
-   "Medical school: anatomical drawings, color accuracy is important, room moderately bright.",
-   "Start-up hub: often connects different laptops (HDMI, USB-C), automatic power sourcing and automatic keystone are important."]
+  ["A small seminar room (12 people), screen 1.8 m wide, many windows, projector on a table.",
+   "A 200-seat lecture hall, screen 4 m wide, ceiling mounting, distance 7–8 m.",
+   "A school classroom with an interactive whiteboard, projector above the board (short or ultra short throw).",
+   "A computer lab: small code and tables are shown, screen 2.5 m wide.",
+   "Home theater: a dark room, 3 m distance, video quality matters.",
+   "A portable projector: an entrepreneur presents to clients, weight and start-up time matter.",
+   "A museum exhibit: continuous operation all day, little maintenance (laser light source).",
+   "A sports hall: long distance, daylight, screen 5 m wide.",
+   "A department meeting room: 16:10 screen, wireless connection required (Wi-Fi/Miracast).",
+   "An open-air movie night (neighborhood event): a large picture, a portable power source.",
+   "A medical college: anatomical pictures, color accuracy matters, a moderately lit room.",
+   "A startup hub: different laptops are connected often (HDMI, USB-C), automatic source search and auto keystone matter."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1363,7 +1363,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1474,7 +1474,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

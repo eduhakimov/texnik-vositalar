@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"AV-tizim (audio-video)","d":"It's a single set of displays, audio, camera, controls and connectivity in the auditorium."},
-   {"t":"4-6-8 qoidasi","d":"The distance to the farthest viewer should not exceed approximately 4 (detail), 6 (text, table) or 8 (video, overview) times the height of the image."},
-   {"t":"Win+P rejimlari","d":"Computer screen only, Duplicate, Extend, secondary screen only."},
-   {"t":"Presenter View (Presented by the presenter)","d":"PowerPoint: slide in the room, subtitles on your laptop screen, next slide and a timer."},
-   {"t":"Document camera","d":"A camera that displays a piece of paper, book or object on the desk to the screen in real time."},
-   {"t":"ANSI lumen","d":"The standard measure of projector brightness. The brighter the room and the larger the image, the more you need."},
-   {"t":"Gibrid dars","d":"A class with participants both in the audience and online at the same time should be seen and heard by both groups."},
-   {"t":"Native resolution","d":"This is the actual number of pixels on a projector or panel, and text appears most clearly when the computer output matches that."}
+   {"t":"AV system (audio-video)","d":"A unified set of display, sound, camera, control and connection equipment in an auditorium."},
+   {"t":"4-6-8 rule","d":"The farthest viewer’s distance should not exceed about 4 (fine detail), 6 (text, tables) or 8 (video, general viewing) times the image height."},
+   {"t":"Win+P modes","d":"PC screen only, Duplicate, Extend, Second screen only."},
+   {"t":"Presenter View","d":"PowerPoint: the slide in the room, and notes, next slide and timer on the laptop screen. Works in Extend mode."},
+   {"t":"Document camera","d":"A camera that shows paper, a book or an object on the desk on screen in real time. Often connects as a USB webcam (UVC)."},
+   {"t":"ANSI lumen","d":"The standard measure of projector brightness. The brighter the room and the bigger the picture, the more you need."},
+   {"t":"Hybrid class","d":"A class with in-room and online participants at once. Both groups must be able to see and hear."},
+   {"t":"Native resolution","d":"The actual pixel count of a projector or panel. When the computer output matches it, text looks sharpest."}
   ]
   </script></div>
 </section>
@@ -692,10 +692,10 @@ code{color:var(--accent)}
     <figcaption>Figure 20.1. A simplified AV diagram of a hybrid classroom: the laptop is the central “switch”</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"For Presenter View to work, Win+P requires Extend mode.","a":true,"e":"There should be two separate screens: a slide into the room, and you get annotations."},
-   {"s":"The larger the room, the bigger the screen should be - it's just a matter of taste.","a":false,"e":"The problem with this reading is that the 4-6-8 rule calculates the height of an image from the longest line."},
-   {"s":"An HDMI cable transmits sound as well as video.","a":true,"e":"So the sound can be trapped in the projector/panel dynamics. Check your output device on Windows."},
-   {"s":"The VGA connection also sends audio from the computer to the projector.","a":false,"e":"VGA analog only. You need a separate audio cable for sound."}]
+  [{"s":"For Presenter View to work you need “Extend” mode in Win+P.","a":true,"e":"The two screens must be separate: slides for the room, notes for you."},
+   {"s":"The bigger the room, the bigger the screen should be — it is just a matter of taste.","a":false,"e":"It is a matter of legibility: the 4-6-8 rule derives the image height from the farthest row."},
+   {"s":"An HDMI cable carries sound along with the picture.","a":true,"e":"So the sound may “slip off” to the projector/panel speaker — check the output device in Windows."},
+   {"s":"Over a VGA connection the video’s sound also travels from computer to projector.","a":false,"e":"VGA carries only an analog picture. Sound needs a separate audio cable."}]
   </script></div>
 </section>
 
@@ -800,7 +800,7 @@ code{color:var(--accent)}
     function need(){ var d=parseFloat(g('d')), k=g('c')==='text'?6:8; var H=d/k; var diag=H*Math.sqrt(16*16+9*9)/9/0.0254; return {d:d,k:k,H:H,diag:diag}; }
     function plan(){
       var n=need(); document.getElementById('a20-dv').textContent=n.d; document.getElementById('a20-nv').textContent=g('n');
-      document.getElementById('a20-calc').innerHTML='Required image height ≥ '+n.d+' / '+n.k+' = '+n.H.toFixed(2)+' m<br>16:9 uchun diagonal ≥ ~'+Math.ceil(n.diag)+'″ ('+(n.diag*0.0254).toFixed(2)+' m)';
+      document.getElementById('a20-calc').innerHTML='Required image height ≥ '+n.d+' / '+n.k+' = '+n.H.toFixed(2)+' m<br>For 16:9, diagonal ≥ ~'+Math.ceil(n.diag)+'″ ('+(n.diag*0.0254).toFixed(2)+' m)';
       var s=document.getElementById('a20-plan'), sc=280/20, L=n.d*sc, chosen=DI[g('disp')], wd=chosen*0.0254*16/Math.sqrt(337)*sc, wn=n.diag*0.0254*16/Math.sqrt(337)*sc;
       var rows=''; for(var y=30;y<=L+14;y+=14){ rows+='<line x1="'+(160-60)+'" y1="'+(y+14)+'" x2="'+(160+60)+'" y2="'+(y+14)+'" stroke="currentColor" class="svg-muted" stroke-dasharray="3 3"/>'; }
       s.setAttribute('viewBox','0 0 320 '+Math.max(80,L+40));
@@ -814,45 +814,45 @@ code{color:var(--accent)}
     function check(){
       var n=need(), r=[], add=function(st,m){r.push([st,m]);};
       var disp=g('disp'), dia=DI[disp], isP=disp.indexOf('pr')===0, lm=parseInt(g('lm'),10), L=g('l'), N=parseInt(g('n'),10), hy=g('h')==='yes';
-      if(dia>=n.diag) add('ok','Ekran o‘lchami: '+dia+'″ ≥ kerakli ~'+Math.ceil(n.diag)+'′′ reads the back row as well.');
-      else if(dia>=n.diag*0.85) add('warn','Ekran '+dia+'″ — kerakli ~'+Math.ceil(n.diag)+'′′ or smaller. Enlarge the font, or choose a larger image.');
-      else add('bad','Ekran '+dia+'′′ too small (need ~ ~'+Math.ceil(n.diag)+'″). '+(dia<=86?'The panel is not enough for this room You need a projector or additional displays.':'Select a larger image.'));
+      if(dia>=n.diag) add('ok','Screen size: '+dia+'″ ≥ required ~'+Math.ceil(n.diag)+'″ — the back row can read it too.');
+      else if(dia>=n.diag*0.85) add('warn','Ekran '+dia+'″ — required ~'+Math.ceil(n.diag)+'″ is needed; this is slightly smaller. Enlarge the font or choose a bigger picture.');
+      else add('bad','Ekran '+dia+'″ is far too small (you need ~'+Math.ceil(n.diag)+'″). '+(dia<=86?'A panel is not enough for this room — you need a projector or extra displays.':'Choose a bigger picture.'));
       if(isP){
         var req={dark:3000,mid:4500,bright:6000}[L]; if(dia>=150) req+=1500;
-        if(!lm) add('bad','The projector is selected, but the brightness isn\'t.');
-        else if(lm>=req) add('ok','Yorqinlik ~'+lm+' lm is sufficient for illumination and image size (approximate target).');
-        else if(lm>=req-1500) add('warn','Yorqinlik ~'+lm+' lm — chegarada; xonani qorong‘ilashtirish yoki yorqinroq model kerak (mo‘ljal ≥ ~'+req+').');
-        else add('bad','Yorqinlik ~'+lm+' lm image blur in this room (target ≥ ~'+req+').');
+        if(!lm) add('bad','A projector is selected, but no brightness is given.');
+        else if(lm>=req) add('ok','Brightness ~'+lm+' lm is enough for this lighting and image size (a rough guide).');
+        else if(lm>=req-1500) add('warn','Brightness ~'+lm+' lm is borderline; darken the room or get a brighter model (aim ≥ ~'+req+').');
+        else add('bad','Brightness ~'+lm+' lm — the picture will be washed out in this room (aim ≥ ~'+req+').');
       } else {
-        if(lm) add('warn','Panel/TV selected Projector brightness is irrelevant, select .');
-        add(L==='bright'?'warn':'ok', L==='bright'?'The panel light can be seen in the room, but there may also be a reflection from the window Think about placement.':'The panel is bright enough to illuminate this.');
+        if(lm) add('warn','A panel/TV is selected — projector brightness is irrelevant, choose “—”.');
+        add(L==='bright'?'warn':'ok', L==='bright'?'A panel is visible even in a bright room, but there may be window glare — think about placement.':'The panel brightness is enough for this lighting.');
       }
       var spk=g('spk'), big=n.d>10||N>50, mid=n.d>7||N>25;
-      if(spk==='ceil') add('ok','The speakers are so loud that the whole room can hear it.');
-      else if(spk==='act') add(big?'warn':'ok', big?'Active speakers may not reach the back row of a large room.':'There\'s enough active colons in this room.');
-      else if(spk==='disp') add(mid?'warn':'ok', mid?'The internal dynamics of the display is low in a medium/large room.':'In a small room, the display is dynamic enough.');
-      else add(mid?'bad':'warn', mid?'The laptop speakers aren\'t big enough for this room.':'Laptop speakers -- that\'s for a very small group.');
+      if(spk==='ceil') add('ok','Powered speakers with an amplifier — the whole room hears evenly.');
+      else if(spk==='act') add(big?'warn':'ok', big?'Active speakers may not reach the back row of a large room.':'Active speakers are enough for this room.');
+      else if(spk==='disp') add(mid?'warn':'ok', mid?'The display’s built-in speaker is weak in a medium or large room.':'In a small room the display speaker is enough.');
+      else add(mid?'bad':'warn', mid?'Laptop speakers are totally inadequate for this room.':'Laptop speakers are only for a very small group.');
       var mic=g('mic');
       var needMic=mid||hy;
-      if(mic==='none') add(needMic?'bad':'ok', needMic?(hy?'A hybrid class: online students don\'t hear the teacher well without a microphone.':'In this room, you need to turn up the volume Select a microphone.'):'It\'s a small room, it doesn\'t have internet or microphones.');
-      else if(mic==='lap') add(needMic?'bad':'warn','The microphone of the laptop is far away from the teacher, and it sounds like noisy and a big empty room.');
-      else if(mic==='desk') add(g('m')==='move'?'warn':'ok', g('m')==='move'?'The teacher walks and talks, the desk is moving away from the microphone, so it\'s going to be a little loud.':'A desk microphone is ideal for sitting and talking.');
-      else add('ok','A portable microphone: the distance is always the same, free to move.');
-      if(mic!=='none'&&mic!=='lap'&&spk==='lap') add('warn','It has a microphone, but it doesn\'t have a speaker.');
+      if(mic==='none') add(needMic?'bad':'ok', needMic?(hy?'Hybrid class: online students cannot hear the teacher well without a microphone.':'The sound needs amplification in this room — choose a microphone.'):'Small room, no online participants — you can do without a microphone.');
+      else if(mic==='lap') add(needMic?'bad':'warn','The laptop microphone is far from the teacher — noise and an “empty room” sound.');
+      else if(mic==='desk') add(g('m')==='move'?'warn':'ok', g('m')==='move'?'The teacher walks while speaking — the voice fades away from a desk microphone. A clip-on is better.':'A desk microphone suits speaking while seated.');
+      else add('ok','Clip-on microphone: constant distance, free movement.');
+      if(mic!=='none'&&mic!=='lap'&&spk==='lap') add('warn','There is a microphone but no speaker to amplify the sound.');
       var cam=g('cam');
-      if(hy){ if(cam==='wide') add('ok','Wide-angle camera Online students see the teacher and their board.'); else if(cam==='lap') add('warn','Noutbuk kamerasi faqat o‘qituvchi yuzini (pastdan) ko‘rsatadi; doska va zal ko‘rinmaydi.'); else add('bad','In the hybrid classroom, there are no cameras - online students look at a black screen.'); }
-      else if(cam!=='none') add('ok','The camera is optional (not online), but useful for recording the lesson.');
+      if(hy){ if(cam==='wide') add('ok','Wide-angle camera — online students see the teacher and the board.'); else if(cam==='lap') add('warn','The laptop camera shows only the teacher’s face (from below); the board and room are not visible.'); else add('bad','No camera in a hybrid class — online students stare at a “black screen”.'); }
+      else if(cam!=='none') add('ok','A camera is optional (no online participants), but useful for recording the class.');
       var con=g('con');
-      if(con==='full') add('ok','HDMI + adapter + wireless backup Any laptop can be connected, with a fail-safe.');
-      else if(con==='hdmi') add('warn','Only new laptops with HDMI: USB-C require an adapter and a backup path.');
-      else add('bad','VGA only: analog image, no audio, and most modern laptops don\'t have a VGA port.');
-      if(g('c')==='text'&&g('doc')==='no') add('warn','In a class where there is more text/formula, the document camera can help to show problems that have been solved by hand.');
-      else if(g('doc')==='yes') add('ok','It has a document camera that sees manuscripts and artifacts both in the room and online.');
+      if(con==='full') add('ok','HDMI + adapter + wireless backup — any laptop connects, with a fallback if something fails.');
+      else if(con==='hdmi') add('warn','HDMI only: new USB‑C laptops need an adapter and a backup route.');
+      else add('bad','VGA only: analog picture, no sound, and modern laptops have no VGA port.');
+      if(g('c')==='text'&&g('doc')==='no') add('warn','In classes with much text or many formulas, a document camera helps show problems solved by hand.');
+      else if(g('doc')==='yes') add('ok','There is a document camera — the room and online students see handwriting and objects.');
       var bad=r.filter(function(x){return x[0]==='bad';}).length, warn=r.filter(function(x){return x[0]==='warn';}).length;
       var ic={ok:':ik-ok:',warn:':ik-ogoh:',bad:':ik-yoq:'};
       document.getElementById('a20-out').innerHTML=r.map(function(x){return '<div class="a20-r '+x[0]+'">'+ic[x[0]]+' <span>'+x[1]+'</span></div>';}).join('');
       var s=document.getElementById('a20-sc'), perfect=!bad&&!warn;
-      s.innerHTML=perfect?':ik-kubok: Barcha bandlar yashil — bu xona uchun konfiguratsiya tayyor!':'Qizil: '+bad+', sariq: '+warn+'. Tanlovni yaxshilang.';
+      s.innerHTML=perfect?':ik-kubok: All items are green — the setup for this room is ready!':'Red: '+bad+', yellow: '+warn+'. Tanlovni yaxshilang.';
       s.style.color=perfect?'var(--ok)':(bad?'var(--bad)':'var(--warn)');
       if(perfect){ var k=n.d<=7?'s':(n.d<=12?'m':'l'); won[k]=1; W.querySelectorAll('#a20-rooms span').forEach(function(sp){ sp.classList.toggle('on',!!won[sp.dataset.k]); }); }
       return perfect;
@@ -860,8 +860,8 @@ code{color:var(--accent)}
     document.getElementById('a20-go').addEventListener('click',check);
     document.getElementById('a20-tz').addEventListener('click',function(){
       check(); var n=need(), sel=function(id){ var e=document.getElementById('a20-'+id); return e.options[e.selectedIndex].text; };
-      var t='<div class="table-wrap" style="margin-top:10px"><div class="cap">Technical assignment sheet (copy and put in the report)</div><table><tbody>'+
-        [['Xona','longest row '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Kontent / gibrid',sel('c')+'; gibrid: '+sel('h')],['Kerakli tasvir','balandlik ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['Ovoz',sel('mic')+'; '+sel('spk')],['Camera',sel('cam')+'; hujjat kamerasi: '+sel('doc')],['Connection',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+      var t='<div class="table-wrap" style="margin-top:10px"><div class="cap">Specification sheet (copy it into your report)</div><table><tbody>'+
+        [['Room','farthest row '+n.d+' m; '+g('n')+' talaba; '+sel('l')],['Kontent / gibrid',sel('c')+'; gibrid: '+sel('h')],['The required image','height ≥ '+n.H.toFixed(2)+' m, diagonal ≥ ~'+Math.ceil(n.diag)+'″ (16:9)'],['Displey',sel('disp')+(g('lm')!=='0'?', '+sel('lm'):'')],['Sound',sel('mic')+'; '+sel('spk')],['Camera',sel('cam')+'; hujjat kamerasi: '+sel('doc')],['Connection',sel('con')]].map(function(x){return '<tr><th style="text-align:left;width:32%">'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
       document.getElementById('a20-out').insertAdjacentHTML('beforeend',t);
     });
     plan();
@@ -870,10 +870,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Duplicate and Presenter View","task":"<p>Teacher in Win+P <b>Duplicate</b> mode and pressed F5 with Presenter View enabled in PowerPoint.</p>","predict":{"q":"What does the room see?","o":["Faqat slaydlarni","Use the Presenter View with comments and next slide","Qora ekran","Ish stolini"],"a":1},"result":"The room will also see your comments in Presenter View.","why":"In duplicate mode, both displays show the same image.","more":"Win+P → Extend for the Presenter View"},
-   {"t":"Where's the audio?","task":"<p>Noutbuk proyektorga HDMI bilan ulangan, xonada alohida faol kolonkalar 3.5 mm orqali noutbukka ulangan. Video slayd ishga tushirildi.</p>","predict":{"q":"Where could the sound be coming from?","o":["Doim kolonkalardan","Windows selects the output device most often HDMI (projector dynamics)","Hech qayerdan","Ikkalasidan birdaniga"],"a":1},"result":"The sound is barely audible from the projector's little dynamo.","why":"When HDMI is plugged in, Windows can take it as standard output.","more":"Change the voice tag → output device to columns and test it before class."},
-   {"t":"Small view of the panel","task":"<p>A 75′′ interactive panel was installed in the 12 m long auditorium.</p>","predict":{"q":"What's the result for those students in the back row?","o":["Mukammal o‘qiladi","Formula and fine text cannot be read","Changes color only","Ovoz eshitilmaydi"],"a":1},"result":"Back rows cannot read formulas.","why":"6× qoidasi: 12 m / 6 = 2 m tasvir balandligi kerak (~160″ dan kattaroq). 75″ panel balandligi ~0,93 m.","more":"Solution: projector + big screen, or more screens in the middle of the room."},
-   {"t":"Document camera is missing","task":"<p>A teacher connects a document camera to her laptop, opens it in the Windows Camera app and projects it onto a projector screen.</p>","predict":{"q":"Do online students see the document camera?","o":["Ha, avtomatik","Only if it is present in the window or screen you are connecting to , or if Content from 2nd Camera is selected on Zoom","Hech qachon","Faqat telefondan"],"a":1},"result":"Zoom will not see if it is only connecting the PowerPoint slide.","why":"Online participants only see what's shared.","more":"Zoom: Share → Advanced → Content from 2nd Camera, or replace the source you're connecting to."}]
+  [{"t":"Duplicate and Presenter View","task":"<p>The teacher chose <b>Duplicate</b> mode in Win+P and pressed F5 with Presenter View enabled in PowerPoint.</p>","predict":{"q":"What will the room see?","o":["Only the slides","Presenter View with notes and next slide","Black screen","Ish stolini"],"a":1},"result":"The room sees Presenter View too — your notes.","why":"In Duplicate mode both screens show the same picture.","more":"For Presenter View: Win+P → Extend."},
+   {"t":"Where is the video sound?","task":"<p>The laptop is connected to the projector by HDMI, and separate powered speakers in the room are connected to the laptop via 3.5 mm. A slide with video is played.</p>","predict":{"q":"Where might the sound come from?","o":["Always from the speakers","From the output device Windows has selected — often HDMI (projector speaker)","Nowhere","From both at once"],"a":1},"result":"The sound is barely audible from the projector’s tiny speaker.","why":"When HDMI is connected, Windows may make it the default output.","more":"Sound icon → switch the output device to the speakers and test before class."},
+   {"t":"The panel looks small","task":"<p>A 75″ interactive panel was installed in a 12 m long auditorium. The main content is formulas.</p>","predict":{"q":"The result for students in the back rows?","o":["Perfectly readable","Formulas and small text are unreadable","Only the color changes","No sound is heard"],"a":1},"result":"The back rows cannot read the formulas.","why":"The 6× rule: 12 m / 6 = a 2 m image height is needed (bigger than ~160″). A 75″ panel is ~0.93 m high.","more":"Solution: a projector + big screen, or extra displays in the middle of the room."},
+   {"t":"The document camera “disappeared”","task":"<p>The screen is being shared in Zoom. The teacher connected a document camera to the laptop, opened it in the Windows “Camera” app and showed it on the projector screen.</p>","predict":{"q":"Will the online students see the document camera?","o":["Yes, automatically","Only if it is in the shared window or screen, or “Content from 2nd Camera” is chosen in Zoom","Never","Only from a phone"],"a":1},"result":"If Zoom is sharing only the PowerPoint window, they will not see it.","why":"Online participants see only what is shared.","more":"Zoom: Share → Advanced → Content from 2nd Camera, or switch the shared source."}]
   </script></div>
 </section>
 
@@ -886,28 +886,28 @@ code{color:var(--accent)}
 
   <h3>Task 2. The 4-6-8 calculation</h3>
   <div class="w-quiz" data-title="Calculate the screen size"><script type="application/json">
-  [{"q":"The longest row is 9 m, the content text and tables (6×). What should be the minimum height of the image?","o":["1,5 m","0,9 m","2,25 m","1,1 m"],"a":0,"e":"9 / 6 = 1,5 m."},
-   {"q":"The longest row is 8 m, mostly video (8×).","o":["1 m","0,5 m","2 m","1,33 m"],"a":0,"e":"8 / 8 = 1 m."},
-   {"q":"16:9 tasvir balandligi 1,5 m bo‘lsa, eni taxminan qancha?","o":["2,67 m","1,5 m","2 m","3,5 m"],"a":0,"e":"Eni = balandlik × 16/9 = 1,5 × 1,78 ≈ 2,67 m."},
-   {"q":"If we enlarge the room 2 times, with the same amount of content, how does the height change?","o":["2 baravar ortadi","O‘zgarmaydi","4 baravar ortadi","Yarmiga kamayadi"],"a":0,"e":"Balandlik masofaga to‘g‘ri proporsional: H = D / k."}]
+  [{"q":"Farthest row 9 m, content is text and tables (6×). What is the minimum image height?","o":["1,5 m","0,9 m","2,25 m","1,1 m"],"a":0,"e":"9 / 6 = 1,5 m."},
+   {"q":"Farthest row 8 m, mostly video (8×). Required image height?","o":["1 m","0,5 m","2 m","1,33 m"],"a":0,"e":"8 / 8 = 1 m."},
+   {"q":"If a 16:9 image is 1.5 m high, about how wide is it?","o":["2,67 m","1,5 m","2 m","3,5 m"],"a":0,"e":"Width = height × 16/9 = 1.5 × 1.78 ≈ 2.67 m."},
+   {"q":"If the room becomes 2 times longer (same content), how does the required image height change?","o":["It doubles","Does not change","It quadruples","It is halved"],"a":0,"e":"Height is directly proportional to distance: H = D / k."}]
   </script></div>
 
   <h3>Task 3. PowerPoint slide show shortcuts</h3>
   <div class="w-kbd" data-title="Presenter trainer"><script type="application/json">
   [{"d":"Start the slide show from the beginning","k":"F5"},
-   {"d":"Start slide show from current slide","k":"Shift+F5"},
-   {"d":"Temporarily darken the screen (focusing on yourself)","k":"B"},
-   {"d":"Temporarily whiten the screen","k":"W"},
-   {"d":"Switch to pen (write to slide)","k":"Ctrl+P"},
-   {"d":"Delete all entries from the slide","k":"E"},
+   {"d":"Start the slide show from the current slide","k":"Shift+F5"},
+   {"d":"Black out the screen temporarily (draw attention to yourself)","k":"B"},
+   {"d":"Make the screen white temporarily","k":"W"},
+   {"d":"Switch to the pen (write on the slide)","k":"Ctrl+P"},
+   {"d":"Erase all ink on the slide","k":"E"},
    {"d":"Return the pointer to an arrow","k":"Ctrl+A"},
-   {"d":"Select the display mode (Windows)","k":"Win+P"},
-   {"d":"Connecting to a wireless display (Windows)","k":"Win+K"}]
+   {"d":"Choose the display mode (Windows)","k":"Win+P"},
+   {"d":"Connect to a wireless display (Windows)","k":"Win+K"}]
   </script></div>
 
   <h3>Task 4. A lesson day scenario</h3>
   <div class="w-order" data-title="A hybrid lesson: the right order" data-desc="The sequence of actions before and at the start of the lesson."><script type="application/json">
-  ["Arrive at the auditorium 15 minutes early, turn on projector/panel and speakers","Connect the laptop over HDMI, Win+P → Expand, check for accuracy","Setting the output to speakers, microphone to room mic","Open a Zoom meeting and select the camera and audio devices","Test the slide, video and audio with an online test participant","Start PowerPoint with Presenter View and share your screen on Zoom","Set a wizard to start the class and monitor online chat"]
+  ["Come to the auditorium 15 minutes early and switch on the projector/panel and speakers","Connect the laptop via HDMI, Win+P → Extend, check the resolution","Set the sound output to the speakers and the microphone to the room mic","Open the Zoom meeting and choose camera and audio devices","Check slides, video sound and microphone with an online test participant","Start PowerPoint with Presenter View and share the screen in Zoom","Start the class and appoint a helper to watch the online chat"]
   </script></div>
 
   <h3>Task 5. A “dry run” in a real classroom</h3>
@@ -929,7 +929,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Procedure and report" data-sub="Report">
   <h2>Procedure and report format</h2>
   <div class="w-order" data-title="Lab work sequence" data-desc="Put the stages of the work in the correct order."><script type="application/json">
-  ["Measuring the parameters of an auditorium and registering available tools","Calculate requirements in the configurator and select a package","Connecting devices: display, sound, cameras","Configure the dual-screen presentation and audio direction","Set up a hybrid meeting and test it with an online participant","Conducting a mini-workshop and identifying problems","Complete the check sheet and compile a report"]
+  ["Measure the auditorium and list the available equipment","Calculate requirements in the configurator and choose the set","Connect the equipment: display, sound, cameras","Set up the two-screen presentation and sound routing","Set up a hybrid meeting and test with an online participant","Give a mini-lesson and note problems","Complete the checklist and write the report"]
   </script></div>
   <p><b>Report</b> file: <code>Lab20_Familiya_Guruh.pdf</code>. Contents:</p>
   <ul class="checklist">
@@ -972,11 +972,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which Win+P mode is required for Presenter View?","o":["Kengaytirish (Extend)","Takrorlash (Duplicate)","Computer screen only","Second screen only"],"a":0,"e":"You need two independent screens."},
-   {"q":"The longest row is 12 m, content text (6×).","o":["2 m","1,2 m","3 m","1,5 m"],"a":0,"e":"12 / 6 = 2 m."},
-   {"q":"What does Zoom do to bring the video and audio of a hybrid classroom to online students?","o":["Enable Share sound when you connect a screen","Kamerani o‘chirish","Set the microphone to 100%","Proyektorni o‘chirish"],"a":0,"e":"The computer's voice is added to the sharing stream."},
-   {"q":"Which connection transmits the image as well as the sound?","o":["HDMI","VGA","PS/2","Faqat 3.5 mm"],"a":0,"e":"HDMI transmits digital video and audio over a single cable."},
-   {"q":"What's the best microphone for a walking teacher?","o":["Wireless clip-on (lavalier)","Desk microphone","Laptop built-in microphone","Veb-kamera mikrofoni"],"a":0,"e":"The distance to the mouth is always the same, and you're free to move."}]
+  [{"q":"Which Win+P mode does Presenter View need?","o":["Extend","Duplicate","PC screen only","Second screen only"],"a":0,"e":"You need two independent screens."},
+   {"q":"Farthest row 12 m, content is text (6×). Required image height?","o":["2 m","1,2 m","3 m","1,5 m"],"a":0,"e":"12 / 6 = 2 m."},
+   {"q":"In a hybrid class, what do you do in Zoom so online students get the video’s sound?","o":["Turn on “Share sound” in screen sharing","Turn off the camera","Set the microphone to 100%","Switch off the projector"],"a":0,"e":"Computer audio is added to the shared stream."},
+   {"q":"Which connection carries sound along with the picture?","o":["HDMI","VGA","PS/2","Only 3.5 mm"],"a":0,"e":"HDMI carries digital picture and sound over one cable."},
+   {"q":"The best microphone for a teacher who walks while speaking?","o":["Wireless clip-on (lavalier)","Desk microphone","Laptop built-in microphone","Webcam microphone"],"a":0,"e":"The distance to the mouth stays constant and movement is free."}]
   </script></div>
 </section>
 
@@ -998,7 +998,7 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Designing a set of modern multimedia equipment for a teaching classroom”</b> (6 hours). For the classroom in your variant, prepare: a requirements analysis, the 4-6-8 calculation, the set of equipment (display, sound, camera, connections, control), a connection diagram, a layout plan (top view) and a technical checklist for the lesson.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Auditorium: 120 seats, the longest row is 18 m, amphitheater.","Computer class: 16 seats, 8 m, programming lessons (it is important to read code).","Language lab: 20 seats, lots of audio and video.","Seminar room: 25 seats, hybrid format, sitting in a circle.","Chemistry lab: showing experiments with a documentary camera, 30 seats.","The school classroom: 32 students, 9 meters high, big windows, no curtains.","Music room: sound quality is number one, 20.","Meeting room: 40 seats, videoconferencing and presentations.","Library multimedia room: 15 seats, several displays for small groups.","The gym: a mobile AV set for events and lectures.","Distance learning studio: teacher + green background, online only audience.","Inclusive classroom: additional solutions for hearing and visually impaired students."]
+  ["Lecture hall: 120 seats, farthest row 18 m, amphitheater.","Computer lab: 16 seats, 8 m, programming classes (code legibility matters).","Language lab: 20 seats, lots of audio and video.","Seminar room: 25 seats, hybrid format, seating in a circle.","Chemistry lab: showing experiments with a document camera, 30 seats.","School classroom: 32 pupils, 9 m, big windows, no curtains.","Music room: sound quality comes first, 20 seats.","Meeting hall: 40 seats, videoconferences and presentations.","Library multimedia room: 15 seats, several displays for small groups.","Sports hall: a mobile AV kit for events and lectures.","Distance learning studio: teacher + green screen, online audience only.","Inclusive classroom: extra solutions for students with hearing and vision impairments."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1230,7 +1230,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1341,7 +1341,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

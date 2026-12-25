@@ -651,10 +651,10 @@ code{color:var(--accent)}
   [
    {"t":"Peripheral device (peripheral / периферийное устройство)","d":"A device that sits outside the computer's main unit and connects to it: keyboard, mouse, monitor, printer, external drive, headphones, webcam."},
    {"t":"Port (socket, разъём)","d":"The place on the computer case where a connector goes. Each port is designed for a specific interface (USB, HDMI, audio…)."},
-   {"t":"USB-A and USB-C","d":"Ulagich shakllari. USB-A — to‘rtburchak, bir tomonlama; USB-C — oval, ikki tomonlama. Shakl tezlikni bildirmaydi: tezlikni USB versiyasi belgilaydi."},
+   {"t":"USB-A and USB-C","d":"Connector shapes. USB-A is rectangular and one-way; USB-C is oval and reversible. The shape does not indicate speed: the USB version determines it."},
    {"t":"Plug and Play (PnP)","d":"\"Plug in and use\": Windows detects the new device by itself and installs a suitable driver."},
-   {"t":"Device Manager","d":"Windows’dagi barcha apparat qurilmalari ro‘yxati va holati. Ochish: Win+X → Qurilmalar dispetcheri yoki devmgmt.msc."},
-   {"t":"Drayver (driver)","d":"The program the operating system needs to \"talk\" to a device. Without a driver, the device appears as an \"Unknown device\"."},
+   {"t":"Device Manager","d":"The list and status of all hardware devices in Windows. Open: Win+X → Device Manager or devmgmt.msc."},
+   {"t":"Driver","d":"The program the operating system needs to \"talk\" to a device. Without a driver, the device appears as an \"Unknown device\"."},
    {"t":"Safely Remove / Eject","d":"Disconnecting a drive from the system after guaranteeing that writing has finished. Without it, a file being written may be corrupted."},
    {"t":"USB hub and docking station","d":"A hub multiplies one USB port into several. A docking station provides a monitor, network, USB and charging through a single USB-C/Thunderbolt port."}
   ]
@@ -676,8 +676,8 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Colors are a hint, not a law</span><p>Audio and USB colors are a widespread convention, but not every manufacturer follows it fully. If in doubt, look at the small symbol beside the socket (headphones, microphone, "SS", "10") or the motherboard manual.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If a device has a USB-C connector, the port definitely supports the fastest USB version.","a":false,"e":"USB-C — faqat shakl. U USB 2.0 tezligida ham bo‘lishi mumkin (ko‘plab arzon telefonlarda shunday)."},
-   {"s":"Klaviatura va sichqoncha uchun USB 2.0 porti butunlay yetarli.","a":true,"e":"They transfer very little data. It is better to leave the fast ports free for drives."},
+  [{"s":"If a device has a USB-C connector, the port definitely supports the fastest USB version.","a":false,"e":"USB-C is only a shape. It can also run at USB 2.0 speed (as on many cheap phones)."},
+   {"s":"A USB 2.0 port is entirely enough for a keyboard and mouse.","a":true,"e":"They transfer very little data. It is better to leave the fast ports free for drives."},
    {"s":"If you plug headphones into the pink socket, you will hear sound.","a":false,"e":"Pink is the microphone input. Headphones go into the green (output) socket."},
    {"s":"A yellow exclamation mark in Device Manager means the device has a problem.","a":true,"e":"Most often the driver is missing or not working. The error code in the Properties window tells the cause."}]
   </script></div>
@@ -768,17 +768,17 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a03-port'); if(!w) return;
-    var P={u2:['USB-A 2.0 (qora)','#222',3],u3:['USB-A 3.x (ko‘k)','#2563EB',2],uc:['USB-C (10 Gbit/s)','#999',1],hd:['HDMI','#555',1],dp:['DisplayPort','#555',1],ag:['3,5 mm yashil','#22C55E',1],ap:['3,5 mm pushti','#EC4899',1],rj:['RJ-45','#777',1]};
+    var P={u2:['USB-A 2.0 (black)','#222',3],u3:['USB-A 3.x (blue)','#2563EB',2],uc:['USB-C (10 Gbit/s)','#999',1],hd:['HDMI','#555',1],dp:['DisplayPort','#555',1],ag:['3.5 mm green','#22C55E',1],ap:['3.5 mm pink','#EC4899',1],rj:['RJ-45','#777',1]};
     var D=[
-      ['Keyboard (USB-A cable)',{u2:2,u3:1},'Klaviatura sekin qurilma — qora USB 2.0 yetarli, ko‘k uyani disklarga qoldiring.'],
-      ['Mouse (USB-A cable)',{u2:2,u3:1},'Sichqoncha ham USB 2.0 da bemalol ishlaydi.'],
+      ['Keyboard (USB-A cable)',{u2:2,u3:1},'A keyboard is a slow device — black USB 2.0 is enough; leave the blue socket for drives.'],
+      ['Mouse (USB-A cable)',{u2:2,u3:1},'A mouse also works fine on USB 2.0.'],
       ['Monitor (has DP and HDMI cables)',{dp:2,hd:1},'For a computer monitor DisplayPort is preferable: it supports high Hz better. HDMI works too.'],
-      ['External SSD (USB-C — USB-C cable)',{uc:2,u3:1},'Tezkor SSD uchun USB-C (10 Gbit/s) eng yaxshi. USB 3.x ham yaxshi (adapter/kabel bilan), USB 2.0 — juda sekin.'],
-      ['Flesh-disk USB 3.0',{u3:2,uc:0,u2:1},'Ko‘k uya flesh tezligini to‘liq beradi; qora uyada u USB 2.0 tezligiga tushadi.'],
+      ['External SSD (USB-C — USB-C cable)',{uc:2,u3:1},'For a fast SSD, USB-C (10 Gbit/s) is best. USB 3.x is also good (with an adapter/cable); USB 2.0 is very slow.'],
+      ['USB 3.0 flash drive',{u3:2,uc:0,u2:1},'A blue socket gives the flash drive its full speed; in a black one it drops to USB 2.0 speed.'],
       ['Naushnik (3,5 mm)',{ag:2},'Green is audio output. No sound is heard from the pink socket.'],
-      ['Mikrofon (3,5 mm)',{ap:2},'Pink is the microphone input.'],
-      ['Printer (USB-B — USB-A cable)',{u2:2,u3:1},'Printer ko‘p ma’lumot uzatmaydi — USB 2.0 yetarli.'],
-      ['Ethernet kabel',{rj:2},'A wired network connects only to the RJ-45 socket.']
+      ['Microphone (3.5 mm)',{ap:2},'Pink is the microphone input.'],
+      ['Printer (USB-B — USB-A cable)',{u2:2,u3:1},'A printer does not transfer much data — USB 2.0 is enough.'],
+      ['Ethernet cable',{rj:2},'A wired network connects only to the RJ-45 socket.']
     ];
     var asg=D.map(function(){return null;}), cur=-1, checked=false;
     var dv=w.querySelector('.a03-dev'), pan=w.querySelector('.a03-pan'), msg=w.querySelector('.a03-msg'), res=w.querySelector('.a03-res');
@@ -794,7 +794,7 @@ code{color:var(--accent)}
       pan.innerHTML='';
       Object.keys(P).forEach(function(k){ var p=P[k], b=document.createElement('div'); b.className='a03-pt'; b.setAttribute('role','button'); b.tabIndex=0;
         var who=[]; asg.forEach(function(a,i){ if(a===k) who.push(D[i][0].split(' (')[0]); });
-        b.innerHTML='<span class="a03-sw" style="background:'+p[1]+'"></span>'+p[0]+'<span class="a03-u">bo‘sh: '+(p[2]-used(k))+' / '+p[2]+(who.length?' · '+who.join(', '):'')+'</span>';
+        b.innerHTML='<span class="a03-sw" style="background:'+p[1]+'"></span>'+p[0]+'<span class="a03-u">free: '+(p[2]-used(k))+' / '+p[2]+(who.length?' · '+who.join(', '):'')+'</span>';
         function act(){ if(cur<0){ msg.textContent='First select a device on the left.'; return; }
           if(used(k)>=p[2]){ msg.textContent='No free socket of this type is left:  '+p[0]+'.'; return; }
           asg[cur]=k; checked=false; msg.textContent='«'+D[cur][0]+'» → '+p[0]+' ga ulandi.'; cur=-1; render(); }
@@ -802,10 +802,10 @@ code{color:var(--accent)}
         pan.appendChild(b); });
     }
     w.querySelector('.a03-chk').addEventListener('click',function(){
-      if(asg.some(function(a){return !a;})){ msg.innerHTML=':ik-ogoh: Hali hamma qurilma ulanmagan.'; return; }
+      if(asg.some(function(a){return !a;})){ msg.innerHTML=':ik-ogoh: Not all devices are connected yet.'; return; }
       checked=true; var tot=0; res.innerHTML='';
       D.forEach(function(d,i){ var s=d[1][asg[i]]||0; tot+=s; var li=document.createElement('li'); li.textContent=(s===2?'✓ ':s===1?'~ ':'✗ ')+d[0].split(' (')[0]+' → '+P[asg[i]][0]+'. '+d[2]; res.appendChild(li); });
-      msg.innerHTML=tot===18?':ik-kubok: 18 / 18 — studiya stoli ideal yig‘ildi!':(tot>=14&&D.every(function(d,i){return (d[1][asg[i]]||0)>0;}))?':ik-ok: '+tot+' / 18 — hammasi ishlaydi, lekin ba’zi uyalar optimal emas.':':ik-xato: '+tot+' / 18 — ba’zi qurilmalar ishlamaydi yoki juda sekin. Izohlarni o‘qing.';
+      msg.innerHTML=tot===18?':ik-kubok: 18 / 18 — the studio desk is assembled perfectly!':(tot>=14&&D.every(function(d,i){return (d[1][asg[i]]||0)>0;}))?':ik-ok: '+tot+' / 18 — everything works, but some sockets are not optimal.':':ik-xato: '+tot+' / 18 — some devices do not work or are very slow. Read the notes.';
       render();
     });
     w.querySelector('.a03-rs').addEventListener('click',function(){ asg=D.map(function(){return null;}); cur=-1; checked=false; res.innerHTML=''; msg.textContent='Everything is unplugged. Select a device.'; render(); });
@@ -869,18 +869,18 @@ code{color:var(--accent)}
     var w=document.getElementById('a03-dm'); if(!w) return;
     var T=[
       {c:'Audio inputs and outputs',o:true,it:[{n:'Speakers (Realtek Audio)',s:'ok'},{n:'Microphone (Realtek Audio)',s:'ok'}]},
-      {c:'Boshqa qurilmalar',o:true,it:[{n:'Noma’lum qurilma',s:'warn',code:28}]},
-      {c:'Disk qurilmalari',o:true,it:[{n:'NVMe SSD 512 GB',s:'ok'}]},
+      {c:'Other devices',o:true,it:[{n:'Unknown device',s:'warn',code:28}]},
+      {c:'Disk drives',o:true,it:[{n:'NVMe SSD 512 GB',s:'ok'}]},
       {c:'Kameralar',o:true,it:[{n:'USB webcam HD',s:'off',code:22}]},
       {c:'Klaviaturalar',o:true,it:[{n:'HID keyboard device',s:'ok'}]},
-      {c:'Monitorlar',o:false,it:[{n:'Generic PnP monitor',s:'ok'}]},
-      {c:'Mice and other pointing devices',o:true,it:[{n:'HID-mos sichqoncha',s:'ok'}]},
+      {c:'Monitors',o:false,it:[{n:'Generic PnP monitor',s:'ok'}]},
+      {c:'Mice and other pointing devices',o:true,it:[{n:'HID-compliant mouse',s:'ok'}]},
       {c:'Tarmoq adapterlari',o:false,it:[{n:'Gigabit Ethernet adapter',s:'ok'}]},
       {c:'USB kontrollerlari',o:false,it:[{n:'USB Root Hub (USB 3.0)',s:'ok'},{n:'USB Mass Storage Device',s:'ok'}]}
     ];
     var sel=null, plugged=false, scanned=false, done={};
     var tree=w.querySelector('.a03-tree'), prop=w.querySelector('.a03-prop');
-    function mark(n){ done[n]=true; var li=w.querySelector('[data-t="'+n+'"]'); li.classList.add('ok'); if(li.textContent.indexOf('✓')<0) li.insertAdjacentText('afterbegin','✓ '); return (done[1]&&done[2]&&done[3])?' :ik-kubok: Uchala topshiriq bajarildi — dispetcher bilan ishlash ko‘nikmasi tayyor!':''; }
+    function mark(n){ done[n]=true; var li=w.querySelector('[data-t="'+n+'"]'); li.classList.add('ok'); if(li.textContent.indexOf('✓')<0) li.insertAdjacentText('afterbegin','✓ '); return (done[1]&&done[2]&&done[3])?' :ik-kubok: All three tasks are done — your Device Manager skill is ready!':''; }
     function render(){
       tree.innerHTML='';
       T.forEach(function(c){ var d=document.createElement('div'); d.className='a03-cat'; var s=document.createElement('span'); s.textContent=(c.o?'▾ ':'▸ ')+c.c; s.addEventListener('click',function(){ c.o=!c.o; render(); }); d.appendChild(s);
@@ -892,16 +892,16 @@ code{color:var(--accent)}
     w.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){
       var a=b.getAttribute('data-a');
       if(a==='plug'){ if(plugged){ prop.textContent='The flash drive is already plugged in.'; return; } plugged=true; prop.textContent='The flash drive is plugged in… but the list has not updated yet. What do you do?'; return; }
-      if(a==='scan'){ if(plugged&&!scanned){ scanned=true; T[2].it.push({n:'USB flash drive 32 GB',s:'ok'}); T[2].o=true; render(); var sf=mark(3); prop.innerHTML=':ik-ok: Skanerlash yakunlandi: «Disk qurilmalari» da yangi qurilma paydo bo‘ldi.'+sf; } else prop.textContent='Scan complete. No change.'; return; }
+      if(a==='scan'){ if(plugged&&!scanned){ scanned=true; T[2].it.push({n:'USB flash drive 32 GB',s:'ok'}); T[2].o=true; render(); var sf=mark(3); prop.innerHTML=':ik-ok: Scanning is complete: a new device appeared under “Disk drives”.'+sf; } else prop.textContent='Scan complete. No change.'; return; }
       if(!sel){ prop.textContent='First select a device from the list.'; return; }
-      if(a==='prop'){ prop.innerHTML='<b>'+sel.n+'</b> — Qurilma holati: '+(sel.s==='ok'?'This device is working properly.':sel.code===22?'This device is disabled. (Code 22)':'The drivers for this device are not installed. (Code 28)'); if(sel.code===28) w.dataset.seen='1'; return; }
-      if(a==='en'){ if(sel.s==='off'){ sel.s='ok'; delete sel.code; render(); var sf=sel.n.indexOf('veb-kamera')>=0?mark(1):''; prop.innerHTML=':ik-ok: '+sel.n+' yoqildi.'+sf; } else if(sel.s==='warn') prop.textContent='Enabling will not help: the device is not disabled, it needs a driver (Lab work 17).'; else prop.textContent='The device is already enabled.'; return; }
-      if(a==='dis'){ if(sel.s==='ok'){ prop.innerHTML=':ik-ogoh: Ishlab turgan qurilmani o‘chirishga hojat yo‘q — bugun faqat tekshiramiz.'; } else prop.textContent='This action is not needed.'; }
+      if(a==='prop'){ prop.innerHTML='<b>'+sel.n+'</b> — Device status: '+(sel.s==='ok'?'This device is working properly.':sel.code===22?'This device is disabled. (Code 22)':'The drivers for this device are not installed. (Code 28)'); if(sel.code===28) w.dataset.seen='1'; return; }
+      if(a==='en'){ if(sel.s==='off'){ sel.s='ok'; delete sel.code; render(); var sf=sel.n.indexOf('webcam')>=0?mark(1):''; prop.innerHTML=':ik-ok: '+sel.n+' yoqildi.'+sf; } else if(sel.s==='warn') prop.textContent='Enabling will not help: the device is not disabled, it needs a driver (Lab work 17).'; else prop.textContent='The device is already enabled.'; return; }
+      if(a==='dis'){ if(sel.s==='ok'){ prop.innerHTML=':ik-ogoh: No need to disable a working device — today we only check.'; } else prop.textContent='This action is not needed.'; }
     }); });
     w.querySelector('.a03-ans').addEventListener('click',function(){ var v=w.querySelector('.a03-sel').value;
-      if(v==='28'&&w.dataset.seen==='1'){ var sf=mark(2); prop.innerHTML=':ik-ok: To‘g‘ri: Code 28 — drayverlar o‘rnatilmagan. Yechim — ishlab chiqaruvchi drayveri yoki Windows Update.'+sf; }
+      if(v==='28'&&w.dataset.seen==='1'){ var sf=mark(2); prop.innerHTML=':ik-ok: Correct: Code 28 — drivers are not installed. Solution: the manufacturer\'s driver or Windows Update.'+sf; }
       else if(v==='28') prop.textContent='The answer is correct, but first open the "Unknown device" properties and see this with your own eyes.';
-      else prop.innerHTML=':ik-xato: Yo‘q. Xususiyatlar oynasidagi «Qurilma holati» matnini qayta o‘qing.'; });
+      else prop.innerHTML=':ik-xato: No. Read the “Device status” text in the Properties window again.'; });
     render();
   })();
   </script>
@@ -914,10 +914,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"The headset gives no sound","task":"<p>A computer headset has two connectors. The student plugged both into the <b>pink</b> and <b>blue</b> sockets.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hammasi ishlaydi","No sound, because the headphones are not in the output socket","Kompyuter o‘chadi","Only the volume goes down"],"a":1},"result":"Ovoz eshitilmaydi","why":"Headphones must go into the green (output) socket. Pink is the microphone, blue is line in.","more":"Some modern sound cards allow remapping a socket, but by default it is like this."},
-   {"t":"Videokartali kompyuter","task":"<p>A desktop computer has a separate graphics card. The monitor cable is plugged into the HDMI socket on the motherboard.</p>","predict":{"q":"Most likely result?","o":["No picture, or games are slow","Hammasi optimal","Monitor buziladi","No sound, but the picture is great"],"a":0,"e":""},"result":"Most often there is no picture at all","why":"When a separate graphics card is installed, the motherboard output is usually disabled. Even if it is enabled, the power of the graphics card is not used.","more":"Rule: monitor — to the graphics card."},
-   {"t":"Flesh ko‘rinmayapti","task":"<p>The flash drive is plugged in, its light is on, but there is no new drive in \"This PC\". In Device Manager it is there under \"Disk drives\".</p>","predict":{"q":"Ehtimolli sabab?","o":["The flash drive has no drive letter assigned or it is not formatted","Klaviatura nosoz","The monitor resolution is low","Wi-Fi o‘chiq"],"a":0},"result":"No drive letter, or a partition/format problem","why":"The device is recognized at hardware level, but it has no partition Windows can read, or no letter is assigned.","more":"To check: Win+X → Disk Management. Formatting erases the data — be careful!"},
-   {"t":"A keyboard in the blue socket","task":"<p>Barcha qora uyalar band, klaviatura ko‘k USB 3.x uyaga ulandi.</p>","predict":{"q":"Klaviatura ishlaydimi?","o":["Yes, USB is backward compatible","No, it works only in a black socket","Only if a driver is installed","It works, but the letters appear slowly"],"a":0},"result":"Yes, it works fine","why":"USB 3.x portlar USB 2.0 qurilmalar bilan orqaga mos (backward compatible).","more":"There is only one downside: a fast port gets \"occupied\"."}]
+  [{"t":"The headset gives no sound","task":"<p>A computer headset has two connectors. The student plugged both into the <b>pink</b> and <b>blue</b> sockets.</p>","predict":{"q":"What happens?","o":["Everything works","No sound, because the headphones are not in the output socket","The computer shuts down","Only the volume goes down"],"a":1},"result":"No sound is heard","why":"Headphones must go into the green (output) socket. Pink is the microphone, blue is line in.","more":"Some modern sound cards allow remapping a socket, but by default it is like this."},
+   {"t":"A computer with a graphics card","task":"<p>A desktop computer has a separate graphics card. The monitor cable is plugged into the HDMI socket on the motherboard.</p>","predict":{"q":"Most likely result?","o":["No picture, or games are slow","Everything is optimal","The monitor gets damaged","No sound, but the picture is great"],"a":0,"e":""},"result":"Most often there is no picture at all","why":"When a separate graphics card is installed, the motherboard output is usually disabled. Even if it is enabled, the power of the graphics card is not used.","more":"Rule: monitor — to the graphics card."},
+   {"t":"The flash drive does not show up","task":"<p>The flash drive is plugged in, its light is on, but there is no new drive in \"This PC\". In Device Manager it is there under \"Disk drives\".</p>","predict":{"q":"Ehtimolli sabab?","o":["The flash drive has no drive letter assigned or it is not formatted","The keyboard is faulty","The monitor resolution is low","Wi-Fi is off"],"a":0},"result":"No drive letter, or a partition/format problem","why":"The device is recognized at hardware level, but it has no partition Windows can read, or no letter is assigned.","more":"To check: Win+X → Disk Management. Formatting erases the data — be careful!"},
+   {"t":"A keyboard in the blue socket","task":"<p>All black sockets are taken; the keyboard was plugged into a blue USB 3.x socket.</p>","predict":{"q":"Does the keyboard work?","o":["Yes, USB is backward compatible","No, it works only in a black socket","Only if a driver is installed","It works, but the letters appear slowly"],"a":0},"result":"Yes, it works fine","why":"USB 3.x ports are backward compatible with USB 2.0 devices.","more":"There is only one downside: a fast port gets \"occupied\"."}]
   </script></div>
 
   <h3>Report format</h3>
@@ -939,15 +939,15 @@ code{color:var(--accent)}
   <p class="lead-p">7 tasks from easy to hard; each is checked automatically. The connection simulator and the Device Manager mock-up are also part of this list.</p>
 
   <div class="w-match" data-title="1. The socket and its mark" data-desc="Match each socket with its outward mark."><script type="application/json">
-  [["USB-A 3.x","Blue inside, \"SS\" mark beside it"],["USB-C","Small oval, two-sided"],["DisplayPort","One corner cut at an angle"],["HDMI","Wide trapezoid shape"],["RJ-45","Squarer, with small lights beside it"],["3,5 mm yashil","Headphone and speaker output"],["3,5 mm pushti","Mikrofon kirishi"]]
+  [["USB-A 3.x","Blue inside, \"SS\" mark beside it"],["USB-C","Small oval, two-sided"],["DisplayPort","One corner cut at an angle"],["HDMI","Wide trapezoid shape"],["RJ-45","Squarer, with small lights beside it"],["3.5 mm green","Headphone and speaker output"],["3.5 mm pink","Microphone input"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Read the Device Manager icons" data-desc="States in Device Manager."><script type="application/json">
-  [{"q":"A small down arrow on the device icon. What does it mean?","o":["The device has been disabled","Drayver eskirgan","The device has just been connected","The device is on a fast port"],"a":0,"e":"Right-click → Enable device. State: Code 22."},
-   {"q":"In the \"Other devices\" group there is an \"Unknown device\" with a yellow \"!\". What is the best first step?","o":["Open Properties and read the state and error code","Kompyuterni formatlash","Uninstall the device immediately","Monitorni almashtirish"],"a":0,"e":"Diagnose first: the error code points to the cause. Code 28 — no driver."},
-   {"q":"A newly connected device is not shown in the list. Which command in Device Manager helps?","o":["Action → Scan for hardware changes","View → Devices by type","Fayl → Chiqish","Yordam → Haqida"],"a":0,"e":"Scan for hardware changes — Windows detects the devices again."},
-   {"q":"What do you do to see hidden (currently not connected) devices?","o":["View → Show hidden devices","Win+P","Ctrl+Z","Sozlamalar → Shaxsiylashtirish"],"a":0,"e":"Show hidden devices — previously connected devices appear dimmed."},
-   {"q":"What is the quick way to open Device Manager?","o":["Win+X → Qurilmalar dispetcheri yoki devmgmt.msc","Win+L","Alt+F4","Win+D"],"a":0,"e":"Both ways work on Windows 10 and 11."}]
+  [{"q":"A small down arrow on the device icon. What does it mean?","o":["The device has been disabled","The driver is outdated","The device has just been connected","The device is on a fast port"],"a":0,"e":"Right-click → Enable device. State: Code 22."},
+   {"q":"In the \"Other devices\" group there is an \"Unknown device\" with a yellow \"!\". What is the best first step?","o":["Open Properties and read the state and error code","Formatting the computer","Uninstall the device immediately","Replace the monitor"],"a":0,"e":"Diagnose first: the error code points to the cause. Code 28 — no driver."},
+   {"q":"A newly connected device is not shown in the list. Which command in Device Manager helps?","o":["Action → Scan for hardware changes","View → Devices by type","File → Exit","Help → About"],"a":0,"e":"Scan for hardware changes — Windows detects the devices again."},
+   {"q":"What do you do to see hidden (currently not connected) devices?","o":["View → Show hidden devices","Win+P","Ctrl+Z","Settings → Personalization"],"a":0,"e":"Show hidden devices — previously connected devices appear dimmed."},
+   {"q":"What is the quick way to open Device Manager?","o":["Win+X → Device Manager or devmgmt.msc","Win+L","Alt+F4","Win+D"],"a":0,"e":"Both ways work on Windows 10 and 11."}]
   </script></div>
 
   <div class="w-order" data-title="3. Safely disconnecting an external drive" data-desc="Restore the correct order."><script type="application/json">
@@ -989,14 +989,14 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
   </script></div>
 
   <div class="w-trials" data-title="6. Studio problems" data-desc="In each situation choose the most correct action."><script type="application/json">
-  [{"t":"The mouse \"freezes\"","task":"<p>The USB receiver of a wireless mouse is at the back of the computer, next to the metal case. The cursor freezes from time to time.</p>","predict":{"q":"What do you do first?","o":["Move the receiver to the front panel or, through an extension cable, closer to the mouse","Reinstalling Windows","Monitorni almashtirish","Klaviaturani uzish"],"a":0},"result":"Move the receiver closer","why":"Metall korpus va boshqa USB 3.x qurilmalar 2,4 GHz signalga xalaqit berishi mumkin. Masofa va to‘siqni kamaytirish — eng oddiy yechim.","more":"Check the battery too."},
-   {"t":"Mikrofon jim","task":"<p>The headset is plugged into the right sockets, but the Settings → Sound → Input bar does not move. \"Microphone array (laptop)\" is selected in the Input list.</p>","predict":{"q":"What should be done?","o":["Select the headset microphone from the Input list","Dinamikni o‘chirish","Move the cable to the green socket","Change the screen resolution"],"a":0},"result":"Choose the right input device","why":"Windows bir nechta mikrofonni biladi; ishlatiladigani ro‘yxatda tanlanishi kerak.","more":"We will check the privacy settings (microphone access) in Lab work 5."},
+  [{"t":"The mouse \"freezes\"","task":"<p>The USB receiver of a wireless mouse is at the back of the computer, next to the metal case. The cursor freezes from time to time.</p>","predict":{"q":"What do you do first?","o":["Move the receiver to the front panel or, through an extension cable, closer to the mouse","Reinstalling Windows","Replace the monitor","Unplug the keyboard"],"a":0},"result":"Move the receiver closer","why":"A metal case and other USB 3.x devices can interfere with the 2.4 GHz signal. Reducing the distance and obstacles is the simplest fix.","more":"Check the battery too."},
+   {"t":"The microphone is silent","task":"<p>The headset is plugged into the right sockets, but the Settings → Sound → Input bar does not move. \"Microphone array (laptop)\" is selected in the Input list.</p>","predict":{"q":"What should be done?","o":["Select the headset microphone from the Input list","Turn off the speaker","Move the cable to the green socket","Change the screen resolution"],"a":0},"result":"Choose the right input device","why":"Windows knows several microphones; the one you use must be selected in the list.","more":"We will check the privacy settings (microphone access) in Lab work 5."},
    {"t":"Printer ulanmaydi","task":"<p>When a USB printer is plugged in, Device Manager shows \"Other devices → Unknown device\", state: Code 28.</p>","predict":{"q":"Cause and solution?","o":["No driver — install the manufacturer's driver or use Windows Update","The cable is in the wrong socket — plug it into the green socket","The printer is disabled — Enable","Increase the monitor resolution"],"a":0},"result":"A driver must be installed","why":"Code 28 — the drivers are not installed.","more":"Full work with printers is in Lab work 6, drivers in Lab work 17."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Which port to choose?" data-desc="Choose the connection that best fits the situation."><script type="application/json">
-  [{"q":"Kompyuterda bitta qora USB 2.0 va bitta ko‘k USB 3.x bo‘sh. Ulanishi kerak: sichqoncha va tashqi SSD. Qanday taqsimlaysiz?","o":["Mouse — to black, SSD — to blue","Mouse — to blue, SSD — to black","Both to a hub, the hub to black","Farqi yo‘q"],"a":0,"e":"Give the fast socket to the device that needs speed."},
-   {"q":"A laptop has one USB-C port, with a phone's USB-C cable. You need to copy photos quickly. When the phone is connected, copying is slow. Likely cause?","o":["Telefon kabeli yoki portining o‘zi USB 2.0 tezligida","USB-C is always slow","The phone screen is off","The laptop battery is low"],"a":0,"e":"Ko‘plab telefonlar va «zaryad kabellari» faqat USB 2.0 tezligini qo‘llaydi."},
+  [{"q":"The computer has one black USB 2.0 and one blue USB 3.x free. You need to connect a mouse and an external SSD. How do you assign them?","o":["Mouse — to black, SSD — to blue","Mouse — to blue, SSD — to black","Both to a hub, the hub to black","It makes no difference"],"a":0,"e":"Give the fast socket to the device that needs speed."},
+   {"q":"A laptop has one USB-C port, with a phone's USB-C cable. You need to copy photos quickly. When the phone is connected, copying is slow. Likely cause?","o":["The phone cable or its port itself is at USB 2.0 speed","USB-C is always slow","The phone screen is off","The laptop battery is low"],"a":0,"e":"Many phones and “charging cables” support only USB 2.0 speed."},
    {"q":"A monitor has HDMI and DisplayPort, and the graphics card has both too. You need 165 Hz. Which cable?","o":["DisplayPort","HDMI","VGA","USB-A"],"a":0,"e":"On computer monitors high Hz is often fully supported through DisplayPort. Cables and interfaces are covered in Lab work 13."}]
   </script></div>
 </section>
@@ -1047,8 +1047,8 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
         if(s.split){ ok=false; out.push('✗ A splitter gives the same picture to two screens — it does not extend the desktop.'); }
         if(s.eth){ ok=false; out.push('✗ An adapter is excessive: the dock has RJ-45, and the adapter would occupy one USB socket.'); }
         if(s.bt){ ok=false; out.push('✗ Not required: a wired set fits the sockets too. It is not in the minimal list.'); }
-        if(m==='dock') out.push('✓ 1-monitor — noutbuk HDMI siga, 2-monitor — dok HDMI siga. SSD — noutbukning USB-A 3.x iga.'); else { ok=false; out.push('✗ The second monitor needs an independent video output — that is the HDMI on the dock.'); }
-        w.querySelector('.a03-r').innerHTML=(ok?':ik-kubok: Minimal va to‘g‘ri reja! +50 XP\n':':ik-ogoh: Rejani qayta ko‘ring:\n')+out.join('\n');
+        if(m==='dock') out.push('✓ Monitor 1 — to the laptop\'s HDMI, monitor 2 — to the dock\'s HDMI. SSD — to the laptop\'s USB-A 3.x.'); else { ok=false; out.push('✗ The second monitor needs an independent video output — that is the HDMI on the dock.'); }
+        w.querySelector('.a03-r').innerHTML=(ok?':ik-kubok: A minimal and correct plan! +50 XP\n':':ik-ogoh: Revise your plan:\n')+out.join('\n');
       });
     })();
     </script>
@@ -1067,10 +1067,10 @@ print(f"Vaqt: {mbit / tezlik:.1f} s")
     <li>Before disconnecting a drive — Eject and the "safe to remove" message.</li>
   </ol></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Qaysi uya odatda USB 3.x ekanini bildiradi?","o":["Blue inside, \"SS\" mark beside it","Ichi qora","Yashil doira","Yonida chiroqchalar"],"a":0,"e":"SS — SuperSpeed. Blue is a widespread convention."},
-   {"q":"Where in Settings do you select the microphone?","o":["Settings → System → Sound → Input","Sozlamalar → Shaxsiylashtirish","Sozlamalar → Hisoblar","Settings → Time & language"],"a":0,"e":"In the Input section you choose the device and test it with the \"Input volume\" bar."},
-   {"q":"The device status is \"This device is disabled. (Code 22)\". The solution?","o":["Enable device","Drayverni o‘chirish","Kompyuterni formatlash","Plug the cable into the green socket"],"a":0,"e":"Code 22 — the device was disabled manually."},
-   {"q":"What is the correct way to safely disconnect an external drive?","o":["This PC → right-click the drive → Eject","Pull the cable without turning off the computer","Diskni formatlash","Monitorni o‘chirish"],"a":0,"e":"Or the \"Safely Remove Hardware\" icon on the taskbar."},
+  [{"q":"Which socket does it usually indicate as USB 3.x?","o":["Blue inside, \"SS\" mark beside it","Black inside","Green ring","Indicator lights next to it"],"a":0,"e":"SS — SuperSpeed. Blue is a widespread convention."},
+   {"q":"Where in Settings do you select the microphone?","o":["Settings → System → Sound → Input","Settings → Personalization","Settings → Accounts","Settings → Time & language"],"a":0,"e":"In the Input section you choose the device and test it with the \"Input volume\" bar."},
+   {"q":"The device status is \"This device is disabled. (Code 22)\". The solution?","o":["Enable device","Uninstall the driver","Formatting the computer","Plug the cable into the green socket"],"a":0,"e":"Code 22 — the device was disabled manually."},
+   {"q":"What is the correct way to safely disconnect an external drive?","o":["This PC → right-click the drive → Eject","Pull the cable without turning off the computer","Formatting a disk","Turn off the monitor"],"a":0,"e":"Or the \"Safely Remove Hardware\" icon on the taskbar."},
    {"q":"A laptop has one USB-C and you need: monitor, Ethernet, charging. The most correct solution?","o":["USB-C docking station (PD, HDMI, RJ-45)","Passiv USB 2.0 hub","HDMI splitter","Bluetooth adapter"],"a":0,"e":"A dock provides picture, network, USB and charging through one cable."}]
   </script></div>
 </section>
@@ -1447,7 +1447,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
